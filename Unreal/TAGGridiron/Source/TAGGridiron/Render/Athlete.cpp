@@ -739,6 +739,25 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 	Hits.Sort([](const FAssetData& L, const FAssetData& R) { return L.AssetName.LexicalLess(R.AssetName); });
 	FRandomStream Rand(Seed);
 	for (int32 i = Hits.Num() - 1; i > 0; --i) Hits.Swap(i, Rand.RandRange(0, i));
+	// (arm sweep 6: the swats dealt round by the height their names give - waist, chest, helmet, above the head, jump - so
+	// the first loaded have every height: the pack loads a family's captures in turn and stops when the machine runs low
+	// on memory, and a game that stopped at 2304 of 2608 had no running swat lower than the chest)
+	if (!AAthlete::ArmSweepOff() && (&Sink == &PackSwatRun || &Sink == &PackSwatStrafe || &Sink == &PackSwatBack))
+	{
+		auto HClass = [](const FAssetData& D)
+		{
+			const FString N = D.AssetName.ToString();
+			return N.Contains(TEXT("Waist")) ? 0 : N.Contains(TEXT("Chest")) ? 1 : N.Contains(TEXT("Helmet")) ? 2 : N.Contains(TEXT("Jump")) ? 4 : 3;
+		};
+		TArray<FAssetData> ByClass[5];
+		for (const FAssetData& D : Hits) ByClass[HClass(D)].Add(D);
+		Hits.Reset();
+		for (int32 r = 0, Added = 1; Added; ++r)
+		{
+			Added = 0;
+			for (TArray<FAssetData>& Cl : ByClass) if (Cl.IsValidIndex(r)) { Hits.Add(Cl[r]); ++Added; }
+		}
+	}
 	FPendingTimed T;
 	T.Sink = &Sink;
 	for (const FAssetData& D : Hits)
@@ -1213,7 +1232,11 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		// in, 0.15-0.3 s, where the everyday catches run on 0.7 s: shorter ones only blend back into the run sooner)
 		{
 			const std::initializer_list<const TCHAR*> SwatNone = {TEXT("2man"), TEXT("MPCI"), TEXT("Dive"), TEXT("Diving"), TEXT("Fall"), TEXT("Ground"), TEXT("Def_")};
-			PackTimed(TEXT("Catching"), {TEXT("Swat_Run")}, {}, SwatNone, 10, Seed + 120, TEXT("release"), 4, 0.3f, 0.f, PackSwatRun);
+			// (arm sweep 6: the swats are timed on their own contact (SwatContactT), not the index's release: the 0.3 s after
+			// that release asked of them dropped every waist and most chest swats - their hand is fastest at the end of the
+			// reach - and a ball at the knees got a swat at the shoulder. -TagFc5Off / -TagFc6Off: the pass-5 families)
+			const float SwatAfter = AAthlete::ArmSweepOff() || FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off")) || FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off")) ? 0.3f : 0.f;
+			PackTimed(TEXT("Catching"), {TEXT("Swat_Run")}, {}, SwatNone, 10, Seed + 120, TEXT("release"), 4, SwatAfter, 0.f, PackSwatRun);
 			PackTimed(TEXT("Quarterback"), {TEXT("Pass_Shovel_Set")}, {TEXT("RightHand")}, {}, 4, Seed + 132, TEXT("release"), 7, 0.3f, 0.f, PackShovelSet);
 			PackTimed(TEXT("Quarterback"), {TEXT("Pass_Shovel_Rollout"), TEXT("Pass_Shovel_Scramble")}, {TEXT("RightHand")}, {}, 8, Seed + 133, TEXT("release"), 7, 0.3f, 0.f, PackShovelMove);
 			PackTimed(TEXT(""), {TEXT("PumpFake")}, {}, {TEXT("Celeb")}, 8, Seed + 134, nullptr, 0, 0.3f, 0.f, PackPumpFakes);
@@ -1222,9 +1245,13 @@ void FAthleteAssets::SelectPack(int32 Seed)
 				TEXT("release"), 6, 0.4f, 0.f, PackKickCatchStand);
 			PackTimed(TEXT("Kicking"), {TEXT("KickCatch_Run"), TEXT("KickCatch_Chest_Run"), TEXT("KickCatch_Helmet_Run"), TEXT("Returner_run")}, {}, KcNone, 8, Seed + 131,
 				TEXT("release"), 6, 0.4f, 0.f, PackKickCatchRun);
-			PackTimed(TEXT("Catching"), {TEXT("Swat_Strafe")}, {}, SwatNone, 10, Seed + 121, TEXT("release"), 4, 0.3f, 0.f, PackSwatStrafe);
-			PackTimed(TEXT("Catching"), {TEXT("Swat_Backpedal"), TEXT("Swat_Stand")}, {}, SwatNone, 8, Seed + 122, TEXT("release"), 4, 0.3f, 0.f, PackSwatBack);
-			PackTimed(TEXT(""), {TEXT("DL_facing_D5_standing_leap")}, {}, {}, 4, Seed + 139, TEXT("release"), 4, 0.3f, 0.f, PackDLBat);
+			PackTimed(TEXT("Catching"), {TEXT("Swat_Strafe")}, {}, SwatNone, 10, Seed + 121, TEXT("release"), 4, SwatAfter, 0.f, PackSwatStrafe);
+			PackTimed(TEXT("Catching"), {TEXT("Swat_Backpedal"), TEXT("Swat_Stand")}, {}, SwatNone, 8, Seed + 122, TEXT("release"), 4, SwatAfter, 0.f, PackSwatBack);
+			PackTimed(TEXT(""), {TEXT("DL_facing_D5_standing_leap"), TEXT("jump_tip_ball")}, {}, {}, 6, Seed + 139, TEXT("release"), 4, 0.3f, 0.f, PackDLBat);
+			// (arm sweep 6: the lineman's hands up in the lane, feet down - the arms-up shuffle in place and the arms-up jog / sprint,
+			// timed on the hands' full stretch (SwatContactT) and kept whatever is left after the index's release: with the
+			// 0.3 s asked of the timed families none was loaded and every one fell back to a leap)
+			PackTimed(TEXT(""), {TEXT("stand_shuffle_in_place_2HandsUp"), TEXT("Both_ArmsUp_Jog_D1"), TEXT("Both_ArmsUp_Sprint")}, {}, {TEXT("Tackle")}, 4, Seed + 141, TEXT("release"), 4, 0.f, 0.f, PackDLHandsUp);
 			PackTimed(TEXT("Catching"), {TEXT("_INT"), TEXT("Interception"), TEXT("INT_")}, {},
 				{TEXT("2man"), TEXT("MPCI"), TEXT("Dive"), TEXT("Diving"), TEXT("Fall"), TEXT("Ground"), TEXT("Def_"), TEXT("Swat"), TEXT("Drop"), TEXT("2014_")}, 10, Seed + 123,
 				TEXT("release"), 4, 0.3f, 0.f, PackIntCatch);
@@ -1542,11 +1569,14 @@ static float CatchContactT(const UAnimSequence* Seq, float Mark, FVector* OutHan
  * pelvis, after 0.15 s and before the last 0.2 s. The index's "release" (the hand's fastest frame) was 0.1 s into some
  * swats whose hand meets the ball 0.7 s in: their defenders were timed 0.3 s early (pbu key error p95 322 ms, p3A).
  */
-static float SwatContactT(const UAnimSequence* Seq)
+static float SwatContactT(const UAnimSequence* Seq, FVector* OutHand = nullptr, float HintZ = -1.f)
 {
-	static TMap<const UAnimSequence*, float> Seen;
-	if (const float* Hit = Seen.Find(Seq)) return *Hit;
+	// (and, arm sweep 6, the reaching hand there off the root - its height picks a swat for the ball's: ContactHand)
+	struct FSw { float T = -1.f; FVector Hand = FVector::ZeroVector; };
+	static TMap<const UAnimSequence*, FSw> Seen;
+	if (const FSw* Hit = Seen.Find(Seq)) { if (OutHand) *OutHand = Hit->Hand; return Hit->T; }
 	float Out = -1.f;
+	FVector OutH = FVector::ZeroVector;
 	const USkeleton* Sk = Seq ? Seq->GetSkeleton() : nullptr;
 	if (Sk)
 	{
@@ -1573,12 +1603,21 @@ static float SwatContactT(const UAnimSequence* Seq)
 				const FVector P = CS(Pv, T);
 				const FVector Hl = CS(HL, T) - P, Hr = CS(HR, T) - P;
 				// (stretch out and up: a swat's hand goes for the ball above and beyond the body)
-				const float S = static_cast<float>(FMath::Max(Hl.Size() + 0.5 * Hl.Z, Hr.Size() + 0.5 * Hr.Z));
-				if (S > Best) { Best = S; Out = static_cast<float>(T); }
+				// (arm sweep 6: a swat named for its height - Waist, Chest, Helmet, Above_Head - at the frame its reaching hand
+				// is at full stretch near that height: scored on stretch and up alone, a waist swat's moment was the arm coming
+				// up after it, 160 cm up)
+				const double Gz = CS(0, T).Z;
+				auto Score = [&](const FVector& H) { return H.Size() + (HintZ > 0.f ? -1.5 * FMath::Max(0.0, FMath::Abs(H.Z + P.Z - Gz - HintZ) - 20.0) : 0.5 * H.Z); };
+				const float S = static_cast<float>(FMath::Max(Score(Hl), Score(Hr)));
+				if (S > Best) { Best = S; Out = static_cast<float>(T); OutH = (Score(Hl) > Score(Hr) ? Hl : Hr) + P - CS(0, T); }
 			}
 		}
 	}
-	Seen.Add(Seq, Out);
+	FSw W;
+	W.T = Out;
+	W.Hand = OutH;
+	Seen.Add(Seq, W);
+	if (OutHand) *OutHand = OutH;
 	return Out;
 }
 
@@ -1587,7 +1626,11 @@ static float SwatContactT(const UAnimSequence* Seq)
  * furthest forward of the pelvis, and the frame the capture's own ball joint (RightFootball, where Madden's ball rides) is
  * first 15 cm off the hand (-1 when the joint stays on it). Kept per clip.
  */
-struct FThrowMeasure { float Peak = -1.f, Fwd = -1.f, BallOff = -1.f; };
+// (arm sweep 6: Rel - the release on the arm's arc: the hand's highest frame in the 0.1 s up to its fastest. The set
+// bullets' fastest frame comes after the top of the arc, the hand already on its way down and 35-70 cm ahead of where the
+// sim's flight starts (and 35-50 cm under it); a frame earlier the hand is at its top. Within 15 cm of the top over the
+// 0.35 s before - the first try - moved none of them.)
+struct FThrowMeasure { float Peak = -1.f, Fwd = -1.f, BallOff = -1.f, Rel = -1.f; };
 static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
 {
 	static TMap<const UAnimSequence*, FThrowMeasure> Seen;
@@ -1616,10 +1659,12 @@ static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
 			float BestV = -1.f, BestF = -1e9f;
 			FVector Prev = FVector::ZeroVector;
 			bool bPrev = false;
+			TArray<float> Zs;
 			for (double T = 0.0; T <= Len - Dt + 1e-4; T += Dt)
 			{
 				const FTransform PvX = CS(Pv, T);
 				const FVector H = CS(HR, T).GetLocation() - PvX.GetLocation();
+				Zs.Add(static_cast<float>(CS(HR, T).GetLocation().Z - CS(0, T).GetLocation().Z));
 				if (bPrev)
 				{
 					const float V = static_cast<float>(FVector::Dist(H, Prev)) / static_cast<float>(Dt);
@@ -1632,6 +1677,14 @@ static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
 					FVector::Dist(CS(Fb, T).GetLocation(), CS(HR, T).GetLocation()) > 15.f) Out.BallOff = static_cast<float>(T);
 				Prev = H;
 				bPrev = true;
+			}
+			if (Out.Peak >= 0.f && Zs.Num())
+			{
+				const int32 KP = FMath::Clamp(FMath::RoundToInt(Out.Peak * 30.f), 0, Zs.Num() - 1);
+				const int32 K0 = FMath::Max(0, KP - 3);
+				int32 KR = KP;
+				for (int32 k = K0; k <= KP; ++k) if (Zs[k] > Zs[KR] + 2.f) KR = k;
+				Out.Rel = static_cast<float>(KR) / 30.f;
 			}
 		}
 	}
@@ -1691,8 +1744,16 @@ void FAthleteAssets::FillPackLoaded()
 					T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? -1.f : C.Name.Contains(TEXT("Ankles")) ? 30.f : C.Name.Contains(TEXT("Knees")) ? 60.f : C.Name.Contains(TEXT("Waist")) ? 100.f : C.Name.Contains(TEXT("Chest")) ? 130.f
 					: C.Name.Contains(TEXT("Helmet")) ? 170.f : C.Name.Contains(TEXT("AboveHead")) || C.Name.Contains(TEXT("Above_Head")) ? 205.f : -1.f);
 			// (a swat's: the reaching hand at full stretch)
-			else if (!AAthlete::ArmSweepOff() && (T.Sink == &PackSwatRun || T.Sink == &PackSwatStrafe || T.Sink == &PackSwatBack || T.Sink == &PackDLBat))
-				C.Contact = SwatContactT(Seq);
+			else if (!AAthlete::ArmSweepOff() && (T.Sink == &PackSwatRun || T.Sink == &PackSwatStrafe || T.Sink == &PackSwatBack || T.Sink == &PackDLBat || T.Sink == &PackDLHandsUp))
+			{
+				// (the height its name gives, arm sweep 6; -TagFc6Off: the pass-5 measure)
+				static const bool bSwHintOff = FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off")) || FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off"));
+				const float SwHint = bSwHintOff || C.Name.Contains(TEXT("Jump")) ? -1.f : C.Name.Contains(TEXT("Waist")) ? 100.f : C.Name.Contains(TEXT("Chest")) ? 130.f
+					: C.Name.Contains(TEXT("Helmet")) ? 175.f : C.Name.Contains(TEXT("AboveHead")) || C.Name.Contains(TEXT("Above_Head")) ? 210.f : -1.f;
+				C.Contact = SwatContactT(Seq, &C.ContactHand, SwHint);
+				static const bool bSwDump = FParse::Param(FCommandLine::Get(), TEXT("TagHlFull"));
+				if (bSwDump) UE_LOG(LogTemp, Display, TEXT("TAG swat clip %s: contact %.2f, hand %.0f cm"), *C.Name, C.Contact, C.ContactHand.Z);
+			}
 			T.Sink->Add(C);
 		}
 		PackTimedCount += T.Sink->Num();
@@ -4472,7 +4533,9 @@ void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn)
 		// off it by no more than 0.15 s: a set throw's mark was 0.1 s before its hand came through)
 		const FThrowMeasure M = ThrowReleaseMeasure(Cast<UAnimSequence>(Clip));
 		static const bool bOldThrowKey = FParse::Param(FCommandLine::Get(), TEXT("TagOldThrow"));
-		if (!bOldThrowKey && M.Peak > 0.f && FMath::Abs(M.Peak - ReleaseAt) <= 0.15f) ReleaseAt = M.Peak;
+		static const bool bPeakKey = FParse::Param(FCommandLine::Get(), TEXT("TagThrowPeakKey")); // (A/B: pass 5's release on the hand's fastest frame)
+		const float MRel = bPeakKey || M.Rel < 0.f ? M.Peak : M.Rel;
+		if (!bOldThrowKey && MRel > 0.f && FMath::Abs(MRel - ReleaseAt) <= 0.25f) ReleaseAt = MRel;
 		ReleaseAt = FMath::Max(0.05f, ReleaseAt + KeyShift);
 	}
 	PlayOneShotFrom(Clip, FMath::Max(0.f, ReleaseAt - FMath::Max(0.f, ReleaseIn) * RelRate));
@@ -4485,14 +4548,14 @@ void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn)
 		if (bThrowDiag)
 		{
 			const FThrowMeasure M = ThrowReleaseMeasure(Cast<UAnimSequence>(Clip));
-			UE_LOG(LogTemp, Display, TEXT("TAG throw clip #%d %s: key %.2f, hand fastest %.2f, furthest forward %.2f, ball joint off the hand %.2f (kind %d, from %.2f, rate %.2f)"),
-				Player ? Player->number : -1, *GetNameSafe(Clip), ReleaseAt, M.Peak, M.Fwd, M.BallOff, Kind, OneShotStart, OneShotRate);
+			UE_LOG(LogTemp, Display, TEXT("TAG throw clip #%d %s: key %.2f, hand fastest %.2f, furthest forward %.2f, ball joint off the hand %.2f, top of the arc %.2f (kind %d, from %.2f, rate %.2f)"),
+				Player ? Player->number : -1, *GetNameSafe(Clip), ReleaseAt, M.Peak, M.Fwd, M.BallOff, M.Rel, Kind, OneShotStart, OneShotRate);
 		}
 	}
 	UE_LOG(LogTemp, Verbose, TEXT("TAG throw timed: %s, release in %.2f s (clip from %.2f)"), *GetNameSafe(Clip), ReleaseIn, FMath::Max(0.f, ReleaseAt - ReleaseIn));
 }
 
-bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn)
+bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn, float BallZCm)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	const TArray<FAthleteAssets::FPackClip>& L = bInt ? A.PackIntCatch : Gait == 0 ? A.PackSwatRun : Gait == 1 ? A.PackSwatStrafe : A.PackSwatBack;
@@ -4503,13 +4566,24 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn)
 	// over before the ball; the director asks again next frame)
 	const FAthleteAssets::FPackClip* Pp = nullptr;
 	static const bool bFc5OffBd = FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off")); // (the pass-5 A/B: the pass-4 pick)
+	static const bool bFc6OffBd = bFc5OffBd || FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off"));
 	if (!ArmSweepOff() && !bFc5OffBd && CatchIn > 0.f)
 	{
-		for (int32 k = 0; k < L.Num() && !Pp; ++k)
+		// (arm sweep 6: and, of those, the one whose hand meets the ball's height - a swat high over his head for a ball at
+		// the waist was filmed in pass 5; the nearest by more than 25 cm, else the next in turn)
+		float BestDz = 1e9f, AnyDz = 1e9f;
+		for (int32 k = 0; k < L.Num(); ++k)
 		{
 			const FAthleteAssets::FPackClip& C = L[(GSeq + k) % L.Num()];
-			if (C.Contact >= 0.72f * CatchIn) Pp = &C;
+			const float Dz = BallZCm > 0.f && !bFc6OffBd && !C.ContactHand.IsNearlyZero() ? FMath::Abs(static_cast<float>(C.ContactHand.Z) - BallZCm) : 0.f;
+			AnyDz = FMath::Min(AnyDz, Dz);
+			if (C.Contact < 0.72f * CatchIn) continue;
+			if (Dz < BestDz - 25.f) { BestDz = Dz; Pp = &C; }
 		}
+		// (the right height there is, but too short a run-in for the time left yet: none now - the director asks again
+		// each frame, and from 0.35 s out takes the nearest that fits. Taking what fitted at 0.9 s out put the one long
+		// capture, a jumping desperation swat 231 cm up, on balls at the knees)
+		if (Pp && BestDz > AnyDz + 40.f && CatchIn > 0.35f && !bFc6OffBd) return false;
 		if (!Pp) return false;
 		++GSeq;
 	}
@@ -4527,7 +4601,8 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn)
 	// 0.6 s out was cut 0.1 s short of its hands and met the breakup on his sprint; arm sweep 4)
 	if (!ArmSweepOff()) bOneShotDrop = true;
 	bOneShotCatch = bInt;
-	UE_LOG(LogTemp, Display, TEXT("TAG ball defense #%d: %s"), Player ? Player->number : -1, *GetNameSafe(P.Anim));
+	UE_LOG(LogTemp, Display, TEXT("TAG ball defense #%d: %s (hand %.0f cm, ball %.0f cm%s)"), Player ? Player->number : -1, *GetNameSafe(P.Anim),
+		P.ContactHand.IsNearlyZero() ? -1.f : static_cast<float>(P.ContactHand.Z), BallZCm, bInt ? TEXT(", interception") : TEXT(""));
 	return true;
 }
 
@@ -4540,6 +4615,23 @@ bool AAthlete::PlaySpike()
 	OneShotKeyT = FAthleteAssets::SpikeRelease;
 	bOneShotPA = true; // (held whatever the follow says: he spikes it where he stands)
 	UE_LOG(LogTemp, Display, TEXT("TAG spike #%d: %s"), Player ? Player->number : -1, *GetNameSafe(A.QBSpike.Get()));
+	return true;
+}
+
+bool AAthlete::PlayHandsUp(float BallIn)
+{
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	if (ArmSweepOff() || bFalling || bRagdoll || !A.PackDLHandsUp.Num()) return false;
+	// on the move the arms-up jog, set or engaged the shuffle in place
+	const bool bMoving = LastVelW.Size2D() > 220.f;
+	const FAthleteAssets::FPackClip* P = nullptr;
+	for (const FAthleteAssets::FPackClip& C : A.PackDLHandsUp)
+		if ((C.Name.Contains(TEXT("Jog")) || C.Name.Contains(TEXT("Sprint"))) == bMoving) { P = &C; break; }
+	if (!P) P = &A.PackDLHandsUp[0];
+	PlayAtKey(*this, *P, 4, BallIn, 1.f + StyleJitter * 0.07f);
+	bOneShotHand = false;
+	bOneShotDrop = true;
+	UE_LOG(LogTemp, Display, TEXT("TAG hands up #%d: %s, %.2f s out"), Player ? Player->number : -1, *P->Name, BallIn);
 	return true;
 }
 
@@ -5049,6 +5141,13 @@ void AAthlete::SleepWhenOffscreen(float Dt)
 	MHBody->SetComponentTickEnabled(bAwake);
 }
 
+/** -TagFc5Off / -TagFc6Off: the pass-5 (or pass-4) defenders - the arm sweep 6 changes to the plays on the ball off */
+static bool PassSixOff()
+{
+	static const bool bOff = FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off")) || FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off"));
+	return bOff;
+}
+
 void AAthlete::PlayRushMove(const FString& Move, const AAthlete* Blocker)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
@@ -5070,6 +5169,9 @@ void AAthlete::PlayRushMove(const FString& Move, const AAthlete* Blocker)
 	// (the same move he is in the middle of plays on: the sim can report one shed twice, and starting the club over
 	// 0.6 s into it is a second club nobody threw)
 	if (C && OneShot == C && OneShotLeft > 0.f) return;
+	// (arm sweep 6: nor over his play on the ball - a lineman's hands up, bat or interception at the line was replaced by
+	// the sim's next shed report, and the breakup met him on a rush-win capture)
+	if (InBallPlay() && !PassSixOff()) return;
 	UE_LOG(LogTemp, Display, TEXT("TAG rush move #%d: %s (%s)"), Player ? Player->number : -1, *Move, C ? *C->GetName() : TEXT("-"));
 	if (C) PlayOneShot(C);
 }
@@ -5087,6 +5189,7 @@ bool AAthlete::PlayRepWin(AAthlete* Rusher, AAthlete* Blocker, int32 Which, bool
 		const FVector V = Rusher->IntentFrame + 1 >= GFrameCounter && !Rusher->IntentVelW.IsNearlyZero() ? Rusher->IntentVelW : Rusher->LastVelW;
 		if (FVector::DotProduct(FVector(V.X, V.Y, 0.f), Rusher->GetActorRightVector()) > 40.f) return false;
 	}
+	if ((Rusher->InBallPlay() || Blocker->InBallPlay()) && !PassSixOff()) return false; // (arm sweep 6: not over a play on the ball)
 	const FAthleteAssets::FLineRep& R = Pool[FMath::Abs(Which) % Pool.Num()];
 	// both from the capture's first frame: the two start it squared up at arm's length, as the stand-off leaves them
 	Rusher->PlayOneShotFrom(R.D.Get(), 0.f);

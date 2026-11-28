@@ -6100,6 +6100,17 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					}
 			}
 		}
+		else if (Ev.type == "throwaway" && Ev.a && !AAthlete::ArmSweepOff())
+		{
+			// (arm sweep 6: a ball thrown away leaves from his hand too - it had no release point and was drawn from the sim's
+			// launch, 113 cm (median) off the hand on the release frame in the after set's 22 throwaways)
+			if (AAthlete* Qa = AthOf(Ev.a))
+			{
+				FRotator Rra;
+				FVector HandA;
+				if (Qa->GetBallHold(HandA, Rra)) { ReleaseHandW = HandA; ReleaseSerial = Sim->serial; }
+			}
+		}
 		else if (Ev.type == "throw" && Ev.a && Ev.b)
 		{
 			// (where the ball leaves his hand: the ball is drawn from there into its flight, not from his body's centre)
@@ -6717,6 +6728,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		// (-TagFc5Off: the pass-4 use of the forecast - no bat, no named contesting man, no tipped-ball second man, the one-man
 		// interception from 0.6 s; the A/B for arm sweep 5's defenders)
 		static const bool bFc5Off = FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off"));
+		static const bool bFc6Off = bFc5Off || FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off")); // (and the pass-6 defenders: the pass-5 ones)
 		auto Window = [&](bool bSecondMan) { return Fate == 1 && B.fcDive ? 0.3 : Fate == 4 ? (bFc5Off ? 0.6 : 0.9) : (Fate == 3 && !bSecondMan) ? 0.6 : 0.9; };
 		auto StartOn = [&](const tag::Ent* Who, bool bSecondMan) -> bool
 		{
@@ -6733,12 +6745,15 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				return true;
 			}
 			if (Fate == 2 || ((Fate == 3 || Fate == 4) && bSecondMan)) return Aw->PlayDrop(In, ZCm, BallVelW);
-			if (Fate == 3 && B.fcBatted && !bSecondMan && !AAthlete::ArmSweepOff() && !bFc5Off) return Aw->PlayBat(In); // (arm sweep 5: a lineman's bat at the line)
+			// (arm sweep 5: a lineman's bat at the line; arm sweep 6: only a free man's swipe that pops it up leaves the ground -
+			// a hand on it in his play, or a man still engaged on his block, gets his hands up out of it, feet down)
+			if (Fate == 3 && B.fcBatted && !bSecondMan && !AAthlete::ArmSweepOff() && !bFc5Off)
+				return (B.fcBatKind == 2 || B.fcBatEngaged) && !bFc6Off ? (Aw->PlayHandsUp(In) || Aw->PlayBat(In)) : Aw->PlayBat(In);
 			if (Fate == 3)
 			{
 				const double Sp = tag::len(Who->vel);
 				const double Fwd = Sp > 0.3 ? (Who->vel.x * FMath::Cos(Who->face) + Who->vel.y * FMath::Sin(Who->face)) / Sp : 1.0;
-				return Aw->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, In);
+				return Aw->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, In, ZCm);
 			}
 			if (Fate == 5)
 			{
@@ -6758,7 +6773,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			{
 				bIntPaired = (AAthlete::ArmSweepOff() || TIn <= 0.6) && AAthlete::PlayIntPair(AthOf(B.fcBy), AthOf(B.target), static_cast<float>(TIn), ZCm, GFcIntSeq++);
 				if (bIntPaired) { FatePrimedSerial = Sim->serial; FcSecond = B.target; FcSecondRev = B.fcRev; FcSecondFate = Fate; bOk = true; }
-				else if (AAthlete* Ad = AthOf(B.fcBy)) { bOk = Ad->PlayBallDefense(0, true, static_cast<float>(TIn)); if (bOk || AAthlete::ArmSweepOff()) IntPrimedSerial = Sim->serial; }
+				else if (AAthlete* Ad = AthOf(B.fcBy)) { bOk = Ad->PlayBallDefense(0, true, static_cast<float>(TIn), ZCm); if (bOk || AAthlete::ArmSweepOff()) IntPrimedSerial = Sim->serial; }
 				SwatSerial = Sim->serial;
 				SwatBy = B.fcBy;
 			}
@@ -6773,6 +6788,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			FcMain = Main;
 			FcMainRev = B.fcRev;
 			FcMainFate = Fate;
+			if (bOk && (Fate == 3 || Fate == 4))
+				FilmPlay(Main, TIn, Fate == 4 ? TEXT("interception") : B.fcBatted ? ((B.fcBatKind == 2 || B.fcBatEngaged) ? TEXT("hand at the line") : TEXT("bat")) : TEXT("breakup"), 3);
 			UE_LOG(LogTemp, Display, TEXT("TAG forecast play: fate %d (rev %d%s%s) #%d, %.2f s out, ball %.0f cm%s%s"), Fate, B.fcRev, B.fcRev ? TEXT(" ") : TEXT(""),
 				UTF8_TO_TCHAR((B.fcRev ? B.fcWhy.c_str() : "")), Main->p ? Main->p->number : -1, TIn, ZCm, B.fcCont ? TEXT(", contested") : TEXT(""), bOk ? TEXT("") : TEXT(" (no capture)"));
 			}
@@ -6800,7 +6817,14 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// roll failed: he goes up for it onto the catch's moment, from as far out as a catch does)
 			const bool bNamed = B.fcContBy && (Fate == 1 || Fate == 2) && B.fcContBy->free() && !AAthlete::ArmSweepOff() && !bFc5Off;
 			if (bNamed) { Best = B.fcContBy; BestD = 0.0; BestT = TIn; }
-			for (const tag::Ent* Dd : bNamed ? std::vector<tag::Ent*>{} : Sim->def)
+			// (arm sweep 6: ahead of him, the sim's named defender whose own roll at the ball is a breakup or an interception -
+			// Ball::fcDefBy / fcDefT / fcDefPlay, made at the release and never revised: he goes into a swat onto his moment
+			// there, from 0.9 s out - he made 78 % of the breakups / interceptions there were, most of them on a ball the
+			// forecast had revised at the ball; a swat rather than an interception catch, the forecast here being a catch)
+			const bool bDefNamed = B.fcDefBy && (B.fcDefPlay == 3 || B.fcDefPlay == 4) && B.fcDefT > Sim->t && B.fcDefBy->free() && !AAthlete::ArmSweepOff() && !bFc6Off;
+			if (bDefNamed) { Best = B.fcDefBy; BestD = 0.0; BestT = B.fcDefT - Sim->t; }
+			const bool bAnyNamed = bNamed || bDefNamed;
+			for (const tag::Ent* Dd : bAnyNamed ? std::vector<tag::Ent*>{} : Sim->def)
 			{
 				if (!Dd->free() || Dd == B.fcBy) continue;
 				for (double Tq = 0.1; Tq <= Horizon; Tq += 1.0 / 30.0)
@@ -6812,22 +6836,68 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				}
 			}
 			const double Reach = B.fcCont && Fate != 5 ? 2.0 : 1.2;
-			if (Best && BestD < Reach && BestT > 0.1 && BestT <= (bNamed ? 0.9 : 0.6))
+			if (Best && BestD < Reach && BestT > 0.1 && BestT <= (bAnyNamed ? 0.9 : 0.6))
 				if (AAthlete* Ad = AthOf(Best); Ad && !Ad->IsFalling())
 				{
 					const double Sp = tag::len(Best->vel);
 					const double Fwd = Sp > 0.3 ? (Best->vel.x * FMath::Cos(Best->face) + Best->vel.y * FMath::Sin(Best->face)) / Sp : 1.0;
-					if (Ad->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, static_cast<float>(BestT)))
+					// (the ball's height there picks the swat: arm sweep 6)
+					const double BzAt = FMath::Max(0.2, B.pos.z + B.vel.z * BestT - 0.5 * tag::G * BestT * BestT);
+					if (Ad->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, static_cast<float>(BestT), static_cast<float>(BzAt * YD)))
 					{
 						FcContSerial = Sim->serial;
 						FcContest = Best;
 						FcContestAt = Sim->t + BestT;
 						SwatSerial = Sim->serial;
 						SwatBy = Best;
-						UE_LOG(LogTemp, Display, TEXT("TAG forecast contest: #%d plays the ball, %.2f s out, %.1f yd off its flight (fate %d%s%s)"), Best->p ? Best->p->number : -1, BestT, BestD,
-							Fate, B.fcCont ? TEXT(", contested") : TEXT(""), bNamed ? TEXT(", named by the sim") : TEXT(""));
+						FcContestCut = false;
+						FilmPlay(Best, BestT, bDefNamed ? TEXT("named breakup man") : TEXT("contest"), 2);
+						UE_LOG(LogTemp, Display, TEXT("TAG forecast contest: #%d plays the ball, %.2f s out, %.1f yd off its flight (fate %d%s%s, ball %.0f cm)"), Best->p ? Best->p->number : -1, BestT, BestD,
+							Fate, B.fcCont ? TEXT(", contested") : TEXT(""), bDefNamed ? (B.fcDefPlay == 4 ? TEXT(", the sim's interceptor") : TEXT(", the sim's breakup man")) : bNamed ? TEXT(", named by the sim") : TEXT(""), BzAt * YD);
 					}
 				}
+		}
+		// (arm sweep 6: and a second defender at the ball - the breakup the sim settles at the ball is the nearest man's
+		// then, often not the one the forecast had contesting it (7 of the 18 uncovered in pass 5 were another man at the
+		// ball): the next whose path comes within 1 yd of the ball's flight under his reach goes up too, from 0.6 s out)
+		if ((Fate == 1 || Fate == 2 || Fate == 5) && FcContSerial == Sim->serial && FcCont2Serial != Sim->serial && !AAthlete::ArmSweepOff() && !bFc6Off)
+		{
+			const tag::Ent* Best2 = nullptr;
+			double Best2D = 1e9, Best2T = -1.0;
+			const double Horizon2 = FMath::Min(TIn + 0.15, 0.8);
+			for (const tag::Ent* Dd : Sim->def)
+			{
+				if (!Dd->free() || Dd == B.fcBy || Dd == FcContest) continue;
+				for (double Tq = 0.1; Tq <= Horizon2; Tq += 1.0 / 30.0)
+				{
+					const double Bz = B.pos.z + B.vel.z * Tq - 0.5 * tag::G * Tq * Tq;
+					if (Bz < 0.3 || Bz > 3.0) continue;
+					const double Dq = FMath::Sqrt(FMath::Square(B.pos.x + B.vel.x * Tq - (Dd->pos.x + Dd->vel.x * Tq)) + FMath::Square(B.pos.y + B.vel.y * Tq - (Dd->pos.y + Dd->vel.y * Tq)));
+					if (Dq < Best2D) { Best2D = Dq; Best2T = Tq; Best2 = Dd; }
+				}
+			}
+			if (Best2 && Best2D < 1.0 && Best2T > 0.1 && Best2T <= 0.6)
+				if (AAthlete* Ad2 = AthOf(Best2); Ad2 && !Ad2->IsFalling() && !Ad2->InBallPlay())
+				{
+					const double Sp2 = tag::len(Best2->vel);
+					const double Fwd2 = Sp2 > 0.3 ? (Best2->vel.x * FMath::Cos(Best2->face) + Best2->vel.y * FMath::Sin(Best2->face)) / Sp2 : 1.0;
+					const double Bz2 = FMath::Max(0.2, B.pos.z + B.vel.z * Best2T - 0.5 * tag::G * Best2T * Best2T);
+					if (Ad2->PlayBallDefense(Sp2 < 1.5 || Fwd2 < -0.4 ? 2 : FMath::Abs(Fwd2) < 0.5 ? 1 : 0, false, static_cast<float>(Best2T), static_cast<float>(Bz2 * YD)))
+					{
+						FcCont2Serial = Sim->serial;
+						UE_LOG(LogTemp, Display, TEXT("TAG forecast contest: second man #%d plays the ball, %.2f s out, %.1f yd off its flight (ball %.0f cm)"), Best2->p ? Best2->p->number : -1, Best2T, Best2D, Bz2 * YD);
+					}
+				}
+		}
+		// (arm sweep 6: a man who went up for it and is not getting there - in the last 0.2 s to his moment, more than 1.5 yd
+		// off where the ball will be even closing at 8 yd/s - lets go of the swat then, rather than swiping at air)
+		if (FcContest && FcContSerial == Sim->serial && !FcContestCut && !AAthlete::ArmSweepOff() && !bFc6Off &&
+			FcContestAt - Sim->t < 0.2 && FcContestAt - Sim->t > 0.0 &&
+			tag::dist(FcContest->pos, tag::V2{B.pos.x + B.vel.x * (FcContestAt - Sim->t), B.pos.y + B.vel.y * (FcContestAt - Sim->t)}) - 8.0 * (FcContestAt - Sim->t) > 1.5)
+		{
+			FcContestCut = true;
+			if (AAthlete* Ac = AthOf(FcContest)) Ac->CancelOneShot();
+			UE_LOG(LogTemp, Display, TEXT("TAG forecast contest: #%d did not get there, lets go"), FcContest->p ? FcContest->p->number : -1);
 		}
 		// the warp onto the forecast's moment (the two-man interception runs at the capture's own rate). Over the last half
 		// second it hands over to the ball's own approach (CcContactIn: when it is nearest the man it was thrown to, the
@@ -6877,11 +6947,16 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				const double Dq = FMath::Sqrt(FMath::Square(B.pos.x + B.vel.x * Tq - (Dl->pos.x + Dl->vel.x * Tq)) + FMath::Square(B.pos.y + B.vel.y * Tq - (Dl->pos.y + Dl->vel.y * Tq)));
 				if (Dq < BestQ) { BestQ = Dq; BestTq = Tq; }
 			}
+			// (arm sweep 6: hands up from his rush, feet down - the leap only for a ball inside 0.3 yd of him; leaping at every
+			// ball within 0.7 yd, 16 % of throws had a lineman jumping at a ball he never touched)
+			static const bool bLeapAll = FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off"));
+			const bool bLeap = bLeapAll || BestQ < 0.3;
 			if (BestQ < 0.7 && BestTq > 0.05)
-				if (AAthlete* Ad = AthOf(Dl); Ad && !Ad->IsFalling() && Ad->PlayBat(static_cast<float>(BestTq)))
+				if (AAthlete* Ad = AthOf(Dl); Ad && !Ad->IsFalling() && (bLeap ? Ad->PlayBat(static_cast<float>(BestTq)) : Ad->PlayHandsUp(static_cast<float>(BestTq))))
 				{
 					++NUp;
-					UE_LOG(LogTemp, Display, TEXT("TAG lane bat: #%d hands up, the ball by him %.1f yd off in %.2f s"), Dl->p ? Dl->p->number : -1, BestQ, BestTq);
+					FilmPlay(Dl, BestTq, bLeap ? TEXT("lane leap") : TEXT("lane hands up"), 1);
+					UE_LOG(LogTemp, Display, TEXT("TAG lane bat: #%d %s, the ball by him %.1f yd off in %.2f s"), Dl->p ? Dl->p->number : -1, bLeap ? TEXT("leaps") : TEXT("hands up"), BestQ, BestTq);
 				}
 		}
 	}
@@ -6909,7 +6984,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				bool bOk2 = false;
 				if (B.fc2Fate == 4)
 				{
-					bOk2 = A2->PlayBallDefense(0, true, static_cast<float>(T2));
+					bOk2 = A2->PlayBallDefense(0, true, static_cast<float>(T2), static_cast<float>(B.fc2Z * YD));
 					if (bOk2) { IntPrimedSerial = Sim->serial; SwatSerial = Sim->serial; SwatBy = B.fc2By; }
 				}
 				else
@@ -6924,6 +6999,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				Fc2By = B.fc2By;
 				Fc2Fate = B.fc2Fate;
 				Fc2Rev = B.fcRev;
+				if (bOk2) FilmPlay(B.fc2By, T2, B.fc2Fate == 4 ? TEXT("tipped ball picked") : TEXT("tipped ball caught"), 4);
 				}
 				UE_LOG(LogTemp, Display, TEXT("TAG tip forecast play: fate %d #%d, %.2f s out, ball %.0f cm%s"), B.fc2Fate, B.fc2By->p ? B.fc2By->p->number : -1, T2, B.fc2Z * YD,
 					bOk2 ? TEXT("") : TEXT(" (no capture)"));
@@ -6977,7 +7053,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				}
 				// (no two-man capture fits: his own interception, timed so its hands are up when the ball gets to him. It
 				// started at the sim's event, with the ball already his.)
-				else if (B.fateBy->free() && AthOf(B.fateBy)->PlayBallDefense(0, true, static_cast<float>(TArr)))
+				else if (B.fateBy->free() && AthOf(B.fateBy)->PlayBallDefense(0, true, static_cast<float>(TArr), static_cast<float>(Pz * YD)))
 				{
 					IntPrimedSerial = Sim->serial;
 					SwatSerial = Sim->serial;
@@ -6989,7 +7065,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				const tag::Ent* E = B.fateBy;
 				const double Sp = tag::len(E->vel);
 				const double Fwd = Sp > 0.3 ? (E->vel.x * FMath::Cos(E->face) + E->vel.y * FMath::Sin(E->face)) / Sp : 1.0;
-				if (AthOf(E)->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, static_cast<float>(TArr)))
+				if (AthOf(E)->PlayBallDefense(Sp < 1.5 || Fwd < -0.4 ? 2 : FMath::Abs(Fwd) < 0.5 ? 1 : 0, false, static_cast<float>(TArr), static_cast<float>(Pz * YD)))
 				{
 					SwatSerial = Sim->serial;
 					SwatBy = E;
@@ -7065,7 +7141,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					// (timed to the ball meeting the man he covers: untimed, its hands met the ball 4 frames after it started,
 					// up to 0.17 s before the ball was there)
 					const double TSwat = CcContactIn(B.target);
-					A->PlayBallDefense(Gait, false, !AAthlete::ArmSweepOff() && TSwat > 0.0 ? static_cast<float>(TSwat) : -1.f);
+					const double SwZ = TSwat > 0.0 ? FMath::Max(0.2, B.pos.z + B.vel.z * TSwat - 0.5 * tag::G * TSwat * TSwat) : B.pos.z; // (arm sweep 6: the swat for its height)
+					A->PlayBallDefense(Gait, false, !AAthlete::ArmSweepOff() && TSwat > 0.0 ? static_cast<float>(TSwat) : -1.f, static_cast<float>(SwZ * YD));
 				}
 			}
 			// (timed to when the ball meets him, CcContactIn, and the capture started so its hands are on the ball then:
@@ -7421,7 +7498,11 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		// 6-7 m/s - 39 cm off the hand on the release frame, 82 on the next, 142 on the one after, and up over his head while
 		// his hand came through and down. Now the gap closes over half the flight (0.15-0.5 s), eased: the ball leaves along
 		// the hand's path and is on the sim's flight well before anyone plays it; the flight and its arrival are the sim's.)
-		const double RelWin = AAthlete::ArmSweepOff() ? 0.15 : FMath::Clamp(0.5 * B.flightT, 0.15, 0.5);
+		// (arm sweep 6: the sim's flight now starts at the hand - 0.7 m ahead, 0.3 m right, 1.85 m up (Ball::relAt / relZ) -
+		// 60 cm from the shown hand (median) instead of 108: closed over at most 0.3 s, the ball is on its flight before a
+		// lineman in the lane can play it. -TagRelBlend=S sets the most (0.5: pass 5))
+		static const double RelMax = [] { float V = 0.3f; FParse::Value(FCommandLine::Get(), TEXT("TagRelBlend="), V); return static_cast<double>(V); }();
+		const double RelWin = AAthlete::ArmSweepOff() ? 0.15 : FMath::Clamp(0.5 * B.flightT, 0.15, FMath::Max(0.15, RelMax));
 		if (B.mode == tag::BallMode::Air && ReleaseSerial == Sim->serial && B.t < RelWin && !Sim->cfg.kick)
 		{
 			if (ReleaseOffT < 0.0 || B.t < ReleaseOffT) ReleaseOff = ReleaseHandW - At; // (the first frame of the flight)
@@ -7549,6 +7630,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		{
 			SpikeSerial = Sim->serial;
 			SpikeT0 = Aq && Aq->PlaySpike() ? GetWorld()->GetTimeSeconds() : -1.0;
+			if (SpikeT0 >= 0.0) FilmPlay(Sim->qb, 1.0, TEXT("spike"), 5);
 			bSpikeOut = false;
 		}
 		const float Ts = SpikeT0 >= 0.0 ? static_cast<float>(GetWorld()->GetTimeSeconds() - SpikeT0) : -1.f;
@@ -8359,6 +8441,29 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 			CamLook = Fo;
 			bCcCamShot = true;
 		}
+	// -TagPlayCam (film only; arm sweep 6): AMatchDirector::FilmPlay's man and the ball both in frame, side on to the ball's
+	// flight from the broadcast side, backed off with their distance apart (a 35 mm lens: ~1.8 m back per metre between)
+	static const bool bPlayCam = FParse::Param(FCommandLine::Get(), TEXT("TagPlayCam"));
+	if (bPlayCam && Sim && Game && GetWorld() && FilmPlayWho && FilmPlaySerial == Sim->serial && GetWorld()->GetTimeSeconds() <= FilmPlayUntilW)
+	{
+		const tag::TeamKey PcOff = Game->poss;
+		if (AAthlete* Pw = AthleteFor(FilmPlayWho->p, FilmPlayWho->side == tag::Side::Off ? PcOff : tag::other(PcOff)))
+		{
+			const FVector Man = Pw->GetActorLocation() + FVector(0, 0, 110.f - Pw->GetActorLocation().Z);
+			const FVector BallAt = Ball ? Ball->GetActorLocation() : Man;
+			const float Sep = FMath::Min(static_cast<float>(FVector::Dist(Man, BallAt)), 2500.f);
+			const FVector Mid = (Man + BallAt) * 0.5f;
+			const tag::Ball& Bp = Sim->ball;
+			FVector Fl = (Dir > 0 ? FVector(Bp.vel.x, -Bp.vel.y, 0) : FVector(-Bp.vel.x, Bp.vel.y, 0)).GetSafeNormal2D();
+			if (Fl.IsNearlyZero()) Fl = (BallAt - Man).GetSafeNormal2D();
+			FVector PcSide = Fl.IsNearlyZero() ? FVector(0, -1, 0) : FVector(-Fl.Y, Fl.X, 0.f);
+			if (PcSide.Y > 0.f) PcSide = -PcSide;
+			static const float CloseP = [] { float V = 1.f; FParse::Value(FCommandLine::Get(), TEXT("TagCloseCamScale="), V); return V; }();
+			P = Mid + PcSide * (650.f * CloseP + 1.8f * Sep) + FVector(0, 0, 100.f * CloseP);
+			CamLook = Mid;
+			bCcCamShot = true;
+		}
+	}
 	bFilmCloseShot = bCcCamShot;
 	Camera->SetActorLocation(P);
 	Camera->SetActorRotation((CamLook - P).Rotation() + ShakeRot);
@@ -9404,4 +9509,16 @@ void AMatchDirector::FeedAudio(float Dt)
 		}
 	}
 	Audio->Feed(Dt, V);
+}
+
+void AMatchDirector::FilmPlay(const tag::Ent* Who, double For, const TCHAR* What, int32 Rank)
+{
+	// (-TagPlayCam: one man a play - the highest rank asked for; logged with the film's clip and frame so it can be found)
+	if (!Who || !Sim || !GetWorld()) return;
+	if (FilmPlaySerial == Sim->serial && FilmPlayWho && Rank < FilmPlayRank) return;
+	FilmPlaySerial = Sim->serial;
+	FilmPlayWho = Who;
+	FilmPlayRank = Rank;
+	FilmPlayUntilW = GetWorld()->GetTimeSeconds() + FMath::Max(0.0, For) + 0.7;
+	UE_LOG(LogTemp, Display, TEXT("TAG playcam %s: #%d, %.2f s to the ball, clip %d frame %d"), What, Who->p ? Who->p->number : -1, For, HlClip, HlFrame);
 }

@@ -33,3 +33,34 @@ if both:
 if lst:
     for e in ev.get(lst, []):
         print("  %s c%d f%d #%d %s %s:%s %+.3f" % (e["run"], e["clip"], e["frame"], e["num"], "in  " if e["timed"] else "none", e["mode"], e["anim"][:60], e["err"]))
+
+# (arm sweep 6) the lane, the swat heights and the sim's named defender, from the same logs: throws (the passer's timed
+# release, "TAG throw clip"), linemen leaping / getting their hands up in the lane ("TAG lane bat"), the swats' reaching
+# hand against the ball's height where it is played ("TAG ball defense ... (hand H cm, ball B cm)"), the named breakup
+# man's starts ("the sim's breakup man" / "the sim's interceptor") and the men who let go short of the ball
+n_throw = leaps = hands = named = letgo = 0
+dz, dz_lo = [], []
+LANE = re.compile(r"TAG lane bat: #\d+ (leaps|hands up)")
+BD = re.compile(r"TAG ball defense #\d+: \S+ \(hand (-?\d+) cm, ball (-?\d+) cm(, interception)?\)")
+for run in args:
+    for line in open(os.path.join(run, "run.log"), encoding="utf-8", errors="replace"):
+        if "TAG throw clip #" in line: n_throw += 1
+        m = LANE.search(line)
+        if m:
+            if m.group(1) == "leaps": leaps += 1
+            else: hands += 1
+        m = BD.search(line)
+        if m and not m.group(3) and int(m.group(1)) > 0 and int(m.group(2)) > 0:
+            d = abs(int(m.group(1)) - int(m.group(2)))
+            dz.append(d)
+            if int(m.group(2)) < 110: dz_lo.append(d)
+        if "the sim's breakup man" in line or "the sim's interceptor" in line: named += 1
+        if "did not get there, lets go" in line: letgo += 1
+if n_throw:
+    print("throws %d; lane: leaps %d (%.1f %% of throws), hands up %d" % (n_throw, leaps, 100.0 * leaps / n_throw, hands))
+if dz:
+    dz.sort()
+    dz_lo.sort()
+    print("swats: reaching hand off the ball's height n %d median %d p90 %d cm; balls under 110 cm n %d median %s p90 %s cm" % (
+        len(dz), st.median(dz), dz[int(len(dz) * 0.9)], len(dz_lo), "%d" % st.median(dz_lo) if dz_lo else "-", "%d" % dz_lo[int(len(dz_lo) * 0.9)] if dz_lo else "-"))
+print("named breakup man started %d, let go short of the ball %d" % (named, letgo))

@@ -42,6 +42,13 @@ for run in args:
 
 gap0, gap1, gap2, gpre, rel_vs_key, launch_off, hand_above = [], [], [], [], [], [], []
 dz = {k: [] for k in (-1, 0, 1, 2)}
+# the drawn ball's own frame-to-frame step against the sim ball's, the first frames of the flight (a jump: a step far off
+# the sim's - the blend pulling the ball off its path)
+stepdev = {k: [] for k in (0, 1, 2, 3)}
+# (arm sweep 6) the drawn ball's change of step (second difference, cm/frame^2) through the release - held->release->+1 is
+# the hand's speed handing over to the flight's - and the launch point against the shown hand in the ball's own frame
+accel = {k: [] for k in (-1, 0, 1, 2)}
+lfwd, lleft, lup = [], [], []
 for th in throws:
     rows = th["rows"]
     i0 = next((i for i, r in enumerate(rows) if r["air"]), None)
@@ -53,6 +60,25 @@ for th in throws:
             return None
         return d3(rows[i + 1]["hand"], rows[i + 1]["prev"])
     g = [shown_gap(i0 + k) for k in (-1, 0, 1, 2)]
+    for k in (0, 1, 2, 3):
+        if i0 + k + 1 < len(rows) and i0 + k >= 1:
+            a, b = rows[i0 + k], rows[i0 + k + 1]
+            ds = [b["drawn"][j] - a["drawn"][j] for j in range(3)]
+            ss = [b["sim"][j] - a["sim"][j] for j in range(3)]
+            stepdev[k].append(d3(ds, ss))
+    for k in (-1, 0, 1, 2):
+        if i0 + k + 1 < len(rows) and i0 + k - 1 >= 0:
+            p0, p1, p2 = rows[i0 + k - 1]["drawn"], rows[i0 + k]["drawn"], rows[i0 + k + 1]["drawn"]
+            accel[k].append(d3([p2[j] - 2 * p1[j] + p0[j] for j in range(3)], (0, 0, 0)))
+    if i0 + 2 < len(rows):
+        L, H, s0, s1 = rows[i0]["launch"], rows[i0 + 1]["hand"], rows[i0]["sim"], rows[i0 + 2]["sim"]
+        fx, fy = s1[0] - s0[0], s1[1] - s0[1]
+        fn = (fx * fx + fy * fy) ** 0.5 or 1.0
+        fx, fy = fx / fn, fy / fn
+        ddx, ddy = L[0] - H[0], L[1] - H[1]
+        lfwd.append(ddx * fx + ddy * fy)
+        lleft.append(-ddx * fy + ddy * fx)
+        lup.append(L[2] - H[2])
     for k in (-1, 0, 1, 2):
         if i0 + k + 1 < len(rows):
             dz[k].append(rows[i0 + k + 1]["prev"][2] - rows[i0 + k + 1]["hand"][2])
@@ -83,6 +109,9 @@ def s(v):
 print("throws %d" % len(throws))
 print("shown gap hand-ball (cm): last held frame %s | release frame %s | +1 %s | +2 %s" % (s(gpre), s(gap0), s(gap1), s(gap2)))
 print("ball above the hand (cm): last held %s | release %s | +1 %s | +2 %s" % (s(dz[-1]), s(dz[0]), s(dz[1]), s(dz[2])))
+print("drawn step off the sim's step (cm/frame): release->+1 %s | +1->+2 %s | +2->+3 %s | +3->+4 %s" % (s(stepdev[0]), s(stepdev[1]), s(stepdev[2]), s(stepdev[3])))
 print("hand (shown on the release frame) to the sim's launch point (cm): %s; launch above the hand (cm): %s" % (s(launch_off), s(hand_above)))
+print("drawn ball's change of step (cm/frame^2): held-1->held->release %s | held->release->+1 %s | release->+1->+2 %s | +1->+2->+3 %s" % (s(accel[-1]), s(accel[0]), s(accel[1]), s(accel[2])))
+print("launch point from the shown hand, ball's frame (cm): ahead %s | left %s | up %s" % (s(lfwd), s(lleft), s(lup)))
 v = sorted(x for x in rel_vs_key if x == x)
 if v: print("capture clock past its key at the release (s): med %.3f min %.3f max %.3f" % (st.median(v), v[0], v[-1]))

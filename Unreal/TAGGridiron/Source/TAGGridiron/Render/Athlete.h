@@ -232,7 +232,10 @@ public:
 	int32 ClipXfjN = 0;
 	/** A defender plays the ball in the air: a swat for how he is moving (Gait 0 running at it, 1 strafing, 2 backpedal /
 	 *  set), or (bInt) a one-man interception. */
-	bool PlayBallDefense(int32 Gait, bool bInt, float CatchIn = -1.f);
+	bool PlayBallDefense(int32 Gait, bool bInt, float CatchIn = -1.f, float BallZCm = -1.f);
+	/** A lineman's hands up for a ball going by (feet on the ground: the pack's hands-up shuffle, or the arms-up jog on the
+	 *  move), timed to the ball (PackDLHandsUp; arm sweep 6). */
+	bool PlayHandsUp(float BallIn);
 	/** A lineman's bat at the line, timed to the ball (PackDLBat; a jumping swat when there is none). Arm sweep 5. */
 	bool PlayBat(float BatIn);
 	/** The clock spike from the snap (FAthleteAssets::QBSpike); false when there is none. Arm sweep 5. */
@@ -582,6 +585,8 @@ public:
 	 *  whether there is one; set by the timed catch starts. (Arm sweep 3: the body seated so those hands meet the ball.) */
 	FVector OneShotHand = FVector::ZeroVector;
 	bool bOneShotHand = false;
+	/** On a play on the ball (a swat, bat, hands up, interception or catch one-shot) with time left in it (arm sweep 6) */
+	bool InBallPlay() const { return OneShot && OneShotLeft > 0.f && !ArmSweepOff() && (bOneShotDrop || bOneShotCatch); }
 	bool bOneShotDrop = false; // the one-shot is a timed drop (PlayDrop): a catch attempt, not cut for lag
 	/** Where the ball will be when it meets him (world), for the catch seat; the director sets it every frame of the
 	 *  run-in (SetCatchBall). The seat itself: the offset of his body that puts the capture's hands on it, eased in over
@@ -1033,6 +1038,8 @@ struct FAthleteAssets
 	TArray<FPackClip> PackSwatRun, PackSwatStrafe, PackSwatBack, PackIntCatch;
 	/** A lineman batting a pass at the line: the pack's DL leaps with a hand or both up (arm sweep 5). */
 	TArray<FPackClip> PackDLBat;
+	/** A lineman's hands up in the lane, feet down (arm sweep 6): R5HUS102 stand shuffle 2HandsUp, MG Both_ArmsUp_Jog. */
+	TArray<FPackClip> PackDLHandsUp;
 	/** A returner fielding a kick: the pack's kick catches, set and on the run. */
 	TArray<FPackClip> PackKickCatchStand, PackKickCatchRun;
 	TArray<FPackClip> PackShovelSet, PackShovelMove, PackPumpFakes;

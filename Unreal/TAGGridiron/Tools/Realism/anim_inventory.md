@@ -278,3 +278,121 @@ the contesting man's swat (3 with him in frame). Sheets in `Saved/ArmSweep/pass5
 the ball side visible the reaching hand is on the ball's side. Swats: one contest swat goes up high over a waist-high ball
 (the swat pick does not use the ball's height); two meet the ball across the receiver. Only measured: the bats, the tipped
 ball's second man, the interception starts, the lane leaps, the spike.
+
+## Pass 6 (the throw from the hand, the sim's named defender, swats by height, hands up in the lane)
+
+### A. The throw release with the sim's hand launch
+
+The sim's flight now starts at the hand (`Ball::relAt` / `relZ`: 0.7 m toward the target, 0.3 m right, 1.85 m up). Measured
+per throw (`throw_release.py`, which now also prints the drawn ball's change of step through the release and the launch
+point against the hand in the ball's own frame), seed 11, 150 s quarters, 29 throws analysed of 32 each; before = the same
+build with `-TagThrowPeakKey -TagRelBlend=0.5` (pass 5's release frame and blend on the new launch):
+
+| | before | after |
+|---|---|---|
+| sim launch point to the shown hand at the release (median / p90 cm) | 60 / 117 | 43 / 86 |
+| launch above the hand (p90 cm) | 52 | 21 |
+| launch ahead of the hand, ball's frame (median / p90 cm) | 12 / 59 | 18 / 59 |
+| hand to ball as shown: last held / release / +1 / +2 (median cm) | 12 / 17 / 89 / 178 | 14 / 22 / 89 / 176 |
+| drawn step off the sim's step, release->+1 / +1->+2 (median / p90 cm a frame) | 8 / 29, 11 / 30 | 8 / 29, 13 / 30 |
+| drawn ball's change of step held->release->+1 / release->+1->+2 (median cm a frame^2) | 65 / 4 | 64 / 4 |
+
+The hand-to-ball gap on the release frame is the held grip plus ~5 cm (the ball centre sits 12-16 cm off the hand bone while
+it is held); +1 / +2 are the ball flying on at ~20 m/s while the hand whips down, not a jump - the drawn ball's own step
+after the release is the sim's within 4 cm a frame^2. The one real change of pace is the hand's speed handing over to the
+flight's on the release frame (64 cm a frame^2), the same before and after.
+
+Changes: the release is now the top of the arm's arc - the hand's highest frame in the 0.1 s up to its fastest
+(`ThrowReleaseMeasure` `Rel`; `-TagThrowPeakKey` the pass-5 fastest frame). The set bullets' fastest frame came after the
+top, the hand already falling and 35-70 cm ahead of and 35-50 cm under the sim's launch; one to two frames earlier the hand is
+at its top (Bulger 0.43 -> 0.37, Tebow 0.43 -> 0.37, Rivers 0.60 -> 0.50, McNabb 0.53 -> 0.50, Eli footup 1.47 -> 1.40; the run,
+rollout and Romo captures were already at their top). The hand-to-flight blend is closed over at most 0.3 s (was half the
+flight up to 0.5 s; `-TagRelBlend=S`). Filmed (1080p, throw camera at 0.8, seed 11, 16 throws each in
+`Saved/ArmSweep/pass6/films/throws_after.jpg` / `throws_before_pass5_release.jpg`): before, the set bullets let the ball go from
+a hand at the waist on the follow-through (Tebow x2, Rivers, Bulger); after, it leaves over the shoulder at the top of the
+arm. Left-side rollouts (`Rollout_HeadLeft`, 7 of 16) throw across the body with the right hand and the ball leaves forward
+from it in every one filmed. Tried and not kept: "within 15 cm of the top over the 0.35 s before" as the release (moved no
+capture). Over the after set (14 games, 748 throws): release-frame gap median 18 / p90 35 cm, drawn step off the sim's
+8 / 22 cm a frame, launch to hand 50 / 85 cm; left-side rollouts and runs (103 throws) 15 / 26 cm, 12 / 26, 57 / 78 - the
+right-hand launch reads the same going left. Throwaways had no release point: the ball was drawn from the sim's launch,
+105 cm (median, 9 throws, seed 83) off the hand on the release frame; it now leaves from the hand too (26 cm), but is
+pulled onto its flight at 33 cm a frame (median) - the passer is on the keyed throw started at the event, not a capture
+timed to it, so his hand is not where the flight starts (still wrong; unverified on film). Shovels: none thrown by the
+CPU in any set (the sim keeps its shovel for user throws and shovel routes) - unverified.
+
+### B. Breakups and interceptions from the sim's third round
+
+Fourteen games each, the same forced-pass sets as pass 5 (seeds 7..151, 5-min quarters, sixteen pass calls; 777 throws a
+set), before = this build with `-TagFc5Off`. `Tools/Realism/ball_plays.py` (now also printing the lane, the swat heights and
+the named man):
+
+| | before (`-TagFc5Off`) | after |
+|---|---|---|
+| breakups with no timed capture | 8 of 36 | 7 of 36 |
+| interceptions with no timed capture | 1 of 15 | 1 of 15 |
+| breakups + interceptions with none | 9 of 51 (1.8 in 10) | 8 of 51 (1.6 in 10) |
+| bats with none | 0 of 5 | 0 of 5 |
+| catches with none | 16 of 590 | 16 of 590 |
+| breakup key error mean / p95 | 68 / 204 ms | 59 / 226 ms |
+
+The target (11 of 54 or better) is met by both: most of the gain from pass 5's 18 of 54 is the sim's third round itself
+(engaged linemen's hands on the ball forecast with the bats, fewer at-the-ball revisions) - the before set already has it.
+What the director adds on top, all firing in the after set: a second defender whose path comes within 1 yd of the flight
+goes up for it from 0.6 s out (22 a set; at-the-ball breakups are often the next man, not the contesting one); a lineman's
+hand on it in his play or while engaged (`fcBatKind` 2 / `fcBatEngaged`) plays a hands-up capture out of his rush or block,
+feet down (9), only a free man's pop-up bat leaves the ground (1); rush moves and two-man rush wins no longer start over
+a lineman's play on the ball (`AAthlete::InBallPlay`: an interception at the line met the ball on a rush-win capture); the
+contesting man lets go of his swat when, in the last 0.2 s, he is more than 1.5 yd off the ball's point even closing at
+8 yd/s (35 a set: 33 of them made no play, 2 then made the breakup on locomotion - the let-go's cost); the sim's named
+breakup man (`fcDefBy` with `fcDefPlay` 3 / 4 on a forecast now a catch) goes up from 0.9 s out (7 a set - the sim names
+him as the forecast's own breakup / interception man in nearly every case, which the forecast play already starts).
+The 8 left: 2 let go short (above), 6 settled at the ball by a man nobody forecast (a revision at fc -0.02 s, an engaged
+lineman's deflection not forecast, a linebacker undercutting, one tip 0.8 s early).
+Interceptions still met on a swat capture: 4 of 15 (the contesting man's swat, the sim then rolling the pick).
+
+### C. Swats chosen by the ball's height
+
+`PlayBallDefense` takes the ball's height where it is played (`fcZ`, or the flight's height at the contest / second man's
+moment) and picks the capture whose reaching hand at its contact frame is nearest it; when the nearest is not yet
+startable (its run-in longer than the time left) it waits, taking the nearest that fits from 0.35 s out. Two things kept
+it from working, both fixed: the swat families dropped every capture with less than 0.3 s after the index's release - all
+the waist and most chest swats (their hand is fastest at the end of the reach) - and the swats' contact frame was found by
+"stretch and up", which put a waist swat's moment on the arm coming up after it, 160 cm up. Now the families keep them
+(their timing is their own contact frame), the contact is searched near the height the name gives, and the families are
+loaded round by height class (a game that ran low on memory stopped loading at 1488-2304 of 2608 captures).
+The reaching hand against the ball's height at the swat's contact (every swat start in the set, `ball defense` lines):
+
+| | before | after |
+|---|---|---|
+| all swats, median / p90 off | 83 / 178 cm (n 266) | 27 / 85 cm (n 281) |
+| balls under 110 cm, median / p90 off | 136 / 198 cm (n 96) | 46 / 102 cm (n 103) |
+
+`-TagFc6Off`: the pass-5 swat pick and families.
+
+### D. The lane
+
+A lineman the ball goes by in its first 0.4 s inside 0.7 yd now gets his hands up out of his rush, feet down (the arms-up
+shuffle in place set or engaged, the arms-up jog / sprint on the move, `PackDLHandsUp`); the leap only inside 0.3 yd and
+for the forecast's free-man bats. After set: leaps on 30 of 777 throws (3.9 %, was 16 % in pass 5's after set - before this
+pass every lane man leapt), hands up on 94. `-TagFc6Off`: every lane man leaps (pass 5).
+
+`-TagPlayCam` (film only): the man the director starts on the ball - a swat, bat, hands up, tip, interception, spike -
+and the ball both in frame, side on to the flight, backed off with their distance apart; logged as "TAG playcam WHAT"
+with its clip and frame (`AMatchDirector::FilmPlay`).
+
+### Filmed versus measured (pass 6)
+
+Filmed (1080p; sheets in `Saved/ArmSweep/pass6/films`):
+- throws: 16 before / 16 after at the throw camera 0.8 (job A, above).
+- swats / contests with man and ball in frame: 8 (game 7 x5, 41, 127, 11). The reaching hand at the ball's height in 7;
+  one is hidden behind the side judge at the sideline. The pass-5 case (a swat far over a low ball) not seen.
+- lane: 3 leaps (each a ball inside 0.3 yd going by the hands), 5 hands up feet down (1 in the lane, 4 the forecast's
+  hand at the line, engaged linemen putting their arms up out of the block).
+- tipped ball's second man: 8 filmed; 3 read as the second man going for and taking the tipped ball, 5 do not - the ball
+  drops away from him or is on the turf while he is still in his capture (the tip forecast's 0.45 s start is late and the
+  ball's path after a tip is short).
+- interceptions from the throw: 8 filmed; 6 meet the ball at the hands (two-man captures, a jump interception, a lineman
+  picking it at the line), 2 do not read (a lineman at the line with the ball going past, a revised pick).
+- spikes: 3 - ball brought down and driven into the turf at his feet 0.33 s in, bouncing up in front.
+Only measured: the swat-height numbers, the let-go, the second contesting man, the named breakup man (7 a set), the bat
+kinds, throwaways and left-side throws. Not done: the one-handed catch side with a ball-in-frame camera (job 6).
