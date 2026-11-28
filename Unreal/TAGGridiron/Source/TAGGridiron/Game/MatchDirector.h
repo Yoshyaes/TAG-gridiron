@@ -494,6 +494,9 @@ private:
 	// the play on the ball from the forecast (arm sweep 3): the pass, the men started on it and the forecast revision each was started for
 	unsigned long long FcSerial = 0;
 	const tag::Ent* FcContest = nullptr; unsigned long long FcContSerial = 0; double FcContestAt = 0.0; // the defender at a contested catch, on his swat from the forecast (arm sweep 4)
+	unsigned long long Fc2Serial = 0; const tag::Ent* Fc2By = nullptr; int32 Fc2Rev = -1; int32 Fc2Fate = 0; // the tipped ball's second man, on a capture from the forecast (arm sweep 5)
+	unsigned long long SpikeSerial = 0; double SpikeT0 = -1.0; FVector SpikeP = FVector::ZeroVector, SpikeV = FVector::ZeroVector; bool bSpikeOut = false; // the clock spike's capture and its ball (arm sweep 5)
+	unsigned long long LaneBatSerial = 0; // the pass whose linemen in its lane have their hands up (arm sweep 5)
 	unsigned long long TossPairSerial = 0; // the play whose toss is one of the pack's two-man tosses (AAthlete::PlayRepToss)
 	/** The walk-up to the formation, staggered (arm sweep 3): each walker's delay behind his sim walk so no two paths cross
 	 *  at once, and the sim's own walk recorded to replay it that much later. Planned in StartPresnap (PlanWalkUp). */

@@ -23,7 +23,7 @@ TOL_ELBOW = 25.0      # deg
 COLS = ["frame", "state", "simt", "ballmode", "pid", "num", "pos", "side", "role", "sstate", "sanim", "ball", "hidden", "down",
         "ahl", "ahr", "afl", "afr", "ael", "aer", "awl", "awr", "acl", "acr", "ajit", "lod", "scrx", "scry", "anim", "dev", "dxf",
         "hrx", "hry", "hrz", "hlx", "hly", "hlz", "wx", "wy", "twl", "twr", "tul", "tur", "hws", "hwc", "sls", "plf", "sanim"]
-KEY = re.compile(r"TAG keytime (\w+) #(\d+) clip (\d+) frame (\d+): (none|in) (-?[\d.]+) s \((.*?), at (-?[\d.]+), key (-?[\d.]+)\)(?: hands (\d+) cm)?(?:, fc (-?[\d.]+) rev (\d+))?")
+KEY = re.compile(r"TAG keytime (\w+) #(\d+) clip (\d+) frame (\d+): (none|in) (-?[\d.]+) s \((.*?), at (-?[\d.]+), key (-?[\d.]+)\)(?: hands (\d+) cm)?(?:, fc (-?[\d.]+) rev (\d+))?(?:, shown (\S+))?")
 OFF_EV = {"throw", "catch", "divecatch", "drop", "contested_inc", "oobcatch", "toss", "pump"}
 
 
@@ -104,7 +104,7 @@ def load(run):
             if m:
                 keys.append(dict(run=D.run.iloc[0], ev=m.group(1), num=int(m.group(2)), clip=int(m.group(3)), frame=int(m.group(4)),
                                  has=m.group(5) == "in", keyin=float(m.group(6)), anim=m.group(7), at=float(m.group(8)), key=float(m.group(9)),
-                                 hands=float(m.group(10)) if m.group(10) else None, fc=float(m.group(11)) if m.group(11) else None, fcrev=int(m.group(12)) if m.group(12) else None))
+                                 hands=float(m.group(10)) if m.group(10) else None, fc=float(m.group(11)) if m.group(11) else None, fcrev=int(m.group(12)) if m.group(12) else None, shown=m.group(13)))
     return D, keys
 
 
@@ -190,6 +190,7 @@ def main():
         evs.append(dict(i=i, run=k["run"], clip=k["clip"], frame=k["frame"], ev=k["ev"], num=k["num"], role=role, anim=k["anim"],
                         capture_share=round(float(on_cap), 2), code_hand_max=round(code_hand, 1), code_elbow_max=round(code_elbow, 1),
                         hand_all_max=round(all_hand, 1), pops=pops, key_in=key_err, score=round(score, 1), hands_cm=k.get("hands"),
+                        shown_is_capture=(None if not k.get("shown") else bool(k["has"]) and k["shown"] in k["anim"]),
                         assets=sorted(set(a for a in w.asset if a))[:4],
                         flag=bool(code_hand > TOL_HAND or code_elbow > TOL_ELBOW)))
     D.loc[D.ev != "", "cat"] = "EV " + D.loc[D.ev != "", "ev"]
@@ -232,7 +233,9 @@ def main():
                                         round(float(ke.abs().max() * 1000), 0) if len(ke) else 0],
                             key_err_signed_ms=round(float(ke.mean() * 1000), 0) if len(ke) else 0,
                             flagged=int(g.flag.sum()), code_hand=stats(g.code_hand_max), code_elbow=stats(g.code_elbow_max), pops=int(g.pops.sum()),
-                            hands_to_ball_cm=stats(g.hands_cm.dropna().astype(float)) if "hands_cm" in g and g.hands_cm.notna().any() else None)
+                            hands_to_ball_cm=stats(g.hands_cm.dropna().astype(float)) if "hands_cm" in g and g.hands_cm.notna().any() else None,
+                            # (arm sweep 5: the timed capture is the clip the body actually shows at the event - the throw's was not)
+                            shown_capture=round(float(g.shown_is_capture.dropna().astype(float).mean()), 3) if "shown_is_capture" in g and g.shown_is_capture.notna().any() else None)
     worst = {}
     if len(E):
         for kind, evset in (("throws", {"throw", "toss", "pump"}), ("catches", {"catch", "divecatch", "int", "pbu", "drop", "contested_inc", "oobcatch"})):
@@ -271,8 +274,9 @@ def main():
         print("%-34s %8.2f %8.3f %8.2f %10.2f" % (cat[:34], 100 * r["twist_wrap"], 100 * r["twist_flip"], 100 * r["head_pop"], r["slide_cm_s"]))
     print()
     for ev, s in sorted(summ.items()):
-        print("%-14s n %4d  capture %.2f  no key capture %.2f  key err |ms| mean/p95/max %s  signed %+.0f  flagged %d  code hand %s  elbow %s  pops %d" % (
-            ev, s["n"], s["capture_share"], s["no_key_capture"], s["key_err_ms"], s["key_err_signed_ms"], s["flagged"], s["code_hand"], s["code_elbow"], s["pops"]))
+        print("%-14s n %4d  capture %.2f  no key capture %.2f  key err |ms| mean/p95/max %s  signed %+.0f  flagged %d  code hand %s  elbow %s  pops %d  shown %s" % (
+            ev, s["n"], s["capture_share"], s["no_key_capture"], s["key_err_ms"], s["key_err_signed_ms"], s["flagged"], s["code_hand"], s["code_elbow"], s["pops"],
+            "-" if s.get("shown_capture") is None else "%.2f" % s["shown_capture"]))
     for kind, w in worst.items():
         print("\nworst", kind)
         for e in w:

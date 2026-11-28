@@ -203,6 +203,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "comboDrive") return t.comboDrive = v, true;
   if (name == "comboPush") return t.comboPush = v, true;
   if (name == "dblArm") return t.dblArm = v, true;
+  if (name == "batReach") return t.batReach = v, true;
   if (name == "comboNear") return t.comboNear = v, true;
   if (name == "comboFill") return t.comboFill = v, true;
   if (name == "comboLate") return t.comboLate = v, true;
@@ -2765,11 +2766,15 @@ void PlaySim::settleFate() {
     b.fcOutBy = first->who;
     b.fcOutT = first->at;
     b.fcOutAt = first->pos;
-    b.fcBattedOut = first->type == "batted";
-    if (first->oc != b.fcFate || first->who != b.fcBy || (first->type == "batted") != b.fcBatted) {
+    // (a lineman's hand on it at the line: his bat, or a deflection / pick in his play on it in the first 0.45 s)
+    const bool lineHand = first->type == "batted" || ((first->oc == 3 || first->oc == 4) && first->who && first->who->isDL && first->at - throwStart < 0.45);
+    b.fcBattedOut = lineHand;
+    if (first->oc != b.fcFate || first->who != b.fcBy || lineHand != b.fcBatted) {
       b.fcFate = first->oc;
       b.fcBy = first->who;
-      b.fcBatted = first->type == "batted";
+      b.fcBatted = lineHand;
+      b.fcBatKind = lineHand ? (first->type == "batted" ? 1 : 2) : 0;
+      b.fcBatEngaged = lineHand && first->who->engaged != nullptr;
       b.fcAt = V2{first->pos.x, first->pos.y};
       b.fcZ = first->pos.z;
       b.fcT = first->at;
@@ -4428,6 +4433,11 @@ double PlaySim::laneBlock(const V2& a, const V2& b, const V2& d) const {
   return L > 18 ? 99 : h * 1.6 - 0.4;
 }
 
+namespace {
+// the overhand release point (yd): toward the target, to the throwing (right) side, height (1.85 m)
+constexpr double kRelFwd = 0.7 / 0.9144, kRelSide = 0.3 / 0.9144, kRelZ = 1.85 / 0.9144;
+}  // namespace
+
 void PlaySim::throwBall(Ent* q, Ent* tgt, bool lob, int style, int shovelAt) {
   Ball& b = ball;
   b.away = false;
@@ -4503,7 +4513,9 @@ void PlaySim::throwBall(Ent* q, Ent* tgt, bool lob, int style, int shovelAt) {
   const double zErr = rng.normal(0, sd * 0.45);
   // where it arrives: the chest; a high pass over the head (his hands only), a low one at the knees; a shovel at the waist
   const double arriveZ = style == 2 ? 2.15 : style == 3 ? 0.7 : shovel ? 1.15 : 1.45;
-  launch(q, aim, T, arriveZ + zErr, shovel ? 1.05 : 2.05, shovel ? 0.5 : 0.0);
+  // (from his hand at the release: 0.7 m toward the target, 0.3 m to his throwing side, 1.85 m up - the capture's release
+  // frame; the flight was launched from his body's middle at 2.05 yd, 72-108 cm from the hand the throw is shown in)
+  launch(q, aim, T, arriveZ + zErr, shovel ? 1.05 : kRelZ, shovel ? 0.5 : kRelFwd, shovel ? 0.0 : kRelSide);
   b.target = tgt;
   b.targetSpot = aim;
   b.lob = lob;
@@ -4536,7 +4548,7 @@ void PlaySim::throwAway(Ent* q) {
     D = 38;
   }
   const double T = (std::min)(solveT(D, throwSpeed(q), 0.15), 3.4);
-  launch(q, aim, T, 2.5);
+  launch(q, aim, T, 2.5, kRelZ, kRelFwd, kRelSide);
   ball.target = nullptr;
   ball.away = true;
   ball.targetSpot = aim;
@@ -4569,11 +4581,15 @@ double PlaySim::solveT(double D, double v0, double touch) const {
 }
 
 /** Launch with drag+wind compensation via shooting method. */
-void PlaySim::launch(Ent* q, const V2& aim, double T, double zTarget, double z0, double fwd) {
+void PlaySim::launch(Ent* q, const V2& aim, double T, double zTarget, double z0, double fwd, double side) {
   // (z0 default: release height ~ 6'2")
   const V2 to = sub(aim, q->pos);
   const double tl = len(to);
-  const V2 from = tl > 0.01 && fwd > 0 ? add(q->pos, scale(to, (std::min)(fwd, tl * 0.5) / tl)) : q->pos;
+  V2 from = tl > 0.01 && fwd > 0 ? add(q->pos, scale(to, (std::min)(fwd, tl * 0.5) / tl)) : q->pos;
+  // (the hand to the thrower's right of his line to the aim: the offense frame's +y is his left facing +x)
+  if (tl > 0.01 && side != 0) from = add(from, V2{to.y / tl * side, -to.x / tl * side});
+  ball.relAt = from;
+  ball.relZ = z0;
   V2 tgt = aim;
   V3 vel{0, 0, 0};
   for (int it = 0; it < 3; it++) {
@@ -6689,6 +6705,8 @@ void PlaySim::reviseFate(int fate, Ent* who, const std::string& why, Ent* cont) 
   b.fcBy = who;
   b.fcContBy = cont;
   b.fcBatted = false;
+  b.fcBatKind = 0;
+  b.fcBatEngaged = false;
   b.fcRev++;
   b.fcWhy = why;
   double dt = 0;
@@ -6719,9 +6737,14 @@ void PlaySim::forecastFate() {
   const double h = 1.0 / 60.0;
   const V2 bp = ballLanding();
   b.fcBatted = false;
+  b.fcBatKind = 0;
+  b.fcBatEngaged = false;
   b.fcContBy = nullptr;
   b.fc2Fate = 0;
   b.fc2By = nullptr;
+  b.fcDefBy = nullptr;
+  b.fcDefPlay = 0;
+  b.fcDefT = -1;
   // the flight from the release, and when it passes nearest the receiver
   std::vector<V3> path, pathV;
   {
@@ -6734,6 +6757,47 @@ void PlaySim::forecastFate() {
     }
   }
   auto snapshot = [&] {
+    // the named breakup candidate: the man of a forecast breakup / interception; else the defender at the catch point
+    // whose breakup did not come off; else the one forecast nearest the catch point (within 3 yd), with what his play on
+    // it comes to if he gets there (his own draws, resolveAir's odds for a defender at the ball)
+    if ((b.fcFate == 3 || b.fcFate == 4) && b.fcBy && b.fcBy->side == Side::Def) {
+      b.fcDefBy = b.fcBy;
+      b.fcDefPlay = b.fcFate;
+      b.fcDefT = b.fcT;
+      b.fcDefAt = b.fcAt;
+    } else if (b.fcContBy) {
+      b.fcDefBy = b.fcContBy;
+      b.fcDefPlay = 0;
+      b.fcDefT = b.fcT;
+      b.fcDefAt = fateRunTo(b.fcContBy, bp, (std::max)(0.0, b.fcT - t), 0.6);
+    } else {
+      const double sa = (std::max)(0.0, b.fcT - t);
+      Ent* best = nullptr;
+      double bd = 1e9;
+      V2 bAt{0, 0};
+      for (Ent* o : def) {
+        if (o->state == EntState::Down) continue;
+        const V2 op = fateRunTo(o, bp, sa, 0.6);
+        const double od = dist(op, b.fcAt);
+        if (od < bd) bd = od, best = o, bAt = op;
+      }
+      if (best) {
+        b.fcDefBy = best;
+        b.fcDefT = b.fcT;
+        b.fcDefAt = bAt;
+        const V2 rp = fateRunTo(e, bp, sa, 0.9);
+        const double edge = clamp(dist(rp, b.fcAt) - bd, -2, 1.5);
+        const bool sees = eyesOnBall(best);
+        const double pPlay = sigmoid((best->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - bd * 0.8 - (b.fcZ > 2.5 ? 0.8 : 0) + best->fx.pbu - e->fx.winBall) * (sees ? 1.0 : tune().swipeK);
+        if (bd < 3.0 && laneU(best, 9) < pPlay) {  // (a man more than 3 yd off is named but makes no play)
+          const double pInt = sigmoid((best->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (b.fcAt.x - los > 18 ? 1.0 : 0) + tune().intBias + best->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
+          b.fcDefPlay = sees && bd < 0.95 && laneU(best, 10) < pInt ? 4 : 3;
+        }
+      }
+    }
+    b.fcBatKind0 = b.fcBatKind;
+    b.fcBatEngaged0 = b.fcBatEngaged;
+    b.fcDefBy0 = b.fcDefBy;
     b.fcFate0 = b.fcFate;
     b.fcBy0 = b.fcBy;
     b.fcAt0 = b.fcAt;
@@ -6747,36 +6811,84 @@ void PlaySim::forecastFate() {
     b.fc2Z0 = b.fc2Z;
     b.fc2T0 = b.fc2T;
   };
-  // batted at the line (resolveAir's test, tick by tick over the first 0.35 s: the first lineman whose hands the ball
-  // passes within 0.8 yd of, one swipe each, his own draw - laneU)
+  // the line (resolveAir's tests, tick by tick over the first 0.4 s, a lineman where he will be - engaged ones too):
+  // his swipe at it within batReach in the first 0.35 s (a bat: kind 1), else his play on it within his reach at its
+  // nearest to him (a deflection, rarely a pick: kind 2); one go a man, his own draws (laneU)
   {
     std::vector<const Ent*> swiped;
+    std::vector<std::pair<const Ent*, double>> lastD;
+    auto lastOf = [&](const Ent* o) -> double* {
+      for (auto& ld : lastD)
+        if (ld.first == o) return &ld.second;
+      return nullptr;
+    };
+    auto handsAt = [](double hm, double flat, double z) {
+      const double sh = 0.82 * hm;
+      if (z < 0.12 || z > hm + 0.75) return false;
+      if (z < 0.5 * hm) return flat <= 0.8;
+      return jsHypot(flat, (std::max)(0.0, std::fabs(z - sh) - (z > sh ? 0.3 : 0.0))) <= 0.95;
+    };
     for (size_t i = 1; i < path.size(); i++) {
       const double s = i * h;
-      if (b.t + s >= 0.35) break;
+      if (b.t + s >= 0.4) break;
       if ((pathV[i].z > 0 && b.t + s < 0.25) || path[i].z > 3.3) continue;
-      Ent* early = nullptr;
+      // the linemen the ball is within reach of now, nearest first
+      std::vector<std::pair<double, Ent*>> near;
       for (Ent* o : def) {
         if (!o->isDL || o->state == EntState::Down || contains(swiped, static_cast<const Ent*>(o))) continue;
-        if (!o->free() && !(o->engaged && b.t + s < 0.4)) continue;
+        if (!o->free() && !o->engaged) continue;
         const double oh = o->p->heightIn / 36;
         const double reach = oh * 0.5 + 0.55 + (o->r().ballSkills > 60 ? 0.1 : 0);
         const double dd = jsHypot(o->pos.x + o->vel.x * s - path[i].x, o->pos.y + o->vel.y * s - path[i].y);
-        if (dd < reach && dd < 0.8 && path[i].z < oh + 0.9 && path[i].z > 0.2) {
-          early = o;
+        if (dd < reach && path[i].z < oh + 0.9 && path[i].z > 0.2) near.push_back(std::make_pair(dd, o));
+      }
+      if (near.empty()) continue;
+      Ent* early = nullptr;
+      for (const auto& nd : near)
+        if (nd.first < tune().batReach) {
+          early = nd.second;
           break;
         }
-      }
-      if (!early) continue;
-      swiped.push_back(early);
-      if (laneU(early, 2) < 0.07 + (std::max)(0.0, early->p->heightIn - 76) * 0.02) {
-        b.fcFate = 3;
-        b.fcBy = early;
+      auto setLine = [&](int fate, Ent* o, int kind) {
+        b.fcFate = fate;
+        b.fcBy = o;
         b.fcBatted = true;
+        b.fcBatKind = kind;
+        b.fcBatEngaged = o->engaged != nullptr;
+        b.fcContBy = o;
         b.fcAt = V2{path[i].x, path[i].y};
         b.fcZ = path[i].z;
         b.fcT = t + s;
-        forecastTip(31, early, path[i], V3{-3 + 6 * laneU(early, 3), -3 + 6 * laneU(early, 4), 2}, t + s);
+      };
+      if (early && b.t + s < 0.35) {
+        swiped.push_back(early);
+        if (laneU(early, 2) < 0.07 + (std::max)(0.0, early->p->heightIn - 76) * 0.02) {
+          setLine(3, early, 1);
+          forecastTip(31, early, path[i], V3{-3 + 6 * laneU(early, 3), -3 + 6 * laneU(early, 4), 2}, t + s);
+          snapshot();
+          return;
+        }
+        continue;
+      }
+      std::stable_sort(near.begin(), near.end(), [](const std::pair<double, Ent*>& x, const std::pair<double, Ent*>& y) { return x.first < y.first; });
+      for (const auto& nd : near) {
+        Ent* o = nd.second;
+        const double dd = nd.first;
+        double* ld = lastOf(o);
+        const bool closest = ld && dd >= *ld - 0.005;
+        if (ld) *ld = dd;
+        else lastD.push_back(std::make_pair(o, dd));
+        if (dd > 0.35 && !closest) continue;  // (his go comes at the ball's nearest to him)
+        swiped.push_back(o);
+        const V2 rp = fateRunTo(e, bp, s, 0.9);
+        const double edge = clamp(jsHypot(rp.x - path[i].x, rp.y - path[i].y) - dd, -2, 1.5);
+        const bool sees = eyesOnBall(o);
+        const double pPlay = sigmoid((o->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - dd * 0.8 - (path[i].z > 2.5 ? 0.8 : 0) + o->fx.pbu - e->fx.winBall) * (sees ? 1.0 : tune().swipeK);
+        if (!(laneU(o, 9) < pPlay)) continue;
+        const double pInt = sigmoid((o->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (path[i].x - los > 18 ? 1.0 : 0) + tune().intBias + o->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
+        const bool pick = sees && handsAt(o->p->heightIn / 36, dd, path[i].z) && laneU(o, 10) < pInt;
+        setLine(pick ? 4 : 3, o, 2);
+        if (!pick) forecastTip(3, o, path[i], V3{pathV[i].x * 0.2 - 2 + 4 * laneU(o, 11), pathV[i].y * 0.2 - 2 + 4 * laneU(o, 12), 2}, t + s);
         snapshot();
         return;
       }
@@ -7286,7 +7398,7 @@ void PlaySim::resolveAir() {
   // batted at the line
   const Cand* early = nullptr;
   for (const Cand& c : cands)
-    if (c.e->side == Side::Def && c.e->isDL && !reached_.count(c.e) && c.d < 0.8) {
+    if (c.e->side == Side::Def && c.e->isDL && !reached_.count(c.e) && c.d < tune().batReach) {
       early = &c;
       break;
     }
@@ -8106,6 +8218,10 @@ void PlaySim::endPlay(const std::string& reason) {
     }
   }
   r.fcBatted0 = ball.fcBatted0;
+  r.fcBatEngaged0 = ball.fcBatEngaged0;
+  r.fcDefBy0 = ball.fcDefBy0 ? ball.fcDefBy0->p : nullptr;
+  r.fcDefPlay0 = ball.fcDefPlay;
+  r.fcOutByP = ball.fcOutBy ? ball.fcOutBy->p : nullptr;
   r.fcBattedOut = ball.fcBattedOut;
   r.fcContBy0 = ball.fcContBy0 ? ball.fcContBy0->p : nullptr;
   r.fcContOut = ball.fcContOut ? ball.fcContOut->p : nullptr;

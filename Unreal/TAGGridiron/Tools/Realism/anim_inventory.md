@@ -1,6 +1,6 @@
 # Animation inventory: action state -> captures, selection, procedural layers, measured
 
-The arm sweep's map of what plays on screen (passes 1-4, 27-28 Nov). Measured with `Tools/Realism/arm_audit.py` over
+The arm sweep's map of what plays on screen (passes 1-5, 27-28 Nov). Measured with `Tools/Realism/arm_audit.py` over
 `-TagHlFull` telemetry of four games, seeds 7 / 11 / 29 / 41 (5-minute quarters; `armset.ps1` pattern: `-TagWeatherSeed=N
 -TagPackSeed=N -TagWeather=0 -TagHome/-TagAway -TagQuarterLen=300 -TagHighlights -TagHlFull -TagHlNoFrames`). Run
 `python arm_audit.py OUT.json RUN_DIR...`; the tables print by sim category, by playing capture family, and per event
@@ -48,7 +48,7 @@ sequences 320 MB** - pulled in by every hero MM database's hard reference to the
 | Pre-snap motion / shifts / huddle break | none wired (pack has `DLShift_3pt_*`, `*break_huddle*`) | excluded from stance families (`StanceNone`) because those loop as idles and these travel | motion matching walk | AvoidOthers 66 cm / 0.8 s; pass 3: walk-up plan (D `PlanWalkUp`, applied in `SyncPlay`): each walker, line first, gets a wait (<= 1.5 s, inside the walk's own time) and a lane (his path bowed <= 90 cm / a sixth of its length to one side, nothing at the ends) chosen so no two paths are inside 1.1 m at once; render only, sim spots at the snap unchanged | see the pass-3 table |
 | QB drop (UC / gun / pistol) | keyed drops, `PackDropsUC/SG` | A Drive QB branch | keyed drop; pistol uses the gun drop | none since pass 1 (QB_/InPocket/Scramble clips count as ball clips: A `bCarryClipIs`) | QB code hand 0.0 cm (was 11.7) |
 | Pocket | `QBPocket` loop, `MG_QB_InPocket_Walk/Jog D1-D8`, scramble/run | A Drive pocket branch by speed and direction | MM | none (as above) | |
-| Throws (set / quick / deep / roll R / roll L / touch / sidearm / fade) | `PackThrows*` (pass 2: 48/21/12/10/6), keyed `A_TAG_QB_Throw*` | windup at `pendingThrow` D:6380 -> `PlayThrowTimed` A:4118; re-pick in the windup; `AlignKey` A:2781 steers the rate 0.7-1.4 so the release lands on the sim's | keyed throw from 7 frames before release | none (IK off from the capture's first frame) | code hand 0.2 / elbow 0.4 deg (was 23 / 40); hand peak 56 ms before the ball leaves on every throw (definition) |
+| Throws (set / quick / deep / roll R / roll L / touch / sidearm / fade) | `PackThrows*`, keyed `A_TAG_QB_Throw*` | windup at `pendingThrow` -> `PlayThrowTimed`; released on the capture's own measured release (`ThrowReleaseMeasure`: throwing hand's fastest frame, used where the index mark is within 0.15 s of it); `AlignKey` 0.7-1.4. Pass 5: the capture is now actually played - before, the keyed `A_TAG_QB_Throw` was on screen for every pass (Drive started it on the sim's "throw" and the timed capture was never handed to the body) | keyed throw from 7 frames before release (`-TagOldThrow`: the pass-4 display) | none | see the pass-5 table |
 | Throw-away | the set throw, timed (pass 1) | D:6380 `bWindAway` | | none | |
 | Shovel | `PackShovelSet/Move` | `PlayShovelTimed` A:4183 | quick throw | none | |
 | Pump fake | `PackPumpFakes` | `PlayPumpFake` A:4199 | | none | |
@@ -200,3 +200,81 @@ back's belly under the quarterback's hand through the exchange.
 What the sim would need to expose for the rest: the breakup roll of a contested catch at the release (it is rolled at the
 ball; `fcCont` says a defender is there but not which or whether), a batted-ball roll at the release (rolled when the
 ball passes a lineman inside 0.35 s), and tips (a breakup whose ball another man then catches).
+
+## Pass 5 (the throw on screen, defenders from the forecast's second round, clock spike)
+
+### A. The throw release
+
+Measured per throw at the release frame and the frames around it (`-TagHlFull` "TAG throwdiag" lines from the director,
+`Tools/Realism/throw_release.py RUN_DIR [--rows]`; the capture's own release measured like the catch contacts,
+`ThrowReleaseMeasure`, logged as "TAG throw clip"). The filmed pair, seed 11, 150 s quarters, 15 throws each (before =
+`-TagOldThrow` on the same build):
+
+| | before (keyed throw on screen) | after |
+|---|---|---|
+| clip the body shows while throwing | `A_TAG_QB_Throw` on 200 of 210 throw frames | the timed pack capture on every throw (15 / 15 throws, 14 / 14 catches, the key events' shown clip) |
+| hand to ball as shown, last held frame / release / +1 / +2 (median cm) | 52 / 31 / 81 / 137 | 14 / 20 / 92 / 176 |
+| ball above the hand, same frames (median cm) | 20 / 25 / 45 / 55 | -6 / 7 / 28 / 36 |
+| sim launch point to the shown hand at the release (median cm) | 108 (61 cm above the hand) | 72 (4 cm below it) |
+| capture clock past its key at the release (median) | 0.011 s | 0.016 s |
+
+The cause: the passer's capture was never on screen. The sim turns the passer to "throw" as the windup starts; Drive
+started the keyed `A_TAG_QB_Throw` on that change; the director's `PlayThrowTimed` set the timed pack throw as the one-shot
+the same frame, and from then on Drive's throw branch only advanced that one-shot's clock and returned - nothing ever played
+it. Every pass showed the same keyed throw, its hand ~1.7 m up at the sim's release, while the sim's ball left from the
+body centre 2.05 yd up (`PlaySim::launch`, `z0` 2.05, `fwd` 0). The timing studies of passes 1-4 measured the one-shot's
+clock, not the body. (Catches were checked the same way: their timed capture is the shown clip at the event.)
+
+Fixed: the throw branch plays the one-shot (`PlayClip(OneShot, rate, its clock)`), released on the capture's measured
+release (its hand's fastest frame, where within 0.15 s of the index mark); the ball's gap from the hand to the sim's flight
+closes over half the flight (0.15-0.5 s, eased) instead of 0.15 s. `-TagOldThrow` shows the pass-4 throw for A/B.
+What the sim would need for the flight itself to start at the hand: `launch` from the release point - ~0.7 m ahead of the
+body centre toward the target, ~0.3 m to the throwing side, ~1.8-1.9 m up (the measured hand-to-launch offset) - rather
+than from `q->pos` at 2.05 yd; the render blend then has nothing left to close.
+
+Tried and taken out: drawing the held ball one frame of hand motion ahead (the hand read is not a frame late for the
+held ball: the held gap went 28 -> 42 cm); keying the release a frame earlier or later (`-TagThrowKeyShift=`; no change
+while the keyed throw was what showed).
+
+### B. Defenders from the forecast's second round
+
+Fourteen games each (seeds 7..151, 5-min quarters, the CPU offenses forced onto sixteen pass calls to raise the sample:
+700 throws a set), before = the same build with `-TagFc5Off` (the pass-4 use of the forecast). Counted from the run logs
+(`Tools/Realism/ball_plays.py`: an event is "timed" when the man is on a capture with a known moment on the ball):
+
+| | before | after |
+|---|---|---|
+| breakups with no timed capture | 15 of 33 (45 %) | 14 of 33 (42 %) |
+| interceptions with no timed capture | 3 of 21 (14 %) | 4 of 21 (19 %) |
+| breakups + interceptions with none | 18 of 54 (3.3 in 10) | 18 of 54 (3.3 in 10) |
+| bats with no timed capture | 3 of 13 | 3 of 13 |
+| catches with none | 15 of 594 | 13 of 594 |
+
+Not met (target 2 in 10). What the new code does (all fire, none moved the number): the forecast's bat (`fcBatted`) plays
+the pack's two DL leaps keyed on the bat (13 a set); the named contesting man (`fcContBy`) goes up for the ball from
+0.9 s out (134 a set, 8 of them then made the breakup); the tipped ball's second man (`fc2Fate` 1 / 4) goes into a catch
+or an interception catch from 0.45 s out, let go if overturned (18 / 1); a one-man interception from 0.9 s out; swats
+and interception catches only from captures whose run-in fits the time left (a short one is asked for again next frame);
+defensive linemen the ball goes by inside 0.7 yd in its first 0.4 s get a leap (109 a set, 16 % of throws).
+The 18 left in the after set: 11 breakups / interceptions the forecast had as another outcome or another man until the
+ball got there ("at the ball" revisions), 5 deflections off engaged linemen on their block captures (the sim's defender
+loop lets an engaged lineman play a ball at the line inside 0.4 s; they are not forecast as bats, and the lane leap at
+0.7 yd did not catch them - the sim's reach for a lineman is height / 2 + 0.55 yd), 2 tipped / late balls. What the sim
+would need: the engaged lineman's deflection forecast with the bats; the at-the-ball breakup roll made at the release
+(or a candidate named for every forecast, not only contested catches).
+
+### C. Clock spike
+
+`QB_Set_Spike_Quick_v01` from the snap on a spike play (`AAthlete::PlaySpike`), the ball out of his hand 0.33 s in and
+driven into the turf, bouncing until the umpire takes it (director, render only). Checked in a forced-spike game: the
+ball leaves the hand at 74 cm, hits the turf in 3 frames and bounces to 1 m (telemetry `bwz`); not filmed close.
+The two contested swats that were 0.13 / 0.25 s early: the swat pick now takes only a capture whose run-in fits.
+
+### Filmed versus measured (pass 5)
+
+Filmed at 1080p, close shots at 0.8: 15 throws before and 15 after (seed 11; quick, set, deep and on-the-run captures - no
+lob was thrown by the CPU), 20 one-handed / reaching catches (8 in the sheet), 1 breakup swat, 6 contested catches with
+the contesting man's swat (3 with him in frame). Sheets in `Saved/ArmSweep/pass5/films`. One-handers: on the three with
+the ball side visible the reaching hand is on the ball's side. Swats: one contest swat goes up high over a waist-high ball
+(the swat pick does not use the ball's height); two meet the ball across the receiver. Only measured: the bats, the tipped
+ball's second man, the interception starts, the lane leaps, the spike.

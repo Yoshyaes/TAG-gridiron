@@ -215,6 +215,8 @@ void FAthleteAssets::Load()
 				RefSet(RefJogs, TEXT("Jog"));
 				RefSet(RefRuns, TEXT("Run"));
 				RefSet(RefSprints, TEXT("Sprint"));
+				// (and the clock spike, arm sweep 5)
+				QBSpike.Reset(LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("%s/Pack/Celebrations/A_TAG_Pack_QB_Set_Spike_Quick_v01__P01.A_TAG_Pack_QB_Set_Spike_Quick_v01__P01"), *AnimRoot), nullptr, LOAD_NoWarn | LOAD_Quiet));
 				}
 				auto QbRun = [&](const TCHAR* N, TStrongObjectPtr<UAnimSequence>& Out, float& Speed)
 				{
@@ -1222,6 +1224,7 @@ void FAthleteAssets::SelectPack(int32 Seed)
 				TEXT("release"), 6, 0.4f, 0.f, PackKickCatchRun);
 			PackTimed(TEXT("Catching"), {TEXT("Swat_Strafe")}, {}, SwatNone, 10, Seed + 121, TEXT("release"), 4, 0.3f, 0.f, PackSwatStrafe);
 			PackTimed(TEXT("Catching"), {TEXT("Swat_Backpedal"), TEXT("Swat_Stand")}, {}, SwatNone, 8, Seed + 122, TEXT("release"), 4, 0.3f, 0.f, PackSwatBack);
+			PackTimed(TEXT(""), {TEXT("DL_facing_D5_standing_leap")}, {}, {}, 4, Seed + 139, TEXT("release"), 4, 0.3f, 0.f, PackDLBat);
 			PackTimed(TEXT("Catching"), {TEXT("_INT"), TEXT("Interception"), TEXT("INT_")}, {},
 				{TEXT("2man"), TEXT("MPCI"), TEXT("Dive"), TEXT("Diving"), TEXT("Fall"), TEXT("Ground"), TEXT("Def_"), TEXT("Swat"), TEXT("Drop"), TEXT("2014_")}, 10, Seed + 123,
 				TEXT("release"), 4, 0.3f, 0.f, PackIntCatch);
@@ -1579,6 +1582,63 @@ static float SwatContactT(const UAnimSequence* Seq)
 	return Out;
 }
 
+/**
+ * A throw capture's own release (arm sweep 5): the throwing hand's fastest frame (off the pelvis), the frame the hand is
+ * furthest forward of the pelvis, and the frame the capture's own ball joint (RightFootball, where Madden's ball rides) is
+ * first 15 cm off the hand (-1 when the joint stays on it). Kept per clip.
+ */
+struct FThrowMeasure { float Peak = -1.f, Fwd = -1.f, BallOff = -1.f; };
+static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
+{
+	static TMap<const UAnimSequence*, FThrowMeasure> Seen;
+	if (const FThrowMeasure* Hit = Seen.Find(Seq)) return *Hit;
+	FThrowMeasure Out;
+	const USkeleton* Sk = Seq ? Seq->GetSkeleton() : nullptr;
+	if (Sk)
+	{
+		const FReferenceSkeleton& R = Sk->GetReferenceSkeleton();
+		const int32 HR = R.FindBoneIndex(TEXT("hand_r")), Pv = R.FindBoneIndex(TEXT("pelvis")), Fb = R.FindBoneIndex(TEXT("RightFootball"));
+		if (HR != INDEX_NONE && Pv != INDEX_NONE)
+		{
+			auto CS = [&](int32 B, double T)
+			{
+				FTransform X = FTransform::Identity;
+				const FAnimExtractContext Ctx(T, false);
+				for (int32 i = B; i != INDEX_NONE; i = R.GetParentIndex(i))
+				{
+					FTransform Lx;
+					Seq->GetBoneTransform(Lx, FSkeletonPoseBoneIndex(i), Ctx, false);
+					X = X * Lx;
+				}
+				return X;
+			};
+			const double Len = Seq->GetPlayLength(), Dt = 1.0 / 30.0;
+			float BestV = -1.f, BestF = -1e9f;
+			FVector Prev = FVector::ZeroVector;
+			bool bPrev = false;
+			for (double T = 0.0; T <= Len - Dt + 1e-4; T += Dt)
+			{
+				const FTransform PvX = CS(Pv, T);
+				const FVector H = CS(HR, T).GetLocation() - PvX.GetLocation();
+				if (bPrev)
+				{
+					const float V = static_cast<float>(FVector::Dist(H, Prev)) / static_cast<float>(Dt);
+					if (V > BestV) { BestV = V; Out.Peak = static_cast<float>(T); }
+				}
+				// (forward is -Y in the pack rig's component frame: a two-hand catch in front measured (x, -27))
+				const float F = static_cast<float>(-H.Y);
+				if (F > BestF) { BestF = F; Out.Fwd = static_cast<float>(T); }
+				if (Fb != INDEX_NONE && Out.BallOff < 0.f && T > 0.1 &&
+					FVector::Dist(CS(Fb, T).GetLocation(), CS(HR, T).GetLocation()) > 15.f) Out.BallOff = static_cast<float>(T);
+				Prev = H;
+				bPrev = true;
+			}
+		}
+	}
+	Seen.Add(Seq, Out);
+	return Out;
+}
+
 void FAthleteAssets::FillPackLoaded()
 {
 	// whatever has landed goes into its family now (the game draws on it from this frame); the rest waits
@@ -1631,7 +1691,7 @@ void FAthleteAssets::FillPackLoaded()
 					T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? -1.f : C.Name.Contains(TEXT("Ankles")) ? 30.f : C.Name.Contains(TEXT("Knees")) ? 60.f : C.Name.Contains(TEXT("Waist")) ? 100.f : C.Name.Contains(TEXT("Chest")) ? 130.f
 					: C.Name.Contains(TEXT("Helmet")) ? 170.f : C.Name.Contains(TEXT("AboveHead")) || C.Name.Contains(TEXT("Above_Head")) ? 205.f : -1.f);
 			// (a swat's: the reaching hand at full stretch)
-			else if (!AAthlete::ArmSweepOff() && (T.Sink == &PackSwatRun || T.Sink == &PackSwatStrafe || T.Sink == &PackSwatBack))
+			else if (!AAthlete::ArmSweepOff() && (T.Sink == &PackSwatRun || T.Sink == &PackSwatStrafe || T.Sink == &PackSwatBack || T.Sink == &PackDLBat))
 				C.Contact = SwatContactT(Seq);
 			T.Sink->Add(C);
 		}
@@ -4404,11 +4464,31 @@ void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn)
 	// (ReleaseIn of real time is ReleaseIn x his own rate of the capture's: PlayOneShotFrom; it was taken 1:1 and his release
 	// came up to 7 % of the lead early or late)
 	const float RelRate = ArmSweepOff() ? 1.f : 1.f + StyleJitter * 0.07f;
+	// (-TagThrowKeyShift=<s>: the release keyed that far off the index's release, a look-dev knob for the release study)
+	static const float KeyShift = [] { float V = 0.f; FParse::Value(FCommandLine::Get(), TEXT("TagThrowKeyShift="), V); return V; }();
+	if (!ArmSweepOff())
+	{
+		// (released on the capture's own measured release - its throwing hand's fastest frame - where the index's mark is
+		// off it by no more than 0.15 s: a set throw's mark was 0.1 s before its hand came through)
+		const FThrowMeasure M = ThrowReleaseMeasure(Cast<UAnimSequence>(Clip));
+		static const bool bOldThrowKey = FParse::Param(FCommandLine::Get(), TEXT("TagOldThrow"));
+		if (!bOldThrowKey && M.Peak > 0.f && FMath::Abs(M.Peak - ReleaseAt) <= 0.15f) ReleaseAt = M.Peak;
+		ReleaseAt = FMath::Max(0.05f, ReleaseAt + KeyShift);
+	}
 	PlayOneShotFrom(Clip, FMath::Max(0.f, ReleaseAt - FMath::Max(0.f, ReleaseIn) * RelRate));
 	OneShotKeyT = ReleaseAt;
 	bThrowTimed = true;
 	ThrowTimedClip = Clip;
 	ThrowTimedKind = Kind;
+	{
+		static const bool bThrowDiag = FParse::Param(FCommandLine::Get(), TEXT("TagHlFull"));
+		if (bThrowDiag)
+		{
+			const FThrowMeasure M = ThrowReleaseMeasure(Cast<UAnimSequence>(Clip));
+			UE_LOG(LogTemp, Display, TEXT("TAG throw clip #%d %s: key %.2f, hand fastest %.2f, furthest forward %.2f, ball joint off the hand %.2f (kind %d, from %.2f, rate %.2f)"),
+				Player ? Player->number : -1, *GetNameSafe(Clip), ReleaseAt, M.Peak, M.Fwd, M.BallOff, Kind, OneShotStart, OneShotRate);
+		}
+	}
 	UE_LOG(LogTemp, Verbose, TEXT("TAG throw timed: %s, release in %.2f s (clip from %.2f)"), *GetNameSafe(Clip), ReleaseIn, FMath::Max(0.f, ReleaseAt - ReleaseIn));
 }
 
@@ -4418,7 +4498,23 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn)
 	const TArray<FAthleteAssets::FPackClip>& L = bInt ? A.PackIntCatch : Gait == 0 ? A.PackSwatRun : Gait == 1 ? A.PackSwatStrafe : A.PackSwatBack;
 	if (!L.Num()) return false;
 	static int32 GSeq = 0;
-	const FAthleteAssets::FPackClip& P = L[(GSeq++) % L.Num()];
+	// (arm sweep 5: one whose run-in the warp can stretch to - its moment on the ball at least 0.72x of the time left, the
+	// 0.7x floor - or none yet: started 0.88 s out a swat keyed 0.18 s in reached its hands half a second early and was
+	// over before the ball; the director asks again next frame)
+	const FAthleteAssets::FPackClip* Pp = nullptr;
+	static const bool bFc5OffBd = FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off")); // (the pass-5 A/B: the pass-4 pick)
+	if (!ArmSweepOff() && !bFc5OffBd && CatchIn > 0.f)
+	{
+		for (int32 k = 0; k < L.Num() && !Pp; ++k)
+		{
+			const FAthleteAssets::FPackClip& C = L[(GSeq + k) % L.Num()];
+			if (C.Contact >= 0.72f * CatchIn) Pp = &C;
+		}
+		if (!Pp) return false;
+		++GSeq;
+	}
+	else Pp = &L[(GSeq++) % L.Num()];
+	const FAthleteAssets::FPackClip& P = *Pp;
 	// (arm sweep 3: from its measured moment on the ball, SwatContactT / CatchContactT, where it has one)
 	if (!ArmSweepOff() && P.Contact >= 0.f) PlayAtKey(*this, P, 4, CatchIn, 1.f + StyleJitter * 0.07f);
 	else
@@ -4432,6 +4528,36 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn)
 	if (!ArmSweepOff()) bOneShotDrop = true;
 	bOneShotCatch = bInt;
 	UE_LOG(LogTemp, Display, TEXT("TAG ball defense #%d: %s"), Player ? Player->number : -1, *GetNameSafe(P.Anim));
+	return true;
+}
+
+bool AAthlete::PlaySpike()
+{
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	if (ArmSweepOff() || !A.QBSpike.IsValid() || bFalling || bRagdoll) return false;
+	PlayOneShotFrom(A.QBSpike.Get(), 0.f);
+	OneShotRate = 1.f;
+	OneShotKeyT = FAthleteAssets::SpikeRelease;
+	bOneShotPA = true; // (held whatever the follow says: he spikes it where he stands)
+	UE_LOG(LogTemp, Display, TEXT("TAG spike #%d: %s"), Player ? Player->number : -1, *GetNameSafe(A.QBSpike.Get()));
+	return true;
+}
+
+bool AAthlete::PlayBat(float BatIn)
+{
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	if (ArmSweepOff() || bFalling || bRagdoll) return false;
+	static int32 GSeq = 0;
+	const int32 Sq = GSeq++;
+	const FAthleteAssets::FPackClip* P = FAthleteAssets::Pick(A.PackDLBat, Sq);
+	if (!P)
+		for (int32 k = 0; k < A.PackSwatRun.Num() && !P; ++k)
+			if (A.PackSwatRun[(Sq + k) % A.PackSwatRun.Num()].Name.Contains(TEXT("Jump"))) P = &A.PackSwatRun[(Sq + k) % A.PackSwatRun.Num()];
+	if (!P) return false;
+	PlayAtKey(*this, *P, 4, BatIn, 1.f + StyleJitter * 0.07f);
+	bOneShotHand = false;
+	bOneShotDrop = true; // (a play on the ball: kept through the rush's lag until the ball is there)
+	UE_LOG(LogTemp, Display, TEXT("TAG bat #%d: %s, %.2f s out"), Player ? Player->number : -1, *P->Name, BatIn);
 	return true;
 }
 
@@ -6489,6 +6615,13 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 			OneShotLeft -= DeltaTime;
 			OneShotAge += DeltaTime;
 			OneShotPos += DeltaTime * OneShotRate;
+			// (and shown: arm sweep 5 found the body playing the keyed A_TAG_QB_Throw on every pass - 200 of 210 throw frames
+			// logged. The sim turns the passer to "throw" as the windup starts, Drive started the keyed throw on that change,
+			// the director's PlayThrowTimed then set this capture the same frame, and this branch returned before anything
+			// played it: the timed, warped pack throw was a clock with nothing on screen, and the keyed throw let go of the
+			// ball at its own moment. Played from where its clock is, at its rate, a crossfade out of the keyed frame.)
+			static const bool bOldThrow = FParse::Param(FCommandLine::Get(), TEXT("TagOldThrow")); // (A/B: the pass-4 throw on screen)
+			if (!bOldThrow) PlayClip(OneShot, false, OneShotRate, OneShotPos);
 		}
 		return;
 	}

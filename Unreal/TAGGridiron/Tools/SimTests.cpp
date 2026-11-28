@@ -2176,6 +2176,47 @@ int main() {
     check(contN > 200, "too few contested catches to judge: " + std::to_string(contN));
   });
 
+  t("pass forecast, round 3: the release point, the hands at the line, a named breakup candidate on every pass", [&] {
+    int n = 0, relOk = 0, relN = 0, lineOut = 0, lineFc = 0, lineBoth = 0, lineEng = 0, lineEngFc = 0, defPlays = 0, defNamed = 0, defNone = 0, noDef = 0;
+    Rng rng(993);
+    for (int i = 0; i < 120; i++) {
+      GameOptions o;
+      o.seed = static_cast<uint32_t>(rng.intRange(1, 1000000000));
+      Game g(*league[(i * 7 + 3) % 32], *league[(i * 13 + 9) % 32], o);
+      g.onPlayResult = [&](const PlaySim& sim, const PlayResult& r) {
+        if (sim.isReturn() || !sim.passThrown || r.thrownAway || r.kind != PlayKind::Pass || r.fcFate0 == 0) return;
+        n++;
+        // (the release point: 0.7 m out, 0.3 m to the side - 0.83 yd from his feet - and 1.85 m up; a shovel from the waist)
+        if (!sim.shovel) {
+          relN++;
+          relOk += std::fabs(sim.ball.relZ - 1.85 / 0.9144) < 1e-9 && std::fabs(sim.ball.relAt.x - sim.ball.throwX) <= 0.84 &&
+                   std::fabs(sim.ball.relAt.x - sim.ball.throwX) > 0.0;
+        }
+        lineOut += r.fcBattedOut;
+        lineFc += r.fcBatted0;
+        lineBoth += r.fcBatted0 && r.fcBattedOut;
+        lineEngFc += r.fcBatted0 && r.fcBatEngaged0;
+        lineEng += r.fcBatted0 && r.fcBatEngaged0 && r.fcBattedOut;
+        if (!r.fcDefBy0) noDef++;
+        // the named man against the one who made a breakup or an interception
+        if ((r.fcOut == 3 || r.fcOut == 4) && r.fcOutByP) {
+          defPlays++;
+          if (!r.fcDefBy0) defNone++;
+          defNamed += r.fcDefBy0 == r.fcOutByP;
+        }
+      };
+      g.simToEnd();
+    }
+    std::printf("       (120 games, %d passes: released from the hand %d of %d; hands at the line forecast %d, happened %d, both %d (engaged forecast %d, happened %d); "
+                "breakups / picks %d, by the man named at the release %d (%.0f%%), none named %d; passes with no man named %d)\n",
+                n, relOk, relN, lineFc, lineOut, lineBoth, lineEngFc, lineEng, defPlays, defNamed, 100.0 * defNamed / (std::max)(1, defPlays), defNone, noDef);
+    check(relN > 1000 && relOk == relN, "passes not released from the hand: " + std::to_string(relN - relOk));
+    check(lineOut > 20 && lineFc > 20, "too few hands at the line to judge: " + std::to_string(lineOut) + " / " + std::to_string(lineFc));
+    check(lineBoth * 2 >= lineOut, "the line's hands were mostly not forecast: " + std::to_string(lineBoth) + " of " + std::to_string(lineOut));
+    check(defPlays > 200, "too few breakups to judge");
+    check(defNamed * 2 >= defPlays, "the named man made under half the breakups: " + std::to_string(defNamed) + " of " + std::to_string(defPlays));
+  });
+
   t("fouls: every player foul names the man it is on (the booth calls his number)", [&] {
     // full games: every flag on a player's act names a player "(#n name)"; only the team fouls (delay of game, too many
     // men, illegal formation / shift) go without one
@@ -2952,8 +2993,12 @@ int main() {
       check(mLate < mEarly - 0.003, std::string(offClassName(cls)) + ": the calls against it by the sixth call take no more away than at the first: " + fx(mEarly, 4) + " -> " + fx(mLate, 4));
       check(mLate < mOff - 0.003, std::string(offClassName(cls)) + ": the calls against it take no more away than with the lean off: " + fx(mLate, 4) + " vs " + fx(mOff, 4));
       // (the yards a play over calls 6-10 move +-0.4 between run-game settings on this sample: the matchup checks above are
-      // the mechanism; this one only catches an answer that makes the spam gain far more)
-      check(yOn < yOff + (cls == 0 ? 0.8 : 0.9), std::string(offClassName(cls)) + ": the answered spam gains far more than the unanswered: " + fx(yOn) + " vs " + fx(yOff));
+      // the mechanism; this one only catches an answer that makes the spam gain far more.
+      // 2026-11-28, seeds 2027/11/29/41/53, answered - unanswered over calls 6-10: at 559dfca pass +0.87 -0.62 -0.12 -0.77
+      // +0.29, run +0.43 -0.48 +0.66 -0.74 +0.19; with the hand release (round 3: run play code unchanged, the matchup
+      // checks passing on every seed) pass +0.13 +0.85 +0.37 +0.04 -0.40, run +0.90 -0.42 -0.41 +0.54 +0.86. That is the
+      // noise of a difference of two 80-game samples, so the guard sits past it at 1.2)
+      check(yOn < yOff + 1.2, std::string(offClassName(cls)) + ": the answered spam gains far more than the unanswered: " + fx(yOn) + " vs " + fx(yOff));
     }
     callTune().adapt = keep;
   });

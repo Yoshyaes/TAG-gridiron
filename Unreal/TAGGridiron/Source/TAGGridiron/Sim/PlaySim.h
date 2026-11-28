@@ -307,6 +307,8 @@ struct Tune {
   double comboPush = 0.4;
   // x a blocked man's arm-tackle chance with two blockers on him (both his arms are taken up; 1: as with one)
   double dblArm = 1.0;
+  // a pass batted at the line: a lineman gets his swipe at it from this far (yd, flat) from the ball in its first 0.35 s
+  double batReach = 0.8;
   // backs read their blocks (Research/NextLevel/02 A7): a blocked defender is a danger to the runner on the side of him
   // his blocker is not on (his head is free there: readOpen x the free defender's weight) and hardly at all behind the
   // block (readShut), more when he is winning the rep; a back presses the play's aiming point (readPress x the yards he
@@ -691,6 +693,32 @@ struct Ball {
   V3 fc2OutAt{0, 0, 0};
   Ent* fcContOut = nullptr;
   bool fcBattedOut = false;
+  // round 3:
+  //   relAt / relZ  where the flight starts (field x, y; yd) and how high (yd): the thrower's hand at the release - 0.7 m
+  //                 toward the target, 0.3 m to his throwing side (the right: the sim has no handedness), 1.85 m up -
+  //                 for an overhand pass or a throwaway; a shovel from his waist, half a yard out in front
+  //   fcBatted now also covers a deflection off a lineman at the line in his play on the ball (the ball within his reach
+  //                 - height / 2 + 0.55 yd - in the first 0.4 s, an engaged man too): fcFate 3 (or 4, a pick at the
+  //                 line), fcBy the lineman, fcAt / fcZ / fcT where and when
+  //   fcBatKind     1 a bat (his swipe at the line: the ball pops up), 2 a hand on it in his play on the ball (it is
+  //                 deflected on, or picked); 0 when fcBatted is false
+  //   fcBatEngaged  he is still engaged on his block when he gets his hand to it (a different capture from a free man's)
+  //   fcDefBy       on every forecast: the defender most likely to play the ball at the catch point - the man the
+  //                 first play is when it is a breakup / interception, else the one forecast nearest the catch point
+  //                 at fcT (the nearest, however far: fcDefPlay 0 past 3 yd). fcDefT the sim time he gets there (his nearest to the
+  //                 ball), fcDefAt where he will be then; fcDefPlay what his play on it comes to if he does get there,
+  //                 off his own draws: 3 a breakup, 4 an interception, 0 nothing (it is caught or dropped past him).
+  //                 Set at the release and not revised: a candidate to start early and let go of
+  //   fcBatEngaged0 / fcBatKind0 / fcDefBy0  the release's
+  V2 relAt{0, 0};
+  double relZ = 0;
+  int fcBatKind = 0, fcBatKind0 = 0;
+  bool fcBatEngaged = false, fcBatEngaged0 = false;
+  Ent* fcDefBy = nullptr;
+  Ent* fcDefBy0 = nullptr;
+  double fcDefT = -1;
+  V2 fcDefAt{0, 0};
+  int fcDefPlay = 0;
   double fateU[5] = {0, 0, 0, 0, 0};  // (the roll's draws: first man's play, his pick, the contested breakup, its pick, the catch)
   uint32_t fateKey = 0;               // (a lane defender's draws: off this and his key)
 };
@@ -759,6 +787,10 @@ struct PlayResult {
   bool fcByOk = true;  // (on 3 / 4 and 1 / 2: the man forecast is the man who played it)
   // round 2: the release's bat / contesting defender / tipped-ball forecast against what happened (Ball::fcBatted ..)
   bool fcBatted0 = false, fcBattedOut = false;
+  bool fcBatEngaged0 = false;
+  Player* fcDefBy0 = nullptr;  // (round 3: the named breakup candidate at the release)
+  Player* fcOutByP = nullptr;  // (the man who made the first play on the ball)
+  int fcDefPlay0 = 0;
   Player* fcContBy0 = nullptr;
   Player* fcContOut = nullptr;
   int fc2Fate0 = 0, fc2Out = 0;
@@ -1445,7 +1477,8 @@ class PlaySim {
   double solveT(double D, double v0, double touch) const;
   /** z0 / fwd: the release's height and how far in front of him (an overhand ball leaves at 6'2" over his feet; a
    *  shovel at the waist, out in front - from up there it jumped from the clip's hand to his helmet) */
-  void launch(Ent* qbEnt, const V2& aim, double T, double zTarget, double z0 = 2.05, double fwd = 0.0);
+  /** (side: yd to the thrower's right of his line to the aim, where his hand is; round 3's release point) */
+  void launch(Ent* qbEnt, const V2& aim, double T, double zTarget, double z0 = 2.05, double fwd = 0.0, double side = 0.0);
   double dragK() const;
   V3 simulateFlight(const V3& p0, const V3& v0, double T) const;
   void integrate(V3& p, V3& v, double k, double h) const;

@@ -293,12 +293,14 @@ void SGridironOverlay::StartInputTest()
 	Frames(3);
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Bottom, false); });
 	Do([S] { S->StepT = FPlatformTime::Seconds(); });
-	Until([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && FPlatformTime::Seconds() - S->StepT > 6.0) || FPlatformTime::Seconds() - S->StepT > 20.0; });
+	// (on defense the CPU snaps when its walk-up is done, 5.7-6.6 s after the call: 3.5 s into the pre-snap, not a fixed 6 s that
+	// the snap can beat - 28 Nov, the panel opened and the snap closed it before the check)
+	Until([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && O->Director && O->Director->State == EMatchState::Presnap && FPlatformTime::Seconds() - S->StepT > 3.5) || FPlatformTime::Seconds() - S->StepT > 20.0; });
 	Shot(TEXT("presnap"));
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Left, true); });
 	Frames(3);
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Left, false); });
-	Frames(40);
+	Frames(15);
 	Do([W, Check] { if (auto O = W.Pin()) Check(O->PreRows.Num() > 0, FString::Printf(TEXT("square opens the pre-snap panel (%d rows)"), O->PreRows.Num())); });
 	Shot(TEXT("presnap_panel"));
 	Do([S]

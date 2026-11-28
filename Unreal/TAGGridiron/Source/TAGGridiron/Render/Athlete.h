@@ -233,6 +233,10 @@ public:
 	/** A defender plays the ball in the air: a swat for how he is moving (Gait 0 running at it, 1 strafing, 2 backpedal /
 	 *  set), or (bInt) a one-man interception. */
 	bool PlayBallDefense(int32 Gait, bool bInt, float CatchIn = -1.f);
+	/** A lineman's bat at the line, timed to the ball (PackDLBat; a jumping swat when there is none). Arm sweep 5. */
+	bool PlayBat(float BatIn);
+	/** The clock spike from the snap (FAthleteAssets::QBSpike); false when there is none. Arm sweep 5. */
+	bool PlaySpike();
 	/** A returner fields a kick (the pack's kick catches, on the run or set). */
 	bool PlayKickCatch(bool bRunning, float CatchIn = -1.f);
 	/** A back taking a toss: the pack's pitch catch that fits where it comes from, timed to its arrival. */
@@ -566,6 +570,8 @@ public:
 	/** Seconds from now until the running one-shot reaches its key moment as played (+: still to come, -: past); NAN when
 	 *  no one-shot with a known key moment is playing. Telemetry for the key-moment timing check (TAG keytime). */
 	float OneShotKeyIn() const;
+	float OneShotRateNow() const { return OneShotRate; }
+	const UAnimationAsset* ShownClip() const { return CurrentClip; } // the clip the source body is playing (telemetry)
 	/** Where the running one-shot is in its clip (s), or -1. */
 	float OneShotClipT() const;
 	/** Time-warp the running timed one-shot so its key moment (OneShotKeyT) comes EventIn seconds from now: its rate is
@@ -980,6 +986,9 @@ struct FAthleteAssets
 	TObjectPtr<UAnimationAsset> GetUpRoll, IdleHandsHips, IdleHandsKnees;
 	// batch 3: the last uncovered situations
 	TObjectPtr<UAnimationAsset> StanceUnderCenter, UnderCenterSnap, Pitch, CatchDive, GetUpSlow;
+	/** The clock spike (arm sweep 5): the pack's QB_Set_Spike_Quick_v01, the ball out of his hand 0.33 s in (SpikeRelease). */
+	TStrongObjectPtr<UAnimSequence> QBSpike;
+	static constexpr float SpikeRelease = 0.33f;
 	TObjectPtr<UAnimationAsset> TackledHit; // the carrier's side of a tackle
 	TObjectPtr<UAnimationAsset> InjuredDown; // hurt on the play, chained into the slow get-up
 	// batch 6 (Tools/Anim/clips_more5.py): the quarterback's drops and pocket, the defender's breakdown
@@ -1022,6 +1031,8 @@ struct FAthleteAssets
 	/** A defender playing the ball in the air: the pack's swats on the run, strafing, backpedalling / set, and its
 	 *  one-man interceptions. */
 	TArray<FPackClip> PackSwatRun, PackSwatStrafe, PackSwatBack, PackIntCatch;
+	/** A lineman batting a pass at the line: the pack's DL leaps with a hand or both up (arm sweep 5). */
+	TArray<FPackClip> PackDLBat;
 	/** A returner fielding a kick: the pack's kick catches, set and on the run. */
 	TArray<FPackClip> PackKickCatchStand, PackKickCatchRun;
 	TArray<FPackClip> PackShovelSet, PackShovelMove, PackPumpFakes;
