@@ -393,14 +393,38 @@ void SGridironOverlay::StartUiShots()
 	UntilT([W, S]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();
-		if (O && O->IsPlayCall()) { S->Wait = 0; Axis(P, EKeys::Gamepad_RightY, 0.f); return true; }
+		// (the first scrimmage play call, the screen itself up: its play clock running)
+		if (O && O->IsPlayCall() && O->ModalContent == O->CallRoot) { S->Wait = 0; Axis(P, EKeys::Gamepad_RightY, 0.f); return true; }
 		// a kickoff of ours: the right stick's swing (pulled back, then pushed up; both ways round, the stick may be
-		// inverted in the settings); a return: cross now and then
+		// inverted in the settings); a return: cross now and then. The kick meter reads the player controller and a made-up
+		// pad reaches only Slate, so the swing and the cross go to the controller too (as -TagInputTest presses them: the
+		// shot had sat on the kickoff meter until the wait ran out)
 		const int32 F = ++S->Wait % 120, Sign = (S->Wait / 120) % 2 ? 1 : -1;
-		Axis(P, EKeys::Gamepad_RightY, F < 40 ? -1.f * Sign : F < 48 ? 1.f * Sign : 0.f);
-		if (S->Wait % 45 == 0) { Send(P, EKeys::Gamepad_FaceButton_Bottom, true); Send(P, EKeys::Gamepad_FaceButton_Bottom, false); }
+		const float RY = F < 40 ? -1.f * Sign : F < 48 ? 1.f * Sign : 0.f;
+		Axis(P, EKeys::Gamepad_RightY, RY);
+		APlayerController* KPC = O && O->Director && O->Director->GetWorld() ? O->Director->GetWorld()->GetFirstPlayerController() : nullptr;
+		FViewport* KVP = GEngine && GEngine->GameViewport ? GEngine->GameViewport->Viewport : nullptr;
+		const FInputDeviceId KDv = IPlatformInputDeviceMapper::Get().GetDefaultInputDevice();
+		if (KPC) KPC->InputKey(FInputKeyEventArgs(KVP, KDv, EKeys::Gamepad_RightY, RY, 1.f / 60.f, 1, FPlatformTime::Cycles64()));
+		if (S->Wait % 45 == 0)
+		{
+			Send(P, EKeys::Gamepad_FaceButton_Bottom, true);
+			Send(P, EKeys::Gamepad_FaceButton_Bottom, false);
+			if (KPC) KPC->InputKey(FInputKeyEventArgs(KVP, KDv, EKeys::Gamepad_FaceButton_Bottom, IE_Pressed, 1.f, false, FPlatformTime::Cycles64()));
+		}
+		if (S->Wait % 45 == 2 && KPC) KPC->InputKey(FInputKeyEventArgs(KVP, KDv, EKeys::Gamepad_FaceButton_Bottom, IE_Released, 0.f, false, FPlatformTime::Cycles64()));
 		return false;
 	}, 200);
+	// (the stick and the cross let go on the controller before the screens: CROSS held would pick a play)
+	Do([W]
+	{
+		const TSharedPtr<SGridironOverlay> O = W.Pin();
+		APlayerController* KPC = O && O->Director && O->Director->GetWorld() ? O->Director->GetWorld()->GetFirstPlayerController() : nullptr;
+		FViewport* KVP = GEngine && GEngine->GameViewport ? GEngine->GameViewport->Viewport : nullptr;
+		const FInputDeviceId KDv = IPlatformInputDeviceMapper::Get().GetDefaultInputDevice();
+		if (KPC) KPC->InputKey(FInputKeyEventArgs(KVP, KDv, EKeys::Gamepad_RightY, 0.f, 1.f / 60.f, 1, FPlatformTime::Cycles64()));
+		if (KPC) KPC->InputKey(FInputKeyEventArgs(KVP, KDv, EKeys::Gamepad_FaceButton_Bottom, IE_Released, 0.f, false, FPlatformTime::Cycles64()));
+	});
 	Frames(40);
 	Shot(TEXT("playcall"));
 	// (the screens themselves: a kickoff of ours may still be waiting on the kick meter)

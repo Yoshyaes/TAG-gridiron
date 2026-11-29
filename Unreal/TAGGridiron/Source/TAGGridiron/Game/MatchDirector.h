@@ -35,7 +35,7 @@ class AStaticMeshActor;
 class UAnimSequence;
 
 UENUM()
-enum class EMatchState : uint8 { Menu, Call, Presnap, Live, Post, Kick, Wait, Final, Paused, Replay };
+enum class EMatchState : uint8 { Menu, Call, Presnap, Live, Post, Kick, Wait, Final, Paused, Replay, Foresight }; // (Foresight: the foresight lab, Game/ForesightLab.h)
 
 UENUM()
 enum class ECamMode : uint8 { Broadcast, Sideline, Skycam, Player };
@@ -77,6 +77,10 @@ public:
 	bool bPreRun = false;
 	float PlayClockF = 40.f, PlayClockSnap = 10.f, PlayClockRate = 1.f;
 	bool bPlayClockOn = false;
+	/** An administrative stop since the whistle (a penalty, a change of possession, a score, a kick, the two-minute
+	 *  warning): the next call's play clock is 25, not what is left of the 40 (Next; a timeout, a new period and a stop
+	 *  with the clock off are seen there too). */
+	bool bPlayClock25 = false;
 	/** A human plays: both clocks run in real seconds from the whistle (the play clock down to 0, then delay of game on
 	 *  the user's offense), and at the snap the sim's game clock is set to what the scorebug showed (SyncRealClock).
 	 *  CPU-only games keep the fast wind-down above. bClockLive: the game clock runs between these plays. */
@@ -1136,4 +1140,5 @@ private:
 	friend class SGridironOverlay;
 	friend struct FTagBcState;     // (the broadcast's state keeps films: FReplayFrame)
 	friend struct FTagBcHighlight;
+	friend class FForesightLab;    // (foresight lab: Game/ForesightLab.h)
 };

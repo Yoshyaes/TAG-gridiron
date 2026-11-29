@@ -1044,6 +1044,14 @@ void FAthleteAssets::LoadPackTurnovers()
 			// (a defender's dropped interception is a breakup, not this; a catch more than 3 s in starts too far back)
 			if (N.Contains(TEXT("Drop")) || F(*O, TEXT("T")) > 3.f || F(*O, TEXT("Gap")) > 0.4f) continue;
 			if ((*O)->HasField(TEXT("RoleBad"))) continue; // (the receiver holds it after the catch: Tools/Anim/pack_role_check.py)
+			// (the interceptor runs the return from the catch: not one whose capture puts him on the turf at all - 35 of 50.
+			// A CB lay on an interception's capture while the sim ran his return, the review's B2, p6A_71 c12; one that only
+			// ended standing, 2man_RAC_INT_In_Under_Denied, lay 1.5 s of its 14.6 and got up 35 m behind the ball)
+			{
+				const TSharedPtr<FJsonObject>* Ix = PackIndex.Find((*O)->GetStringField(TEXT("D")));
+				double LowZ = 1.0;
+				if (Ix && Ix->IsValid() && (*Ix)->TryGetNumberField(TEXT("pzmin"), LowZ) && LowZ < 0.45) continue;
+			}
 			FIntRow R;
 			R.DP = Path(TEXT("Catching"), (*O)->GetStringField(TEXT("D")));
 			R.RP = Path(TEXT("Catching"), (*O)->GetStringField(TEXT("R")));
@@ -3473,7 +3481,7 @@ bool AAthlete::DriveMotionMatching(const FVector& VelWorld, float SimYaw, float 
 	if (bFollowOn)
 	{
 		const float L = VisOffset.Size2D();
-		if (L > 8.f) V -= VisOffset.GetSafeNormal2D() * FMath::Min((L - 8.f) * 2.5f, 200.f);
+		if (L > 8.f) V -= VisOffset.GetSafeNormal2D() * FMath::Min((L - 8.f) * 2.5f, CatchUpCm); // (what Drive's drift closes: the legs run it)
 	}
 	(void)VelWorld;
 
@@ -4283,8 +4291,18 @@ static void PlayAtKey(AAthlete& A, const FAthleteAssets::FPackClip& P, int32 Lea
 }
 
 /** The one-man catch capture in the draw that fits this ball: his gait, where the ball comes from, its height. */
+/** A capture that puts its man on the turf (his hips under 45 cm, pack_index.json): at some frame ("pzmin") or at its end
+ *  ("pz1"). The ball carrier's captures stay off it - the sim has him running on, and a body on the turf is held where it
+ *  lies (Drive), metres behind the ball by the time he is up. */
+static bool PackGoesDown(const FString& Name, const TCHAR* Field)
+{
+	const TSharedPtr<FJsonObject>* E = FAthleteAssets::Get().PackIndex.Find(Name);
+	double Z = 1.0;
+	return E && E->IsValid() && (*E)->TryGetNumberField(Field, Z) && Z < 0.45;
+}
+
 static const FAthleteAssets::FPackClip* BestCatchFit(const FVector& LastVelW, const FVector& Fwd, int32 Num, float BallZCm, const FVector& BallVelW, int32 Seq, float CatchIn, const TArray<FAthleteAssets::FPackClip>* Only = nullptr,
-	float SideSign = 0.f)
+	float SideSign = 0.f, bool bStayUp = false)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	// how he is moving: 0 run, 1 strafe, 2 stand, 3 backpedal
@@ -4306,6 +4324,7 @@ static const FAthleteAssets::FPackClip* BestCatchFit(const FVector& LastVelW, co
 		{
 			if (!C.Anim || Seen.Contains(C.Anim.Get())) continue;
 			Seen.Add(C.Anim.Get());
+			if (bStayUp && PackGoesDown(C.Name, TEXT("pzmin"))) continue; // (a catch he runs on from: none that lays him out)
 			const FString& N = C.Name;
 			const int32 G = N.Contains(TEXT("Catch_Run_")) ? 0 : N.Contains(TEXT("Catch_Strafe_")) ? 1 : N.Contains(TEXT("Catch_Stand_")) ? 2 : (N.Contains(TEXT("Catch_Backpedal_")) || N.Contains(TEXT("Bkpd"))) ? 3 : -1;
 			int32 CA = -1;
@@ -4395,7 +4414,7 @@ void AAthlete::PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, 
 			// (the one that fits where the ball comes from and its height, as the everyday catches: drawn at random, a leap to
 			// the left played for a ball dropping over the right shoulder, its hands 0.15-0.2 s off the ball; arm sweep 2)
 			if (const FAthleteAssets::FPackClip* P = !ArmSweepOff() && CatchIn >= 0.f
-				? BestCatchFit(LastVelW, GetActorForwardVector(), Player ? Player->number : -1, BallZCm, BallVelW, Seq * 5 + 1, CatchIn, &A.PackCatchSpectacular, CatchSide)
+				? BestCatchFit(LastVelW, GetActorForwardVector(), Player ? Player->number : -1, BallZCm, BallVelW, Seq * 5 + 1, CatchIn, &A.PackCatchSpectacular, CatchSide, true)
 				: FAthleteAssets::PickOr(A.PackCatchSpectacular, Seq * 5 + 1))
 			{
 				UE_LOG(LogTemp, Display, TEXT("TAG spectacular catch #%d: %s (hard %d%s)"), Player ? Player->number : -1, *GetNameSafe(P->Anim), Hard, bAggressive ? TEXT(", aggressive") : TEXT(""));
@@ -4450,7 +4469,9 @@ void AAthlete::PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, 
 		// behind played a catch of one coming at his face.)
 		// (at the boundary: the pack's toe drags first)
 		if (CatchIn >= 0.f && !ArmSweepOff() && !SidelineDirW.IsNearlyZero() && A.PackCatchSideline.Num()) P = FAthleteAssets::Pick(A.PackCatchSideline, Seq);
-		if (!P && CatchIn >= 0.f && !ArmSweepOff()) P = BestCatchFit(LastVelW, GetActorForwardVector(), Player ? Player->number : -1, BallZCm, BallVelW, Seq, CatchIn, nullptr, CatchSide);
+		// (a catch he runs on from: none that lays him on the turf - the B1 dive of the review; the sim's own diving catches
+		// end the play and are PlayDiveAttempt's)
+		if (!P && CatchIn >= 0.f && !ArmSweepOff()) P = BestCatchFit(LastVelW, GetActorForwardVector(), Player ? Player->number : -1, BallZCm, BallVelW, Seq, CatchIn, nullptr, CatchSide, true);
 		// (and one whose hands meet its ball at this one's height: the pack names each by it - Knees, Waist, Chest,
 		// Helmet, AboveHead. Picked in turn from the family, a strafing catch with the hands in front of the helmet
 		// played for a ball at the waist, filmed 37 cm off his hands)
@@ -4469,24 +4490,6 @@ void AAthlete::PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, 
 	bOneShotCatch = C != nullptr;
 }
 
-void AAthlete::PlayThrow(int32 Kind)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (Kind < 0 || Kind >= FAthleteAssets::ThrowCount || !A.Throws[Kind]) return;
-	CurrentClip = nullptr; // restart cleanly in the chosen throw
-	// every other throw a library capture of the kind, from 7 frames before its release
-	static int32 GThrowSeq = 0;
-	const int32 Seq = SigSeq(SigThrow, GThrowSeq++); // (his own throws of the kind: SigSeq)
-	const TArray<FAthleteAssets::FPackClip>* Lib = Kind == 1 ? &A.PackThrowsQuick : Kind == 2 ? &A.PackThrowsDeep : Kind == 6 ? &A.PackThrowsRollR : Kind == 7 ? &A.PackThrowsRollL : &A.PackThrowsSet;
-	if (!Lib->Num()) Lib = &A.PackThrowsSet;
-	if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(*Lib, Seq))
-	{
-		PlayClip(P->Anim, false, 1.f, P->Start);
-		return;
-	}
-	PlayClip(A.Throws[Kind], false, 1.f, A.ThrowStart[Kind]);
-}
-
 namespace
 {
 	/** The pack's throws a kind of throw is picked from (the set throws stand in for a kind the pack has none of). */
@@ -4495,6 +4498,133 @@ namespace
 		const TArray<FAthleteAssets::FPackClip>* Lib = Kind == 1 ? &A.PackThrowsQuick : Kind == 2 ? &A.PackThrowsDeep : Kind == 6 ? &A.PackThrowsRollR : Kind == 7 ? &A.PackThrowsRollL : &A.PackThrowsSet;
 		return Lib->Num() ? *Lib : A.PackThrowsSet;
 	}
+
+	/** How a throw capture carries its man through the windup shown (the 0.3 s up to its release): its root's speed (cm/s)
+	 *  and way (flat, component space, as the follower reads a capture's root). Kept per clip. */
+	struct FThrowMove { float Speed = 0.f; FVector DirCS = FVector::ZeroVector; };
+	FThrowMove ThrowMoveOf(const FAthleteAssets::FPackClip& P)
+	{
+		static TMap<const UAnimationAsset*, FThrowMove> Seen;
+		if (const FThrowMove* Hit = Seen.Find(P.Anim.Get())) return *Hit;
+		FThrowMove M;
+		if (const UAnimSequence* S = Cast<UAnimSequence>(P.Anim.Get()); S && S->HasRootMotion())
+		{
+			// (its release as PlayThrowTimed keys it: the family's mark, or the capture's own release near it)
+			const FThrowMeasure TM = ThrowReleaseMeasure(S);
+			float Rel = P.Start + 7.f / 30.f;
+			const float MRel = TM.Rel < 0.f ? TM.Peak : TM.Rel;
+			if (MRel > 0.f && FMath::Abs(MRel - Rel) <= 0.25f) Rel = MRel;
+			const float T0 = FMath::Max(0.f, Rel - 0.3f);
+			if (Rel - T0 > 0.1f)
+			{
+				FVector Tr = S->ExtractRootMotionFromRange(T0, Rel, FAnimExtractContext(0.0, true)).GetTranslation();
+				Tr.Z = 0.f;
+				M.Speed = static_cast<float>(Tr.Size()) / (Rel - T0);
+				M.DirCS = Tr.GetSafeNormal();
+			}
+		}
+		Seen.Add(P.Anim.Get(), M);
+		return M;
+	}
+
+	/**
+	 * The throw capture for Kind and how the quarterback moves through the windup (AAthlete::PlayThrowTimed); null: the
+	 * placed one, Throws[Kind]. Set feet: of the kind's family, only captures whose own feet stay set through the windup -
+	 * the families are by name, and "Pass_" took the rollouts and the running throws into the set family: a standing
+	 * quarterback hopped through a Pass_Run_Med or drifted off a rollout on 117 of 250 standing throws (review 04, A).
+	 * On the move: of every throw capture that travels, the one that goes the way he goes off his aim, at his speed.
+	 */
+	const FAthleteAssets::FPackClip* PickThrowCapture(const FAthleteAssets& A, int32 Kind, const FVector& MoveW, const FVector& AimW, const FVector& FwdCS, int32 Seq,
+		float& OutWantDeg, float& OutDeg, float& OutSpeed)
+	{
+		OutWantDeg = OutDeg = OutSpeed = 0.f;
+		auto DegOff = [](const FVector& F, const FVector& D) { return FMath::RadiansToDegrees(FMath::Atan2(F.X * D.Y - F.Y * D.X, F.X * D.X + F.Y * D.Y)); };
+		// (measured: a set throw's step into the release carries its root 0.5-1.0 m/s through the windup; the rollouts and
+		// running throws 2-4 m/s. Under SetCm its feet are set, from MoveCm it is a throw on the move, between it is neither.)
+		constexpr float SetCm = 160.f, MoveCm = 200.f;
+		{
+			// (-TagHlFull: each family as measured, once per draw - how deep the set and moving pools are)
+			static int32 LoggedN = -1;
+			const int32 AllN = A.PackThrowsSet.Num() + A.PackThrowsQuick.Num() + A.PackThrowsDeep.Num() + A.PackThrowsRollR.Num() + A.PackThrowsRollL.Num();
+			static const bool bDiag = FParse::Param(FCommandLine::Get(), TEXT("TagHlFull"));
+			if (bDiag && AllN != LoggedN)
+			{
+				LoggedN = AllN;
+				const TCHAR* Names[] = {TEXT("set"), TEXT("quick"), TEXT("deep"), TEXT("rollR"), TEXT("rollL")};
+				const TArray<FAthleteAssets::FPackClip>* Ls[] = {&A.PackThrowsSet, &A.PackThrowsQuick, &A.PackThrowsDeep, &A.PackThrowsRollR, &A.PackThrowsRollL};
+				for (int32 f = 0; f < 5; ++f)
+				{
+					int32 NSet = 0, NMove = 0;
+					FString Row;
+					for (const FAthleteAssets::FPackClip& P : *Ls[f])
+					{
+						const FThrowMove M = ThrowMoveOf(P);
+						NSet += M.Speed < SetCm;
+						NMove += M.Speed >= MoveCm;
+						Row += FString::Printf(TEXT(" %s=%.2f"), *P.Name.Replace(TEXT("A_TAG_Pack_"), TEXT("")).Left(40), M.Speed / 100.f);
+					}
+					UE_LOG(LogTemp, Display, TEXT("TAG throw pool %s: %d, set feet %d, on the move %d:%s"), Names[f], Ls[f]->Num(), NSet, NMove, *Row);
+				}
+			}
+		}
+		const bool bMoving = Kind == FAthleteAssets::ThrowRunRK || Kind == FAthleteAssets::ThrowRunLK;
+		if (!bMoving)
+		{
+			TArray<const FAthleteAssets::FPackClip*, TInlineAllocator<48>> Fit;
+			for (const TArray<FAthleteAssets::FPackClip>* L : {&ThrowLibOf(A, Kind), &A.PackThrowsSet})
+			{
+				for (const FAthleteAssets::FPackClip& P : *L)
+					if (P.Anim && ThrowMoveOf(P).Speed < SetCm) Fit.Add(&P);
+				if (Fit.Num()) break;
+			}
+			// (the placed one is one among them, as FAthleteAssets::PickOr: the placed set throws are set captures)
+			const int32 i = Fit.Num() ? FMath::Abs(Seq) % (Fit.Num() + 1) : 0;
+			if (i) OutSpeed = ThrowMoveOf(*Fit[i - 1]).Speed;
+			return i ? Fit[i - 1] : nullptr;
+		}
+		const FVector Mv = FVector(MoveW.X, MoveW.Y, 0.f).GetSafeNormal(), Am = FVector(AimW.X, AimW.Y, 0.f).GetSafeNormal();
+		const float Sp = static_cast<float>(MoveW.Size2D());
+		const float WantDeg = Am.IsNearlyZero() || Mv.IsNearlyZero() ? 0.f : DegOff(Am, Mv);
+		OutWantDeg = WantDeg;
+		struct FCand { const FAthleteAssets::FPackClip* P; float Cost, Deg, Speed; };
+		TArray<FCand, TInlineAllocator<64>> Cands;
+		TSet<const UAnimationAsset*> Seen;
+		for (const TArray<FAthleteAssets::FPackClip>* L : {&A.PackThrowsRollR, &A.PackThrowsRollL, &A.PackThrowsSet, &A.PackThrowsQuick, &A.PackThrowsDeep})
+			for (const FAthleteAssets::FPackClip& P : *L)
+			{
+				if (!P.Anim || Seen.Contains(P.Anim.Get())) continue;
+				Seen.Add(P.Anim.Get());
+				const FThrowMove M = ThrowMoveOf(P);
+				if (M.Speed < MoveCm) continue;
+				const float Deg = DegOff(FwdCS, M.DirCS);
+				Cands.Add({&P, FMath::Abs(FMath::FindDeltaAngleDegrees(WantDeg, Deg)) / 30.f + FMath::Abs(M.Speed - Sp) / 150.f, Deg, M.Speed});
+			}
+		if (!Cands.Num()) return nullptr;
+		Cands.Sort([](const FCand& X, const FCand& Y) { return X.Cost < Y.Cost; });
+		int32 N = 1;
+		while (N < Cands.Num() && N < 3 && Cands[N].Cost <= Cands[0].Cost + 0.5f) ++N;
+		const FCand& C = Cands[FMath::Abs(Seq) % N];
+		OutDeg = C.Deg;
+		OutSpeed = C.Speed;
+		return C.P;
+	}
+}
+
+void AAthlete::PlayThrow(int32 Kind, const FVector& MoveW, const FVector& AimW)
+{
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	if (Kind < 0 || Kind >= FAthleteAssets::ThrowCount || !A.Throws[Kind]) return;
+	CurrentClip = nullptr; // restart cleanly in the chosen throw
+	static int32 GThrowSeq = 0;
+	const int32 Seq = SigSeq(SigThrow, GThrowSeq++); // (his own throws of the kind: SigSeq)
+	const FVector FwdCS = MHBody ? MHBody->GetComponentTransform().InverseTransformVectorNoScale(GetActorForwardVector()).GetSafeNormal2D() : FVector::ForwardVector;
+	float WantDeg, Deg, Speed;
+	if (const FAthleteAssets::FPackClip* P = PickThrowCapture(A, Kind, MoveW, AimW, FwdCS, Seq, WantDeg, Deg, Speed))
+	{
+		PlayClip(P->Anim, false, 1.f, P->Start);
+		return;
+	}
+	PlayClip(A.Throws[Kind], false, 1.f, A.ThrowStart[Kind]);
 }
 
 bool AAthlete::RetimeThrow(int32 Kind, float ReleaseIn)
@@ -4506,22 +4636,25 @@ bool AAthlete::RetimeThrow(int32 Kind, float ReleaseIn)
 	const TArray<FAthleteAssets::FPackClip>& Lib = ThrowLibOf(A, Kind);
 	if (ThrowTimedKind >= 0 && (Lib.Num() ? &Lib == &ThrowLibOf(A, ThrowTimedKind) : A.Throws[Kind] == A.Throws[ThrowTimedKind])) return false;
 	UAnimationAsset* const WasClip = ThrowTimedClip;
-	PlayThrowTimed(Kind, ReleaseIn);
+	PlayThrowTimed(Kind, ReleaseIn, ThrowMoveW, ThrowAimW);
 	UE_LOG(LogTemp, Display, TEXT("TAG throw retimed #%d: %s -> %s, the release still in %.2f s"), Player ? Player->number : -1, *GetNameSafe(WasClip), *GetNameSafe(ThrowTimedClip), ReleaseIn);
 	return true;
 }
 
-void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn)
+void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn, const FVector& MoveW, const FVector& AimW)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	if (Kind < 0 || Kind >= FAthleteAssets::ThrowCount || !A.Throws[Kind]) return;
 	static int32 GThrowSeq = 0;
 	const int32 Seq = SigSeq(SigThrow, GThrowSeq++); // (a quarterback throws his own way: SigSeq)
-	const TArray<FAthleteAssets::FPackClip>* Lib = &ThrowLibOf(A, Kind);
+	ThrowMoveW = MoveW;
+	ThrowAimW = AimW;
+	const FVector FwdCS = MHBody ? MHBody->GetComponentTransform().InverseTransformVectorNoScale(GetActorForwardVector()).GetSafeNormal2D() : FVector::ForwardVector;
+	float PickWantDeg = 0.f, PickDeg = 0.f, PickSpeed = 0.f;
 	// (the families start 7 frames before the capture's release: its release is there + 7/30 s)
 	UAnimationAsset* Clip = A.Throws[Kind];
 	float ReleaseAt = A.ThrowStart[Kind] + 7.f / 30.f;
-	if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(*Lib, Seq)) { Clip = P->Anim; ReleaseAt = P->Start + 7.f / 30.f; }
+	if (const FAthleteAssets::FPackClip* P = PickThrowCapture(A, Kind, MoveW, AimW, FwdCS, Seq, PickWantDeg, PickDeg, PickSpeed)) { Clip = P->Anim; ReleaseAt = P->Start + 7.f / 30.f; }
 	// (ReleaseIn of real time is ReleaseIn x his own rate of the capture's: PlayOneShotFrom; it was taken 1:1 and his release
 	// came up to 7 % of the lead early or late)
 	const float RelRate = ArmSweepOff() ? 1.f : 1.f + StyleJitter * 0.07f;
@@ -4550,6 +4683,8 @@ void AAthlete::PlayThrowTimed(int32 Kind, float ReleaseIn)
 			const FThrowMeasure M = ThrowReleaseMeasure(Cast<UAnimSequence>(Clip));
 			UE_LOG(LogTemp, Display, TEXT("TAG throw clip #%d %s: key %.2f, hand fastest %.2f, furthest forward %.2f, ball joint off the hand %.2f, top of the arc %.2f (kind %d, from %.2f, rate %.2f)"),
 				Player ? Player->number : -1, *GetNameSafe(Clip), ReleaseAt, M.Peak, M.Fwd, M.BallOff, M.Rel, Kind, OneShotStart, OneShotRate);
+			UE_LOG(LogTemp, Display, TEXT("TAG throw feet #%d %s: %s, he moves %.2f m/s at %+.0f deg off the aim, it %.2f m/s at %+.0f deg"), Player ? Player->number : -1, *GetNameSafe(Clip),
+				Kind == FAthleteAssets::ThrowRunRK || Kind == FAthleteAssets::ThrowRunLK ? TEXT("moving") : TEXT("set"), MoveW.Size2D() / 100.f, PickWantDeg, PickSpeed / 100.f, PickDeg);
 		}
 	}
 	UE_LOG(LogTemp, Verbose, TEXT("TAG throw timed: %s, release in %.2f s (clip from %.2f)"), *GetNameSafe(Clip), ReleaseIn, FMath::Max(0.f, ReleaseAt - ReleaseIn));
@@ -4575,6 +4710,7 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn, float BallZ
 		for (int32 k = 0; k < L.Num(); ++k)
 		{
 			const FAthleteAssets::FPackClip& C = L[(GSeq + k) % L.Num()];
+			if (bInt && PackGoesDown(C.Name, TEXT("pzmin"))) continue; // (he runs the return from it: none that puts him on the turf)
 			const float Dz = BallZCm > 0.f && !bFc6OffBd && !C.ContactHand.IsNearlyZero() ? FMath::Abs(static_cast<float>(C.ContactHand.Z) - BallZCm) : 0.f;
 			AnyDz = FMath::Min(AnyDz, Dz);
 			if (C.Contact < 0.72f * CatchIn) continue;
@@ -4696,7 +4832,7 @@ void AAthlete::PlayShovelTimed(bool bMoving, float ReleaseIn)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	const TArray<FAthleteAssets::FPackClip>& L = bMoving && A.PackShovelMove.Num() ? A.PackShovelMove : A.PackShovelSet.Num() ? A.PackShovelSet : A.PackShovelMove;
-	if (!L.Num()) { PlayThrowTimed(FAthleteAssets::ThrowQuickK, ReleaseIn); return; }
+	if (!L.Num()) { PlayThrowTimed(FAthleteAssets::ThrowQuickK, ReleaseIn, FVector::ZeroVector, FVector::ZeroVector); return; }
 	static int32 GSeq = 0;
 	const FAthleteAssets::FPackClip& P = L[(GSeq++) % L.Num()];
 	const float ReleaseAt = P.Start + 7.f / 30.f;
@@ -4770,7 +4906,16 @@ void AAthlete::PlayBrokenTackle(bool bHitFromRight)
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	if (!A.BrokenStumble || bRagdoll) return;
 	static int32 GStumbleSeq = 0;
-	if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(A.PackStumbles, GStumbleSeq++)) { PlayOneShotFrom(P->Anim, P->Start); return; }
+	// (the carrier runs on from a broken tackle: of the stumbles, those that keep him off the turf - one that laid him out
+	// was played on a carrier the sim had running at 7 m/s, p6A_139 c18)
+	const int32 Seq = GStumbleSeq++;
+	const int32 N = A.PackStumbles.Num();
+	const int32 i = N ? FMath::Abs(Seq) % (N + 1) : 0; // (PickOr: the placed one is one among them)
+	for (int32 k = 0; i && k < N; ++k)
+	{
+		const FAthleteAssets::FPackClip& P = A.PackStumbles[(i - 1 + k) % N];
+		if (!PackGoesDown(P.Name, TEXT("pzmin"))) { PlayOneShotFrom(P.Anim, P.Start); return; }
+	}
 	PlayOneShot(A.Side(A.BrokenStumble, !bHitFromRight)); // the keyed one is hit on his right, stumbles left
 }
 
@@ -6159,6 +6304,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	const FVector PrevActorLoc = GetActorLocation();
 	const FVector SimDelta = Location - LastSimLoc;
 	const bool bFollowed = bFollowActive && SimDelta.SizeSquared2D() < 150.f * 150.f; // (a teleport is not followed)
+	const bool bClipTravel = bFollowActive; // (the capture's own steps last frame, whatever the sim did)
 	bFollowActive = false;
 	LastSimLoc = Location;
 	if (!bFollowed) ClipStrideSm = 1.f; // (a newly followed clip starts from its own stride)
@@ -6278,6 +6424,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		if (TackledLeft <= 0.f) BeginSoloFall(Location, PileVel);
 		return;
 	}
+	const bool bGroundHold = !bGettingUp && OneShot && OneShotLeft > 0.f && !bPreSnap && OneShotAge > 0.25f && BodyOnTurf();
 	if (bGettingUp)
 	{
 		GetUpLeft -= DeltaTime;
@@ -6290,10 +6437,22 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 				PlayClip(A.Side(A.GetUpSlow, bInjuredMirror), false); // the injury beat ends in the slow get-up's first pose
 			}
 		}
+		// he gets up where he lies: the sim's man may be up and running already, and the body went with him at his speed
+		// while it knelt and stood (the review's B2: an interceptor gliding 23 m upfield on an in-place get-up). What the sim
+		// did meanwhile is his to make up once he is on his feet, running (the drift below).
+		VisOffset = FVector(GetActorLocation().X - Location.X, GetActorLocation().Y - Location.Y, 0.f);
 		SetActorLocation(Location + VisOffset);
 		if (GetUpLeft > 0.f) return;
 		bGettingUp = false;
 		CurrentAnim.Reset();
+	}
+	else if (bGroundHold)
+	{
+		// on the turf in a capture (a dive, a whiff, a knockdown, an interception that ends lying): he goes where its root
+		// takes him and nowhere else - held off the sim's man, who may be running on, for as long as it takes; never pulled
+		// along the turf by the follow limit. (A get-up, or the capture's own, stands him up; then he runs to the sim spot.)
+		VisOffset += (bClipTravel ? FollowVel * DeltaTime : FVector::ZeroVector) - FVector(SimDelta.X, SimDelta.Y, 0.f);
+		VisOffset.Z = 0.f;
 	}
 	else if (bFollowed)
 	{
@@ -6317,14 +6476,17 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		// drift back onto the sim position (after a get-up, a dive's travel): all but the last few centimetres (a man
 		// standing 8 cm off his spot is nobody's concern; easing it out slid his planted feet)
 		// (a man standing still keeps up to 25 cm: nobody lines up on a grid, and the walk-in ends where his feet do)
+		// (and no faster than he can run it down: a man metres off his spot after a get-up closes at most CatchUpCm a
+		// second on top of what the sim does - motion matching is asked for the same, so his legs run it. At the 2.5/s
+		// ease alone, 14 m off his spot came in at 30 m/s: the review's p6A_97 c4)
 		const float L = VisOffset.Size2D();
 		const float Keep = DeltaTime > 1e-4f && SimDelta.Size2D() / DeltaTime < 40.f ? 25.f : 8.f;
-		if (L > Keep) VisOffset *= FMath::Max(Keep / L, FMath::Exp(-2.5f * DeltaTime));
+		if (L > Keep) VisOffset *= FMath::Max(Keep, FMath::Max(L * FMath::Exp(-2.5f * DeltaTime), L - CatchUpCm * DeltaTime)) / L;
 	}
 	// two locked-up men keep their bodies apart whatever each one's lag behind the sim: with both up to 60 cm off their
 	// spots toward each other, pairs the sim holds 90 cm apart stood inside one another (pelvises under 30 cm in 1.8 %
 	// of live frames, p23, against 0.3 % before the follower). Each gives back half of what is missing to 95 cm.
-	if (const AAthlete* Bp = BlockPartner.Get())
+	if (const AAthlete* Bp = bGroundHold ? nullptr : BlockPartner.Get())
 	{
 		FVector Apart = Location + VisOffset - Bp->GetActorLocation();
 		Apart.Z = 0.f;
@@ -6493,7 +6655,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 							}
 							const float Eff = static_cast<float>(ClipVelW.Size()), WantSp = static_cast<float>(Ask.Size2D());
 							float Sc = 1.f, WarpWant = 0.f;
-							if (Eff > 60.f)
+							if (Eff > 60.f && !bGroundHold) // (on the turf: the capture's own travel, not stretched or turned toward the sim)
 							{
 								Sc = FMath::Clamp(WantSp / Eff, 0.55f, 1.4f);
 								if (WantSp > 60.f)
@@ -6537,7 +6699,9 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	// 600 cap he spun on the spot into every boot - h2, 20 deg a frame for a quarter second)
 	if (bMeshFake && !(OneShot && OneShotLeft > 0.f)) bMeshFake = false;
 	const float YawRateMax = bMeshFake && !MeshMate.IsValid() ? 300.f : 600.f;
-	SmoothedYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(SmoothedYaw, YawAsk) * FMath::Clamp(DeltaTime * 10.f, 0.f, 1.f), -YawRateMax * DeltaTime, YawRateMax * DeltaTime);
+	// (not a body on the turf: it lies the way its capture put it, not turned round on the grass after the sim's man)
+	if (!bGroundHold)
+		SmoothedYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(SmoothedYaw, YawAsk) * FMath::Clamp(DeltaTime * 10.f, 0.f, 1.f), -YawRateMax * DeltaTime, YawRateMax * DeltaTime);
 	SetActorRotation(FRotator(0, SmoothedYaw, 0));
 
 	const float SpeedCm = FVector(VelWorld.X, VelWorld.Y, 0).Size();
@@ -6807,25 +6971,27 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		const TCHAR* CutWhy = TEXT("end");
 		// (and not while the ball is still coming to him: the director names where it will meet him every frame of its flight)
 		const bool bBallComing = !ArmSweepOff() && CatchBallFrame + 2 >= GFrameCounter;
-		if (bOneShotCatch && !bDiveClip && !bBallComing && (bCatchTail ? OneShotPos > OneShotKeyT + 0.35f : OneShotAge > 0.3f) && SpeedCm > 450.f) { OneShotLeft = 0.f; CutWhy = TEXT("tail"); } // a layout dive plays out
+		// (no cut ever takes a man the capture has put on the turf: cut there he stood up out of his back in one crossfade
+		// - a blocker run over by a bull rush snapping into a shuffle, p37; a receiver on all fours after a one-handed dive
+		// into a sprint in four frames, the review's B1. The capture plays on to its own get-up, or ends him lying and a
+		// get-up follows, below.)
+		const bool bOnTurf = BodyOnTurf();
+		if (bOneShotCatch && !bDiveClip && !bBallComing && !bOnTurf && (bCatchTail ? OneShotPos > OneShotKeyT + 0.35f : OneShotAge > 0.3f) && SpeedCm > 450.f) { OneShotLeft = 0.f; CutWhy = TEXT("tail"); } // a layout dive plays out
 		// (and once he has scored: a three-second catch capture played on through the celebration it should have given way to)
-		if (bOneShotCatch && !bDiveClip && OneShotAge > 0.45f && Anim == TEXT("celebrate")) { OneShotLeft = 0.f; CutWhy = TEXT("celebrate"); }
+		if (bOneShotCatch && !bDiveClip && !bOnTurf && OneShotAge > 0.45f && Anim == TEXT("celebrate")) { OneShotLeft = 0.f; CutWhy = TEXT("celebrate"); }
 		// and a move made on the spot is over once the sim has him running: a beaten blocker turning to chase played his
 		// lunge for a second while covering 4 m/s (a capture that travels is followed instead and keeps its feet)
-		if (!bOneShotCatch && !bOneShotRep && !bOneShotDrop && !bDiveClip && OneShotAge > 0.35f && SpeedCm > 320.f)
+		if (!bOneShotCatch && !bOneShotRep && !bOneShotDrop && !bDiveClip && !bOnTurf && OneShotAge > 0.35f && SpeedCm > 320.f)
 			if (const UAnimSequence* OSq = Cast<UAnimSequence>(OneShot); OSq && !OSq->HasRootMotion()) { OneShotLeft = 0.f; CutWhy = TEXT("moving"); }
 		// and a capture that travels gives way once it cannot keep the body with the sim: at the follow limit for a
 		// quarter second the man is being dragged (a rush win curling left while the sim sends him straight at the
 		// quarterback, a set angled away from where the pocket goes); what follows (the run, the pass-block walk) is
 		// steered at where he should be
 		LagTime = VisOffset.SizeSquared2D() > 52.f * 52.f ? LagTime + DeltaTime : 0.f;
-		// (never a man the capture has put on the turf: cut there he stood up out of his back in one crossfade - a
-		// blocker run over by a bull rush snapping into a shuffle, p37)
-		const bool bOnTurf = MHBody && MHBody->GetSocketLocation(TEXT("pelvis")).Z - GetActorLocation().Z < 58.f;
 		// (not a play-action fake: the two-man capture plays its mesh and the follow keeps the body with the sim)
 		if (!bOneShotCatch && !bOneShotDrop && !bDiveClip && !bOnTurf && !bOneShotPA && OneShotAge > 0.4f && LagTime > 0.25f) { OneShotLeft = 0.f; CutWhy = TEXT("lag"); }
 		// (a play on the ball past its moment, on a man running on: over 0.3 s after its key, as a catch's tail)
-		if (bOneShotDrop && !bBallComing && OneShotKeyT >= 0.f && OneShotPos > OneShotKeyT + 0.3f && SpeedCm > 450.f) { OneShotLeft = 0.f; CutWhy = TEXT("tail"); }
+		if (bOneShotDrop && !bBallComing && !bOnTurf && OneShotKeyT >= 0.f && OneShotPos > OneShotKeyT + 0.3f && SpeedCm > 450.f) { OneShotLeft = 0.f; CutWhy = TEXT("tail"); }
 		// (his part of a run double team, PlayRepRunDouble, once the sim takes the double apart: the climber off to his
 		// backer, the down lineman left with one man on him - a crossfade's worth more)
 		if (bOneShotRep && RunDblOn.IsValid() && OneShotAge > 0.1f && !RunDblHeld()) OneShotLeft = FMath::Min(OneShotLeft, 0.1f);
@@ -6833,7 +6999,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		// first frame - a restart replayed a throw's windup or a catch's reach)
 		PlayClip(OneShot, false, OneShotRate, ArmSweepOff() || OneShotAge <= DeltaTime + 1e-4f ? OneShotStart : OneShotPos);
 		bRepClip = bOneShotRep;
-		if (!BlockAlign.IsNearlyZero(0.5f)) SetActorLocation(Location + VisOffset + BlockAlign);
+		if (!BlockAlign.IsNearlyZero(0.5f) && !bGroundHold) SetActorLocation(Location + VisOffset + BlockAlign);
 		if (OneShotLeft <= 0.f)
 		{
 			// (telemetry: a timed capture over before its key moment - the arm audit's "none" at the ball)
@@ -6843,8 +7009,9 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 					*GetNameSafe(OneShot), OneShotPos, OneShotKeyT, OneShotAge, OneShotRate, SpeedCm, CutWhy);
 			bOneShotRep = false;
 			RunDblOn = nullptr;
-			// a capture that leaves him on the turf (a pancake, the blocker of a bull rush): he gets up from there
-			if (bOnTurf && !bDiveClip && A.GetUpDown && A.GetUpUp)
+			// a capture that leaves him on the turf (a pancake, the blocker of a bull rush, a layout dive): he gets up from
+			// there (the layout too: on the turf, motion matching stood it up into a run in a few frames)
+			if (bOnTurf && A.GetUpDown && A.GetUpUp)
 			{
 				OneShot = nullptr;
 				bMissing = false;
@@ -7741,6 +7908,15 @@ float AAthlete::PelvisZ() const
 {
 	USkeletalMeshComponent* M = Visible();
 	return M && M->GetBoneIndex(TEXT("pelvis")) != INDEX_NONE ? static_cast<float>(M->GetBoneLocation(TEXT("pelvis")).Z) : 95.f;
+}
+
+bool AAthlete::BodyOnTurf() const
+{
+	if (!MHBody || MHBody->GetBoneIndex(TEXT("pelvis")) == INDEX_NONE || MHBody->GetBoneIndex(TEXT("head")) == INDEX_NONE) return false;
+	const double Ground = GetActorLocation().Z;
+	// (the head too: a receiver on all fours after a dive had his hips at 60-70 cm and was stood up into a sprint in four
+	// frames - the review's B1, seed 23 c002)
+	return MHBody->GetSocketLocation(TEXT("pelvis")).Z - Ground < 58.0 || MHBody->GetSocketLocation(TEXT("head")).Z - Ground < 70.0;
 }
 
 FVector AAthlete::PelvisAt() const

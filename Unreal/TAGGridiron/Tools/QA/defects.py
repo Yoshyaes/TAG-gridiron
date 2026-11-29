@@ -777,10 +777,18 @@ def main():
 
     out_dir = a.out_dir or run
     os.makedirs(out_dir, exist_ok=True)
+    # what is drawn at catches, on the ground and at the throw (Tools/Realism/shown_truth.py): reported, no budget
+    try:
+        sys.path.insert(0, os.path.join(PROJ, "Tools", "Realism"))
+        import shown_truth
+        shown = {k: v for k, v in shown_truth.headline(tele, log).items() if k not in ("catch", "glide", "throw")}
+        shown_lines = shown_truth.lines(shown)
+    except Exception as e:  # (report only: never fails the gate)
+        shown, shown_lines = {"error": repr(e)}, ["shown truth unavailable: %r" % e]
     result = {"telemetry": tele, "log": log, "cmdline": info["cmdline"], "plays": plays, "frames": frames_total,
               "fps": fps, "finished": info["done"], "final_score": info["final"], "state_frames": state_frames,
               "thresholds": THRESH, "summary": summary, "budget_file": budget_note, "over_budget": over, "budget_rows": rows,
-              "events": ranked}
+              "shown_truth": shown, "shown_truth_lines": shown_lines, "events": ranked}
     jpath = os.path.join(out_dir, "defects.json")
     with open(jpath, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
@@ -808,6 +816,9 @@ def main():
         for r in rows:
             lim = r["budget"].get("per100") if r["budget"] else None
             print("%-19s %6d %5d %8.1f %8s  %s %s" % (r["cls"], r["count"], r["high"], r["per100"], "-" if lim is None else "%.1f" % lim, r["verdict"], r["why"]))
+        print("shown truth (reported, no budget):")
+        for ln in shown_lines:
+            print("  " + ln)
         print("-> %s" % mpath)
     if budget is None:
         print("DEFECTS REPORT: %d events, no budget checked" % len(E.ev))
@@ -833,6 +844,11 @@ def write_md(path, R, by, top):
         L.append("| %s | %d | %d | %.1f | %s | %s %s |" % (r["cls"], r["count"], r["high"], r["per100"], "-" if lim is None else "%.1f" % lim,
                                                          r["verdict"], r["why"]))
     L.append("")
+    if R.get("shown_truth_lines"):
+        L.append("Shown truth (reported, no budget; Tools/Realism/catch_hands.py, ground_glide.py, throw_fit.py):")
+        L.append("")
+        L += ["- " + ln for ln in R["shown_truth_lines"]]
+        L.append("")
     for cls in CLASSES:
         lst = by.get(cls, [])
         if not lst:

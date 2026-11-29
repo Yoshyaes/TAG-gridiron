@@ -77,7 +77,7 @@ namespace TagGfx
 
 	// ---- the layout (slate units: the overlay is 1920 x 1080 of them at any 16:9 resolution)
 	constexpr float BugH = 56.f, TeamW = 232.f, ClockW = 168.f, DownW = 196.f, BugW = TeamW * 2.f + ClockW + DownW, BugBottom = 30.f;
-	constexpr float LogoW = 56.f, PcW = 60.f, TabH = 34.f, BandH = 74.f, BandGap = 12.f;
+	constexpr float LogoW = 56.f, PcW = 70.f, TabH = 34.f, BandH = 74.f, BandGap = 12.f;
 	constexpr float CardHalfW = 700.f, CardGap = 24.f, CardH = 600.f, CardHeadH = 46.f;
 
 	const FSlateFontInfo& FontOf(EGfxFont F)
@@ -89,7 +89,7 @@ namespace TagGfx
 			// (in EGfxFont's order)
 			static const FDef Defs[] = {
 				{21, "BoldCondensed", 40}, {30, "Black", 0}, {23, "Black", 0}, {14, "BoldCondensed", 60}, {20, "BoldCondensed", 30}, {12, "BoldCondensed", 80},
-				{19, "Black", 0}, {16, "Black", 60}, {15, "BoldCondensed", 40},
+				{25, "Black", 0}, {16, "Black", 60}, {15, "BoldCondensed", 40},
 				{22, "Black", 10}, {12, "BoldCondensed", 120}, {19, "BoldCondensed", 40}, {11, "BoldCondensed", 140}, {24, "Black", 0}, {12, "BoldCondensed", 120},
 				{22, "Black", 10}, {24, "Black", 0}, {10, "BoldCondensed", 160}, {24, "Black", 0}, {18, "BoldCondensed", 40},
 				{19, "BoldCondensed", 220}, {44, "Black", 0}, {30, "Black", 0}, {11, "BoldCondensed", 160}, {14, "BoldCondensed", 80}, {17, "BoldCondensed", 30},
@@ -654,7 +654,7 @@ const FShapedGlyphSequencePtr& FGfxText::For(float MaxW, FVector2D& OutSize)
 FBroadcastGfx::FBroadcastGfx(SGridironOverlay* InOwner) : Owner(InOwner)
 {
 	AlertQueue.Reserve(4);
-	PlayClockStr = TEXT(":10");
+	PlayClockStr = TEXT(":40");
 	// the engine's map warnings drawn over the game's picture (UnrealEngine.cpp DrawMapWarnings: "Preparing Animation
 	// Sequences (1)" while the anim compiler streams a clip in, texture streaming notes): off in the game, where only
 	// the broadcast's graphics belong on screen (the log still has them); -TagMapWarnings keeps them, the editor too
@@ -723,8 +723,8 @@ void FBroadcastGfx::SetScoreBug(const FGfxScoreBug& B)
 		if (B.Side[s].Score > Bug.Side[s].Score && B.Side[s].Abbr.Equals(Bug.Side[s].Abbr)) ScoreT[s] = Clock;
 		if (B.Side[s].Score != Bug.Side[s].Score || ScoreStr[s].IsEmpty()) ScoreStr[s] = FString::FromInt(B.Side[s].Score);
 	}
-	// the play clock's last ten: the cell keeps its last number while it slides away
-	if (B.PlayClock >= 0 && B.PlayClock <= 10 && B.PlayClock != PlayClockShownFor)
+	// the play clock, its whole count: the cell keeps its last number while it slides away at the snap
+	if (B.PlayClock >= 0 && B.PlayClock != PlayClockShownFor)
 	{
 		PlayClockShownFor = B.PlayClock;
 		PlayClockStr = FString::Printf(TEXT(":%02d"), B.PlayClock);
@@ -1519,7 +1519,7 @@ void FBroadcastGfx::Pump(float Dt)
 	const bool bHudNow = Owner && Owner->bHud && !OpenHidesBug();
 	if (bHudNow && !bLastHud) BugT0 = Clock;
 	bLastHud = bHudNow;
-	PlayClockAmt = FMath::FInterpConstantTo(PlayClockAmt, Bug.PlayClock >= 0 && Bug.PlayClock <= 10 ? 1.f : 0.f, Dt, 4.f);
+	PlayClockAmt = FMath::FInterpConstantTo(PlayClockAmt, Bug.PlayClock >= 0 ? 1.f : 0.f, Dt, 4.f);
 	// the state out of the bug: its time (a flag also while the flag is down), then the next waiting
 	if (Alert.Kind != EGfxAlert::None)
 	{
@@ -1584,7 +1584,7 @@ void FBroadcastGfx::PumpGame(const AMatchDirector& D, const tag::Game& G)
 	const int32 Sc[2] = {D.ScoreShown(tag::TeamKey::Away), D.ScoreShown(tag::TeamKey::Home)};
 	const int32 To[2] = {G.timeouts.away, G.timeouts.home};
 	const int32 Pc = D.PlayClockShown();
-	const int32 PcSig = Pc >= 0 && Pc <= 10 ? Pc : -1;
+	const int32 PcSig = Pc >= 0 ? Pc : -1; // (the whole count: the bug is built again each second of it)
 	if (G.q != SigQ || FMath::FloorToInt(ShownClock) != SigClock || Sc[0] != SigScore[0] || Sc[1] != SigScore[1] || To[0] != SigTo[0] || To[1] != SigTo[1] ||
 		static_cast<int32>(G.poss) != SigPoss || static_cast<int32>(G.phase) != SigPhase || G.down != SigDown || FMath::RoundToInt(G.toGo) != SigToGo ||
 		FMath::RoundToInt(G.ballOn) != SigBall || St != SigState || PcSig != SigPlayClock || !SigHud.Equals(D.HudDown, ESearchCase::CaseSensitive))
@@ -1895,22 +1895,31 @@ void FBroadcastGfx::PaintBug(FGfxCanvas& C, const FVector2D& BugTL0)
 	const FVector2D TL = BugTL0 + FVector2D(0.0, FMath::RoundToDouble(14.0 * (1.0 - Vis)));
 	const float A0 = C.Alpha;
 	C.Alpha = A0 * Vis;
-	// the play clock's cell, behind the bug's right end: out in the last 10 s, red in the last 5
+	// the play clock's cell: the bug's last cell, out from the whistle to the snap (its whole count, 40 or 25 down to 0).
+	// The bar grows to the right as it slides out of the bug's right end - its height, its shadow and its top hairline -
+	// white figures on the bug's cell colour, the whole cell red with white figures in the last 5
 	const float Pc = Out3(PlayClockAmt);
-	if (Pc > 0.002f || bCheck)
-	{
-		const FVector2D P(TL.X + BugW - PcW + (PcW + 2.0) * (bCheck ? 1.f : Pc), TL.Y + 6.0);
-		Rect(C, P, FVector2D(PcW, BugH - 12.0), Cell, 0);
-		Rect(C, P + FVector2D(PcW - 3.0, 0.0), FVector2D(3.0, BugH - 12.0), Bug.PlayClock >= 0 && Bug.PlayClock <= 5 ? ZoneRed : Hair, 1);
-		Text(C, TxPlayClock, PlayClockStr, EGfxFont::PlayClock, P, FVector2D(PcW, BugH - 12.0), 1,
-			Bug.PlayClock >= 0 && Bug.PlayClock <= 5 ? FLinearColor(1.f, 0.25f, 0.2f) : Paper, 2);
-	}
+	const bool bPcOn = Pc > 0.002f || bCheck;
+	const double PcExt = bPcOn ? PcW * (bCheck ? 1.0 : static_cast<double>(Pc)) : 0.0;
+	const double BarW = BugW + PcExt;
 	// the state tab behind the top edge
 	PaintAlert(C, TL);
 	// the bar: a soft shadow, the dark base, a hairline along the top
-	Rect(C, TL + FVector2D(-6.0, -3.0), FVector2D(BugW + 12.0, BugH + 12.0), FLinearColor(0, 0, 0, 0.16f), 3, 6.f);
-	Rect(C, TL + FVector2D(0.0, 2.0), FVector2D(BugW, BugH + 2.0), FLinearColor(0, 0, 0, 0.35f), 3);
-	Rect(C, TL, FVector2D(BugW, BugH), Ink, 4);
+	Rect(C, TL + FVector2D(-6.0, -3.0), FVector2D(BarW + 12.0, BugH + 12.0), FLinearColor(0, 0, 0, 0.16f), 3, 6.f);
+	Rect(C, TL + FVector2D(0.0, 2.0), FVector2D(BarW, BugH + 2.0), FLinearColor(0, 0, 0, 0.35f), 3);
+	Rect(C, TL, FVector2D(BarW, BugH), Ink, 4);
+	if (bPcOn)
+	{
+		// (clipped to the bar past the bug's end: the part still inside slides out from under the down cell)
+		const bool bRed = Bug.PlayClock >= 0 && Bug.PlayClock <= 5;
+		const FVector2D P(TL.X + BugW - PcW + PcExt, TL.Y);
+		Clip(C, FVector2D(TL.X + BugW, TL.Y), FVector2D(FMath::Max(1.0, PcExt), BugH));
+		Rect(C, P, FVector2D(PcW, BugH), bRed ? ZoneRed : Cell, 5);
+		Text(C, TxPlayClock, PlayClockStr, EGfxFont::PlayClock, P, FVector2D(PcW, BugH), 1, Paper, 8);
+		Unclip(C);
+		// the rule between it and the down cell, as between the bug's other cells
+		if (!bRed) Rect(C, FVector2D(TL.X + BugW, TL.Y + 8.0), FVector2D(1.0, BugH - 16.0), Hair, 7);
+	}
 	for (int32 s = 0; s < 2; ++s)
 	{
 		const FGfxBugSide& Sd = Bug.Side[s];
@@ -1968,7 +1977,7 @@ void FBroadcastGfx::PaintBug(FGfxCanvas& C, const FVector2D& BugTL0)
 	}
 	if (Alert.Kind == EGfxAlert::Flag && !bCheck)
 		Rect(C, FVector2D(X, TL.Y), FVector2D(DownW, 3.0), WithA(FlagYellow, InOut(Clock, AlertT0, 0.28f, bAlertOut, AlertOutT0, 0.22f)), 9);
-	Rect(C, TL, FVector2D(BugW, 1.0), FLinearColor(1, 1, 1, 0.12f), 9);
+	Rect(C, TL, FVector2D(BarW, 1.0), FLinearColor(1, 1, 1, 0.12f), 9);
 	C.Alpha = A0;
 }
 
@@ -2762,8 +2771,11 @@ void SGridironOverlay::StartGfxShots()
 
 	// ---- the bug and its states, on the field colour
 	Shot(TEXT("bug"), 0.6, true);
-	Do([GfxOf, BaseBug] { if (FBroadcastGfx* X = GfxOf()) { FGfxScoreBug B = BaseBug(); B.Down = TEXT("3RD & 7"); B.Spot = B.Side[1].Abbr + TEXT(" 34"); B.PlayClock = 8; X->SetScoreBug(B); } });
-	Shot(TEXT("bug_playclock"), 0.5, true);
+	// (the play clock through its whole count: at the whistle, mid-count, and red in its last 5)
+	Do([GfxOf, BaseBug] { if (FBroadcastGfx* X = GfxOf()) { FGfxScoreBug B = BaseBug(); B.Down = TEXT("3RD & 7"); B.Spot = B.Side[1].Abbr + TEXT(" 34"); B.PlayClock = 40; X->SetScoreBug(B); } });
+	Shot(TEXT("bug_playclock40"), 0.5, true);
+	Do([GfxOf, BaseBug] { if (FBroadcastGfx* X = GfxOf()) { FGfxScoreBug B = BaseBug(); B.Down = TEXT("3RD & 7"); B.Spot = B.Side[1].Abbr + TEXT(" 34"); B.PlayClock = 12; X->SetScoreBug(B); } });
+	Shot(TEXT("bug_playclock12"), 0.3, true);
 	Do([GfxOf, BaseBug] { if (FBroadcastGfx* X = GfxOf()) { FGfxScoreBug B = BaseBug(); B.Down = TEXT("3RD & 7"); B.Spot = B.Side[1].Abbr + TEXT(" 34"); B.PlayClock = 4; X->SetScoreBug(B); } });
 	Shot(TEXT("bug_playclock_red"), 0.3, true);
 	Do([GfxOf, BaseBug] { if (FBroadcastGfx* X = GfxOf()) X->SetScoreBug(BaseBug()); });

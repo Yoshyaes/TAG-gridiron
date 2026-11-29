@@ -120,6 +120,20 @@ for r in sorted(out["metrics"], key=lambda r: (r["score"] is None, r["score"] if
         val = "unmeasured" if r["value"] is None else f"{r['value']:.3g}"
         sc = "  -" if r["score"] is None else f"{r['score']:4.1f}"
         lines.append(f"  {sc}  {r['cat']:12s} {r['label']:62s} {val:>10s}  band {r['band'][0]:g}-{r['band'][1]:g}  [{r['ref']}]")
+# shown truth (analyze.py R.shown_truth from catch_hands.py / ground_glide.py / throw_fit.py): reported, not scored yet
+st = src["game"].get("shown_truth") if src["game"] else None
+if st and "error" not in st and st.get("runs"):
+    out["reported"] = st
+    pc = lambda v: f"{100 * v:.0f}%" if isinstance(v, (int, float)) else "-"
+    lines += ["", "reported, not scored (what is drawn; no band yet):",
+              f"  catches with the ball > 30 cm from both hands at the catch  {pc(st.get('catch_far_share')):>5s}  of {st.get('catches')} "
+              f"(through the body first {pc(st.get('catch_thru_share'))})",
+              f"  ground glides >= 2 m outside fall captures, per game       {st.get('glides_per_game')}  "
+              f"({st.get('glide_m_per_game')} m a game, worst {st.get('worst_glide_m')} m)",
+              f"  standing throws on a run / rollout capture                  {pc(st.get('standing_run_share')):>5s}  "
+              f"({st.get('standing_on_run_capture')} of {st.get('standing_throws')} standing)"]
+elif st:
+    lines += ["", f"reported, not scored: shown truth unavailable ({st.get('error', 'no telemetry')})"]
 text = "\n".join(lines)
 print(text)
 if a.out:

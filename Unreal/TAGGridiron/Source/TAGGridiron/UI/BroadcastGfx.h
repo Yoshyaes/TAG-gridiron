@@ -6,7 +6,7 @@
 // One family of type (Roboto, the engine's own, Apache 2.0: Black for the numbers, Bold Condensed for the words). The bug
 // keeps the hierarchy the network graphics leads describe: the score and the clock first, the down and distance in a
 // neutral cell (white on dark: never yellow, which is the flag's colour and only the flag's), the timeouts as pips under
-// each team, the play clock only in its last 10 s. Every graphic is drawn in one leaf widget's paint (under the menus,
+// each team, the play clock through its whole count (40 or 25 down to 0, red in its last 5). Every graphic is drawn in one leaf widget's paint (under the menus,
 // over the HUD's text): boxes, the team marks and text that is shaped once when it changes (never in paint), every
 // move timed on the overlay's game clock with eased curves (the same on any frame rate).
 //
@@ -82,7 +82,7 @@ struct FGfxScoreBug
 	FString Clock;                 // "12:34" (empty: none, as at the final)
 	FString Down;                  // "3RD & 7", "1ST & GOAL", "KICKOFF", "EXTRA POINT", "TOUCHDOWN"
 	FString Spot;                  // "POR 34" (empty: none)
-	int32 PlayClock = -1;          // seconds; shown only at 10 and under (-1: off)
+	int32 PlayClock = -1;          // seconds, 0..40: shown for the whole count, red at 5 and under (-1: off)
 };
 
 /** What slides out of the top of the bug for a few seconds. In order of importance (a more important one takes the

@@ -396,3 +396,88 @@ Filmed (1080p; sheets in `Saved/ArmSweep/pass6/films`):
 - spikes: 3 - ball brought down and driven into the turf at his feet 0.33 s in, bouncing up in front.
 Only measured: the swat-height numbers, the let-go, the second contesting man, the named breakup man (7 a set), the bat
 kinds, throwaways and left-side throws. Not done: the one-handed catch side with a ball-in-frame camera (job 6).
+
+## Shown-truth tools (usage)
+
+Measured only from what the frame drew: the Ball actor, the visible mesh's hand / pelvis / head bones and the actor in
+the `-TagHlFull` telemetry (no new columns were needed). Catches and throws are found in the telemetry itself (the sim
+ball's held / air change), so every play of a clip file counts, not only the one its `evNNN.csv` describes. Every tool
+takes run folders (`telemetry/` + `run.log`) or telemetry folders, globs allowed, and prints the worst cases with run,
+clip, frame and sim time; `--film` adds the `Tools/QA/defects.py` command that re-films that clip, `--rows` every case,
+`--json OUT` everything.
+
+    python Tools/Realism/catch_hands.py  "%LOCALAPPDATA%/TAGAnim/p6A_*" [--events-only] [--film]
+    python Tools/Realism/ground_glide.py "%LOCALAPPDATA%/TAGAnim/p6A_*" [--min-m 1.0] [--film]
+    python Tools/Realism/throw_fit.py    "%LOCALAPPDATA%/TAGAnim/p6A_*" [--film]
+    python Tools/Realism/shown_truth.py  RUN [RUN ...]          (the three headline numbers per run and overall)
+
+- `catch_hands.py`: per catch, the drawn ball to each drawn hand on the frame the catch counts (the first held frame)
+  and the three after it, the gap's largest one-frame close after the catch (snap), whether the ball passed within 15 cm
+  of the pelvis-head line with both hands over 20 cm away from 0.25 s before the catch until it reached a hand (THRU;
+  `thru_flight` = flight frames only, the review's measure), one or two hands as drawn and as the capture is named.
+- `ground_glide.py`: spans of 6+ frames with the head under 75 cm (or the director's get-up playing) while the drawn
+  pelvis moves over 0.8 m/s; travel, the root's travel, duration, speeds, the sim's speed (context), capture at start /
+  middle / end. Headline = glides of 2 m or more outside fall / tackle captures (those are listed as fall slides).
+  Pop-ups: grounded 4+ frames, head over 140 cm within 8 frames.
+- `throw_fit.py`: per throw, the capture on the QB at the release, his drawn pelvis speed over the 0.4 s before it
+  started (standing under 1 m/s), the body's travel through the throw, the windup on screen against the capture's own
+  (its key from the log, else the clip time at the release) and the run-in never shown.
+
+Wired in, reported only (no band, no budget): `analyze.py` writes `R.shown_truth`, `score.py` prints it under
+"reported, not scored", `Tools/QA/defects.py` (the overnight gate's telemetry summary) puts it in defects.json / .md.
+
+Baseline, pass-6 "after" set (`%LOCALAPPDATA%/TAGAnim/p6A_*`, 14 games, 1008 plays, build 9538295):
+
+| measure | value | review (04-visual-evidence) |
+|---|---|---|
+| catches, ball > 30 cm from both hands at the catch | the review's 6 games: 27.5 % of 160 event-file catches (30.3 % of 211 found in the telemetry); all 14: 28.8 % of 518 | 41 of 155 (26 %) |
+| catches through the body before the hands | 6 games: 6 of 160 in flight frames, 22 (13.8 %) counting the frames after the catch; all 14: 79 of 518 (15.3 %), 13 in flight | 6 of 155 (flight) |
+| hand gap at the catch, median / p90 / max | 20 / 45 / 151 cm | ~20 / - / 148 cm |
+| one-handed as drawn / as named | 16 % / 39 % | - |
+| ground glides >= 2 m outside fall captures | 63, 4.5 a game, 21.2 m a game, worst 34.2 m (p6A_71 c012, ground + in-place get-up) | 63, 4.5 a game, worst 23.4 m (ground only) |
+| fall-capture slides >= 1 m | 1058 (63 of 3 m or more) | 1035 (60 of 3 m or more) |
+| pop-ups from the ground in <= 8 frames | 109, 7.8 a game (28 in live / post play) | ~4 frames on film (B1) |
+| standing throws (drawn) on a run / rollout capture | 188 of 407 (46 %) | 117 of 250 (sim speed) |
+| same with the review's sim-speed definition | 330 of 698 (47 %) | 117 of 250 (47 %) |
+| windup on screen vs the capture's own, median | 0.23 s vs 0.50 s (91 % under 0.6 of it) | sim 0.13-0.34 s, captures 0.4-0.8 s (05) |
+
+Where the numbers differ from the review: the review's scripts took catches from the event files only and looked at
+flight frames for THRU; its glide script kept replay frames and decided "fall" from three sampled frames. Its 117 of 250
+covered fewer throws (event-file plays). Validated case by case on the filmed runs: P23 c007 (C1) hand 49 cm with a 23 cm
+snap, P23 c010 (C2) THRU at 7.5 cm, QF47 c005 92 cm, p6A_7 c029 148 cm, p6A_71 c012 / p6A_97 c004 / p6A_113 c049 /
+p6A_127 c042 the review's four worst glides.
+
+## Step 1 fixes (2026-11-29: ground hold, throw by the feet, ball clock checked)
+
+Same 14 seeds and command line as p6A (`%LOCALAPPDATA%/TAGAnim/fx2_*`; final build re-checked on 7, 11, 29, 71 as
+`fx3_*`). Same plays and scores as p6A (1008 plays). Measured with the shown-truth tools above.
+
+- **Ground hold** (`AAthlete::Drive`, `BodyOnTurf`): while a one-shot has the body on the turf (hips < 58 cm or head
+  < 70 cm), the actor goes only where the capture's root takes it (no follow limit, no turn to the sim's facing, no
+  block spacing); no cut (tail / moving / lag / drop) takes a man off the turf; a capture that ends him there gets a
+  get-up (the keyed layout dive too), held where he lies; after it the offset closes at most 4 m/s over the sim's own
+  motion, and motion matching is asked for the same, so he runs it. A ball carrier's captures stay off the turf
+  (pzmin < 0.45 excluded: completed catches, interceptions, broken-tackle stumbles), so he is never held off the ball.
+- **Throw by the feet** (`PickThrowCapture`): the QB's mean velocity through the windup (the sim's own law while a throw
+  is pending) picks set (< 1 m/s) or moving; each capture's root speed over the 0.3 s to its release is measured
+  (set throws 0.49-1.46 m/s, rollouts / running throws 2.85-5.47); set kinds take only < 1.6 m/s captures, moving the
+  >= 2 m/s capture nearest his direction off the aim and his speed. Pools: set 21 of 48, quick 11 of 21, **deep 1 of 12**
+  (setDeepPass_D8 only, also the placed deep throw: thin), moving 26.
+- **Ball clock**: measured on fixed-30 fps film, men are drawn 16.7 ms behind the sim's step and the ball on it. Drawn on
+  the men's clock (fx2), catches got worse - ball > 30 cm from both hands at the catch 28.8 -> 38.8 %, last flight frame
+  to hand median 47 -> 60 cm - because only the actor roots lag: poses, AlignKey targets, the catch attach and the release
+  all run on the sim's current step. Reverted; fx3 is back at baseline (4 seeds: 29.1 % before, 31.8 % after).
+
+| measure | p6A | after |
+|---|---|---|
+| ground glides >= 2 m outside falls | 63, 4.5 a game, 21.2 m a game, worst 34.2 m | 46, 3.3 a game, 9.0 m a game, worst 3.7 m |
+| same, review definition | 49 | 25 |
+| pop-ups from the ground <= 8 frames | 109 (28 in play) | 90 (24 in play) |
+| standing throws on a run / rollout capture | 188 of 407 (46 %) | 0 of 409 |
+| same, review definition | 330 of 698 | 0 of 698 |
+| throws on a run / rollout capture at all | 358 of 750 | 14 of 750 (moving windups) |
+| catches, ball > 30 cm from both hands (4 seeds) | 29.1 % | 31.8 % (with the ball on the men's clock: 35.8 %) |
+
+What is left over 2 m is the captures' own travel on the turf (dive slides, root travel = body travel; the keyed layout
+dive's in-pose 3.3 m) and men repositioned between plays during a get-up. Film: `Saved/GroundFix/F71` (seed 71 Q2, the B2
+interception now an upright capture, sheet `Saved/GroundFix/sheets/B2_int_seed71_after.jpg`), `Saved/GroundFix/F23`.

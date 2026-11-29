@@ -217,11 +217,17 @@ public:
 	void PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, const FVector& SidelineDirW,
 		const FVector& BallPosW = FVector::ZeroVector, bool bContested = false, bool bAggressive = false, float CatchIn = -1.f);	// (CatchIn, on the catches / swats / kick catches / dives: seconds until the ball meets his hands. The library
 	// capture then starts where its own hands-on-the-ball moment comes that long from now; < 0: from its lead, as before.)
-	/** The sim just released a pass: play the throw that fits it (FAthleteAssets::EThrow). */
-	void PlayThrow(int32 Kind);
+	/** The sim just released a pass: play the throw that fits it (FAthleteAssets::EThrow). MoveW: his velocity (cm/s,
+	 *  world), AimW: toward the target - see PlayThrowTimed. */
+	void PlayThrow(int32 Kind, const FVector& MoveW, const FVector& AimW);
 	/** The throw from its windup, timed so the capture's release comes ReleaseIn seconds from now (when the sim lets the
-	 *  ball go); a one-shot, so the follow-through plays out. */
-	void PlayThrowTimed(int32 Kind, float ReleaseIn);
+	 *  ball go); a one-shot, so the follow-through plays out. The capture is chosen by how he moves through the windup
+	 *  (MoveW, cm/s world, the mean the sim will have him at): set feet (under 1 m/s) take only captures whose feet stay
+	 *  set; on the move (ThrowRunRK / ThrowRunLK), the moving capture whose travel off its facing is nearest his off the
+	 *  aim (AimW, world, toward the target) and whose speed is nearest his. */
+	void PlayThrowTimed(int32 Kind, float ReleaseIn, const FVector& MoveW, const FVector& AimW);
+	/** How fast a quarterback's windup must move him (cm/s) to take a throw on the move; under it his feet are set. */
+	static constexpr float ThrowMovingCm = 100.f;
 	/** The pass changed during its windup (the user's tap settled as a lob: Game/MatchFeel.cpp): the windup goes on as the
 	 *  throw of Kind, timed to the same release, unless the clip playing is already one of Kind's (nothing to change). The
 	 *  change of clip is dead-blended like any other (UTagRetargetAnimInstance). True: switched. */
@@ -257,6 +263,7 @@ public:
 	bool bThrowTimed = false;
 	UPROPERTY() TObjectPtr<UAnimationAsset> ThrowTimedClip;
 	int32 ThrowTimedKind = -1; // (the FAthleteAssets::EThrow it was picked for; -1 a shovel)
+	FVector ThrowMoveW = FVector::ZeroVector, ThrowAimW = FVector::ZeroVector; // (what it was picked for: RetimeThrow keeps them)
 	/** Paired tackle: the first tackler's hit decides the carrier's reaction (head on / from behind / from the side)
 	 *  and the pile's momentum (both players' masses and velocities). */
 	void ApplyHit(const FVector& TacklerVelW, float TacklerKg, const FVector& TacklerLoc);
@@ -379,6 +386,9 @@ public:
 	/** His hips over the turf as shown (cm), and where they are. */
 	float PelvisZ() const;
 	FVector PelvisAt() const;
+	/** The body as shown is on the turf: hips under 58 cm or head under 70 cm over the ground under him (lying, sitting, on
+	 *  all fours, kneeling low). While it is, it goes where its capture takes it and nowhere else (Drive). */
+	bool BodyOnTurf() const;
 	/** Where the user marker goes: on the turf under his visible body (the pelvis, its gait sway smoothed out), not
 	 *  his actor - a capture's root motion carries the body off the actor until the capture hands the travel back. */
 	FVector MarkerFeet() const;
@@ -435,6 +445,7 @@ public:
 	static void GazeStats(double& OutMeanDeg, double& OutMinDeg, int32& OutSamples, bool bReset);
 
 	const tag::Player* Player = nullptr;
+	friend class FForesightLab; // (foresight lab: Game/ForesightLab.h)
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneComponent> Root;
@@ -633,6 +644,9 @@ private:
 	bool bGettingUp = false;
 	bool bStoodUp = false;
 	FVector VisOffset = FVector::ZeroVector;
+	/** The most a body off its sim spot (after a get-up) closes on it, cm/s on top of the sim's own motion: the drift in
+	 *  Drive and motion matching's ask, so the legs run what the body covers. */
+	static constexpr float CatchUpCm = 400.f;
 	/** The body follows the sim on its own feet (motion matched locomotion): each frame it moves by what the playing
 	 *  clip's feet cover (the root travel as played, stride and orientation warp included), steered at the sim's spot.
 	 *  The planted foot then stays planted by construction; what the clip cannot do becomes a short lag behind the sim

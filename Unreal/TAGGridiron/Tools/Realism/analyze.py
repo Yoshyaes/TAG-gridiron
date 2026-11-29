@@ -438,6 +438,14 @@ if "refd" in D.columns:
     rf = rf[rf.refd.notna()]
     R["referee"] = {"within_1m_share": round(float((rf.refd < 100).mean()), 4) if len(rf) else None,
                     "min_cm": round(float(rf.refd.min()), 1) if len(rf) else None, "n": int(len(rf))}
+# shown truth (catch_hands.py, ground_glide.py, throw_fit.py): the drawn ball against the drawn hands at the catch, bodies
+# gliding on the ground, standing QBs throwing with run captures. Reported only (score.py lists them; no rubric band yet).
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shown_truth
+    R["shown_truth"] = {k: v for k, v in shown_truth.headline(TD, LOG).items() if k not in ("catch", "glide", "throw")}
+except Exception as e:  # (a report-only block must not stop the scorecard)
+    R["shown_truth"] = {"error": repr(e)}
 
 json.dump({"R": R, "plays": P.to_dict("records"), "desc": desc, "cmp": CM.to_dict("records")}, open(OUT, "w"), indent=1, default=float)
-print(json.dumps({k: R.get(k) for k in ("accel_free", "foot_plants", "foot_lock", "ball_air_max_x_yd", "celebrations", "role_mismatch", "framing", "referee")}, indent=1, default=float)[:4000])
+print(json.dumps({k: R.get(k) for k in ("accel_free", "foot_plants", "foot_lock", "ball_air_max_x_yd", "celebrations", "role_mismatch", "framing", "referee", "shown_truth")}, indent=1, default=float)[:5000])

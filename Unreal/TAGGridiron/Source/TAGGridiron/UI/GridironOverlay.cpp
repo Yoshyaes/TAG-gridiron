@@ -1642,15 +1642,24 @@ void SGridironOverlay::BuildPlayCall()
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 8, 0)[ CallTimerWidget() ] // (the call timer, UI/CallCoach.cpp)
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)
 		[
-			SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.08f, 0.10f, 0.14f, 1.f)).Padding(FMargin(16, 4))
+			// the play clock, where the user spends its count: large white figures on the bug's dark glass, the box red
+			// with white figures in its last 5 (as the score bug's cell)
+			SNew(SBorder).BorderImage(TagTheme::Round(4.f)).Padding(FMargin(18, 4, 18, 6))
+			.BorderBackgroundColor_Lambda([this] { const int32 P = Director ? Director->PlayClockShown() : -1; return FSlateColor(P >= 0 && P <= 5 ? FLinearColor(0.78f, 0.02f, 0.025f, 1.f) : FLinearColor(0.08f, 0.10f, 0.14f, 1.f)); })
 			[
-				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ SNew(STextBlock).Font(Font(9, "Bold")).ColorAndOpacity(Dim).Text(T(TEXT("PLAY CLOCK"))) ]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+				SNew(SBox).MinDesiredWidth(84)
 				[
-					SNew(STextBlock).Font(Font(28, "Bold"))
-					.Text_Lambda([this] { const int32 P = Director->PlayClockShown(); return T(P < 0 ? FString(TEXT("--")) : FString::Printf(TEXT(":%02d"), P)); })
-					.ColorAndOpacity_Lambda([this] { const int32 P = Director->PlayClockShown(); return FSlateColor(P >= 0 && P <= 5 ? FLinearColor(1.f, 0.25f, 0.2f) : FLinearColor::White); })
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+					[
+						SNew(STextBlock).Font(TagTheme::Font(10, "BoldCondensed", 80)).Text(T(TEXT("PLAY CLOCK")))
+						.ColorAndOpacity_Lambda([this] { const int32 P = Director ? Director->PlayClockShown() : -1; return FSlateColor(P >= 0 && P <= 5 ? FLinearColor(1.f, 1.f, 1.f, 0.85f) : TagTheme::Dim); })
+					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+					[
+						SNew(STextBlock).Font(TagTheme::Font(36, "Black")).ColorAndOpacity(TagTheme::Text)
+						.Text_Lambda([this] { const int32 P = Director ? Director->PlayClockShown() : -1; return T(P < 0 ? FString(TEXT("--")) : FString::Printf(TEXT(":%02d"), P)); })
+					]
 				]
 			]
 		];

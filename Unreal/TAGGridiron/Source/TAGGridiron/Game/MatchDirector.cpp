@@ -1,6 +1,7 @@
 #include "Game/MatchDirector.h"
 #include "Game/TagBindings.h"
 #include "Game/TackleMomentum.h"
+#include "Game/ForesightLab.h" // (foresight lab)
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
 #include "Misc/ScopeExit.h"
@@ -286,6 +287,7 @@ void AMatchDirector::BeginPlay()
 		FParse::Value(FCommandLine::Get(), TEXT("TagQuarterLen="), QLen);
 		StartMatch(3, 7, false, true, 1, true, QLen);
 	}
+	else if (FForesightLab::Boot(this)) {} // (foresight lab: -TagForesight)
 	else if (FParse::Param(FCommandLine::Get(), TEXT("TagHighlights")))
 	{
 		bHighlights = true;
@@ -2419,7 +2421,8 @@ void AMatchDirector::TickGapTest(float Dt)
 		if (Idx != GapLastThrow)
 		{
 			GapLastThrow = Idx;
-			QB->PlayThrow(Kinds[Idx]);
+			// (on the run: rolling to his right, then to his left, throwing ahead; set: standing)
+			QB->PlayThrow(Kinds[Idx], bRun ? FVector(0.f, Kinds[Idx] == FAthleteAssets::ThrowRunRK ? 400.f : -400.f, 0.f) : FVector::ZeroVector, FVector::ForwardVector);
 			UE_LOG(LogTemp, Display, TEXT("TAG gap test: throw kind %d"), Kinds[Idx]);
 		}
 		const FVector At = O + FVector(-600.f, 0.f, 0.f);
@@ -3478,10 +3481,24 @@ void AMatchDirector::Next()
 				return Go();
 			}
 			bTwoPoint = true;
+			// the try after a score: an administrative stop, 25 s on the play clock (once: the user's choice screen started it)
+			if (bRealClock && (bPlayClock25 || !bPlayClockOn))
+			{
+				PlayClockF = 25.f;
+				bPlayClockOn = true;
+			}
+			bPlayClock25 = false;
 			CallPlays(true);
 		};
 		if (UserOff() && !bPadPlayTest && !bFeelTest)
 		{
+			// (the user's try: its play clock, 25 after the score, runs from the choice screen; a kick turns it off)
+			if (bRealClock)
+			{
+				PlayClockF = 25.f;
+				bPlayClockOn = true;
+				bPlayClock25 = false;
+			}
 			State = EMatchState::Call;
 			if (bMulti) SetMenuOwner(CallerOf(G.poss));
 			Overlay->ShowPatChoice([this, Decide](bool bTwo) { SetMenuOwner(-1); Decide(bTwo); });
@@ -3492,6 +3509,7 @@ void AMatchDirector::Next()
 	}
 	const int QBefore = G.q;
 	const double ClockBefore = G.clock;
+	const int32 TimeoutsBefore = G.timeouts.home + G.timeouts.away; // (a timeout called in preSnap: the 25 s clock)
 	if (!G.preSnap())
 	{
 		// the period is over: the clock stops at the break and starts again at the next snap (what had run off since
@@ -3521,6 +3539,11 @@ void AMatchDirector::Next()
 	HudRunoffLeft = FMath::Max(0.0, HudRunoff - HudPreRun); // what the scorebug already took off since the whistle stays off
 	bRealClock = UserTeam.has_value() && !bAuto;
 	bClockLive = HudRunoff > 1.0 && G.clockRunning; // (a timeout, or the two-minute warning, stopped it)
+	// the play clock: 40 from the whistle, or 25 after an administrative stop - a penalty, a change of possession, a score
+	// or a kick (ApplyPlay), the two-minute warning (below), a timeout, a new period, or the clock off since (a kick, a
+	// pre-snap flag, delay of game) - set fresh as the call comes up
+	const bool bPlayClockAdmin = !bPlayClockOn || bPlayClock25 || G.timeouts.home + G.timeouts.away < TimeoutsBefore;
+	bPlayClock25 = false;
 	if (bRealClock)
 	{
 		// real seconds: the play clock keeps running from the whistle, the game clock with it while it runs. What the
@@ -3528,7 +3551,7 @@ void AMatchDirector::Next()
 		// warning, which stops it at 2:00
 		const bool bTwoMinStop = HudRunoff > 0.0 && !G.clockRunning;
 		HudRunoffLeft = bTwoMinStop ? 0.0 : FMath::Max(HudRunoff - HudPreRun, -FMath::Max(0.0, G.clock - 1.0));
-		if (!bPlayClockOn) PlayClockF = 40.f;
+		if (bPlayClockAdmin) PlayClockF = 25.f;
 		PlayClockSnap = 0.f;
 		PlayClockRate = 1.f;
 		HudRunoff = HudRunoffLeft;
@@ -3540,7 +3563,7 @@ void AMatchDirector::Next()
 	{
 		const float Use = HudRunoff > 1.0 ? static_cast<float>(HudRunoff) : FMath::FRandRange(24.f, 32.f);
 		PlayClockSnap = FMath::Clamp(40.f - Use, 1.f, 30.f);
-		if (!bPlayClockOn) PlayClockF = 40.f;
+		if (bPlayClockAdmin) PlayClockF = 25.f;
 		PlayClockF = FMath::Max(PlayClockF, PlayClockSnap);
 		PlayClockRate = FMath::Max(1.f, (PlayClockF - PlayClockSnap) / 4.f); // there by the snap (~4 s of call and pre-snap)
 		HudRunoff = HudRunoffLeft;
@@ -3555,6 +3578,7 @@ void AMatchDirector::Next()
 			*FString(UTF8_TO_TCHAR(G.home->abbr.c_str())), G.score.home, G.q == 2 ? TEXT("2ND") : TEXT("4TH")), Secs);
 		// (the game's clock already stands at 2:00; this call comes back here when the break is over)
 		HudRunoffLeft = 0.0;
+		bPlayClock25 = true; // (an administrative stop: the call after the break has 25 s)
 		return Wait(Secs);
 	}
 	// -TagFgTest: every possession kicks a field goal at once, from a new distance each time (look at the operation)
@@ -3819,7 +3843,9 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 	if (!bTwoPoint && Op->type != tag::PlayType::Kneel && Op->type != tag::PlayType::Spike)
 	{
 		std::optional<tag::Penalty> Pen = G.rollPresnap();
-		if (Pen && bRealClock && UserOff() && Pen->name == "Delay of Game") Pen.reset(); // the user's own play clock calls that
+		// a game on the real play clock: that clock calls delay of game (the user's at 0; a CPU offense always snaps in
+		// time), never the dice - a CPU offense's rolled one was called with seconds still on the clock
+		if (Pen && bRealClock && Pen->name == "Delay of Game") Pen.reset();
 		// (not called here: the flag came out as the play was picked, before anyone was at the line. It waits for the
 		// formation to set, as a false start or an offside does - CallPresnapFlag)
 		PendingPreFlag = Pen;
@@ -4110,6 +4136,7 @@ void AMatchDirector::ApplyPlay()
 	{
 		bLiveReturn = false;
 		const tag::PlayLog L = G.finishKickReturn(P);
+		bPlayClock25 = true; // (a kick returned: the next call has 25 s)
 		UE_LOG(LogTemp, Display, TEXT("TAG live return result: %s (caught %d, end %.1f yd, %s)"), *S(L.desc), P.catcher ? 1 : 0, P.result ? P.result->endX : 0.0, *S(P.endReason));
 		if (L.big == tag::LogTag::Turnover) Overlay->Banner(TEXT("FUMBLE"), S(L.desc), Bad);
 		else if (L.desc.find("Touchback") != std::string::npos) Overlay->Toast(TEXT("TOUCHBACK"));
@@ -4123,6 +4150,7 @@ void AMatchDirector::ApplyPlay()
 		bPlaceKick = false;
 		const tag::SpecialResult R = G.finishPlaceKick(P);
 		ReleaseHudScore();
+		bPlayClock25 = true; // (a kick: a miss or a block is the other side's ball, 25 s)
 		UE_LOG(LogTemp, Display, TEXT("TAG place kick result: %s (%s, look %d, blocked %d by %s, tipped %d, %.1f s)"), *S(R.desc), *S(P.endReason), P.placeLook,
 			P.placeBlocked ? 1 : 0, P.placeBlockBy ? *S(P.placeBlockBy->role) : TEXT("-"), P.placeTipped ? 1 : 0, P.t);
 		const tag::PlayLog* L = G.log.empty() ? nullptr : &G.log.back();
@@ -4140,6 +4168,8 @@ void AMatchDirector::ApplyPlay()
 	else
 	{
 		const tag::PlayLog L = G.finishPlay(P);
+		// an administrative stop - a penalty, a change of possession, a score: the next call's play clock is 25 (Next)
+		if (L.big == tag::LogTag::Penalty || G.poss != PossBefore || G.phase != tag::GamePhase::Scrimmage) bPlayClock25 = true;
 		if (L.big == tag::LogTag::Penalty)
 		{
 			// the call as the referee gives it: the foul, the team and the man ("Offensive Holding (#72 J.Smith)")
@@ -6130,16 +6160,15 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					if (O->side != Ev.a->side) Rush = FMath::Min(Rush, tag::dist(O->pos, Ev.a->pos));
 				int32 K = FAthleteAssets::ThrowSet;
 				static int32 GPressSeq = 0;
-				if (Sp > 2.5)
-				{
-					const FVector VW = Dir > 0 ? FVector(Ev.a->vel.x, -Ev.a->vel.y, 0) : FVector(-Ev.a->vel.x, Ev.a->vel.y, 0);
-					K = FVector::DotProduct(VW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
-				}
+				// (his feet as the ball goes: set under AAthlete::ThrowMovingCm, as the timed windup picks it)
+				const FVector VW = (Dir > 0 ? FVector(Ev.a->vel.x, -Ev.a->vel.y, 0) : FVector(-Ev.a->vel.x, Ev.a->vel.y, 0)) * YD;
+				const FVector AimW = (ToWorld(Ev.b->pos.x, Ev.b->pos.y, Dir) - ToWorld(Ev.a->pos.x, Ev.a->pos.y, Dir)).GetSafeNormal2D();
+				if (VW.Size2D() >= AAthlete::ThrowMovingCm) K = FVector::DotProduct(VW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
 				else if (Rush < 1.6) K = (GPressSeq++ % 2) ? FAthleteAssets::ThrowSidearmK : FAthleteAssets::ThrowFadeK;
 				else if (Sim->ball.lob) K = FAthleteAssets::ThrowTouchK;
 				else if (D > 28.0) K = FAthleteAssets::ThrowDeepK;
 				else if (D < 10.0) K = FAthleteAssets::ThrowQuickK;
-				Q->PlayThrow(K);
+				Q->PlayThrow(K, VW, AimW);
 				UE_LOG(LogTemp, Verbose, TEXT("TAG throw kind %d (%.0f yd, qb %.1f yd/s, rush %.1f yd%s)"), K, D, Sp, Rush, Sim->ball.lob ? TEXT(", lob") : TEXT(""));
 			}
 		}
@@ -6637,19 +6666,33 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		{
 			const tag::Ent* QE = Sim->qb;
 			const double D = Sim->pendingThrow->tgt ? tag::dist(QE->pos, Sim->pendingThrow->tgt->pos) : 20.0;
-			const double Sp = tag::len(QE->vel);
 			double Rush = 99.0;
 			for (const tag::Ent* O : Sim->ents)
 				if (O->side != QE->side) Rush = FMath::Min(Rush, tag::dist(O->pos, QE->pos));
+			// how he moves through the windup the capture shows: while a throw is pending the sim steers him toward a third
+			// of his speed (PlaySim::thinkQB), by its own motion law (PlaySim::steerVel, read only) - his mean velocity from
+			// now to the release. (His speed as the windup started, over 2.5 yd/s, picked a rollout for a man the sim had all
+			// but stopped; under it the set family, which held rollouts and running throws: review 04, A.)
+			FVector MoveW = FVector::ZeroVector;
+			{
+				tag::V2 V = QE->vel, Sum{0.0, 0.0};
+				int32 Nv = 0;
+				for (double Tw = 0.0; Tw < Sim->pendingThrow->at - Sim->t && Nv < 120; Tw += tag::SIM_DT, ++Nv)
+				{
+					V = Sim->steerVel(QE, V, tag::scale(V, 0.3), tag::SIM_DT);
+					Sum = tag::add(Sum, V);
+				}
+				const tag::V2 Mean = Nv ? tag::scale(Sum, 1.0 / Nv) : QE->vel;
+				MoveW = (Dir > 0 ? FVector(Mean.x, -Mean.y, 0) : FVector(-Mean.x, Mean.y, 0)) * YD;
+			}
+			const FVector AimW = Sim->pendingThrow->tgt ? (ToWorld(Sim->pendingThrow->tgt->pos.x, Sim->pendingThrow->tgt->pos.y, Dir) - ToWorld(QE->pos.x, QE->pos.y, Dir)).GetSafeNormal2D()
+				: Q->GetActorForwardVector();
+			const bool bMovingW = MoveW.Size2D() >= AAthlete::ThrowMovingCm;
 			int32 K = FAthleteAssets::ThrowSet;
 			static int32 GPressSeqW = 0;
 			const bool bWindTouch = Sim->pendingThrow->lob || Sim->pendingThrow->style == 2;
 			bThrowTimedStand = false;
-			if (Sp > 2.5)
-			{
-				const FVector VW = Dir > 0 ? FVector(QE->vel.x, -QE->vel.y, 0) : FVector(-QE->vel.x, QE->vel.y, 0);
-				K = FVector::DotProduct(VW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
-			}
+			if (bMovingW) K = FVector::DotProduct(MoveW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
 			else if (Rush < 1.6) K = (GPressSeqW++ % 2) ? FAthleteAssets::ThrowSidearmK : FAthleteAssets::ThrowFadeK;
 			else
 			{
@@ -6666,8 +6709,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			bThrowTimedTouch = bWindTouch;
 			// (a man a few yards off: the pack's shovel - underhand, out of the set or on the move)
 			const bool bShovel = Sim->pendingThrow->shovel; // (the sim's call as the throw started: the clip and the flight agree)
-			if (bShovel) Q->PlayShovelTimed(Sp > 2.5, static_cast<float>(Sim->pendingThrow->at - Sim->t));
-			else Q->PlayThrowTimed(K, static_cast<float>(Sim->pendingThrow->at - Sim->t));
+			if (bShovel) Q->PlayShovelTimed(bMovingW, static_cast<float>(Sim->pendingThrow->at - Sim->t));
+			else Q->PlayThrowTimed(K, static_cast<float>(Sim->pendingThrow->at - Sim->t), MoveW, AimW);
 			UE_LOG(LogTemp, Display, TEXT("TAG throw type: style %d lob %d %s, %.1f yd, clip key %d"), Sim->pendingThrow->style, Sim->pendingThrow->lob ? 1 : 0,
 				bShovel ? TEXT("shovel") : TEXT("overhand"), D, K);
 			if (bShovel) bThrowTimedStand = false;
@@ -8974,7 +9017,12 @@ void AMatchDirector::Tick(float Dt)
 			!BroadcastHoldsClock();
 		if (bBetween && !UGameplayStatics::IsGamePaused(this)) // (the pause menu holds both clocks)
 		{
-			PlayClockF = FMath::Max(0.f, PlayClockF - Dt);
+			// (-TagCallTour pictures every play-call screen over the game's first call: the clock holds while it does)
+			static const bool bCallTour = FParse::Param(FCommandLine::Get(), TEXT("TagCallTour"));
+			if (!(bCallTour && State == EMatchState::Call)) PlayClockF = FMath::Max(0.f, PlayClockF - Dt);
+			// a CPU offense always snaps in time (TickPresnap: at 1.5 s, once set): its clock never runs out on it - a user
+			// defense taking his time over the call, men still walking up at the end - it holds at its last second
+			if (Game && !UserOff()) PlayClockF = FMath::Max(PlayClockF, FMath::Min(1.f, PlayClockF + Dt));
 			// (multiplayer: the defense's caller taking his time is not the offense's delay of game - the clock holds at 10
 			// while his call is up)
 			if (bMulti && State == EMatchState::Call && Humans.IsValidIndex(MenuOwner) && Game && KeyOf(Humans[MenuOwner].Team) != Game->poss)
@@ -8992,6 +9040,7 @@ void AMatchDirector::Tick(float Dt)
 			bPlayClockOn = false;
 			HudRunoffLeft = 0.0;
 		}
+		else if (State == EMatchState::Live) bPlayClockOn = false; // (a live return or a place kick: no play clock while the ball is live)
 	}
 	else if (bPlayClockOn)
 	{
@@ -9017,6 +9066,7 @@ void AMatchDirector::Tick(float Dt)
 			bPlayClockOn = false; // a kick (punt, field goal) snaps with the clock where the game has it
 			HudRunoffLeft = 0.0;
 		}
+		else if (State == EMatchState::Live) bPlayClockOn = false; // (a live return or a place kick)
 	}
 	{
 		// -TagMenuShot: screenshot the main menu with its UI (gamepad focus frame), then quit
@@ -9355,6 +9405,7 @@ void AMatchDirector::Tick(float Dt)
 		BroadcastSkip(bSkipPress); // (the one skip rule: the lead shot, else the last of the beat - MatchBroadcast.cpp)
 		if (Timer <= 0)
 		{
+			if (FForesightLab::WantsPlay(this)) { State = EMatchState::Foresight; break; } // (foresight lab)
 			if (!bTackleCam && !bHurryNext && !bSpikeNext && StartReplay()) break;
 			Overlay->SetClockOffset(0);
 			ApplyPlay();
@@ -9362,6 +9413,9 @@ void AMatchDirector::Tick(float Dt)
 		break;
 	case EMatchState::Replay:
 		TickReplay(SDt, bSkipPress); // (the package: its angles, its ramp, the wipe - MatchBroadcast.cpp)
+		break;
+	case EMatchState::Foresight: // (foresight lab)
+		FForesightLab::TickState(this, SDt);
 		break;
 	case EMatchState::Kick:
 		UpdateKick(SDt);
