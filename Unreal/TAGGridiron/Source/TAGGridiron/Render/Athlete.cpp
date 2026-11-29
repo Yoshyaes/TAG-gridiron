@@ -779,7 +779,10 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 			if (MinEventSpeed > 0.f && (!(*E)->TryGetNumberField(*(FString(Field) + TEXT("_ms")), Ms) || Ms < MinEventSpeed)) continue;
 			C.Start = FMath::Max(0.f, (static_cast<float>(Frame) - LeadFrames) / 30.f);
 		}
-		if (C.Len - C.Start < MinAfter) continue;
+		// (the throws: on their release as measured from the hand once loaded - FillPackLoaded - not the index's, which puts
+		// it on the last frame's snap for many on-the-move throws: QB_Pass_1429_6 ... Short_D1 at 1.60 s against 0.50 measured)
+		const bool bThrowSink = &Sink == &PackThrowsSet || &Sink == &PackThrowsQuick || &Sink == &PackThrowsDeep || &Sink == &PackThrowsRollR || &Sink == &PackThrowsRollL;
+		if (!bThrowSink && C.Len - C.Start < MinAfter) continue;
 		// the families the sim plays on men who stay on their feet (an engagement, a get-off, a rush move won or lost)
 		// take no capture that puts its man on the turf: "Block_Impact" also matched RunBlock_Impact_Force, a drive
 		// block both men finish on the ground (pelvis 14-20 cm), and an ordinary run block laid both linemen out with
@@ -1197,6 +1200,9 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		PackTimed(TEXT("Quarterback"), {TEXT("Pass_Set"), TEXT("Throw"), TEXT("Pass_")}, {}, ThrowNone, 24, Seed + 50, TEXT("release"), 7, 0.6f, 8.f, PackThrowsSet);
 		PackTimed(TEXT("Quarterback"), {TEXT("Quick"), TEXT("Short"), TEXT("Bullet_D2"), TEXT("Slant")}, {TEXT("Pass"), TEXT("Throw")}, ThrowNone, 12, Seed + 51, TEXT("release"), 7, 0.6f, 8.f, PackThrowsQuick);
 		PackTimed(TEXT("Quarterback"), {TEXT("Deep"), TEXT("D8"), TEXT("Bomb"), TEXT("Long")}, {TEXT("Pass"), TEXT("Throw")}, ThrowNone, 12, Seed + 52, TEXT("release"), 7, 0.6f, 8.f, PackThrowsDeep);
+		// (and the set deep throws the pack files under Catching: MADNMAY04_0022 deepPass D1, 0027 Set_Deep_Pass D7 - the deep
+		// set-feet pool was one capture, setDeepPass_D8)
+		PackTimed(TEXT("Catching"), {TEXT("QB_deepPass"), TEXT("Set_Deep_Pass")}, {}, ThrowNone, 4, Seed + 55, TEXT("release"), 7, 0.6f, 8.f, PackThrowsDeep);
 		PackTimed(TEXT("Quarterback"), {TEXT("Rollout"), TEXT("Roll_"), TEXT("Run_")}, {TEXT("Right"), TEXT("_Rt"), TEXT("HeadRight"), TEXT("_R_")}, ThrowNone, 8, Seed + 53, TEXT("release"), 7, 0.6f, 8.f, PackThrowsRollR);
 		PackTimed(TEXT("Quarterback"), {TEXT("Rollout"), TEXT("Roll_"), TEXT("Run_")}, {TEXT("Left"), TEXT("_Lt"), TEXT("HeadLeft"), TEXT("_L_")}, ThrowNone, 8, Seed + 54, TEXT("release"), 7, 0.6f, 8.f, PackThrowsRollL);
 		const std::initializer_list<const TCHAR*> KickNone = {TEXT("Fake"), TEXT("Block"), TEXT("Holder"), TEXT("Hold"), TEXT("Snap"), TEXT("Return"), TEXT("Catch"), TEXT("Onside"), TEXT("Celeb"), TEXT("Miss"), TEXT("Hurr"), TEXT("Lineup"), TEXT("LINEUP"), TEXT("Idle"), TEXT("Walk"), TEXT("Jog"), TEXT("Long_Snap")};
@@ -1496,7 +1502,7 @@ void FAthleteAssets::LoadNextPackChunk()
 static float CatchContactT(const UAnimSequence* Seq, float Mark, FVector* OutHand = nullptr, float NameZ = -1.f)
 {
 	// (and where the ball is in the capture then, off its root in the root's frame (cm): the two hands' middle, or the
-	// reaching hand's - what the body is seated by onto the ball, AAthlete::CatchSeat)
+	// reaching hand's: the catch fit's height and side)
 	struct FHit { float T = -1.f; FVector Hand = FVector::ZeroVector; };
 	static TMap<const UAnimSequence*, FHit> Seen;
 	if (const FHit* Hit = Seen.Find(Seq)) { if (OutHand) *OutHand = Hit->Hand; return Hit->T; }
@@ -1741,6 +1747,15 @@ void FAthleteAssets::FillPackLoaded()
 			if (C.Anim) continue;
 			UAnimSequence* Seq = Cast<UAnimSequence>(C.Path.ResolveObject());
 			if (!Seq || !Seq->HasAnyFlags(RF_LoadCompleted)) continue;
+			// (a throw: its release measured from its throwing hand - ThrowReleaseMeasure, the top of the arm's arc - wherever the
+			// index's mark is, and room enough after it for the follow-through, as the index's 0.6 s from 7 frames before it)
+			if (T.Sink == &PackThrowsSet || T.Sink == &PackThrowsQuick || T.Sink == &PackThrowsDeep || T.Sink == &PackThrowsRollR || T.Sink == &PackThrowsRollL)
+			{
+				const FThrowMeasure M = ThrowReleaseMeasure(Seq);
+				const float MRel = M.Rel >= 0.f ? M.Rel : M.Peak;
+				if (MRel >= 0.15f) C.Start = FMath::Max(0.f, MRel - 7.f / 30.f);
+				if (C.Len - C.Start < 0.6f) { C.Path.Reset(); continue; } // (no room for the follow-through: never this draw)
+			}
 			Keep(Seq);
 			C.Anim = Seq;
 			// (the catches': their own hands-on-the-ball moment, not the index's reach mark; arm sweep 3)
@@ -3125,7 +3140,7 @@ float AAthlete::OneShotClipT() const
 {
 	// (the one-shot's own clock, each frame at that frame's rate: the source instance's GetCurrentTime stays at the start
 	// position while the motion matching instance plays a clip, so it cannot be read)
-	return OneShot && OneShotLeft > 0.f ? OneShotPos : -1.f;
+	return InPlanScene() ? PlanClipT : OneShot && OneShotLeft > 0.f ? OneShotPos : -1.f;
 }
 
 void AAthlete::AlignKey(float EventIn)
@@ -3146,6 +3161,7 @@ void AAthlete::AlignKey(float EventIn)
 
 float AAthlete::OneShotKeyIn() const
 {
+	if (InPlanScene()) return PlanKey >= 0.f && PlanRate > 0.f ? (PlanKey - PlanClipT) / PlanRate : NAN;
 	if (!OneShot || OneShotLeft <= 0.f || OneShotKeyT < 0.f || OneShotRate <= 0.f) return NAN;
 	return (OneShotKeyT - OneShotClipT()) / OneShotRate;
 }
@@ -3165,6 +3181,7 @@ void AAthlete::PlayPreSnapShot(UAnimationAsset* Clip)
 void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 {
 	if (!Clip || bRagdoll) return;
+	DropPlanScene();
 	OneShot = Clip;
 	bPreShot = false;
 	bOneShotCatch = false;
@@ -3173,7 +3190,6 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 	OneShotStart = Start;
 	OneShotPos = Start;
 	OneShotKeyT = -1.f; // (the timed starts set it after: a throw's release, a catch's contact)
-	bOneShotHand = false;
 	bOneShotDrop = false;
 	RunDblOn = nullptr; // (a run double's part sets it again: PlayRepRunDouble)
 	OneShotRate = 1.f + StyleJitter * 0.07f; // each player's own timing, within 7 %
@@ -4251,6 +4267,7 @@ void AAthlete::StartRagdoll(const FVector& VelWorld)
 {
 	USkeletalMeshComponent* V = Visible();
 	if (bRagdoll || !V->GetPhysicsAsset()) return;
+	DropPlanScene();
 	bRagdoll = true;
 	DownTime = 0.f;
 	FaceFollowBody(true);
@@ -4286,8 +4303,6 @@ static void PlayAtKey(AAthlete& A, const FAthleteAssets::FPackClip& P, int32 Lea
 	const float From = AAthlete::ArmSweepOff() ? TagCatchStart(P.Start, Lead, CatchIn, Rate) : CatchIn >= 0.f ? FMath::Max(0.f, K - FMath::Min(CatchIn * Rate, K)) : P.Start;
 	A.PlayOneShotFrom(P.Anim, From);
 	A.OneShotKeyT = K;
-	A.OneShotHand = P.ContactHand;
-	A.bOneShotHand = !AAthlete::ArmSweepOff() && P.Contact >= 0.f && !P.ContactHand.IsNearlyZero();
 }
 
 /** The one-man catch capture in the draw that fits this ball: his gait, where the ball comes from, its height. */
@@ -4539,9 +4554,10 @@ namespace
 	{
 		OutWantDeg = OutDeg = OutSpeed = 0.f;
 		auto DegOff = [](const FVector& F, const FVector& D) { return FMath::RadiansToDegrees(FMath::Atan2(F.X * D.Y - F.Y * D.X, F.X * D.X + F.Y * D.Y)); };
-		// (measured: a set throw's step into the release carries its root 0.5-1.0 m/s through the windup; the rollouts and
+		// (measured: a set throw's step into the release carries its root 0.5-1.65 m/s through the windup; the rollouts and
 		// running throws 2-4 m/s. Under SetCm its feet are set, from MoveCm it is a throw on the move, between it is neither.)
-		constexpr float SetCm = 160.f, MoveCm = 200.f;
+		// (165: MADNMAY04_0080's back-step deep throw carries its root 1.63 m/s and was the one set deep throw left out)
+		constexpr float SetCm = 165.f, MoveCm = 200.f;
 		{
 			// (-TagHlFull: each family as measured, once per draw - how deep the set and moving pools are)
 			static int32 LoggedN = -1;
@@ -4732,7 +4748,6 @@ bool AAthlete::PlayBallDefense(int32 Gait, bool bInt, float CatchIn, float BallZ
 		PlayOneShotFrom(P.Anim, TagCatchStart(P.Start, 4, CatchIn, 1.f + StyleJitter * 0.07f));
 		OneShotKeyT = P.Start + 4.f / 30.f;
 	}
-	if (!bInt) bOneShotHand = false; // (a swat's hand is not seated onto the ball: it knocks it on)
 	// (a play on the ball: not cut for lagging his sim spot before it gets there - a defender at 9 m/s on a swat timed from
 	// 0.6 s out was cut 0.1 s short of its hands and met the breakup on his sprint; arm sweep 4)
 	if (!ArmSweepOff()) bOneShotDrop = true;
@@ -4765,7 +4780,6 @@ bool AAthlete::PlayHandsUp(float BallIn)
 		if ((C.Name.Contains(TEXT("Jog")) || C.Name.Contains(TEXT("Sprint"))) == bMoving) { P = &C; break; }
 	if (!P) P = &A.PackDLHandsUp[0];
 	PlayAtKey(*this, *P, 4, BallIn, 1.f + StyleJitter * 0.07f);
-	bOneShotHand = false;
 	bOneShotDrop = true;
 	UE_LOG(LogTemp, Display, TEXT("TAG hands up #%d: %s, %.2f s out"), Player ? Player->number : -1, *P->Name, BallIn);
 	return true;
@@ -4783,7 +4797,6 @@ bool AAthlete::PlayBat(float BatIn)
 			if (A.PackSwatRun[(Sq + k) % A.PackSwatRun.Num()].Name.Contains(TEXT("Jump"))) P = &A.PackSwatRun[(Sq + k) % A.PackSwatRun.Num()];
 	if (!P) return false;
 	PlayAtKey(*this, *P, 4, BatIn, 1.f + StyleJitter * 0.07f);
-	bOneShotHand = false;
 	bOneShotDrop = true; // (a play on the ball: kept through the rush's lag until the ball is there)
 	UE_LOG(LogTemp, Display, TEXT("TAG bat #%d: %s, %.2f s out"), Player ? Player->number : -1, *P->Name, BatIn);
 	return true;
@@ -5617,6 +5630,7 @@ void AAthlete::BeginPairedFall(UAnimationAsset* Clip, const FVector& From, const
 {
 	if (!Clip || bRagdoll) return;
 	ClearReplayHold();
+	DropPlanScene();
 	OneShot = nullptr;
 	OneShotLeft = 0.f;
 	TackledLeft = 0.f;
@@ -5689,6 +5703,7 @@ void AAthlete::BeginScene(UAnimSequence* Clip, const FVector& AnchorW, float Yaw
 {
 	if (!Clip || bRagdoll) return;
 	ClearReplayHold();
+	bPlanScene = false; // (BeginPlanScene sets it again after)
 	OneShot = nullptr;
 	OneShotLeft = 0.f;
 	TackledLeft = 0.f;
@@ -5734,19 +5749,114 @@ void AAthlete::TickScene(float DeltaTime)
 	}
 	// the capture's root carries the body (the same transform a library fall uses: TickFall), the pose set at the time
 	// the root was taken at, held a frame short of the end
-	const float Tc = FMath::Clamp(SceneStart + SceneT * SceneRate, 0.f, FMath::Max(SceneStart, Seq->GetPlayLength() - 1.f / 30.f));
+	// (a planned play on the ball keeps its own clock: its rate is nudged to keep the contact on the sim's moment)
+	if (bPlanScene) PlanClipT += DeltaTime * PlanRate;
+	const float Tc = FMath::Clamp(bPlanScene ? PlanClipT : SceneStart + SceneT * SceneRate, 0.f, FMath::Max(SceneStart, Seq->GetPlayLength() - 1.f / 30.f));
 	const FTransform RM = Seq->ExtractRootMotionFromRange(SceneStart, Tc, FAnimExtractContext(0.0, true));
 	const USkeletalMeshComponent* V = Visible();
 	FTransform Crel = V ? V->GetComponentTransform().GetRelativeTransform(GetActorTransform()) : FTransform::Identity;
 	Crel.SetScale3D(FVector::OneVector);
 	const FTransform Now = Crel.Inverse() * RM * Crel * FTransform(FRotator(0, SceneYaw, 0), SceneAnchor);
 	const float Yaw = Now.Rotator().Yaw;
-	const float EaseA = 1.f - FMath::SmoothStep(0.f, 0.3f, SceneT);
+	const float EaseA = bPlanScene ? PlanEaseAt(SceneT) : 1.f - FMath::SmoothStep(0.f, 0.3f, SceneT);
 	const FVector Ease = SceneEaseOff * EaseA;
 	SetActorLocationAndRotation(FVector(Now.GetLocation().X + Ease.X, Now.GetLocation().Y + Ease.Y, SceneAnchor.Z), FRotator(0, Yaw + SceneEaseYaw * EaseA, 0));
 	SmoothedYaw = Yaw + SceneEaseYaw * EaseA;
 	PlayClip(Seq, false, 0.f, SceneStart);
 	if (UAnimSingleNodeInstance* SI = Body->GetSingleNodeInstance()) SI->SetPosition(Tc, true);
+}
+
+void AAthlete::BeginPlanScene(UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float EaseSecs, bool bDrop)
+{
+	if (!Clip || bRagdoll) return;
+	// (from where he stands and the way he faces: the scene's own ease takes both out by the contact - not the 0.3 s of a
+	// staged scene, and not cut at 80 cm, the planner having capped what it asks of it)
+	const FVector Was = GetActorLocation();
+	const float WasYaw = static_cast<float>(GetActorRotation().Yaw);
+	BeginScene(Clip, AnchorW, YawW, Start, false);
+	bPlanScene = true;
+	bPlanDrop = bDrop;
+	PlanClipT = Start;
+	PlanRate = 1.f;
+	PlanKey = Key;
+	OneShotKeyT = Key; // (the telemetry's key moment: OneShotKeyIn)
+	PlanEaseDur = FMath::Max(0.05f, EaseSecs);
+	SceneEaseOff = FVector(Was.X - SceneAnchor.X, Was.Y - SceneAnchor.Y, 0.f);
+	SceneEaseYaw = FMath::FindDeltaAngleDegrees(YawW, WasYaw);
+	SetActorLocationAndRotation(FVector(Was.X, Was.Y, SceneAnchor.Z), FRotator(0, WasYaw, 0));
+	SmoothedYaw = WasYaw;
+	CatchHoldLeft = 0.f;
+}
+
+void AAthlete::DropPlanScene()
+{
+	if (!bPlanScene) return;
+	bPlanScene = false;
+	if (!bScene) return;
+	bScene = false;
+	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
+	VisOffset.Z = 0.f;
+	SmoothedYaw = static_cast<float>(GetActorRotation().Yaw);
+	CurrentAnim.Reset();
+}
+
+float AAthlete::PlanEaseAt(float T) const
+{
+	return 1.f - FMath::SmoothStep(0.f, PlanEaseDur, T);
+}
+
+bool AAthlete::ShiftPlanScene(const FVector& DeltaW)
+{
+	if (!InPlanScene()) return false;
+	const FVector D(DeltaW.X, DeltaW.Y, 0.f);
+	const float W = PlanEaseAt(SceneT);
+	// (the body stays put this frame: what the ease puts on him now is the old offset less the shift, taken out by the
+	// contact as before - too little of the ease left, and that would be a dash)
+	if (W < 0.25f) return false;
+	SceneAnchor += D;
+	SceneEaseOff -= D / W;
+	return true;
+}
+
+void AAthlete::HandBackPlanScene()
+{
+	if (!InPlanScene()) return;
+	UAnimSequence* Seq = SceneClip.Get();
+	const float T = FMath::Clamp(PlanClipT, 0.f, Seq ? FMath::Max(0.f, Seq->GetPlayLength() - 1.f / 30.f) : 0.f);
+	bScene = false;
+	bPlanScene = false;
+	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
+	VisOffset.Z = 0.f;
+	SmoothedYaw = static_cast<float>(GetActorRotation().Yaw);
+	CurrentAnim.Reset();
+	if (!Seq) return;
+	// the same capture plays on as his one-shot, from where it is (CurrentClip is it already: no restart, no crossfade);
+	// the follower steers its steps onto his sim spot from here, and its catch tail / drop cut rules end it
+	OneShot = Seq;
+	bPreShot = false;
+	bOneShotPA = false;
+	bOneShotRep = false;
+	RunDblOn = nullptr;
+	bOneShotCatch = !bPlanDrop;
+	bOneShotDrop = bPlanDrop;
+	OneShotRate = 1.f;
+	OneShotStart = OneShotPos = T;
+	OneShotAge = 1.f;
+	OneShotKeyT = PlanKey;
+	OneShotLeft = FMath::Max(0.05f, Seq->GetPlayLength() - T - 0.07f);
+	if (UAnimSingleNodeInstance* SI = Body->GetSingleNodeInstance()) { SI->SetPosition(T, false); SI->SetPlayRate(1.f); }
+	// (and its own steps this frame for the follower's first: else the first frame back is the drift onto the spot)
+	if (Seq->HasRootMotion())
+	{
+		const double S = FMath::Clamp(T - 0.05, 0.0, static_cast<double>(Seq->GetPlayLength())), E = FMath::Clamp(T + 0.05, 0.0, static_cast<double>(Seq->GetPlayLength()));
+		if (E > S + 1e-3 && MHBody)
+		{
+			FVector V = MHBody->GetComponentTransform().TransformVectorNoScale(Seq->ExtractRootMotionFromRange(S, E, FAnimExtractContext(0.0, true)).GetTranslation() / (E - S));
+			V.Z = 0.f;
+			FollowVel = V.GetClampedToMaxSize(1100.f);
+			bFollowActive = true;
+		}
+	}
 }
 
 float AAthlete::FallClipTime() const
@@ -6014,6 +6124,7 @@ void AAthlete::ResetPose()
 {
 	ClearReplayHold();
 	bReplaying = false;
+	if (bPlanScene) { bPlanScene = false; bScene = false; } // (a planned play on the ball never outlives its play)
 	VisOffset = FVector::ZeroVector;
 	bGettingUp = false;
 	bStoodUp = false;
@@ -6386,7 +6497,10 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	}
 	if (bScene)
 	{
-		if (Anim == TEXT("scene"))
+		// (a planned play on the ball runs until the planner hands him back, whatever the sim calls his state meanwhile -
+		// never into the next play)
+		if (bPlanScene && bPreSnap) DropPlanScene();
+		if (Anim == TEXT("scene") || bPlanScene)
 		{
 			TickScene(DeltaTime);
 			return;
@@ -6464,11 +6578,9 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		VisOffset.Z = 0.f;
 		// (an offset already past the limit when the following starts - a dive's travel, a get-up - comes in at 1.5 m/s,
 		// not in one frame)
-		// (through a catch's capture, up to its hands on the ball, the body keeps to 20 cm of the spot the sim catches it
-		// at: the captures' own feet carried their receivers 40-60 cm off it - a strafing catch's side step - and the
-		// ball, brought to that spot, met him 40-95 cm from his hands. Filmed -TagCatchCheck, p23.)
-		const bool bCatchHold = bOneShotCatch && OneShot && OneShotLeft > 0.f && OneShotAge < 0.6f;
-		const float Max = FMath::Max(bCatchHold ? FMath::Min(FollowMax, 20.f) : FollowMax, Was - 150.f * DeltaTime);
+		// (a catch's capture is now planned from the throw, its root carrying him - Game/PassPlan.h - and handed back here at
+		// the frame nearest his sim spot: the 20 cm catch hold over it is gone)
+		const float Max = FMath::Max(FollowMax, Was - 150.f * DeltaTime);
 		if (VisOffset.SizeSquared2D() > Max * Max) VisOffset = VisOffset.GetClampedToMaxSize2D(Max);
 	}
 	else
@@ -6543,32 +6655,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	const bool bFall = Anim == TEXT("down") || Anim == TEXT("tackle") || Anim == TEXT("dive");
 	bRepClip = false; // (set again below while his part of a two-man capture plays)
 	if (bAvoidMe) AvoidOthers(Location, VelWorld, DeltaTime);
-	// the catch seat (arm sweep 3): over the last half second before a timed catch capture's hands-on-the-ball frame the
-	// body is eased (<= 70 cm, 220 cm/s) to where those hands - the capture's own, off its root - meet the ball as it
-	// comes. The body kept to the sim's catch spot and the captures' hands are where their receivers reached: 26-126 cm
-	// off the ball at the catch in the p3A2 audit (a fingertip grab's hands a metre out in front). After it, eased back.
-	{
-		const float KIn = OneShotKeyIn();
-		if (bOneShotHand && OneShot && OneShotLeft > 0.f && CatchBallFrame + 2 >= GFrameCounter && MHBody && !FMath::IsNaN(KIn) && KIn > 0.f && KIn < 0.6f)
-		{
-			const FTransform RootW = MHBody->GetSocketTransform(TEXT("root"), RTS_World);
-			const FVector HandAt = RootW.TransformPosition(OneShotHand) + FVector(VelWorld.X, VelWorld.Y, 0.f) * KIn;
-			FVector SeatMiss = CatchBallW - HandAt;
-			SeatMiss.Z = 0.f;
-			const FVector Full = (CatchSeat + SeatMiss).GetClampedToMaxSize2D(70.f);
-			const float SeatW = FMath::SmoothStep(0.f, 1.f, FMath::Clamp((0.5f - KIn) / 0.35f, 0.f, 1.f));
-			CatchSeat = FMath::VInterpConstantTo(CatchSeat, Full * SeatW, DeltaTime, 220.f);
-		}
-		else if (!(bOneShotHand && OneShot && OneShotLeft > 0.f && !FMath::IsNaN(KIn) && KIn > -0.15f))
-			CatchSeat = FMath::VInterpConstantTo(CatchSeat, FVector::ZeroVector, DeltaTime, 90.f); // (held through the hands on it)
-		CatchSeat.Z = 0.f;
-		// (off unless -TagCatchSeat: over the four audit games it brought the hands to the ball 7-9 cm closer - p50 39 -> 32 cm,
-		// p90 76 -> 67 - but moved the body under the reach, and the catches whose arms left their capture went 21 -> 34 of
-		// 75, arm pops 117 -> 152; p3A5 vs p3S)
-		static const bool bSeat = FParse::Param(FCommandLine::Get(), TEXT("TagCatchSeat"));
-		if (ArmSweepOff() || !bSeat) CatchSeat = FVector::ZeroVector;
-	}
-	SetActorLocation(Location + VisOffset + AvoidOff + CatchSeat);
+	SetActorLocation(Location + VisOffset + AvoidOff);
 	RecordTrajectory();
 	MeasureMotion(Location, DeltaTime);
 	if (RI)
@@ -6970,7 +7057,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		const bool bCatchTail = !ArmSweepOff() && OneShotKeyT >= 0.f;
 		const TCHAR* CutWhy = TEXT("end");
 		// (and not while the ball is still coming to him: the director names where it will meet him every frame of its flight)
-		const bool bBallComing = !ArmSweepOff() && CatchBallFrame + 2 >= GFrameCounter;
+		const bool bBallComing = !ArmSweepOff() && BallComingFrame + 2 >= GFrameCounter;
 		// (no cut ever takes a man the capture has put on the turf: cut there he stood up out of his back in one crossfade
 		// - a blocker run over by a bull rush snapping into a shuffle, p37; a receiver on all fours after a one-handed dive
 		// into a sprint in four frames, the review's B1. The capture plays on to its own get-up, or ends him lying and a
@@ -7612,21 +7699,12 @@ void AAthlete::SetFootball(const FAthleteFootball& InF, float Dt)
 	{
 		CarryA = 0.f;
 		SecureA = 0.f;
-		if (!F.bCatchReach) ReachA = 0.f;
+		ReachA = 0.f;
 	}
 	Ease(CarryA, F.bHasBall && !F.bSecure && !bThrow && !bKeyedArms && !bCarryClip ? 1.f : 0.f, bKeyedArms || bCarryClip ? 14.f : 6.f);
 	Ease(SecureA, F.bSecure && !bThrow && !bKeyedArms && !bRepClip && !(bCarryClip && !ArmSweepOff()) ? 1.f : 0.f, bCarryClip && !ArmSweepOff() ? 14.f : 9.f);
-	// (his part of a two-man capture has its hands where the two men put them: no reach over it)
-	// The catch reach: over the catch's own capture, in the last beat before the ball meets him, both hands go to where
-	// it will (the director's point, carried with his body). The capture puts his hands where its receiver caught his
-	// ball; this one comes in a hand or two off that. -TagNoCatchReach: the capture alone (A/B).
-	static const bool bNoCatchReach = FParse::Param(FCommandLine::Get(), TEXT("TagNoCatchReach"));
-	// (over a catch's own capture only, or none: a drop, a swat or a breakup capture puts the hands where the ball goes off
-	// them - reached for on top, their arms whipped 700-3200 deg/s faster than the capture's; arm sweep 2)
-	const bool bReachCapture = ArmSweepOff() || !(OneShot && OneShotLeft > 0.f) || bOneShotCatch;
-	const bool bCatchReachOn = F.bCatchReach && !bNoCatchReach && !F.bReach && !bFalling && !bGettingUp && !bRagdoll && !bRepClip && bReachCapture;
-	if (bCatchReachOn) Ease(ReachA, 1.f, 16.f);
-	else
+	// (his part of a two-man capture has its hands where the two men put them: no reach over it. Nor a catch: the capture's
+	// own hands meet the ball where the pass plan flew it - Game/PassPlan.h; the catch reach IK that bent them onto it is gone)
 	Ease(ReachA, F.bReach && !bKeyedArms && !bRepClip ? 1.f : 0.f, F.bReach && !bKeyedArms && !bRepClip ? 7.f : 10.f);
 	Ease(LeanA, F.Lean, 5.f);
 	Ease(StanceA, F.bStance ? 1.f : 0.f, 6.f);
@@ -7643,13 +7721,6 @@ void AAthlete::SetFootball(const FAthleteFootball& InF, float Dt)
 	P.SecureAlpha = SecureA;
 	P.ReachAlpha = ReachA;
 	P.ReachTarget = C.InverseTransformPosition(ReachSmoothed);
-	if (bCatchReachOn)
-	{
-		CatchReachLocal = C.InverseTransformPosition(F.ReachWorld);
-		bCatchReachHeld = true;
-	}
-	else if (F.bReach || ReachA < 0.02f) bCatchReachHeld = false;
-	if (bCatchReachHeld) P.ReachTarget = CatchReachLocal;
 	static const bool bNoKeepOut = FParse::Param(FCommandLine::Get(), TEXT("TagNoKeepOut"));
 	P.KeepOutN = bNoKeepOut ? 0 : KeepOutN;
 	P.bDropFromTravel = GetWorld() && GetWorld()->GetTimeSeconds() < DropTravelUntil;
@@ -7773,6 +7844,8 @@ FString AAthlete::TelemetryAnim() const
 	if (bReplaying) return TEXT("replay");
 	if (bFalling) return FString::Printf(TEXT("fall:%s@%.2f"), *GetNameSafe(FallClip), FallT);
 	if (bGettingUp) return FString::Printf(TEXT("getup:%s"), *GetNameSafe(CurrentClip));
+	// (a planned play on the ball is a timed capture like any one-shot to the measuring tools)
+	if (InPlanScene()) return FString::Printf(TEXT("one:%s@%.2f"), *GetNameSafe(SceneClip), PlanClipT);
 	if (OneShot && OneShotLeft > 0.f) return FString::Printf(TEXT("one:%s@%.2f"), *GetNameSafe(OneShot), OneShotClipT());
 	if (const UTagMotionMatchInstance* M = MatchInstance())
 	{

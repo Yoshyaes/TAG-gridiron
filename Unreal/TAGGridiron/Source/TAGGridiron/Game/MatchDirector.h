@@ -457,15 +457,16 @@ private:
 	/** The defender who went up for the ball in the air this play (his swat started a beat before it arrived). */
 	unsigned long long SwatSerial = 0;
 	const tag::Ent* SwatBy = nullptr;
-	/** The pass: the throw timed from the windup this play; where the ball left the passer's hand (drawn from there). */
+	/** The pass: the throw timed from the windup this play; where the ball left the passer's hand (drawn from there: the
+	 *  pass plan's flight, Game/PassPlan.h). */
 	unsigned long long ThrowTimedSerial = 0, ReleaseSerial = 0;
-	FVector ReleaseHandW = FVector::ZeroVector, ReleaseOff = FVector::ZeroVector;
-	double ReleaseOffT = -1.0;
+	FVector ReleaseHandW = FVector::ZeroVector;
 	const tag::Ent* PrimedCatcher = nullptr;
-	/** The ball against the hands that play it (SyncPlay). BallBend: what the drawn ball is off the sim's, brought
-	 *  onto the hands of the man the pass's outcome was rolled for over the last 0.25 s (45 cm at most) and let go
-	 *  after. Attach*: what is left between the ball's flight and his hold when the sim gives it to him, eased out
-	 *  (it went from the air into his socket in one frame). BallDrawn*: the ball as drawn last frame. FatePrimed*: the
+	/** The ball against the hands that play it (SyncPlay), where the pass plan (Game/PassPlan.h) does not have it - a
+	 *  breakup's swat, a kick's returner, a catch nobody planned. BallBend: what the drawn ball is off the sim's, brought
+	 *  onto the hands of the man who plays it over the last 0.15 s (35 cm at most) and let go after. Attach*: what is left
+	 *  between the ball's flight and his hold when the sim gives it to him, eased out (it went from the air into his
+	 *  socket in one frame). BallDrawn*: the ball as drawn last frame. FatePrimed*: the
 	 *  rolled outcome the captures were started for (a defender's play rolled later replaces the receiver's).
 	 *  CatchCheck*: -TagCatchCheck, a log line per contact with the hands' distance from the ball's path and the
 	 *  largest off-path step of the drawn ball in the 0.3 s around it. */
@@ -498,7 +499,6 @@ private:
 	// the play on the ball from the forecast (arm sweep 3): the pass, the men started on it and the forecast revision each was started for
 	unsigned long long FcSerial = 0;
 	const tag::Ent* FcContest = nullptr; unsigned long long FcContSerial = 0; double FcContestAt = 0.0; bool FcContestCut = false; unsigned long long FcCont2Serial = 0; // the defender at a contested catch, on his swat from the forecast (arm sweep 4)
-	unsigned long long Fc2Serial = 0; const tag::Ent* Fc2By = nullptr; int32 Fc2Rev = -1; int32 Fc2Fate = 0; // the tipped ball's second man, on a capture from the forecast (arm sweep 5)
 	unsigned long long SpikeSerial = 0; double SpikeT0 = -1.0; FVector SpikeP = FVector::ZeroVector, SpikeV = FVector::ZeroVector; bool bSpikeOut = false; // the clock spike's capture and its ball (arm sweep 5)
 	/** -TagPlayCam (film only; arm sweep 6): the man playing the ball - a swat, bat, hands up, tip, interception, spike - and the
 	 *  ball, both in frame side on, from his start into it to 0.7 s past the ball's moment */
@@ -1141,4 +1141,5 @@ private:
 	friend struct FTagBcState;     // (the broadcast's state keeps films: FReplayFrame)
 	friend struct FTagBcHighlight;
 	friend class FForesightLab;    // (foresight lab: Game/ForesightLab.h)
+	friend class FPassPlan;        // (the pass's play on the ball planned at the release: Game/PassPlan.h)
 };

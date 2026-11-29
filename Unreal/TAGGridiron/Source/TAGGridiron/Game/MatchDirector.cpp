@@ -2,6 +2,7 @@
 #include "Game/TagBindings.h"
 #include "Game/TackleMomentum.h"
 #include "Game/ForesightLab.h" // (foresight lab)
+#include "Game/PassPlan.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
 #include "Misc/ScopeExit.h"
@@ -6200,7 +6201,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// the defender's play on the ball: an interception's catch; a breakup's swat if he was not already in one
 			if (AAthlete* Df = AthOf(Ev.a); Df && !Df->IsFalling())
 			{
-				if (Ev.type == "int") { if (!(bIntPaired && FatePrimedSerial == Sim->serial) && !(IntPrimedSerial == Sim->serial && SwatBy == Ev.a)) Df->PlayBallDefense(0, true); } // (the two-man capture already has it, or his own started before the ball got there)
+				if (Ev.type == "int") { if (!(bIntPaired && FatePrimedSerial == Sim->serial) && !(IntPrimedSerial == Sim->serial && SwatBy == Ev.a) && !FPassPlan::Of(this).Owns(Ev.a)) Df->PlayBallDefense(0, true); } // (the two-man capture already has it, or his own started before the ball got there, or the pass plan's)
 				else if (!(SwatSerial == Sim->serial && SwatBy == Ev.a))
 				{
 					const double Sp = tag::len(Ev.a->vel);
@@ -6457,7 +6458,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			if (Gap > 1.0 && Gap < 3.5 && tag::len(Ev.a->vel) > 3.0)
 				if (AAthlete* R = AthOf(Ev.a))
 					// (not over the drop or catch already playing for this ball: cut into, it switched clips mid-reach)
-					if (AAthlete::ArmSweepOff() || !(PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && R->OneShotClipT() >= 0.f)) R->PlayDiveAttempt();
+					if (AAthlete::ArmSweepOff() || (!(PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && R->OneShotClipT() >= 0.f) && !FPassPlan::Of(this).Owns(Ev.a))) R->PlayDiveAttempt();
 		}
 		else if (Ev.type == "catch" && Ev.a)
 		{
@@ -6483,7 +6484,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				// before the ball got there: he caught it on his run with the arm layers alone; arm audit, 27 Nov. Now the
 				// catch from its hands-on-the-ball frame - CatchIn 0 - not a placed clip from its first frame.)
 				const bool bSweep = !AAthlete::ArmSweepOff();
-				const bool bPrimedPlaying = PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && (!bSweep || R->OneShotClipT() >= 0.f);
+				// (and not over the pass plan's capture: Game/PassPlan.h - planned at the release, its hands already on the ball)
+				const bool bPrimedPlaying = (PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && (!bSweep || R->OneShotClipT() >= 0.f)) || FPassPlan::Of(this).Owns(Ev.a);
 				if (!bPrimedPlaying && !(KickCatchSerial == Sim->serial && Sim->cfg.kick))
 					R->PlayCatch(static_cast<float>(Bc.pos.z * YD), static_cast<float>(SpeedIn * YD), BallVelC, Side,
 						ToWorld(Bc.pos.x, Bc.pos.y, Dir, Bc.pos.z), bContested, bAggroCatch && Ev.a->side == tag::Side::Off, bSweep ? 0.f : -1.f);
@@ -6749,11 +6751,16 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	// had releases and catches up to a quarter second off the ball.
 	if (Sim->pendingThrow && !Sim->passThrown && Sim->qb && ThrowTimedSerial == Sim->serial)
 		if (AAthlete* Aq = AthOf(Sim->qb); Aq && Aq->IsThrowing()) Aq->AlignKey(static_cast<float>(Sim->pendingThrow->at - Sim->t));
-	// ---- the play on the ball from the forecast at the release (PlaySim Ball::fcFate .. fcT; arm sweep 3): the man it names
-	// goes into his catch / drop / swat / interception / miss as soon as the capture has run-in for it, picked from where and
-	// how high the ball will be played and timed over the whole run-in onto fcT (a small warp over a long window, not a big
-	// one in the last 0.3 s); a revision (fcRev) re-picks from the revised forecast, started at the same time to the ball so
-	// the blend meets the new capture in step. The 0.4 s roll and the 0.3 s prime below stand aside while it runs.
+	// ---- the pass's play on the ball planned at the release (Game/PassPlan.h): the catch, the drop, the interception (and
+	// the tipped ball's man once it is tipped) - the capture chosen and placed from the forecast, its root carrying the body,
+	// the drawn ball flown to its hands. What it plans is not started again below.
+	FPassPlan& PPlan = FPassPlan::Of(this);
+	PPlan.Tick(*this, Dt);
+	// ---- the play on the ball from the forecast at the release (PlaySim Ball::fcFate .. fcT; arm sweep 3) the plan does not
+	// take: a breakup's swat, a bat, a dive, a miss, and a drop or an interception whose plan found no capture - the man it
+	// names goes into it as soon as the capture has run-in for it, picked from where and how high the ball will be played and
+	// timed over the whole run-in onto fcT; a revision (fcRev) re-picks from the revised forecast. The 0.4 s roll and the dive
+	// prime below stand aside while it runs.
 	const bool bFcPath = !AAthlete::ArmSweepOff() && B.mode == tag::BallMode::Air && Sim->isLive() && !Sim->cfg.kick && B.target && !B.away && !B.tumble &&
 		B.fcFate != 0 && B.fcT > 0.0;
 	if (bFcPath)
@@ -6765,7 +6772,6 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		const tag::Ent* Second = (Fate == 3 || Fate == 4) ? B.target : nullptr;
 		const FVector AtW = ToWorld(B.fcAt.x, B.fcAt.y, Dir, B.fcZ);
 		const float ZCm = static_cast<float>(B.fcZ * YD);
-		static int32 GFcIntSeq = 0;
 		// how far out each kind starts: its captures' run-in (a dive travels: started late as before)
 		// (arm sweep 5: a one-man interception from 0.9 s out, as a catch - its run-in is a catch's)
 		// (-TagFc5Off: the pass-4 use of the forecast - no bat, no named contesting man, no tipped-ball second man, the one-man
@@ -6776,16 +6782,13 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		auto StartOn = [&](const tag::Ent* Who, bool bSecondMan) -> bool
 		{
 			AAthlete* Aw = Who ? AthOf(Who) : nullptr;
-			if (!Aw || Aw->IsFalling()) return false;
+			if (!Aw || Aw->IsFalling() || PPlan.Owns(Who)) return false;
 			const float In = static_cast<float>(TIn);
 			if (Fate == 1)
 			{
+				// (a catch is the plan's; with no capture planned it is the reactive one at the catch)
 				if (B.fcDive) { Aw->PlayDiveAttempt(In); DivePrimedSerial = Sim->serial; return true; }
-				FVector Side = FVector::ZeroVector;
-				if (Who->pos.y < 1.5 || Who->pos.y > tag::FIELD_W - 1.5)
-					Side = (ToWorld(Who->pos.x, Who->pos.y < 1.5 ? Who->pos.y - 1.0 : Who->pos.y + 1.0, Dir, 0) - ToWorld(Who->pos.x, Who->pos.y, Dir, 0)).GetSafeNormal();
-				Aw->PlayCatch(ZCm, static_cast<float>(tag::len(Who->vel) * YD), BallVelW, Side, AtW, B.fcCont, bAggroCatch, In);
-				return true;
+				return false;
 			}
 			if (Fate == 2 || ((Fate == 3 || Fate == 4) && bSecondMan)) return Aw->PlayDrop(In, ZCm, BallVelW);
 			// (arm sweep 5: a lineman's bat at the line; arm sweep 6: only a free man's swipe that pops it up leaves the ground -
@@ -6814,12 +6817,15 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			bool bOk = false;
 			if (Fate == 4)
 			{
-				bIntPaired = (AAthlete::ArmSweepOff() || TIn <= 0.6) && AAthlete::PlayIntPair(AthOf(B.fcBy), AthOf(B.target), static_cast<float>(TIn), ZCm, GFcIntSeq++);
-				if (bIntPaired) { FatePrimedSerial = Sim->serial; FcSecond = B.target; FcSecondRev = B.fcRev; FcSecondFate = Fate; bOk = true; }
-				else if (AAthlete* Ad = AthOf(B.fcBy)) { bOk = Ad->PlayBallDefense(0, true, static_cast<float>(TIn), ZCm); if (bOk || AAthlete::ArmSweepOff()) IntPrimedSerial = Sim->serial; }
+				// (the plan's, one man or both men's two-man capture; with no capture planned, his own at the interception)
+				bIntPaired = PPlan.Owns(B.fcBy) && PPlan.PairedInt();
+				bOk = PPlan.Owns(B.fcBy);
+				if (bIntPaired) { FatePrimedSerial = Sim->serial; FcSecond = B.target; FcSecondRev = B.fcRev; FcSecondFate = Fate; }
+				if (bOk) IntPrimedSerial = Sim->serial;
 				SwatSerial = Sim->serial;
 				SwatBy = B.fcBy;
 			}
+			else if ((Fate == 1 || Fate == 2) && PPlan.Owns(Main)) bOk = true;
 			else bOk = StartOn(Main, false);
 			// (arm sweep 5: a breakup or an interception catch with no capture short enough for the time left yet is asked
 			// for again next frame, down to 0.2 s out - PlayBallDefense picks only one whose run-in fits)
@@ -6840,7 +6846,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		const bool bSecondDue = Second && (FcSecond != Second || FcSecondRev != B.fcRev) && TIn > 0.03 && TIn <= Window(true) && !(Fate == 4 && bIntPaired && FatePrimedSerial == Sim->serial);
 		if (bSecondDue)
 		{
-			if (StartOn(Second, true)) { PrimedSerial = Sim->serial; PrimedCatcher = Second; }
+			if (PPlan.Owns(Second) || StartOn(Second, true)) { PrimedSerial = Sim->serial; PrimedCatcher = Second; }
 			FcSecond = Second;
 			FcSecondRev = B.fcRev;
 			FcSecondFate = Fate;
@@ -6954,12 +6960,10 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		const double WarpIn = TIn + FMath::Clamp(LiveIn - TIn, -0.12, 0.12) * HandW;
 		if (WarpIn > 0.0 && WarpIn < 1.0)
 		{
-			// (and where the ball will be then, on its flight, for the catch seat: AAthlete::SetCatchBall)
-			const double Tb = FMath::Min(WarpIn, 0.8);
-			const FVector BallThenW = ToWorld(B.pos.x + B.vel.x * Tb, B.pos.y + B.vel.y * Tb, Dir, FMath::Max(0.1, B.pos.z + B.vel.z * Tb - 0.5 * tag::G * Tb * Tb));
+			// (the ball still coming to their plays: not cut for their tails before it gets there)
 			for (const tag::Ent* FcWho : {FcMain, FcSecond})
 				if (FcWho && (FcWho == FcMain ? FcMainRev : FcSecondRev) == B.fcRev)
-					if (AAthlete* Asb = AthOf(FcWho)) Asb->SetCatchBall(BallThenW);
+					if (AAthlete* Asb = AthOf(FcWho)) Asb->NoteBallComing();
 			if (FcMain && FcMainRev == B.fcRev && !(Fate == 4 && bIntPaired))
 				if (AAthlete* Aw = AthOf(FcMain)) Aw->AlignKey(static_cast<float>(WarpIn));
 			if (FcSecond && FcSecondRev == B.fcRev && !(Fate == 4 && bIntPaired))
@@ -7003,53 +7007,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				}
 		}
 	}
-	// the tipped ball's second man (arm sweep 5, Ball::fc2Fate / fc2By / fc2At / fc2Z / fc2T): a ball forecast to come off the
-	// first man's hands or a breakup live, caught by another offensive man (1) or picked off (4), has that man go into a catch
-	// or an interception catch - late, from 0.45 s before fc2T at the most, the tip forecast standing on 80 % (and mostly as
-	// "falls"). Overturned (another man, another outcome) while the ball is still in the air, the capture is let go at once.
-	if (!AAthlete::ArmSweepOff() && !FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off")) && Sim->isLive() && !Sim->cfg.kick)
-	{
-		if (Fc2Serial != Sim->serial) { Fc2Serial = Sim->serial; Fc2By = nullptr; Fc2Rev = -1; Fc2Fate = 0; }
-		const bool bLive2 = B.mode == tag::BallMode::Air && (B.fc2Fate == 1 || B.fc2Fate == 4) && B.fc2By && B.fc2T > 0.0;
-		const double T2 = B.fc2T - Sim->t;
-		const bool bGone2 = Fc2By && B.mode != tag::BallMode::Air && !(B.mode == tag::BallMode::Held && B.holder == Fc2By); // (it fell, or someone else has it)
-		if (Fc2By && (bGone2 || (B.mode == tag::BallMode::Air && (!bLive2 || B.fc2By != Fc2By || B.fc2Fate != Fc2Fate))))
-		{
-			if (AAthlete* Ao = AthOf(Fc2By)) Ao->CancelOneShot();
-			UE_LOG(LogTemp, Display, TEXT("TAG tip forecast overturned: #%d lets go (now fate %d)"), Fc2By->p ? Fc2By->p->number : -1, B.fc2Fate);
-			Fc2By = nullptr;
-			Fc2Fate = 0;
-		}
-		if (bLive2 && !Fc2By && T2 > 0.05 && T2 <= 0.45)
-			if (AAthlete* A2 = AthOf(B.fc2By); A2 && !A2->IsFalling())
-			{
-				const FVector At2 = ToWorld(B.fc2At.x, B.fc2At.y, Dir, B.fc2Z);
-				bool bOk2 = false;
-				if (B.fc2Fate == 4)
-				{
-					bOk2 = A2->PlayBallDefense(0, true, static_cast<float>(T2), static_cast<float>(B.fc2Z * YD));
-					if (bOk2) { IntPrimedSerial = Sim->serial; SwatSerial = Sim->serial; SwatBy = B.fc2By; }
-				}
-				else
-				{
-					A2->PlayCatch(static_cast<float>(B.fc2Z * YD), static_cast<float>(tag::len(B.fc2By->vel) * YD), BallVelW, FVector::ZeroVector, At2, false, false, static_cast<float>(T2));
-					PrimedSerial = Sim->serial;
-					PrimedCatcher = B.fc2By;
-					bOk2 = true;
-				}
-				if (bOk2 || T2 < 0.15) // (none fits the time left yet: asked again next frame)
-				{
-				Fc2By = B.fc2By;
-				Fc2Fate = B.fc2Fate;
-				Fc2Rev = B.fcRev;
-				if (bOk2) FilmPlay(B.fc2By, T2, B.fc2Fate == 4 ? TEXT("tipped ball picked") : TEXT("tipped ball caught"), 4);
-				}
-				UE_LOG(LogTemp, Display, TEXT("TAG tip forecast play: fate %d #%d, %.2f s out, ball %.0f cm%s"), B.fc2Fate, B.fc2By->p ? B.fc2By->p->number : -1, T2, B.fc2Z * YD,
-					bOk2 ? TEXT("") : TEXT(" (no capture)"));
-			}
-		if (Fc2By && bLive2 && T2 > 0.03)
-			if (AAthlete* A2 = AthOf(Fc2By)) A2->AlignKey(static_cast<float>(T2));
-	}
+	// (the tipped ball's second man - Ball::fc2Fate / fc2By / fc2At / fc2Z / fc2T - is the pass plan's: his catch or
+	// interception planned as soon as the ball is tipped, flown to his hands from where it comes off the first man's)
 	if (!bFcPath && B.mode == tag::BallMode::Air && Sim->isLive() && !Sim->cfg.kick && B.target && !B.away)
 	{
 		auto AlignOn = [&](const tag::Ent* Who)
@@ -7201,25 +7160,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				A->PlayDiveAttempt(static_cast<float>(TCatch));
 				UE_LOG(LogTemp, Display, TEXT("TAG dive catch primed: #%d, %.2f s out"), E->p->number, TCatch);
 			}
-			// (as soon as the sim has rolled it a catch - 0.4 s before the flight's end, PlaySim::preRollCatch - not 0.3 s out:
-			// the capture runs in to the ball and its time-warp has the time to put the hands on it; arm sweep 2)
-			const bool bEarlyCatch = !AAthlete::ArmSweepOff() && B.fate == 1 && !B.fateDive && TCatch <= 0.6;
-			if (bTarget && E->side == tag::Side::Off && !B.away && TCatch > 0.0 && (TCatch <= 0.3 || bEarlyCatch) && PrimedSerial != Sim->serial)
-			{
-				PrimedSerial = Sim->serial;
-				PrimedCatcher = E;
-				const double G = 10.72;
-				const tag::V3 Pa{B.pos.x + B.vel.x * TCatch, B.pos.y + B.vel.y * TCatch, FMath::Max(0.3, B.pos.z + B.vel.z * TCatch - 0.5 * G * TCatch * TCatch)};
-				FVector Side = FVector::ZeroVector;
-				if (E->pos.y < 1.5 || E->pos.y > tag::FIELD_W - 1.5)
-					Side = (ToWorld(E->pos.x, E->pos.y < 1.5 ? E->pos.y - 1.0 : E->pos.y + 1.0, Dir, 0) - ToWorld(E->pos.x, E->pos.y, Dir, 0)).GetSafeNormal();
-				bool bContested = false;
-				for (const tag::Ent* O : Sim->ents)
-					if (O->side != E->side && tag::dist(O->pos, E->pos) < 1.3) bContested = true;
-				A->PlayCatch(static_cast<float>(Pa.z * YD), static_cast<float>(tag::len(E->vel) * YD), BallVelW, Side, ToWorld(Pa.x, Pa.y, Dir, Pa.z), bContested,
-					bAggroCatch, static_cast<float>(TCatch));
-				UE_LOG(LogTemp, Verbose, TEXT("TAG catch primed: #%d, %.2f s out, ball %.0f cm"), E->p->number, TCatch, Pa.z * YD);
-			}
+			// (the catch itself is the pass plan's from the release - Game/PassPlan.h - or, with nothing planned, the reactive
+			// one at the sim's catch: the timed starts 0.3-0.6 s out are gone)
 			// eyes on the ball in the air: the man it is thrown or kicked to, anyone it is coming down near, the passer
 			// and the kicker watching it go. The rest look where it is going (the man it is meant for), at eye level:
 			// all 22 tracking a punt's hang overhead read as the whole field staring into the stands
@@ -7277,26 +7219,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			else if (Holder && Holder != E) F.LookWorld = AthOf(Holder)->BoneWorld(TEXT("spine_04"));
 			else F.LookWorld = Me + A->GetActorForwardVector() * 1500.f + FVector(0, 0, 160);
 		}
-		// the hands to the ball: in the last 0.2 s before it meets the man who catches it (a rolled catch, drop or
-		// interception, a kick's returner) both hands go to where it will meet him - the ball's place then, carried back
-		// along his own run to now, so the point holds still against his body while both close on it. The capture has
-		// his hands where its own receiver caught his ball; the sim brings this one to within half a yard of him
-		// (PlaySim::homeBall), anywhere between his knees and the top of his reach. (A breakup is the swat's own arm; a
-		// two-man interception has its hands where the two men put them.)
-		if (CcWho == E && CcWhoIn > 0.0 && CcWhoIn <= 0.2 && !F.bReach && (Sim->cfg.kick || B.fate != 3) && !(bIntPaired && FatePrimedSerial == Sim->serial))
-		{
-			const float CcT = static_cast<float>(CcWhoIn);
-			const FVector CcBodyV = Dir > 0 ? FVector(E->vel.x, -E->vel.y, 0) * YD : FVector(-E->vel.x, E->vel.y, 0) * YD;
-			// (a kick's flight is the sim's own curve to its landing spot, a yard and a third up: not a thrown ball's fall)
-			const FVector CcMeet = Sim->cfg.kick ? ToWorld(Sim->cfg.kick->landX, Sim->cfg.kick->landY, Dir, 1.3)
-				: BallW + BallVelW * CcT - FVector(0, 0, 0.5 * tag::G * YD * CcT * CcT);
-			// (the sim's ball, not the drawn one: the drawn one is bent onto these hands below, and the two chased each
-			// other down to where his hands were before the catch - filmed, a ball the sim brought in at his head met at
-			// his waist, the hands then carrying it up into the capture's high catch)
-			F.bCatchReach = true;
-			F.ReachWorld = CcMeet - CcBodyV * CcT;
-			F.ReachSpread = 10.f;
-		}
+		// (no catch reach: the capture's own hands meet the ball where the pass plan flew it, Game/PassPlan.h)
 		A->SetFootball(F, Dt);
 	}
 
@@ -7358,7 +7281,13 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		FRotator HoldRot;
 		// (down with it too: the ball stays in the hand through the fall. It used to be set on the turf beside him the
 		// moment the tackle began - on a sack it looked like a fumble nobody called)
-		if (A->GetBallHold(HoldLoc, HoldRot))
+		// (a planned catch: in the hands its flight met, then into his carrying socket - the pass plan draws it)
+		if (PPlan.DrawHeld(*this, HoldLoc, HoldRot))
+		{
+			Ball->SetActorLocation(HoldLoc);
+			Ball->SetActorRotation(HoldRot);
+		}
+		else if (A->GetBallHold(HoldLoc, HoldRot))
 		{
 			// The run exchange, hand to belly. Before it the ball is in the quarterback's giving hand - the one nearer the
 			// back's belly once he is within two steps, held for the play (the socket's own pick goes by which hand is
@@ -7456,8 +7385,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// catch from nowhere near him. What is left between the flight and his hold - from the point on the ball's own
 			// path this frame nearest the hold, so a ball flying into his hands has nothing left - is eased out instead,
 			// at 3 m/s or faster (0.08-0.35 s: a smooth step's peak is half again its mean, 15 cm a 30 fps frame at 3 m/s).
-			static const bool bNoAttachEase = FParse::Param(FCommandLine::Get(), TEXT("TagNoBallBend"));
-			if (!bNoAttachEase && BallDrawnSerial == Sim->serial && BallDrawnHolder != B.holder &&
+			// (Not a planned catch: its flight ends in his hands - Game/PassPlan.h - and the plan draws it into the socket.)
+			if (BallDrawnSerial == Sim->serial && BallDrawnHolder != B.holder &&
 				(BallDrawnMode == static_cast<int32>(tag::BallMode::Air) || BallDrawnMode == static_cast<int32>(tag::BallMode::Loose)))
 			{
 				const FVector CcAhead = BallDrawnW + BallDrawnVelW * Dt;
@@ -7532,36 +7461,19 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	}
 	else
 	{
-		// (a pass is drawn out of the passer's hand: the sim launches it from his body's centre 2 m up; the gap closes
-		// over its first 0.15 s)
+		// The pass from the passer's hand: the pass plan (Game/PassPlan.h) draws every thrown pass from the hand that let it go
+		// onto the sim's flight, and a planned play on the ball onto the hands that meet it (the release blend, the ball bend
+		// and the catch's ease are the plan's for those). The rest - a breakup's swat, a bat, a kick's returner, a pass with no
+		// plan left - is drawn as before: the sim's ball, brought onto the hands that play it over its last 0.15 s.
 		FVector At = ToWorld(B.pos.x, B.pos.y, Dir, B.pos.z);
-		// (arm sweep 5: measured per throw, -TagHlFull "TAG throwdiag" / Tools/Realism/throw_release.py - the sim launches the
-		// pass from the passer's body centre 2.05 yd up, 108 cm (median, p90 132) from his hand as the ball leaves it: 60-100 cm
-		// behind the hand and 20-60 cm above it. Closed in 0.15 s, the drawn ball was pulled back and up off the hand's path at
-		// 6-7 m/s - 39 cm off the hand on the release frame, 82 on the next, 142 on the one after, and up over his head while
-		// his hand came through and down. Now the gap closes over half the flight (0.15-0.5 s), eased: the ball leaves along
-		// the hand's path and is on the sim's flight well before anyone plays it; the flight and its arrival are the sim's.)
-		// (arm sweep 6: the sim's flight now starts at the hand - 0.7 m ahead, 0.3 m right, 1.85 m up (Ball::relAt / relZ) -
-		// 60 cm from the shown hand (median) instead of 108: closed over at most 0.3 s, the ball is on its flight before a
-		// lineman in the lane can play it. -TagRelBlend=S sets the most (0.5: pass 5))
-		static const double RelMax = [] { float V = 0.3f; FParse::Value(FCommandLine::Get(), TEXT("TagRelBlend="), V); return static_cast<double>(V); }();
-		const double RelWin = AAthlete::ArmSweepOff() ? 0.15 : FMath::Clamp(0.5 * B.flightT, 0.15, FMath::Max(0.15, RelMax));
-		if (B.mode == tag::BallMode::Air && ReleaseSerial == Sim->serial && B.t < RelWin && !Sim->cfg.kick)
+		FVector PlanAt;
+		if (PPlan.DrawAir(*this, PlanAt))
 		{
-			if (ReleaseOffT < 0.0 || B.t < ReleaseOffT) ReleaseOff = ReleaseHandW - At; // (the first frame of the flight)
-			ReleaseOffT = B.t;
-			const double RelK = AAthlete::ArmSweepOff() ? 1.0 - B.t / RelWin : 1.0 - FMath::SmoothStep(0.0, 1.0, B.t / RelWin);
-			At += ReleaseOff * static_cast<float>(RelK);
+			At = PlanAt;
+			BallBend = FVector::ZeroVector;
 		}
-		else ReleaseOffT = -1.0;
-		// Onto the hands. The sim brings a pass to within half a yard of the man its outcome was rolled for; where his
-		// hands are in that half yard is the capture's and his body's (which may stand a step off its sim spot). Over the
-		// last 0.25 s the drawn ball is brought the rest of the way: toward where his hands will be when it meets him
-		// (the hands now, carried on with his run), by 45 cm at most and 3 m/s at most - a ball further off than that is
-		// left to miss them, and the catch's ease (AttachOff) shows what was left. Let go at the same rate after a
-		// deflection, so a tipped ball leaves from the hand that tipped it. -TagNoBallBend: the sim's ball as it is (A/B).
+		else
 		{
-			static const bool bNoBallBend = FParse::Param(FCommandLine::Get(), TEXT("TagNoBallBend"));
 			FVector CcWant = FVector::ZeroVector;
 			// (Filmed: at 45 cm / 3 m/s, weighted in from 0.25 s, the bend was 15-22 cm at the contact and the ball met a
 			// pass catcher 30-46 cm from his hands. Bent at the hands as they were early on, though, it was pulled down to
@@ -7569,7 +7481,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// the capture's hands are coming onto the ball, toward where it sits in them - his hold, the hand bone being
 			// the wrist, 15 cm off a ball held - up to 35 cm, at 4.5 m/s: 15 cm a 30 fps frame, the most the step check
 			// allows.)
-			if (!bNoBallBend && CcWho && CcWhoIn > 0.0 && CcWhoIn <= 0.15 && B.mode == tag::BallMode::Air)
+			if (CcWho && CcWhoIn > 0.0 && CcWhoIn <= 0.15 && B.mode == tag::BallMode::Air)
 				if (AAthlete* CcA = AthOf(CcWho))
 				{
 					const float CcT = static_cast<float>(CcWhoIn);

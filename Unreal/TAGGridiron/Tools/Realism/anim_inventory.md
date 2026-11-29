@@ -481,3 +481,74 @@ Same 14 seeds and command line as p6A (`%LOCALAPPDATA%/TAGAnim/fx2_*`; final bui
 What is left over 2 m is the captures' own travel on the turf (dive slides, root travel = body travel; the keyed layout
 dive's in-pose 3.3 m) and men repositioned between plays during a get-up. Film: `Saved/GroundFix/F71` (seed 71 Q2, the B2
 interception now an upright capture, sheet `Saved/GroundFix/sheets/B2_int_seed71_after.jpg`), `Saved/GroundFix/F23`.
+
+## Step 4 (2026-11-29: the throw-to-catch on the planned path, render side)
+
+The foresight lab's catch, live: `Game/PassPlan.{h,cpp}` (`FPassPlan`, ticked from `AMatchDirector::SyncPlay` before the
+forecast block; scenes on the athlete: `AAthlete::BeginPlanScene / ShiftPlanScene / HandBackPlanScene`). Same 14 seeds and
+command line as p6A / step 1 (`-TagHlFull -TagHlNoFrames -UseFixedTimeStep -FPS=30 -TagQuarterLen=300 -TagForcePlay=<the 16 pass calls>`, seeds 7..151); before =
+HEAD 432b47c (`%LOCALAPPDATA%/TAGAnim/s4B_*`), after = this tree (`s4A_*`). Same 1008 plays, 518 catches each.
+
+How it works. From the release forecast (`fcFate / fcBy / fcAt / fcZ / fcT`) the man who plays the ball - a catch (not the
+layout dives), a drop, an interception (one man, or the defender's and the receiver's parts of a two-man capture), and the
+tipped ball's man once it is tipped - has his capture chosen when its run-in comes (0.9 s out, 0.5 s for a man the user
+drives: from his body as it is then, not 1-3 s ahead). His path to the contact is predicted with the sim's own law
+(`PlaySim::steerVel` on `thinkRoute`'s tracking: to the landing, slowing as he gets there - the forecast's `fateRunTo` has
+him stop there, and stopped men got standing catches the sim then ran through); the ball's point is where `homeBall` will
+bring it (within 0.45 yd of him). Candidates: the catch model's name cost, its speed against his, the start warp, the yaw
+warp, its hands against the ball's point, its root at the contact against the sim's man, and what its root does over the
+0.4 s after the contact against the sim's run after the catch (x0.6). The capture's root at its contact is put on the sim's
+man, leaning at most 35 cm toward the ball. It starts so its own contact frame comes on the sim's moment at rate 1.0, the
+body eased off where it stands onto its path by the contact (no more than 45 cm: past it the capture moves to the body;
+over 30 cm off the plan at the start it is chosen again from where the body is). Before the freeze (0.35 s out) a move of
+the sim's man (a user's stick, the ball's re-forecast) shifts the plan with him (12-60 cm; more and the plan is let go);
+the contact is kept on the sim's go (`resolveAir`'s test on the flight as it is) by the capture's clock, 0.85-1.2, to the
+last 0.08 s. Past the contact the same capture is handed to the follower as a one-shot (no new clip) at the frame its body
+is nearest the sim's man. The drawn ball: the sim's flight as thrown (`Ball::ghostPos` once homing starts) plus an offset
+that leaves the passer's hand (the old release blend, 0.15-0.3 s), stays 0 on the sim's flight, and only in the last 0.5 s
+is pulled onto the planned hands (re-solved every frame, rate carried over). It goes into the hands at the planned contact
+or at the sim's catch if that is first (a frame early in 377 of 428), then into his carry socket over 0.3 s on his body.
+A revision before the freeze hands the man back (his other paths may start); after it his capture plays out and only the
+ball goes to the sim's man. Breakups, bats, swats, dives and kicks keep their paths (and the 0.15 s ball bend / catch ease
+for those). Log lines: `TAG plan release / pick / start / repick / shift / contact / handback / release #n / flight`;
+`Tools/Realism/pass_plan.py RUNS` sums them, `Tools/Realism/catch_kinds.py` splits `catch_hands.py --json` by how each was
+played.
+
+Deleted: the forecast's timed `PlayCatch` starts (D forecast block, the 0.3/0.6 s prime in the football layer, the tipped
+ball's start), the catch seat (`CatchSeat`, `SetCatchBall`, `OneShotHand`, `-TagCatchSeat`), the 20 cm catch hold in the
+follower, the catch reach IK (`FAthleteFootball::bCatchReach`, `CatchReachLocal`, the director's reach block,
+`-TagNoCatchReach`), `ReleaseOff / RelWin / -TagRelBlend` (the plan's release offset for every thrown pass), the
+`-TagNoBallBend` switch, and the director's `Fc2*` tip-start state. No new flags.
+
+| measure (14 games) | before (s4B) | after (s4A) |
+|---|---|---|
+| catches, ball > 30 cm from both hands at the catch | 154 of 518 (29.7 %) | 78 of 518 (15.1 %) |
+| ... planned (452 of 518) | - | 34 (7.5 %) |
+| ... no plan (43: none fitted, released, at-the-ball revisions) / dives (13) / tipped first (5) / one-frame flights (5) | - | 26 / 9 / 5 / 4 |
+| interceptions far (n 13) | 8 | 10 |
+| through the body before the hands, all / flight frames | 81 (15.6 %) / 14 | 29 (5.6 %) / 20 |
+| hand gap at the catch, median / p90 / max | 20 / 55 / 151 cm | 12 / 43 / 478 cm |
+| ground glides >= 2 m outside falls (review def.) | 47, 9.2 m a game (29) | 51, 10.2 m a game (30): dives and get-ups, as before |
+| pop-ups from the ground | 96 | 82 |
+| standing throws on a run capture / windup shown vs capture | 0 / 0.23 vs 0.50 s | 0 / 0.23 vs 0.50 s |
+
+Plan numbers (after, `pass_plan.py`): start warp median 31 cm, p90 45 (the cap; <= 10 cm 7 %, <= 20 26 %, <= 30 50 %),
+yaw median 13, p90 46 deg; 52 of 568 starts capped, 350 chosen again at the start. Drawn vs the sim's ball in the air,
+largest per pass after the release blend: median 40, p90 99, max 619 cm (39 % under 20 cm); with the release blend
+median 81, p90 123 (before: the release blend the same, then the sim's ball + the 35 cm bend). Hand-back gap to the sim's
+man median 47, p90 107 cm (lab B: 24-211). Re-solves 500, median 19 cm; 94 plans let go, 41 found nothing.
+
+Throw pools (item 5): the throws' release now measured from the hand after load (`ThrowReleaseMeasure`, the index's mark
+was the last frame's snap on many on-the-move throws) and the 0.6 s rule applied to it; the set deep throws filed under
+Catching (0022 D1, 0027 D7) loaded into the deep family; set feet to 1.65 m/s (0080's 1.63). Pools (seed 11 draw), before
+-> after: set 48 -> 71 (set feet 21 -> 22, moving 26 -> 49), quick 21 -> 30 (11 -> 11, 10 -> 19), deep 12 -> 28 (set feet
+1 -> 4), roll R 10 -> 19, roll L 6 -> 21.
+
+Films (1280x720, seed 11, 150 s quarters, `-TagCatchCam -TagPlayCam -TagCloseCamScale=0.8 -TagHlCamOnly`):
+`C:\Users\soon2\Videos\TAGPassPlan\before_s11`, `...\after_s11` (jpg + sheets). Clip 12 f264-279 (#3, ball from behind): before
+a one-hander behind the back, the ball passing behind him into the hand; after he turns, two hands out, the ball into them
+at the chest. Clip 2 f324-339 (#5): after, two hands reach and take it; then the covering defender runs through him - the
+capture's root carried him into the defender's path. Still wrong: what the sim settles at the ball (tips, breakups, a
+catch a frame after the pass leaves) has no plan; when the sim's catch comes late the ball waits in his hands while the
+sim's ball is still 1-3 m out (51 contacts, median 181 cm); the drawn ball leaves the sim's flight by up to ~1 m in the last
+0.5 s; interceptions are no better; the windup is the sim's (0.23 s shown).

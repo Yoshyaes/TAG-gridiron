@@ -113,12 +113,20 @@ namespace
 			const double A = Clamp(C - 0.1), B = Clamp(C + 0.1);
 			return B - A > 1e-3 ? (Root(B) - Root(A)) / (B - A) : FVector::ZeroVector;
 		}
+		/** The way his hips face at C, scene frame (from the thighs: UE's Y is to the right of X). */
+		float BodyYaw(double C) const
+		{
+			const int32 L = BoneOf(Seq, TEXT("thigh_l")), R = BoneOf(Seq, TEXT("thigh_r"));
+			if (L == INDEX_NONE || R == INDEX_NONE) return Yaw(C);
+			const FVector Rt = Flat(Point(R, C) - Point(L, C));
+			return Rt.Size() > 1.0 ? YawOf(FVector(Rt.Y, -Rt.X, 0.0)) : Yaw(C);
+		}
 		/** The way he travels at C (his facing when he hardly moves), scene frame. */
 		float Heading(double C, float* OutSpeed = nullptr) const
 		{
 			const FVector V = Flat(Vel(C));
 			if (OutSpeed) *OutSpeed = static_cast<float>(V.Size());
-			return V.Size() > 100.0 ? YawOf(V) : Yaw(C);
+			return V.Size() > 100.0 ? YawOf(V) : BodyYaw(C);
 		}
 		/** Two hands at C: their middle when they are together (a two-hand catch), else the one further out. */
 		FVector Hands(double C) const
@@ -140,14 +148,27 @@ namespace
 	FTransform SceneXf(const FVector& Anchor, float Yaw) { return FTransform(FRotator(0.f, Yaw, 0.f), FVector(Anchor.X, Anchor.Y, 0.0)); }
 	FVector WorldOf(const FVector& Anchor, float Yaw, const FVector& P) { return FVector(Anchor.X, Anchor.Y, 0.0) + Rot(Yaw, P); }
 
-	/** Man 2's scene frame from man 1's, for two parts of one capture begun at the same clip time S: the two raw root
-	 *  tracks share the capture's world, so the pair keeps the capture's own relation (no stored offsets needed). */
+	/** Man 2's scene frame from man 1's, for two parts of one capture begun at the same clip time S, IF the two raw root
+	 *  tracks shared the capture's world. They do not (the retargeted pack keeps each man's root on its own: handoffs came
+	 *  out 3.3 m off, tackle pairs on one spot), so the stored relations are used; this is kept for the comparison log. */
 	FTransform PairFrame(const UAnimSequence* S1, const FTransform& Crel1, const UAnimSequence* S2, const FTransform& Crel2, double S, const FTransform& F1)
 	{
 		const FTransform K1 = LocalOf(S1, 0, S).Inverse() * RootLockOf(S1) * Crel1;
 		const FTransform K2 = LocalOf(S2, 0, S).Inverse() * RootLockOf(S2) * Crel2;
 		const FTransform F2 = K2.Inverse() * K1 * F1;
 		return FTransform(FRotator(0.f, F2.Rotator().Yaw, 0.f), FVector(F2.GetLocation().X, F2.GetLocation().Y, 0.0));
+	}
+
+	/** A two-man interception's receiver frame from the defender's (pack_turnovers.json: the receiver Rx m to the
+	 *  defender's left, Ry m behind him at the catch, turned RYaw deg to the left of him; the captures' root tracks are not
+	 *  one world, as the handoffs' are not). */
+	FTransform IntReceiverFrame(const FFsClip& GD, const FTransform& FD, const FFsClip& GR, const FAthleteAssets::FPackInt& I)
+	{
+		const FTransform XD = GD.Actor(I.T) * FD;
+		const float DY = static_cast<float>(XD.Rotator().Yaw);
+		const FVector RPos = Flat(XD.GetLocation()) + Rot(DY, FVector(-I.Ry * 100.0, -I.Rx * 100.0, 0.0));
+		const float Y = DYaw(GR.Yaw(I.T), DY - I.RYaw);
+		return SceneXf(RPos - Rot(Y, Flat(GR.Root(I.T))), Y);
 	}
 
 	/** A throw capture's release (the hand's top in the 0.1 s up to its fastest frame: ThrowReleaseMeasure's Rel), its
@@ -181,10 +202,10 @@ namespace
 				int32 KR = KP;
 				for (int32 k = FMath::Max(0, KP - 3); k <= KP; ++k) if (Zs[k] > Zs[KR] + 2.f) KR = k;
 				Out.Rel = static_cast<float>(KR * Dt);
-				int32 K0 = KR;
-				while (K0 > 1 && Vs[K0 - 1] > 100.f) --K0;
-				Out.Onset = static_cast<float>(FMath::Max(0, K0 - 1) * Dt);
-				if (Out.Rel - Out.Onset < 0.15f) Out.Onset = FMath::Max(0.f, Out.Rel - 0.4f);
+				// the windup's start: the hand at its stillest (the ball held at the set) in the 0.9 s to 0.2 s before the release
+				int32 K0 = FMath::Max(1, KR - 6);
+				for (int32 k = FMath::Max(1, KR - 27); k <= KR - 6; ++k) if (Vs[k] < Vs[K0]) K0 = k;
+				Out.Onset = FMath::Min(static_cast<float>(K0 * Dt), FMath::Max(0.f, Out.Rel - 0.2f));
 				const double A = FMath::Max(0.0, static_cast<double>(Out.Rel) - 0.2), B = FMath::Min(Len, static_cast<double>(Out.Rel) + 0.2);
 				if (B - A > 0.05) Out.Speed = static_cast<float>(Flat(Seq->ExtractRootMotionFromRange(A, B, FAnimExtractContext(0.0, true)).GetTranslation()).Size() / (B - A));
 			}
@@ -463,6 +484,8 @@ bool FForesightLab::WantsPlay(AMatchDirector* D)
 	FForesightLab* L = Get();
 	if (!L || !D || !D->Sim || !D->Sim->result || D->bTwoPoint || D->bPlaceKick || D->bLiveReturn) return false;
 	const Recorder& R = *L->Rec;
+	// (not while the capture library is still streaming in: B's choice would be from a part of it)
+	if (FAthleteAssets::Get().bPackLoading) return false;
 	if (!R.Tr || !R.Film || !R.Meter || R.Tr->Serial != D->Sim->serial || R.Tr->S.Num() < 30 || R.Tr->S[0].T > 1.5 * FsStep || R.Film->F.Num() < 10) return false;
 	const FString Type = L->Classify(*D);
 	if (Type.IsEmpty()) return false;
@@ -776,10 +799,7 @@ bool FForesightLab::BeginPlay(AMatchDirector& D)
 	++PlayNo;
 	PlayTag = FString::Printf(TEXT("p%02d_%s"), PlayNo, *PlayType);
 	EndT = FMath::Min(Film->F.Last().T, Tr->WhistleT + 1.3);
-	static bool bFamLogged = false;
-	if (!bFamLogged)
 	{
-		bFamLogged = true;
 		const FAthleteAssets& A = FAthleteAssets::Get();
 		int32 Pairs = 0;
 		for (const TArray<FAthleteAssets::FPackPair>& L : A.PackPairs) Pairs += L.Num();
@@ -804,9 +824,8 @@ bool FForesightLab::BeginPlay(AMatchDirector& D)
 	Dilation = 1.f;
 	if (D.Overlay) D.Overlay->SetHudVisible(false);
 	D.MarkCameraCut(TEXT("foresight in"));
-	const tag::PlayLog* LastLog = D.Game && !D.Game->log.empty() ? &D.Game->log.back() : nullptr;
-	UE_LOG(LogTemp, Display, TEXT("TAG foresight %s: q%d %.0f s, %s, %d yd, %d men re-rendered, %d scenes, %.2f s (%s)"), *PlayTag, Tr->Q, Tr->Clock, *Tr->End, Tr->Yards, Men.Num(),
-		Scenes.Num(), EndT, LastLog ? UTF8_TO_TCHAR(LastLog->desc.c_str()) : TEXT(""));
+	UE_LOG(LogTemp, Display, TEXT("TAG foresight %s: q%d %.0f s, %s, %d yd, %d men re-rendered, %d scenes, %.2f s"), *PlayTag, Tr->Q, Tr->Clock, *Tr->End, Tr->Yards, Men.Num(),
+		Scenes.Num(), EndT);
 	return true;
 }
 
@@ -874,7 +893,10 @@ void FForesightLab::PlanWarp(FScene& S) const
 {
 	const FMan& M = Men[S.Man];
 	S.PlanWarpCm = static_cast<float>(FVector::Dist2D(Tr->PosW(M.Ent, S.WallS), S.Anchor));
-	S.PlanWarpDeg = FMath::Abs(DYaw(S.Yaw, Tr->FaceW(M.Ent, S.WallS)));
+	// (his hips as the capture has them at its start, against the way the sim faces him then)
+	const UAnimSequence* Seq = S.Seq.Get();
+	const float Body = Seq ? FFsClip(Seq, M.Crel, M.CrelFull, S.ClipS).BodyYaw(S.ClipS) : 0.f;
+	S.PlanWarpDeg = FMath::Abs(DYaw(S.Yaw + Body, Tr->FaceW(M.Ent, S.WallS)));
 }
 
 double FForesightLab::HandBackT(const FScene& S, double From) const
@@ -1018,7 +1040,12 @@ void FForesightLab::PlanQB(AMatchDirector& D, int32 Qm, double Until)
 			for (double Tc = Peak; Tc < G.Len() - 0.05; Tc += FsFrame) if (Flat(G.Vel(Tc)).Size() < 50.0) { Plant = Tc; break; }
 			if (Plant < 0.0 || PeakV < 100.0) continue;
 			const double Travel = Flat(G.Root(Plant)).Size();
-			const double Cost = FMath::Abs(Plant - DropDone) / DropDone + FMath::Abs(Travel - RecTravel) / FMath::Max(RecTravel, 50.0);
+			// (and the turn it would need: its hips at its start, with its travel laid along the sim's drop, against his facing)
+			const FFsClip Gs(Seq, M.Crel, M.CrelFull, FMath::Max(0.0, Plant - DropDone));
+			const FVector Tv0 = Flat(Gs.Root(Plant));
+			const float Y0 = Tv0.Size() > 30.0 && RecTravel > 30.0 ? DYaw(YawOf(Tv0), YawOf(P1 - P0)) : DYaw(Gs.BodyYaw(Plant), T.FaceW(Q, DropDone));
+			const double Turn = FMath::Abs(DYaw(Y0 + Gs.BodyYaw(Gs.S), T.FaceW(Q, FMath::Max(0.0, DropDone - (Plant - Gs.S)))));
+			const double Cost = FMath::Abs(Plant - DropDone) / DropDone + FMath::Abs(Travel - RecTravel) / FMath::Max(RecTravel, 50.0) + Turn / 45.0;
 			if (Cost < BestCost) { BestCost = Cost; Best = Seq; BestPlant = Plant; }
 		}
 		if (Best)
@@ -1030,12 +1057,13 @@ void FForesightLab::PlanQB(AMatchDirector& D, int32 Qm, double Until)
 			S.WallK = DropDone;
 			S.WallS = DropDone - (S.ClipK - S.ClipS);
 			const FVector Tv = Flat(G.Root(BestPlant));
-			S.Yaw = Tv.Size() > 30.0 && FVector::Dist2D(P0, P1) > 30.0 ? DYaw(YawOf(Tv), YawOf(P1 - P0)) : DYaw(G.Yaw(BestPlant), T.FaceW(Q, DropDone));
+			S.Yaw = Tv.Size() > 30.0 && FVector::Dist2D(P0, P1) > 30.0 ? DYaw(YawOf(Tv), YawOf(P1 - P0)) : DYaw(G.BodyYaw(BestPlant), T.FaceW(Q, DropDone));
 			S.Anchor = P1 - Rot(S.Yaw, G.Root(BestPlant));
 			S.bLead = true;
 			S.Lead = static_cast<float>(-S.WallS); // (the drop is the play's: known at the snap)
-			S.Note = FString::Printf(TEXT("capture plants at %.2f s after %.0f cm, the sim at %.2f s after %.0f cm%s"), BestPlant, Flat(FFsClip(Best, M.Crel, M.CrelFull, 0.0).Root(BestPlant)).Size(),
-				DropDone, RecTravel, FMath::Abs(BestPlant - DropDone) > 0.3 * DropDone ? TEXT(": drop timing mismatch") : TEXT(""));
+			S.Note = FString::Printf(TEXT("capture plants at %.2f s after %.0f cm, the sim at %.2f s after %.0f cm%s; its hips %.0f deg off its travel's reverse at its start"), BestPlant,
+				Flat(FFsClip(Best, M.Crel, M.CrelFull, 0.0).Root(BestPlant)).Size(), DropDone, RecTravel, FMath::Abs(BestPlant - DropDone) > 0.3 * DropDone ? TEXT(": drop timing mismatch") : TEXT(""),
+				DYaw(YawOf(Tv) + 180.f, G.BodyYaw(G.S)));
 			PlanWarp(S);
 			const double DropWallS = S.WallS;
 			if (DropWallS > 0.05)
@@ -1141,11 +1169,11 @@ bool FForesightLab::PlanThrow(AMatchDirector& D, int32 Qm)
 			const FFsClip G(Seq, M.Crel, M.CrelFull, Mx.Onset);
 			const int32 HR = BoneOf(Seq, TEXT("hand_r"));
 			const FVector Hv = Flat(G.Point(HR, Mx.Rel + FsFrame) - G.Point(HR, Mx.Rel - FsFrame));
-			const float Yaw = DYaw(Hv.Size() > 1.0 ? YawOf(Hv) : G.Yaw(Mx.Rel), LaunchYaw);
+			const float Yaw = DYaw(Hv.Size() > 1.0 ? YawOf(Hv) : G.BodyYaw(Mx.Rel), LaunchYaw);
 			const FVector Anchor = T.PosW(Q, Rel) - Rot(Yaw, G.Root(Mx.Rel));
 			const double WallS = Rel - (Mx.Rel - Mx.Onset);
 			const double Warp = FVector::Dist2D(T.PosW(Q, WallS), Anchor);
-			const double YawW = FMath::Abs(DYaw(Yaw, T.FaceW(Q, WallS)));
+			const double YawW = FMath::Abs(DYaw(Yaw + G.BodyYaw(Mx.Onset), T.FaceW(Q, WallS)));
 			Cands.Add({Seq, Mx, FMath::Abs(Mx.Speed - V) / 100.0 + Warp / 100.0 + YawW / 45.0 + (bFits ? 0.0 : 5.0), Yaw, Anchor, bFits});
 		}
 	if (!Cands.Num()) { UE_LOG(LogTemp, Display, TEXT("TAG foresight %s: no throw capture loaded"), *PlayTag); return false; }
@@ -1227,8 +1255,8 @@ bool FForesightLab::PlanCatch(AMatchDirector& D, int32 Cm, int32 Ev, bool bInt)
 			const int32 Rx = T.Find(TEXT("throw")) >= 0 ? T.Ev[T.Find(TEXT("throw"))].B : -1;
 			if (Rx >= 0 && Pair->R)
 			{
-				const FTransform FR = PairFrame(Seq, M.Crel, Pair->R.Get(), M.Crel, S, SceneXf(Anchor, Yaw));
 				const FFsClip GR(Pair->R.Get(), M.Crel, M.CrelFull, S);
+				const FTransform FR = IntReceiverFrame(G, SceneXf(Anchor, Yaw), GR, *Pair);
 				const FVector RAt = FR.TransformPosition(GR.Root(K));
 				Cost += FVector::Dist2D(RAt, T.PosW(Rx, Te)) / 100.0;
 			}
@@ -1288,7 +1316,8 @@ bool FForesightLab::PlanCatch(AMatchDirector& D, int32 Cm, int32 Ev, bool bInt)
 		if (Rm >= 0)
 		{
 			const double ClipS = S.ClipS, ClipK = S.ClipK, WallS = S.WallS, WallK = S.WallK;
-			const FTransform FR = PairFrame(B.Seq, Men[Cm].Crel, B.Pair->R.Get(), Men[Rm].Crel, ClipS, SceneXf(Scenes.Last().Anchor, Scenes.Last().Yaw));
+			const FTransform FR = IntReceiverFrame(FFsClip(B.Seq, Men[Cm].Crel, Men[Cm].CrelFull, ClipS), SceneXf(Scenes.Last().Anchor, Scenes.Last().Yaw),
+				FFsClip(B.Pair->R.Get(), Men[Rm].Crel, Men[Rm].CrelFull, ClipS), *B.Pair);
 			FScene& R = NewScene(Rm, TEXT("int receiver"), B.Pair->R.Get());
 			R.ClipS = ClipS;
 			R.ClipK = ClipK;
@@ -1339,8 +1368,21 @@ bool FForesightLab::PlanHandoff(AMatchDirector& D, int32 Qm, int32 Rm, int32 Ev)
 	const FFsClip GB(Best->B.Get(), RM.Crel, RM.CrelFull, ClipS);
 	const float BYaw = DYaw(GB.Heading(Best->T), T.HeadingW(RM.Ent, Tx));
 	const FVector BAnchor = T.PosW(RM.Ent, Tx) - Rot(BYaw, GB.Root(Best->T));
-	const FTransform FQ = PairFrame(Best->B.Get(), RM.Crel, Best->Q.Get(), Men[Qm].Crel, ClipS, SceneXf(BAnchor, BYaw));
 	const FFsClip GQ(Best->Q.Get(), Men[Qm].Crel, Men[Qm].CrelFull, ClipS);
+	// the quarterback where the capture has him at the exchange (pack_handoffs.json: the back Bx m to his left and By m
+	// behind him, heading BYaw deg to his left). (The handoff captures' root tracks do not share one world as the tackle
+	// pairs' do: from them the quarterback came out 5.5 m off, p01_run of the first run.)
+	const FTransform XB = GB.Actor(Best->T) * SceneXf(BAnchor, BYaw);
+	const float QYawT = static_cast<float>(XB.Rotator().Yaw) + Best->BYaw;
+	const FVector QPosT = Flat(XB.GetLocation()) - Rot(QYawT, FVector(-Best->By * 100.0, -Best->Bx * 100.0, 0.0));
+	const float QYaw = DYaw(GQ.Yaw(Best->T), QYawT);
+	const FTransform FQ = SceneXf(QPosT - Rot(QYaw, Flat(GQ.Root(Best->T))), QYaw);
+	{
+		const FTransform FQr = PairFrame(Best->B.Get(), RM.Crel, Best->Q.Get(), Men[Qm].Crel, ClipS, SceneXf(BAnchor, BYaw));
+		UE_LOG(LogTemp, Display, TEXT("TAG foresight %s handoff relation: from the json the quarterback at the exchange is %.0f cm from the back, from the root tracks %.0f cm (the two %.0f cm apart)"),
+			*PlayTag, FVector::Dist2D(QPosT, XB.GetLocation()), FVector::Dist2D(FQr.TransformPosition(GQ.Root(Best->T)), XB.GetLocation()),
+			FVector::Dist2D(FQr.TransformPosition(GQ.Root(Best->T)), QPosT));
+	}
 	{
 		FScene& S = NewScene(Rm, TEXT("handoff back"), Best->B.Get());
 		S.ClipS = ClipS;
@@ -1398,15 +1440,18 @@ bool FForesightLab::PlanTackle(AMatchDirector& D, int32 Cm, int32 Dm, double Tc,
 		if (E.Type == TEXT("tackle") && E.B == C) { Spot = T.ToW(T.S[FMath::Min(E.Step, T.S.Num() - 1)].E[C].Pos); break; }
 	struct FC { const UAnimSequence *TS, *CS; double Start, Cost, Rest, DPos, DYaw, Mom; float CYaw; FVector CAnchor; FTransform FT; FString Name; };
 	TArray<FC> Cands;
-	auto Score = [&](const UAnimationAsset* TA, const UAnimationAsset* CA, double Start, const FString& Name)
+	auto Score = [&](const UAnimationAsset* TA, const UAnimationAsset* CA, double Start, float Ox, float Oy, float YawRel, const FString& Name)
 	{
 		const UAnimSequence* TS = SeqOf(TA);
 		const UAnimSequence* CS = SeqOf(CA);
 		if (!TS || !CS || Start < 0.0 || Start > CS->GetPlayLength() - 0.3) return;
 		const FFsClip GC(CS, CM.Crel, CM.CrelFull, Start), GT(TS, DM.Crel, DM.CrelFull, Start);
 		const float CYaw = DYaw(GC.Heading(Start + 0.07), Hc);
-		const FTransform FC0 = SceneXf(Pc, CYaw);
-		const FTransform FT = PairFrame(CS, CM.Crel, TS, DM.Crel, Start, FC0);
+		// the tackler where the pair has him at the contact (pack_pairs.json, as StartPairedTackle places him: x left and y
+		// back in metres, turned by his own heading). (The pair captures' root tracks are not one world: from them both
+		// men stood on one spot - the tackler 114-133 cm off on every tackle of the first production run.)
+		const float TYaw = CYaw + YawRel;
+		const FTransform FT = SceneXf(Pc - Rot(TYaw, FVector(-Oy * 100.0, -Ox * 100.0, 0.0)), TYaw);
 		const double DPos = FVector::Dist2D(FT.GetLocation(), Pd);
 		const double DY = FMath::Abs(DYaw(static_cast<float>(FT.Rotator().Yaw) + GT.Heading(Start + 0.07), Hd));
 		const FVector Rest = WorldOf(Pc, CYaw, GC.Point(BoneOf(CS, TEXT("pelvis")), GC.RestAt()));
@@ -1421,12 +1466,12 @@ bool FForesightLab::PlanTackle(AMatchDirector& D, int32 Cm, int32 Dm, double Tc,
 		{
 			if (L.Name.Contains(TEXT("Hitstick")) && !bBigHit) continue;
 			if (L.Sep > 1.3f && !bDive && !bBigHit) continue;
-			Score(L.T, L.C, L.Start, L.Name);
+			Score(L.T, L.C, L.Start, L.Ox, L.Oy, L.Yaw, L.Name);
 		}
 	}
 	if (bSack)
 		for (const FAthleteAssets::FPackStrip& S : A.PackStrips)
-			if (S.bSack && (S.Outcome == TEXT("keeps") || S.Outcome == TEXT("tackled"))) Score(S.T, S.C, S.Start, S.Name);
+			if (S.bSack && (S.Outcome == TEXT("keeps") || S.Outcome == TEXT("tackled"))) Score(S.T, S.C, S.Start, S.Ox, S.Oy, S.Yaw, S.Name);
 	if (!Cands.Num()) { UE_LOG(LogTemp, Display, TEXT("TAG foresight %s: no tackle pair loaded"), *PlayTag); return false; }
 	Cands.Sort([](const FC& X, const FC& Y) { return X.Cost < Y.Cost; });
 	const FC& B = Cands[0];
@@ -1442,7 +1487,8 @@ bool FForesightLab::PlanTackle(AMatchDirector& D, int32 Cm, int32 Dm, double Tc,
 		S.SpotW = Spot;
 		S.bLead = true;
 		S.Lead = 0.f; // (the sim decides at the contact)
-		S.Note = FString::Printf(TEXT("%s, cost %.0f (tackler off %.0f cm %.0f deg, rest %.0f cm from the spot, momentum %.0f) of %d"), *B.Name, B.Cost, B.DPos, B.DYaw, B.Rest, B.Mom, Cands.Num());
+		S.Note = FString::Printf(TEXT("%s, cost %.0f (tackler off %.0f cm %.0f deg, rest %.0f cm from the spot, momentum %.0f) of %d; the two raw roots %.0f cm apart at the contact"), *B.Name, B.Cost,
+			B.DPos, B.DYaw, B.Rest, B.Mom, Cands.Num(), FVector::Dist2D(LocalOf(B.TS, 0, B.Start).GetLocation(), LocalOf(B.CS, 0, B.Start).GetLocation()));
 		PlanWarp(S);
 	}
 	{
@@ -1532,6 +1578,12 @@ bool FForesightLab::PlanWhiff(AMatchDirector& D, int32 Dm, int32 Cm, int32 Ev)
 			S.Yaw = static_cast<float>(EndX.Rotator().Yaw);
 			S.WallEnd = WhiffEnd + Gu->GetPlayLength() - 0.1;
 		}
+		else
+		{
+			// (no get-up in the draw: he stays where the capture left him, down - never stood up by locomotion)
+			for (int32 i = Scenes.Num() - 1; i >= 0; --i)
+				if (Scenes[i].Man == Dm && Scenes[i].What == TEXT("whiff")) { Scenes[i].bHold = true; Scenes[i].Note += TEXT(", no get-up loaded: held down"); break; }
+		}
 	}
 	// the carrier: the move that beat him, or a stumble off the contact, its onset on the event
 	const FString Move = T.Ev[Ev].Note;
@@ -1612,7 +1664,7 @@ void FForesightLab::ApplyCamera(AMatchDirector& D, double T)
 	D.Camera->SetActorRotation((Focus - P).Rotation());
 	if (UCineCameraComponent* C = D.Camera->GetCineCameraComponent())
 	{
-		C->CurrentFocalLength = bTight ? 35.f : 30.f;
+		C->CurrentFocalLength = bTight ? 40.f : 30.f;
 		C->CurrentAperture = 5.6f;
 		C->FocusSettings.ManualFocusDistance = (Focus - P).Size();
 	}

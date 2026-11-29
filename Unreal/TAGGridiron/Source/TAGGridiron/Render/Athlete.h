@@ -26,7 +26,6 @@ struct FAthleteFootball
 	bool bReach = false;       // hands to ReachWorld (catch / wrap / block punch)
 	FVector ReachWorld = FVector::ZeroVector;
 	float ReachSpread = 8.f;
-	bool bCatchReach = false;  // the last beat before a pass / kick meets his hands: both hands to ReachWorld (where the ball meets him, carried with his body) over the catch's own capture
 	float Lean = 0.f;          // drive lean 0..1
 	bool bStance = false;
 	bool bPreSnap = false;     // before the snap: hand keyed stance loops
@@ -375,7 +374,30 @@ public:
 	 *  the anim "scene" (any other drive ends it); at its end he holds the last pose. A loop stays on its anchor. */
 	void BeginScene(class UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start = 0.f, bool bLoop = false);
 	bool InScene() const { return bScene; }
-	float SceneClipTime() const { return SceneStart + SceneT * SceneRate; }
+	/** A play on the ball planned from the release (Game/PassPlan.h): his capture from clip time Start, its root carrying the
+	 *  body from AnchorW / YawW as a scene does, whatever the sim's anim says, until the planner hands him back. Where he
+	 *  stands off the capture's start (and how he faces off it) eases out over EaseSecs - the run-in to its contact frame -
+	 *  so the capture's contact hand is where the plan put it at Key. bDrop: the capture is a drop (the follower's cut rules
+	 *  after the hand-back). */
+	void BeginPlanScene(class UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float EaseSecs, bool bDrop);
+	bool InPlanScene() const { return bScene && bPlanScene; }
+	/** The plan moved (a re-solve before its freeze): the scene's anchor goes by DeltaW and the body stays where it is, the
+	 *  ease taking the difference out by the contact. False when too little of the ease is left to take it. */
+	bool ShiftPlanScene(const FVector& DeltaW);
+	/** The capture's clock rate (0.85-1.2: its contact frame kept on the sim's moment). */
+	void SetPlanSceneRate(float Rate) { PlanRate = FMath::Clamp(Rate, 0.85f, 1.2f); }
+	/** The ease left at scene time T (s from its start): what multiplies the start offset (1 at the start, 0 at the contact). */
+	float PlanEaseAt(float T) const;
+	FVector PlanSceneAnchor() const { return SceneAnchor; }
+	float PlanSceneYaw() const { return SceneYaw; }
+	float PlanSceneStart() const { return SceneStart; }
+	float PlanSceneT() const { return SceneT; }
+	FVector PlanSceneEase() const { return SceneEaseOff; }
+	float PlanSceneEaseYaw() const { return SceneEaseYaw; }
+	/** Back to the follower: the capture plays on as his one-shot from where it is (no new clip, no crossfade), his body's
+	 *  place off the sim spot the offset the follower's steps make up. */
+	void HandBackPlanScene();
+	float SceneClipTime() const { return bPlanScene ? PlanClipT : SceneStart + SceneT * SceneRate; }
 	/** The scene clip's play rate (after BeginScene, which resets it to 1): a field goal's operation timed to the sim's. */
 	void SetSceneRate(float Rate) { SceneRate = FMath::Clamp(Rate, 0.5f, 2.f); }
 	/** On the ground, falling, or getting up: the body is not his to move. */
@@ -423,7 +445,7 @@ public:
 	/** Tackled with nobody to pair him with (the tackler already on his way down): he goes down on his own, now. */
 	void FallAlone(const FVector& SimLoc) { if (!bFalling && !bGettingUp) { FallHoldLeft = 0.f; TackledLeft = 0.f; BeginSoloFall(SimLoc, LastVelW); } }
 	/** Hit as he caught it: stay on the catch (held where the hit landed) for Secs before any fall takes him down. */
-	void HoldForCatch(float Secs) { if (!bFalling) { CatchHoldLeft = Secs; CatchHoldAt = GetActorLocation(); } }
+	void HoldForCatch(float Secs) { if (!bFalling && !InPlanScene()) { CatchHoldLeft = Secs; CatchHoldAt = GetActorLocation(); } } // (a planned catch is held on its capture already)
 	/** Body mass (kg) from the player's weight (100 without one). */
 	float MassKg() const;
 	/** Pancaked: the next fall goes over backward along PushDirW (away from the blocker), about a metre, instead of
@@ -592,20 +614,13 @@ public:
 	 *  steered within 0.7-1.4 (the sim moved the release, the ball arrives sooner than the flight's plan). */
 	void AlignKey(float EventIn);
 	float OneShotPos = 0.f; // where the one-shot is in its clip (s): its start plus each frame's time at that frame's rate
-	/** The ball in the running catch capture at its key (cm off its root, in the root's frame: FPackClip::ContactHand), and
-	 *  whether there is one; set by the timed catch starts. (Arm sweep 3: the body seated so those hands meet the ball.) */
-	FVector OneShotHand = FVector::ZeroVector;
-	bool bOneShotHand = false;
-	/** On a play on the ball (a swat, bat, hands up, interception or catch one-shot) with time left in it (arm sweep 6) */
-	bool InBallPlay() const { return OneShot && OneShotLeft > 0.f && !ArmSweepOff() && (bOneShotDrop || bOneShotCatch); }
+	/** On a play on the ball (a swat, bat, hands up, interception or catch one-shot, or a planned one) with time left in it (arm sweep 6) */
+	bool InBallPlay() const { return InPlanScene() || (OneShot && OneShotLeft > 0.f && !ArmSweepOff() && (bOneShotDrop || bOneShotCatch)); }
 	bool bOneShotDrop = false; // the one-shot is a timed drop (PlayDrop): a catch attempt, not cut for lag
-	/** Where the ball will be when it meets him (world), for the catch seat; the director sets it every frame of the
-	 *  run-in (SetCatchBall). The seat itself: the offset of his body that puts the capture's hands on it, eased in over
-	 *  the last half second and out after. */
-	void SetCatchBall(const FVector& BallAtW) { CatchBallW = BallAtW; CatchBallFrame = GFrameCounter; }
-	FVector CatchBallW = FVector::ZeroVector;
-	uint64 CatchBallFrame = 0;
-	FVector CatchSeat = FVector::ZeroVector;
+	/** The ball is still coming to his play on it (the director says so every frame of the run-in of a swat, a drop or a
+	 *  catch started from the forecast): the one-shot is not cut for its tail before it gets there. */
+	void NoteBallComing() { BallComingFrame = GFrameCounter; }
+	uint64 BallComingFrame = 0;
 	/** The arms against the capture this evaluation (UTagRetargetAnimInstance::Arm), telemetry. */
 	float LastArm[17] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 private:
@@ -623,6 +638,12 @@ private:
 	TObjectPtr<class UAnimSequence> SceneClip;
 	float SceneT = 0.f, SceneStart = 0.f, SceneYaw = 0.f;
 	float SceneRate = 1.f;  // (SetSceneRate: the clip's seconds per real second)
+	// a planned play on the ball (BeginPlanScene): its own clock (PlanClipT, at PlanRate), the ease's length, the capture's
+	// contact frame and whether it is a drop
+	bool bPlanScene = false, bPlanDrop = false;
+	float PlanClipT = 0.f, PlanRate = 1.f, PlanEaseDur = 0.3f, PlanKey = -1.f;
+	/** Something else takes him (another one-shot, a fall, a scene, the next play): the planned scene ends where his body is. */
+	void DropPlanScene();
 	FVector SceneAnchor = FVector::ZeroVector;
 	FVector SceneEaseOff = FVector::ZeroVector; // where he stood off the capture's start, eased out over 0.3 s
 	float SceneEaseYaw = 0.f;                   // and how far he faced off its start heading (deg)
@@ -726,10 +747,6 @@ private:
 	// smoothed football-layer weights
 	float CarryA = 0.f, SecureA = 0.f, ReachA = 0.f, LeanA = 0.f, StanceA = 0.f, StanceHandA = 0.f, LookA = 0.f;
 	FVector ReachSmoothed = FVector::ZeroVector, LookSmoothed = FVector::ZeroVector;
-	// the catch reach (FAthleteFootball::bCatchReach): its target in the body's own space, kept while the reach eases
-	// out after the catch (a world point would be left metres behind a man running on, and pull his arms back at it)
-	FVector CatchReachLocal = FVector::ZeroVector;
-	bool bCatchReachHeld = false;
 	float GazeSetT = 0.f; // seconds this lineman has stood set before the snap (GazeStats)
 	float LookUpMax = 20.f; // how far up his face may turn (eased: 45 deg watching a ball in the air, 20 otherwise)
 	float HeadUpT = 0.f, HeadUpMax = 0.f; // -TagHeadLog: how long his face has been turned up at the stands
