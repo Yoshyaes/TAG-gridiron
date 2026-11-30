@@ -122,6 +122,88 @@ const char* animName(Anim a) {
   return "?";
 }
 
+const char* qbActName(QbAct a) {
+  switch (a) {
+    case QbAct::None: return "none";
+    case QbAct::Drop: return "drop";
+    case QbAct::Set: return "set";
+    case QbAct::Hitch: return "hitch";
+    case QbAct::Climb: return "climb";
+    case QbAct::SlideL: return "slideL";
+    case QbAct::SlideR: return "slideR";
+    case QbAct::Drift: return "drift";
+    case QbAct::Escape: return "escape";
+    case QbAct::Reset: return "reset";
+    case QbAct::Throw: return "throw";
+    case QbAct::Pump: return "pump";
+    case QbAct::Tuck: return "tuck";
+    case QbAct::EscapeRun: return "escapeRun";
+  }
+  return "?";
+}
+
+const char* qbDropName(QbDrop d) {
+  switch (d) {
+    case QbDrop::None: return "none";
+    case QbDrop::UC1: return "uc1";
+    case QbDrop::UC3: return "uc3";
+    case QbDrop::UC5: return "uc5";
+    case QbDrop::UC7: return "uc7";
+    case QbDrop::SG1: return "sg1";
+    case QbDrop::SG3: return "sg3";
+    case QbDrop::SG5: return "sg5";
+    case QbDrop::PA: return "pa";
+    case QbDrop::Boot: return "boot";
+  }
+  return "?";
+}
+
+const char* catchClassName(CatchClass c) {
+  switch (c) {
+    case CatchClass::None: return "none";
+    case CatchClass::Chest: return "chest";
+    case CatchClass::High: return "high";
+    case CatchClass::Low: return "low";
+    case CatchClass::Shoulder: return "shoulder";
+    case CatchClass::ToeTap: return "toetap";
+    case CatchClass::Dive: return "dive";
+    case CatchClass::Swat: return "swat";
+    case CatchClass::Bat: return "bat";
+  }
+  return "?";
+}
+
+const char* throwKindName(ThrowKind k) {
+  switch (k) {
+    case ThrowKind::Set: return "set";
+    case ThrowKind::Quick: return "quick";
+    case ThrowKind::Deep: return "deep";
+    case ThrowKind::Move: return "move";
+    case ThrowKind::Shovel: return "shovel";
+    case ThrowKind::Away: return "away";
+  }
+  return "?";
+}
+
+// the cubic Hermite through (from, v0) at t0 and (to, v1) at t0 + dur; before t0 he is at from, after the end he goes on
+// at v1 (a still end stays put)
+V2 QbAction::posAt(double at) const {
+  if (dur <= 1e-9 || at <= t0) return from;
+  if (at >= t0 + dur) return add(to, scale(v1, at - t0 - dur));
+  const double u = (at - t0) / dur, u2 = u * u, u3 = u2 * u;
+  const double h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+  return add(add(scale(from, h00), scale(v0, h10 * dur)), add(scale(to, h01), scale(v1, h11 * dur)));
+}
+
+V2 QbAction::velAt(double at) const {
+  if (dur <= 1e-9) return V2{0, 0};
+  if (at <= t0) return v0;
+  if (at >= t0 + dur) return v1;
+  const double u = (at - t0) / dur, u2 = u * u;
+  const double d00 = 6 * u2 - 6 * u, d10 = 3 * u2 - 4 * u + 1, d01 = -6 * u2 + 6 * u, d11 = 3 * u2 - 2 * u;
+  return add(add(scale(from, d00 / dur), scale(v0, d10)), add(scale(to, d01 / dur), scale(v1, d11)));
+}
+
 const char* ballModeName(BallMode m) {
   switch (m) {
     case BallMode::Snap: return "snap";
@@ -174,7 +256,22 @@ bool setTune(const std::string& name, double v) {
   if (name == "aiMoveK") return t.aiMoveK = v, true;
   if (name == "helpPen") return t.helpPen = v, true;
   if (name == "edgeKeep") return t.edgeKeep = v, true;
-  if (name == "stepUp") return t.stepUp = v, true;
+  if (name == "pocketR") return t.pocketR = v, true;
+  if (name == "pocketMin") return t.pocketMin = v, true;
+  if (name == "escapeNear") return t.escapeNear = v, true;
+  if (name == "climbEdge") return t.climbEdge = v, true;
+  if (name == "hitchWait") return t.hitchWait = v, true;
+  if (name == "hitchMax") return t.hitchMax = v, true;
+  if (name == "hitchBand") return t.hitchBand = v, true;
+  if (name == "recenter") return t.recenter = v, true;
+  if (name == "setSettle") return t.setSettle = v, true;
+  if (name == "plantU") return t.plantU = v, true;
+  if (name == "hitchPlantU") return t.hitchPlantU = v, true;
+  if (name == "userWind") return t.userWind = v, true;
+  if (name == "switchLast") return t.switchLast = v, true;
+  if (name == "switchDeg") return t.switchDeg = v, true;
+  if (name == "switchOpen") return t.switchOpen = v, true;
+  if (name == "switchBy") return t.switchBy = v, true;
   if (name == "lineOrder") return t.lineOrder = v, true;
   if (name == "frontGap") return t.frontGap = v, true;
   if (name == "smartBlock") return t.smartBlock = v, true;
@@ -365,8 +462,13 @@ bool setTune(const std::string& name, double v) {
   if (name == "runNoise") return t.runNoise = v, true;
   if (name == "fumbleK") return t.fumbleK = v, true;
   if (name == "forceInt") return t.forceInt = v, true;
-  if (name == "homeA") return t.homeA = v, true;
-  if (name == "handReach") return t.handReach = v, true;
+  if (name == "planTol") return t.planTol = v, true;
+  if (name == "fcKr") return t.fcKr = v, true;
+  if (name == "fcKd") return t.fcKd = v, true;
+  if (name == "fateBias") return t.fateBias = v, true;
+  if (name == "defPlay") return t.defPlay = v, true;
+  if (name == "freezeT") return t.freezeT = v, true;
+  if (name == "userPlayBall") return t.userPlayBall = v, true;
   return false;
 }
 
@@ -705,25 +807,15 @@ bool PlaySim::thinkPuntUnit(Ent* e) {
 }
 
 namespace {
-// Where a man on his feet can put his hands on a ball (yards; bp the ball, e at his spot on the turf): above his waist
-// within an arm and a lean of his shoulders (0.95 yd: arm and hand ~0.42 of his height, plus a lean / a step's
-// reach), a ball over his head as high as he can jump for it (a foot); below his waist he bends to it, a long arm's
-// length out from his feet. Past that a ball goes by him - or is caught laid out (inDive).
-bool inHands(const Ent* e, const V3& bp, double armK) {
-  const double h = e->p ? e->p->heightIn / 36.0 : 2.05;
-  const double flat = jsHypot(e->pos.x - bp.x, e->pos.y - bp.y);
-  const double sh = 0.82 * h;
-  if (bp.z < 0.12 || bp.z > h + 0.75) return false;
-  if (bp.z < 0.5 * h) return flat <= 0.8 * armK;
-  return jsHypot(flat, (std::max)(0.0, std::fabs(bp.z - sh) - (bp.z > sh ? 0.3 : 0.0))) <= 0.95 * armK;
-}
-// A layout: the ball ahead of him (within 60 degrees of where he faces - the dive capture goes the way he faces), a
-// body's length out at most, below his chest: the dive's hands get there.
-bool inDive(const Ent* e, const V3& bp) {
-  const V2 to{bp.x - e->pos.x, bp.y - e->pos.y};
-  const double d = len(to);
-  if (d < 0.3 || d > 1.9 || bp.z > 1.25 || bp.z < 0.1) return false;
-  return (to.x * std::cos(e->face) + to.y * std::sin(e->face)) / d > 0.5;
+// Where a man on his feet can put his hands on a ball (yards; hm his height, flat the ball's distance from his spot on
+// the turf, z its height): above his waist within an arm and a lean of his shoulders (0.95 yd: arm and hand ~0.42 of
+// his height, plus a lean / a step's reach), a ball over his head as high as he can jump for it (a foot); below his
+// waist he bends to it, a long arm's length out from his feet. Past that a ball goes by him - or is caught laid out.
+bool handsAt(double hm, double flat, double z) {
+  const double sh = 0.82 * hm;
+  if (z < 0.12 || z > hm + 0.75) return false;
+  if (z < 0.5 * hm) return flat <= 0.8;
+  return jsHypot(flat, (std::max)(0.0, std::fabs(z - sh) - (z > sh ? 0.3 : 0.0))) <= 0.95;
 }
 // TAG_CATCH_STATS=1 (tools only): where the ball is against the man credited with it, at every contact the sim awards -
 // a catch, a drop, a breakup, an interception, a batted pass, a fielded kick, a loose-ball recovery. Yards from his
@@ -2744,8 +2836,8 @@ void PlaySim::ev(const char* type, Ent* a, Ent* b, const std::string& note) {
   e.note = note;
   events.push_back(e);
   if (result) result->events.push_back(e);  // TS result.events aliases this.events
-  // the plays on a pass that was forecast (Ball::fcFate): kept for settleFate, which takes a step's plays together (a
-  // breakup the same man comes down with is an interception, not a breakup)
+  // the plays on a committed pass (Ball::fcFate): kept for settleFate, which records what happened (a breakup the same man
+  // comes down with is an interception, not a breakup)
   if (ball.fcFate != 0 && passThrown && !cfg.kick && !cfg.place && (ball.fcOut == 0 || ((ball.fcOut == 2 || ball.fcOut == 3) && ball.fc2Out == 0))) {
     const std::string ty = type;
     const int oc = ty == "catch" || ty == "divecatch" || ty == "oobcatch" ? 1 : ty == "drop" || ty == "contested_inc" ? 2 : ty == "pbu" || ty == "batted" ? 3 : ty == "int" ? 4 : ty == "incomplete" ? 5 : 0;
@@ -2831,8 +2923,14 @@ void PlaySim::step(double dt) {
   }
   if (motionSnap && cfg.offPlay->motion->jet) motionEnt_->vel = motionVel_;
   t += dt;
+  stepMoved_ = false;
   for (int s = 0; s < userSlots(); ++s) {
     UserInput& in = slotInput(s);
+    // (pressed for the ball: playPlays reads it this step)
+    if (in.playBall) {
+      in.playBall = false;
+      if (Ent* u = slotEnt(s)) u->ballPressT = t;
+    }
     if (in.switchReq) {
       in.switchReq = false;
       switchUser(s);
@@ -2861,12 +2959,16 @@ void PlaySim::step(double dt) {
     e->velHist.push_back(e->vel);
     if (e->velHist.size() > 40) e->velHist.pop_front();
   }
-  if (pendingThrow && t >= pendingThrow->at) {
+  if (pendingThrow && t >= pendingThrow->at - 1e-9) {
     const PendingThrow pt = *pendingThrow;
     pendingThrow.reset();
     if (ball.holder == qb && ball.mode == BallMode::Held && qb->state != EntState::Down) {
       if (pt.away) throwAway(qb);
       else if (pt.tgt) throwBall(qb, pt.tgt, pt.lob, pt.style, pt.shovel ? 1 : 0);
+      if (passThrown) {
+        lastThrow = pt;
+        lastThrow->at = t;
+      }
     }
   }
   if (cfg.kick) updateKickBall(dt);
@@ -2877,6 +2979,7 @@ void PlaySim::step(double dt) {
   }
   for (Ent* e : ents) think(e, dt);
   for (Ent* e : ents) move(e, dt);
+  stepMoved_ = true;
   if (cfg.place) placeAfterMove();
   for (int s = 0; s < userSlots(); ++s) {
     UserInput& in = slotInput(s);
@@ -3571,6 +3674,13 @@ void PlaySim::think(Ent* e, double dt) {
     e->want = scale(e->vel, 0.5);
     return;
   }
+  // the man a pass's play is committed to: his plan's run to his spot (Ball::fcManAt) - a human's stick has him until the
+  // freeze (moving him re-commits the pass: playPlays), the plan after it
+  const PlanMan* pm = planOf(e);
+  if (pm && !(e->userControlled && t < ball.fcFreezeT - 1e-9)) {
+    e->want = planWantAt(*pm, e, e->pos, e->vel, t - SIM_DT, e->routeIdx, e->pressDelay);
+    return;
+  }
   // a kick in the air: the return play's own rules drive everyone (dynamic kickoff: the coverage, the user's man
   // included, may not move until the ball is caught; a punt's coverage releases half a second after the kick and
   // the user's man is his own from then)
@@ -3591,6 +3701,10 @@ void PlaySim::think(Ent* e, double dt) {
   const bool meshLock = e->userControlled && e->side == Side::Off && meshOn() && !handedOff && (e == qb || e->role == cfg.offPlay->run->carrier) &&
                         t < mesh().T + 1.0;
   if (e->userControlled && !meshLock && applyUser(e)) return;
+  if (pm) {
+    e->want = planWantAt(*pm, e, e->pos, e->vel, t - SIM_DT, e->routeIdx, e->pressDelay);
+    return;
+  }
   if (e->side == Side::Def && t < e->getOff) {
     e->want = V2{0, 0};
     return;
@@ -3621,34 +3735,37 @@ bool PlaySim::applyUser(Ent* e) {
   if (e == qb && ball.holder == e && !i.throwTo.empty() && !passThrown) {
     Ent* tgt = offRole(i.throwTo);
     i.throwTo.clear();
-    if (tgt && tgt->eligible && tgt->state != EntState::Down) {
+    if (tgt && tgt->eligible && tgt->state != EntState::Down && !pendingThrow) {
       if (e->pos.x <= los + 0.2) {
-        // (a shovel goes off quicker: no windup)
+        // the press starts the wind-up (PlaySim::commitThrow; a shovel's is the quickest)
         // (close now and still close as it goes: a back running past him on a route is not a shovel)
         const bool shov = dist(tgt->pos, e->pos) < 6.0 && dist(predictPos(tgt, 0.5), e->pos) < 6.5;
-        pendingThrow = PendingThrow{tgt, i.lob || i.passStyle == 1, t + releaseTime(e) * (shov ? 0.5 : 0.8), false, i.passStyle, shov};
-        e->anim = Anim::Throw;
-        e->animT = 0;
+        commitThrow(e, tgt, i.lob || i.passStyle == 1, i.passStyle, shov, false, true);
       }
     }
   }
   // a pump fake: the arm comes through and the ball stays; the men in coverage over the play bite on it for a beat
   if (e == qb && ball.holder == e && i.pumpFake && !passThrown && !pendingThrow) {
     ev("pump", e);
+    if (e->state == EntState::QB) startQbAct(e, QbAct::Pump, e->pos, 0.9, V2{0, 0}, 0, true);
     for (Ent* d : def)
       if ((d->state == EntState::Zone || d->state == EntState::Man) && dist(d->pos, e->pos) < 22 && d->stun <= 0) d->stun = 0.25 + (99 - d->r().playRec) * 0.004;
   }
   i.pumpFake = false;
   if (e == qb && ball.holder == e && i.throwAway && !passThrown && !pendingThrow && e->pos.x <= los + 0.2) {
-    pendingThrow = PendingThrow{nullptr, false, t + releaseTime(e) * 0.8, true};
     taWhy_ = 1;
-    e->anim = Anim::Throw;
-    e->animT = 0;
+    commitThrow(e, nullptr, false, 0, false, true, true);
   }
   i.throwAway = false;
   if (e == qb && ball.holder == e && e->pos.x > los + 0.5 && e->state == EntState::QB) {
     scramble = true, scrambleT = t;
     setCarrier(e);
+    startQbAct(e, QbAct::EscapeRun, e->pos, 0, e->vel, angleOf(e->vel), true);
+  }
+  // his set throw's wind-up is the throw's own step into it, whatever the stick says (on the move, the stick runs him)
+  if (e == qb && pendingThrow && qbTracked(e)) {
+    i.stickMove = Move::None;
+    return true;
   }
   // R1: the ball carrier covers up (both arms on the ball: no moves while he holds it)
   e->protecting = e->hasBall && i.protectBall && ball.mode == BallMode::Held && e->anim != Anim::Throw;
@@ -3660,14 +3777,27 @@ bool PlaySim::applyUser(Ent* e) {
     i.stickMove = Move::None;
     if (!e->protecting || mv == Move::Hit || mv == Move::Cut) startMove(e, mv, i.stickSide);
   }
+  // a human quarterback's pocket is his stick's (continuous, labelled with the vocabulary for the renderer); the drop runs
+  // itself until he moves the stick, and then he has set up where he is
+  const bool qbPocket = e == qb && e->state == EntState::QB && ball.holder == e && passPlay();
   if (ml < 0.05) {
     // no input: let AI drive non-QB entities, QB just holds position
     if (e == qb && e->state == EntState::QB) {
       if (!dropDone) return false;
       e->want = scale(e->vel, 0.6);
+      if (qbPocket) labelUserPocket(e, V2{0, 0});
       return true;
     }
     return false;
+  }
+  if (qbPocket) {
+    if (!dropDone) {
+      dropDone = true;
+      dropDoneT = t;
+      readT = 0;
+      readIdx = 0;
+    }
+    labelUserPocket(e, m);
   }
   // (covered up he runs a step slower, no sprinting the ball loose; strafing, a shuffle and a backpedal top out well
   // short of a sprint - the price of keeping his shoulders square)
@@ -3928,22 +4058,20 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     e->want = V2{-1.2, paSide() * 1.5};
     return;
   }
-  if (!dropDone) {
-    const V2 to{paBoot() ? L - 6.0 : dropX, qbSetY()};
-    const double d = dist(e->pos, to);
-    if (d < 0.35 || e->pos.x < dropX) {
-      dropDone = true;
-      dropDoneT = t;
-      readT = 0;
-      readIdx = 0;
-    } else {
-      e->want = scale(norm(sub(to, e->pos)), (std::min)(e->vmax * 0.5, d * 4));
-      e->face = 0;
-      return;
-    }
+  qbRebase(e);
+  // the drop: a step count from the pack's drops, its plant at the captures' time (PlaySim::startDrop); move() takes him
+  // along it, and he is set where it plants him
+  if (!dropDone && !pendingThrow) {
+    if (qbDrop == QbDrop::None) startDrop(e, dropX);
+    if (t < qbDropPlantT - 1e-9) return;
+    dropDone = true;
+    dropDoneT = t;
+    readT = 0;
+    readIdx = 0;
+    startQbAct(e, QbAct::Set, e->pos, 0);
   }
   if (pendingThrow) {
-    e->want = scale(e->vel, 0.3);
+    lateSwitch(e);  // (his feet are the throw's step: move() takes him through it)
     return;
   }
   if (e->userControlled) return;  // human decides when to throw
@@ -3958,9 +4086,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   const double pressure = pressureOn(e);
   // (filming aid: scrambleK above 50 sends every quarterback out of the pocket a second after his drop)
   if (tune().scrambleK > 50 && dropDone && t - dropDoneT > 1.0 && !pendingThrow && !e->userControlled) {
-    scramble = true, scrambleT = t;
-    setCarrier(e);
-    ev("scramble", e);
+    startScramble(e, QbAct::Tuck, V2{1, 0});
     return;
   }
   // a pressure as charted (PFF/NGS): a free rusher bearing down on him (~3.6 yd), a throw he is forced into, or a sack
@@ -3989,9 +4115,10 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   // openness threshold relaxes as time passes / pressure mounts
   // and drops faster once the play is late (past ~2.5 s the QB takes what is there)
   const double thresh = (quick ? 0.8 : tune().qbThresh) - tPocket * tune().qbDecay - (std::max)(0.0, tPocket - 2.5) * tune().qbLate - pressure * 1.1;
+  bool readNear = false;  // (the man he reads is coming open: the hitch into the throw)
   if (cur) {
     // how deep the catch would be: where he is when a throw now arrives (a go route at 12 yd is caught at 25), not in 1.2 s
-    const double arriveT = dist(e->pos, cur->pos) / (throwSpeed(e) * 0.85) + 0.3 + releaseTime(e);
+    const double arriveT = dist(e->pos, cur->pos) / (throwSpeed(e) * 0.85) + 0.3 + windup(e, ThrowKind::Set, false);
     const double depthT = predictPos(cur, (std::max)(1.2, arriveT)).x - L;
     double open = openness(cur, e) - (depthT > 15 ? tune().deepReadK + (depthT - 15) * tune().deepReadSlope : 0);
     open -= behindPen(predictPos(cur, arriveT));
@@ -4019,7 +4146,9 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     const bool developed = quick || cur->route.empty() || (cur->routeIdx >= 1 && !sitBehind);
     // mental noise: poor decision makers misjudge
     const double perceived = open + rng.normal(0, 0.25 + (99 - dec) * 0.012);
-    const bool feetSet = quick || (dropDone && t - dropDoneT > 0.12);
+    // (set: the drop's plant and its settle behind him, and no move under way short of its own plant)
+    const bool feetSet = (quick || t - dropDoneT > tune().setSettle) && qbFeetReady();
+    readNear = developed && perceived > thresh - tune().hitchBand;
     // (a receiver's tunnel screen is thrown as he turns back for it; a slip once he is out behind the rush)
     const double screenAt = !screen ? 0 : screenEnt_ && screenEnt_->routeName == "tunnel" ? 0.75 : screenEnt_ && screenEnt_->routeName == "bubble" ? 0.5 :
                             screenEnt_ && screenEnt_->routeName == "slip" ? 1.6 : tune().screenT;
@@ -4039,12 +4168,15 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   // a hazard per second (aware QBs feel it sooner), not a per-tick coin flip
   if (eta < 0.65 && !pressured && charted) notePressure(e, "eta");
   if (eta < 0.65 && charted) pressured = true;  // a free rusher 0.65 s from him: a hurry even if he gets it off
-  if (eta < 0.75 + e->r().awareness * 0.004 && rng.chance((2.5 + e->r().awareness * 0.05) * tune().hotRate * dt)) {
+  // (he feels the rusher his wind-up ahead: the ball has to be gone before the man gets there - the windows were 0.75,
+  // 0.35 and 0.55 s with a 0.16-0.34 s release)
+  const double wq = windup(e, ThrowKind::Quick, false);
+  if (eta < wq + 0.51 + e->r().awareness * 0.004 && rng.chance((2.5 + e->r().awareness * 0.05) * tune().hotRate * dt)) {
     Ent* hot = nullptr;
     double ho = -99;
     for (Ent* r : reads) {
       // under pressure the QB gets it out short: a hot read is a quick target, not a shot downfield
-      const V2 at = predictPos(r, dist(e->pos, r->pos) / (throwSpeed(e) * 0.85) + 0.3 + releaseTime(e));
+      const V2 at = predictPos(r, dist(e->pos, r->pos) / (throwSpeed(e) * 0.85) + 0.3 + windup(e, ThrowKind::Quick, false));
       const double rd = at.x - L;  // where he catches it
       const double o = openness(r, e) + (rd >= 1 && rd < 8 ? 0.4 : rd < 1 ? -tune().outletPen : 0) - (rd > 12 ? tune().hotDeepK + (rd - 12) * tune().hotDeepSlope : 0) - behindPen(at) -
                        (rd < -1 ? tune().behindHotK * (-rd - 1) : 0);
@@ -4053,7 +4185,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
         hot = r;
       }
     }
-    if (hot && ho > (eta < 0.35 ? -0.2 : 0.4)) {
+    if (hot && ho > (eta < wq + 0.11 ? -0.2 : 0.4)) {
       throwPath = 1;
       startThrow(e, hot, false);
       return;
@@ -4061,9 +4193,9 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     // nobody to hit and the rusher is on him: an aware QB throws it away rather than take the sack
     // (NFL quarterbacks throw it away about once a game, 3-4 % of dropbacks: at 0.7 here, with the pressure and late
     // throwaways, it was four a game - a quarter of the incompletions on early downs, and third and long with them)
-    if (eta < 0.55 && tPocket > 1.0 && rng.chance((0.25 + e->r().awareness * 0.006) * tune().throwAwayK)) {
-      pendingThrow = PendingThrow{nullptr, false, t + releaseTime(e), true};
+    if (eta < wq + 0.31 && tPocket > 1.0 && rng.chance((0.25 + e->r().awareness * 0.006) * tune().throwAwayK)) {
       taWhy_ = 2;
+      commitThrow(e, nullptr, false, 0, false, true, false);
       return;
     }
   }
@@ -4078,7 +4210,8 @@ void PlaySim::thinkQB(Ent* e, double dt) {
         best = r;
       }
     }
-    const bool lane = scrambleLane(e);
+    V2 laneDir{1, 0};
+    const bool lane = scrambleLane(e, &laneDir);
     const bool throwAwayOk = tPocket > 1.3 && rng.chance((0.03 + e->r().awareness * 0.0006) * tune().throwAwayK);
     if (best && bo > 0 && rng.chance(0.03 + e->r().awareness * 0.0007)) {
       throwPath = 2;
@@ -4088,27 +4221,24 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     // (every quarterback escapes a rush through an open lane; the quick ones far more readily - it was a 65+ speed gate,
     // and a pocket passer stood in and took the sack or threw it away)
     if (lane && rng.chance((0.004 + (std::max)(0.0, e->r().speed - 50) * 0.0008) * tune().scrambleK)) {
-      scramble = true, scrambleT = t;
-      setCarrier(e);
-      ev("scramble", e);
+      startScramble(e, QbAct::EscapeRun, laneDir);
       return;
     }
     if (throwAwayOk) {
-      pendingThrow = PendingThrow{nullptr, false, t + releaseTime(e), true};
       taWhy_ = 3;
+      commitThrow(e, nullptr, false, 0, false, true, false);
       return;
     }
   }
   // the coverage scramble: the drop is done, he has been through his reads, nobody has come open and the rush has left
   // him a lane - he takes the yards in front of him (a hazard per second; the quick ones go far more readily)
-  if (!quick && play.type != PlayType::Screen && dropDone && tPocket > tune().scrT && tune().scrCov > 0 && scrambleLane(e)) {
+  V2 covDir{1, 0};
+  if (!quick && play.type != PlayType::Screen && dropDone && tPocket > tune().scrT && tune().scrCov > 0 && scrambleLane(e, &covDir)) {
     double bo = -99;
     for (Ent* r : reads) bo = (std::max)(bo, openness(r, e));
     const double mob = clamp((e->r().speed - 50) / 25.0, 0.2, 1.6);
     if (bo < thresh && rng.chance(tune().scrCov * mob * dt)) {
-      scramble = true, scrambleT = t;
-      setCarrier(e);
-      ev("scramble", e);
+      startScramble(e, QbAct::Tuck, covDir);
       return;
     }
   }
@@ -4128,29 +4258,12 @@ void PlaySim::thinkQB(Ent* e, double dt) {
       startThrow(e, best, false);
       return;
     }
-    pendingThrow = PendingThrow{nullptr, false, t + releaseTime(e), true};
     taWhy_ = 4;
+    commitThrow(e, nullptr, false, 0, false, true, false);
     return;
   }
-  // pocket movement, as a quarterback moves in it: away from a free rusher bearing down; up into the pocket when an end
-  // is riding his tackle around the edge (engaged, outside him and level with or behind him); a hitch step otherwise
-  V2 push{0.6, 0};
-  bool edge = false;
-  for (Ent* d : def) {
-    if (d->state != EntState::Rush && !d->isDL) continue;
-    const double dd = dist(d->pos, e->pos);
-    if (d->free() && dd < 4.5) push = add(push, scale(norm(sub(e->pos, d->pos)), (4.5 - dd) * 1.0));
-    else if (!d->free() && dd < 4.0 && std::fabs(d->pos.y - e->pos.y) > 1.5 && d->pos.x < e->pos.x + 1.2) {
-      edge = true;
-      push = add(push, scale(norm(sub(e->pos, d->pos)), (4.0 - dd) * 0.35));
-    }
-  }
-  if (edge) push.x += tune().stepUp;  // the step up
-  const V2 pocketCenter{dropDone ? (std::max)(e->pos.x, dropX) : dropX, qbSetY()};
-  const V2 back = sub(pocketCenter, e->pos);
-  e->want = scale(add(push, scale(back, edge ? 0.15 : 0.5)), 1.4);
-  if (len(e->want) > e->vmax * 0.6) e->want = scale(norm(e->want), e->vmax * 0.6);
-  e->face = 0;  // (eyes downfield while he moves)
+  // his feet: the pocket's next action (PlaySim::pocketStep)
+  pocketStep(e, dropX, readNear);
 }
 
 /** 0..1+ pressure based on free rushers near QB. */
@@ -4208,14 +4321,16 @@ double PlaySim::pressureOn(const Ent* q) const {
   return p;
 }
 
-bool PlaySim::scrambleLane(const Ent* q) const {
+bool PlaySim::scrambleLane(const Ent* q, V2* dirOut) const {
   // a way out of the pocket: a direction (straight up to flat out to either side) whose first ~7 yd are clear of every
   // body - his own blockers and the rushers on them as much as a free man - with nobody free already on top of him.
   // (it looked only for a free defender in front of him: he 'escaped' into the back of his own pocket, took 1.7 s to make
   // five yards through it, and scrambles went for 0.8 yd against the NFL's 6.7)
   for (Ent* d : def)
     if (d->free() && d->state != EntState::Down && dist(d->pos, q->pos) < 2.2) return false;
-  for (int ai = -80; ai <= 80; ai += 10) {
+  // (straight upfield first, then wider each side: the first clear lane is the one nearest straight up)
+  for (int li = 0; li <= 16; li++) {
+    const int ai = (li + 1) / 2 * (li % 2 ? -10 : 10);
     const V2 dir = fromAngle(ai * kPi / 180);
     bool clear = true;
     for (int k = 1; k <= 6 && clear; k++) {
@@ -4245,7 +4360,10 @@ bool PlaySim::scrambleLane(const Ent* q) const {
         break;
       }
     }
-    if (grass) return true;
+    if (grass) {
+      if (dirOut) *dirOut = dir;
+      return true;
+    }
   }
   return false;
 }
@@ -4339,9 +4457,333 @@ V2 PlaySim::routeWant(const Ent* e, const V2& pos, const V2& vel, size_t& idx) c
   return w;
 }
 
-/** Windup: elite quick releases ~0.2s, slow ones ~0.38s. */
-double PlaySim::releaseTime(const Ent* q) const {
-  return clamp(0.3 - (q->r().throwPower + q->r().awareness - 120) * 0.0019, 0.16, 0.34);
+// ------------------------------------------------------------------ the quarterback's actions
+// The pack's quarterback captures (Saved/QBInv/qb_metrics.json and throws.json, 2026-11-29): the ranges every action the
+// sim gives him keeps inside, so the capture shown is the capture that fits.
+namespace {
+constexpr double kM = 1.0 / 0.9144;  // yd in a metre
+// a dropback: its depth (m from where he takes the snap) and the time from the ball in his hands to his plant (s), by
+// step count - the pack's drops (Saved/QBInv/drops.py: depth, and the time each is set, under 0.35 m/s for good, less
+// 0.1 s of settle; an under-centre clip starts at the snap, 0.18 s before the ball is his). Under centre: one step
+// 0.76-1.04 m set at 0.93-1.03 s, three 1.16-2.58 m at 0.80-1.57, five 3.81-5.01 m at 1.60-1.83, seven 5.87-6.71 m at
+// 2.07-2.27; from the gun one 0.41-1.06 m at 0.37-1.10 s, three 1.33-1.53 m at 0.90-0.95, five 3.31-4.73 m at 1.30-2.33;
+// a rollout 6.5-11.7 m in 2.1-3.3 s (never set: he throws or sets after it).
+struct DropSpec {
+  QbDrop k;
+  double dLo, dHi, tLo, tHi;
+};
+constexpr DropSpec kDrops[] = {{QbDrop::UC1, 0.76, 1.04, 0.65, 0.75}, {QbDrop::UC3, 1.16, 2.58, 0.52, 1.29},
+                               {QbDrop::UC5, 3.81, 5.01, 1.32, 1.55}, {QbDrop::UC7, 5.87, 6.71, 1.79, 1.99},
+                               {QbDrop::SG1, 0.41, 1.06, 0.40, 0.95}, {QbDrop::SG3, 1.33, 1.53, 0.80, 0.85},
+                               {QbDrop::SG5, 3.31, 4.73, 1.20, 2.23}, {QbDrop::Boot, 6.5, 11.7, 1.90, 3.10}};
+// a pocket move: its displacement (m) and length (s) - hitch 0.7-1.0 m over 0.8-1.2 s, climb ~1.5 m over 1.0-1.6 s,
+// slide 0.6-2.5 m over 0.6-1.8 s, drift back 1.4-2.8 m over 0.9-2.1 s, escape (still to still) up to 4 m in 0.8 s on
+// (the captures run to 4.2 s; the sim keeps the brisk end); the longer the move, the longer it takes
+struct MoveSpec {
+  QbAct k;
+  double dLo, dHi, tLo, tHi;
+};
+constexpr MoveSpec kMoves[] = {{QbAct::Hitch, 0.7, 1.0, 0.8, 1.2},  {QbAct::Climb, 1.2, 1.8, 1.0, 1.6},
+                               {QbAct::SlideL, 0.6, 2.5, 0.6, 1.8}, {QbAct::SlideR, 0.6, 2.5, 0.6, 1.8},
+                               {QbAct::Drift, 1.4, 2.8, 0.9, 2.1},  {QbAct::Escape, 1.0, 4.0, 0.8, 2.0}};
+const DropSpec* dropSpec(QbDrop k) {
+  for (const DropSpec& d : kDrops)
+    if (d.k == k) return &d;
+  return nullptr;
+}
+const MoveSpec& moveSpec(QbAct k) {
+  for (const MoveSpec& m : kMoves)
+    if (m.k == k) return m;
+  return kMoves[0];
+}
+double lerpOn(double x, double x0, double x1, double y0, double y1) {
+  return y0 + (y1 - y0) * clamp((x - x0) / (std::max)(1e-9, x1 - x0), 0.0, 1.0);
+}
+double onSteps(double s) { return (std::max)(1.0, std::round(s / SIM_DT)) * SIM_DT; }
+bool isMove(QbAct k) {
+  return k == QbAct::Hitch || k == QbAct::Climb || k == QbAct::SlideL || k == QbAct::SlideR || k == QbAct::Drift || k == QbAct::Escape;
+}
+constexpr double kMoveThrowV = 2.5 * kM;   // a throw on the move: 2.5 m/s or more at the commit (the captures' 2.5-5.5)
+constexpr double kThrowStep = 0.4 * kM;    // a set throw's step into it (the captures: 0.27-0.51 m over the wind-up)
+constexpr double kThrowStepV = 0.6 * kM;   // ... his speed along it at the release (root 0.5-1.5 m/s through it)
+constexpr double kTrackMax = 3.0;          // yd/s he may make up off his action's path in a step (after a bump)
+constexpr double kRebase = 0.4;            // yd off his action's path (bumped) before he takes it from where he is
+constexpr double kArmFwd = 0.12;          // s of the wind-up the arm is coming through (cock to release: 0.03-0.2, median 0.125)
+constexpr double kHitThrowErr = 2.5;       // x a throw's placement error when he is hit as he throws
+constexpr double kUserLabelHold = 0.12;    // s a human's stick holds a new way before its label changes
+}  // namespace
+
+double PlaySim::windup(const Ent* q, ThrowKind k, bool human) const {
+  // the hands-part wind-up of the pack's throws, the ball's first move to its release: set throws 0.33-0.47 s (deep set
+  // throws the same), quick-game and hot throws 0.33-0.40, on the move 0.22-0.36, shovels 0.17-0.25; a quick release
+  // (throw power + awareness) at the short end
+  const double r = clamp((q->r().throwPower + q->r().awareness - 120) / 75.0, 0.0, 1.0);
+  double w = 0.47 - 0.14 * r, lo = 0.33;
+  if (k == ThrowKind::Move) w = 0.36 - 0.14 * r, lo = 0.2;
+  else if (k == ThrowKind::Shovel) w = 0.25 - 0.08 * r, lo = 0.17;
+  else if (k == ThrowKind::Quick || k == ThrowKind::Away) w = 0.40 - 0.07 * r;
+  return human ? (std::max)(lo, w * tune().userWind) : w;
+}
+
+void PlaySim::startQbAct(Ent* q, QbAct k, const V2& to, double dur, const V2& v1, double face, bool cont) {
+  QbAction a;
+  a.kind = k;
+  a.t0 = t;
+  a.dur = dur > 0 ? onSteps(dur) : 0;  // (its end on a step of the sim's)
+  a.from = q->pos;
+  a.to = to;
+  a.v0 = q->vel;
+  a.v1 = v1;
+  a.face = face;
+  a.cont = cont;
+  a.n = qbAct.n + 1;
+  // (a set or a reset from a step still moving: he stops on it, a short settle - still set until the next action)
+  if (!cont && (k == QbAct::Set || k == QbAct::Reset) && len(q->vel) > 0.3) {
+    a.dur = (std::max)(dur, 0.25);
+    a.to = add(q->pos, scale(q->vel, a.dur * 0.5));
+  }
+  if (k == QbAct::Set || k == QbAct::Reset) setSince_ = t;
+  qbAct = a;
+  ev("pocket", q, nullptr, qbActName(k));
+}
+
+void PlaySim::startDrop(Ent* q, double dropX) {
+  const OffPlay& play = *cfg.offPlay;
+  const bool boot = paBoot();
+  const V2 aim{boot ? los - 6.0 : dropX, qbSetY()};
+  const V2 dir = norm(sub(aim, q->pos));
+  double dm = dist(aim, q->pos) / kM;
+  QbDrop k;
+  if (boot) k = QbDrop::Boot;
+  else if (play.type == PlayType::PlayAction) k = QbDrop::PA;
+  else if (form_->qbDepth <= 1.5) k = dm <= 1.1 ? QbDrop::UC1 : dm <= 3.2 ? QbDrop::UC3 : dm <= 5.45 ? QbDrop::UC5 : QbDrop::UC7;
+  else k = dm <= 1.2 ? QbDrop::SG1 : dm <= 2.4 ? QbDrop::SG3 : QbDrop::SG5;
+  double T;
+  if (const DropSpec* s = dropSpec(k)) {
+    // the step count's depth (the play's own, inside what the captures cover) and its time, a quick man's at the short end
+    if (k != QbDrop::Boot) dm = clamp(dm, s->dLo, s->dHi);
+    T = clamp(lerpOn(dm, s->dLo, s->dHi, s->tLo, s->tHi) * (1.0 - (q->r().speed - 70) * 0.0025), s->tLo, s->tHi);
+  } else {
+    // behind the fake: the rest of the drop (no capture of its own) at the under-centre drops' pace for its length
+    T = clamp(0.25 + 0.27 * dm, 0.4, 2.0);
+  }
+  const V2 to = add(q->pos, scale(dir, dm * kM));
+  qbDrop = k;
+  qbDropT0 = t;
+  qbDropDepth = dist(q->pos, to);
+  ev("dropback", q, nullptr, qbDropName(k));
+  if (qbDropDepth < 0.35) {
+    qbDropPlantT = t;  // (already there: he plants where he stands)
+    return;
+  }
+  T = onSteps(T);
+  qbDropPlantT = t + T;
+  startQbAct(q, QbAct::Drop, to, T);
+}
+
+void PlaySim::qbRebase(Ent* q) {
+  // bumped off his path (a tackle driven back into him): he takes it from where he is - set there, his feet reset after a
+  // move; the drop and the throw's step re-aimed from here to the same spot at the same time
+  if (!qbTracked(q) || dist(q->pos, qbAct.posAt(t)) < kRebase) return;
+  const QbAct k = qbAct.kind;
+  if (k == QbAct::Drop || k == QbAct::Throw) {
+    const double left = (std::max)(SIM_DT, qbAct.end() - t);
+    startQbAct(q, k, qbAct.to, left, qbAct.v1, qbAct.face);
+  } else {
+    startQbAct(q, isMove(k) ? QbAct::Reset : QbAct::Set, q->pos, isMove(k) ? 0.5 : 0);
+  }
+}
+
+bool PlaySim::qbFeetReady() const {
+  if (qbAct.cont) return true;
+  // (a hitch's step lands half way through it - the rest is the settle a throw off it replaces; a drop at its plant)
+  const double u = qbAct.kind == QbAct::Hitch ? tune().hitchPlantU : qbAct.kind == QbAct::Drop ? 1.0 : tune().plantU;
+  if (qbAct.kind == QbAct::Drop || isMove(qbAct.kind)) return t >= qbAct.t0 + u * qbAct.dur - 1e-9;
+  return true;
+}
+
+bool PlaySim::qbTracked(const Ent* e) const {
+  if (e != qb || qbAct.cont || ball.holder != e || ball.mode != BallMode::Held || e->state != EntState::QB) return false;
+  return qbAct.kind != QbAct::None && qbAct.kind != QbAct::Pump && qbAct.kind != QbAct::Tuck && qbAct.kind != QbAct::EscapeRun;
+}
+
+void PlaySim::pocketStep(Ent* q, double dropX, bool readNear) {
+  const QbAct k = qbAct.kind;
+  // the rush on him, as the drift read it: free rushers within pocketR (the threat - how far inside it each one is - and
+  // the way away from them), and an end engaged outside him, level with him or behind
+  V2 away{0, 0};
+  double threat = 0, nearest = 99, edgeSide = 0;
+  bool edge = false;
+  for (Ent* d : def) {
+    if (d->state != EntState::Rush && !d->isDL) continue;
+    const double dd = dist(d->pos, q->pos);
+    if (d->free() && dd < tune().pocketR) {
+      away = add(away, scale(norm(sub(q->pos, d->pos)), tune().pocketR - dd));
+      threat += tune().pocketR - dd;
+      nearest = (std::min)(nearest, dd);
+    } else if (!d->free() && dd < 5.0 && std::fabs(d->pos.y - q->pos.y) > 1.5 && d->pos.x < q->pos.x + tune().climbEdge) {
+      edge = true;
+      edgeSide = d->pos.y > q->pos.y ? 1 : -1;
+    }
+  }
+  const bool hot = threat > tune().pocketMin;
+  // a move is committed: it runs out - unless a free man gets on top of him with most of it to go (the branch: an escape)
+  if (isMove(k) && t < qbAct.end() - 1e-9 && !(k != QbAct::Escape && hot && nearest < tune().escapeNear && qbAct.end() - t > 0.3)) return;
+  if (k == QbAct::Reset && t < qbAct.end() - 1e-9 && !hot) return;
+  // (he stays behind his line and on the field)
+  auto keepIn = [&](V2 p) { return V2{(std::min)(p.x, los - 1.2), clamp(p.y, 1.5, FIELD_W - 1.5)}; };
+  auto go = [&](QbAct kind, const V2& dir, double dm) {
+    const MoveSpec& s = moveSpec(kind);
+    const V2 to = keepIn(add(q->pos, scale(norm(dir), clamp(dm, s.dLo, s.dHi) * kM)));
+    const double real = dist(to, q->pos) / kM;
+    if (real < s.dLo * 0.5) return false;  // (no room that way)
+    startQbAct(q, kind, to, lerpOn(real, s.dLo, s.dHi, s.tLo, s.tHi));
+    return true;
+  };
+  const bool still = k == QbAct::Set || k == QbAct::Reset || k == QbAct::Drop || isMove(k);
+  if (hot) {
+    // away from it: out of a closing pocket (an escape: out the side from a man in front of him), up from a rush coming
+    // from behind him, back only from one straight in front, across from the rest
+    const V2 a = norm(away);
+    const double s = a.y >= 0 ? 1 : -1;
+    if (nearest < tune().escapeNear && go(QbAct::Escape, a.x < 0 ? V2{a.x * 0.3, s} : a, 1.0 + threat * 0.6)) return;
+    if (nearest >= tune().escapeNear) {
+      if (a.x > 0.5 && go(QbAct::Climb, V2{1, a.y}, 1.2 + threat * 0.2)) return;
+      if (a.x < -0.85 && go(QbAct::Drift, a, 1.4 + threat * 0.4)) return;
+      if (a.x >= -0.85 && a.x <= 0.5 && go(s > 0 ? QbAct::SlideL : QbAct::SlideR, V2{a.x * 0.35, s}, 0.6 + threat * 0.5)) return;
+    }
+  } else if (still && !isMove(k)) {
+    const double setFor = t - setSince_;
+    const double setY = qbSetY();
+    // pushed deeper than his drop with nothing on him now: back up into the pocket
+    if (q->pos.x < dropX - 1.0 && setFor > 0.3 && go(QbAct::Climb, V2{1, 0}, (dropX - q->pos.x) / kM)) return;
+    // an end riding his tackle around the edge: up into the pocket (the step up)
+    if (edge && q->pos.x < (std::min)(los - 3.0, dropX + 2.0) && go(QbAct::Climb, V2{1, -edgeSide * 0.3}, 1.5)) return;
+    // slid off his spot: back across to it
+    if (std::fabs(q->pos.y - setY) > tune().recenter && setFor > 0.3) {
+      const double s = setY > q->pos.y ? 1 : -1;
+      if (go(s > 0 ? QbAct::SlideL : QbAct::SlideR, V2{0, s}, std::fabs(setY - q->pos.y) / kM)) return;
+    }
+    // the hitch up into the throw: as the man he reads comes open (he throws off it: a throw may start once the step is
+    // under way, Tune::hitchPlantU), or set a long while with nothing there
+    if (hitchN_ < tune().hitchMax && q->pos.x < los - 3.5 && (readNear ? setFor > 0.2 : setFor > tune().hitchWait)) {
+      const double side = qbLook ? clamp((qbLook->pos.y - q->pos.y) * 0.05, -0.3, 0.3) : 0.0;
+      if (go(QbAct::Hitch, V2{1, side}, 0.85)) {
+        hitchN_++;
+        return;
+      }
+    }
+  }
+  // nothing to do: his feet set again after a move, and set after that
+  if (isMove(k)) startQbAct(q, QbAct::Reset, q->pos, 0.5);
+  else if (k == QbAct::Reset && t >= qbAct.end() - 1e-9) startQbAct(q, QbAct::Set, q->pos, 0);
+}
+
+void PlaySim::labelUserPocket(Ent* q, const V2& stick) {
+  if (pendingThrow || (qbAct.kind == QbAct::Pump && t < qbAct.t0 + 0.9)) return;  // (his throw's, his pump's)
+  QbAct k = QbAct::Set;
+  if (len(stick) >= 0.05) {
+    const V2 d = norm(stick);
+    k = d.x > 0.6 ? QbAct::Climb : d.x < -0.6 ? QbAct::Drift : d.y > 0 ? QbAct::SlideL : QbAct::SlideR;
+  } else if (q->speed() > 0.8) {
+    return;  // (still slowing: the last label holds)
+  }
+  if (qbAct.cont && qbAct.kind == k) {
+    userCand_ = k;
+    return;
+  }
+  if (k != userCand_) userCand_ = k, userCandT_ = t;
+  if (!qbAct.cont || t - userCandT_ >= kUserLabelHold - 1e-9) startQbAct(q, k, q->pos, 0, V2{0, 0}, 0, true);
+}
+
+void PlaySim::commitThrow(Ent* q, Ent* tgt, bool lob, int style, bool shov, bool away, bool human) {
+  if (pendingThrow) return;
+  ThrowKind k = ThrowKind::Set;
+  if (away) k = ThrowKind::Away;
+  else if (shov) k = ThrowKind::Shovel;
+  else if (q->speed() >= kMoveThrowV) k = ThrowKind::Move;
+  else if (!human && (throwPath == 1 || throwPath == 3)) k = ThrowKind::Quick;
+  else if (lob || (tgt && tgt->pos.x - los > 15)) k = ThrowKind::Deep;
+  PendingThrow p{tgt, lob, t + onSteps(windup(q, k, human)), away, style, shov};  // (released on a step of the sim's)
+  p.t0 = t;
+  p.kind = k;
+  p.tgt0 = tgt;
+  p.user = human;
+  pendingThrow = p;
+  q->anim = Anim::Throw;
+  q->animT = 0;
+  // his feet through the wind-up: a set throw's step toward the target off whatever he was doing; on the move, the line
+  // he is running (a human's stick keeps running him)
+  const double w = p.at - t;
+  const V2 aimAt = tgt ? tgt->pos : V2{los + 8, q->pos.y > by ? FIELD_W + 4 : -4.0};
+  const double face = angleOf(sub(aimAt, q->pos));
+  if (k == ThrowKind::Move) {
+    startQbAct(q, QbAct::Throw, add(q->pos, scale(q->vel, w)), w, q->vel, face, human);
+  } else {
+    const V2 step = fromAngle(face, kThrowStep);
+    startQbAct(q, QbAct::Throw, add(add(q->pos, scale(q->vel, w * 0.5)), step), w, fromAngle(face, kThrowStepV), face);
+  }
+  ev("windup", q, tgt, throwKindName(k));
+}
+
+void PlaySim::lateSwitch(Ent* q) {
+  if (!pendingThrow) return;
+  PendingThrow& p = *pendingThrow;
+  if (p.away || !p.tgt || p.switched || p.user || p.shovel || t > p.at - tune().switchLast + 1e-9) return;
+  const bool down = p.tgt->state == EntState::Down;
+  // (a covered man is looked at every fourth step: the read runs his route and his man forward)
+  if (!down && (static_cast<long>(std::lround(t / SIM_DT)) & 3) != 0) return;
+  const double o0 = down ? -9 : openness(p.tgt, q);
+  if (o0 > tune().switchOpen) return;
+  const V2 line = fromAngle(qbAct.kind == QbAct::Throw ? qbAct.face : angleOf(sub(p.tgt->pos, q->pos)));
+  const double cosMax = std::cos(tune().switchDeg * kPi / 180);
+  Ent* best = nullptr;
+  double bo = (std::max)(o0, tune().switchOpen) + tune().switchBy;
+  for (const std::string& r : readOrder) {
+    Ent* x = offRole(r);
+    if (!x || !x->eligible || x == p.tgt || x->state == EntState::Down || dot(norm(sub(x->pos, q->pos)), line) < cosMax) continue;
+    const double o = openness(x, q);
+    if (o > bo) {
+      bo = o;
+      best = x;
+    }
+  }
+  if (!best) return;
+  p.tgt = best;
+  p.switched = true;
+  p.switchT = t;
+  ev("throwswitch", q, best);
+}
+
+bool PlaySim::switchUserThrow(const std::string& role) {
+  if (!pendingThrow || pendingThrow->away || pendingThrow->shovel || !qb || !qb->userControlled || ball.holder != qb || passThrown) return false;
+  PendingThrow& p = *pendingThrow;
+  Ent* x = offRole(role);
+  if (!x || !x->eligible || x->state == EntState::Down || x == p.tgt || t > p.at - tune().switchLast + 1e-9) return false;
+  const V2 line = fromAngle(qbAct.kind == QbAct::Throw ? qbAct.face : angleOf(sub(p.tgt->pos, qb->pos)));
+  if (dot(norm(sub(x->pos, qb->pos)), line) < std::cos(tune().switchDeg * kPi / 180)) return false;
+  p.tgt = x;
+  p.switched = true;
+  p.switchT = t;
+  ev("throwswitch", qb, x);
+  return true;
+}
+
+void PlaySim::startScramble(Ent* q, QbAct k, const V2& dir) {
+  scramble = true, scrambleT = t;
+  setCarrier(q);
+  ev("scramble", q);
+  // he commits to the way out for the start of it (the captures' tuck-and-run 0.6-1.8 s, escape-to-run 0.5-1.4 s): where
+  // the sim's own steering takes him in that time is the action's end
+  escWant_ = scale(norm(dir), q->vmax);
+  const double T = k == QbAct::Tuck ? 1.0 : 0.8;
+  V2 p = q->pos, v = q->vel;
+  for (int i = 0; i < static_cast<int>(std::lround(T / SIM_DT)); i++) {
+    v = steerVel(q, v, escWant_, SIM_DT);
+    if (len(v) > q->vmax) v = scale(norm(v), q->vmax);
+    p = add(p, scale(v, SIM_DT));
+  }
+  startQbAct(q, k, p, T, v, angleOf(escWant_), true);
 }
 
 /** Seconds until the nearest unblocked rusher reaches the QB. */
@@ -4372,10 +4814,8 @@ double PlaySim::rushETA(const Ent* q) const {
 void PlaySim::startThrow(Ent* q, Ent* tgt, bool lob) {
   if (pendingThrow) return;
   const int forced = static_cast<int>(tune().throwStyle);
-  pendingThrow = PendingThrow{tgt, lob || forced == 1, t + releaseTime(q), false, forced >= 0 ? forced : 0,
-                              forced >= 0 && tgt && dist(q->pos, tgt->pos) < 6.0 && dist(predictPos(tgt, 0.5), q->pos) < 6.5};
-  q->anim = Anim::Throw;
-  q->animT = 0;
+  const bool shov = forced >= 0 && tgt && dist(q->pos, tgt->pos) < 6.0 && dist(predictPos(tgt, 0.5), q->pos) < 6.5;
+  commitThrow(q, tgt, lob || forced == 1, forced >= 0 ? forced : 0, shov, false, false);
 }
 
 double PlaySim::throwSpeed(const Ent* q) const {
@@ -4504,7 +4944,7 @@ void PlaySim::throwBall(Ent* q, Ent* tgt, bool lob, int style, int shovelAt) {
   // placement error grows faster than linearly past 20 yards: deep balls are dropped in a bucket, not darted
   const double deepK = D > 20 ? 1 + (D - 20) * tune().deepErr : 1;
   const double abilAcc = (D >= 20 ? q->fx.deepAcc : q->fx.shortAcc) * (abilOn_ ? tune().abilAcc : 1.0);
-  const double sd = (tune().accBase + (std::max)(0.0, 99 - depthAcc) * tune().accSlope) * (0.5 + D / 19) * (1 + tune().accMidK * clamp((D - 12) / 10, 0.0, 1.0)) * deepK * onRun * poise * weather * (1 + q->p->fatigue * 0.2) * abilAcc;
+  const double sd = (tune().accBase + (std::max)(0.0, 99 - depthAcc) * tune().accSlope) * (0.5 + D / 19) * (1 + tune().accMidK * clamp((D - 12) / 10, 0.0, 1.0)) * deepK * onRun * poise * weather * (1 + q->p->fatigue * 0.2) * abilAcc * (hitThrow_ ? kHitThrowErr : 1.0);
   {
     const double nx = rng.normal(0, sd * 0.9);
     const double ny = rng.normal(0, sd);
@@ -4521,11 +4961,10 @@ void PlaySim::throwBall(Ent* q, Ent* tgt, bool lob, int style, int shovelAt) {
   b.lob = lob;
   passThrown = true;
   throwStart = t;
-  // the draws the outcome is rolled with (0.4 s out: preRollCatch; a defender in the lane: preRollLane), taken now so the
-  // forecast of it at the release (forecastFate) reads the same ones
+  // the draws the plays on the ball are rolled with, and the plays committed now (commitPass)
   for (double& u : b.fateU) u = rng.next();
   b.fateKey = static_cast<uint32_t>(rng.next() * 4294967295.0);
-  forecastFate();
+  commitPass(nullptr);
   throwSep = 99;
   for (Ent* o : def)
     if (o->state != EntState::Down) throwSep = (std::min)(throwSep, dist(o->pos, tgt->pos));
@@ -4684,12 +5123,8 @@ void PlaySim::thinkRoute(Ent* e) {
 
 V2 PlaySim::ballLanding() const {
   const Ball& b = ball;
-  // (a pass being brought onto the hands of the man who plays it, homeBall: everyone runs at where the throw as it
-  // was thrown comes down - the men go where the throw sends them and the ball is bent to the one who gets it. Run
-  // at the bent flight instead, the receiver stopped short of where he would have got to and the pass fell incomplete)
-  const bool asThrown = b.ghost && b.target && !b.tumble && b.mode == BallMode::Air;
-  const V3& bpos = asThrown ? b.ghostPos : b.pos;
-  const V3& bvel = asThrown ? b.ghostVel : b.vel;
+  const V3& bpos = b.pos;
+  const V3& bvel = b.vel;
   // exact memo: identical inputs give identical outputs (wind / drag are fixed per play)
   if (landingValid_ && landingPos_.x == bpos.x && landingPos_.y == bpos.y && landingPos_.z == bpos.z &&
       landingVel_.x == bvel.x && landingVel_.y == bvel.y && landingVel_.z == bvel.z)
@@ -5627,6 +6062,12 @@ void PlaySim::thinkCarrier(Ent* e) {
     e->want = scale(norm(sub(flat, e->pos)), e->vmax * 0.7);
     return;
   }
+  // the scramble's start (QbAct::Tuck / EscapeRun) is committed: out the lane he chose, until it is run
+  if (e == qb && scramble && !e->userControlled && (qbAct.kind == QbAct::Tuck || qbAct.kind == QbAct::EscapeRun) &&
+      t < qbAct.end() - 1e-9 && e->pos.x <= los + 0.5) {
+    e->want = escWant_;
+    return;
+  }
   // a scrambling quarterback past the line gives himself up before the hit: feet first, the ball dead where he starts
   // down (decided once, when the first man is about to get to him; not at the goal line, and not a yard short of the
   // sticks, where he lowers his shoulder for it)
@@ -5880,6 +6321,7 @@ bool PlaySim::cancelUserThrow() {
   if (!pendingThrow || pendingThrow->away || !qb || !qb->userControlled || ball.holder != qb || passThrown) return false;
   pendingThrow.reset();
   inputOf(qb).throwTo.clear();
+  if (qbAct.kind == QbAct::Throw) startQbAct(qb, QbAct::Set, qb->pos, 0, V2{0, 0}, 0, true);  // (the stick's again)
   return true;
 }
 
@@ -5910,7 +6352,16 @@ void PlaySim::move(Ent* e, double dt) {
     e->pancaked = false;
     e->anim = Anim::Idle;
   }
-  e->vel = steerVel(e, e->vel, e->want, dt);
+  if (qbTracked(e)) {
+    // the quarterback's feet are his action's (QbAction): on its path at this step's time, back onto it after a bump
+    const V2 pv = qbAct.velAt(t);
+    V2 v = scale(sub(qbAct.posAt(t), e->pos), 1.0 / dt);
+    const V2 dv = sub(v, pv);
+    if (len(dv) > kTrackMax) v = add(pv, scale(norm(dv), kTrackMax));
+    e->vel = v;
+  } else {
+    e->vel = steerVel(e, e->vel, e->want, dt);
+  }
   if (e->impulseT > 0) {
     const double h = (std::min)(dt, e->impulseT);
     e->vel = add(e->vel, scale(e->impulseRate, h));
@@ -5962,6 +6413,9 @@ void PlaySim::move(Ent* e, double dt) {
     const Ent* rb = offRole("RB");
     if (rb && dist(rb->pos, e->pos) > 0.3) e->face = angleOf(sub(rb->pos, e->pos));
   }
+  // the committed man in the last of his run: on the run he faces where he goes, slower he turns to the ball coming in
+  // (Ball::fcManFace is this at the play)
+  if (const PlanMan* pm = planOf(e); pm && pm->T - t < 0.6) e->face = ns > 3.0 ? angleOf(e->vel) : angleOf(pm->in);
   if (e->anim == Anim::Kneel && kneelT >= 0) {
     // (down on a knee with the kick: he stays there)
   } else if ((e->anim != Anim::Throw && e->anim != Anim::Juke && e->anim != Anim::Tackle) || e->animT > 0.5)
@@ -6320,7 +6774,10 @@ void PlaySim::collide() {
       const double d = std::sqrt(d2);
       const V2 n{dx / d, dy / d};
       const double pen = rr - d;
-      const double wa = b->mass / (a->mass + b->mass);
+      double wa = b->mass / (a->mass + b->mass);
+      // (the man a pass's play is committed to holds his line to it: the other body gives way)
+      const bool pa = planOf(a) != nullptr, pb = planOf(b) != nullptr;
+      if (pa != pb) wa = pa ? 0.0 : 1.0;
       const double wb = 1 - wa;
       a->pos = sub(a->pos, scale(n, pen * wa));
       b->pos = add(b->pos, scale(n, pen * wb));
@@ -6386,32 +6843,14 @@ void PlaySim::updateBall(double dt) {
   if (b.mode == BallMode::Air && (cfg.kick || cfg.place)) return;  // (a kick flies on its own: updateKickBall / updatePlace)
   if (b.mode == BallMode::Air) {
     b.t += dt;
-    const int sub2 = 4;
-    for (int i = 0; i < sub2; i++) integrate(b.pos, b.vel, dragK(), dt / sub2);
-    if (b.ghost && b.ghostPos.z > 0.05) {
-      for (int i = 0; i < sub2; i++) integrate(b.ghostPos, b.ghostVel, dragK(), dt / sub2);
-      if (const Ent* ge = b.target) {
-        const double gh = ge->p->heightIn / 36;
-        b.ghostHit = b.ghostHit || (jsHypot(ge->pos.x - b.ghostPos.x, ge->pos.y - b.ghostPos.y) < gh * 0.5 + 0.55 && b.ghostPos.z < gh + 0.9 && b.ghostPos.z > 0.2);
-      }
-    }
+    stepFlight(b.pos, b.vel, dt);
     b.spin += dt * 40;
     // the spiral's nose follows the flight; a ball knocked off it turns over freely
     if (b.tumble) b.body.turn(dt);
     else b.body.q = qalong(b.vel, b.spin);
-    static const bool noFate = std::getenv("TAG_NO_FATE") != nullptr;
-    if (!noFate && !b.fateRolled && b.target && !b.away && b.flightT - b.t <= 0.4) preRollCatch();
-    if (!noFate && tune().homeA > 0 && b.target && !b.away && !b.tumble) preRollLane();
-    if (tune().homeA > 0 && b.fate != 0 && b.target && !b.away && !b.tumble) {
-      if (!b.ghost) {
-        b.ghost = true;
-        b.fateLeft = b.flightT - b.t;
-        b.ghostPos = b.pos;
-        b.ghostVel = b.vel;
-      }
-      homeBall(dt);
-    }
-    resolveAir();
+    // the plays on it, as committed at the release (commitPass): each at its own step
+    playPlays();
+    if (phase != SimPhase::Live) return;
     if (b.mode == BallMode::Air && b.pos.z <= 0.05) {
       ev("incomplete", b.target);
       endPlay("incomplete");
@@ -6598,44 +7037,37 @@ void PlaySim::startTumble(double spinScale) {
 }
 
 namespace {
-struct FateStats {
-  long n = 0, nCont = 0, nContPre = 0, nBoth = 0, intRecv = 0, intDef = 0, intRecvF = 0, intDefF = 0;
-  double pPre = 0, pArr = 0, dPre = 0, dArr = 0, pbuPre = 0, pbuArr = 0;
-  ~FateStats() {
-    if (!n || !std::getenv("TAG_FATE_STATS")) return;
-    std::printf("fate stats: %ld target arrivals; p catch pre %.3f arr %.3f; d pre %.2f arr %.2f; contested pre %.2f arr %.2f both %.2f; pbu pre %.3f arr %.3f\n", n,
-                pPre / n, pArr / n, dPre / n, dArr / n, double(nContPre) / n, double(nCont) / n, double(nBoth) / n, pbuPre / n, pbuArr / n);
-    std::printf("fate ints: at the receiver %ld (%ld fated), defender first %ld (%ld fated)\n", intRecv, intRecvF, intDef, intDefF);
+// TAG_PLAN_STATS=1 (tools only): the commitments - how many, the re-commits and why, the man's miss on his spot at the
+// play, the ball against his hands then, the plays a man could not be got to. Printed at exit; no part in the play.
+struct PlanStats {
+  long commits = 0, plays = 0, unreachable = 0, offCanon = 0;
+  std::map<std::string, long> why;
+  std::map<std::string, long> cls;
+  std::vector<double> miss, handGap;
+  std::map<std::string, long> failKind;
+  std::vector<double> failT, failD;
+  const bool on = std::getenv("TAG_PLAN_STATS") != nullptr;
+  static double pct(std::vector<double>& v, double q) {
+    if (v.empty()) return 0;
+    std::sort(v.begin(), v.end());
+    return v[static_cast<size_t>(q * (v.size() - 1))];
   }
-} gFate;
+  ~PlanStats() {
+    if (!on) return;
+    std::printf("plan stats: %ld passes committed, %ld plays made; %ld men off their canonical hand point (hands still on it), %ld plays no man could be got to (nobody)\n",
+                commits, plays, offCanon, unreachable);
+    std::printf("  re-commits:");
+    for (auto& kv : why) std::printf(" %s %ld", kv.first.c_str(), kv.second);
+    std::printf("\n  classes:");
+    for (auto& kv : cls) std::printf(" %s %ld", kv.first.c_str(), kv.second);
+    std::printf("\n  the man off his spot at the play (yd) p50 %.3f p90 %.3f p99 %.3f max %.3f; the ball off his hand point (yd) p50 %.3f p90 %.3f p99 %.3f max %.3f\n",
+                pct(miss, 0.5), pct(miss, 0.9), pct(miss, 0.99), pct(miss, 1.0), pct(handGap, 0.5), pct(handGap, 0.9), pct(handGap, 0.99), pct(handGap, 1.0));
+    std::printf("  no man got there, by kind:");
+    for (auto& kv : failKind) std::printf(" %s %ld", kv.first.c_str(), kv.second);
+    std::printf("\n  their time to the model's contact p50 %.2f p90 %.2f s; his distance to it p50 %.2f p90 %.2f yd\n", pct(failT, 0.5), pct(failT, 0.9), pct(failD, 0.5), pct(failD, 0.9));
+  }
+} gPlan;
 }  // namespace
-
-void PlaySim::preRollCatch() {
-  // the arrival as it will be: the receiver and every defender running at the spot the ball comes down to (as they do,
-  // thinkPursue / the routes' ball tracking), the same odds resolveAir uses at the ball, rolled now
-  Ball& b = ball;
-  b.fateRolled = true;
-  Ent* e = b.target;
-  if (!e || b.away || !e->eligible || e->state == EntState::Down) return;
-  const FateRoll r = rollCatch((std::max)(0.0, b.flightT - b.t), false);
-  if (!r.rolled) {
-    b.fateRolled = false;
-    return;
-  }
-  if (r.passed) b.fatePassed = r.passed;
-  if (r.p >= 0) {
-    b.fateP = r.p;
-    b.fateD = r.d;
-    b.fateCont = r.cont;
-    b.fatePbu = r.pbu;
-  }
-  if (r.fate == 0) return;
-  b.fate = r.fate;
-  b.fateBy = r.by;
-  if (r.dive) b.fateDive = true;
-  // (the forecast made at the release, revised if the roll came out otherwise)
-  reviseFate(r.fate, r.fate >= 3 ? r.by : e, "roll", r.cont ? r.contBy : nullptr);
-}
 
 double PlaySim::laneU(const Ent* o, int k) const {
   // (a uniform draw per pass, defender and decision off the key drawn at the release: the forecast and the lane roll
@@ -6649,7 +7081,7 @@ double PlaySim::laneU(const Ent* o, int k) const {
 
 namespace {
 /** Where a man will be in s seconds running at a spot: his run carried on, blended (k) with running straight at it (the
- *  preRollCatch model of the arrival). */
+ *  commit's model of the arrival; k: Tune::fcKr / fcKd). */
 V2 fateRunTo(const Ent* x, const V2& spot, double s, double k) {
   const V2 lin{x->pos.x + x->vel.x * s, x->pos.y + x->vel.y * s};
   const double d0 = dist(x->pos, spot);
@@ -6659,22 +7091,29 @@ V2 fateRunTo(const Ent* x, const V2& spot, double s, double k) {
 }
 }  // namespace
 
+void PlaySim::stepFlight(V3& p, V3& v, double dt) const {
+  // (four sub-steps a step: updateBall's own - the commit's path is the flight to the bit)
+  const double k = dragK();
+  for (int i = 0; i < 4; i++) integrate(p, v, k, dt / 4);
+}
+
 void PlaySim::fateGeom(const Ent* x, bool chase, V2& at, double& z, double& dt) const {
-  // the flight from here on, at 60 Hz, against where the man will be (running at the ball's landing): the nearest pass
-  // of it to him at a height he can play; with no man, where it comes down
+  // the flight from here on, step by step as it will fly, against where the man will be (running at the ball's
+  // landing): the nearest pass of it to him at a height he can play while it is over the field; with no man, where it
+  // comes down (or leaves the field)
   const Ball& b = ball;
   const V2 bp = ballLanding();
   V3 p = b.pos, v = b.vel;
-  const double k = dragK();
-  const double h = 1.0 / 60.0;
   double best = 1e9;
   at = V2{p.x, p.y};
   z = p.z;
   dt = 0;
-  const double horizon = (std::max)(0.2, b.flightT - b.t) + 0.6;
-  for (double s = 0; s <= horizon; s += h) {
-    if (x) {
-      const V2 xp = chase ? fateRunTo(x, bp, s, x == b.target ? 0.9 : 0.6) : V2{x->pos.x + x->vel.x * s, x->pos.y + x->vel.y * s};
+  const int steps = static_cast<int>(((std::max)(0.2, b.flightT - b.t) + 0.6) / SIM_DT) + 1;
+  for (int i = 0; i <= steps; i++) {
+    const double s = i * SIM_DT;
+    const bool out = p.x > END_LINE + 1 || p.x < 100 - END_LINE - 1 || p.y < -1.5 || p.y > FIELD_W + 1.5;
+    if (x && !out) {
+      const V2 xp = chase ? fateRunTo(x, bp, s, x == b.target ? tune().fcKr : tune().fcKd) : V2{x->pos.x + x->vel.x * s, x->pos.y + x->vel.y * s};
       const double dd = jsHypot(p.x - xp.x, p.y - xp.y) + (p.z < 0.2 ? 5.0 : 0.0);
       if (dd < best) {
         best = dd;
@@ -6683,59 +7122,36 @@ void PlaySim::fateGeom(const Ent* x, bool chase, V2& at, double& z, double& dt) 
         dt = s;
       }
     }
-    if (p.z <= 0.05) {
+    if (p.z <= 0.05 || out) {
       if (!x) {
         at = V2{p.x, p.y};
-        z = 0;
+        z = (std::max)(0.0, p.z);
         dt = s;
       }
       break;
     }
-    integrate(p, v, k, h);
+    stepFlight(p, v, SIM_DT);
   }
 }
 
-void PlaySim::reviseFate(int fate, Ent* who, const std::string& why, Ent* cont) {
-  Ball& b = ball;
-  if (b.fcFate == 0 || b.fcOut != 0) return;  // (no forecast; or the ball has been played: that is the outcome)
-  if (b.fcBatted && t <= b.fcT + 1e-9) return;  // (a bat at the line still ahead: it comes first)
-  if (fate >= 3) cont = who;
-  if (fate == b.fcFate && who == b.fcBy && cont == b.fcContBy && !b.fcBatted) return;
-  b.fcFate = fate;
-  b.fcBy = who;
-  b.fcContBy = cont;
-  b.fcBatted = false;
-  b.fcBatKind = 0;
-  b.fcBatEngaged = false;
-  b.fcRev++;
-  b.fcWhy = why;
-  double dt = 0;
-  fateGeom(who, true, b.fcAt, b.fcZ, dt);
-  b.fcT = t + dt;
-  b.fcCont = b.fateCont;
-  b.fcDive = b.fateDive;
-  // the tipped ball from the revised play: the flight as it is now to the play, and off it
-  b.fc2Fate = 0;
-  b.fc2By = nullptr;
-  if ((fate == 2 || fate == 3) && who) {
-    V3 p = b.pos, v = b.vel;
-    const double k = dragK();
-    for (double s = 0; s + 1e-9 < dt; s += 1.0 / 60.0) integrate(p, v, k, 1.0 / 60.0);
-    if (fate == 2) forecastTip(2, who, p, V3{v.x * 0.2, v.y * 0.2 - 1 + 2 * laneU(who, 8), 1.2}, b.fcT);
-    else forecastTip(3, who, p, V3{v.x * 0.2 - 2 + 4 * laneU(who, 11), v.y * 0.2 - 2 + 4 * laneU(who, 12), 2}, b.fcT);
-  }
-}
-
-void PlaySim::forecastFate() {
-  // the outcome at the release: a defender in the lane first (preRollLane's test along the flight, his own draws), then
-  // the receiver's arrival (preRollCatch's model and odds over the whole flight, the roll's own draws)
+void PlaySim::commitPass(const char* why) {
+  // every play on the ball, committed: a lineman's hand at the line first, a defender in the lane next (his own draws,
+  // laneU), then the receiver's arrival (the arrival's model and odds over the whole flight, the pass's draws fateU) -
+  // who, what, where on the flight and on which step; then the man got to his spot (commitMan) and the tipped ball's play
   Ball& b = ball;
   Ent* e = b.target;
+  const int fatePrev = b.fcFate, fate2Prev = b.fc2Fate;
+  const Ent* byPrev = b.fcBy;
+  const Ent* by2Prev = b.fc2By;
+  const bool atRelease = why == nullptr;
   b.fcFate = 0;
+  b.fcDone = b.fc2Done = false;
+  plan1_.on = plan2_.on = false;
   if (!e || b.away || cfg.kick || cfg.place) return;
-  const double k = dragK();
-  const double h = 1.0 / 60.0;
+  const double h = SIM_DT;
+  const double bt = baseT();  // (the flight's path and the men from here: path[i] is the ball at bt + i steps)
   const V2 bp = ballLanding();
+  double rollP = -1, rollPbu = -1;
   b.fcBatted = false;
   b.fcBatKind = 0;
   b.fcBatEngaged = false;
@@ -6753,13 +7169,52 @@ void PlaySim::forecastFate() {
     for (double s = 0; s <= horizon && p.z > 0.05; s += h) {
       path.push_back(p);
       pathV.push_back(v);
-      integrate(p, v, k, h);
+      stepFlight(p, v, h);
     }
   }
+  // the receiver's play on it, contested by the men the arrival's model puts there (skip: one who cannot get there)
+  auto applyRoll = [&](const Ent* skip) {
+    FateRoll r;
+    if (e->eligible && e->state != EntState::Down) r = rollCatch(b.flightT, skip);
+    b.fc2Fate = 0;
+    b.fc2By = nullptr;
+    if (!r.rolled || r.fate == 0) {
+      b.fcFate = 5;
+      b.fcBy = nullptr;
+    } else {
+      b.fcFate = r.fate;
+      b.fcBy = r.fate >= 3 ? r.by : e;
+      b.fcCont = r.cont;
+      b.fcDive = r.dive;
+      b.fcContBy = r.fate >= 3 ? r.by : r.cont ? r.contBy : nullptr;
+    }
+    rollP = r.p;
+    rollPbu = r.pbu;
+    double dt = 0;
+    fateGeom(b.fcBy, true, b.fcAt, b.fcZ, dt);
+    b.fcT = bt + dt;
+    if (b.fcFate == 2 || b.fcFate == 3) {
+      // the ball as it gets there, and how it comes off: off the receiver's hands (a drop), or a breakup - in the
+      // defender's own play on it when he gets to it before the receiver does, else off the receiver's catch
+      const size_t pi = (std::min)(path.size() - 1, static_cast<size_t>(dt / h + 0.5));
+      const V3 pv = pathV[pi];
+      const V3 pp = path[pi];
+      if (b.fcFate == 2) {
+        b.fcTipKind = 2;
+        forecastTip(2, e, pp, tipVel(2, e, pv), b.fcT);
+      } else {
+        const V2 dAt = fateRunTo(b.fcBy, bp, dt, tune().fcKd), rAt = fateRunTo(e, bp, dt, tune().fcKr);
+        const bool defFirst = jsHypot(dAt.x - pp.x, dAt.y - pp.y) < jsHypot(rAt.x - pp.x, rAt.y - pp.y);
+        b.fcTipKind = defFirst ? 3 : 30;
+        forecastTip(b.fcTipKind, b.fcBy, pp, tipVel(b.fcTipKind, b.fcBy, pv), b.fcT);
+      }
+    }
+  };
+  [&] {
   auto snapshot = [&] {
     // the named breakup candidate: the man of a forecast breakup / interception; else the defender at the catch point
     // whose breakup did not come off; else the one forecast nearest the catch point (within 3 yd), with what his play on
-    // it comes to if he gets there (his own draws, resolveAir's odds for a defender at the ball)
+    // it comes to if he gets there (his own draws, the odds of a defender's play at the ball)
     if ((b.fcFate == 3 || b.fcFate == 4) && b.fcBy && b.fcBy->side == Side::Def) {
       b.fcDefBy = b.fcBy;
       b.fcDefPlay = b.fcFate;
@@ -6769,15 +7224,15 @@ void PlaySim::forecastFate() {
       b.fcDefBy = b.fcContBy;
       b.fcDefPlay = 0;
       b.fcDefT = b.fcT;
-      b.fcDefAt = fateRunTo(b.fcContBy, bp, (std::max)(0.0, b.fcT - t), 0.6);
+      b.fcDefAt = fateRunTo(b.fcContBy, bp, (std::max)(0.0, b.fcT - bt), tune().fcKd);
     } else {
-      const double sa = (std::max)(0.0, b.fcT - t);
+      const double sa = (std::max)(0.0, b.fcT - bt);
       Ent* best = nullptr;
       double bd = 1e9;
       V2 bAt{0, 0};
       for (Ent* o : def) {
         if (o->state == EntState::Down) continue;
-        const V2 op = fateRunTo(o, bp, sa, 0.6);
+        const V2 op = fateRunTo(o, bp, sa, tune().fcKd);
         const double od = dist(op, b.fcAt);
         if (od < bd) bd = od, best = o, bAt = op;
       }
@@ -6785,16 +7240,17 @@ void PlaySim::forecastFate() {
         b.fcDefBy = best;
         b.fcDefT = b.fcT;
         b.fcDefAt = bAt;
-        const V2 rp = fateRunTo(e, bp, sa, 0.9);
+        const V2 rp = fateRunTo(e, bp, sa, tune().fcKr);
         const double edge = clamp(dist(rp, b.fcAt) - bd, -2, 1.5);
         const bool sees = eyesOnBall(best);
-        const double pPlay = sigmoid((best->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - bd * 0.8 - (b.fcZ > 2.5 ? 0.8 : 0) + best->fx.pbu - e->fx.winBall) * (sees ? 1.0 : tune().swipeK);
+        const double pPlay = sigmoid((best->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - bd * 0.8 - (b.fcZ > 2.5 ? 0.8 : 0) + best->fx.pbu - e->fx.winBall + pressK(best)) * (sees ? 1.0 : tune().swipeK);
         if (bd < 3.0 && laneU(best, 9) < pPlay) {  // (a man more than 3 yd off is named but makes no play)
           const double pInt = sigmoid((best->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (b.fcAt.x - los > 18 ? 1.0 : 0) + tune().intBias + best->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
           b.fcDefPlay = sees && bd < 0.95 && laneU(best, 10) < pInt ? 4 : 3;
         }
       }
     }
+    if (!atRelease) return;  // (a re-commit keeps the release's)
     b.fcBatKind0 = b.fcBatKind;
     b.fcBatEngaged0 = b.fcBatEngaged;
     b.fcDefBy0 = b.fcDefBy;
@@ -6811,7 +7267,7 @@ void PlaySim::forecastFate() {
     b.fc2Z0 = b.fc2Z;
     b.fc2T0 = b.fc2T;
   };
-  // the line (resolveAir's tests, tick by tick over the first 0.4 s, a lineman where he will be - engaged ones too):
+  // the line (tick by tick over the first 0.4 s, a lineman where he will be - engaged ones too):
   // his swipe at it within batReach in the first 0.35 s (a bat: kind 1), else his play on it within his reach at its
   // nearest to him (a deflection, rarely a pick: kind 2); one go a man, his own draws (laneU)
   {
@@ -6821,12 +7277,6 @@ void PlaySim::forecastFate() {
       for (auto& ld : lastD)
         if (ld.first == o) return &ld.second;
       return nullptr;
-    };
-    auto handsAt = [](double hm, double flat, double z) {
-      const double sh = 0.82 * hm;
-      if (z < 0.12 || z > hm + 0.75) return false;
-      if (z < 0.5 * hm) return flat <= 0.8;
-      return jsHypot(flat, (std::max)(0.0, std::fabs(z - sh) - (z > sh ? 0.3 : 0.0))) <= 0.95;
     };
     for (size_t i = 1; i < path.size(); i++) {
       const double s = i * h;
@@ -6858,13 +7308,14 @@ void PlaySim::forecastFate() {
         b.fcContBy = o;
         b.fcAt = V2{path[i].x, path[i].y};
         b.fcZ = path[i].z;
-        b.fcT = t + s;
+        b.fcT = bt + s;
+        b.fcTipKind = kind == 1 ? 31 : 3;
       };
       if (early && b.t + s < 0.35) {
         swiped.push_back(early);
         if (laneU(early, 2) < 0.07 + (std::max)(0.0, early->p->heightIn - 76) * 0.02) {
           setLine(3, early, 1);
-          forecastTip(31, early, path[i], V3{-3 + 6 * laneU(early, 3), -3 + 6 * laneU(early, 4), 2}, t + s);
+          forecastTip(31, early, path[i], tipVel(31, early, pathV[i]), bt + s);
           snapshot();
           return;
         }
@@ -6880,7 +7331,7 @@ void PlaySim::forecastFate() {
         else lastD.push_back(std::make_pair(o, dd));
         if (dd > 0.35 && !closest) continue;  // (his go comes at the ball's nearest to him)
         swiped.push_back(o);
-        const V2 rp = fateRunTo(e, bp, s, 0.9);
+        const V2 rp = fateRunTo(e, bp, s, tune().fcKr);
         const double edge = clamp(jsHypot(rp.x - path[i].x, rp.y - path[i].y) - dd, -2, 1.5);
         const bool sees = eyesOnBall(o);
         const double pPlay = sigmoid((o->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - dd * 0.8 - (path[i].z > 2.5 ? 0.8 : 0) + o->fx.pbu - e->fx.winBall) * (sees ? 1.0 : tune().swipeK);
@@ -6888,7 +7339,7 @@ void PlaySim::forecastFate() {
         const double pInt = sigmoid((o->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (path[i].x - los > 18 ? 1.0 : 0) + tune().intBias + o->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
         const bool pick = sees && handsAt(o->p->heightIn / 36, dd, path[i].z) && laneU(o, 10) < pInt;
         setLine(pick ? 4 : 3, o, 2);
-        if (!pick) forecastTip(3, o, path[i], V3{pathV[i].x * 0.2 - 2 + 4 * laneU(o, 11), pathV[i].y * 0.2 - 2 + 4 * laneU(o, 12), 2}, t + s);
+        if (!pick) forecastTip(3, o, path[i], tipVel(3, o, pathV[i]), bt + s);
         snapshot();
         return;
       }
@@ -6896,7 +7347,7 @@ void PlaySim::forecastFate() {
   }
   double tgtT = b.flightT, tgtBest = 1e9;
   for (size_t i = 0; i < path.size(); i++) {
-    const V2 rp = fateRunTo(e, bp, i * h, 0.9);
+    const V2 rp = fateRunTo(e, bp, i * h, tune().fcKr);
     const double dd = jsHypot(path[i].x - rp.x, path[i].y - rp.y);
     if (dd < tgtBest) tgtBest = dd, tgtT = i * h;
   }
@@ -6913,11 +7364,11 @@ void PlaySim::forecastFate() {
     for (size_t i = 1; i < path.size(); i++) {
       const double s = i * h;
       if (s <= 0.05 || b.t + s <= 0.36 || s >= tgtT - 0.02) continue;
-      const V2 op = fateRunTo(o, bp, s, 0.6);
+      const V2 op = fateRunTo(o, bp, s, tune().fcKd);
       const double cd = jsHypot(path[i].x - op.x, path[i].y - op.y);
       const double cz = path[i].z;
       if (cd < reach - 0.15 && cz > 0.3 && cz < oh + 0.8) {
-        const V2 rp = fateRunTo(e, bp, s, 0.9);
+        const V2 rp = fateRunTo(e, bp, s, tune().fcKr);
         lanes.push_back(Lane{o, s, cd, cz, jsHypot(path[i].x - rp.x, path[i].y - rp.y), path[i]});
         break;
       }
@@ -6928,7 +7379,7 @@ void PlaySim::forecastFate() {
   for (const Lane& ln : lanes) {
     Ent* o = ln.o;
     const double edge = clamp(ln.rd - ln.cd, -2, 1.5);
-    const double pPlay = sigmoid((o->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - ln.cd * 0.8 - (ln.cz > 2.5 ? 0.8 : 0) + o->fx.pbu - e->fx.winBall);
+    const double pPlay = sigmoid((o->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - ln.cd * 0.8 - (ln.cz > 2.5 ? 0.8 : 0) + o->fx.pbu - e->fx.winBall + tune().defPlay);
     if (!(laneU(o, 0) < pPlay)) continue;
     const double pInt = sigmoid((o->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (ln.at.x - los > 18 ? 1.0 : 0) + tune().intBias + o->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
     b.fcFate = laneU(o, 1) < pInt ? 4 : 3;
@@ -6936,80 +7387,165 @@ void PlaySim::forecastFate() {
     b.fcContBy = o;
     b.fcAt = V2{ln.at.x, ln.at.y};
     b.fcZ = ln.at.z;
-    b.fcT = t + ln.s;
+    b.fcT = bt + ln.s;
+    b.fcTipKind = 3;
     set = true;
     // (his breakup in his own play on it: the ball off his hands)
     if (b.fcFate == 3) {
       const size_t li = (std::min)(path.size() - 1, static_cast<size_t>(ln.s / h + 0.5));
       const V3 lv = pathV[li];
-      forecastTip(3, o, ln.at, V3{lv.x * 0.2 - 2 + 4 * laneU(o, 11), lv.y * 0.2 - 2 + 4 * laneU(o, 12), 2}, t + ln.s);
+      forecastTip(3, o, ln.at, tipVel(3, o, lv), bt + ln.s);
     }
     break;
   }
-  if (!set) {
-    FateRoll r;
-    if (e->eligible && e->state != EntState::Down) r = rollCatch(b.flightT, true);
-    if (!r.rolled || r.fate == 0) {
-      b.fcFate = 5;
-      b.fcBy = nullptr;
+  if (!set) applyRoll(nullptr);
+  snapshot();
+  }();
+  // the man got to his spot for it (a lineman's hand at the line is where he is: he is not steered)
+  b.fcClass = CatchClass::None;
+  b.fcHand = V3{0, 0, 0};
+  b.fcHandSide = 0;
+  if (b.fcFate >= 1 && b.fcFate <= 4 && b.fcBy) {
+    size_t pi = (std::min)(path.size() - 1, static_cast<size_t>((std::max)(0.0, b.fcT - bt) / h + 0.5));
+    const V3 B{b.fcAt.x, b.fcAt.y, b.fcZ};
+    if (b.fcBatted) {
+      Ent* o = b.fcBy;
+      const double s = b.fcT - bt;
+      b.fcClass = CatchClass::Bat;
+      b.fcManAt = V2{o->pos.x + o->vel.x * s, o->pos.y + o->vel.y * s};
+      b.fcManVel = o->vel;
+      b.fcManFace = o->face;
+      const V2 fd = fromAngle(o->face), hfa{B.x - b.fcManAt.x, B.y - b.fcManAt.y};
+      b.fcHand = V3{dot(hfa, fd), fd.x * hfa.y - fd.y * hfa.x, B.z};
+      b.fcHandSide = b.fcHand.y > 0.12 ? 1 : b.fcHand.y < -0.12 ? -1 : 0;
     } else {
-      b.fcFate = r.fate;
-      b.fcBy = r.fate >= 3 ? r.by : e;
-      b.fcCont = r.cont;
-      b.fcDive = r.dive;
-      b.fcContBy = r.fate >= 3 ? r.by : r.cont ? r.contBy : nullptr;
-    }
-    double dt = 0;
-    fateGeom(b.fcBy, true, b.fcAt, b.fcZ, dt);
-    b.fcT = t + dt;
-    if (b.fcFate == 2 || b.fcFate == 3) {
-      // the ball as it gets there, and how it comes off: off the receiver's hands (a drop), or a breakup - in the
-      // defender's own play on it when he gets to it before the receiver does, else off the receiver's catch
-      const size_t pi = (std::min)(path.size() - 1, static_cast<size_t>(dt / h + 0.5));
-      const V3 pv = pathV[pi];
-      const V3 pp = path[pi];
-      if (b.fcFate == 2) {
-        forecastTip(2, e, pp, V3{pv.x * 0.2, pv.y * 0.2 - 1 + 2 * laneU(e, 8), 1.2}, b.fcT);
+      auto commitOn = [&](Ent* who, int kind) {
+        return commitMan(plan1_, who, kind, path, pathV, bt, pi, kind <= 2 && b.fcDive, false, b.fcClass, b.fcHand, b.fcHandSide, b.fcManAt, b.fcManVel, b.fcManFace);
+      };
+      // a defender's play that turns out to be a breakup: the ball off his hands (his tip's fall from there)
+      auto breakup = [&](Ent* who) {
+        if (b.fcDefBy == b.fcBy) b.fcDefBy = who, b.fcDefPlay = 3;
+        b.fcFate = 3;
+        b.fcBy = who;
+        b.fcContBy = who;
+        b.fcTipKind = 3;
+        forecastTip(3, who, path[pi], tipVel(3, who, pathV[pi]), bt + pi * h);
+      };
+      bool got = commitOn(b.fcBy, b.fcFate);
+      // (a pick he cannot get his body to - or would not see come in: a hand on it, a swat's longer reach - a breakup)
+      if (!got && b.fcFate == 4 && commitOn(b.fcBy, 3)) breakup(b.fcBy), got = true;
+      if (!got && (b.fcFate == 3 || b.fcFate == 4)) {
+        // the man the arrival's model sent cannot get there (it runs him flat out from his read; his legs build speed): the
+        // play is the next defender's who can - the nearest to it by the model, who sees it, within 4 yd of it
+        std::vector<std::pair<double, Ent*>> cand;
+        const double sa = (std::max)(0.0, b.fcT - bt);
+        for (Ent* o : def) {
+          if (o == b.fcBy || !o->free() || o->state == EntState::Down || !eyesOnBall(o)) continue;
+          const double od = dist(fateRunTo(o, bp, sa, tune().fcKd), b.fcAt);
+          if (od < 4.0) cand.push_back(std::make_pair(od, o));
+        }
+        std::stable_sort(cand.begin(), cand.end(), [](const std::pair<double, Ent*>& x, const std::pair<double, Ent*>& y) { return x.first < y.first; });
+        for (size_t c = 0; c < cand.size() && c < 3 && !got; c++) {
+          Ent* o = cand[c].second;
+          if (commitOn(o, b.fcFate)) {
+            if (b.fcFate == 3) {
+              breakup(o);
+            } else {
+              if (b.fcDefBy == b.fcBy) b.fcDefBy = o;
+              b.fcBy = o;
+              b.fcContBy = o;
+              b.fc2Fate = 0;
+              b.fc2By = nullptr;
+            }
+            got = true;
+          } else if (b.fcFate == 4 && commitOn(o, 3)) {
+            breakup(o);
+            got = true;
+          }
+        }
+        if (got) gPlan.why["(release: the next man's play)"]++;
+        if (!got) {
+          // nobody else either: the receiver's own play on it, with him out of it
+          Ent* const gone = b.fcBy;
+          applyRoll(gone);
+          if (b.fcFate >= 1 && b.fcFate <= 4 && b.fcBy) {
+            pi = (std::min)(path.size() - 1, static_cast<size_t>((std::max)(0.0, b.fcT - bt) / h + 0.5));
+            got = commitOn(b.fcBy, b.fcFate);
+            if (!got && b.fcFate == 4 && commitOn(b.fcBy, 3)) breakup(b.fcBy), got = true;
+            if (b.fcDefBy == gone) b.fcDefBy = b.fcFate >= 3 && got ? b.fcBy : b.fcContBy, b.fcDefPlay = got && b.fcFate >= 3 ? b.fcFate : 0;
+            if (got) gPlan.why["(release: the receiver's play)"]++;
+          }
+        }
+      }
+      if (got) {
+        // (the step his legs get him to it on: the play's place and time)
+        b.fcAt = V2{path[pi].x, path[pi].y};
+        b.fcZ = path[pi].z;
+        b.fcT = bt + pi * h;
       } else {
-        const V2 dAt = fateRunTo(b.fcBy, bp, dt, 0.6), rAt = fateRunTo(e, bp, dt, 0.9);
-        const bool defFirst = jsHypot(dAt.x - pp.x, dAt.y - pp.y) < jsHypot(rAt.x - pp.x, rAt.y - pp.y);
-        if (defFirst) forecastTip(3, b.fcBy, pp, V3{pv.x * 0.2 - 2 + 4 * laneU(b.fcBy, 11), pv.y * 0.2 - 2 + 4 * laneU(b.fcBy, 12), 2}, b.fcT);
-        else forecastTip(30, b.fcBy, pp, V3{pv.x * 0.25, pv.y * 0.25, 1.5}, b.fcT);
+        // (no getting him there: it goes by - where it comes down)
+        b.fcFate = 5;
+        b.fcBy = nullptr;
+        b.fc2Fate = 0;
+        b.fc2By = nullptr;
+        double dt = 0;
+        fateGeom(nullptr, false, b.fcAt, b.fcZ, dt);
+        b.fcT = bt + dt;
       }
     }
+    if (atRelease) {
+      b.fcFate0 = b.fcFate, b.fcBy0 = b.fcBy, b.fcAt0 = b.fcAt, b.fcZ0 = b.fcZ, b.fcT0 = b.fcT, b.fc2Fate0 = b.fc2Fate, b.fc2By0 = b.fc2By;
+      b.fc2At0 = b.fc2At, b.fc2Z0 = b.fc2Z, b.fc2T0 = b.fc2T, b.fcDefBy0 = b.fcDefBy;
+    }
   }
-  snapshot();
+  b.fcDive = b.fcClass == CatchClass::Dive;
+  // the view of it the older readers take (Ball::fate ..)
+  b.fate = b.fcFate >= 1 && b.fcFate <= 4 ? b.fcFate : 0;
+  b.fateBy = b.fcFate >= 3 && b.fcFate <= 4 ? b.fcBy : nullptr;
+  b.fateDive = b.fcDive;
+  b.fateP = rollP;
+  b.fatePbu = rollPbu;
+  // the freeze: at once with no human in the game, else freezeT s before the play (until then a human can take a man in it -
+  // switch to him - and move him, or press for the ball)
+  bool human = false;
+  for (int s = 0; s < userSlots(); ++s) human = human || slotEnt(s) != nullptr;
+  const double freezePrev = b.fcFreezeT;
+  b.fcFreezeT = human ? (std::max)(bt, b.fcT - tune().freezeT) : bt;
+  if (!atRelease && freezePrev <= bt + 1e-9) b.fcFreezeT = freezePrev;  // (once frozen, frozen: the freeze's own re-commit does not reopen it)
+  b.fcCommits++;
+  if (atRelease) {
+    gPlan.commits++;
+  } else if (b.fcFate != fatePrev || b.fcBy != byPrev || b.fc2Fate != fate2Prev || b.fc2By != by2Prev) {
+    b.fcRev++;
+    b.fcWhy = why;
+    gPlan.why[why]++;
+  }
 }
 
 void PlaySim::forecastTip(int kind, const Ent* tipper, const V3& p0, const V3& v0, double at) {
   // the tipped ball's fall (no target now: anyone's), and the first man its fall comes to with his try at it coming off -
-  // resolveAir's tests and odds on where the men will be, each man's own draws (laneU)
+  // the same tests and odds as the first play, on where the men will be, each man's own draws (laneU)
   Ball& b = ball;
-  const double k = dragK();
-  const double h = 1.0 / 60.0;
+  const double h = SIM_DT;
   const V2 bp = ballLanding();
-  const double s0 = (std::max)(0.0, at - t);  // (from now to the tip)
+  const double s0 = (std::max)(0.0, at - baseT());  // (from the men's positions now to the tip)
   std::vector<V3> fall, fallV;
   {
     V3 p = p0, v = v0;
     for (int j = 0; j < 180 && p.z > 0.05; j++) {
       fall.push_back(p);
       fallV.push_back(v);
-      integrate(p, v, k, h);
+      stepFlight(p, v, h);
     }
     fall.push_back(p);
     fallV.push_back(v);
   }
-  // (the hands: inHands on a man where he will be)
-  auto handsAt = [](double hm, double flat, double z) {
-    const double sh = 0.82 * hm;
-    if (z < 0.12 || z > hm + 0.75) return false;
-    if (z < 0.5 * hm) return flat <= 0.8;
-    return jsHypot(flat, (std::max)(0.0, std::fabs(z - sh) - (z > sh ? 0.3 : 0.0))) <= 0.95;
-  };
+  tipPath_ = fall;
+  tipPathV_ = fallV;
+  tipT0_ = at;
   auto where = [&](const Ent* m, double s) {
     // where he is at the tip, running at the ball's landing as forecast, and on from there at that pace
-    const double km = m == b.target ? 0.9 : 0.6;
+    const double km = m == b.target ? tune().fcKr : tune().fcKd;
     const V2 a0 = fateRunTo(m, bp, s0, km);
     const V2 a1 = fateRunTo(m, bp, (std::max)(0.0, s0 - 0.1), km);
     V2 vm = scale(sub(a0, a1), 10.0);
@@ -7110,6 +7646,7 @@ void PlaySim::forecastTip(int kind, const Ent* tipper, const V3& p0, const V3& v
     b.fc2At = V2{bpos.x, bpos.y};
     b.fc2Z = bpos.z;
     b.fc2T = at + tr.j * h;
+    tipJ_ = tr.j;
     return;
   }
   // nobody: it falls
@@ -7120,24 +7657,21 @@ void PlaySim::forecastTip(int kind, const Ent* tipper, const V3& p0, const V3& v
   b.fc2T = at + (fall.size() - 1) * h;
 }
 
-PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
+PlaySim::FateRoll PlaySim::rollCatch(double Ta, const Ent* skip) {
   Ball& b = ball;
   FateRoll out;
   Ent* e = b.target;
   const V2 bp = ballLanding();
-  static const double kr = std::getenv("TAG_FATE_KR") ? std::atof(std::getenv("TAG_FATE_KR")) : 0.6;
-  static const double kd = std::getenv("TAG_FATE_KD") ? std::atof(std::getenv("TAG_FATE_KD")) : 0.35;
   // where a man will be: his run carried on, blended with running straight at the ball (k: the receiver tracks it more
-  // than a defender closes on it; fit so the arrival odds come out as resolveAir's)
+  // than a defender closes on it: Tune::fcKr / fcKd)
   // (the forecast at the release looks the whole flight ahead: the receiver runs to the ball he was thrown (it is thrown
-  // to where he is going) and a defender breaks on it once he has seen it - fcKr / fcKd, his reaction first)
-  static const double fcKr = std::getenv("TAG_FC_KR") ? std::atof(std::getenv("TAG_FC_KR")) : 0.9;
-  static const double fcKd = std::getenv("TAG_FC_KD") ? std::atof(std::getenv("TAG_FC_KD")) : 0.6;
+  // to where he is going) and a defender breaks on it once he has seen it, his reaction first)
+  const double fcKr = tune().fcKr, fcKd = tune().fcKd;
   auto runTo = [&](const Ent* x, double rk) {
-    const double k = rk >= 1.0 ? (forecast ? fcKr : kr) : (forecast ? fcKd : kd);
+    const double k = rk >= 1.0 ? fcKr : fcKd;
     const V2 lin{x->pos.x + x->vel.x * Ta, x->pos.y + x->vel.y * Ta};
     const double d0 = dist(x->pos, bp);
-    const double run = (std::min)(d0, x->vmax * (forecast && rk < 1.0 ? (std::max)(0.0, Ta - x->reactT * tune().zoneReactK) : Ta));
+    const double run = (std::min)(d0, x->vmax * (rk < 1.0 ? (std::max)(0.0, Ta - x->reactT * tune().zoneReactK) : Ta));
     const V2 chase = d0 > 1e-6 ? add(x->pos, scale(sub(bp, x->pos), run / d0)) : x->pos;
     const V2 at{lin.x * (1 - k) + chase.x * k, lin.y * (1 - k) + chase.y * k};
     return std::make_pair(dist(at, bp), at);
@@ -7152,7 +7686,6 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
     // that passes within his reach at a height he can play is his to play wherever it would have come down, a high
     // one yards past him: a quarter of all catches were made by a man this said would not get there, rolled at the
     // ball and awarded from where he was - the farthest ones)
-    if (tune().homeA <= 0) return out;
     const double eh = e->p->heightIn / 36;
     const V2 cr{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
     const V2 cu{b.vel.x - e->vel.x, b.vel.y - e->vel.y};
@@ -7168,9 +7701,9 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
     flown = true;
     flownZ = cz;
   }
-  if (tune().forceInt > 0 && !forecast) {
+  if (tune().forceInt > 0) {
     // (filming interceptions: the defender who will be nearest the ball takes it, when he will be within a stretch of
-    // it - homeBall then brings it onto his hands. It was the man nearest the receiver from up to 6 yd: a lineman
+    // it - he is got to it like any committed man. It was the man nearest the receiver from up to 6 yd: a lineman
     // took a pass meant for a back four yards from him, the ball 80 cm from his hands when it was given to him)
     Ent* dn = nullptr;
     double dnD = 1e9;
@@ -7192,12 +7725,12 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
   const double midK = tune().midContest > 0 ? clamp((bp.x - los - 6) / 9, 0, 1) * tune().midContest : 0;
   const double cRad = deepBall ? 2.2 : 1.3 + 0.9 * midK;
   const double airYds = bp.x - los;
-  // a defender to the ball first plays it (resolveAir takes the nearest man first) - one who can see it: a man with his
+  // a defender to the ball first plays it (the nearest man first) - one who can see it: a man with his
   // back to it plays the receiver, below
   Ent* first = nullptr;
   double fd = d;
   for (Ent* o : def) {
-    if (!o->free() || !eyesOnBall(o)) continue;
+    if (o == skip || !o->free() || !eyesOnBall(o)) continue;
     const double od = runTo(o, 0.9).first;
     const double reach = o->p->heightIn / 36 * 0.5 + 0.55 + (o->r().ballSkills > 60 ? 0.1 : 0);
     if (od < reach && od < fd) {
@@ -7207,7 +7740,7 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
   }
   if (first) {
     const double edge = clamp(d - fd, -2, 1.5);
-    const double pPlay = sigmoid((first->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - fd * 0.8 + first->fx.pbu - e->fx.winBall);
+    const double pPlay = sigmoid((first->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - fd * 0.8 + first->fx.pbu - e->fx.winBall + pressK(first) + tune().defPlay);
     if (b.fateU[0] < pPlay) {
       const double pInt = sigmoid((first->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (airYds > 18 ? 1.0 : 0) + tune().intBias + first->fx.intAdj -
                                   (b.thrower ? b.thrower->fx.ballSafe : 0.0));
@@ -7220,7 +7753,7 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
   // the receiver's catch, contested by the defenders there with him
   std::vector<Ent*> oppNear;
   for (Ent* o : def)
-    if (o->free() && dist(runTo(o, 0.9).second, ep) < cRad) oppNear.push_back(o);
+    if (o != skip && o->free() && dist(runTo(o, 0.9).second, ep) < cRad) oppNear.push_back(o);
   const bool contested = !oppNear.empty();
   const double skill = contested ? e->r().catchInTraffic * 0.6 + e->r().catching * 0.4 + e->fx.contested : e->r().catching;
   const double offT = d / 1.2;
@@ -7233,10 +7766,10 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
   const double wet = cfg.weather.precip != Precip::None ? 0.25 : 0;
   // (fateBias: the prediction reads the catch a shade harder than the arrival turns out - its spread of where the men
   // will be is wider than theirs - measured with TAG_FATE_STATS over 200 games and taken back out here)
-  static const double fateBias = std::getenv("TAG_FATE_BIAS") ? std::atof(std::getenv("TAG_FATE_BIAS")) : 0.3;
-  // (a roll on the flight itself is resolveAir's own: the ball's height counted, no bias)
+  const double fateBias = tune().fateBias;
+  // (a roll on the flight itself: the ball's height counted, no bias)
   const double toughZ = flown ? (flownZ > 2.6 ? 0.5 : 0) + (flownZ < 0.6 ? 0.4 : 0) : 0.0;
-  const double p = sigmoid(4.2 + (skill - 75) / 9 - (tough + toughZ) * 1.5 - wet + (flown ? 0.0 : fateBias));
+  const double p = sigmoid(4.2 + (skill - 75) / 9 - (tough + toughZ) * 1.5 - wet + (flown ? 0.0 : fateBias) + pressK(e));
   out.p = p;
   out.d = d;
   out.cont = contested;
@@ -7248,7 +7781,7 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
     const double edge = d - runTo(dbest, 0.9).first;
     // (a man who cannot see it swipes at the hands: lower odds, and never comes down with it)
     const bool sees = eyesOnBall(dbest);
-    const double pbu = sigmoid((dbest->r().ballSkills - 70) / 12 + edge * 1.6 - 1.2 + (deepBall ? 0.35 : 0) + dbest->fx.pbu - e->fx.winBall) * (deepBall ? 0.6 : 0.62) *
+    const double pbu = sigmoid((dbest->r().ballSkills - 70) / 12 + edge * 1.6 - 1.2 + (deepBall ? 0.35 : 0) + dbest->fx.pbu - e->fx.winBall + pressK(dbest)) * (deepBall ? 0.6 : 0.62) *
                        (sees ? 1.0 : tune().swipeK);
     out.pbu = pbu;
     out.contBy = dbest;
@@ -7267,430 +7800,539 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, bool forecast) {
   }
   out.fate = b.fateU[4] < p ? 1 : 2;
   out.by = nullptr;
-  // a catch he has to lay out for (resolveAir's own test, on where the men will be): known now, so the ball is brought
-  // to where a dive's hands are and the dive can start before it gets there
-  // (a dive goes the way he faces - the capture's way: only with the ball ahead of him that way, inDive's test)
+  // a catch he has to lay out for (on where the men will be): a committed dive (CatchClass::Dive), known now so the dive
+  // starts before the ball gets there (it goes the way he faces - the capture's way: only with the ball ahead of him)
   const V2 toLand = sub(bp, ep);
   const bool diveAhead = len(toLand) > 0.3 && (toLand.x * std::cos(e->face) + toLand.y * std::sin(e->face)) / len(toLand) > 0.5;
-  if (out.fate == 1 && d > 1.05 && ep.x < 99.0 && (tune().homeA <= 0 || diveAhead))
+  if (out.fate == 1 && d > 1.05 && ep.x < 99.0 && diveAhead)
     for (Ent* o : def)
       if (o->free() && dist(runTo(o, 0.9).second, ep) < 2.0) out.dive = true;
   return out;
 }
 
-void PlaySim::preRollLane() {
-  // A defender the ball goes within reach of before it gets to the man it was thrown to - an underneath man in the
-  // lane, a corner undercutting the route - had his go at it rolled at the ball, at his nearest to it: from up to
-  // 1.7 yd off, three in four of all breakups and interceptions by a defender first to the ball (TAG_CATCH_STATS).
-  // Rolled here instead, with the same odds, as soon as the flight says it will pass within his reach (0.35 s out or
-  // less, on where he and the ball will be), so the ball can be brought onto his hands (homeBall) and his play on it
-  // started in time. One go a man, as before; the ones this does not see coming are still rolled at the ball.
-  Ball& b = ball;
-  Ent* tgt = b.target;
-  if (!tgt || b.fate >= 3) return;
-  auto approach = [&b](const Ent* x, double& ct, double& cd, double& cz) {
-    const V2 cr{b.pos.x - x->pos.x, b.pos.y - x->pos.y};
-    const V2 cu{b.vel.x - x->vel.x, b.vel.y - x->vel.y};
-    const double cuu = dot(cu, cu);
-    ct = cuu > 1e-6 ? -dot(cr, cu) / cuu : -1.0;
-    cd = jsHypot(cr.x + cu.x * ct, cr.y + cu.y * ct);
-    cz = b.pos.z + b.vel.z * ct - 0.5 * G * ct * ct;
-  };
-  double tgtT = 0, tgtD = 0, tgtZ = 0;
-  approach(tgt, tgtT, tgtD, tgtZ);
-  if (tgtT < 0) tgtT = (std::max)(0.0, b.flightT - b.t);
-  for (Ent* o : def) {
-    if (!o->free() || reached_.count(o) || lanePassed_.count(o) || b.fatePassed == o || !eyesOnBall(o)) continue;  // (one who cannot see it does not undercut it)
-    double ct = 0, cd = 0, cz = 0;
-    approach(o, ct, cd, cz);
-    const double oh = o->p->heightIn / 36;
-    const double reach = oh * 0.5 + 0.55 + (o->r().ballSkills > 60 ? 0.1 : 0);
-    if (!(ct > 0.05 && ct <= 0.35 && ct < tgtT - 0.02 && b.t + ct > 0.36 && cd < reach - 0.15 && cz > 0.3 && cz < oh + 0.8)) continue;
-    lanePassed_[o] = t;
-    const V2 bAt{b.pos.x + b.vel.x * ct, b.pos.y + b.vel.y * ct};
-    const double rd = dist(V2{tgt->pos.x + tgt->vel.x * ct, tgt->pos.y + tgt->vel.y * ct}, bAt);
-    const double edge = clamp(rd - cd, -2, 1.5);
-    const double pPlay = sigmoid((o->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - cd * 0.8 - (cz > 2.5 ? 0.8 : 0) + o->fx.pbu - tgt->fx.winBall);
-    // (his draws are the ones the release's forecast read: laneU)
-    if (!(laneU(o, 0) < pPlay)) continue;
-    const double pInt = sigmoid((o->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (bAt.x - los > 18 ? 1.0 : 0) + tune().intBias + o->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
-    b.fate = laneU(o, 1) < pInt ? 4 : 3;
-    b.fateBy = o;
-    b.fateDive = false;
-    b.fateRolled = true;
-    reviseFate(b.fate, o, "lane");
-    return;
+// ------------------------------------------------------------------ the committed plays on a pass
+
+double PlaySim::pressK(const Ent* e) const {
+  return e && e->userControlled && t - e->ballPressT < 0.6 ? tune().userPlayBall : 0.0;
+}
+
+const PlaySim::PlanMan* PlaySim::planOf(const Ent* e) const {
+  if (ball.mode != BallMode::Air || cfg.kick || cfg.place) return nullptr;
+  if (plan1_.on && plan1_.e == e && !ball.fcDone) return &plan1_;
+  if (plan2_.on && plan2_.e == e && ball.fcDone && !ball.fc2Done) return &plan2_;
+  return nullptr;
+}
+
+V2 PlaySim::planWantAt(const PlanMan& pm, const Ent* e, const V2& pos, const V2& vel, double posT, size_t& idx, double pd) const {
+  // before his go: his own run (a receiver his route, as thinkRoute runs it before he reads the ball; a defender the run
+  // he was on, held until he reacts to the throw)
+  if (posT + SIM_DT < pm.goT - 1e-9) {
+    if (!pm.route) return pm.hold;
+    if (pd > 0) return scale(norm(V2{0.3, -e->outSign * 0.6}), 1.5);
+    return routeWant(e, pos, vel, idx);
+  }
+  // then to his spot at the time: the pace that gets him there on it, flat out at most
+  V2 w = scale(sub(pm.spot, pos), 1.0 / (std::max)(pm.T - posT, SIM_DT));
+  const double wl = len(w);
+  if (wl > e->vmax) w = scale(w, e->vmax / wl);
+  return w;
+}
+
+V3 PlaySim::tipVel(int kind, const Ent* who, const V3& v) const {
+  switch (kind) {
+    case 2: return V3{v.x * 0.2, v.y * 0.2 - 1 + 2 * laneU(who, 8), 1.2};                                  // off the receiver's hands
+    case 30: return V3{v.x * 0.25, v.y * 0.25, 1.5};                                                        // broken up at his catch
+    case 31: return V3{-3 + 6 * laneU(who, 3), -3 + 6 * laneU(who, 4), 2};                                  // a bat at the line
+    default: return V3{v.x * 0.2 - 2 + 4 * laneU(who, 11), v.y * 0.2 - 2 + 4 * laneU(who, 12), 2};         // a defender's own play on it
   }
 }
 
-void PlaySim::homeBall(double dt) {
-  // The outcome is rolled 0.4 s out for a man who will be within a body's reach of where the ball comes down - up to
-  // 1.6 yd from his feet, any height from his shins to a yard over his head - and it was then awarded from there: a
-  // quarter of all catches with the ball more than an arm from his shoulders, 1 in 10 more than 1.2 m (TAG_CATCH_STATS).
-  // From the roll on the throw is the one that outcome needs: the ball's flight is bent, by no more than homeA, so
-  // that at its nearest to him it is where his hands can be - within half a yard of his body between his knees and
-  // the top of his reach, or a yard ahead of him at his waist when he lays out for it. The sim's ball stays the one
-  // ball there is (what is drawn, what is deflected): nothing is moved at the catch.
-  Ball& b = ball;
-  Ent* e = b.fate >= 3 ? b.fateBy : b.target;
-  if (!e || e->state == EntState::Down || (b.fate >= 3 && !e->free()) || reached_.count(e)) return;
-  const V2 r{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
-  const V2 u{b.vel.x - e->vel.x, b.vel.y - e->vel.y};
-  const double uu = dot(u, u);
-  double tc = uu > 0.25 ? -dot(r, u) / uu : 9.0;  // until it is nearest him
-  // (a ball dropping in over a man running under it never gets "nearest" before it is at the turf: his go at it is
-  // when it comes down to his hands, a yard up)
-  if (tc > 0 && b.pos.z + b.vel.z * tc - 0.5 * G * tc * tc < 0.35 && b.pos.z > 1.0)
-    tc = (std::min)(tc, (b.vel.z + std::sqrt(b.vel.z * b.vel.z + 2 * G * (b.pos.z - 1.0))) / G);
-  if (tc < dt || tc > 0.6) return;
-  const double h = e->p->heightIn / 36.0;
-  if (b.fate <= 2 && !b.ghostHit) {
-    // (only a ball the throw itself puts within his reach: one sailing past him is left to)
-    const V2 gr{b.ghostPos.x - e->pos.x, b.ghostPos.y - e->pos.y};
-    const V2 gu{b.ghostVel.x - e->vel.x, b.ghostVel.y - e->vel.y};
-    const double guu = dot(gu, gu);
-    const double gt = guu > 1e-6 ? (std::max)(0.0, -dot(gr, gu) / guu) : 0.0;
-    const double gz = b.ghostPos.z + b.ghostVel.z * gt - 0.5 * G * gt * gt;
-    // (he is running at it: 2.5 yd/s of what is left is his to close - the roll itself said he gets there)
-    if (jsHypot(gr.x + gu.x * gt, gr.y + gu.y * gt) > h * 0.5 + 0.55 + 2.5 * gt || gz > h + 0.9 || gz < 0.2 - 2.0 * gt) return;
+bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P, const std::vector<V3>& PV, double t0, size_t& i, bool dive, bool soon,
+                        CatchClass& cls, V3& hand, int& side, V2& manAt, V2& manVel, double& face) {
+  const double bt = baseT();
+  const double hm = e->p ? e->p->heightIn / 36.0 : 2.05;
+  const bool defMan = e->side == Side::Def;
+  const double sh = 0.82 * hm;
+  const V2 land = ballLanding();
+  const double km = e == ball.target ? tune().fcKr : tune().fcKd;
+  // when his own plan starts (before it: his route, or the run he was on), the same for every contact tried
+  double goT;
+  bool route = false;
+  if (soon) {
+    goT = bt;  // (a tipped ball's man: from now)
+  } else if (!defMan && e == ball.target) {
+    // the receiver reads the ball once it is up (thinkRoute's tracking time); until then he runs his route
+    const double airYd = ball.targetSpot ? ball.targetSpot->x - los : 0.0;
+    goT = throwStart + 0.22 + (airYd > 18 ? 0.25 : 0) + (99 - e->r().catching) * 0.004;
+    route = e->state == EntState::Route;
+  } else {
+    // a defender reacts to the throw (reactToBall's time), on the run he was on until then
+    goT = throwStart + (e->state == EntState::Man ? e->reactT + 0.12 : e->reactT * tune().zoneReactK);
   }
-  const V2 m{r.x + u.x * tc, r.y + u.y * tc};  // where it will be then, from his feet
-  const double z = b.pos.z + b.vel.z * tc - 0.5 * G * tc * tc;
-  const double ml = len(m);
-  V2 at = m;
-  double zLo = 0.35, zHi = h + 0.2;
-  if (b.fate == 1 && b.fateDive) {
-    // (the way he faces: the dive's capture goes that way, inDive)
-    at = V2{std::cos(e->face) * 1.1, std::sin(e->face) * 1.1};
-    zLo = 0.3;
-    zHi = 1.1;
-  } else if (ml > 0.45) {
-    at = scale(m, 0.45 / ml);
-  }
-  const V3 need{(at.x - m.x) / tc, (at.y - m.y) / tc, (clamp(z, zLo, zHi) - z) / tc};
-  const double nl = jsHypot(need.x, need.y, need.z);
-  if (nl < 1e-9) return;
-  // (a throw that is in the air less than the 0.4 s the roll looks ahead - a dump-off, a quick out - gets the same
-  // reach of steering in the time it has: homeA scaled by (0.4 / its time left at the roll)^2, up to 4x)
-  const double shortK = b.fateLeft > 0.05 ? std::pow(clamp(0.4 / b.fateLeft, 1.0, 2.0), 2) : 1.0;
-  const double k = (std::min)(1.0, tune().homeA * shortK * dt / nl);
-  b.vel = V3{b.vel.x + need.x * k, b.vel.y + need.y * k, b.vel.z + need.z * k};
-}
-
-void PlaySim::resolveAir() {
-  Ball& b = ball;
-  if (b.vel.z > 0 && b.t < 0.25) return;
-  if (b.pos.z > 3.3) return;
-  // candidates within reach
-  struct Cand {
-    Ent* e;
-    double d;
+  // one contact tried: the ball at step j of the flight (P[j] at t0 + j steps), the class and his hand point from the
+  // pass's placement there, his spot, and his plan run forward to it with the sim's own law (as move() will run it)
+  struct Try {
+    CatchClass cls = CatchClass::None;
+    V2 spot{0, 0}, at{0, 0}, vel{0, 0}, in{1, 0};
+    double miss = 1e9;
   };
-  std::vector<Cand> cands;
-  for (Ent* e : ents) {
-    if (e == b.thrower || (!e->free() && !(e->engaged && e->side == Side::Def && e->isDL && b.t < 0.4))) continue;
-    const double reach = e->p->heightIn / 36 * 0.5 + 0.55 + (e->r().ballSkills > 60 && e->side == Side::Def ? 0.1 : 0);
-    const double d = jsHypot(e->pos.x - b.pos.x, e->pos.y - b.pos.y);
-    const bool zOk = b.pos.z < e->p->heightIn / 36 + 0.9 && b.pos.z > 0.2;
-    if (d < reach && zOk) cands.push_back(Cand{e, d});
-  }
-  if (cands.empty()) return;
-  // batted at the line
-  const Cand* early = nullptr;
-  for (const Cand& c : cands)
-    if (c.e->side == Side::Def && c.e->isDL && !reached_.count(c.e) && c.d < tune().batReach) {
-      early = &c;
+  auto attempt = [&](size_t j) {
+    Try r;
+    const V3& B = P[j];
+    const V2 bf{B.x, B.y};
+    const V2 vf{PV[j].x, PV[j].y};
+    const double T = t0 + j * SIM_DT;
+    r.in = len(vf) > 0.1 ? scale(norm(vf), -1.0) : V2{-1, 0};  // (the way the ball comes from)
+    // the way he is going at it (the arrival's model), for an over-the-shoulder ball and a layout
+    const double s = (std::max)(0.1, T - bt);
+    const V2 run = scale(sub(fateRunTo(e, land, s, km), fateRunTo(e, land, s - 0.1, km)), 10.0);
+    const double runSp = len(run);
+    const V2 toBall = sub(bf, e->pos);
+    const V2 runDir = runSp > 0.5 ? scale(run, 1.0 / runSp) : len(toBall) > 0.05 ? norm(toBall) : scale(r.in, -1.0);
+    // where his hands meet it, flat from his spot on the turf: toward the ball coming in (chest 0.35 yd out, a high ball
+    // nearly overhead, a low one a long arm out); over the shoulder out in front of his run and to the ball's side; a toe
+    // tap reaching over the sideline from a spot inside it; a layout a body's length along his run; a swat an arm out
+    V2 hf;
+    if (kind == 3) {
+      r.cls = CatchClass::Swat;
+      hf = scale(r.in, 0.5);
+    } else if (!defMan && kind <= 2 && dive && B.z <= 1.25 && B.x < 99.0) {
+      r.cls = CatchClass::Dive;
+      hf = scale(runDir, 1.1);
+    } else if (B.z > sh + 0.45) {
+      r.cls = CatchClass::High;
+      hf = scale(r.in, 0.15);
+    } else if (B.z < 0.5 * hm) {
+      r.cls = CatchClass::Low;
+      hf = scale(r.in, 0.45);
+    } else if (!defMan && B.x - los > 12 && runSp > 3.0 && dot(norm(vf), runDir) > 0.5) {
+      r.cls = CatchClass::Shoulder;
+      const V2 lft{-runDir.y, runDir.x};
+      hf = add(scale(runDir, 0.25), scale(lft, dot(toBall, lft) >= 0 ? 0.2 : -0.2));
+    } else if (!defMan && (B.y < 1.0 || B.y > FIELD_W - 1.0)) {
+      r.cls = CatchClass::ToeTap;
+      hf = V2{0, B.y < 1.0 ? -0.45 : 0.45};
+    } else {
+      r.cls = CatchClass::Chest;
+      hf = scale(r.in, 0.35);
+    }
+    r.spot = sub(bf, hf);
+    if (!defMan) {
+      // (his feet in: and if that puts the ball back over his body - at the end line, the sideline - he takes it to his side)
+      r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
+      if (dist(r.spot, bf) < 0.2 && B.z > 0.5 * hm && B.z < sh + 0.45) {
+        const V2 lat{-r.in.y, r.in.x};
+        const double sgn = clamp(bf.y + lat.y * 0.35, 0.35, FIELD_W - 0.35) == bf.y + lat.y * 0.35 ? 1.0 : -1.0;
+        r.spot = add(bf, scale(lat, 0.35 * sgn));
+        r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
+      }
+    }
+    PlanMan q;
+    q.e = e;
+    q.on = true;
+    q.spot = r.spot;
+    q.T = T;
+    q.in = r.in;
+    q.goT = (std::min)(goT, T - 0.3);  // (a third of a second at least to get to his spot)
+    q.route = route;
+    q.hold = e->vel;
+    const int n = (std::max)(0, static_cast<int>(std::lround((T - bt) / SIM_DT)));
+    V2 p = e->pos, v = e->vel;
+    size_t idx = e->routeIdx;
+    double pd = e->pressDelay;
+    for (int k = 0; k < n; k++) {
+      const double posT = bt + k * SIM_DT;
+      if (pd > 0 && (k > 0 || stepMoved_)) pd -= SIM_DT;  // (at the top of a step its own has been taken off)
+      const V2 w = planWantAt(q, e, p, v, posT, idx, pd);
+      v = steerLaw(e, v, w, SIM_DT, nullptr);
+      const double ns = len(v);
+      if (ns > e->vmax) v = scale(v, e->vmax / ns);
+      p = add(p, scale(v, SIM_DT));
+    }
+    r.at = p;
+    r.vel = v;
+    r.miss = dist(p, r.spot);
+    pm = q;
+    return r;
+  };
+  // the contact the arrival's model gave first, then the steps around it, nearer first: the first his legs get him to
+  // (the model runs a man at the ball flat out from the release; his real run builds speed and keeps to his route until
+  // he reads the ball - he often meets it a beat later, or a step earlier)
+  // a pick only by a man who will see it come in: canSeeBall's test on his facing at the contact
+  auto seesAt = [&](const Try& r, size_t j) {
+    if (!defMan || kind != 4 || tune().eyesOn <= 0) return true;
+    const double fc = len(r.vel) > 3.0 ? angleOf(r.vel) : angleOf(r.in);
+    const double ang = std::acos(clamp(dot(r.in, fromAngle(fc)), -1, 1)) * 180 / kPi;
+    if (ang <= tune().eyesDeg) return true;
+    if (e->state == EntState::Man && e->man && e->man == ball.target) return false;
+    const double react = e->state == EntState::Man ? e->reactT + 0.12 : e->reactT * tune().zoneReactK;
+    return ang <= tune().eyesDeg + tune().eyesHead && throwStart >= 0 && t0 + j * SIM_DT - throwStart >= react + tune().eyesTurnT;
+  };
+  auto playable = [&](size_t j) {
+    const V3& B = P[j];
+    const bool out = B.x > END_LINE + 1 || B.x < 100 - END_LINE - 1 || B.y < -1.5 || B.y > FIELD_W + 1.5;
+    return !out && B.z > 0.12 && B.z < hm + (kind == 3 ? 0.9 : 0.75) && t0 + j * SIM_DT > bt + 1e-9;
+  };
+  const size_t i0 = i;
+  // the steps around the model's contact, nearer first: the first his legs get him to his spot for; failing that the one
+  // where the ball comes nearest the hand point his arms make it to from where his legs get him (a reach - the hand point
+  // is then where the ball is against him, the canonical 0.4 yd out the most like it); a catch only laid out for (a
+  // committed dive: ahead of him the way he faces, a body's length out at most, low - a receiver's catch or drop, a
+  // defender's pick or breakup); else nobody gets to it
+  Try best;
+  size_t bestJ = i0;
+  int how = 0;  // 1 on his spot, 2 his arms, 3 laid out
+  double reachScore = 1e9, diveScore = 1e9;
+  Try reachT, diveT;
+  size_t reachJ = i0, diveJ = i0;
+  for (int k = 0; k <= 90 && how != 1; k++) {
+    const long j = static_cast<long>(i0) + (k % 2 ? (k + 1) / 2 : -(k / 2));
+    if (j < 0 || j >= static_cast<long>(P.size()) || !playable(static_cast<size_t>(j))) continue;
+    const Try r = attempt(static_cast<size_t>(j));
+    if (!seesAt(r, static_cast<size_t>(j))) continue;
+    // (the hands clear of his body: out in front of it, or above / below it - never the ball through his chest)
+    const V2 hfr{P[static_cast<size_t>(j)].x - r.at.x, P[static_cast<size_t>(j)].y - r.at.y};
+    const double zr = P[static_cast<size_t>(j)].z;
+    const bool clear = r.cls == CatchClass::Swat || r.cls == CatchClass::Dive || len(hfr) >= 0.2 || zr > sh + 0.3 || zr < 0.5 * hm;
+    if (r.miss <= 0.25 && clear) {
+      best = r;
+      bestJ = static_cast<size_t>(j);
+      how = 1;
       break;
     }
-  if (early && b.t < 0.35) {
-    Ent* ee = early->e;
-    reached_[ee] = t;  // one swipe per lineman
-    // (his draws are the pass's own, per man - laneU - the ones the release's forecast read: the same odds)
-    if (laneU(ee, 2) < 0.07 + (std::max)(0.0, ee->p->heightIn - 76) * 0.02) {
-      ev("batted", ee);
-      pbuBy = ee;
-      const double vx = -3 + 6 * laneU(ee, 3);
-      const double vy = -3 + 6 * laneU(ee, 4);
-      b.vel = V3{vx, vy, 2};
-      b.target = nullptr;
-      startTumble(1.0);
+    const V3& B = P[static_cast<size_t>(j)];
+    const V2 hfa{B.x - r.at.x, B.y - r.at.y};
+    const double hl = len(hfa);
+    const double fc = len(r.vel) > 3.0 ? angleOf(r.vel) : angleOf(r.in);
+    const double near = k * 0.01;  // (nearer the model's contact, a shade better)
+    const bool arms = r.cls == CatchClass::Swat ? hl <= hm * 0.5 + 0.65 && B.z < hm + 0.9 : r.cls != CatchClass::Dive && handsAt(hm, hl, B.z) && (hl >= 0.2 || B.z > sh + 0.3 || B.z < 0.5 * hm);
+    if (arms && std::fabs(hl - 0.4) + near < reachScore) reachScore = std::fabs(hl - 0.4) + near, reachT = r, reachJ = static_cast<size_t>(j);
+    const bool layout = (defMan ? kind >= 3 && !soon : kind <= 2) && B.z <= 1.25 && B.z >= 0.1 && hl >= 0.3 && hl <= 1.9 && B.x < 99.0 && dot(scale(hfa, 1.0 / hl), fromAngle(fc)) > 0.5;
+    if (layout && hl + near < diveScore) diveScore = hl + near, diveT = r, diveJ = static_cast<size_t>(j);
+  }
+  if (how != 1 && reachScore < 1e8) best = reachT, bestJ = reachJ, how = 2;
+  if (how == 0 && diveScore < 1e8) best = diveT, bestJ = diveJ, best.cls = CatchClass::Dive, how = 3;
+  if (how == 0) {
+    pm.on = false;
+    gPlan.unreachable++;
+    if (gPlan.on) {
+      gPlan.failKind[std::string(defMan ? "def " : e == ball.target ? "target " : "other ") + std::to_string(kind) + (soon ? " tip" : "")]++;
+      gPlan.failT.push_back(t0 + i0 * SIM_DT - bt);
+      gPlan.failD.push_back(i0 < P.size() ? jsHypot(P[i0].x - e->pos.x, P[i0].y - e->pos.y) : -1.0);
+    }
+    return false;
+  }
+  if (how > 1) gPlan.offCanon++;
+  {
+    const CatchClass keep = best.cls;
+    attempt(bestJ);  // (pm is the chosen one's plan)
+    best.cls = keep;
+  }  i = bestJ;
+  const V3& B = P[bestJ];
+  cls = best.cls;
+  manAt = best.at;
+  manVel = best.vel;
+  face = len(best.vel) > 3.0 ? angleOf(best.vel) : angleOf(best.in);
+  const V2 hfa{B.x - best.at.x, B.y - best.at.y};
+  const V2 fd = fromAngle(face);
+  hand = V3{dot(hfa, fd), fd.x * hfa.y - fd.y * hfa.x, B.z};
+  side = hand.y > 0.12 ? 1 : hand.y < -0.12 ? -1 : 0;
+  // (a ball he meets behind the way he faces, on the run, is taken over his shoulder)
+  if (!defMan && hand.x < -0.15 && B.z >= 0.5 * hm && (cls == CatchClass::Chest || cls == CatchClass::High || cls == CatchClass::Low)) cls = CatchClass::Shoulder;
+  return true;
+}
+
+void PlaySim::commitTip(int kind, Ent* tipper) {
+  // the tipped ball's play, off the ball as it really comes off: its flight is exact from here, and the man who plays it
+  // is got to his spot the same way as the first play's (a change from the release's is an overturn, "tip: ...")
+  Ball& b = ball;
+  b.fcCommits++;
+  const int f0 = b.fc2Fate;
+  Ent* const by0 = b.fc2By;
+  const double t20 = b.fc2T;
+  forecastTip(kind, tipper, b.pos, b.vel, baseT());
+  plan2_.on = false;
+  b.fc2Class = CatchClass::None;
+  // the release's second play kept when his legs can still make it (the fall is the one forecast - the first play came off
+  // as committed - only where the men are has moved on from the model's): else the fall's own, from where they are
+  bool kept = false;
+  if ((f0 == 1 || f0 == 3 || f0 == 4) && by0 && by0 != tipper && by0->free() && by0->state != EntState::Down && !tipPath_.empty()) {
+    size_t j = static_cast<size_t>((std::min)((std::max)(std::lround((t20 - tipT0_) / SIM_DT), 0L), static_cast<long>(tipPath_.size()) - 1));
+    if (commitMan(plan2_, by0, f0, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace)) {
+      b.fc2Fate = f0;
+      b.fc2By = by0;
+      b.fc2At = V2{tipPath_[j].x, tipPath_[j].y};
+      b.fc2Z = tipPath_[j].z;
+      b.fc2T = tipT0_ + j * SIM_DT;
+      tipJ_ = j;
+      kept = true;
+    }
+  } else if (f0 == 5 && b.fc2Fate != 5) {
+    // (nobody's at the release: nobody's still - the ball falls)
+    b.fc2Fate = 5;
+    b.fc2By = nullptr;
+    b.fc2At = V2{tipPath_.back().x, tipPath_.back().y};
+    b.fc2Z = 0;
+    b.fc2T = tipT0_ + (tipPath_.size() - 1) * SIM_DT;
+    kept = true;
+  }
+  if (!kept && (b.fc2Fate == 1 || b.fc2Fate == 3 || b.fc2Fate == 4)) {
+    size_t j = tipJ_;
+    if (commitMan(plan2_, b.fc2By, b.fc2Fate, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace)) {
+      b.fc2At = V2{tipPath_[j].x, tipPath_[j].y};
+      b.fc2Z = tipPath_[j].z;
+      b.fc2T = tipT0_ + j * SIM_DT;
+    } else {
+      b.fc2Fate = 5;
+      b.fc2By = nullptr;
+    }
+  }
+  if (b.fc2Fate != f0 || b.fc2By != by0) {
+    b.fcRev++;
+    b.fcWhy = "tip: re-committed off the ball as it came off";
+    gPlan.why["tip"]++;
+  }
+}
+
+void PlaySim::playPlays() {
+  Ball& b = ball;
+  if (cfg.kick || cfg.place || b.mode != BallMode::Air || b.away) return;
+  // a human's man in the play, before the freeze: moving him, or pressing for the ball, commits the pass again from here (at
+  // most every third step while he runs; and once more as it freezes, so the plan it keeps starts from where he is)
+  if (!b.fcDone && b.fcFate != 0 && (t < b.fcFreezeT - 1e-9 || userDrove_)) {
+    bool ask = false;
+    const bool freezing = t >= b.fcFreezeT - 1e-9;
+    for (int s = 0; s < userSlots() && !freezing; ++s) {
+      Ent* u = slotEnt(s);
+      if (!u || u == b.thrower || u->state == EntState::Down) continue;
+      const bool part = u == b.fcBy || u == b.target || u == b.fcContBy || u == b.fcDefBy || dist(u->pos, b.fcAt) < 8.0;
+      if (part && u->stickDrove) userDrove_ = true;
+      if (part && (u->ballPressT == t || (u->stickDrove && t - lastReplanT_ >= 3 * SIM_DT - 1e-9))) ask = true;
+    }
+    if (ask || (freezing && userDrove_)) {
+      lastReplanT_ = t;
+      userDrove_ = false;
+      commitPass("user");
+    }
+  }
+  for (int guard = 0; guard < 3 && b.mode == BallMode::Air && phase == SimPhase::Live; guard++) {
+    if (!b.fcDone && b.fcFate >= 1 && b.fcFate <= 4 && t >= b.fcT - 1e-9) {
+      // the committed man on his mark (a lineman's swipe: the ball within his reach) - else committed again from here
+      Ent* e = b.fcBy;
+      bool holds;
+      if (b.fcBatted) {
+        holds = e->state != EntState::Down && jsHypot(e->pos.x - b.pos.x, e->pos.y - b.pos.y) < e->p->heightIn / 36.0 * 0.5 + 0.9;
+      } else {
+        holds = e->state != EntState::Down && e->stun <= 0 && !e->engaged && dist(e->pos, b.fcManAt) <= tune().planTol + 1e-9 &&
+                (e->side == Side::Def || e->eligible);
+      }
+      if (!holds && gPlan.on && !b.fcBatted)
+        gPlan.why[e->state == EntState::Down ? "(off: down)" : e->stun > 0 ? "(off: stunned)" : e->engaged ? "(off: engaged)" : dist(e->pos, b.fcManAt) > 1.0 ? "(off: > 1 yd)" : "(off: 0.5-1 yd)"]++;
+      if (!holds) {
+        if (guard > 0) {
+          // (still nobody on his mark: it goes by)
+          plan1_.on = false;
+          b.fcFate = 5;
+          b.fcBy = nullptr;
+          b.fate = 0;
+          b.fateBy = nullptr;
+          b.fcRev++;
+          b.fcWhy = "off his mark";
+          gPlan.why["off his mark (nobody)"]++;
+          break;
+        }
+        commitPass(b.fcBatted ? "line" : "off his mark");
+        continue;
+      }
+      playFirst();
+      continue;
+    }
+    if (b.fcDone && !b.fc2Done && (b.fc2Fate == 1 || b.fc2Fate == 3 || b.fc2Fate == 4) && t >= b.fc2T - 1e-9) {
+      Ent* e = b.fc2By;
+      const bool holds = e && e->state != EntState::Down && e->stun <= 0 && !e->engaged && dist(e->pos, b.fc2ManAt) <= tune().planTol + 1e-9;
+      if (!holds) {
+        b.fc2Done = true;
+        plan2_.on = false;
+        b.fc2Fate = 5;
+        b.fc2By = nullptr;
+        b.fcRev++;
+        b.fcWhy = "tip: off his mark";
+        gPlan.why["tip: off his mark"]++;
+        break;
+      }
+      playSecond();
+      continue;
+    }
+    break;
+  }
+}
+
+void PlaySim::playFirst() {
+  Ball& b = ball;
+  Ent* e = b.fcBy;
+  b.fcDone = true;
+  plan1_.on = false;
+  gPlan.plays++;
+  if (gPlan.on) {
+    gPlan.cls[catchClassName(b.fcClass)]++;
+    if (!b.fcBatted) {
+      gPlan.miss.push_back(dist(e->pos, b.fcManAt));
+      // (the ball against his hand point as committed, on him where he is)
+      const V2 fd = fromAngle(b.fcManFace);
+      const V2 hw{e->pos.x + fd.x * b.fcHand.x - fd.y * b.fcHand.y, e->pos.y + fd.y * b.fcHand.x + fd.x * b.fcHand.y};
+      gPlan.handGap.push_back(jsHypot(b.pos.x - hw.x, b.pos.y - hw.y, b.pos.z - b.fcHand.z));
+    }
+  }
+  const V2 bp{b.pos.x, b.pos.y};
+  const double airYds = b.pos.x - los;
+  const bool deepBall = airYds > 15;
+  if (b.fcBatted && b.fcBatKind == 1) {
+    // the bat at the line: the ball pops up off his hands
+    ev("batted", e);
+    pbuBy = e;
+    b.vel = tipVel(31, e, b.vel);
+    startTumble(1.0);
+    commitTip(31, e);
+    b.target = nullptr;
+    return;
+  }
+  if (b.fcFate == 4) {
+    gContact.add(b.fcContBy == e && !b.fcBatted && b.fcTipKind == 30 ? 4 : 6, e, b.pos);
+    intBlind = !canSeeBall(e);  // (telemetry: never, with eyes on the ball - the commit gives a pick only to a man who sees it)
+    intFaceDeg = ballFacingDeg(e);
+    intercept(e);
+    if (b.fcClass == CatchClass::Dive) {
+      // a pick laid out for is down where he lands (the layout's 2.8 yd toward the ball, on his side of the goal line)
+      const V2 toBall{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
+      const V2 dir = len(toBall) > 0.3 ? norm(toBall) : len(e->vel) > 0.5 ? norm(e->vel) : V2{-1, 0};
+      const bool inEz = e->pos.x >= 100;
+      e->pos = add(e->pos, scale(dir, 2.8));
+      e->pos.x = inEz ? clamp(e->pos.x, 100.1, 109.5) : clamp(e->pos.x, 0.6, 99.9);
+      e->pos.y = clamp(e->pos.y, 0.3, FIELD_W - 0.3);
+      e->vel = V2{0, 0};
+      e->state = EntState::Down;
+      endPlay("tackle");
     }
     return;
   }
-  // each candidate gets one try per throw, at their closest approach to the ball
-  std::stable_sort(cands.begin(), cands.end(), [](const Cand& a, const Cand& c) { return a.d - c.d < 0; });
-  for (const Cand& cd : cands) {
-    Ent* e = cd.e;
-    const double d = cd.d;
-    if (reached_.count(e)) continue;
-    // a teammate who is not the man it was thrown to only catches a ball thrown to his hands: late in the flight, on
-    // the spot the QB threw to, at hands height (a back underneath took passes meant for a crosser over him), and
-    // never a throwaway. (A tipped ball has no target: anyone's.)
-    if (e->side == Side::Off && (b.away || (b.target && e != b.target))) {
-      if (b.away) continue;
-      const double frac = b.flightT > 0 ? b.t / b.flightT : 1.0;
-      const bool onSpot = b.targetSpot && dist(e->pos, *b.targetSpot) < 1.5;
-      const bool handsZ = b.pos.z > 0.6 && b.pos.z < e->p->heightIn / 36.0 + 0.3;
-      if (!(frac > 0.8 && onSpot && handsZ && d < 0.8)) continue;
+  if (b.fcFate == 3) {
+    if (b.fcClass == CatchClass::Dive) {
+      // a breakup laid out for: on the turf a beat
+      e->vel = V2{0, 0};
+      e->stun = (std::max)(e->stun, 1.0);
     }
-    auto lastIt = lastBallD_.find(e);
-    const bool hasLast = lastIt != lastBallD_.end();
-    const double last = hasLast ? lastIt->second : 0;
-    lastBallD_[e] = d;
-    const bool descendingLow = b.vel.z < 0 && b.pos.z < 0.9;
-    // (a low ball on its way down is played the moment it is within reach - from 1.5 yd off - except by the man it is
-    // being brought to, homeBall: he plays it when it gets to him, above his shins)
-    bool homedTo = tune().homeA > 0 && b.ghost && b.fate != 0 && e == (b.fate >= 3 ? b.fateBy : b.target) && b.pos.z > 0.3;
-    if (homedTo) {
-      // (unless it will be at the turf before it is any nearer: a ball dropping in over a man running under it)
-      const double hx = b.pos.x - e->pos.x, hy = b.pos.y - e->pos.y, hux = b.vel.x - e->vel.x, huy = b.vel.y - e->vel.y;
-      const double huu = hux * hux + huy * huy;
-      const double ht = huu > 0.25 ? -(hx * hux + hy * huy) / huu : 9.0;
-      homedTo = ht > 0 && b.pos.z + b.vel.z * ht - 0.5 * G * ht * ht >= 0.35;
+    pbuBy = e;
+    pbuBlind = !eyesOnBall(e);
+    if (deepBall) deepContested = true;
+    gContact.add(b.fcTipKind == 30 ? 3 : 5, e, b.pos);
+    ev("pbu", e, b.target);
+    b.vel = tipVel(b.fcTipKind, e, b.vel);
+    startTumble(1.0);
+    commitTip(b.fcTipKind, e);
+    b.target = nullptr;
+    return;
+  }
+  // the receiver's play: the men at the catch point with him (a man playing him and not the ball draws the flag)
+  const double midK = tune().midContest > 0 ? clamp((airYds - 6) / 9, 0, 1) * tune().midContest : 0;
+  const double cRad = deepBall ? 2.2 : 1.3 + 0.9 * midK;
+  const double d = dist(e->pos, bp);
+  std::vector<Ent*> oppNear;
+  for (Ent* o : def)
+    if (o->free() && dist(o->pos, e->pos) < cRad) oppNear.push_back(o);
+  const bool contested = !oppNear.empty();
+  if (arriveSep < 0) {
+    arriveSep = 99;
+    for (Ent* o : def)
+      if (o->state != EntState::Down) arriveSep = (std::min)(arriveSep, dist(o->pos, e->pos));
+  }
+  Ent* contestBy = nullptr;
+  if (contested) {
+    Ent* dm = oppNear[0];
+    for (Ent* o : oppNear)
+      if (dist(o->pos, e->pos) < dist(dm->pos, e->pos)) dm = o;
+    double nearOpp = dist(dm->pos, e->pos);
+    const double tight = clamp(1 - nearOpp / cRad, 0, 1);
+    const bool behind = dist(dm->pos, bp) > d - 0.2;
+    foulDpi.add(tight * tight * (deepBall ? 2.4 : 0.8) * (behind ? 1.0 : 0.35) * (eyesOnBall(dm) ? 1.0 : tune().dpiBlind), dm->p);
+    foulOpi.add(tight * 0.075, e->p);
+    contestBy = oppNear[0];
+    for (Ent* o : oppNear)
+      if (dist(o->pos, bp) < dist(contestBy->pos, bp)) contestBy = o;
+    if (!b.fcContOut) b.fcContOut = contestBy;
+    if (deepBall) deepContested = true;
+  }
+  if (b.fcFate == 1) {
+    catchBy(e, b.fcClass == CatchClass::Dive, contested);
+    return;
+  }
+  // off his hands
+  gContact.add(2, e, b.pos);
+  ev(contested ? "contested_inc" : "drop", e);
+  // (the box score: a contested ball he was at the catch point for is a pass he defended - Tune::pdCredit)
+  if (contestBy && tune().pdCredit > 0 && d - dist(contestBy->pos, bp) > -tune().pdCredit && !pbuBy) pbuBy = contestBy;
+  b.vel = tipVel(2, e, b.vel);
+  startTumble(0.8);
+  commitTip(2, e);
+  b.target = nullptr;
+}
+
+void PlaySim::playSecond() {
+  Ball& b = ball;
+  Ent* e = b.fc2By;
+  b.fc2Done = true;
+  plan2_.on = false;
+  if (b.fc2Fate == 1) {
+    catchBy(e, false, false);
+    return;
+  }
+  if (b.fc2Fate == 4) {
+    gContact.add(6, e, b.pos);
+    intBlind = !canSeeBall(e);
+    intFaceDeg = ballFacingDeg(e);
+    intercept(e);
+    return;
+  }
+  // knocked away again: it falls
+  pbuBy = e;
+  gContact.add(5, e, b.pos);
+  ev("pbu", e);
+  b.vel = tipVel(3, e, b.vel);
+  startTumble(1.0);
+}
+
+void PlaySim::catchBy(Ent* e, bool dive, bool contested) {
+  Ball& b = ball;
+  // feet in bounds?
+  if (e->pos.y < -0.05 || e->pos.y > FIELD_W + 0.05 || e->pos.x > 110) {
+    ev("oobcatch", e);
+    endPlay("incomplete");
+    return;
+  }
+  catcher = e;
+  catchX = e->pos.x;
+  catchSep = 99;
+  for (Ent* o : ents)
+    if (o->side != e->side && o->state != EntState::Down && dist(o->pos, e->pos) < catchSep) {
+      catchSep = dist(o->pos, e->pos);
+      catchNear = o->man == e ? 0 : o->man ? 1 : !o->zone.empty() ? 2 : 3;
     }
-    if (d > 0.35 && (!descendingLow || homedTo) && (!hasLast || d < last - 0.005)) continue;
-    // a ball that was not brought to him (no outcome rolled ahead of it), passing more than handReach from his feet: past
-    // what a man on his feet gets his hands to (1.3 yd: his arm, the lean and a step). Caught only laid out for it -
-    // with a defender on him, where the play ends on the turf (below) - otherwise it goes by off his fingertips. (It
-    // was caught standing from 1.6 yd, the ball shown going past him and then in his arm.)
-    // (2026-11-21: the test is now where the ball is against his hands, inHands - height counted - and holds for a ball
-    // brought to him too: a pass the steering could not bring in, a 0.2 s dump-off, was caught 1.2 m from his hands,
-    // and a dive went one way with the ball 2 m off the other. Laid out for only where a dive's hands get, inDive.)
-    bool layoutCatch = false;
-    if (tune().homeA > 0 && tune().handReach > 0 && e->side == Side::Off && !inHands(e, b.pos, 1.0)) {
-      bool layout = e == b.target && b.fate == 1 && b.fateDive;
-      for (const Ent* o : def)
-        if (o->free() && dist(o->pos, e->pos) < 2.0) layout = true;
-      if (!layout || e->pos.x >= 99.0 || !inDive(e, b.pos)) continue;
-      layoutCatch = true;
-    }
-    // (a ball brought onto his hands that the throw as it was thrown never put within his reach: not his - see Ball::ghost)
-    if (tune().homeA > 0 && e == b.target && (b.fate == 1 || b.fate == 2) && b.ghost && !b.ghostHit) continue;
-    // a breakup / interception rolled for a defender the ball is still on its way to: the receiver's go waits for him
-    if (tune().homeA > 0 && e == b.target && b.fate >= 3 && b.fateBy && b.fateBy->free() && !reached_.count(b.fateBy)) {
-      const Ent* fb = b.fateBy;
-      const double fbx = b.pos.x - fb->pos.x, fby = b.pos.y - fb->pos.y;
-      if (fbx * (b.vel.x - fb->vel.x) + fby * (b.vel.y - fb->vel.y) < 0 && jsHypot(fbx, fby) < 4.0) continue;
-    }
-    reached_[e] = t;
-    if (arriveSep < 0 && b.target && (e == b.target || dist(e->pos, b.target->pos) < 4)) {
-      arriveSep = 99;
-      for (Ent* o : def)
-        if (o->state != EntState::Down) arriveSep = (std::min)(arriveSep, dist(o->pos, b.target->pos));
-    }
-    const bool deepBall = b.pos.x - los > 15;
-    // how far off a defender still contests the catch: 1.3 yd on a short ball, 2.2 on a deep one, growing between 6
-    // and 15 yd (a step at 15 left every 10-15 yd throw as easy as a slant: 66 % caught against the NFL's 57)
-    const double midK = tune().midContest > 0 ? clamp((b.pos.x - los - 6) / 9, 0, 1) * tune().midContest : 0;
-    const double cRad = deepBall ? 2.2 : 1.3 + 0.9 * midK;
-    const V2 bp{b.pos.x, b.pos.y};
-    std::vector<Ent*> oppNear;
-    for (Ent* o : ents)
-      if (o->side != e->side && o->free() && dist(o->pos, e->pos) < cRad) oppNear.push_back(o);
-    const bool contested = !oppNear.empty();
-    const double airYds = b.pos.x - los;
-    if (e->side == Side::Off) {
-      if (!e->eligible) continue;
-      // catch probability
-      const double skill = contested ? e->r().catchInTraffic * 0.6 + e->r().catching * 0.4 + e->fx.contested : e->r().catching;
-      const double offT = d / 1.2;  // how far off-target relative to reach
-      const double ballSpeed = jsHypot(b.vel.x, b.vel.y, b.vel.z);
-      // how tight the coverage is at the catch: a defender in phase (hip to hip) makes it a ~45% catch (PFF contested
-      // catch rates), one a couple of yards off barely matters
-      double nearOpp = 9;
-      for (Ent* o : oppNear) nearOpp = (std::min)(nearOpp, dist(o->pos, e->pos));
-      const double tight = contested ? clamp(1 - nearOpp / cRad, 0, 1) : 0;
-      if (contested && e == b.target) {
-        // a defender in phase and not ahead to the ball is playing the man: the tighter, the likelier the flag
-        Ent* dm = oppNear[0];
-        for (Ent* o : oppNear)
-          if (dist(o->pos, e->pos) < dist(dm->pos, e->pos)) dm = o;
-        const bool behind = dist(dm->pos, bp) > d - 0.2;
-        // (one who cannot see the ball is playing nothing but the man: more of it is interference)
-        foulDpi.add(tight * tight * (deepBall ? 2.4 : 0.8) * (behind ? 1.0 : 0.35) * (eyesOnBall(dm) ? 1.0 : tune().dpiBlind), dm->p);
-        foulOpi.add(tight * 0.075, e->p);
-      }
-      const double tough = offT * 1.2 + (ballSpeed > 24 ? 0.25 : 0) + (contested ? tune().contested + tight * (deepBall ? tune().tightDeep : tune().tightShort + (tune().tightDeep - tune().tightShort) * midK) : 0) +
-                           (b.pos.z > 2.6 ? 0.5 : 0) + (b.pos.z < 0.6 ? 0.4 : 0);
-      const double wet = cfg.weather.precip != Precip::None ? 0.25 : 0;
-      const double p = sigmoid(4.2 + (skill - 75) / 9 - tough * 1.5 - wet);
-      if (e == b.target && b.fateP >= 0) {
-        gFate.n++;
-        gFate.pPre += b.fateP;
-        gFate.pArr += p;
-        gFate.dPre += b.fateD;
-        gFate.dArr += d;
-        gFate.nCont += contested;
-        gFate.nContPre += b.fateCont;
-        gFate.nBoth += contested && b.fateCont;
-        gFate.pbuPre += b.fatePbu;
-        if (contested) {
-          Ent* db = oppNear[0];
-          for (Ent* o : oppNear)
-            if (dist(o->pos, bp) < dist(db->pos, bp)) db = o;
-          const double edge = d - dist(db->pos, bp);
-          gFate.pbuArr += sigmoid((db->r().ballSkills - 70) / 12 + edge * 1.6 - 1.2 + (deepBall ? 0.35 : 0) + db->fx.pbu - e->fx.winBall) * (deepBall ? 0.6 : 0.62);
-        }
-      }
-      // the outcome rolled before the ball got here (preRollCatch): it stands when the men it names are there to play
-      // it (a breakup / interception needs its defender free and near; otherwise the ball is rolled here as before)
-      int fate = e == b.target ? b.fate : 0;
-      if ((fate == 3 || fate == 4) && !(b.fateBy && b.fateBy->free() && dist(b.fateBy->pos, e->pos) < (tune().forceInt > 0 ? 4.0 : cRad))) fate = 0;
-      // the defender a breakup / interception was rolled for plays it with his own hands (the receiver's go waited for
-      // him above): if the ball never got within his reach it is rolled here as before. (It was the defender's at
-      // once, off a ball up to 2.3 yd from him.)
-      if (fate >= 3 && tune().homeA > 0) {
-        const Ent* fb = b.fateBy;
-        bool inReach = false;
-        for (const Cand& c2 : cands) inReach = inReach || c2.e == fb;
-        if (!inReach) fate = 0;
-      }
-      // defenders arriving with the ball can break it up
-      Ent* contestBy = nullptr;  // (the man at the catch point, and how much nearer the ball than the receiver he was)
-      double contestEdge = -9;
-      if (contested || fate == 3 || fate == 4) {
-        // best-positioned defender: closest to the ball at arrival
-        Ent* dbest = fate >= 3 ? b.fateBy : oppNear[0];
-        if (fate < 3)
-          for (Ent* o : oppNear)
-            if (dist(o->pos, bp) < dist(dbest->pos, bp)) dbest = o;
-        const double edge = d - dist(dbest->pos, bp);  // >0: defender closer to the ball than the receiver
-        contestBy = dbest;  // (a trail man playing through the hands is credited too, as the charters do)
-        contestEdge = edge;
-        if (e == b.target && !b.fcContOut) b.fcContOut = dbest;  // (the pass forecast's telemetry: who contested it)
-        // (eyes on the ball: one with his back to it swipes at the hands as they come up - swipeK x the odds, no pick)
-        const bool sees = eyesOnBall(dbest);
-        const double faceDeg = ballFacingDeg(dbest);
-        const bool seeable = canSeeBall(dbest);  // (telemetry, before the breakup takes the ball off its target)
-        const double pbu = sigmoid((dbest->r().ballSkills - 70) / 12 + edge * 1.6 - 1.2 + (deepBall ? 0.35 : 0) + dbest->fx.pbu - e->fx.winBall) * (deepBall ? 0.6 : 0.62) *
-                           (sees ? 1.0 : tune().swipeK);
-        if (fate >= 3 || (fate == 0 && laneU(e, 5) < pbu)) {
-          pbuBy = dbest;
-          pbuBlind = !sees;
-          deepContested = airYds > 15;
-          gContact.add(3, dbest, b.pos, fate >= 3);
-          ev("pbu", dbest, e);
-          b.vel = scale3(b.vel, 0.25);
-          b.vel.z = 1.5;
-          b.target = nullptr;
-          startTumble(1.0);
-          // defender in great position may come down with it; or tipped and picked
-          const double pInt = sigmoid((dbest->r().catching - 62) / 10 + edge * 1.2 - 1.4 - (deepBall ? 1.0 : 0) + tune().intBias + dbest->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0) - e->fx.winBall);
-          // (an interception is the defender's hands on it, inHands; a ball past them he only tips)
-          const bool dHands = sees && !(tune().homeA > 0 && tune().handReach > 0 && !inHands(dbest, b.pos, 1.0));
-          if (dHands && (fate == 4 || (fate == 0 && laneU(e, 6) < pInt))) {
-            gFate.intRecv++;
-            gFate.intRecvF += fate == 4;
-            gContact.add(4, dbest, b.pos, fate == 4);
-            intBlind = !seeable;  // (telemetry: never with the rule on - any other way to a pick would show here)
-            intFaceDeg = faceDeg;
-            intercept(dbest);
-          }
-          return;
-        }
-        if (airYds > 15) deepContested = true;
-      }
-      if (fate == 1 || (fate != 2 && laneU(e, 7) < p)) {
-        // feet in bounds?
-        if (e->pos.y < -0.05 || e->pos.y > FIELD_W + 0.05 || e->pos.x > 110) {
-          ev("oobcatch", e);
-          endPlay("incomplete");
-          return;
-        }
-        catcher = e;
-        catchX = e->pos.x;
-        catchSep = 99;
-        for (Ent* o : ents)
-          if (o->side != e->side && o->state != EntState::Down && dist(o->pos, e->pos) < catchSep) {
-            catchSep = dist(o->pos, e->pos);
-            catchNear = o->man == e ? 0 : o->man ? 1 : !o->zone.empty() ? 2 : 3;
-          }
-        // a ball well off target, or a low one dying at the turf, with a defender right there, is caught laid out and
-        // touched down: the play ends at the spot (outside the end zone; there the normal scoring rules apply)
-        bool defenderClose = false;
-        for (Ent* o : ents)
-          if (o->side != e->side && o->free() && dist(o->pos, e->pos) < 2.0) defenderClose = true;
-        // (a catch rolled before the ball got here was rolled a dive or not then, and the ball flown to it: homeBall)
-        // (and only a dive whose hands get to it - inDive: ahead of him the way he faces, a body's length out, low)
-        const bool diving = tune().homeA > 0 ? (layoutCatch || (fate == 1 && b.fateDive && inDive(e, b.pos))) && e->pos.x < 99.0
-                                             : (d > 1.05 || (descendingLow && b.pos.z < 0.30)) && defenderClose && e->pos.x < 99.0;
-        // a diving catch is down where he lands, not where the ball met his hands: the layout carries him on 2.8 yd
-        // (the capture the game plays; it was shown 2.8 yd past the scored spot on every one, p60-p65) - toward the
-        // ball, the way the capture goes (along his run it went sideways while the capture went the way he faced)
-        const V2 toBallD{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
-        const V2 diveDir = tune().homeA > 0 && len(toBallD) > 0.3 ? scale(toBallD, 1.0 / len(toBallD))
-                           : len(e->vel) > 0.5 ? scale(e->vel, 1.0 / len(e->vel)) : V2{1, 0};
-        gContact.add(diving ? 1 : 0, e, b.pos, fate == 1);
-        if (std::getenv("TAG_CATCH_DBG") && d > 0.8 && !diving) std::printf("FAR d %.2f z %.2f fate %d t %.2f flightT %.2f low %d hasLast %d ghost %d hit %d gd %.2f sp %.1f bsp %.1f left %.2f\n", d, b.pos.z, fate, b.t, b.flightT, descendingLow ? 1 : 0, hasLast ? 1 : 0, b.ghost ? 1 : 0, b.ghostHit ? 1 : 0, jsHypot(e->pos.x - b.ghostPos.x, e->pos.y - b.ghostPos.y), e->speed(), jsHypot(b.vel.x, b.vel.y), b.fateLeft);
-        ev(diving ? "divecatch" : "catch", e);
-        e->anim = Anim::Catch;
-        e->animT = 0;
-        // momentum loss when catching
-        impulse(e, scale(e->vel, (std::min)(0.9, (contested ? 0.3 : tune().catchKeep) + e->fx.catchKeep) - 1), 0.35);
-        setCarrier(e);
-        if (diving) {
-          e->pos = add(e->pos, scale(diveDir, 2.8));
-          e->pos.x = std::min(e->pos.x, 99.4);  // (short of the goal line: a dive that scores is not this)
-          e->pos.y = clamp(e->pos.y, 0.3, FIELD_W - 0.3);
-          e->vel = V2{0, 0};
-          e->state = EntState::Down;
-          endPlay("tackle");
-        }
-        return;
-      }
-      gContact.add(2, e, b.pos, fate == 2);
-      ev(contested ? "contested_inc" : "drop", e);
-      // (the box score: a contested ball he was at the catch point for is a pass he defended - Tune::pdCredit)
-      if (contested && contestBy && tune().pdCredit > 0 && contestEdge > -tune().pdCredit && !pbuBy) pbuBy = contestBy;
-      {
-        const double vy = b.vel.y * 0.2 - 1 + 2 * laneU(e, 8);
-        b.vel = V3{b.vel.x * 0.2, vy, 1.2};
-      }
-      b.target = nullptr;
-      startTumble(0.8);
-      return;
-    } else {
-      // defender: interception or breakup
-      Ent* tgt = b.target;
-      const double rd = tgt ? dist(tgt->pos, bp) : 9;
-      const double edge = clamp(rd - d, -2, 1.5);  // defender beat the receiver to the ball
-      // (an outcome rolled before the ball got here for this defender: he plays it as rolled; a breakup / interception
-      // rolled for another man leaves it to him. A catch or a drop rolled for the receiver does not stop a man who gets
-      // to the ball first from trying for it, as he always could.)
-      const bool fated = b.fate >= 3 && b.fateBy == e && tgt && tgt->state != EntState::Down;
-      if (b.fate >= 3 && b.fateBy != e && b.fateBy && b.fateBy->free()) continue;
-      if (b.fatePassed == e) continue;  // (his go at it was rolled early)
-      if (!fated && lanePassed_.count(e)) continue;  // (and so was his: preRollLane)
-      // (eyes on the ball: a man who cannot see it gets only a blind hand to it - swipeK x the odds - and never the pick)
-      const bool sees = eyesOnBall(e);
-      const double pPlay = sigmoid((e->r().ballSkills - 70) / 10 + edge * 1.0 - 1.1 - d * 0.8 - (b.pos.z > 2.5 ? 0.8 : 0) + e->fx.pbu - (tgt ? tgt->fx.winBall : 0.0)) *
-                           (sees ? 1.0 : tune().swipeK);
-      if (!fated && !(laneU(e, 9) < pPlay)) continue;
-      const double pInt = sigmoid((e->r().catching - 62) / 10 + edge * 0.6 - 1.2 - (b.pos.x - los > 18 ? 1.0 : 0) + tune().intBias + e->fx.intAdj - (b.thrower ? b.thrower->fx.ballSafe : 0.0));
-      // (not rolled ahead and so not brought to him: from past handReach he gets a hand to it, no more)
-      // (and one rolled ahead too: an interception is his hands on it - inHands - or it is a tip)
-      const bool handsOn = sees && !(tune().homeA > 0 && tune().handReach > 0 && !inHands(e, b.pos, 1.0));
-      pbuBlind = !sees;
-      if (fated ? b.fate == 4 && handsOn : handsOn && laneU(e, 10) < pInt) {
-        gFate.intDef++;
-        gFate.intDefF += fated;
-        gContact.add(6, e, b.pos, fated);
-        intBlind = !canSeeBall(e);
-        intFaceDeg = ballFacingDeg(e);
-        intercept(e);
-      } else {
-        pbuBy = e;
-        gContact.add(5, e, b.pos, fated);
-        ev("pbu", e, tgt);
-        const double vx = b.vel.x * 0.2 - 2 + 4 * laneU(e, 11);
-        const double vy = b.vel.y * 0.2 - 2 + 4 * laneU(e, 12);
-        b.vel = V3{vx, vy, 2};
-        b.target = nullptr;
-        startTumble(1.0);
-        if (airYds > 15) deepContested = true;
-      }
-      return;
-    }
+  gContact.add(dive ? 1 : 0, e, b.pos);
+  ev(dive ? "divecatch" : "catch", e);
+  e->anim = Anim::Catch;
+  e->animT = 0;
+  // momentum loss when catching
+  impulse(e, scale(e->vel, (std::min)(0.9, (contested ? 0.3 : tune().catchKeep) + e->fx.catchKeep) - 1), 0.35);
+  setCarrier(e);
+  if (dive) {
+    // a layout is down where he lands: the dive carries him on 2.8 yd toward the ball (the capture's travel)
+    const V2 toBall{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
+    const V2 dir = len(toBall) > 0.3 ? norm(toBall) : len(e->vel) > 0.5 ? norm(e->vel) : V2{1, 0};
+    e->pos = add(e->pos, scale(dir, 2.8));
+    e->pos.x = (std::min)(e->pos.x, 99.4);  // (short of the goal line: a dive that scores is not this)
+    e->pos.y = clamp(e->pos.y, 0.3, FIELD_W - 0.3);
+    e->vel = V2{0, 0};
+    e->state = EntState::Down;
+    endPlay("tackle");
   }
 }
 
@@ -7822,6 +8464,28 @@ bool PlaySim::tryTackle(Ent* d, Ent* c, int gang, bool arm, bool dive) {
   d->anim = Anim::Tackle;
   d->animT = 0;
   if (rng.chance(p)) {
+    // hit as he throws: the arm already coming through (the captures' cock-to-release, the last kArmFwd s of the
+    // wind-up) - the ball comes out, knocked off its line, and the passer goes down under the hit: a pass, not a sack.
+    // Earlier in the wind-up the ball is still back: a sack, or the ball out of his hand (finishTackle's strip).
+    if (isSack && pendingThrow && ball.holder == c && ball.mode == BallMode::Held && t >= pendingThrow->at - kArmFwd - 1e-9) {
+      const PendingThrow pt = *pendingThrow;
+      pendingThrow.reset();
+      hitThrow_ = true;
+      if (pt.away) throwAway(c);
+      else if (pt.tgt) throwBall(c, pt.tgt, pt.lob, pt.style, pt.shovel ? 1 : 0);
+      hitThrow_ = false;
+      if (passThrown) {
+        lastThrow = pt;
+        lastThrow->at = t;
+      }
+      if (!pressured) notePressure(c, "hit");
+      pressured = true;
+      c->state = EntState::Down;
+      c->anim = Anim::Down;
+      c->animT = 0;
+      ev("hitthrow", d, c);
+      return true;
+    }
     // tackle! forward progress from momentum
     const V2 pc = scale(c->vel, mc);
     const V2 pd = scale(d->vel, md);

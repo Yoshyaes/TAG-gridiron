@@ -54,6 +54,34 @@ struct FAthleteBreak
 	uint8 Group = 0, Kind = 0;
 };
 
+/** The quarterback's footwork and throw as the sim committed them (PlaySim::qbAct, qbDrop*, pendingThrow; the contract in
+ *  Render/AthleteQB.cpp), handed to his athlete every frame of a live play (AMatchDirector::SyncPlay -> AAthlete::FeedQB).
+ *  World cm, cm/s and UE yaw (deg); times are sim seconds. The enums are tag::QbAct / tag::QbDrop / tag::ThrowKind. */
+struct FQBFeed
+{
+	uint64 Frame = 0, Serial = 0;
+	double Ts = 0.0;               // the sim time this frame shows (the sim's last step less the share of a step not yet shown)
+	uint8 Act = 0;                 // tag::QbAct
+	int32 ActN = 0;
+	double ActT0 = 0.0, ActDur = 0.0;
+	bool bCont = false;
+	FVector From = FVector::ZeroVector, To = FVector::ZeroVector, V0 = FVector::ZeroVector, V1 = FVector::ZeroVector;
+	float FaceYaw = 0.f;           // where his shoulders face through the action (a throw's line in a throw)
+	uint8 Drop = 0;                // tag::QbDrop
+	double DropT0 = -1.0, DropPlantT = -1.0;
+	float DropDepthCm = 0.f;
+	bool bPending = false;         // a throw committed and not yet out
+	double ThrowT0 = 0.0, ThrowAt = 0.0;
+	uint8 ThrowKind = 0;           // tag::ThrowKind
+	FVector Target = FVector::ZeroVector; // where it is going (the man's chest; a throwaway's spot)
+	bool bSwitched = false, bUser = false;
+	bool bReleased = false;        // the pass is out (lastThrow this play)
+	double RelT = -1.0;
+	float RushEta = 99.f;          // the nearest free rusher: seconds to him, and where he is
+	FVector RushAt = FVector::ZeroVector;
+	FVector SimVel = FVector::ZeroVector;
+};
+
 struct FUniform
 {
 	FLinearColor Jersey;
@@ -108,7 +136,7 @@ public:
 
 	/** Instant replay: the visible body's world transform and local pose (mesh bone order) as shown this frame. */
 	bool CaptureReplayPose(FTransform& OutWorld, TArray<FTransform>& OutLocal) const;
-	/** Show a recorded pose. EndReplay hands back to the live animation (blending out of the last replay pose); a
+	/** Show a recorded pose. EndReplay hands back to the live animation at once (the broadcast cuts back to now); a
 	 *  player who was down holds the replay's last pose until he gets up. */
 	void ShowReplayPose(const FTransform& World, const TArray<FTransform>& Local);
 	void EndReplay();
@@ -216,21 +244,17 @@ public:
 	void PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, const FVector& SidelineDirW,
 		const FVector& BallPosW = FVector::ZeroVector, bool bContested = false, bool bAggressive = false, float CatchIn = -1.f);	// (CatchIn, on the catches / swats / kick catches / dives: seconds until the ball meets his hands. The library
 	// capture then starts where its own hands-on-the-ball moment comes that long from now; < 0: from its lead, as before.)
-	/** The sim just released a pass: play the throw that fits it (FAthleteAssets::EThrow). MoveW: his velocity (cm/s,
-	 *  world), AimW: toward the target - see PlayThrowTimed. */
+	/** A keyed throw from its stride frame (the look-dev gap test's scene only: a live quarterback's throws are his state
+	 *  machine's, FeedQB). */
 	void PlayThrow(int32 Kind, const FVector& MoveW, const FVector& AimW);
-	/** The throw from its windup, timed so the capture's release comes ReleaseIn seconds from now (when the sim lets the
-	 *  ball go); a one-shot, so the follow-through plays out. The capture is chosen by how he moves through the windup
-	 *  (MoveW, cm/s world, the mean the sim will have him at): set feet (under 1 m/s) take only captures whose feet stay
-	 *  set; on the move (ThrowRunRK / ThrowRunLK), the moving capture whose travel off its facing is nearest his off the
-	 *  aim (AimW, world, toward the target) and whose speed is nearest his. */
-	void PlayThrowTimed(int32 Kind, float ReleaseIn, const FVector& MoveW, const FVector& AimW);
-	/** How fast a quarterback's windup must move him (cm/s) to take a throw on the move; under it his feet are set. */
-	static constexpr float ThrowMovingCm = 100.f;
-	/** The pass changed during its windup (the user's tap settled as a lob: Game/MatchFeel.cpp): the windup goes on as the
-	 *  throw of Kind, timed to the same release, unless the clip playing is already one of Kind's (nothing to change). The
-	 *  change of clip is dead-blended like any other (UTagRetargetAnimInstance). True: switched. */
-	bool RetimeThrow(int32 Kind, float ReleaseIn);
+	/** The quarterback's state machine (Render/AthleteQB.cpp): this frame's committed footwork and throw from the sim. */
+	void FeedQB(const FQBFeed& F) { QBFeed = F; }
+	/** The sim's pump fake ("pump"; a user's wind-up called off): the pump capture that fits how he is moving. */
+	void QBPump();
+	/** Hit as he throws ("hitthrow"): the hit's jolt on the body through the rest of the throw (the fall follows the sim). */
+	void QBHitThrow(const FVector& HitterVelW, float HitterKg);
+	/** The quarterback's own captures loaded and measured (once; at a quarterback's setup, not at his first snap). */
+	static void QBWarm();
 	/** The last clip switch's transition jerk on his body (xfj: 1 = a switch the joints do not show; measured with
 	 *  -TagDev / -TagHlFull only) and how many he has had measured. */
 	float LastClipXfj = -1.f;
@@ -253,16 +277,14 @@ public:
 	bool PlayMiss(float BallZCm, const FVector& BallVelW, float CatchIn);
 	/** End the running one-shot now (it crossfades into what he does next): a catch whose ball will not come to him. */
 	void CancelOneShot() { if (OneShot && OneShotLeft > 0.f) OneShotLeft = FMath::Min(OneShotLeft, 0.01f); }
-	/** A shovel pass (the pack's, on the move or set), timed to its release. */
-	void PlayShovelTimed(bool bMoving, float ReleaseIn);
-	/** A pump fake (the pack's). */
-	void PlayPumpFake();
-	/** A timed throw is playing (the ball sits in his throwing hand's grip, not between both hands). */
+	/** His throw is on screen, from its wind-up to its release (the ball sits in his throwing hand's grip, not between both
+	 *  hands). */
 	bool IsThrowing() const;
-	bool bThrowTimed = false;
-	UPROPERTY() TObjectPtr<UAnimationAsset> ThrowTimedClip;
-	int32 ThrowTimedKind = -1; // (the FAthleteAssets::EThrow it was picked for; -1 a shovel)
-	FVector ThrowMoveW = FVector::ZeroVector, ThrowAimW = FVector::ZeroVector; // (what it was picked for: RetimeThrow keeps them)
+	/** His throw capture is on screen (the wind-up, the release or the follow-through after it). */
+	bool QBThrowShown() const;
+	/** The ball out of his hand with his throw's release frame (and a beat past it) still to show: a hit as he throws has him
+	 *  down in the sim already, and the throw goes on before the fall. */
+	bool QBThrowGoesOn() const;
 	/** Paired tackle: the first tackler's hit decides the carrier's reaction (head on / from behind / from the side)
 	 *  and the pile's momentum (both players' masses and velocities). */
 	void ApplyHit(const FVector& TacklerVelW, float TacklerKg, const FVector& TacklerLoc);
@@ -384,16 +406,8 @@ public:
 	/** The plan moved (a re-solve before its freeze): the scene's anchor goes by DeltaW and the body stays where it is, the
 	 *  ease taking the difference out by the contact. False when too little of the ease is left to take it. */
 	bool ShiftPlanScene(const FVector& DeltaW);
-	/** The capture's clock rate (0.85-1.2: its contact frame kept on the sim's moment). */
-	void SetPlanSceneRate(float Rate) { PlanRate = FMath::Clamp(Rate, 0.85f, 1.2f); }
 	/** The ease left at scene time T (s from its start): what multiplies the start offset (1 at the start, 0 at the contact). */
 	float PlanEaseAt(float T) const;
-	FVector PlanSceneAnchor() const { return SceneAnchor; }
-	float PlanSceneYaw() const { return SceneYaw; }
-	float PlanSceneStart() const { return SceneStart; }
-	float PlanSceneT() const { return SceneT; }
-	FVector PlanSceneEase() const { return SceneEaseOff; }
-	float PlanSceneEaseYaw() const { return SceneEaseYaw; }
 	/** Back to the follower: the capture plays on as his one-shot from where it is (no new clip, no crossfade), his body's
 	 *  place off the sim spot the offset the follower's steps make up. */
 	void HandBackPlanScene();
@@ -638,10 +652,10 @@ private:
 	TObjectPtr<class UAnimSequence> SceneClip;
 	float SceneT = 0.f, SceneStart = 0.f, SceneYaw = 0.f;
 	float SceneRate = 1.f;  // (SetSceneRate: the clip's seconds per real second)
-	// a planned play on the ball (BeginPlanScene): its own clock (PlanClipT, at PlanRate), the ease's length, the capture's
+	// a planned play on the ball (BeginPlanScene): its own clock (PlanClipT, the capture's own rate), the ease's length, the capture's
 	// contact frame and whether it is a drop
 	bool bPlanScene = false, bPlanDrop = false;
-	float PlanClipT = 0.f, PlanRate = 1.f, PlanEaseDur = 0.3f, PlanKey = -1.f;
+	float PlanClipT = 0.f, PlanEaseDur = 0.3f, PlanKey = -1.f;
 	/** Something else takes him (another one-shot, a fall, a scene, the next play): the planned scene ends where his body is. */
 	void DropPlanScene();
 	FVector SceneAnchor = FVector::ZeroVector;
@@ -697,9 +711,72 @@ private:
 	float LineStillT = 0.f;   // how long a locked-up man on the walk has had nothing to cover
 	float LagTime = 0.f;      // how long a followed one-shot has sat at the follow limit
 	double DropTravelUntil = 0.0; // the blend out of the layout dive leaves the dive's travel behind (the actor took it)
-	bool bPocketLoop = false; // the quarterback is on the standing pocket loop
-	int32 QBWalk = -1;        // the in-pocket walk / jog he is on (index; +100 for the jogs), -1 none
+	int32 QBWalk = -1;        // the in-pocket walk / jog he is on under a human's stick (index; +100 for the jogs), -1 none
 	float QBWalkT = 0.f;      // how long he has been on it
+	// ---- the quarterback's state machine (Render/AthleteQB.cpp)
+	FQBFeed QBFeed;
+	/** Drive's quarterback: what the committed action or throw plays; false when nothing of his is on (the snap, a handoff
+	 *  or play-action capture, after the follow-through) and Drive goes on as for anyone. */
+	bool DriveQB(const FVector& Location, const FVector& VelWorld, float SpeedCm, float DeltaTime, const FString& Anim);
+	/** Where the machine faces him this frame (UE yaw): false when it does not. */
+	bool QBYaw(float& OutYaw) const;
+	void QBStart(class UAnimSequence* Clip, bool bLoop, float Rate, float From, uint8 State, double EndTs, const TCHAR* Why);
+	void QBStartThrow(const FVector& Location, float SpeedCm);
+	void QBStartUpper(class UAnimSequence* Clip, float From, double StartTs, uint8 Kind);
+	void QBTickUpper(float DeltaTime);
+	void QBEndAct(const TCHAR* Why);
+	float QBHipsYaw() const;    // where his hips face as shown (UE yaw, from the thighs)
+	struct FQBRun
+	{
+		uint64 Serial = 0;
+		uint8 State = 0;          // EQB (AthleteQB.cpp)
+		int32 ActN = -1;          // the sim action it is playing
+		double ActT0 = 0.0;
+		TWeakObjectPtr<class UAnimSequence> Clip;
+		float Rate = 1.f, From = 0.f;
+		double StartTs = 0.0, EndTs = 0.0;
+		bool bLoop = false;
+		float YawW = 0.f;         // the facing it holds him at (UE yaw)
+		bool bYaw = false;
+		// the throw: its capture, where it starts, its release in the clip, the wind-up as the capture has it, whether the
+		// upper body plays it over the legs' own capture until the plant, and the aim it needs
+		TWeakObjectPtr<class UAnimSequence> Throw;
+		double ThrowT0 = -1.0, ThrowAt = 0.0;
+		float ThrowFrom = 0.f, ThrowRel = 0.f, ThrowOnset = 0.f, ThrowBearing = 0.f, ThrowYaw = 0.f;
+		float ThrowShownT = -1.f; // (the throw's clip time last shown: it never runs backwards)
+		FVector HitVelW = FVector::ZeroVector; // (a hit as he throws: the hitter's velocity, the way he falls after the release)
+		bool bSplit = false, bLegsOn = false, bReleased = false, bHit = false, bPump = false;
+		float AimBase = 0.f, AimNow = 0.f;
+		// the upper source: its clip, start (sim time), from (clip time), weight now / wanted
+		TWeakObjectPtr<class UAnimSequence> Upper;
+		double UpperTs = 0.0;
+		float UpperFrom = 0.f, UpperW = 0.f, UpperWant = 0.f;
+		uint8 UpperKind = 0;       // 1 throw, 2 pump
+		// the human's stick in the pocket: still / moving, the clip's role (0 loop, 1 start, 2 stop, 3 idle)
+		bool bContMoving = false;
+		uint8 ContRole = 0;
+		double ContSince = 0.0;
+		bool bBraced = false;
+		// the root drive (QBRootBegin / QBRootTick): the capture's own root - its travel and its turn, as falls take theirs -
+		// carries the actor from where the body stood at the start, its path bent onto the sim's end of the action: turned
+		// by RootWr (deg, eased in over the path), scaled by RootS, and what is left (RootResid, world) put in along the way
+		bool bRoot = false, bRootHold = false;
+		float RootC0 = 0.f, RootCEnd = 0.f, RootPrevC = 0.f, RootWr = 0.f, RootS = 1.f, RootYaw0 = 0.f, RootHoldT = 0.f;
+		float RootEaseYaw = 0.f;  // a path laid in another frame than he faces: the body turns into it over its first 0.3 s
+		FVector RootStart = FVector::ZeroVector, RootPos = FVector::ZeroVector, RootResid = FVector::ZeroVector, RootPrevP = FVector::ZeroVector;
+		float RootWarpCm = 0.f;   // how far the capture's own path would have ended off the sim's end (the bend it takes)
+		// the action's measures (logged at its end: "TAG qb act")
+		float WarpMax = 0.f, WarpSum = 0.f, StrideDev = 0.f, Slide = 0.f;
+		int32 WarpN = 0, Clips = 0;
+		const TCHAR* Kind = TEXT("");
+	};
+	void QBRootBegin(class UAnimSequence* Seq, float C0, float CEnd, const FVector& WantW, float TurnDeg, bool bTurnOnly, bool bFrame = false, float FrameYaw = 0.f);
+	void QBRootHold(const FVector& WantW);
+	void QBRootTick(float C, float Rate, const FVector& Location);
+	FQBRun QB;
+	/** The quarterback's upper body source (hidden, the mocap rig like Body): a throw or a pump fake over his footwork. */
+	UPROPERTY()
+	TObjectPtr<USkeletalMeshComponent> UpperBody;
 	int32 LineWalk = -1;      // the pass-block walk he is on while the pile moves (index into BlockWalks, -1 none)
 	bool bRepClip = false;    // playing his part of a two-man capture: its hands are where the capture put them (no reach)
 	bool bOneShotRep = false; // the running one-shot is such a part
@@ -780,7 +857,7 @@ private:
 	FVector LeanSmoothed = FVector::ZeroVector;
 	FVector ImpactAccW = FVector::ZeroVector; // collisions' velocity changes this frame (world, cm/s), for the body layer
 	// the quarterback's drop and pocket, the defender's breakdown (SetFootball feeds these a frame ahead of Drive)
-	bool bHasBallF = false, bLiveF = false, bDropped = false, bCoverBallF = false;
+	bool bHasBallF = false, bLiveF = false, bCoverBallF = false;
 	bool bOneShotPA = false; // the one-shot playing is his part of a play-action fake (PlayRepPaFake) or of a handoff (PlayRepHandoffFit)
 	/** The run exchange (PlayRepHandoffFit): the other man of the two-man handoff he is in, which of the two he is, where
 	 *  the capture has the back around the quarterback as the ball changes hands (cm in the quarterback's frame: X
@@ -795,7 +872,7 @@ private:
 	TWeakObjectPtr<AAthlete> MeshSepMate; // the other man of the handoff, kept 60 cm off until 0.8 s after the exchange
 	bool bMeshFake = false;  // the quarterback of one, while his part plays (his turn into the fake is a step-turn, 300 deg/s)
 	double MeshAtW = 0.0;
-	float CarrierDistF = -1.f, DropLeft = 0.f;
+	float CarrierDistF = -1.f;
 
 	UPROPERTY()
 	TObjectPtr<UAnimationAsset> CurrentClip;
@@ -1028,7 +1105,7 @@ struct FAthleteAssets
 	TObjectPtr<UAnimationAsset> TackledHit; // the carrier's side of a tackle
 	TObjectPtr<UAnimationAsset> InjuredDown; // hurt on the play, chained into the slow get-up
 	// batch 6 (Tools/Anim/clips_more5.py): the quarterback's drops and pocket, the defender's breakdown
-	TObjectPtr<UAnimationAsset> QBDropShotgun, QBDropUnder, QBPocket, Breakdown;
+	TObjectPtr<UAnimationAsset> QBPocket, Breakdown;
 	TArray<TObjectPtr<UAnimationAsset>> Breakdowns; // Breakdown and the pack's in-place bounces, one per player
 	/** The mocap pack library (/Game/TAG/Anim/Pack/<Category>: every capture of the pack on the rig,
 	 *  Tools/Art/import_pack_library.py). The families below draw on all of it: per family a bounded selection,
@@ -1073,7 +1150,7 @@ struct FAthleteAssets
 	TArray<FPackClip> PackDLHandsUp;
 	/** A returner fielding a kick: the pack's kick catches, set and on the run. */
 	TArray<FPackClip> PackKickCatchStand, PackKickCatchRun;
-	TArray<FPackClip> PackShovelSet, PackShovelMove, PackPumpFakes;
+	TArray<FPackClip> PackShovelSet, PackShovelMove;
 	TArray<FPackClip> PackTackledFront, PackTackledBehind, PackTackledSide, PackTacklers, PackWhiffs, PackStumbles;
 	/** A man knocked off his line who stays up (AAthlete::ReadContacts): the pack's traffic bumps (walking, jogging or
 	 *  backpedalling into a man: Avoidance_Bump, TwoMan_Neg_Bump), the jams a receiver loses (DB_Jam_Loss, DB_WR_Jam) and
@@ -1094,7 +1171,6 @@ struct FAthleteAssets
 	/** The library by default: the placed clip is one entry among the library's N (null = the placed one). */
 	static const FPackClip* PickOr(const TArray<FPackClip>& L, int32 Seq) { const int32 i = L.Num() ? FMath::Abs(Seq) % (L.Num() + 1) : 0; return i ? &L[i - 1] : nullptr; }
 	static bool NameHas(const FString& N, std::initializer_list<const TCHAR*> L) { for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; }
-	static constexpr float DropShotgunSpeed = 253.f, DropUnderSpeed = 368.f; // cm/s the drops were captured at (mocap_constants.py)
 	// batch 4: the throwing family (index = EThrow), more catches, collision reactions
 	enum EThrow : int32 { ThrowSet = 0, ThrowQuickK, ThrowDeepK, ThrowFadeK, ThrowSidearmK, ThrowTouchK, ThrowRunRK, ThrowRunLK, ThrowCount };
 	UAnimationAsset* Throws[ThrowCount] = {};

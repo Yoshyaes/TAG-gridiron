@@ -52,11 +52,11 @@ struct Tune {
   // (accBase / accMidK / deepErr / intBias re-centred 2026-11-21 when a pass became catchable only within his hands'
   // reach - inHands - instead of from 1.6 yd at any height: were 0.2944 / 0.35 / 0.01498 / 0.71. 6 seeds x 200 games
   // against the old numbers: comp 64.74 vs 64.97, ypa 7.15 vs 7.11, ints 0.88 vs 0.89, 20+ yd comp 36.7 vs 38.2)
-  double accBase = 0.19;    // throw placement error: base sd (yd)
+  double accBase = 0.15;    // throw placement error: base sd (yd) (0.19 before the QB's committed actions - see qbThresh)
   double accMidK = 0.6;      // extra placement error on throws of 12-22 yd (x up to 1 + this)
-  double accSlope = 0.0157;  // throw placement error: per rating point below 99
+  double accSlope = 0.0145;  // throw placement error: per rating point below 99 (0.0157 before 2026-11-29)
   double deepErr = 0.0;      // extra error per air yard past 20
-  double deepReadK = 1.68;  // QB read penalty for a target past 15 yd
+  double deepReadK = 1.5;  // QB read penalty for a target past 15 yd (1.68 before 2026-11-29)
   double deepReadSlope = 0.16873;  // ... per yard past 15
   double hotDeepK = 0.13598;  // hot-read penalty for a target past 12 yd
   double hotDeepSlope = 0.07041;  // ... per yard past 12
@@ -66,7 +66,7 @@ struct Tune {
   double routeRead = 0.75;  // how far a good cover man plays the route ahead
   double zoneEyes = 4;  // yards of pull the quarterback's eyes have on an underneath zone defender (he leans to the receiver being read)
   double reachA = 14;  // yd/s2 a defender is taken to close on a throw with, in the quarterback's read (0: at once at top speed, the old read)
-  double midContest = 1;  // 0..1: how much of the deep ball's contest radius and tightness a 15 yd throw already has
+  double midContest = 0.85;  // (1 before 2026-11-29's committed pass plays) 0..1: how much of the deep ball's contest radius and tightness a 15 yd throw already has
   double shortPen = 0;  // how much less open a target under 6 yd looks to the quarterback until shortPenT (he reads downfield first)
   double shortPenT = 2.2;
   double zoneReactK = 0.3;  // share of his reaction time a zone defender (eyes on the quarterback) needs to break on a throw
@@ -94,12 +94,15 @@ struct Tune {
   double zoneVert = 0;  // 1: a deep zone's cushion goes by the threat's speed upfield, 0: by his speed any way
   double zoneUnder = 1.2;  // how far under a receiver in his zone an underneath defender sits (yd toward the quarterback)
   double passProShed = 0.08;  // (0.075 before the 2026-11-22 playbook expansion: its quick game, screens and RPOs cut sacks 2.08 -> 1.9) pass-pro shed hazard base (per s) (0.045 before help blocks, 0.065 before blockers passed rushers off and backs picked up the blitz: pressured ~33%, sacks 6.7%)
-  double qbThresh = 3.06;  // QB openness bar at the snap
-  double qbDecay = 0.25352;  // ... drop per second
+  // (refit 2026-11-29 for the quarterback's committed actions - the pack's drop timing and 0.33-0.47 s wind-ups; QbAct:
+  // 200 games x seeds 11/29/41, held-out 53: qbThresh 3.06, qbDecay 0.25352, hotRate 0.5, quickMinT 0.7, passProHold 3.8,
+  // accBase 0.19, accSlope 0.0157, deepReadK 1.68, throwAwayK 0.4568 before)
+  double qbThresh = 2.81;  // QB openness bar at the snap
+  double qbDecay = 0.30352;  // ... drop per second
   double qbLate = 0.7;  // ... extra drop per second past 2.5 s
   double tightDeep = 1.9527;  // catch difficulty from a defender in phase, deep
-  double tightShort = 2.51944;  // ... short
-  double contested = 0.45;  // catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
+  double tightShort = 2.26944;  // ... short (2.51944 before 2026-11-29)
+  double contested = 0.51;  // (0.45 before 2026-11-29) catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
   double breakdownBase = 1.32;  // pursuit breakdown: speed over the carrier's
   double breakdownK = 1.98;  // ... per yard away
   double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch)
@@ -119,7 +122,7 @@ struct Tune {
   double paCallW = 1.0;       // x how often a CPU offense calls play action (Game::cpuOffense)
   double routePace = 1.0;     // x top speed a receiver runs his route at until the ball is in the air to him
   double paBack = 1.0;        // > 0: the back carries out the play-action fake before his job (0: he blocks / runs his route from the snap)
-  double throwAwayK = 0.4568;    // x how readily a quarterback throws it away (hot read with nobody, under pressure, late)
+  double throwAwayK = 0.1848;    // (0.4568 before 2026-11-29) x how readily a quarterback throws it away (hot read with nobody, under pressure, late)
   double lateOpen = -0.5;     // a late quarterback throws to his most open man above this openness
   double holdCall = 0.46;     // offensive holding: x the play's holding risk the officials flag (0.54 gave 1.2 a team game; 2023 NFL 0.88)
   double driveBase = 1.3;     // yards after contact: the pile drive's base (yd, before ratings, mass, speed, help)
@@ -163,7 +166,7 @@ struct Tune {
   double keyZoneFill = 0;    // > 0: a run read before the ball is given sends a zone linebacker downhill at the back (the bite), not into the read step's hold
   double drawSet = 0.9;    // s a draw's line shows the read keys a pass set (0: its run blocks say run from the snap)
   double readMinT = 1.15;     // s into the play before a progression read can be thrown
-  double quickMinT = 0.7;     // ... and a quick-game throw
+  double quickMinT = 0.9;     // ... and a quick-game throw (0.7 before 2026-11-29)
   double paDrop = 1.0;        // x the drop a play-action quarterback takes after the fake
   double secondLong = 0.6;    // QB read bonus for a throw short of the sticks on 2nd and 10+ (he takes the underneath throw)
   double wrapBreak = 0.05;    // a wrapped carrier's chance to tear free mid-drive (before ratings and the stick)
@@ -172,20 +175,22 @@ struct Tune {
                               // (nflverse 2023: 5.4 % of dropbacks are scrambles at 6.7 yd; with only the pressure
                               // scramble it was ~1 %, and the plays that were scrambles became throwaways and sacks)
   double scrT = 2.7;          // ... s into the play before he looks to run
-  double scrZoneT = 1.1;      // ... s past his reaction time a dropping zone defender takes to come up on a scramble
+  double scrZoneT = 1.4;      // ... s past his reaction time a dropping zone defender takes to come up on a scramble
+                              // (1.1 before 2026-11-29: set in his pocket, not walking up it, the scrambler starts a yard
+                              // deeper and from a stand - 3.9 yd a scramble; 1.4: 5.7, held-out and 4 unseen seeds)
   double scrGrass = 8.0;      // ... and the yd of grass he needs past the line (nobody free to come up that close)
   double slideK = 0.654;        // a scrambling quarterback about to be hit past the line slides (chance; most do, the rest fight for it)
   double behindRoom = 3.0; // ... the yards to spare he needs on the nearest defender
   double yacNoise = 2.5;   // a receiver's path-reading noise after the catch (x a back's)
   double runNoise = 1.0;   // a ball carrier's path-reading noise
   double releaseRate = 5;  // per second: a pass-pro rep breaks up once the ball is caught away from the QB
-  double hotRate = 0.5;  // how readily a QB with a free rusher closing gets rid of it (x the hazard)
+  double hotRate = 1.0;  // (0.5 before 2026-11-29) how readily a QB with a free rusher closing gets rid of it (x the hazard)
   double outletPen = 0.4303; // how much a QB passes up a target at or behind the line
   double outletBase = 1.2;   // ... in his read, on top of it, until outletT into the play (he reads downfield first)
   double outletT = 2.4;
   double screenW = 0.85;     // (1.7 before the 2026-11-22 playbook expansion, which has five screens to the old one: behind-the-line share 21 % -> 14.4 %, base 15.4) x how often the CPU calls a screen (play calling, Game::cpuOffense; 1.0 gave screens 5.2 % of dropbacks, NFL ~9-10 %,
                              // and passes behind the line 13 % against 18). Refit 2026-11-19 with tackleBase / qbThresh / runShed / secondLong.
-  double passProHold = 3.8;  // s a pass block holds before it starts to give
+  double passProHold = 4.04;  // (3.8 before 2026-11-29) s a pass block holds before it starts to give
   double setLead = 0.5;  // s ahead of the rusher a pass blocker sets up on his path
   double setReach = 1.4; // yd beyond touching at which a pass blocker's punch lands (he is engaged)
   double runShed = 0.048;   // run-block shed hazard base (per s; fit 2026-11-20)
@@ -193,7 +198,7 @@ struct Tune {
   double lvl2Near = 1.36;    // ... and the yd the runner is from him when he works to get off it (a lineman's: 1.6)
   double rushEarly = 0.6;   // x the pass-rush shed hazard on 1st and 2nd down (the front plays the run first)
   double rushLate = 2.5;    // ... and on 3rd / 4th and 5+ (ears pinned back)
-  double intBias = 2.3;  // a defender at the ball comes down with it (logit shift; NFL 2.35% of passes intercepted. 0.56 before only men with the ball in their hands' reach could intercept it - inHands, homeBall - 2026-11-21; 1.15 before eyes on the ball took the blind picks away - 54 % of them - 2026-11-24: 200 games x seeds 11/29/41, held-out 53: 0.78 -> 0.80 a team game)
+  double intBias = 2.76;  // (2.3 before 2026-11-29: the pick now rolled once, at the release) a defender at the ball comes down with it (logit shift; NFL 2.35% of passes intercepted. 0.56 before only men with the ball in their hands' reach could intercept it - inHands, homeBall - 2026-11-21; 1.15 before eyes on the ball took the blind picks away - 54 % of them - 2026-11-24: 200 games x seeds 11/29/41, held-out 53: 0.78 -> 0.80 a team game)
   // eyes on the ball (Research/NextLevel/02 A2, Madden 26 / CFB 26's fix for "psychic" picks): a defender intercepts, or
   // breaks a pass up cleanly, only when he can see it - his body within eyesDeg of where the ball is coming from, or
   // within eyesDeg + eyesHead looking back over his shoulder once he has reacted to the throw and had eyesTurnT to turn
@@ -216,7 +221,31 @@ struct Tune {
   double smartBlock = 1;     // > 0: blockers read the play as it goes (pass-offs, blitz pickup, climbing to the man who matters)
   double edgeKeep = 9;      // > 0: a tackle keeps his edge rusher while within this many yards of him (0: the old rule)
   double lineOrder = 1;      // pass protection matches the line to the rushers in order across it (0: nearest first)
-  double stepUp = 1.6;       // the quarterback's step up into the pocket from an edge rush (yd/s of push)
+  // the quarterback's pocket as committed actions (QbAct; 2026-11-29, Research/ArchReview/03 phase 4): a free rusher
+  // within pocketR yd moves him once the threat - the sum of pocketR less each one's distance - passes pocketMin; one
+  // within escapeNear yd makes it an escape (and branches a move under way into one); an engaged end outside him, within
+  // 5 yd and no more than climbEdge yd upfield of him (riding his tackle around the corner), makes him climb. Set hitchWait s with nothing there - or the man he reads coming open - he hitches up, at
+  // most hitchMax times; slid more than recenter yd off his spot he slides back. His feet are set setSettle s after the
+  // drop's plant, and a move's plant is plantU of the way through it (a hitch's, hitchPlantU).
+  double pocketR = 4.5;
+  double pocketMin = 0.4;
+  double escapeNear = 2.3;
+  double climbEdge = 3.5;
+  double hitchWait = 0.6;
+  double hitchPlantU = 0.2;
+  double hitchMax = 2;
+  double hitchBand = 0.5;    // (openness short of his bar at which the man he reads counts as coming open)
+  double recenter = 1.6;
+  double setSettle = 0.12;
+  double plantU = 0.6;
+  // the throw committed at the wind-up (PlaySim::windup): a human's is userWind x the CPU's, never under the captures'
+  // quickest; a late switch of target only until switchLast s before the release, within switchDeg of the throw's line,
+  // when the man thrown to is down or now covered past switchOpen (openness) and another is open by switchBy more
+  double userWind = 0.8;
+  double switchLast = 0.25;
+  double switchDeg = 30;
+  double switchOpen = -0.8;
+  double switchBy = 1.5;
   double helpPen = 5;        // a pass-pro double team: how much the second blocker takes off the rusher (skill points)
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
@@ -253,8 +282,25 @@ struct Tune {
   double fgPatRush = 0.65;   // x the rush's shed hazard on an extra point
   double fgPlay = 1;         // > 0: field goals and extra points are played (Sim/PlaceKick.cpp); 0: the old roll (A/B)
   double forceInt = 0;       // > 0: the chance a pass with a defender near the receiver is rolled an interception (film only)
-  double handReach = 1.3;    // yd from his feet (flat) past which a ball not brought to him (homeA) is only caught laid out, and not intercepted, only tipped (with homeA 0: unused)
-  double homeA = 12;         // the last 0.4 s of a pass whose outcome is rolled: yd/s^2 the ball may be brought onto the hands of the man who plays it (PlaySim::homeBall; 0: off, the ball is awarded from up to 1.6 yd off him)
+  // the plays on a pass committed at the release (PlaySim::commitPass): the committed man may be planTol yd off his
+  // spot at the play (a bump) and it stands; a human's man can change it until freezeT s before the play; a human pressing
+  // for the ball adds userPlayBall to his odds (logit)
+  double planTol = 0.5;
+  // the commit's model of the arrival (fateRunTo): where a man will be is his run carried on, blended toward running
+  // straight at the ball's landing - fcKr for the receiver, fcKd for a defender (after his reaction); the receiver's
+  // catch odds read fateBias easier than the model's spread of where the men will be puts them
+  // (fit 2026-11-29 with the plays committed at the release, 200 games x seeds 11/29/41, held-out 53: fcKr 0.9, fcKd 0.6,
+  // fateBias 0.3, intBias 2.3, tightShort 2.51944, contested 0.45, midContest 1 before - the old values were for a forecast
+  // that a second roll 0.4 s out and the plays at the ball then overturned)
+  double fcKr = 0.8356;
+  double fcKd = 0.85;
+  double fateBias = 0.8;
+  // a defender's own play on the ball ahead of the receiver (in the lane, first to it): logit shift. The commit only keeps
+  // the plays his legs can make (the arrival model runs him flat out from his read), so the odds of one are read higher
+  // (2026-11-29, 200 games x seeds 11/29/41/53: 0 / 0.6 / 1.2 -> 0.56 / 0.71 / 0.91 interceptions a team game, NFL 0.80)
+  double defPlay = 0.9;
+  double freezeT = 0.35;
+  double userPlayBall = 0.5;
   double fumbleK = 0.704;        // x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
@@ -426,6 +472,45 @@ enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut };
 const char* moveName(Move m);
 double moveWindow(Move m);
 
+/** The quarterback's footwork from the snap to the throw, in the mocap pack's vocabulary (Saved/QBInv/qb_metrics.json):
+ *  every move is a committed action with a start, a planned length and a path inside what the pack's captures show, and
+ *  between moves he is set. Drop: the dropback (QbDrop says which). Set: feet set, open-ended. Hitch: a step up into the
+ *  throw (0.8-1.2 s, 0.7-1.0 m). Climb: up into the pocket away from an edge rush (1.0-1.6 s, 1.2-1.8 m). SlideL / SlideR:
+ *  across the pocket away from an inside rush (+y / -y, offense frame; 0.6-1.8 s, 0.6-2.5 m). Drift: back from a rush in
+ *  front (0.9-2.1 s, 1.4-2.8 m). Escape: out of a closing pocket, still to still (0.8-2.0 s, 1.0-4.0 m). Reset: the feet
+ *  set again after a move (0.5 s in place). Throw: the wind-up's own step toward the target (PlaySim::pendingThrow). Pump:
+ *  a pump fake. Tuck / EscapeRun: the start of a scramble from a set pocket / out of a broken one (he is the ball carrier
+ *  from it; after it the scramble is continuous). */
+enum class QbAct { None, Drop, Set, Hitch, Climb, SlideL, SlideR, Drift, Escape, Reset, Throw, Pump, Tuck, EscapeRun };
+const char* qbActName(QbAct a);
+/** The dropback: under centre one / three / five / seven steps, from the gun one / three / five, the drop after a
+ *  play-action fake, a bootleg's rollout. */
+enum class QbDrop { None, UC1, UC3, UC5, UC7, SG1, SG3, SG5, PA, Boot };
+const char* qbDropName(QbDrop d);
+/** The throw, by the captures it is shown with: set (a step into it), quick (quick game, a hot read, an RPO), deep, on the
+ *  move (2.5 m/s or more at the commit), a shovel, a throwaway. */
+enum class ThrowKind { Set, Quick, Deep, Move, Shovel, Away };
+const char* throwKindName(ThrowKind k);
+
+/** One quarterback action (PlaySim::qbAct). Positions in yd and velocities in yd/s, offense frame; times are PlaySim::t.
+ *  His path through it is the cubic Hermite from (from, v0) at t0 to (to, v1) at t0 + dur (posAt / velAt), and the sim
+ *  holds him to it: what the renderer is shown is where he is. cont: a label on a human's own stick (continuous, nothing
+ *  planned: from / v0 are where it began, to / v1 / dur are not known) or on a scramble's start (EscapeRun / Tuck: to / v1
+ *  are where the sim's steering law takes him in dur, which it does unless he is hit). */
+struct QbAction {
+  QbAct kind = QbAct::None;
+  double t0 = 0;
+  double dur = 0;    // planned length (s); 0 with Set: open, until the next action
+  V2 from{0, 0}, to{0, 0};
+  V2 v0{0, 0}, v1{0, 0};
+  double face = 0;   // where his shoulders face through it (radians, offense frame: 0 downfield; a throw's line)
+  bool cont = false;
+  int n = 0;         // the play's action count (each new action, a new number)
+  double end() const { return t0 + dur; }
+  V2 posAt(double at) const;
+  V2 velAt(double at) const;
+};
+
 /** A player's own steering (Settings > Movement: Responsive, Game/TagFeel.h): the sim's steering limits scaled for the
  *  man a local player's stick drives. PlaySim::steerVel reads it only for a user-controlled man on a step his stick drove
  *  him (Ent::stickDrove); the CPU's men, and every CPU-vs-CPU game, never. Each term goes on top of the sim's own and
@@ -536,6 +621,7 @@ class Ent {
   double moveSide = 0;  // +1 = to his left (the offense frame's +y as he faces), -1 right
   bool moveOn(Move m) const { return move == m && moveT < moveWindow(m); }
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
+  double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
   /** deep-third / half / quarter / single-high defender: keeps last-line leverage */
   bool deepRole = false;
   bool eligible = false;
@@ -594,6 +680,11 @@ class Ent {
   const char* stateName() const { return entStateName(state); }
 };
 
+/** How a man plays a pass (Ball::fcClass): a catch at his chest, over his head, low at his knees, over the shoulder on
+ *  the run, a toe tap at the sideline, laid out (a dive), a swat at it (a breakup), a lineman's bat at the line. */
+enum class CatchClass { None, Chest, High, Low, Shoulder, ToeTap, Dive, Swat, Bat };
+const char* catchClassName(CatchClass c);
+
 enum class BallMode { Snap, Held, Air, Loose, Dead };
 const char* ballModeName(BallMode m);
 
@@ -617,37 +708,56 @@ struct Ball {
   BallBody body;
   bool phys = false;
   bool tumble = false;  // a pass knocked off its spiral (tipped, batted, dropped): it turns over in the air
-  // what happens at the ball, rolled ~0.4 s before it gets there (preRollCatch) with the arrival's own odds, so the
-  // presentation can start the capture of it in time - a two-man interception, a breakup, a drop - the way a sports game
-  // picks the interaction before the contact. 0 none (rolled at the ball), 1 catch, 2 drop, 3 breakup, 4 interception.
+  // the first play on the ball as committed at the release (the same as fcFate / fcBy below, in the old codes): 0 none
+  // (nobody plays it), 1 catch, 2 drop, 3 breakup, 4 interception; fateBy the defender on 3 / 4; fateDive a committed
+  // layout (fcClass Dive); fateP / fatePbu the odds it was rolled with (diagnostics)
   int fate = 0;
-  Ent* fateBy = nullptr;  // the defender in a breakup / interception
-  Ent* fatePassed = nullptr;  // a defender first to the ball whose play on it was rolled early and did not come off
-  bool fateRolled = false;
-  bool fateDive = false;  // a catch rolled as one he lays out for (decided with the roll, so the dive can start before the ball is there)
-  // the flight as thrown, flown on beside the one brought onto the rolled man's hands (PlaySim::homeBall): whether he
-  // gets a go at the ball is still what the throw itself gave him (ghostHit: it came within his reach), so bringing
-  // the ball to his hands does not turn passes that sailed past him into catches
-  double fateLeft = -1;  // s of flight left when the outcome was rolled (0.4, or less when it could only be rolled later)
-  bool ghost = false, ghostHit = false;
+  Ent* fateBy = nullptr;
+  bool fateDive = false;
+  double fateP = -1, fatePbu = -1;
+  // (unused since 2026-11-29: the flight is never bent onto a man any more - ghost stays false and ghostPos / ghostVel
+  // are not written. Kept only while the renderer still reads them; the flight is ball.pos / vel.)
+  bool ghost = false;
   V3 ghostPos, ghostVel;
-  double fateP = -1, fateD = -1, fatePbu = -1;  // (diagnostics: the odds the roll was made with)
-  bool fateCont = false;
-  // the pass's outcome forecast at the release (PlaySim::forecastFate), readable from the release frame on, for the
-  // presentation to pick and time the capture of it from the throw:
+  // the plays on the ball, COMMITTED at the release (PlaySim::commitPass, 2026-11-29): who plays it, what comes of it,
+  // where and when - and the sim makes it so: the man is steered to his spot (a plan the commit ran with the sim's own
+  // steering law), the flight is never bent, and the play happens at fcT on the step. Readable from the release frame on:
   //   fcFate  0 none (no pass to a man: a throwaway, a kick), 1 caught, 2 dropped (his hands on it, it comes out - a
   //           contested ball too), 3 broken up / batted (fcBy the defender), 4 intercepted (fcBy), 5 nobody gets to it
   //           (overthrown, underthrown, behind him: it falls incomplete untouched)
   //   fcBy    the man who plays the ball: the target on 1 / 2, the defender on 3 / 4, nullptr on 5
-  //   fcAt    where on the field (x, y; offense frame, yd) he plays it, fcZ the ball's height there (yd over the turf),
-  //   fcT     the sim time (PlaySim::t) it gets there (on 5: where and when it comes down)
-  //   fcCont  a defender at the catch point with him (a contested ball), fcDive a catch he lays out for
-  //   fcRev   revisions since the release: the roll 0.4 s out (fcWhy "roll"), a defender in the lane rolled ("lane"), or
-  //           what happened at the ball ("at the ball: <event>") disagreeing with the forecast. When it changes, re-pick:
-  //           fcFate / fcBy / fcAt / fcZ / fcT are the revised ones. fcFate0 .. fcZ0 keep the release's forecast.
+  //   fcAt    where on the field (x, y; offense frame, yd) the ball is played, fcZ its height there (yd over the turf),
+  //   fcT     the sim time (PlaySim::t, on a step) it is played - the step the catch / drop / breakup / pick event fires
+  //           (on 5: where and when it comes down)
+  //   fcCont  a defender at the catch point with him (a contested ball), fcDive a committed layout (fcClass Dive)
+  //   fcRev   overturns since the release, each explained in fcWhy: "user" (a human's man moved or pressed for the ball
+  //           before fcFreezeT), "off his mark" (the committed man was not on his spot at fcT - knocked down, bumped,
+  //           engaged), "line" (a lineman's bat he was not there for), "tip: ..." (the tipped ball's play re-committed
+  //           at the first contact other than the release had it), "at the ball: <event>" (something the plan did not
+  //           have: should not happen). fcFate .. fcT are the current commitment; fcFate0 .. fcZ0 keep the release's.
   //   fcOut / fcOutBy / fcOutT / fcOutAt  what happened: the first play on the ball (codes as fcFate), by whom, when, where
-  // The forecast and the roll draw the same random numbers (fateU, fateKey: drawn at the release), so they disagree only
-  // where the men's arrival turns out other than forecast.
+  // The odds are the arrival's (the draws fateU / fateKey are made at the release).
+  //   fcFreezeT  the sim time from which nothing can change it: the release when no human's man is in the play, else
+  //           Tune::freezeT s before fcT (until then a human moving his man, or pressing for the ball, re-commits it)
+  //   fcClass  how the ball is played (CatchClass): chest, high, low, over the shoulder, toe tap, dive, swat, bat. Dive is
+  //           a receiver's layout on 1 / 2, and a defender's on 3 / 4 (a diving breakup - he is on the turf a second - or
+  //           a diving pick, down where he lands: the play ends there); fcDive is set only for the receiver's
+  //   fcHand  where the ball meets the hands, against the man at fcT: x forward and y to his left along fcManFace (yd),
+  //           z the height over the turf (yd); fcHandSide -1 his right hand, +1 his left, 0 both
+  //   fcManAt / fcManVel / fcManFace  the man at fcT: his spot on the turf (yd), velocity (yd/s), facing (radians, offense
+  //           frame) - as the sim will have him (the commit ran his plan with the sim's own steering law)
+  //   fc2Class / fc2Hand / fc2HandSide / fc2ManAt / fc2ManVel / fc2ManFace  the same for the tipped ball's play (exact
+  //           from the first contact on, when the tip is committed off the ball as it actually comes off - the release's
+  //           man and play kept when he can still make it)
+  CatchClass fcClass = CatchClass::None, fc2Class = CatchClass::None;
+  V3 fcHand{0, 0, 0}, fc2Hand{0, 0, 0};
+  int fcHandSide = 0, fc2HandSide = 0;
+  V2 fcManAt{0, 0}, fcManVel{0, 0}, fc2ManAt{0, 0}, fc2ManVel{0, 0};
+  double fcManFace = 0, fc2ManFace = 0;
+  double fcFreezeT = -1;
+  bool fcDone = false, fc2Done = false;  // the first / second play has happened
+  int fcCommits = 0;                     // commits of this pass (each re-commit, a new number: re-read the fields - fcRev counts only the ones that changed the play)
+  int fcTipKind = 0;                     // (how the ball comes off the first play: PlaySim::tipVel's kinds)
   int fcFate = 0;
   Ent* fcBy = nullptr;
   V2 fcAt{0, 0};
@@ -906,6 +1016,9 @@ struct UserInput {
   /** Pressed (R1): the user's defender goes for the ball, not the man - the next tackle he makes is a strip attempt (less
    *  likely to bring the carrier down, far more likely to knock the ball out). Consumed by the sim when it is used. */
   bool strip = false;
+  /** Pressed with a pass in the air: the user's man plays the ball (a receiver's catch, a defender's swat / pick) -
+   *  Tune::userPlayBall on his odds, and the pass re-committed if it is before Ball::fcFreezeT. Consumed by the sim. */
+  bool playBall = false;
 };
 
 /** A live kick return (kickoff or punt), in the RECEIVING team's frame: they are the offense and attack +x. */
@@ -1172,16 +1285,47 @@ class PlaySim {
   bool runRead = false;
   double runReadT = 99;
   bool passThrown = false;
+  /** The throw, committed at the start of its wind-up: the target, the planned release (at), and what may still change
+   *  in the wind-up - the type (a user's tap or hold, setUserThrow), a late switch of target (only until
+   *  Tune::switchLast s before the release and within Tune::switchDeg of the line he started on), a pump fake calling it
+   *  off (cancelUserThrow). A hit in its last 0.12 s - the arm coming through, the captures' cock to release - is a hit
+   *  as he throws: the ball comes out off its line and he goes down ("hitthrow"); a hit before that is a sack (or the
+   *  ball stripped). The release is on a sim step: at is when it happens. */
   struct PendingThrow {
     Ent* tgt;
     bool lob;
-    double at;
+    double at;  // the planned release (sim time); in lastThrow, the release itself
     bool away;
     int style = 0;  // UserInput::passStyle (the CPU throws 0 / 1 by its lob call)
     bool shovel = false;  // decided as the throw starts (the windup's clip and the flight agree: a back running past
                           // the quarterback was shovelled to in the clip and thrown to 18 yd downfield in the sim)
+    double t0 = 0;                       // the wind-up's start: the commit (sim time)
+    ThrowKind kind = ThrowKind::Set;
+    Ent* tgt0 = nullptr;                 // the target at the commit
+    bool switched = false;               // the target changed late in the wind-up (tgt is the new one)
+    double switchT = -1;
+    bool user = false;                   // a human's throw (the press started it)
   };
   std::optional<PendingThrow> pendingThrow;
+  /** The commit of the pass that left his hand (from its release on; at = the release). */
+  std::optional<PendingThrow> lastThrow;
+  /** The quarterback's footwork (QbAct): the action under way - or, once it is over, the last one. Events (sim.events,
+   *  each at the step it happens): "dropback" (a the QB, note the QbDrop's name) as the drop starts; "pocket" (a the QB,
+   *  note the QbAct's name) for every new action, a re-planned one too (n moves on); "windup" (a the QB, b the target or
+   *  nobody for a throwaway, note the ThrowKind's name) at the commit; "throwswitch" (b the new target); "hitthrow" (a the
+   *  hitter, b the QB) when the ball comes out as he is hit; then "throw" / "throwaway" at the release as ever. */
+  QbAction qbAct;
+  /** The dropback: its kind, when it started, when his back foot plants (dropDone from then; feet set Tune::setSettle s
+   *  later) and its depth (yd from where he took the snap). None until it starts. */
+  QbDrop qbDrop = QbDrop::None;
+  double qbDropT0 = -1, qbDropPlantT = -1, qbDropDepth = 0;
+  /** A late target switch of the user quarterback's pass in its wind-up: role's man (an eligible receiver on his feet)
+   *  becomes the target if it is not past Tune::switchLast s before the release and he is within Tune::switchDeg of the
+   *  line the throw started on. False otherwise (nothing changes). */
+  bool switchUserThrow(const std::string& role);
+  /** The wind-up (s, the commit to the release) of a throw of kind k by q: the captures' hands-part wind-up for his
+   *  release (throw power + awareness); a human's is Tune::userWind of it, never under the captures' quickest. */
+  double windup(const Ent* q, ThrowKind k, bool human) const;
   bool pressured = false;
   std::string pressWhy;
   double pressT = 0;
@@ -1293,7 +1437,7 @@ class PlaySim {
   /** Which team currently "has" the ball: offense unless a turnover happened. */
   Side possSide() const;
   V2 predictPos(const Ent* e, double T) const;
-  double releaseTime(const Ent* qbEnt) const;
+  /** The CPU quarterback commits to a pass to tgt (the wind-up starts now; PlaySim::pendingThrow). */
   void startThrow(Ent* qbEnt, Ent* tgt, bool lob);
   double throwSpeed(const Ent* qbEnt) const;
   /** Longest pass (yards of air from the QB) the arm can put on a receiver. */
@@ -1389,17 +1533,59 @@ class PlaySim {
   Ent* revEnt_ = nullptr;
   bool reversed_ = false;
   const Formation* form_ = nullptr;
-  std::unordered_map<const Ent*, double> reached_;
-  std::unordered_map<const Ent*, double> lastBallD_;
   std::unordered_map<const Ent*, double> looseTry_;  // when each man last went for the loose ball
   void stepBody(double dt);                          // the rigid ball, keeping pos / vel in step with it
   void startTumble(double spinScale);                // a pass knocked off its spiral
   void startGround();                                // a flight meets the turf: the rigid body takes it from here
-  void preRollCatch();                               // the outcome at the ball, rolled before it gets there (Ball::fate)
-  void homeBall(double dt);                          // the rolled outcome's man and the ball brought to the same place (Tune::homeA)
-  void preRollLane();                                // a defender the pass will go within reach of on its way: his play on it rolled before it gets to him
-  /** The receiver's arrival rolled (preRollCatch's odds), Ta s ahead: forecast (at the release, nothing changed) or the
-   *  roll itself. Draws Ball::fateU, not the play's rng (forceInt's film roll excepted). */
+  // ---- the plays on a pass, committed at the release (Ball::fcFate ..)
+  /** One step of a pass in the air, as updateBall flies it (the commit's path is the flight to the bit). */
+  void stepFlight(V3& p, V3& v, double dt) const;
+  /** The time the men's and the ball's positions are at now: the step's own time once they have moved this step, the
+   *  last step's before. */
+  double baseT() const { return stepMoved_ ? t : t - SIM_DT; }
+  bool stepMoved_ = false;
+  /** A committed man's run to his spot: before goT his own (a receiver his route; a defender the run he was on, held),
+   *  then at his spot at T (the want that gets him there on time, at most flat out). */
+  struct PlanMan {
+    Ent* e = nullptr;
+    bool on = false;
+    V2 spot{0, 0};
+    double T = -1, goT = 0;
+    bool route = false;
+    V2 hold{0, 0};
+    V2 in{1, 0};  // (the way the ball comes in at the play: he turns to it when he is not running)
+  };
+  PlanMan plan1_, plan2_;
+  V2 planWantAt(const PlanMan& pm, const Ent* e, const V2& pos, const V2& vel, double posT, size_t& idx, double pd) const;
+  /** The committed man of the play under way, if e is one. */
+  const PlanMan* planOf(const Ent* e) const;
+  /** Fix a man's play on the flight P / PV (positions and velocities a step apart, P[0] at sim time t0), near step i (the
+   *  arrival's model's contact; on return the step chosen): the first step around it his plan - run with the sim's own
+   *  law - gets him to his spot for, the class, his hand point, manAt / manVel / face there. False: he cannot be got to
+   *  it. kind as Ball::fcFate; dive: the roll's layout; soon: his plan starts now (a tipped ball's man). */
+  bool commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P, const std::vector<V3>& PV, double t0, size_t& i, bool dive, bool soon, CatchClass& cls,
+                 V3& hand, int& side, V2& manAt, V2& manVel, double& face);
+  std::vector<V3> tipPath_, tipPathV_;  // (the tipped ball's fall forecastTip flew, from tipT0_, and the step of its play)
+  double tipT0_ = 0;
+  size_t tipJ_ = 0;
+  /** The whole pass committed from now (at the release, why nullptr; a re-commit names why: Ball::fcRev / fcWhy). */
+  void commitPass(const char* why);
+  /** The tipped ball's play re-committed off the ball as it comes off the first play (kind: tipVel's). */
+  void commitTip(int kind, Ent* tipper);
+  /** How the ball comes off a first play: 2 a drop off the receiver's hands, 3 a breakup in a defender's own play on
+   *  it, 30 a breakup off the receiver's catch, 31 a bat at the line (the draws are the pass's own, laneU). */
+  V3 tipVel(int kind, const Ent* who, const V3& v) const;
+  /** The plays due this step (after the flight's step), and a human's re-commit before the freeze. */
+  void playPlays();
+  void playFirst();
+  void playSecond();
+  /** The catch itself (the first play's or a tipped ball's): in bounds, the carrier, a layout ends on the turf. */
+  void catchBy(Ent* e, bool dive, bool contested);
+  double pressK(const Ent* e) const;  // (Tune::userPlayBall while his human has pressed for the ball)
+  double lastReplanT_ = -9;
+  bool userDrove_ = false;  // (a human's man in the play driven since the last commit)
+  /** The receiver's arrival rolled, Ta s ahead (the commit's odds). Draws Ball::fateU, not the play's rng (forceInt's film
+   *  roll excepted). */
   struct FateRoll {
     int fate = 0;          // 0 nothing to roll (he will not get there), 1..4 as Ball::fate
     Ent* by = nullptr;
@@ -1423,14 +1609,11 @@ class PlaySim {
     std::string type;
   };
   std::vector<FcEvent> fcPend_;
-  FateRoll rollCatch(double Ta, bool forecast);
+  FateRoll rollCatch(double Ta, const Ent* skip = nullptr);  // (skip: a defender who cannot get there - out of it)
   double laneU(const Ent* o, int k) const;
-  /** The pass's outcome forecast at the release (Ball::fcFate ..), and a revision of it (why) with where / when. */
-  void forecastFate();
-  void reviseFate(int fate, Ent* who, const std::string& why, Ent* cont = nullptr);
-  /** Where and when (from now, s) the ball in the air passes nearest man x running at it (forecast geometry). */
+  /** Where and when (from baseT, s) the ball in the air passes nearest man x running at it (the commit's model of the
+   *  arrival, on the ball's own flight while it is over the field); with no man, where it comes down. */
   void fateGeom(const Ent* x, bool chase, V2& at, double& z, double& dt) const;
-  std::unordered_map<const Ent*, double> lanePassed_;  // defenders whose go at this pass was rolled ahead (preRollLane)
   // exact memo for ballLanding(): pure function of ball pos/vel within a play
   mutable bool landingValid_ = false;
   mutable V3 landingPos_;
@@ -1470,8 +1653,38 @@ class PlaySim {
   bool applyUser(Ent* e);
   void thinkIdle(Ent* e);
   void thinkQB(Ent* e, double dt);
+  // ---- the quarterback's actions (QbAct, PlaySim::qbAct)
+  /** A new action from where he is now: to `to` over dur s, arriving at speed v1 (yd/s), shoulders at face. */
+  void startQbAct(Ent* q, QbAct k, const V2& to, double dur, const V2& v1 = V2{0, 0}, double face = 0, bool cont = false);
+  /** The dropback to the play's depth (dropX; a boot to its rollout spot): QbDrop's step count and the pack's timing. */
+  void startDrop(Ent* q, double dropX);
+  /** The pocket between the drop and the throw: the next action once the last is done (or a branch into an escape when a
+   *  free rusher gets on top of him mid-move). readNear: the man he is reading is coming open (the hitch's cue). */
+  void pocketStep(Ent* q, double dropX, bool readNear);
+  /** Bumped off his action's path: the action taken up again from where he is (QbAction::n moves on, a pocket event). */
+  void qbRebase(Ent* q);
+  /** Feet under him for a read throw: set, resetting, or past the plant of the move he is in. */
+  bool qbFeetReady() const;
+  /** The quarterback's path is the action's (move() holds him to it): a planned action, his ball, in the pocket. */
+  bool qbTracked(const Ent* e) const;
+  /** A human quarterback's own stick in the pocket, labelled with the vocabulary (continuous: QbAction::cont). */
+  void labelUserPocket(Ent* q, const V2& stick);
+  /** The commit: the wind-up starts (kind, its time, the step), the event. */
+  void commitThrow(Ent* q, Ent* tgt, bool lob, int style, bool shov, bool away, bool human);
+  /** In the CPU's wind-up: a target gone (down, or a defender now sitting on him) is switched for an open man near the
+   *  same line while the window is open. */
+  void lateSwitch(Ent* q);
+  /** The scramble starts (Tuck from a set pocket, EscapeRun out of a broken one): he is the carrier, running dir. */
+  void startScramble(Ent* q, QbAct k, const V2& dir);
+  V2 escWant_{0, 0};          // the scramble's start: the way he runs until qbAct ends
+  bool hitThrow_ = false;     // (throwBall: the pass leaving as he is hit, the arm already coming through)
+  int hitchN_ = 0;            // hitches this play
+  double setSince_ = 0;       // when he last came to a set
+  QbAct userCand_ = QbAct::None;  // a human's stick label waiting out its hysteresis
+  double userCandT_ = 0;
   double pressureOn(const Ent* qbEnt) const;
-  bool scrambleLane(const Ent* qbEnt) const;
+  /** A way out of the pocket (dir: the clear lane nearest straight upfield). */
+  bool scrambleLane(const Ent* qbEnt, V2* dir = nullptr) const;
   double rushETA(const Ent* qbEnt) const;
   double laneBlock(const V2& a, const V2& b, const V2& d) const;
   double solveT(double D, double v0, double touch) const;
@@ -1594,7 +1807,6 @@ class PlaySim {
   void updateEngagements(double dt);
   void collide();
   void updateBall(double dt);
-  void resolveAir();
   void intercept(Ent* e);
   void checkTackles();
   bool clearPath(const Ent* d, const Ent* c) const;

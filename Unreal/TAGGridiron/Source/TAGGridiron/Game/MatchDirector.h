@@ -457,9 +457,8 @@ private:
 	/** The defender who went up for the ball in the air this play (his swat started a beat before it arrived). */
 	unsigned long long SwatSerial = 0;
 	const tag::Ent* SwatBy = nullptr;
-	/** The pass: the throw timed from the windup this play; where the ball left the passer's hand (drawn from there: the
-	 *  pass plan's flight, Game/PassPlan.h). */
-	unsigned long long ThrowTimedSerial = 0, ReleaseSerial = 0;
+	/** The pass: where the ball left the passer's hand this play (drawn from there: the pass plan's flight, Game/PassPlan.h). */
+	unsigned long long ReleaseSerial = 0;
 	FVector ReleaseHandW = FVector::ZeroVector;
 	const tag::Ent* PrimedCatcher = nullptr;
 	/** The ball against the hands that play it (SyncPlay), where the pass plan (Game/PassPlan.h) does not have it - a
@@ -567,7 +566,9 @@ private:
 	bool bPadPlayTest = false;
 	// (SnapSerial: the play the snap press was for - a new play set up, a press of its own; FlagStage / FlagT: the check
 	// that a pre-snap flag drawn by that press still leaves the next snap to be made)
-	struct FPadPlay { int32 Step = 0, Pass = 0, Fail = 0, CamWas = 0, FlagStage = 0; float Clock = 0.f, HoldT = 0.f, Wait = 0.f, ReleaseCross = 0.f, FlagT = 0.f; bool bSnapSent = false; unsigned long long SnapSerial = 0; } PadPlay;
+	struct FPadPlay { int32 Step = 0, Pass = 0, Fail = 0, CamWas = 0, FlagStage = 0; float Clock = 0.f, HoldT = 0.f, Wait = 0.f, ReleaseCross = 0.f, FlagT = 0.f; bool bSnapSent = false; unsigned long long SnapSerial = 0;
+		// TRIANGLE for the ball in the air, [0] the user's receiver, [1] his defender (9: settled)
+		int32 BallStage[2] = {0, 0}, BallTries[2] = {0, 0}, BallSkips[2] = {0, 0}, BallPlans0 = 0, BallCommits0 = 0; float BallT = 0.f; unsigned long long BallSerial = 0; const tag::Ent* BallWho = nullptr; } PadPlay;
 	void TickPadPlayTest(float Dt);
 	void PadKey(const FKey& Key, bool bDown); // the next snap's men are put on their spots (the teams changed ends during the break)
 	void BeginBreak(const FString& Title, const FString& Sub, float Secs);
@@ -1115,15 +1116,6 @@ private:
 	int32 CsContacts = 0, CsSounds = 0, CsTackle = 0, CsFar = 0, CsAfterHit = 0, CsCap = 0, CsLate = 0;
 	int32 CsAllContacts = 0, CsAllSounds = 0, CsAllLate = 0, CsMostInWindow = 0; // (since the start: the self-check's)
 	uint64 ContactsHeardSerial = 0; // the last contact the sound has taken (FTagContact::Serial): each one once
-	/** The windup's throw clip (SyncPlay): its key, whether it came from the standing choice (the pass type picks it there)
-	 *  and the pass type it was picked for; a pass settled in the windup (a tap's lob) switches it (AAthlete::RetimeThrow). */
-	int32 ThrowTimedKey = -1;
-	uint64 QbStyleOpenFrame = 0; // (the frame FeelThrow last saw the player's pass type still open in its windup)
-	bool bThrowTimedStand = false, bThrowTimedTouch = false;
-	int32 ThrowRetimes = 0;
-	unsigned long long ThrowRetimeSerial = 0;
-	double ThrowRetimeAt = -1.0;  // platform s of the last switch
-	int32 ThrowRetimeXfjN = 0;    // the quarterback's clip-switch measures before it (AAthlete::ClipXfjN)
 	/** -TagLatencyLog (Game/TagLatency.h): the gameplay presses PC read this frame. */
 	void FeelNotePresses(const FTagReader& PC);
 	/** -TagFeelTest (Game/MatchFeelTest.cpp): a user game that presses the throws, the switches and the stick, checks

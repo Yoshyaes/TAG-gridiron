@@ -11,6 +11,7 @@
 //     hit-stop and the camera's shake (-TagNoHitStop, -TagOldShake);
 //   - the latency log's presses (Game/TagLatency.h).
 #include "Game/MatchDirector.h"
+#include "Render/Athlete.h"
 #include "Game/TagRumble.h"
 #include "Game/TagLatency.h"
 #include "Audio/TagAudio.h"
@@ -500,14 +501,17 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 			LastThrow.Style = F.WindStyle;
 			LastThrow.ReleaseMs = (Now - F.WindT0) * 1000.0;
 			LastThrow.bBallLob = P.ball.lob;
-			LastThrow.bClipStand = ThrowTimedSerial == P.serial && bThrowTimedStand;
-			LastThrow.bClipTouch = bThrowTimedTouch;
-			LastThrow.ClipKey = ThrowTimedKey;
-			LastThrow.bClipSwitched = ThrowRetimeSerial == P.serial;
+			// (and as drawn: the throw capture's own release frame against the ball's - Render/AthleteQB.cpp starts it so they
+			// meet; + its release still to come)
+			const TObjectPtr<AAthlete>* QA = Q->p ? Athletes.Find(Q->p->id) : nullptr;
+			const float KeyIn = QA && *QA ? (*QA)->OneShotKeyIn() : NAN;
+			LastThrow.Clip = QA && *QA ? GetNameSafe((*QA)->ShownClip()) : FString();
+			LastThrow.DrawnOff = FMath::IsNaN(KeyIn) ? 0.f : KeyIn;
+			LastThrow.DrawnMs = LastThrow.ReleaseMs + LastThrow.DrawnOff * 1000.0;
 			++LastThrow.Count;
-			UE_LOG(LogTemp, Display, TEXT("TAG throw: %s to receiver %d, the windup %d sim steps (%.0f ms) after the press, the ball away %.0f ms after it (%s in the air)"),
+			UE_LOG(LogTemp, Display, TEXT("TAG throw: %s to receiver %d, the windup %d sim steps (%.0f ms) after the press, the ball away %.0f ms after it (%s in the air); drawn: %s, its release %.0f ms after the press (%s)"),
 				FeelPassName(F.WindStyle), F.WindIdx + 1, F.WindUpSteps, F.WindUpAt >= 0.0 ? (F.WindUpAt - F.WindT0) * 1000.0 : -1.0, LastThrow.ReleaseMs,
-				P.ball.lob ? TEXT("lobbed") : TEXT("driven"));
+				P.ball.lob ? TEXT("lobbed") : TEXT("driven"), *LastThrow.Clip, LastThrow.DrawnMs, FMath::IsNaN(KeyIn) ? TEXT("no throw capture on him") : TEXT("its own release frame"));
 			F.WindIdx = -1;
 			return;
 		}
@@ -532,13 +536,24 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 			{
 				P.cancelUserThrow();
 				P.input.pumpFake = true;
-				ThrowTimedSerial = 0; // (the windup's clip was the pump's: the real throw after it starts its own, SyncPlay)
 				LastThrow.Serial = P.serial;
 				LastThrow.bPump = true;
 				++LastThrow.Pumps;
 				UE_LOG(LogTemp, Display, TEXT("TAG throw: pump fake (receiver %d tapped twice, %.0f ms apart), the ball stays"), F.WindIdx + 1, (Now - F.WindT0) * 1000.0);
 				F.WindIdx = -1;
 				return;
+			}
+			// another receiver's button in the wind-up: the throw goes to him instead, if the sim lets it (PlaySim::switchUserThrow:
+			// not in its last 0.25 s, within 30 deg of the line it started on; the quarterback's aim turns to him)
+			for (int32 i = 0; i < 5; ++i)
+			{
+				if (i == F.WindIdx || !PC->WasInputKeyJustPressed(FeelPad(i))) continue;
+				for (const auto& KV : Labels)
+					if (KV.second == FString::FromInt(i + 1))
+					{
+						const bool bSw = P.switchUserThrow(KV.first->role);
+						UE_LOG(LogTemp, Display, TEXT("TAG throw: receiver %d pressed in the wind-up: %s"), i + 1, bSw ? TEXT("switched to him") : TEXT("too late or too far off the line"));
+					}
 			}
 			// the pass: L1 / L2 held in the windup high / low, the button let go inside 0.15 s the lob / touch, else (held to
 			// the release, or let go later) the bullet
@@ -550,7 +565,6 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 			// (the ball does not leave while the press can still turn out a tap: a quick release, 0.13 s, waits out the 0.15;
 			// the sim leaves a shovel's timing alone)
 			P.setUserThrow(Style, Style == 1, !F.bWindReleased && HeldFor < kFeelTapSecs ? P.t + (kFeelTapSecs - HeldFor) : -1.0);
-			if (!F.bWindReleased && HeldFor < kFeelTapSecs && ModStyle < 0) QbStyleOpenFrame = GFrameCounter; // (SyncPlay's windup throw)
 		}
 		else if (F.WindUpAt >= 0.0 || (P.input.throwTo.empty() && Now - F.WindT0 > 0.25))
 		{
@@ -578,7 +592,6 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 	F.WindStep0 = FeelSteps;
 	F.WindUpSteps = -1;
 	F.WindStyle = P.input.passStyle;
-	if (ModStyle < 0) QbStyleOpenFrame = GFrameCounter; // (the type still open: SyncPlay starts the windup as the set throw)
 	LastThrow.Serial = P.serial;
 	LastThrow.Style = -1;
 	LastThrow.bPump = false;

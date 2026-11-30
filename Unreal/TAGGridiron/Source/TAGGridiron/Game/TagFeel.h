@@ -167,8 +167,10 @@ struct FTagThrowNote
 	double WindupMs = -1.0, ReleaseMs = -1.0;
 	bool bBallLob = false;
 	int32 Count = 0, Pumps = 0;
-	// the windup's throw clip as the ball left (SyncPlay): picked by the pass type (standing, clear of the rush), the type it
-	// was picked for, its key, and whether it was switched in the windup (AAthlete::RetimeThrow)
-	bool bClipStand = false, bClipTouch = false, bClipSwitched = false;
-	int32 ClipKey = -1;
+	// the throw as drawn (Render/AthleteQB.cpp: one capture from the commit, its own release on the sim's): the capture on
+	// his body at the release, the press to its release frame as drawn (ms), and how far that frame was off the ball (s, +
+	// still to come)
+	FString Clip;
+	double DrawnMs = -1.0;
+	float DrawnOff = 0.f;
 };

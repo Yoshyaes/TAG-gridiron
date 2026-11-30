@@ -1,4 +1,4 @@
-// The pass's play on the ball, planned at the release (Game/PassPlan.h).
+// The pass's plays on the ball, as the sim commits them at the release (Game/PassPlan.h).
 #include "Game/PassPlan.h"
 
 #include "Game/MatchDirector.h"
@@ -16,17 +16,13 @@ using namespace TagCoords;
 namespace
 {
 	// ---- the plan's bounds
-	constexpr double kFreeze = 0.35;     // s before the contact: nothing is re-planned or re-solved after it
 	constexpr double kMinRun = 0.15;     // s of run-in the shortest (reactive) start needs
 	constexpr double kRunCpu = 0.9;      // s of run-in at most (a CPU man)
-	constexpr double kRunUser = 0.5;     // ... a man the user drives (his stick has him until then)
-	constexpr float kWarpCap = 45.f;     // cm the body is eased onto its capture's path before the contact, at most
-	constexpr float kEndCap = 70.f;      // cm the hands' point may be off the sim's ball (else no plan)
-	constexpr float kShiftTol = 12.f;    // cm the sim's man moves off the plan before it is re-solved
-	constexpr float kShiftMax = 60.f;    // cm off it in one re-solve and the plan is let go instead
-	constexpr float kBallAccMax = 6000.f; // cm/s^2 the drawn ball is steered off the sim's flight, at most (short throws need it)
+	constexpr double kRunUser = 0.5;     // ... a man a human drives (his stick has him until then)
+	// cm the body is eased onto its capture's path before the contact, at most (past it the capture is moved to the body,
+	// its hands off the ball by the rest: at 45 cm that was 7 starts in 10 and the ball came through the body on short passes)
+	constexpr float kWarpCap = 75.f;
 	constexpr double kHoldBlend = 0.3;   // s from the hands' middle to the carrying socket once the sim has the catch
-	constexpr double kRamp = 0.5;        // s before the contact the drawn ball starts onto the hands (on the sim's flight before)
 
 	FVector Flat(const FVector& V) { return FVector(V.X, V.Y, 0.0); }
 	float YawOf(const FVector& V) { return static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(V.Y, V.X))); }
@@ -159,111 +155,53 @@ namespace
 		return SceneXf(RPos - Rot(Y, Flat(GR.Root(I.T))), Y);
 	}
 
+
+	/** Which hand a capture meets its ball with at C: 0 both (together), +1 his left, -1 his right (the one further out). */
+	int32 HandSideOf(const FClipGeo& G, double C)
+	{
+		const FVector L = G.Point(BoneOf(G.Seq, TEXT("hand_l")), C), R = G.Point(BoneOf(G.Seq, TEXT("hand_r")), C);
+		if (FVector::Dist(L, R) < 35.0) return 0;
+		const FVector Rt = G.Root(C);
+		return FVector::DistSquared2D(L, Rt) > FVector::DistSquared2D(R, Rt) ? 1 : -1;
+	}
+
 	// ---- the sim, read only
 	FVector WPos(int Dir, const tag::V2& P, double Z = 0.0) { return ToWorld(P.x, P.y, Dir, Z); }
 	FVector WVel(int Dir, double X, double Y, double Z = 0.0) { return (Dir > 0 ? FVector(X, -Y, Z) : FVector(-X, Y, Z)) * YD; }
-	/** Where a man will be in s seconds running at a spot: his run carried on, blended (k) with running straight at it (the
-	 *  sim's own model of the arrival, PlaySim's fateRunTo). A man the user drives: his run held. */
-	tag::V2 ManAt(const tag::PlaySim& Sim, const tag::Ent* E, double S)
-	{
-		const tag::V2 Lin{E->pos.x + E->vel.x * S, E->pos.y + E->vel.y * S};
-		if (E->userControlled) return Lin;
-		const tag::V2 Spot = Sim.ballLanding();
-		const double K = E == Sim.ball.target ? 0.9 : 0.6;
-		const double D0 = tag::dist(E->pos, Spot);
-		const double Run = FMath::Min(D0, E->vmax * S);
-		const tag::V2 Chase = D0 > 1e-6 ? tag::add(E->pos, tag::scale(tag::sub(Spot, E->pos), Run / D0)) : E->pos;
-		return tag::V2{Lin.x * (1 - K) + Chase.x * K, Lin.y * (1 - K) + Chase.y * K};
-	}
-	/** His next seconds as the sim will move him (world cm, every 1/60 s from now): the man the ball is thrown to by the
-	 *  sim's own tracking (PlaySim::thinkRoute - on his route until he reads the ball, then at its landing, slowing as he
-	 *  gets there), everyone else on his want held; each step by the sim's own steering law (PlaySim::steerVel). */
-	struct FPath
-	{
-		TArray<FVector> P, V;
-		FVector At(double S) const { const int32 i = FMath::Clamp(FMath::RoundToInt(S * 60.0), 0, P.Num() - 1); return P.Num() ? P[i] : FVector::ZeroVector; }
-		FVector VelAt(double S) const { const int32 i = FMath::Clamp(FMath::RoundToInt(S * 60.0), 0, V.Num() - 1); return V.Num() ? V[i] : FVector::ZeroVector; }
-	};
-	FPath PredictPath(const tag::PlaySim& Sim, int Dir, const tag::Ent* E, double Until)
-	{
-		FPath Out;
-		const tag::Ball& B = Sim.ball;
-		tag::V2 P = E->pos, V = E->vel;
-		const bool bTarget = E == B.target && B.targetSpot && !E->userControlled;
-		const double AirYd = B.targetSpot ? B.targetSpot->x - Sim.los : 0.0;
-		const double TrackT = bTarget ? 0.22 + (AirYd > 18 ? 0.25 : 0.0) + (99 - E->r().catching) * 0.004 : 1e9;
-		const tag::V2 Land = Sim.ballLanding();
-		const tag::V2 Spot{FMath::Min(Land.x, tag::END_LINE - 0.35), FMath::Clamp(Land.y, 0.35, tag::FIELD_W - 0.35)};
-		const int32 N = FMath::Clamp(FMath::CeilToInt(Until * 60.0), 1, 240);
-		const double H = 1.0 / 60.0;
-		for (int32 i = 0; i <= N; ++i)
-		{
-			Out.P.Add(ToWorld(P.x, P.y, Dir));
-			Out.V.Add(WVel(Dir, V.x, V.y));
-			tag::V2 Want = E->want;
-			if (B.t + i * H >= TrackT)
-			{
-				const double Dd = tag::dist(Spot, P);
-				Want = Dd > 1e-6 ? tag::scale(tag::norm(tag::sub(Spot, P)), FMath::Min(E->vmax, Dd * 5 + 1)) : tag::V2{0, 0};
-			}
-			V = Sim.steerVel(E, V, Want, H);
-			P = tag::add(P, tag::scale(V, H));
-		}
-		return Out;
-	}
-	/** When the sim's ball as it flies now gives him his go at it (PlaySim::resolveAir: inside his reach and 0.35 yd of his
-	 *  feet, or no longer closing), seconds from now; < 0 none in sight. */
-	double GoIn(const tag::Ball& B, const tag::Ent* E)
-	{
-		if (B.mode != tag::BallMode::Air || !E || !E->p) return -1.0;
-		const double H = E->p->heightIn / 36.0, Reach = H * 0.5 + 0.55;
-		tag::V3 P = B.pos, V = B.vel;
-		tag::V2 M = E->pos;
-		double Last = 1e9;
-		bool bHave = false;
-		for (int32 i = 0; i <= 90; ++i)
-		{
-			const double S = i / 60.0;
-			const double Dd = FMath::Sqrt(FMath::Square(P.x - M.x) + FMath::Square(P.y - M.y));
-			const bool bZ = P.z < H + 0.9 && P.z > 0.2;
-			if (bZ && Dd < Reach)
-			{
-				if (bHave && (Dd <= 0.35 || Dd >= Last - 0.005)) return S;
-				bHave = true;
-				Last = Dd;
-			}
-			else bHave = false;
-			P.x += V.x / 60.0; P.y += V.y / 60.0; P.z += V.z / 60.0;
-			V.z -= tag::G / 60.0;
-			M.x += E->vel.x / 60.0; M.y += E->vel.y / 60.0;
-			if (P.z < 0.0) break;
-		}
-		return -1.0;
-	}
 
 	TMap<const AMatchDirector*, TUniquePtr<FPassPlan>> GPlans;
 }
 
-struct FPassPlan::FMan
+/** A play on the ball as the sim has committed it (one of Ball::fc* / fc2*). */
+struct FPassPlan::FWant
 {
 	const tag::Ent* E = nullptr;
+	int32 Play = 1;          // 1 the first play on the ball, 2 the tipped ball's
+	int32 Kind = 0;          // 1 catch, 2 drop, 3 breakup / bat, 4 interception
+	tag::CatchClass Class = tag::CatchClass::None;
+	double T = -1.0;         // the step it happens on
+	FVector HandW = FVector::ZeroVector, ManW = FVector::ZeroVector, ManVelW = FVector::ZeroVector;
+	float FaceW = 0.f;
+	int32 Side = 0;          // -1 his right hand, +1 his left, 0 both
+	int32 Commit = 0;        // Ball::fcCommits it was read at
+	bool bTip = false;
+};
+
+struct FPassPlan::FMan
+{
+	FWant W;
 	TWeakObjectPtr<AAthlete> A;
 	int32 Num = -1;
-	int32 Kind = 0;             // 1 catch, 2 drop, 4 interception, 6 the receiver's part of a two-man interception
+	int32 Kind = 0;             // the want's, or 6 the receiver's part of a two-man interception
 	TWeakObjectPtr<UAnimSequence> Seq;
 	FString Name;
 	double ClipS = 0.0, ClipK = 0.0, WallS = 0.0, WallK = 0.0;
 	FVector Anchor = FVector::ZeroVector;
 	float Yaw = 0.f;
-	FVector HandW = FVector::ZeroVector;   // where the capture's hands are at its contact (world)
-	FVector ManPlanW = FVector::ZeroVector; // the sim's man at the contact as the plan had him (the re-solve's reference)
-	FVector BallPt = FVector::ZeroVector;   // the sim's ball where it is played, as forecast (moved with him by the re-solves)
-	bool bRepicked = false;                 // chosen again at its start from where his body is
+	FVector HandW = FVector::ZeroVector;
 	FTransform Crel = FTransform::Identity, CrelFull = FTransform::Identity;
-	bool bOwnsBall = true, bStarted = false, bHandedBack = false, bDone = false, bReleased = false;
+	bool bOwnsBall = true, bStarted = false, bHandedBack = false, bDone = false, bReleased = false, bRepicked = false, bUser = false;
 	float GapMin = 1e9f;
-	int32 Shifts = 0;
-	float ShiftCm = 0.f;
 };
 
 FPassPlan::FPassPlan() = default;
@@ -276,30 +214,31 @@ FPassPlan& FPassPlan::Of(const AMatchDirector* D)
 	return *P;
 }
 
+AAthlete* FPassPlan::AthOf(AMatchDirector& D, const tag::Ent* E)
+{
+	return E && D.Game ? D.AthleteFor(E->p, E->side == tag::Side::Off ? D.Game->poss : tag::other(D.Game->poss)) : nullptr;
+}
+
 void FPassPlan::Reset()
 {
 	Men.Reset();
-	Rev = -1;
-	AttemptRev = -2;
-	PendingWho = nullptr;
-	bFlight = bToHands = bAttached = bRebase = false;
-	C = Cv = FVector::ZeroVector;
-	T1 = LastT = -1.0;
-	TargetMan = AttachMan = -1;
-	GPrevT = -1.0;
-	GMode = -1;
-	AttachT = HeldT = -1.0;
-	MaxGapCm = MaxGapAllCm = 0.f;
-	TRel = -1.0;
-	bFlightLogged = false;
+	Pending.Reset();
+	TriedCommit = -1;
+	bRelease = false;
+	RelT0 = RelT1 = -1.0;
+	HeldMan = -1;
+	HeldT = -1.0;
+	FlightW = FVector(1e9);
+	FlightMax = FlightMaxAll = 0.f;
+	bHeldDone = false;
 }
 
 bool FPassPlan::Owns(const tag::Ent* E) const
 {
 	if (!E) return false;
-	if (E == PendingWho) return true; // (his plan is made when its run-in comes: nothing else is started on him meanwhile)
+	if (Pending.Contains(E)) return true; // (his plan is made when its run-in comes: nothing else is started on him meanwhile)
 	for (const FMan& M : Men)
-		if (M.E == E && !M.bReleased && !(M.bDone && !M.bHandedBack)) return true;
+		if (M.W.E == E && !M.bReleased && !(M.bDone && !M.bHandedBack)) return true;
 	return false;
 }
 
@@ -310,136 +249,128 @@ bool FPassPlan::PairedInt() const
 	return false;
 }
 
-FVector FPassPlan::SimG(const AMatchDirector& D) const
+void FPassPlan::Wants(const AMatchDirector& D, TArray<FWant>& Out) const
 {
+	// the commitments as the sim has them now: the first play on the ball (fc*) until it has happened, then the tipped
+	// ball's (fc2*). A pass nobody plays (fcFate 5), a throwaway and a kick have none.
 	const tag::Ball& B = D.Sim->ball;
-	const bool bAsThrown = B.mode == tag::BallMode::Air && B.ghost && !B.tumble;
-	const tag::V3& P = bAsThrown ? B.ghostPos : B.pos;
-	return ToWorld(P.x, P.y, D.Dir, P.z);
-}
-
-void FPassPlan::TrackG(const AMatchDirector& D)
-{
-	// the sim's flight as thrown (its ghost once the outcome steers the real ball onto a man); a tipped, batted or dropped
-	// ball its own; once a man has it, carried on from the last of it. A change of source moves the offset, not the ball.
-	const tag::Ball& B = D.Sim->ball;
-	const double Now = D.Sim->t;
-	const int32 Mode = B.mode == tag::BallMode::Held ? 2 : (B.mode == tag::BallMode::Air && !B.tumble) ? 0 : 1;
-	if (Mode == 2 && GPrevT >= 0.0) return;
-	const bool bAsThrown = B.mode == tag::BallMode::Air && B.ghost && !B.tumble;
-	const FVector G = SimG(D);
-	const FVector V = bAsThrown ? WVel(D.Dir, B.ghostVel.x, B.ghostVel.y, B.ghostVel.z) : WVel(D.Dir, B.vel.x, B.vel.y, B.vel.z);
-	if (GMode >= 0 && Mode != GMode && GPrevT >= 0.0) C += GAt(Now) - G;
-	if (GPrevT >= 0.0 && Now > GPrevT + 1e-6 && Mode == GMode)
-		GAcc = FMath::Lerp(GAcc, (V - GVel) / (Now - GPrevT), 0.5f);
-	else if (GPrevT < 0.0) GAcc = FVector(0.0, 0.0, -tag::G * YD);
-	GMode = Mode;
-	GPrev = G;
-	GVel = V;
-	GPrevT = Now;
-}
-
-FVector FPassPlan::GAt(double T) const
-{
-	const double S = T - GPrevT;
-	return GPrev + GVel * S + GAcc * (0.5 * S * S);
-}
-
-void FPassPlan::LogFlight(const TCHAR* Why)
-{
-	if (bFlightLogged) return;
-	bFlightLogged = true;
-	UE_LOG(LogTemp, Display, TEXT("TAG plan flight: drawn vs sim ball in the air, largest %.0f cm after the release blend, %.0f cm with it (%s)"), MaxGapCm, MaxGapAllCm, Why);
+	auto Add = [&](int32 Play, int32 Fate, const tag::Ent* By, tag::CatchClass Cls, double T, const tag::V3& Hand, int32 Side, const tag::V2& ManAt, const tag::V2& ManVel, double Face)
+	{
+		if (!By || T <= 0.0 || Fate < 1 || Fate > 4) return;
+		FWant W;
+		W.E = By;
+		W.Play = Play;
+		W.Kind = Fate;
+		W.Class = Cls;
+		W.T = T;
+		W.Side = Side;
+		W.Commit = B.fcCommits;
+		W.bTip = Play == 2;
+		// the hand point: x forward along his facing, y to his left (the offense frame is right-handed: left is +90 deg)
+		const double Ox = Hand.x * FMath::Cos(Face) - Hand.y * FMath::Sin(Face), Oy = Hand.x * FMath::Sin(Face) + Hand.y * FMath::Cos(Face);
+		W.HandW = ToWorld(ManAt.x + Ox, ManAt.y + Oy, D.Dir, Hand.z);
+		W.ManW = WPos(D.Dir, ManAt);
+		W.ManVelW = WVel(D.Dir, ManVel.x, ManVel.y);
+		W.FaceW = FaceToYaw(Face, D.Dir);
+		Out.Add(W);
+	};
+	if (B.mode != tag::BallMode::Air || B.away || D.Sim->cfg.kick) return;
+	if (!B.fcDone) Add(1, B.fcFate, B.fcBy, B.fcClass, B.fcT, B.fcHand, B.fcHandSide, B.fcManAt, B.fcManVel, B.fcManFace);
+	else if (!B.fc2Done && (B.fc2Fate == 1 || B.fc2Fate == 3 || B.fc2Fate == 4))
+		Add(2, B.fc2Fate, B.fc2By, B.fc2Class, B.fc2T, B.fc2Hand, B.fc2HandSide, B.fc2ManAt, B.fc2ManVel, B.fc2ManFace);
 }
 
 // ------------------------------------------------------------------ the plan
-void FPassPlan::Plan(AMatchDirector& D, const tag::Ent* Who, int32 Kind, double Tc, FVector BallPt, bool bTip)
+bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 {
 	const tag::PlaySim& S = *D.Sim;
 	const tag::Ball& B = S.ball;
+	const tag::Ent* Who = W.E;
 	AAthlete* A = AthOf(D, Who);
 	const int32 Num = Who && Who->p ? Who->p->number : -1;
-	if (!A || A->IsDown() || A->IsHidden()) return;
-	const double Now = S.t, TIn = Tc - Now;
-	if (TIn < kMinRun) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: %.2f s to the ball, no run-in left"), Num, TIn); return; }
+	if (!A || A->IsDown() || A->IsHidden()) return false;
+	const double Now = S.t, TIn = W.T - Now;
+	const TCHAR* ClassName = UTF8_TO_TCHAR(tag::catchClassName(W.Class));
+	if (TIn < kMinRun) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: %.2f s to the ball, no run-in left"), Num, TIn); return false; }
 	const bool bUser = Who->userControlled;
 	const double RunMax = FMath::Min(bUser ? kRunUser : kRunCpu, TIn);
-	// him at the contact (the sim's model of his run at the ball), how he moves and faces
-	// (as the sim will move him: PredictPath)
-	const FPath Path = PredictPath(S, D.Dir, Who, TIn + 0.05);
-	const FVector ManW = Path.At(TIn);
-	const FVector ManV = Flat(Path.VelAt(TIn));
-	const float Sp = static_cast<float>(ManV.Size());
-	const float FaceNow = FaceToYaw(Who->face, D.Dir);
-	const float Head = Sp > 140.f ? YawOf(ManV) : FaceNow;
-	const FVector Fwd = Rot(FaceNow, FVector::ForwardVector); // (the way he faces: a receiver tracking the ball may not face his run)
-	const float Fw = Sp > 1.f ? static_cast<float>(FVector::DotProduct(ManV / Sp, Fwd)) : 1.f;
+	const float Sp = static_cast<float>(W.ManVelW.Size2D());
+	const FVector Fwd = Rot(W.FaceW, FVector::ForwardVector);
+	const float Fw = Sp > 1.f ? static_cast<float>(FVector::DotProduct(W.ManVelW.GetSafeNormal2D(), Fwd)) : 1.f;
 	const int32 Gait = Sp < 150.f ? 2 : Fw < -0.4f ? 3 : Fw < 0.5f ? 1 : 0;
-	// the ball there: how it comes in (its flight now, gravity on), its height
+	// where the ball comes from at his hands: the flight now, gravity on, against the way he faces
 	const FVector BallV = WVel(D.Dir, B.vel.x, B.vel.y, B.vel.z - tag::G * TIn);
 	const FVector From = -Flat(BallV).GetSafeNormal();
 	const float Ang = From.IsNearlyZero() ? 0.f : FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(static_cast<float>(FVector::DotProduct(From, Fwd)), -1.f, 1.f)));
-	// (and where the sim will actually bring it: onto him - PlaySim::homeBall steers it to within 0.45 yd of his feet, between
-	// 0.35 yd up and a fifth of a yard over his head - not the as-thrown flight's point the forecast names)
-	BallPt = [&]
-	{
-		FVector Off = Flat(BallPt - WPos(D.Dir, ManAt(S, Who, TIn)));
-		const FVector Man = Flat(Path.At(TIn));
-		const double H = Who->p ? Who->p->heightIn / 36.0 : 2.0;
-		return Man + Off.GetClampedToMaxSize(0.45 * YD) + FVector(0.0, 0.0, FMath::Clamp(BallPt.Z, 0.35 * YD, (H + 0.2) * YD));
-	}();
-	const float BallZ = static_cast<float>(BallPt.Z);
+	const float BallZ = static_cast<float>(W.HandW.Z);
 	const float WantH = BallZ < 45.f ? 0.f : BallZ < 85.f ? 1.f : BallZ < 115.f ? 2.f : BallZ < 150.f ? 3.f : BallZ < 195.f ? 4.f : 5.f;
-	// where his body is (and will be at a later start: where the sim will have him, as far off it as he is now)
 	const FVector Body = A->GetActorLocation();
 	const FVector VisOff = Flat(Body - WPos(D.Dir, Who->pos));
 	const float BodyYawNow = static_cast<float>(A->GetActorRotation().Yaw);
 	const FTransform Crel = CrelOf(A, false), CrelFull = CrelOf(A, true);
-	// after it: the sim takes momentum off the catcher (x0.45) and he runs on; what the capture's root does over the 0.4 s
-	// after its contact is scored against about that
-	const FVector WantExit = ManV * (Kind == 4 ? 0.5f : 0.6f);
-	const bool bNearSide = Who->pos.y < 1.5 || Who->pos.y > tag::FIELD_W - 1.5;
+	// after it: what the capture's root does over the 0.4 s past its contact against the sim's man going on as he was
+	// (a catch takes some of his speed: 0.6 of it; a swat, a bat none)
+	const FVector WantExit = W.ManVelW * (W.Kind == 3 ? 1.f : W.Class == tag::CatchClass::Dive ? 0.3f : 0.6f);
 	const FAthleteAssets& AA = FAthleteAssets::Get();
-	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1; };
+	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f; int32 Side = 0; };
 	TArray<FC> Cands;
 	TSet<const UAnimationAsset*> Seen;
-	auto Add = [&](const FAthleteAssets::FPackClip& Cp, float Extra)
+	auto Add = [&](const FAthleteAssets::FPackClip& Cp, float Extra, bool bName)
 	{
 		const UAnimSequence* Seq = Cast<UAnimSequence>(Cp.Anim.Get());
 		if (!Seq || Cp.Contact < 0.f || Seen.Contains(Seq)) return;
 		Seen.Add(Seq);
 		const double K = Cp.Contact;
-		if (K <= 0.0 || K > Seq->GetPlayLength() - 0.3) return;
-		const float Nc = Kind == 4 ? 0.5f : NameCost(Cp.Name, Gait, Ang, WantH);
-		Cands.Add({Seq, K, nullptr, Cp.Name, Nc + Extra});
+		if (K <= 0.0 || K > Seq->GetPlayLength() - 0.25) return;
+		Cands.Add({Seq, K, nullptr, Cp.Name, (bName ? NameCost(Cp.Name, Gait, Ang, WantH) : 0.5f) + Extra});
 	};
-	if (Kind == 1)
+	auto AddList = [&](const TArray<FAthleteAssets::FPackClip>& L, float Extra, bool bName, bool bDownOk)
 	{
-		// (two hands where they are: no one-handers or fingertips unless the user asks for the hard catch, nothing that lays
-		// him out on a catch he runs on from)
-		for (const TArray<FAthleteAssets::FPackClip>* L : {&AA.PackCatchStride, &AA.PackCatchHigh, &AA.PackCatchLow, &AA.PackCatchOverShoulder, &AA.PackCatchStand, &AA.PackCatchComeback, &AA.PackCatchSideline, &AA.PackCatchSpectacular})
-			for (const FAthleteAssets::FPackClip& Cp : *L)
-			{
-				const bool bSpec = L == &AA.PackCatchSpectacular || FAthleteAssets::NameHas(Cp.Name, {TEXT("OneHand"), TEXT("One_Hand"), TEXT("one_hand"), TEXT("ingertip")});
-				if (bSpec && !(D.bAggroCatch && Who->side == tag::Side::Off)) continue;
-				if (GoesDown(Cp.Name)) continue;
-				// (nor the pack's layered user catches: an upper body made to lie over other legs, its root held still)
-				if (Cp.Name.Contains(TEXT("Layered"))) continue;
-				const bool bSide = L == &AA.PackCatchSideline;
-				if (bSide && !bNearSide) continue;
-				Add(Cp, (bSpec ? 0.3f : 0.f) + (bNearSide && !bSide ? 0.6f : 0.f));
-			}
+		for (const FAthleteAssets::FPackClip& Cp : L)
+		{
+			if (!bDownOk && GoesDown(Cp.Name)) continue;
+			// (nor the pack's layered user catches: an upper body made to lie over other legs, its root held still)
+			if (Cp.Name.Contains(TEXT("Layered"))) continue;
+			Add(Cp, Extra, bName);
+		}
+	};
+	const bool bDive = W.Class == tag::CatchClass::Dive;
+	// the class's captures first (the sim's class costs nothing; the rest of the man's kind a little)
+	if (bDive) AddList(AA.PackCatchDive, 0.f, true, true);
+	else if (W.Kind == 1)
+	{
+		const tag::CatchClass C = W.Class;
+		AddList(AA.PackCatchSideline, C == tag::CatchClass::ToeTap ? 0.f : 0.8f, true, false);
+		AddList(AA.PackCatchOverShoulder, C == tag::CatchClass::Shoulder ? 0.f : 0.5f, true, false);
+		AddList(AA.PackCatchHigh, C == tag::CatchClass::High ? 0.f : 0.5f, true, false);
+		AddList(AA.PackCatchLow, C == tag::CatchClass::Low ? 0.f : 0.5f, true, false);
+		AddList(AA.PackCatchStride, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
+		AddList(AA.PackCatchStand, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
+		AddList(AA.PackCatchComeback, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
+		// (one-handers and fingertips only when the man reaches with one hand, or the user pressed for it)
+		if (W.Side != 0 || (D.bAggroCatch && Who->side == tag::Side::Off)) AddList(AA.PackCatchSpectacular, 0.3f, true, false);
 	}
-	else if (Kind == 2)
+	else if (W.Kind == 2) AddList(AA.PackCatchDrops, 0.f, true, false);
+	else if (W.Kind == 3)
 	{
-		for (const FAthleteAssets::FPackClip& Cp : AA.PackCatchDrops)
-			if (!GoesDown(Cp.Name)) Add(Cp, 0.f);
+		if (W.Class == tag::CatchClass::Bat) { AddList(AA.PackDLBat, 0.f, false, false); AddList(AA.PackDLHandsUp, 0.f, false, false); }
+		else
+		{
+			// (the swat for how he runs at it: on the run, strafing, back-pedalling / set - the others at a cost)
+			AddList(AA.PackSwatRun, Gait == 0 ? 0.f : 0.6f, false, false);
+			AddList(AA.PackSwatStrafe, Gait == 1 ? 0.f : 0.6f, false, false);
+			AddList(AA.PackSwatBack, Gait >= 2 ? 0.f : 0.6f, false, false);
+		}
 	}
-	else if (Kind == 4)
+	else if (W.Kind == 4)
 	{
-		for (const FAthleteAssets::FPackClip& Cp : AA.PackIntCatch) Add(Cp, 0.f);
+		AddList(AA.PackIntCatch, 0.f, false, false);
+		// (and the catches: a pick is a catch by a defender - the interception captures are few)
+		AddList(AA.PackCatchStride, 0.6f, true, false);
+		AddList(AA.PackCatchStand, 0.6f, true, false);
+		AddList(AA.PackCatchHigh, 0.6f, true, false);
 		const AAthlete* Rec = B.target && B.target != Who ? AthOf(D, B.target) : nullptr;
-		if (Rec && !Rec->IsDown() && !bTip)
+		if (Rec && !Rec->IsDown() && !W.bTip)
 			for (const FAthleteAssets::FPackInt& I : AA.PackInts)
 				if (I.D && I.R && !Seen.Contains(I.D.Get()) && I.T > 0.f && I.T < I.D->GetPlayLength() - 0.3f)
 				{
@@ -447,214 +378,154 @@ void FPassPlan::Plan(AMatchDirector& D, const tag::Ent* Who, int32 Kind, double 
 					Cands.Add({I.D.Get(), static_cast<double>(I.T), &I, I.Name, 0.3f});
 				}
 	}
-	if (!Cands.Num()) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: no %s capture loaded"), Num, Kind == 4 ? TEXT("interception") : Kind == 2 ? TEXT("drop") : TEXT("catch")); return; }
-	// the cheap part first (the name, the run-in), the geometry for the best of them
-	for (FC& Cd : Cands)
-	{
-		Cd.S = FMath::Max(0.0, Cd.K - RunMax);
-		if (Cd.K - Cd.S < 0.3) Cd.Cheap += 1.f; // (a short run-in: started late into its reach)
-	}
+	if (!Cands.Num()) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: no %s capture loaded (kind %d)"), Num, ClassName, W.Kind); return false; }
+	// the cheap part first (the name), the geometry for the best of them
 	Cands.Sort([](const FC& X, const FC& Y) { return X.Cheap < Y.Cheap; });
-	if (Cands.Num() > 28) Cands.SetNum(28);
-	const AAthlete* RecA = Kind == 4 && B.target ? AthOf(D, B.target) : nullptr;
+	if (Cands.Num() > 32) Cands.SetNum(32);
+	const AAthlete* RecA = W.Kind == 4 && B.target ? AthOf(D, B.target) : nullptr;
 	for (FC& Cd : Cands)
 	{
-		const FClipGeo G(Cd.Seq, Crel, CrelFull, Cd.S);
-		float CapSp = 0.f;
-		const float CapHead = G.Heading(Cd.K, &CapSp);
-		Cd.Yaw = DYaw(CapHead, Head);
-		Cd.Hand = G.Hands(Cd.K);
-		// the capture's root at its contact on the sim's man then (the sim brings its ball to him: PlaySim::homeBall), leaning
-		// toward the ball's point by up to 35 cm - its hands meet the ball as near the sim's as that allows
-		const FVector RootK = Flat(G.Root(Cd.K));
-		const FVector AMan = Flat(ManW) - Rot(Cd.Yaw, RootK), ABall = Flat(BallPt) - Rot(Cd.Yaw, Flat(Cd.Hand));
-		Cd.Anchor = AMan + (ABall - AMan).GetClampedToMaxSize(35.0);
-		const double WallS = Tc - (Cd.K - Cd.S);
-		Cd.BodyAtS = WallS <= Now + 1e-3 ? Body : Path.At(WallS - Now) + VisOff;
-		Cd.Warp = static_cast<float>(FVector::Dist2D(Cd.BodyAtS, Cd.Anchor));
-		const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : Head;
-		Cd.WarpDeg = FMath::Abs(DYaw(Cd.Yaw + G.Yaw(Cd.S), FaceAtS));
-		Cd.Dz = static_cast<float>(FMath::Abs(Cd.Hand.Z - BallZ));
-		const FVector BodyAtK = WorldOf(Cd.Anchor, Cd.Yaw, G.Root(Cd.K));
-		Cd.Gap = static_cast<float>(FVector::Dist2D(BodyAtK, ManW));
-		const FVector ExitV = Rot(Cd.Yaw, Flat(G.Root(Cd.K + 0.4) - G.Root(Cd.K))) / 0.4;
-		Cd.Exit = static_cast<float>(FVector::Dist2D(ExitV, WantExit));
-		const float Reach = static_cast<float>(FVector::Dist(WorldOf(Cd.Anchor, Cd.Yaw, Cd.Hand), BallPt));
-		Cd.Cost = Cd.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cd.Warp - 20.f) / 40.0 + Cd.WarpDeg / 45.0 + Reach / 40.0 + Cd.Gap / 60.0 + Cd.Exit / 250.0;
-		if (Cd.Pair && RecA)
+		// each capture at a few run-ins, the full one first: the shorter its run-in the less of the man's own run its root
+		// has to match (round 2's first runs: the start warp at its 45 cm cap in 7 of 10 starts at the full run-in) - at a
+		// price for starting late into the reach
+		FC Best = Cd;
+		Best.Cost = 1e9;
+		for (const double RunIn : {RunMax, 0.75, 0.6, 0.45, 0.35})
 		{
-			// (the receiver of a two-man interception: where its part has him against where his body is)
-			const FClipGeo GR(Cd.Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Cd.S);
-			const FTransform FR = IntReceiverFrame(G, SceneXf(Cd.Anchor, Cd.Yaw), GR, *Cd.Pair);
-			const FVector RecAtS = WallS <= Now + 1e-3 ? RecA->GetActorLocation() : WPos(D.Dir, ManAt(*D.Sim, B.target, WallS - Now)) + Flat(RecA->GetActorLocation() - WPos(D.Dir, B.target->pos));
-			Cd.RecWarp = static_cast<float>(FVector::Dist2D(FR.GetLocation(), RecAtS));
-			Cd.Cost += Cd.RecWarp / 60.0;
+			if (RunIn > RunMax + 1e-6 || (RunIn < RunMax - 1e-6 && RunIn < 0.35 - 1e-6)) continue;
+			FC Cx = Cd;
+			Cx.S = FMath::Max(0.0, Cx.K - RunIn);
+			const FClipGeo G(Cx.Seq, Crel, CrelFull, Cx.S);
+			float CapSp = 0.f;
+			G.Heading(Cx.K, &CapSp);
+			// turned so his hips at its contact face the way the sim has him facing then, its contact hand on the sim's hand
+			// point: the ball comes to it on its own flight
+			Cx.Yaw = DYaw(G.BodyYaw(Cx.K), W.FaceW);
+			Cx.Hand = G.Hands(Cx.K);
+			Cx.Side = HandSideOf(G, Cx.K);
+			Cx.Anchor = Flat(W.HandW) - Rot(Cx.Yaw, Flat(Cx.Hand));
+			const double WallS = W.T - (Cx.K - Cx.S);
+			// (his body at its start: back along the sim's run onto his spot, as far off his sim spot as he is now)
+			Cx.BodyAtS = WallS <= Now + 1e-3 ? Body : W.ManW - W.ManVelW * (W.T - WallS) + VisOff;
+			Cx.Warp = static_cast<float>(FVector::Dist2D(Cx.BodyAtS, Cx.Anchor));
+			const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : W.FaceW;
+			Cx.WarpDeg = FMath::Abs(DYaw(Cx.Yaw + G.Yaw(Cx.S), FaceAtS));
+			Cx.Dz = static_cast<float>(FMath::Abs(Cx.Hand.Z - BallZ));
+			Cx.Gap = static_cast<float>(FVector::Dist2D(WorldOf(Cx.Anchor, Cx.Yaw, G.Root(Cx.K)), W.ManW));
+			const FVector ExitV = Rot(Cx.Yaw, Flat(G.Root(Cx.K + 0.4) - G.Root(Cx.K))) / 0.4;
+			Cx.Exit = static_cast<float>(FVector::Dist2D(ExitV, WantExit));
+			const float SideCost = W.Side == 0 ? (Cx.Side != 0 ? 0.8f : 0.f) : (Cx.Side == W.Side ? 0.f : Cx.Side == 0 ? 0.4f : 1.5f);
+			// the ball's last 0.27 s on its flight against the capture's body: a ball that comes to the hands through his
+			// torso (from behind a front catch, across a waist catch from the far side) is the wrong capture however well its
+			// hands sit - the catch check's THRU, 6.8 % of round 2's first runs on the hand point alone. (Kept 35 cm clear of
+			// the capture's own pelvis-head line: the shown body is the retargeted one, with a helmet, and 25 cm here was 3-14
+			// cm on film, one frame before the hands, in 30 of 527 catches)
+			float Thru = 1e9f;
+			{
+				const int32 BP = BoneOf(Cx.Seq, TEXT("pelvis")), BH = BoneOf(Cx.Seq, TEXT("head")), BL = BoneOf(Cx.Seq, TEXT("hand_l")), BR = BoneOf(Cx.Seq, TEXT("hand_r"));
+				if (BP != INDEX_NONE && BH != INDEX_NONE && BL != INDEX_NONE && BR != INDEX_NONE)
+					for (int32 k = 1; k <= 8; ++k)
+					{
+						const double Dt = k / 30.0, Kc = FMath::Max(Cx.S, Cx.K - Dt);
+						const FVector Pb = W.HandW - BallV * Dt - FVector(0, 0, 0.5 * tag::G * YD * Dt * Dt);
+						const FVector Pp = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BP, Kc)), Ph = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BH, Kc));
+						const float HandD = static_cast<float>(FMath::Min(FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BL, Kc))), FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BR, Kc)))));
+						if (HandD > 20.f) Thru = FMath::Min(Thru, static_cast<float>(FVector::Dist(Pb, FMath::ClosestPointOnSegment(Pb, Pp, Ph))));
+					}
+			}
+			Cx.Thru = Thru;
+			Cx.Cost = Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
+				(Thru < 35.f ? 2.0 + (35.f - Thru) / 5.0 : 0.0) + (RunMax - RunIn) * 2.0 + (Cx.K - Cx.S < 0.3 ? 1.0 : 0.0);
+			if (Cx.Pair && RecA)
+			{
+				// (the receiver of a two-man interception: where its part has him against where his body will be)
+				const FClipGeo GR(Cx.Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Cx.S);
+				const FTransform FR = IntReceiverFrame(G, SceneXf(Cx.Anchor, Cx.Yaw), GR, *Cx.Pair);
+				const FVector RecAtS = WallS <= Now + 1e-3 ? RecA->GetActorLocation() : RecA->GetActorLocation() + WVel(D.Dir, B.target->vel.x, B.target->vel.y) * (WallS - Now);
+				Cx.RecWarp = static_cast<float>(FVector::Dist2D(FR.GetLocation(), RecAtS));
+				Cx.Cost += Cx.RecWarp / 60.0;
+			}
+			if (Cx.Cost < Best.Cost) Best = Cx;
 		}
+		Cd = Best;
 	}
 	Cands.Sort([](const FC& X, const FC& Y) { return X.Cost < Y.Cost; });
-	// the best whose hands stay near enough the sim's ball once the body's warp is capped
-	const FC* Pick = nullptr;
-	FVector Anchor = FVector::ZeroVector, HandW = FVector::ZeroVector;
-	float EndShift = 0.f;
-	for (const FC& Cd : Cands)
-	{
-		FVector An = Cd.Anchor;
-		// (the body is eased onto the capture's path by at most kWarpCap: what is left moves where its hands meet the ball)
-		if (Cd.Warp > kWarpCap) An += Flat(Cd.BodyAtS - Cd.Anchor) * (1.f - kWarpCap / Cd.Warp);
-		const FVector Hw = WorldOf(An, Cd.Yaw, Cd.Hand);
-		const float Sh = static_cast<float>(FVector::Dist(Hw, BallPt));
-		if (Sh > kEndCap) continue;
-		Pick = &Cd;
-		Anchor = An;
-		HandW = Hw;
-		EndShift = Sh;
-		break;
-	}
-	if (!Pick)
-	{
-		UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: of %d captures none puts its hands within %.0f cm of the ball (best %s, warp %.0f cm)"), Num, Cands.Num(), kEndCap,
-			Cands.Num() ? *Cands[0].Name : TEXT("-"), Cands.Num() ? Cands[0].Warp : 0.f);
-		return;
-	}
+	const FC& Pick = Cands[0];
 	FMan& M = Men.AddDefaulted_GetRef();
-	M.E = Who;
+	M.W = W;
 	M.A = A;
 	M.Num = Num;
-	M.Kind = Kind;
-	M.Seq = const_cast<UAnimSequence*>(Pick->Seq);
-	M.Name = Pick->Name;
-	M.ClipS = Pick->S;
-	M.ClipK = Pick->K;
-	M.WallK = Tc;
-	M.WallS = Tc - (Pick->K - Pick->S);
-	M.Anchor = Anchor;
-	M.Yaw = Pick->Yaw;
-	M.HandW = HandW;
-	M.ManPlanW = ManW;
-	M.BallPt = BallPt;
+	M.Kind = W.Kind;
+	M.Seq = const_cast<UAnimSequence*>(Pick.Seq);
+	M.Name = Pick.Name;
+	M.ClipS = Pick.S;
+	M.ClipK = Pick.K;
+	M.WallK = W.T;
+	M.WallS = W.T - (Pick.K - Pick.S);
+	M.Anchor = Pick.Anchor;
+	M.Yaw = Pick.Yaw;
+	M.HandW = WorldOf(Pick.Anchor, Pick.Yaw, Pick.Hand);
 	M.Crel = Crel;
 	M.CrelFull = CrelFull;
-	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, hands %.0f cm off the ball's point (%.0f up, ball %.0f), body at the contact %.0f cm off his sim man, exit %.0f cm/s off%s%s"),
-		Kind == 4 ? (Pick->Pair ? TEXT("int pair") : TEXT("int")) : Kind == 2 ? TEXT("drop") : TEXT("catch"), Num, *Pick->Name, Pick->Cost, Cands.Num(), Pick->K - Pick->S, TIn,
-		Pick->Warp, Pick->WarpDeg, EndShift, HandW.Z, BallZ, Pick->Gap, Pick->Exit, bUser ? TEXT(", user") : TEXT(""), bTip ? TEXT(", tipped ball") : TEXT(""));
+	M.bUser = bUser;
+	if (bUser) ++UserPlanCount;
+	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm%s%s"),
+		W.Kind == 4 ? (Pick.Pair ? TEXT("int pair") : TEXT("int")) : W.Kind == 3 ? TEXT("breakup") : W.Kind == 2 ? TEXT("drop") : TEXT("catch"), Num, *Pick.Name, Pick.Cost, Cands.Num(), ClassName,
+		Pick.K - Pick.S, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), bUser ? TEXT(", user") : TEXT(""),
+		W.bTip ? TEXT(", tipped ball") : TEXT(""));
 	// the receiver's part of a two-man interception, from the same moment of the capture
-	if (Pick->Pair && RecA && Pick->RecWarp >= 0.f && Pick->RecWarp < 90.f)
+	if (Pick.Pair && RecA && Pick.RecWarp >= 0.f && Pick.RecWarp < 90.f)
 	{
-		const FClipGeo GD(Pick->Seq, Crel, CrelFull, Pick->S);
-		const FClipGeo GR(Pick->Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Pick->S);
-		const FTransform FR = IntReceiverFrame(GD, SceneXf(Anchor, Pick->Yaw), GR, *Pick->Pair);
+		const FClipGeo GD(Pick.Seq, Crel, CrelFull, Pick.S);
+		const FClipGeo GR(Pick.Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Pick.S);
+		const FTransform FR = IntReceiverFrame(GD, SceneXf(Pick.Anchor, Pick.Yaw), GR, *Pick.Pair);
+		const double WallS = M.WallS;
 		FMan& R = Men.AddDefaulted_GetRef();
-		R.E = B.target;
+		R.W = W;
+		R.W.E = B.target;
 		R.A = const_cast<AAthlete*>(RecA);
 		R.Num = B.target->p ? B.target->p->number : -1;
 		R.Kind = 6;
-		R.Seq = Pick->Pair->R.Get();
-		R.Name = Pick->Pair->R->GetName();
-		R.ClipS = Pick->S;
-		R.ClipK = Pick->K;
-		R.WallS = Men[Men.Num() - 2].WallS;
-		R.WallK = Tc;
+		R.Seq = Pick.Pair->R.Get();
+		R.Name = Pick.Pair->R->GetName();
+		R.ClipS = Pick.S;
+		R.ClipK = Pick.K;
+		R.WallS = WallS;
+		R.WallK = W.T;
 		R.Anchor = FR.GetLocation();
 		R.Yaw = static_cast<float>(FR.Rotator().Yaw);
 		R.bOwnsBall = false;
 		R.Crel = CrelOf(RecA, false);
 		R.CrelFull = CrelOf(RecA, true);
 	}
-	// (-TagPlayCam: the tipped ball's man, as the forecast's own start had him; an interception is the forecast block's, a
-	// catch the catch camera's, -TagCatchCam)
-	if (bTip) D.FilmPlay(Who, TIn, Kind == 4 ? TEXT("tipped ball picked") : TEXT("tipped ball caught"), 4);
+	if (W.bTip) D.FilmPlay(Who, TIn, W.Kind == 4 ? TEXT("tipped ball picked") : TEXT("tipped ball caught"), 4);
+	return true;
 }
 
-void FPassPlan::ReleaseMen(AMatchDirector& D, const TCHAR* Why, bool bEvenFrozen)
+void FPassPlan::Release(FMan& M, const TCHAR* Why, double Now)
 {
-	const double Now = D.Sim ? D.Sim->t : 0.0;
-	for (FMan& M : Men)
-	{
-		if (M.bDone || M.bReleased) continue;
-		const bool bFrozen = M.WallK - Now <= kFreeze;
-		if (bFrozen && !bEvenFrozen)
-		{
-			// (after the freeze his capture plays out - the ball goes where the sim gives it)
-			M.bOwnsBall = false;
-			continue;
-		}
-		M.bReleased = true;
-		M.bOwnsBall = false;
-		if (AAthlete* A = M.A.Get(); A && A->InPlanScene()) A->HandBackPlanScene();
-		UE_LOG(LogTemp, Display, TEXT("TAG plan release #%d: %s, %.2f s to his contact%s"), M.Num, Why, M.WallK - Now, M.bStarted ? TEXT(" (in his capture: handed back)") : TEXT(""));
-	}
+	if (M.bDone || M.bReleased) return;
+	M.bReleased = true;
+	M.bOwnsBall = false;
+	if (AAthlete* A = M.A.Get(); A && A->InPlanScene()) A->HandBackPlanScene();
+	UE_LOG(LogTemp, Display, TEXT("TAG plan release #%d: %s, %.2f s to his contact%s"), M.Num, Why, M.WallK - Now, M.bStarted ? TEXT(" (in his capture: handed back)") : TEXT(""));
 }
 
-void FPassPlan::TickMan(AMatchDirector& D, int32 Mi, float Dt)
+void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 {
 	FMan& M = Men[Mi];
 	AAthlete* A = M.A.Get();
 	UAnimSequence* Seq = M.Seq.Get();
 	if (M.bDone || M.bReleased || !A || !Seq) { M.bDone = true; return; }
 	const double Now = D.Sim->t;
-	// (before the freeze) the sim's man at the contact against where the plan had him: the plan follows him - the body's
-	// capture and its hands' point (the ball's end) move with him, the sim's homing bringing its ball to him the same way
-	auto Resolve = [&]()
-	{
-		if (M.Kind == 6 || M.WallK - Now <= kFreeze || !M.E) return;
-		const FVector ManW = PredictPath(*D.Sim, D.Dir, M.E, M.WallK - Now + 0.02).At(M.WallK - Now);
-		const FVector Delta = Flat(ManW - M.ManPlanW);
-		if (Delta.Size() < kShiftTol) return;
-		// (a jump - the sim has him going somewhere else now - is not followed: the plan is let go and the ball goes onto the
-		// sim's; a frozen plan keeps its point)
-		if (Delta.Size() > kShiftMax)
-		{
-			M.bReleased = true;
-			M.bOwnsBall = false;
-			if (M.bStarted && A->InPlanScene()) A->HandBackPlanScene();
-			UE_LOG(LogTemp, Display, TEXT("TAG plan release #%d: the sim's man %.0f cm off the plan, %.2f s to his contact"), M.Num, Delta.Size(), M.WallK - Now);
-			return;
-		}
-		if (M.bStarted && !A->ShiftPlanScene(Delta)) return;
-		M.Anchor += Delta;
-		M.HandW += Delta;
-		M.ManPlanW += Delta;
-		M.BallPt += Delta;
-		++M.Shifts;
-		M.ShiftCm += static_cast<float>(Delta.Size());
-		UE_LOG(LogTemp, Display, TEXT("TAG plan shift #%d: %.0f cm, %.2f s to his contact%s"), M.Num, Delta.Size(), M.WallK - Now, M.E->userControlled ? TEXT(" (user)") : TEXT(""));
-	};
-	// the contact on the sim's moment: when the ball as it flies now gives him his go (PlaySim::resolveAir's test on its flight
-	// and his run, 0.15 s either side of the forecast's at the most). Only the capture's clock moves (0.85-1.2), so this goes
-	// on past the freeze to the last 0.08 s; the hands' point stays where it was frozen.
-	auto Retime = [&]()
-	{
-		if (!M.bOwnsBall || M.WallK - Now <= 0.08 || !M.E) return;
-		const double Go = GoIn(D.Sim->ball, M.E);
-		if (Go < 0.0) return;
-		const double Want = Now + Go;
-		if (FMath::Abs(Want - M.WallK) > 0.15 || FMath::Abs(Want - M.WallK) < 0.01) return;
-		if (!M.bStarted)
-		{
-			for (FMan& O : Men)
-				if (O.Kind == 6 && !O.bDone && !O.bStarted) { O.WallS += Want - M.WallK; O.WallK = Want; }
-			M.WallS += Want - M.WallK;
-			M.WallK = Want;
-			return;
-		}
-		const double ClipNow = A->SceneClipTime();
-		const float Rate = FMath::Clamp(static_cast<float>((M.ClipK - ClipNow) / FMath::Max(0.05, Want - Now)), 0.85f, 1.2f);
-		A->SetPlanSceneRate(Rate);
-		M.WallK = Now + (M.ClipK - ClipNow) / Rate;
-		// (the receiver of a two-man capture keeps in step with the defender)
-		for (FMan& O : Men)
-			if (O.Kind == 6 && !O.bDone) { O.WallK = M.WallK; if (AAthlete* Ao = O.A.Get()) Ao->SetPlanSceneRate(Rate); }
-	};
 	if (!M.bStarted)
 	{
-		// (the ball played already - caught, dropped, dead - before his capture was due: it is not started)
-		if (D.Sim->ball.mode != tag::BallMode::Air) { M.bDone = true; UE_LOG(LogTemp, Display, TEXT("TAG plan dropped #%d: the ball played before his start"), M.Num); return; }
-		if (Now + 1e-6 < M.WallS) { Resolve(); Retime(); return; }
+		if (Now + 1e-6 < M.WallS) return;
 		if (A->IsDown()) { M.bDone = true; UE_LOG(LogTemp, Display, TEXT("TAG plan dropped #%d: down at his start"), M.Num); return; }
 		// started where the plan has the capture at this clip time, the body eased onto it from where it stands
 		const double C0 = FMath::Min(M.ClipS + (Now - M.WallS), M.ClipK - 0.05);
 		const FClipGeo G(Seq, M.Crel, M.CrelFull, M.ClipS);
-		FTransform X0 = (C0 > M.ClipS + 1e-4 ? G.Actor(C0) : FTransform::Identity) * SceneXf(M.Anchor, M.Yaw);
+		const FTransform X0 = (C0 > M.ClipS + 1e-4 ? G.Actor(C0) : FTransform::Identity) * SceneXf(M.Anchor, M.Yaw);
 		FVector At(X0.GetLocation().X, X0.GetLocation().Y, 0.0);
 		const float AtYaw = static_cast<float>(X0.Rotator().Yaw);
 		FVector W0 = Flat(A->GetActorLocation() - At);
@@ -662,14 +533,10 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi, float Dt)
 		// body moved onto one; once only, a one-man play)
 		if (W0.Size() > 30.f && !M.bRepicked && M.Kind != 6 && !Men.ContainsByPredicate([](const FMan& O) { return O.Kind == 6 && !O.bReleased; }) && M.WallK - Now >= kMinRun)
 		{
-			const int32 Before = Men.Num();
-			const FVector Bp = M.BallPt;
-			const tag::Ent* Who = M.E;
-			const int32 Kind = M.Kind;
-			const double Tc = M.WallK;
+			const FWant Want = M.W;
 			const float WasCm = static_cast<float>(W0.Size());
-			Plan(D, Who, Kind, Tc, Bp, false);
-			if (Men.Num() > Before)
+			const int32 Before = Men.Num();
+			if (Plan(D, Want) && Men.Num() > Before)
 			{
 				FMan& Old = Men[Mi];
 				Old.bReleased = true;
@@ -679,33 +546,24 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi, float Dt)
 				return; // (the new one starts on its own tick)
 			}
 		}
+		FMan& Mm = Men[Mi];
 		float Capped = 0.f;
 		if (W0.Size() > kWarpCap)
 		{
-			// (the body is not moved more than the cap onto it: the capture moves to the body instead, and with it its hands'
-			// point - the ball's end)
+			// (the body is not moved more than the cap onto it: the capture moves to the body instead, and its hands with it)
 			const FVector Sh = W0 * (1.f - kWarpCap / static_cast<float>(W0.Size()));
-			// (and if that takes its hands too far off the sim's ball, no plan: he stays on his run and catches it as it comes)
-			if (M.bOwnsBall && FVector::Dist(M.HandW + Sh, M.BallPt) > kEndCap)
-			{
-				M.bReleased = true;
-				M.bOwnsBall = false;
-				UE_LOG(LogTemp, Display, TEXT("TAG plan release #%d: %.0f cm off the plan at its start, the hands would be %.0f cm off the ball"), M.Num, W0.Size(),
-					FVector::Dist(M.HandW + Sh, M.BallPt));
-				return;
-			}
-			M.Anchor += Sh;
+			Mm.Anchor += Sh;
 			At += Sh;
-			if (M.bOwnsBall) M.HandW += Sh;
+			Mm.HandW += Sh;
 			Capped = static_cast<float>(Sh.Size());
 			W0 -= Sh;
 		}
 		const float WDeg = FMath::Abs(DYaw(AtYaw, static_cast<float>(A->GetActorRotation().Yaw)));
-		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(M.ClipK), static_cast<float>(M.ClipK - C0), M.Kind == 2);
-		M.bStarted = true;
-		UE_LOG(LogTemp, Display, TEXT("TAG plan start #%d %s: %s from %.2f (contact %.2f, %.2f s to it), warp %.0f cm %.0f deg%s"), M.Num,
-			M.Kind == 6 ? TEXT("int receiver") : M.Kind == 4 ? TEXT("int") : M.Kind == 2 ? TEXT("drop") : TEXT("catch"), *M.Name, C0, M.ClipK, M.WallK - Now, W0.Size(), WDeg,
-			Capped > 0.f ? *FString::Printf(TEXT(", %.0f cm over the cap moved onto the capture"), Capped) : TEXT(""));
+		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(Mm.ClipK), static_cast<float>(Mm.ClipK - C0), Mm.Kind == 2 || Mm.Kind == 3);
+		Mm.bStarted = true;
+		UE_LOG(LogTemp, Display, TEXT("TAG plan start #%d %s: %s from %.2f (contact %.2f, %.2f s to it), warp %.0f cm %.0f deg%s"), Mm.Num,
+			Mm.Kind == 6 ? TEXT("int receiver") : Mm.Kind == 4 ? TEXT("int") : Mm.Kind == 3 ? TEXT("breakup") : Mm.Kind == 2 ? TEXT("drop") : TEXT("catch"), *Mm.Name, C0, Mm.ClipK,
+			Mm.WallK - Now, W0.Size(), WDeg, Capped > 0.f ? *FString::Printf(TEXT(", %.0f cm over the cap moved onto the capture"), Capped) : TEXT(""));
 		return;
 	}
 	if (M.bHandedBack) return;
@@ -717,11 +575,15 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi, float Dt)
 		return;
 	}
 	const double ClipNow = A->SceneClipTime();
-	if (ClipNow < M.ClipK) { Resolve(); Retime(); return; }
-	A->SetPlanSceneRate(1.f);
-	// after the contact: back to the follower at the frame his body is nearest his sim man (the capture's own steps, then the
-	// follower's, make up the rest), at its end at the latest
-	const float Gap = M.E ? static_cast<float>(FVector::Dist2D(A->GetActorLocation(), WPos(D.Dir, M.E->pos))) : 0.f;
+	if (ClipNow < M.ClipK)
+	{
+		// (on the step the sim plays it: where the shown hands are against the sim's ball - the measure of the plan)
+		return;
+	}
+	// after the contact: back to the follower, on the sim's path, at the frame his body is nearest the sim's man (the
+	// capture's own steps, then the follower's, make up the rest), at its end at the latest - or once he is on the turf
+	// and the sim's man is too (a dive: the ground hold has him from there)
+	const float Gap = M.W.E ? static_cast<float>(FVector::Dist2D(A->GetActorLocation(), WPos(D.Dir, M.W.E->pos))) : 0.f;
 	const double Past = ClipNow - M.ClipK;
 	const TCHAR* Why = nullptr;
 	if (Past >= 0.1)
@@ -736,7 +598,7 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi, float Dt)
 		A->HandBackPlanScene();
 		M.bHandedBack = true;
 		M.bDone = true;
-		UE_LOG(LogTemp, Display, TEXT("TAG plan handback #%d: gap %.0f cm, %.2f s past the contact (%s), %d re-solves %.0f cm"), M.Num, Gap, Past, Why, M.Shifts, M.ShiftCm);
+		UE_LOG(LogTemp, Display, TEXT("TAG plan handback #%d: gap %.0f cm, %.2f s past the contact (%s)"), M.Num, Gap, Past, Why);
 	}
 }
 
@@ -746,272 +608,146 @@ void FPassPlan::Tick(AMatchDirector& D, float Dt)
 	const tag::PlaySim& S = *D.Sim;
 	const tag::Ball& B = S.ball;
 	const double Now = S.t;
-	// a new pass leaves the passer's hand: its drawn flight starts at the hand (the offset closes by the hands that meet it,
-	// or over its first 0.15-0.3 s when nobody's are planned)
+	// a new pass leaves the passer's hand: drawn from the hand, the offset off the sim's launch point eased out over its
+	// first 0.15-0.3 s (the sim's flight from there)
 	if (B.mode == tag::BallMode::Air && !S.cfg.kick && B.thrower && B.thrower == S.qb && Serial != S.serial && B.t < 0.25 && S.isLive())
 	{
 		Reset();
 		Serial = S.serial;
-		TipSerial = 0;
-		bFlight = true;
-		TrackG(D);
-		C = D.ReleaseSerial == S.serial ? D.ReleaseHandW - SimG(D) : FVector::ZeroVector;
-		Cv = FVector::ZeroVector;
-		LastT = Now;
-		bToHands = false;
-		T1 = TRel = Now + FMath::Clamp(0.5 * (B.flightT - B.t), 0.15, 0.3);
-		UE_LOG(LogTemp, Display, TEXT("TAG plan release: the ball %.0f cm off the sim's launch at the hand%s"), C.Size(), B.away ? TEXT(" (thrown away)") : TEXT(""));
+		// (against the sim's launch point - Ball::relAt / relZ, or the flight carried back to its start - not the ball now:
+		// the plan first sees a pass up to two steps into its flight, and the ball's own travel then read as the hand's
+		// offset, 124 cm median in round 2's first runs, eased out as a lurch)
+		const double Bt = B.t;
+		const FVector Launch = B.relZ > 0.0 ? ToWorld(B.relAt.x, B.relAt.y, D.Dir, B.relZ)
+			: ToWorld(B.pos.x - B.vel.x * Bt, B.pos.y - B.vel.y * Bt, D.Dir, B.pos.z - B.vel.z * Bt - 0.5 * tag::G * Bt * Bt);
+		RelOff = D.ReleaseSerial == S.serial ? D.ReleaseHandW - Launch : FVector::ZeroVector;
+		RelT0 = Now;
+		RelT1 = Now + FMath::Clamp(0.5 * (B.flightT - B.t), 0.15, 0.3);
+		bRelease = !RelOff.IsNearlyZero(1.0);
+		UE_LOG(LogTemp, Display, TEXT("TAG plan release: the ball %.0f cm off the sim's launch at the hand%s; commit %d, fate %d #%d %s at %.2f s"), RelOff.Size(),
+			B.away ? TEXT(" (thrown away)") : TEXT(""), B.fcCommits, B.fcFate, B.fcBy && B.fcBy->p ? B.fcBy->p->number : -1, UTF8_TO_TCHAR(tag::catchClassName(B.fcClass)), B.fcT - Now);
 	}
 	if (Serial != S.serial) return;
-	// what the forecast has happen at the ball, and the man to plan for
-	const tag::Ent* Who = nullptr;
-	int32 Kind = 0;
-	double Tc = -1.0;
-	FVector BallPt = FVector::ZeroVector;
-	bool bTip = false;
-	if (B.mode == tag::BallMode::Air && S.isLive() && !B.away)
+	// (the measure: the ball drawn last frame against the sim's ball that frame - after the release blend it is the sim's)
+	if (FlightW.X < 1e8 && D.BallDrawnSerial == S.serial)
 	{
-		if (!B.tumble && B.fcFate != 0 && B.fcT > 0.0)
-		{
-			if (B.fcFate == 1 && !B.fcDive && B.fcBy) Kind = 1;
-			else if (B.fcFate == 2 && B.fcBy) Kind = 2;
-			else if (B.fcFate == 4 && B.fcBy) Kind = 4;
-			if (Kind) { Who = B.fcBy; Tc = B.fcT; BallPt = ToWorld(B.fcAt.x, B.fcAt.y, D.Dir, B.fcZ); }
-		}
-		else if (B.tumble && (B.fc2Fate == 1 || B.fc2Fate == 4) && B.fc2By && B.fc2T > 0.0)
-		{
-			Kind = B.fc2Fate == 1 ? 1 : 4;
-			Who = B.fc2By;
-			Tc = B.fc2T;
-			BallPt = ToWorld(B.fc2At.x, B.fc2At.y, D.Dir, B.fc2Z);
-			bTip = true;
-		}
+		const float Gap = static_cast<float>(FVector::Dist(D.BallDrawnW, FlightW));
+		FlightMaxAll = FMath::Max(FlightMaxAll, Gap);
+		if (!bFlightBlend) FlightMax = FMath::Max(FlightMax, Gap);
 	}
-	// the plan as it stands for the ball's next play
-	auto CurMan = [this]() -> FMan* { for (FMan& M : Men) if (M.bOwnsBall && !M.bDone && !M.bReleased) return &M; return nullptr; };
-	FMan* Cur = CurMan();
-	const bool bTipNew = bTip && TipSerial != S.serial;
-	if (B.mode == tag::BallMode::Air && (B.fcRev != Rev || bTipNew))
+	if (B.mode == tag::BallMode::Air && !B.away)
 	{
-		// the forecast changed (or the ball came off the first man's hands): the same man and play keeps his plan - or a catch
-		// turned drop past the freeze, the hands still going to the ball to fail - anyone else's is let go (handed back before
-		// its freeze; after it his capture plays out and only the ball goes to whoever the sim gives it to)
-		const bool bSame = Cur && Who == Cur->E && !bTipNew && (Kind == Cur->Kind || (Kind == 2 && Cur->Kind == 1) || (Kind == 1 && Cur->Kind == 2));
-		const bool bFrozen = Cur && !bTipNew && Cur->WallK - Now <= kFreeze && Now < Cur->WallK + 0.05;
-		if (!(Cur && bSame && (Kind == Cur->Kind || bFrozen)))
+		FlightW = ToWorld(B.pos.x, B.pos.y, D.Dir, B.pos.z);
+		bFlightBlend = Now < RelT1;
+	}
+	else if (FlightW.X < 1e8)
+	{
+		UE_LOG(LogTemp, Display, TEXT("TAG plan flight: drawn vs sim ball in the air, largest %.0f cm after the release blend, %.0f cm with it"), FlightMax, FlightMaxAll);
+		FlightW = FVector(1e9);
+	}
+	// the commitments now, against the plans: a play no longer committed (another man, another play, re-committed
+	// before its freeze) is let go; a play committed and not planned yet is planned when its run-in comes
+	TArray<FWant> Ws;
+	Wants(D, Ws);
+	Pending.Reset();
+	for (FMan& M : Men)
+	{
+		if (M.bDone || M.bReleased || M.Kind == 6) continue;
+		const FWant* Same = Ws.FindByPredicate([&M](const FWant& W) { return W.Play == M.W.Play && W.E == M.W.E && W.Kind == M.W.Kind && W.Class == M.W.Class; });
+		const bool bPlayed = M.WallK <= Now + 1e-6; // (its moment has come: what follows is the sim's)
+		if (bPlayed) continue;
+		if (!Same)
 		{
-			ReleaseMen(D, bTipNew ? TEXT("the ball tipped") : !Kind ? (B.tumble ? TEXT("the ball knocked away") : TEXT("the forecast revised to a play not planned"))
-				: bFrozen ? TEXT("the forecast revised past the freeze") : TEXT("the forecast revised"), false);
-			AttemptRev = -2;
+			Release(M, TEXT("re-committed to another play"), Now);
+			for (FMan& O : Men) if (O.Kind == 6 && O.W.Play == M.W.Play) Release(O, TEXT("his interceptor's play re-committed"), Now);
+			continue;
 		}
-		Rev = B.fcRev;
-		if (bTipNew) TipSerial = S.serial;
-	}
-	else if (B.mode == tag::BallMode::Air && B.tumble && Cur && !bTip)
-	{
-		// (knocked away before it got to him: batted at the line, a tip nobody forecast)
-		ReleaseMen(D, TEXT("the ball knocked away"), false);
-	}
-	// the plan is made when its run-in comes (0.9 s out, a man the user drives 0.5 s): from where his body is then, the sim's
-	// man then a short prediction away - not from the release, 1-3 s out, when where he would be was guesswork
-	Cur = CurMan();
-	PendingWho = nullptr;
-	if (!Cur && Who && Kind && B.mode == tag::BallMode::Air && AttemptRev != Rev)
-	{
-		const double Run = Who->userControlled ? kRunUser : kRunCpu;
-		if (Tc - Now <= Run + 1.0 / 60.0)
+		if (Same->Commit != M.W.Commit)
 		{
-			AttemptRev = Rev;
-			Plan(D, Who, Kind, Tc, BallPt, bTip);
-		}
-		else PendingWho = Who;
-	}
-	for (int32 i = 0; i < Men.Num(); ++i) TickMan(D, i, Dt);
-	// the ball: in the hands that met it, out of them (a drop, a breakup), or someone else's
-	if (bFlight && bAttached && AttachMan >= 0 && Men.IsValidIndex(AttachMan))
-	{
-		const FMan& M = Men[AttachMan];
-		const bool bHis = B.mode == tag::BallMode::Held && B.holder == M.E;
-		// (still coming to him: the sim's go at it a step or two off the planned contact - not a ball flying on past him)
-		const bool bStill = B.mode == tag::BallMode::Air && !B.tumble && Now - AttachT < (B.target == M.E || B.fcBy == M.E ? 0.45 : 0.2);
-		if (bHis && HeldT < 0.0) HeldT = Now;
-		if (!bHis && !bStill)
-		{
-			// (the sim's ball goes on without him - a drop, a breakup: out of his hands onto its own path, or into the hands of
-			// the tipped ball's man if there is a plan for him; held by another man: the director's catch ease as before)
-			Men[AttachMan].bOwnsBall = false;
-			bAttached = false;
-			AttachMan = -1;
-			UE_LOG(LogTemp, Display, TEXT("TAG plan out of his hands #%d: the sim's ball %s"), M.Num, B.mode == tag::BallMode::Held ? TEXT("someone else's") : TEXT("knocked loose"));
-			if (B.mode == tag::BallMode::Held) { bFlight = false; LogFlight(TEXT("held by another man")); }
-			else { bRebase = true; bToHands = false; T1 = Now + 0.25; }
+			// the same play re-committed (a human's man moved, pressed for it): the hand point moved and maybe the moment -
+			// moved with it when the scene can take it, chosen again otherwise
+			const FVector Dl = Flat(Same->HandW - M.W.HandW);
+			const bool bSameT = FMath::Abs(Same->T - M.W.T) < 0.5 / 60.0;
+			if (bSameT && (!M.bStarted || (Dl.Size() < 60.f && M.A.IsValid() && M.A->ShiftPlanScene(Dl))))
+			{
+				M.Anchor += Dl;
+				M.HandW += Same->HandW - M.W.HandW;
+				M.W = *Same;
+				// (a man a human took over after his plan was made: from here it is a human's - his re-commits move it)
+				if (!M.bUser && M.W.E->userControlled)
+				{
+					M.bUser = true;
+					++UserPlanCount;
+				}
+				UE_LOG(LogTemp, Display, TEXT("TAG plan shift #%d: %.0f cm, %.2f s to his contact%s"), M.Num, Dl.Size(), M.WallK - Now, M.bUser ? TEXT(" (user)") : TEXT(""));
+			}
+			else
+			{
+				Release(M, TEXT("re-committed: chosen again"), Now);
+				for (FMan& O : Men) if (O.Kind == 6 && O.W.Play == M.W.Play) Release(O, TEXT("his interceptor's play re-committed"), Now);
+			}
 		}
 	}
-	else if (bFlight && !bAttached && B.mode == tag::BallMode::Held)
+	for (const FWant& W : Ws)
 	{
-		// the sim gave it to a man: his, if his hands were planned for it (they get it now, whatever is left of the flight -
-		// a frame or two of it); someone else's: the director's catch ease as before
-		int32 Mine = -1;
+		const bool bHave = Men.ContainsByPredicate([&W](const FMan& M) { return M.W.Play == W.Play && M.W.E == W.E && M.Kind != 6 && !M.bReleased; });
+		if (bHave) continue;
+		const bool bTried = Men.ContainsByPredicate([&W](const FMan& M) { return M.W.Play == W.Play && M.W.E == W.E && M.W.Commit == W.Commit && M.bReleased; });
+		const double Run = W.E->userControlled ? kRunUser : kRunCpu;
+		if (W.T - Now > Run + 1.0 / 60.0) { Pending.Add(W.E); continue; }
+		if (bTried || TriedCommit == W.Commit * 4 + W.Play) continue;
+		TriedCommit = W.Commit * 4 + W.Play;
+		Plan(D, W);
+	}
+	for (int32 i = 0; i < Men.Num(); ++i) TickMan(D, i);
+	// the catch: the ball the sim gives the planned man goes from between his hands into his arm (both on his body)
+	if (B.mode == tag::BallMode::Held && HeldMan < 0 && !bHeldDone)
 		for (int32 i = 0; i < Men.Num(); ++i)
-			if (Men[i].E == B.holder && (Men[i].Kind == 1 || Men[i].Kind == 2 || Men[i].Kind == 4) && !Men[i].bReleased) Mine = i;
-		if (Mine >= 0 && Men[Mine].A.IsValid())
-		{
-			const FVector Hands = HandsPoint(Men[Mine].A.Get());
-			UE_LOG(LogTemp, Display, TEXT("TAG plan contact #%d: the sim's catch %.3f s before the planned one, the drawn ball %.0f cm from his hands (taken there)"), Men[Mine].Num,
-				Men[Mine].WallK - Now, FVector::Dist(Hands, LastDrawn));
-			bAttached = true;
-			AttachMan = Mine;
-			AttachT = HeldT = Now;
-		}
-		else { bFlight = false; LogFlight(TEXT("held by a man not planned")); }
-	}
-}
-
-void FPassPlan::AimBall(AMatchDirector& D)
-{
-	// the next ball-playing man's hands, at his contact; none: the sim's ball, by when the forecast plays it
-	int32 Best = -1;
-	for (int32 i = 0; i < Men.Num(); ++i)
-	{
-		const FMan& M = Men[i];
-		if (!M.bOwnsBall || M.bReleased || (M.bDone && !M.bHandedBack) || M.Kind == 6) continue;
-		if (Best < 0 || M.WallK < Men[Best].WallK) Best = i;
-	}
-	const double Now = D.Sim->t;
-	if (Best >= 0 && !Men[Best].bHandedBack)
-	{
-		bToHands = true;
-		TargetMan = Best;
-		Target = Men[Best].HandW;
-		T1 = Men[Best].WallK;
-		return;
-	}
-	if (bToHands)
-	{
-		// (let go: onto the sim's ball by its play, a quarter second at the least, no rate left there)
-		bToHands = false;
-		TargetMan = -1;
-		const tag::Ball& B = D.Sim->ball;
-		T1 = FMath::Max(Now + 0.25, B.fcT > Now ? FMath::Min(B.fcT, Now + 0.6) : Now + 0.35);
-	}
+			if (Men[i].W.E == B.holder && (Men[i].Kind == 1 || Men[i].Kind == 4) && !Men[i].bReleased && Men[i].A.IsValid())
+			{
+				HeldMan = i;
+				HeldT = Now;
+				bHeldDone = true; // (once: it was taken again every 0.3 s while he held it, the ball jumping hands-to-arm on a loop)
+				AAthlete* A = Men[i].A.Get();
+				const FVector Bw = ToWorld(B.pos.x, B.pos.y, D.Dir, B.pos.z);
+				UE_LOG(LogTemp, Display, TEXT("TAG plan contact #%d: caught %.3f s off the planned contact, his hands %.0f cm from the ball as it was last drawn"), Men[i].Num,
+					Now - Men[i].WallK, FVector::Dist(HandsPoint(A, D.BallDrawnW), D.BallDrawnW));
+				break;
+			}
 }
 
 bool FPassPlan::DrawAir(AMatchDirector& D, FVector& OutLoc)
 {
-	if (!bFlight || !D.Sim || Serial != D.Sim->serial) return false;
+	if (!bRelease || !D.Sim || Serial != D.Sim->serial) return false;
 	const tag::Ball& B = D.Sim->ball;
 	const double Now = D.Sim->t;
-	const FVector SimBall = ToWorld(B.pos.x, B.pos.y, D.Dir, B.pos.z);
-	if (bAttached && Men.IsValidIndex(AttachMan))
-	{
-		// in his hands before the sim's catch: held in them
-		if (AAthlete* A = Men[AttachMan].A.Get()) { OutLoc = LastDrawn = HandsPoint(A); return true; }
-	}
-	TrackG(D);
-	if (bRebase)
-	{
-		// (out of his hands: on from where it was drawn, onto the sim's ball or the next man's hands)
-		bRebase = false;
-		C = LastDrawn - GAt(Now);
-		Cv = FVector::ZeroVector;
-		LastT = Now;
-		TRel = Now + 0.25;
-	}
-	AimBall(D);
-	const double Dt = LastT >= 0.0 ? FMath::Max(0.0, Now - LastT) : 0.0;
-	LastT = Now;
-	const double Tau = T1 - Now;
-	// (the release's offset goes as it did - onto the sim's flight over its first 0.15-0.3 s - and the ball stays on that
-	// flight, the one the defenders read, until the last half second: only then is it steered onto the hands)
-	const bool bOnHands = bToHands && Tau <= kRamp;
-	const double TauZ = bToHands ? FMath::Max(0.0, FMath::Min(TRel, T1 - kRamp) - Now) : Tau;
-	if (Dt > 0.0)
-	{
-		if (bOnHands)
-		{
-			// a constant pull onto the hands' point by the contact, solved again every frame (its rate carried over: no kink)
-			const FVector R = Target - GAt(T1);
-			if (Tau > Dt)
-			{
-				FVector Acc = (R - C - Cv * Tau) * (2.0 / (Tau * Tau));
-				Acc = Acc.GetClampedToMaxSize(kBallAccMax);
-				C += Cv * Dt + Acc * (0.5 * Dt * Dt);
-				Cv += Acc * Dt;
-			}
-			else { Cv = Tau > 1e-4 ? (R - C) / Tau : Cv; C = R; }
-		}
-		else if (TauZ > Dt)
-		{
-			// onto the sim's ball, arriving with no rate left (the release's smooth step, from wherever it is)
-			const FVector A2 = (C * -3.0 - Cv * (2.0 * TauZ)) / (TauZ * TauZ);
-			const FVector A3 = (C * 2.0 + Cv * TauZ) / (TauZ * TauZ * TauZ);
-			C += Cv * Dt + A2 * (Dt * Dt) + A3 * (Dt * Dt * Dt);
-			Cv += A2 * (2.0 * Dt) + A3 * (3.0 * Dt * Dt);
-		}
-		else { C = FVector::ZeroVector; Cv = FVector::ZeroVector; }
-	}
-	FVector P = GAt(Now) + C;
-	if (bToHands && Now >= T1 - 1e-6 && Men.IsValidIndex(TargetMan))
-	{
-		// the planned contact: into his hands (the sim's catch, if it is one, comes on it or a step either side)
-		FMan& M = Men[TargetMan];
-		if (AAthlete* A = M.A.Get())
-		{
-			const FVector Hands = HandsPoint(A);
-			UE_LOG(LogTemp, Display, TEXT("TAG plan contact #%d: the planned contact, the drawn ball %.0f cm from his hands, %.0f cm from the sim's ball, its play %s"), M.Num,
-				FVector::Dist(Hands, P), FVector::Dist(SimBall, P), B.mode == tag::BallMode::Air ? TEXT("still to come") : TEXT("made"));
-			bAttached = true;
-			AttachMan = TargetMan;
-			AttachT = Now;
-			if (B.mode == tag::BallMode::Held && B.holder == M.E) HeldT = Now;
-			P = Hands;
-		}
-	}
-	if (B.mode == tag::BallMode::Air && !bAttached)
-	{
-		const float Gap = static_cast<float>(FVector::Dist(P, SimBall));
-		MaxGapAllCm = FMath::Max(MaxGapAllCm, Gap);
-		// (after the release blend, the flight the defenders play against)
-		if (Now > TRel) MaxGapCm = FMath::Max(MaxGapCm, Gap);
-	}
-	if (!bToHands && !bAttached && Now >= T1 && C.Size() < 0.5)
-	{
-		bFlight = false;
-		LogFlight(TEXT("on the sim's ball"));
-	}
-	OutLoc = LastDrawn = P;
+	if (B.mode != tag::BallMode::Air || Now >= RelT1) { bRelease = false; return false; }
+	const double K = 1.0 - FMath::SmoothStep(0.0, 1.0, (Now - RelT0) / FMath::Max(1e-3, RelT1 - RelT0));
+	OutLoc = ToWorld(B.pos.x, B.pos.y, D.Dir, B.pos.z) + RelOff * K;
 	return true;
 }
 
 bool FPassPlan::DrawHeld(AMatchDirector& D, FVector& OutLoc, FRotator& OutRot)
 {
-	if (!bFlight || !bAttached || !D.Sim || Serial != D.Sim->serial || !Men.IsValidIndex(AttachMan)) return false;
+	if (HeldMan < 0 || !Men.IsValidIndex(HeldMan) || !D.Sim || Serial != D.Sim->serial) return false;
 	const tag::Ball& B = D.Sim->ball;
-	const FMan& M = Men[AttachMan];
+	const FMan& M = Men[HeldMan];
 	AAthlete* A = M.A.Get();
-	if (!A || B.mode != tag::BallMode::Held || B.holder != M.E) return false;
 	const double Now = D.Sim->t;
-	if (HeldT < 0.0) HeldT = Now;
-	// from between his hands (where the planned flight put it) to his carrying socket, both on his body
+	if (!A || B.mode != tag::BallMode::Held || B.holder != M.W.E || Now - HeldT > kHoldBlend) { HeldMan = -1; return false; }
 	FVector Hold;
 	FRotator HoldR;
 	if (!A->GetBallHold(Hold, HoldR)) return false;
 	const float S = FMath::SmoothStep(0.f, static_cast<float>(kHoldBlend), static_cast<float>(Now - HeldT));
-	OutLoc = LastDrawn = FMath::Lerp(HandsPoint(A), Hold, S);
+	OutLoc = FMath::Lerp(HandsPoint(A, Hold), Hold, S);
 	OutRot = HoldR;
-	if (S >= 1.f) { bFlight = false; LogFlight(TEXT("caught")); }
 	return true;
 }
 
-FVector FPassPlan::HandsPoint(const AAthlete* A) const
+FVector FPassPlan::HandsPoint(const AAthlete* A, const FVector& Near) const
 {
 	FVector L, R;
-	if (!A || !A->Hands(L, R)) return A ? A->HandsMid() : LastDrawn;
+	if (!A || !A->Hands(L, R)) return A ? A->HandsMid() : Near;
 	if (FVector::Dist(L, R) < 35.f) return (L + R) * 0.5f;
-	return FVector::DistSquared(L, LastDrawn) < FVector::DistSquared(R, LastDrawn) ? L : R;
-}
-
-AAthlete* FPassPlan::AthOf(AMatchDirector& D, const tag::Ent* E)
-{
-	return E && D.Game ? D.AthleteFor(E->p, E->side == tag::Side::Off ? D.Game->poss : tag::other(D.Game->poss)) : nullptr;
+	return FVector::DistSquared(L, Near) < FVector::DistSquared(R, Near) ? L : R;
 }

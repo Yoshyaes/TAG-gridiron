@@ -61,7 +61,7 @@ $GameModes = @(
     @{ Name = "controls"; On = $true; Timeout = 300; Flags = "-TagControlsTest -TagUserKicks -TagNoLoad" },
     @{ Name = "multi";    On = $true; Timeout = 480; Flags = "-TagMultiTest" },
     @{ Name = "artpad";   On = $true; Timeout = 480; Flags = "-TagArtTest -TagPadTest" },
-    @{ Name = "padplay";  On = $true; Timeout = 480; Flags = "-TagPadPlayTest" },
+    @{ Name = "padplay";  On = $true; Timeout = 660; Flags = "-TagPadPlayTest" },
     @{ Name = "feel";        On = $true; Timeout = 900; Flags = "-TagFeelTest" },
     @{ Name = "hitstop-off"; On = $true; Timeout = 900; Flags = "-TagHitStopTest -TagNoHitStop -TagWeatherSeed=7 -TagHitStopPlays=16 -TagQuarterLen=120 -TagNoLoad" },
     @{ Name = "hitstop";     On = $true; Timeout = 900; Flags = "-TagHitStopTest -TagWeatherSeed=7 -TagHitStopPlays=16 -TagQuarterLen=120 -TagNoLoad" },

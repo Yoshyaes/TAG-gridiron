@@ -372,37 +372,14 @@ void AMatchDirector::TickFeelTest(float Dt)
 	{
 	case 1: case 2: case 3: case 4:
 	{
-		if (T.Phase == 2)
-		{
-			// the switched windup's transition jerk on him (1: a switch the joints do not show), as measured after it
-			const TObjectPtr<AAthlete>* QA = S->qb && S->qb->p ? Athletes.Find(S->qb->p->id) : nullptr;
-			// (the windup's own start, cut short by the switch, is reported as it happens; the switch's own 0.25 s after it: the
-			// later report is the switch's)
-			if (QA && *QA && (*QA)->ClipXfjN > ThrowRetimeXfjN + T.XfjSeen)
-			{
-				T.XfjSeen = (*QA)->ClipXfjN - ThrowRetimeXfjN;
-				T.MaxXfj = (*QA)->LastClipXfj;
-				UE_LOG(LogTemp, Display, TEXT("TAG feeltest: the quarterback's clip switch measured %.2f (%d since the throw was switched)"), T.MaxXfj, T.XfjSeen);
-			}
-			if (FPlatformTime::Seconds() - ThrowRetimeAt > 0.5)
-			{
-				// (xfj: the joints' jerk in the 0.25 s after a switch over the 0.25 s before; the game's clip switches run p50
-				// 1.2-1.5, a pop reads 10 and over)
-				if (T.XfjSeen > 0)
-					Check(T.MaxXfj <= 3.f, FString::Printf(TEXT("the throw switched in the windup shows no pop: transition jerk %.2f (1 = unseen, a pop 10+; the bound 3)"), T.MaxXfj));
-				else UE_LOG(LogTemp, Display, TEXT("TAG feeltest: the switched windup's jerk is not measured in this run (-TagDev measures it)"));
-				Next();
-			}
-			break;
-		}
 		// the throws: the user's quarterback with the ball, the receivers' buttons up, a second into the play
 		if (!bLive) break;
 		const bool bQb = S->user && S->user == S->qb && S->ball.holder == S->qb && !S->passThrown && !Labels.empty() && S->t > 1.0;
 		if (T.Phase == 0)
 		{
 			if (!bQb || !UserOff()) break;
-			// (the tap's lob: from a stand, at a receiver the windup starts as the quick or the deep throw for - 6.5-10 yd, or
-			// past 28 - so the lob it settles as has to switch it, AAthlete::RetimeThrow; receiver 1 if nobody is)
+			// (the tap's lob: from a stand, at a receiver 6.5-10 yd or past 28 away - the pass settled in the wind-up; receiver 1
+			// if nobody is)
 			FKey TapKey = EKeys::Gamepad_FaceButton_Bottom;
 			bool bInRange = false;
 			if (T.Step == 1)
@@ -466,21 +443,23 @@ void AMatchDirector::TickFeelTest(float Dt)
 			Check(LastThrow.Style == WantStyle && LastThrow.bBallLob == (WantStyle == 1),
 				FString::Printf(TEXT("%s - thrown as style %d (%s in the air), the ball away %.0f ms after the press"), Want[T.Step], LastThrow.Style,
 					LastThrow.bBallLob ? TEXT("lobbed") : TEXT("driven"), LastThrow.ReleaseMs));
-			// the windup's throw is the one for the pass as thrown (a lob settled in the windup is not finished as the quick or
-			// the deep throw it started as)
-			const bool bWantTouch = WantStyle == 1 || WantStyle == 2;
-			Check(!LastThrow.bClipStand || LastThrow.bClipTouch == bWantTouch,
-				FString::Printf(TEXT("%s - the windup's throw fits it: clip key %d%s%s"), Want[T.Step], LastThrow.ClipKey,
-					LastThrow.bClipStand ? (LastThrow.bClipTouch ? TEXT(", the touch throw") : TEXT(", a driven throw")) : TEXT(" (on the move / under the rush: the pass type does not pick it)"),
-					LastThrow.bClipSwitched ? TEXT(", switched to in the windup") : TEXT("")));
-			if (LastThrow.bClipSwitched)
+			// the throw as drawn: one capture from the press, its own release frame on the ball's (Render/AthleteQB.cpp; within a
+			// frame and a half - the drawn frame is up to a sim step behind the sim)
+			Check(!LastThrow.Clip.IsEmpty() && FMath::Abs(LastThrow.DrawnOff) <= 0.05f,
+				FString::Printf(TEXT("%s - the throw drawn is a capture whose release meets the ball: %s, its release %.0f ms after the press (%+.0f ms off the ball)"),
+					Want[T.Step], *LastThrow.Clip, LastThrow.DrawnMs, LastThrow.DrawnOff * 1000.f));
+			Next();
+		}
+		else if (T.Phase == 1 && !S->passThrown && S->qb && S->ball.holder != S->qb)
+		{
+			// (sacked or stripped inside the wind-up - a hit before its last 0.12 s is a sack, PlaySim; the user's wind-up is
+			// 0.33 s now: the throw never comes on this play, again on the next one, 5 tries)
+			UE_LOG(LogTemp, Display, TEXT("TAG feeltest: step %d's quarterback lost the ball in the wind-up (a sack / strip), again on the next play"), T.Step);
+			LetGoAll();
+			T.Phase = 0;
+			if (++T.Tries >= 5)
 			{
-				T.Phase = 2; // (the switch's jerk, measured over the 0.25 s after it)
-				T.PhaseT = 0.f;
-			}
-			else
-			{
-				if (T.Step == 1) UE_LOG(LogTemp, Display, TEXT("TAG feeltest: the tap's windup needed no switch this time (clip key %d)"), LastThrow.ClipKey);
+				Check(false, FString::Printf(TEXT("step %d: sacked in the wind-up on 5 plays running"), T.Step));
 				Next();
 			}
 		}

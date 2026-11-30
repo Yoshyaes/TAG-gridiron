@@ -552,3 +552,144 @@ capture's root carried him into the defender's path. Still wrong: what the sim s
 catch a frame after the pass leaves) has no plan; when the sim's catch comes late the ball waits in his hands while the
 sim's ball is still 1-3 m out (51 contacts, median 181 cm); the drawn ball leaves the sim's flight by up to ~1 m in the last
 0.5 s; interceptions are no better; the windup is the sim's (0.23 s shown).
+
+### Step 4, round 2: the pass plan on the sim's committed plays (2026-11-29/30)
+
+The sim now commits every play on a pass at the release (`Ball::fcFate .. fcT`, `fcClass`, `fcHand` / `fcHandSide`,
+`fcManAt / fcManVel / fcManFace`, the tipped ball's `fc2*`; re-commits before `fcFreezeT`, counted by `fcCommits`), its
+flight is never bent and its man is on his spot at fcT. `Game/PassPlan.cpp` was rewritten on it:
+- what is planned: the first play on the ball and then the tipped ball's - catches, drops, swats (by gait), linemen's bats
+  and hands up, layouts (the class Dive, receivers and defenders), interceptions (one man or the two-man captures);
+- the pick: the capture's own contact hand on its contact frame put on the sim's hand point at fcT, hips facing
+  fcManFace; cost adds the class, the hand side, the capture's exit speed 0.4 s past the contact against fcManVel, its
+  root at the contact against fcManAt; run-in 0.9 s (0.5 s for a man a human drives);
+- a re-commit re-reads it all: the same moment and under 60 cm is a shift of the scene's anchor, else chosen again;
+- hand-back at the frame nearest the sim's man (25 cm, or the nearest passed, or the capture's end);
+- drawn ball: the sim's, with only the release blend (0.15-0.3 s); on a planned catch it goes from between the hands into
+  the carrying arm over 0.3 s.
+Gone: my arrival estimate (steerVel), the plan's clock nudging (`SetPlanSceneRate`, `PlanRate`), the ghost path and the last
+0.5 s pull onto planned hands, the director's ball bend for passes (kept for a kick's returner only), the football layer's
+receiver dive prime (and `-TagNoDivePrime`). TRIANGLE / Y with a pass in the air is `UserInput::playBall`;
+`-TagPadPlayTest` presses it for a receiver (Flood, the quarterback the CPU's) and a defender (the CPU's Flood against
+Cover 3) and checks the re-commit and that the plan was made as a human's (`FPassPlan::UserPlans`); the test's own presses
+carry a decisive `userPlayBall` (put back after), the calls are Spread Verts so a pass leaves time before its freeze.
+
+After the first measure (qbF_*, the QB rebuild + round 2 as written) also: the capture is chosen at one of a few run-ins
+(0.9 down to 0.35 s); a capture whose ball path comes within 35 cm of its pelvis-head line before the hands costs more
+(`ball to torso` in the pick line); the start warp cap 45 -> 75 cm (at 45 the capture was moved to the body in 7 starts of
+10, its hands off the ball); the release blend measured against the sim's launch point (`Ball::relAt`), not the ball a step
+or two into its flight; the catch's hands-to-arm blend once a catch (it restarted every 0.3 s while held); the placed-dive
+lay-out after an incompletion deleted (its man lay on the turf while the sim ran him on: the 3-3.5 m glides); and
+`AAthlete::EndReplay` goes straight back to the live pose (blended out of the replay's last pose - the play's end - men long
+since up rose off the turf in 8 frames on the cut: 72 of 76 post-play pop-ups). `pass_plan.py` reads round 2's lines,
+including a per-pass `TAG plan flight` gap.
+
+| 14 seeds (s4B_* round 1 -> qbF_* first round 2 -> r2F_* final) | round 1 | qbF | final |
+|---|---|---|---|
+| catches, ball > 30 cm from both hands at the catch | 154 / 518 (29.7 %) | 14 / 527 (2.7 %) | 14 / 527 (2.7 %); planned 2 / 513 |
+| through the body before the hands, all / flight frames | 81 (15.6 %) / 14 | 36 (6.8 %) / 29 | 24 (4.6 %) / 19 |
+| interceptions far (> 30 cm) | 8 of 13 | 3 of 28 | 3 of 28 |
+| drawn vs sim ball in the air after the release blend, per-pass max | p90 ~1 m | - | 0 cm (all 527) |
+| catch off the sim's moment (planned) | - | - | median 0, max 17 ms |
+| opponent pelvis < 35 cm >= 3 frames in the 1 s after the catch, outside tackle captures | 0.2 % | 0.8 % | 0.6 % |
+| ground glides >= 2 m outside falls (a game) | 47 (9.2 m) | 59 (14.5 m) | 29 (5.2 m) |
+| pop-ups from the ground | 96 | 119 | 40 |
+
+Plan (final): start warp median 62 cm (<= 45 cm 35 %, at the 75 cm cap 201 of 602); the capture's root at the contact 50 cm
+(median) off the sim's man; hand-back gap median 66, p90 148 cm. Still wrong: through the body 4.6 % (one frame each,
+mostly backs on checkdowns: the shown retargeted body is 25-30 cm closer to the ball than the capture's own predicts); 9
+catches on flights too short to plan (< 0.15 s) are far; the warp is large because the captures' hands sit ~50 cm further
+from their root than the sim's hand point does.
+
+## Step 3, render side (2026-11-29: the quarterback's state machine on the sim's committed actions)
+
+The sim's quarterback (committed actions `PlaySim::qbAct`, the dropback `qbDrop*`, the throw committed at its wind-up's
+start `pendingThrow` t0 / at / kind) is played by one state machine, `Render/AthleteQB.cpp` (`AAthlete::DriveQB`, fed each
+frame by `AMatchDirector::SyncPlay` -> `FQBFeed`). States: drop, set (a pocket stance, ball in both hands), move (hitch,
+climb, slide, drift, escape), escape run (tuck / escape to a run, then the scramble loops), throw, follow-through, pump,
+brace, and the human's stick (cont).
+
+How a capture is chosen and played.
+- Every quarterback capture is measured once at load as the game shows it (`Measure`): its root's travel and turn the way
+  `AAthlete::TickFall` carries a fall (`Crel^-1 RM Crel`), where its hips face (thighs), its root speed, a drop's set time
+  and depth, a throw's release (the hand's top before its fastest frame), its wind-up onset and the way its hand goes at
+  the release. Picks are by those measures against the sim's action (way off where he faces, distance the steps can be
+  scaled to, length, start speed, hips gap), never by name.
+- Library (loaded at the quarterback's setup, `QBWarm`): 28 drops (UC 1/3/5/7, gun 1/3/5, rollouts), 5 pocket stances,
+  `QB_InPocket_Prep4Hit`, 22 pocket moves (Avoid_Small D1-D8, Pocket_Walk_Shuffle, 6643 walks, Stand_to_D3/5/7, contact
+  avoids), 8 starts and 9 stops (12xx), 19 ways out (to-scramble turns, prep step, karaoke, swivels, scramble starts), 3 set
+  and 8 moving pumps. Throws and shovels are the streamed families.
+- Root drive (`QBRootBegin / QBRootTick`): a capture's root carries the actor - its travel and its turn - from where the
+  body stands, bent onto the sim's end of the action: turned <= 25 deg (eased in along the path), its steps scaled 0.6-1.3
+  (the stride layer), the rest put in along the way. Drops lay the capture's path on the sim's and the body turns into it
+  over its first 0.3 s (the gun drops are filmed from a quarterback already side-on: he opens as he takes the snap). The
+  follower is not used for his captures; stances hold where he stands (closing <= 35 cm in 0.5 s).
+- Clocks: every capture of a step is set to its frame on the sim's clock each frame (rate 0 on the body); a throw starts at
+  `t0` from `Rel - (at - t0)` at rate 1, so its release frame is the sim's release.
+- Upper / lower split, route (a): a second hidden source mesh (`AAthlete::UpperBody`, the mocap rig, ticking only while in
+  use) plays the throw or the pump; the visible body's copy (`FTagRetargetProxy::SplitUpper`, game thread, component space)
+  takes spine_01 and everything on it from it, the spine's turn shared from the legs' hips (spine_01 30 %) to the upper
+  capture's own chest in mesh space (spine_05 100 %). Chosen over an engine layered-blend node: the cooked game cannot host
+  folded node data in a C++ graph (`cooked-mm-host`), and the copy already works in component space on the game thread, so
+  the split is ~60 lines with no new node. A throw committed inside a moving action (slide, drift, escape, a hitch under
+  way) plays on the upper body over the legs' capture until 0.2 s before the release, then the throw's own legs (same
+  clip, same frame) - the legs' root re-aimed onto the throw's path.
+- Aim (`FTagProcInput::AimYawDeg`, `ApplyAim`): the trunk turned about the vertical, shared up the spine; the body itself
+  turns into the throw over the wind-up (<= 35 deg set, 45 on the move); the aim layer takes what is left (<= 40 deg) and a
+  late switch (`throwswitch`) by the release.
+- Throwaways: a set throw (backFoot preferred) with the aim layer. Hit as he throws (`hitthrow`): the hit's jolt on the body
+  springs (`QBHitThrow`), the throw to its release, then the sim's fall. Brace: a free rusher < 0.45 s off and the sim
+  keeping him set -> Prep4Hit. Pump fakes: the set pump whose arm goes nearest his line; moving, the same pump on the upper
+  body over his footwork.
+- Head: his eyes on his read (`PlaySim::qbLook`), on the man in the wind-up (look weight 0.7 over his captures).
+- After the follow-through he is free (motion matching); the live "ready stance" branch skips quarterbacks.
+
+Deleted: the pocket's velocity cascade in `Drive` (drop clip while backing, keyed pocket loop, walk/jog picks; the walk/jog
+picks live on only under the human's stick), the per-QB fixed drop pick, `PlayThrowTimed`, `RetimeThrow`, `PickThrowCapture`,
+`ThrowMoveOf`, `ThrowLibOf`, `PlayShovelTimed`, `PlayPumpFake` (and the PumpFake family), the director's wind-up block and
+its throw `AlignKey`, the throw-event `PlayThrow` fallback, the keyed throw branches for live play, `ThrowTimedSerial /
+ThrowTimedKey / bThrowTimedStand / bThrowTimedTouch / QbStyleOpenFrame / ThrowRetime*`, `bDropped / DropLeft /
+bPocketLoop`, `QBDropShotgun / QBDropUnder`, `DropShotgunSpeed / DropUnderSpeed`. `AlignKey` stays for the handoff,
+catches and swats (not the throw). No new flags. `-TagThrowCam` now films the quarterback from the snap.
+
+Tools: `Tools/Realism/qb_pocket.py RUNS` (clip changes snap -> release, what he shows after the release, root warp /
+body off the sim / foot slide per state, wind-up shown vs the capture's own, drop and move fits).
+
+Numbers, 14 games (same seeds and command line as step 1 / step 4: `%LOCALAPPDATA%/TAGAnim/qbF_*`; before = b266485,
+`s4A_*`; the sim also changed in between - its committed quarterback - so plays differ: 999 against 1008):
+
+| measure | before (s4A) | after (qbF) |
+|---|---|---|
+| wind-up on screen vs the capture's run-in from its first frame (throw_fit) | 0.23 vs 0.50 s, fit 0.47, 92 % under 0.6 | 0.33 vs 0.47 s, fit 0.75, 11 % under 0.6 |
+| capture run-in never shown (throw_fit) | 0.29 s | 0.10 s (the set stance before the hands move) |
+| wind-up shown vs the capture's own hands part (onset -> release, qb_pocket) | - | 0.37 vs 0.33 s (shown / own 1.12: the whole hands part, at rate 1) |
+| standing throws on a run / rollout capture | 0 of 406 | 0 of 555 |
+| QB body changes snap -> release (qb_pocket; arch probe's count in brackets) | median 5, mean 4.87 (7) | median 4, mean 3.73 |
+| after the release in live play: a pre-snap stance / any standing idle | 6.9 % / 15.7 % | 0 % / 4.7 % (matched stands after the follow-through) |
+| root warp: the capture's own end off the sim's (drop / move / throw / follow) | follower, not measured | median 15 / 46 / 24 / 23 cm; after the turn and the steps' scale: 5 / 9 / 24 / 22 cm |
+| body off the sim's man (median of each action's max) | (follower limit 60 cm) | drop 30, move 10, set 5, follow-through 55 cm |
+| planted-foot slide as shown, pocket (drop, set, moves) | not measured | 1.45 cm/s (stances 3.1, drops 0.8, moves 1.4) |
+| drops: depth off the sim's / rate | fixed per QB, rate 0.7-1.5 by speed | 5 cm / 1.03 (11 captures used) |
+| throws on the upper body over a moving action | none (no split) | 13.5 % |
+| ground glides >= 2 m (review def.) / pop-ups | 51 (30) / 82 | 59 (29) / 119 - the QB's: 1 (a get-up after a sack) / 1; the rise is DBs' and receivers' get-ups after catches and interceptions |
+
+Films (`-TagThrowCam -TagHlCamOnly -TagCloseCamScale=0.8`, seeds 11 and 41): reels per action in
+`C:\Users\soon2\Videos\TAGQBPocket\reels` (`<action>.mp4` + `frames_<action>` to step through, `index.txt` the source
+clip and frames). Seen on film: drops read as drops (the gun drop opens to side-on as he takes the snap and drops with the
+ball at his chest, the under-centre five-step turns and backpedals), the set is a real pocket stance (two hands on the ball,
+side-on, knees flexed, feet active), hitches and drifts step with the ball held, the throw takes the ball back low, up behind
+the head, released on the ball's frame (clip time 0.50 on its measured 0.50) and plays its follow-through.
+
+Still wrong / not shown: the sim's hitch (0.85 m) is shorter than every side-on step-up capture (1.3-1.6 m), so most
+hitches play at 0.6 of their stride; a gun drop's 60-90 deg open in 0.3 s can look quick; the follow-through lets the body
+drift up to ~0.5 m off the sim's man, closed by the drift-back after it; the throw camera swaps sides as he turns into a
+throw. Not seen in these CPU games: moving throws (no commit at 2.5 m/s+), shovels, pumps (the CPU does not pump; a
+human's pump is in the pad tests), braces (a free man closing on a set quarterback makes the sim move him first), tucks.
+
+Human quarterback (gate feel test): the wind-up on the first sim step after the press; press to the drawn release frame
+353-362 ms (the ball leaves 345-358 ms after the press, the capture's release frame +4 to +9 ms off it); the double tap
+plays the set pump. The feel test now checks "the throw drawn is a capture whose release meets the ball" (one capture
+from the press, its release within 50 ms of the ball's) in place of the deleted mid-wind-up switch's checks. Gate subset
+(build-sim, simtests 88/88, digest as blessed, build-editor, input, multi, padplay, feel, hitstop, hitstop-off, replay,
+shots, pace, callcoach, soak, crashes): all pass but one padplay check, the user defender's TRIANGLE play on the ball
+("the play stayed another man's", the pass plan's user plans - not a quarterback path).

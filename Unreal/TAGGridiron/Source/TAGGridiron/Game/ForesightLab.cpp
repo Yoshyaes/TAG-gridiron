@@ -732,7 +732,7 @@ void FForesightLab::SampleFrame(AMatchDirector& D, FMeter& M, bool bLive, double
 		X.ClipT = A->OneShotClipT();
 		X.Rate = A->OneShotRateNow();
 		X.bThrow = A->IsThrowing();
-		X.ThrowClip = A->ThrowTimedClip.Get();
+		X.ThrowClip = A->QBThrowShown() ? A->ShownClip() : nullptr; // (the quarterback's state machine's throw, Render/AthleteQB.cpp)
 	};
 	if (bLive)
 	{

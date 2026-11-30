@@ -3764,8 +3764,11 @@ void AMatchDirector::CallPlays(bool bTwo)
 	bHurryNext = bSpikeNext = false;
 	if (bPadPlayTest && !bTwo)
 	{
-		// (the pad test's calls: a run for the user's offense, Cover 3 for his defense)
-		const tag::OffPlay* Op = UserOff() ? tag::playById("i_power") : G.cpuOffense();
+		// (the pad test's calls: a run for the user's offense, Cover 3 for his defense; a deep pass - Spread Verts, its flights
+		// long enough to press in before the sim's freeze - on either side while that side's TRIANGLE-for-the-ball check is
+		// still to come, Game/MatchPadPlay.cpp)
+		const tag::OffPlay* Op = UserOff() ? tag::playById(PadPlay.BallStage[0] < 9 ? "empty_verts" : "i_power")
+			: PadPlay.BallStage[1] < 9 ? tag::playById("empty_verts") : G.cpuOffense();
 		if (UserOff()) LastUserPlay = Op;
 		return Finish(Op, UserDef() ? tag::defById("base_c3") : G.cpuDefense(*Op));
 	}
@@ -5726,6 +5729,55 @@ void AMatchDirector::FireHeldTackle(const FHeldTackle& H)
 	if (!Cr->IsFalling()) Cr->FallAlone(H.Spot);
 }
 
+/** The quarterback's committed footwork and throw this frame, for his state machine (FQBFeed, Render/AthleteQB.cpp). */
+static FQBFeed QBFeedOf(const tag::PlaySim& S, const tag::Ent& Q, int32 Dir, float Alpha)
+{
+	using TagCoords::ToWorld;
+	auto VelW = [Dir](const tag::V2& V) { return (Dir > 0 ? FVector(V.x, -V.y, 0) : FVector(-V.x, V.y, 0)) * TagCoords::YD; };
+	FQBFeed F;
+	F.Frame = GFrameCounter;
+	F.Serial = S.serial;
+	F.Ts = S.t - (1.0 - FMath::Clamp(static_cast<double>(Alpha), 0.0, 1.0)) * tag::SIM_DT;
+	const tag::QbAction& A = S.qbAct;
+	F.Act = static_cast<uint8>(A.kind);
+	F.ActN = A.n;
+	F.ActT0 = A.t0;
+	F.ActDur = A.dur;
+	F.bCont = A.cont;
+	F.From = ToWorld(A.from.x, A.from.y, Dir);
+	F.To = ToWorld(A.to.x, A.to.y, Dir);
+	F.V0 = VelW(A.v0);
+	F.V1 = VelW(A.v1);
+	F.FaceYaw = TagCoords::FaceToYaw(A.face, Dir);
+	F.Drop = static_cast<uint8>(S.qbDrop);
+	F.DropT0 = S.qbDropT0;
+	F.DropPlantT = S.qbDropPlantT;
+	F.DropDepthCm = static_cast<float>(S.qbDropDepth * TagCoords::YD);
+	if (S.pendingThrow)
+	{
+		const tag::PlaySim::PendingThrow& P = *S.pendingThrow;
+		F.bPending = true;
+		F.ThrowT0 = P.t0;
+		F.ThrowAt = P.at;
+		F.ThrowKind = static_cast<uint8>(P.kind);
+		F.bSwitched = P.switched;
+		F.bUser = P.user;
+		F.Target = P.tgt ? ToWorld(P.tgt->pos.x, P.tgt->pos.y, Dir, 1.4)
+			: ToWorld(Q.pos.x + FMath::Cos(A.face) * 20.0, Q.pos.y + FMath::Sin(A.face) * 20.0, Dir, 1.4);
+	}
+	if (S.passThrown && S.lastThrow) { F.bReleased = true; F.RelT = S.lastThrow->at; }
+	double Eta = 99.0;
+	for (const tag::Ent* D : S.ents)
+	{
+		if (D->side == Q.side || !D->free() || (D->state != tag::EntState::Rush && !D->isDL)) continue;
+		const double E = (tag::dist(D->pos, Q.pos) - 1.1) / FMath::Max(4.0, D->speed());
+		if (E < Eta) { Eta = E; F.RushAt = ToWorld(D->pos.x, D->pos.y, Dir); }
+	}
+	F.RushEta = static_cast<float>(Eta);
+	F.SimVel = VelW(Q.vel);
+	return F;
+}
+
 void AMatchDirector::SyncPlay(float Dt, float Alpha)
 {
 	if (!Sim) return;
@@ -5934,6 +5986,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				}
 			}
 		if (const FVector* Ws = WalkSep.Find(E); Ws && State == EMatchState::Presnap) Loc += *Ws;
+		// the quarterback's committed footwork and throw: his state machine plays them (Render/AthleteQB.cpp)
+		if (E == Sim->qb && Sim->isLive() && !Sim->preSnap()) A->FeedQB(QBFeedOf(*Sim, *E, Dir, Alpha));
 		A->Drive(Loc, Yaw, VelW, static_cast<float>(E->vmax), AnimName, AnimT, Dt, E->isOL || E->isDL);
 		A->SetSelected(false); // (the user's man is marked by the overlay ring and chevron: UpdateLineBars)
 		A->SetLabel(FString()); // receivers' buttons are drawn by the overlay (UpdateIcons)
@@ -6151,27 +6205,13 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				FVector Hand;
 				if (Q->GetBallHold(Hand, Rr)) { ReleaseHandW = Hand; ReleaseSerial = Sim->serial; }
 			}
-			// the throw that fits the pass (already under way when the windup was timed to this release)
-			if (AAthlete* Q = ThrowTimedSerial == Sim->serial ? nullptr : AthOf(Ev.a))
-			{
-				const double D = tag::dist(Ev.a->pos, Ev.b->pos);
-				const double Sp = tag::len(Ev.a->vel);
-				double Rush = 99.0;
-				for (const tag::Ent* O : Sim->ents)
-					if (O->side != Ev.a->side) Rush = FMath::Min(Rush, tag::dist(O->pos, Ev.a->pos));
-				int32 K = FAthleteAssets::ThrowSet;
-				static int32 GPressSeq = 0;
-				// (his feet as the ball goes: set under AAthlete::ThrowMovingCm, as the timed windup picks it)
-				const FVector VW = (Dir > 0 ? FVector(Ev.a->vel.x, -Ev.a->vel.y, 0) : FVector(-Ev.a->vel.x, Ev.a->vel.y, 0)) * YD;
-				const FVector AimW = (ToWorld(Ev.b->pos.x, Ev.b->pos.y, Dir) - ToWorld(Ev.a->pos.x, Ev.a->pos.y, Dir)).GetSafeNormal2D();
-				if (VW.Size2D() >= AAthlete::ThrowMovingCm) K = FVector::DotProduct(VW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
-				else if (Rush < 1.6) K = (GPressSeq++ % 2) ? FAthleteAssets::ThrowSidearmK : FAthleteAssets::ThrowFadeK;
-				else if (Sim->ball.lob) K = FAthleteAssets::ThrowTouchK;
-				else if (D > 28.0) K = FAthleteAssets::ThrowDeepK;
-				else if (D < 10.0) K = FAthleteAssets::ThrowQuickK;
-				Q->PlayThrow(K, VW, AimW);
-				UE_LOG(LogTemp, Verbose, TEXT("TAG throw kind %d (%.0f yd, qb %.1f yd/s, rush %.1f yd%s)"), K, D, Sp, Rush, Sim->ball.lob ? TEXT(", lob") : TEXT(""));
-			}
+			// (the throw on his body is his state machine's, from its wind-up: Render/AthleteQB.cpp)
+		}
+		else if (Ev.type == "hitthrow" && Ev.a && Ev.b)
+		{
+			// hit as he throws: the hit's jolt on him through the rest of the throw (he goes down with the sim)
+			if (AAthlete* Q = AthOf(Ev.b))
+				Q->QBHitThrow(Dir > 0 ? FVector(Ev.a->vel.x, -Ev.a->vel.y, 0) * YD : FVector(-Ev.a->vel.x, Ev.a->vel.y, 0) * YD, Ev.a->p ? static_cast<float>(Ev.a->p->weightLb) * 0.4536f : 110.f);
 		}
 		else if (Ev.type == "shed" && Ev.a && Ev.b)
 		{
@@ -6194,7 +6234,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		}
 		else if (Ev.type == "pump" && Ev.a)
 		{
-			if (AAthlete* Q = AthOf(Ev.a)) Q->PlayPumpFake();
+			if (AAthlete* Q = AthOf(Ev.a)) Q->QBPump(); // (the pump capture for how he moves: Render/AthleteQB.cpp)
 		}
 		else if ((Ev.type == "int" || Ev.type == "pbu") && Ev.a)
 		{
@@ -6202,7 +6242,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			if (AAthlete* Df = AthOf(Ev.a); Df && !Df->IsFalling())
 			{
 				if (Ev.type == "int") { if (!(bIntPaired && FatePrimedSerial == Sim->serial) && !(IntPrimedSerial == Sim->serial && SwatBy == Ev.a) && !FPassPlan::Of(this).Owns(Ev.a)) Df->PlayBallDefense(0, true); } // (the two-man capture already has it, or his own started before the ball got there, or the pass plan's)
-				else if (!(SwatSerial == Sim->serial && SwatBy == Ev.a))
+				else if (!(SwatSerial == Sim->serial && SwatBy == Ev.a) && !FPassPlan::Of(this).Owns(Ev.a))
 				{
 					const double Sp = tag::len(Ev.a->vel);
 					Df->PlayBallDefense(Sp < 1.5 ? 2 : 0, false);
@@ -6443,23 +6483,15 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		{
 			// laid out for it: the sim ends the play at the spot, the receiver dives, secures it and gets up
 			// (already in the air for it when the catch was rolled a dive before the ball got there: see DivePrimedSerial)
-			if (AAthlete* R = AthOf(Ev.a); R && DivePrimedSerial != Sim->serial) R->PlayDiveAttempt();
+			if (AAthlete* R = AthOf(Ev.a); R && DivePrimedSerial != Sim->serial && !FPassPlan::Of(this).Owns(Ev.a)) R->PlayDiveAttempt();
 		}
 		else if (Ev.type == "slide" && Ev.a)
 		{
 			// a scrambling quarterback giving himself up: the sim ends the play where he goes down, he slides in feet first
 			if (AAthlete* Q = AthOf(Ev.a)) Q->PlaySlide();
 		}
-		else if (Ev.type == "incomplete" && Ev.a)
-		{
-			// a ball just out of reach of a receiver still running at it: he lays out for it
-			const tag::Ball& Bi = Sim->ball;
-			const double Gap = tag::dist(tag::V2{Bi.pos.x, Bi.pos.y}, Ev.a->pos);
-			if (Gap > 1.0 && Gap < 3.5 && tag::len(Ev.a->vel) > 3.0)
-				if (AAthlete* R = AthOf(Ev.a))
-					// (not over the drop or catch already playing for this ball: cut into, it switched clips mid-reach)
-					if (AAthlete::ArmSweepOff() || (!(PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && R->OneShotClipT() >= 0.f) && !FPassPlan::Of(this).Owns(Ev.a))) R->PlayDiveAttempt();
-		}
+		// (a ball nobody gets to - the sim's fcFate 5 - is not laid out for once it is down: that dive came after the ball,
+		// its man lying on the turf while the sim ran him on - 3-3.5 m glides on the placed dive, qbF 2026-11-29)
 		else if (Ev.type == "catch" && Ev.a)
 		{
 			// catch type from the ball's height, the receiver's speed, the ball's direction and the sideline
@@ -6494,7 +6526,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	}
 	const FVector BallW = ToWorld(B.pos.x, B.pos.y, Dir, B.pos.z);
 	const FVector BallVelW = Dir > 0 ? FVector(B.vel.x, -B.vel.y, B.vel.z) * YD : FVector(-B.vel.x, B.vel.y, B.vel.z) * YD;
-	// Seconds until the ball in the air meets a man (the sim's own moment, PlaySim::homeBall): when it is nearest him on
+	// Seconds until the ball in the air meets a man (from the ball's own path and his run): when it is nearest him on
 	// the ground plane, or comes down to his hands (a yard up) if that is sooner than it would be at the turf. The
 	// catches, swats and dives are timed to it; the flight's planned end (flightT) is where the throw was aimed, up to
 	// 0.2 s off when the ball actually gets to him.
@@ -6658,109 +6690,14 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			if (AAthlete* R = AthOf(Rt); R && R->PlayKickCatch(tag::len(Rt->vel) > 2.0, static_cast<float>(Left)))
 				KickCatchSerial = Sim->serial;
 	}
-	// the windup: the throw that fits the pass starts as the sim starts the throw, timed so its release is the sim's
-	// (it used to start at the release itself, from 7 frames before: the ball was away before the arm came through)
-	// (a throw-away too: it had no windup, and its keyed throw played from 7 frames before its release at the release - the
-	// arm came through after the ball was gone)
-	const bool bWindAway = Sim->pendingThrow && Sim->pendingThrow->away && !AAthlete::ArmSweepOff();
-	if (Sim->pendingThrow && !Sim->passThrown && Sim->qb && ThrowTimedSerial != Sim->serial && ((!Sim->pendingThrow->away && Sim->pendingThrow->tgt) || bWindAway))
-		if (AAthlete* Q = AthOf(Sim->qb))
-		{
-			const tag::Ent* QE = Sim->qb;
-			const double D = Sim->pendingThrow->tgt ? tag::dist(QE->pos, Sim->pendingThrow->tgt->pos) : 20.0;
-			double Rush = 99.0;
-			for (const tag::Ent* O : Sim->ents)
-				if (O->side != QE->side) Rush = FMath::Min(Rush, tag::dist(O->pos, QE->pos));
-			// how he moves through the windup the capture shows: while a throw is pending the sim steers him toward a third
-			// of his speed (PlaySim::thinkQB), by its own motion law (PlaySim::steerVel, read only) - his mean velocity from
-			// now to the release. (His speed as the windup started, over 2.5 yd/s, picked a rollout for a man the sim had all
-			// but stopped; under it the set family, which held rollouts and running throws: review 04, A.)
-			FVector MoveW = FVector::ZeroVector;
-			{
-				tag::V2 V = QE->vel, Sum{0.0, 0.0};
-				int32 Nv = 0;
-				for (double Tw = 0.0; Tw < Sim->pendingThrow->at - Sim->t && Nv < 120; Tw += tag::SIM_DT, ++Nv)
-				{
-					V = Sim->steerVel(QE, V, tag::scale(V, 0.3), tag::SIM_DT);
-					Sum = tag::add(Sum, V);
-				}
-				const tag::V2 Mean = Nv ? tag::scale(Sum, 1.0 / Nv) : QE->vel;
-				MoveW = (Dir > 0 ? FVector(Mean.x, -Mean.y, 0) : FVector(-Mean.x, Mean.y, 0)) * YD;
-			}
-			const FVector AimW = Sim->pendingThrow->tgt ? (ToWorld(Sim->pendingThrow->tgt->pos.x, Sim->pendingThrow->tgt->pos.y, Dir) - ToWorld(QE->pos.x, QE->pos.y, Dir)).GetSafeNormal2D()
-				: Q->GetActorForwardVector();
-			const bool bMovingW = MoveW.Size2D() >= AAthlete::ThrowMovingCm;
-			int32 K = FAthleteAssets::ThrowSet;
-			static int32 GPressSeqW = 0;
-			const bool bWindTouch = Sim->pendingThrow->lob || Sim->pendingThrow->style == 2;
-			bThrowTimedStand = false;
-			if (bMovingW) K = FVector::DotProduct(MoveW, Q->GetActorRightVector()) > 0.f ? FAthleteAssets::ThrowRunRK : FAthleteAssets::ThrowRunLK;
-			else if (Rush < 1.6) K = (GPressSeqW++ % 2) ? FAthleteAssets::ThrowSidearmK : FAthleteAssets::ThrowFadeK;
-			else
-			{
-				// (set and clear of the rush: the pass type picks the throw - and a pass settled in the windup re-picks it below)
-				bThrowTimedStand = true;
-				K = bWindTouch ? FAthleteAssets::ThrowTouchK : D > 28.0 ? FAthleteAssets::ThrowDeepK : D < 10.0 ? FAthleteAssets::ThrowQuickK : FAthleteAssets::ThrowSet;
-				// a player's pass whose type is still open (pressed, not let go, no L1 / L2: FeelThrow) starts as the set throw -
-				// the touch pass's own family, so a tap that turns out a lob goes on in it unchanged; the quick and the deep
-				// throws are a bullet's only (a switch from one of them into the set throws 0.12 s before the release showed:
-				// transition jerk 6.7)
-				if (QbStyleOpenFrame == GFrameCounter && !bWindTouch && (K == FAthleteAssets::ThrowQuickK || K == FAthleteAssets::ThrowDeepK)) K = FAthleteAssets::ThrowSet;
-			}
-			ThrowTimedKey = K;
-			bThrowTimedTouch = bWindTouch;
-			// (a man a few yards off: the pack's shovel - underhand, out of the set or on the move)
-			const bool bShovel = Sim->pendingThrow->shovel; // (the sim's call as the throw started: the clip and the flight agree)
-			if (bShovel) Q->PlayShovelTimed(bMovingW, static_cast<float>(Sim->pendingThrow->at - Sim->t));
-			else Q->PlayThrowTimed(K, static_cast<float>(Sim->pendingThrow->at - Sim->t), MoveW, AimW);
-			UE_LOG(LogTemp, Display, TEXT("TAG throw type: style %d lob %d %s, %.1f yd, clip key %d"), Sim->pendingThrow->style, Sim->pendingThrow->lob ? 1 : 0,
-				bShovel ? TEXT("shovel") : TEXT("overhand"), D, K);
-			if (bShovel) bThrowTimedStand = false;
-			ThrowTimedSerial = Sim->serial;
-		}
-	// the pass settled in the windup (the player's throw starts on the press and a tap turns out a lob, L1 a high one:
-	// Game/MatchFeel.cpp): the throw that fits it from here, timed to the same release - a lob does not finish as the quick or
-	// the deep throw it started as. (The clip change is dead-blended; too near the release it is left alone.)
-	if (Sim->pendingThrow && !Sim->passThrown && Sim->qb && ThrowTimedSerial == Sim->serial && bThrowTimedStand && !Sim->pendingThrow->away && Sim->pendingThrow->tgt)
-	{
-		const bool bRtTouch = Sim->pendingThrow->lob || Sim->pendingThrow->style == 2;
-		const float RtIn = static_cast<float>(Sim->pendingThrow->at - Sim->t);
-		AAthlete* RtQ = AthOf(Sim->qb);
-		if (bRtTouch != bThrowTimedTouch && RtIn > 0.05f && RtQ)
-		{
-			const double RtD = tag::dist(Sim->qb->pos, Sim->pendingThrow->tgt->pos);
-			const int32 RtK = bRtTouch ? FAthleteAssets::ThrowTouchK : RtD > 28.0 ? FAthleteAssets::ThrowDeepK : RtD < 10.0 ? FAthleteAssets::ThrowQuickK : FAthleteAssets::ThrowSet;
-			const int32 XfjBefore = RtQ->ClipXfjN;
-			const bool bSwitched = RtQ->RetimeThrow(RtK, RtIn);
-			if (bSwitched)
-			{
-				++ThrowRetimes;
-				ThrowRetimeSerial = Sim->serial;
-				ThrowRetimeAt = FPlatformTime::Seconds();
-				ThrowRetimeXfjN = XfjBefore;
-			}
-			UE_LOG(LogTemp, Display, TEXT("TAG throw re-picked in the windup: %s, clip key %d -> %d (%s), %.2f s before the release"), bRtTouch ? TEXT("now a lob / high") : TEXT("now driven"),
-				ThrowTimedKey, RtK, bSwitched ? TEXT("switched") : TEXT("the clip playing already fits"), RtIn);
-			ThrowTimedKey = RtK;
-			bThrowTimedTouch = bRtTouch;
-		}
-	}
-	// the captures' key moments on the ball's: the windup's release on the sim's release (it moves - a pass held for the
-	// receiver's break), a primed catch's, swat's or interception's hands on the ball when it meets the man (sooner or later
-	// than the flight's plan). Each capture's own rate is steered for it (AAthlete::AlignKey, 0.7-1.4); the 27 Nov arm audit
-	// had releases and catches up to a quarter second off the ball.
-	if (Sim->pendingThrow && !Sim->passThrown && Sim->qb && ThrowTimedSerial == Sim->serial)
-		if (AAthlete* Aq = AthOf(Sim->qb); Aq && Aq->IsThrowing()) Aq->AlignKey(static_cast<float>(Sim->pendingThrow->at - Sim->t));
-	// ---- the pass's play on the ball planned at the release (Game/PassPlan.h): the catch, the drop, the interception (and
-	// the tipped ball's man once it is tipped) - the capture chosen and placed from the forecast, its root carrying the body,
-	// the drawn ball flown to its hands. What it plans is not started again below.
+	// ---- the pass's plays on the ball as the sim commits them (Game/PassPlan.h): the catch, the drop, the swat, the bat, the
+	// layout, the interception and the tipped ball's second play - the capture chosen at its run-in, its contact hand on the
+	// sim's hand point at the sim's moment, its root carrying the body. What it plans is not started again below.
 	FPassPlan& PPlan = FPassPlan::Of(this);
 	PPlan.Tick(*this, Dt);
-	// ---- the play on the ball from the forecast at the release (PlaySim Ball::fcFate .. fcT; arm sweep 3) the plan does not
-	// take: a breakup's swat, a bat, a dive, a miss, and a drop or an interception whose plan found no capture - the man it
-	// names goes into it as soon as the capture has run-in for it, picked from where and how high the ball will be played and
-	// timed over the whole run-in onto fcT; a revision (fcRev) re-picks from the revised forecast. The 0.4 s roll and the dive
-	// prime below stand aside while it runs.
+	// ---- what the plan found no capture for (and a ball nobody gets to: a miss), from the same commitment (Ball::fcFate ..
+	// fcT): the man it names goes into the reactive capture as soon as it has run-in for it, picked from where and how high
+	// the ball will be played and timed onto fcT; a re-commit (fcRev) re-picks.
 	const bool bFcPath = !AAthlete::ArmSweepOff() && B.mode == tag::BallMode::Air && Sim->isLive() && !Sim->cfg.kick && B.target && !B.away && !B.tumble &&
 		B.fcFate != 0 && B.fcT > 0.0;
 	if (bFcPath)
@@ -6825,7 +6762,12 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				SwatSerial = Sim->serial;
 				SwatBy = B.fcBy;
 			}
-			else if ((Fate == 1 || Fate == 2) && PPlan.Owns(Main)) bOk = true;
+			else if (PPlan.Owns(Main))
+			{
+				// (the pass plan's: a catch, a drop, a swat or bat, a dive - Game/PassPlan.h)
+				bOk = true;
+				if (Fate == 3) { SwatSerial = Sim->serial; SwatBy = Main; }
+			}
 			else bOk = StartOn(Main, false);
 			// (arm sweep 5: a breakup or an interception catch with no capture short enough for the time left yet is asked
 			// for again next frame, down to 0.2 s out - PlayBallDefense picks only one whose run-in fits)
@@ -7024,7 +6966,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	}
 	else if (B.mode == tag::BallMode::Air && Sim->isLive() && Sim->cfg.kick && KickCatchSerial == Sim->serial && Sim->returner)
 		if (AAthlete* Ar = AthOf(Sim->returner)) Ar->AlignKey(static_cast<float>(Sim->cfg.kick->hang - B.t));
-	// the pass's outcome, rolled by the sim ~0.4 s before it gets there (PlaySim::preRollCatch): the interaction it is
+	// (the arm sweep off: the pass's outcome - Ball::fate, the sim's commitment - from 0.4 s before it gets there) the interaction it is
 	// starts now, in time - the defender and the receiver in one of the pack's two-man interceptions, the named defender's
 	// breakup, the receiver's drop (a catch is primed below as before). An interception's pair is chosen from where the
 	// two men are and the ball's height; both play from as far before its catch as the ball has left to fly.
@@ -7147,21 +7089,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					A->PlayBallDefense(Gait, false, !AAthlete::ArmSweepOff() && TSwat > 0.0 ? static_cast<float>(TSwat) : -1.f, static_cast<float>(SwZ * YD));
 				}
 			}
-			// (timed to when the ball meets him, CcContactIn, and the capture started so its hands are on the ball then:
-			// PlayCatch's CatchIn. A catch the sim rolled as a dive - Ball::fateDive - is the layout, started now, in the air
-			// when the ball gets there; it started at the sim's catch, with the ball already his. -TagNoDivePrime: as before.)
-			const double TCatch = bTarget ? CcContactIn(E) : -1.0;
-			static const bool bNoDivePrime = FParse::Param(FCommandLine::Get(), TEXT("TagNoDivePrime"));
-			if (bTarget && E->side == tag::Side::Off && !B.away && TCatch > 0.0 && TCatch <= 0.3 && PrimedSerial != Sim->serial && B.fate == 1 && B.fateDive && !bNoDivePrime)
-			{
-				PrimedSerial = Sim->serial;
-				PrimedCatcher = E;
-				DivePrimedSerial = Sim->serial;
-				A->PlayDiveAttempt(static_cast<float>(TCatch));
-				UE_LOG(LogTemp, Display, TEXT("TAG dive catch primed: #%d, %.2f s out"), E->p->number, TCatch);
-			}
-			// (the catch itself is the pass plan's from the release - Game/PassPlan.h - or, with nothing planned, the reactive
-			// one at the sim's catch: the timed starts 0.3-0.6 s out are gone)
+			// (a layout, a catch, a drop, a swat: the pass plan's from the commit - Game/PassPlan.h - or, with nothing planned, the
+			// reactive one at the sim's event)
 			// eyes on the ball in the air: the man it is thrown or kicked to, anyone it is coming down near, the passer
 			// and the kicker watching it go. The rest look where it is going (the man it is meant for), at eye level:
 			// all 22 tracking a punt's hang overhead read as the whole field staring into the stands
@@ -7216,6 +7145,10 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			else if (MeshBack && E == MeshBack)
 				F.LookWorld = ToWorld(Sim->mesh().at.x + Sim->mesh().dir.x * 6.0, Sim->mesh().at.y + Sim->mesh().dir.y * 6.0, Dir) + FVector(0, 0, 120);
 			else if (F.bHasBall && bQB && B.target) F.LookWorld = AthOf(B.target)->BoneWorld(TEXT("head"));
+			// (the quarterback in the pocket: his eyes on the man he throws to in the wind-up, before it on the read he is on -
+			// PlaySim::qbLook, the man the zones read his eyes by)
+			else if (F.bHasBall && E == Sim->qb && Sim->pendingThrow && Sim->pendingThrow->tgt) F.LookWorld = AthOf(Sim->pendingThrow->tgt)->BoneWorld(TEXT("head"));
+			else if (F.bHasBall && E == Sim->qb && Sim->qbLook && Sim->isLive()) F.LookWorld = AthOf(Sim->qbLook)->BoneWorld(TEXT("head"));
 			else if (Holder && Holder != E) F.LookWorld = AthOf(Holder)->BoneWorld(TEXT("spine_04"));
 			else F.LookWorld = Me + A->GetActorForwardVector() * 1500.f + FVector(0, 0, 160);
 		}
@@ -7461,50 +7394,28 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	}
 	else
 	{
-		// The pass from the passer's hand: the pass plan (Game/PassPlan.h) draws every thrown pass from the hand that let it go
-		// onto the sim's flight, and a planned play on the ball onto the hands that meet it (the release blend, the ball bend
-		// and the catch's ease are the plan's for those). The rest - a breakup's swat, a bat, a kick's returner, a pass with no
-		// plan left - is drawn as before: the sim's ball, brought onto the hands that play it over its last 0.15 s.
+		// A pass is the sim's ball as it is - its flight is never bent (the sim commits the play at the release and brings the
+		// man's hands to it) - but for its first 0.15-0.3 s, drawn from the hand that let it go onto that flight (the pass
+		// plan's release blend, Game/PassPlan.h). A kick coming down to its returner is brought onto his hands over its last
+		// 0.15 s (35 cm at most, 4.5 m/s: 15 cm a 30 fps frame).
 		FVector At = ToWorld(B.pos.x, B.pos.y, Dir, B.pos.z);
 		FVector PlanAt;
-		if (PPlan.DrawAir(*this, PlanAt))
-		{
-			At = PlanAt;
-			BallBend = FVector::ZeroVector;
-		}
-		else
-		{
-			FVector CcWant = FVector::ZeroVector;
-			// (Filmed: at 45 cm / 3 m/s, weighted in from 0.25 s, the bend was 15-22 cm at the contact and the ball met a
-			// pass catcher 30-46 cm from his hands. Bent at the hands as they were early on, though, it was pulled down to
-			// a man's waist before his capture and the reach had brought them up to it. Now: only the last 0.15 s, when
-			// the capture's hands are coming onto the ball, toward where it sits in them - his hold, the hand bone being
-			// the wrist, 15 cm off a ball held - up to 35 cm, at 4.5 m/s: 15 cm a 30 fps frame, the most the step check
-			// allows.)
-			if (CcWho && CcWhoIn > 0.0 && CcWhoIn <= 0.15 && B.mode == tag::BallMode::Air)
-				if (AAthlete* CcA = AthOf(CcWho))
-				{
-					const float CcT = static_cast<float>(CcWhoIn);
-					const FVector CcHl = CcA->BoneWorld(TEXT("hand_l")), CcHr = CcA->BoneWorld(TEXT("hand_r"));
-					// (both hands when they are together on it; the nearer one for a one-hander or a swat)
-					const bool bCcSwat = !Sim->cfg.kick && B.fate == 3;
-					const bool bCcOne = bCcSwat || FVector::Dist(CcHl, CcHr) > 40.f;
-					FVector CcHand = !bCcOne ? (CcHl + CcHr) * 0.5 : FVector::DistSquared(CcHl, At) < FVector::DistSquared(CcHr, At) ? CcHl : CcHr;
-					FVector CcHoldW;
-					FRotator CcHoldR;
-					// (a one-hander's hold is that hand's; two hands on it take it between them - their hold is one hand's
-					// socket, 10 cm to its side, and the ball was bent past the other hand's fingers to it)
-					if (!bCcSwat && bCcOne && CcA->GetBallHold(CcHoldW, CcHoldR)) CcHand = CcHoldW;
-					const FVector CcBodyV = Dir > 0 ? FVector(CcWho->vel.x, -CcWho->vel.y, 0) * YD : FVector(-CcWho->vel.x, CcWho->vel.y, 0) * YD;
-					const FVector CcMeet = Sim->cfg.kick ? ToWorld(Sim->cfg.kick->landX, Sim->cfg.kick->landY, Dir, 1.3)
-						: At + BallVelW * CcT - FVector(0, 0, 0.5 * tag::G * YD * CcT * CcT);
-					CcWant = (CcHand + CcBodyV * CcT - CcMeet).GetClampedToMaxSize(35.f) * FMath::SmoothStep(0.f, 1.f, (0.15f - CcT) / 0.1f);
-				}
-			// (eased out the same way once the ball is off its flight - on the turf, dead - so it never jumps back onto the
-			// sim's; a new play starts with none)
-			BallBend = BallDrawnSerial == Sim->serial ? FMath::VInterpConstantTo(BallBend, CcWant, Dt, 450.f) : FVector::ZeroVector;
-			At += BallBend;
-		}
+		FVector CcWant = FVector::ZeroVector;
+		if (PPlan.DrawAir(*this, PlanAt)) At = PlanAt;
+		else if (Sim->cfg.kick && CcWho && CcWhoIn > 0.0 && CcWhoIn <= 0.15 && B.mode == tag::BallMode::Air)
+			if (AAthlete* CcA = AthOf(CcWho))
+			{
+				const float CcT = static_cast<float>(CcWhoIn);
+				const FVector CcHl = CcA->BoneWorld(TEXT("hand_l")), CcHr = CcA->BoneWorld(TEXT("hand_r"));
+				const FVector CcHand = (CcHl + CcHr) * 0.5;
+				const FVector CcBodyV = Dir > 0 ? FVector(CcWho->vel.x, -CcWho->vel.y, 0) * YD : FVector(-CcWho->vel.x, CcWho->vel.y, 0) * YD;
+				const FVector CcMeet = ToWorld(Sim->cfg.kick->landX, Sim->cfg.kick->landY, Dir, 1.3);
+				CcWant = (CcHand + CcBodyV * CcT - CcMeet).GetClampedToMaxSize(35.f) * FMath::SmoothStep(0.f, 1.f, (0.15f - CcT) / 0.1f);
+			}
+		// (eased out the same way once the ball is off its flight - on the turf, dead - so it never jumps back onto the sim's;
+		// a new play starts with none)
+		BallBend = BallDrawnSerial == Sim->serial && Sim->cfg.kick ? FMath::VInterpConstantTo(BallBend, CcWant, Dt, 450.f) : FVector::ZeroVector;
+		At += BallBend;
 		// the rigid ball's own orientation (BallPhysics.h): a loose ball, a tipped pass turning over, a dead one bouncing on
 		// (the sim's frame to the world's, as positions go: x and y swap sign with the direction of play)
 		auto ToW = [this](const tag::V3& V) { return Dir > 0 ? FVector(V.x, -V.y, V.z) : FVector(-V.x, V.y, V.z); };
@@ -8353,9 +8264,9 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 			}
 		}
 	}
-	// -TagThrowCam (film only): the quarterback's windup to 0.5 s after the release, from 5.5 m side on (the side he
-	// throws from, the broadcast side when he faces it), chest high - a throw's arm judged on screen. The catch camera
-	// takes over for the ball's last 0.9 s when both are on.
+	// -TagThrowCam (film only): the quarterback from the snap - his drop, his pocket, his wind-up - to 0.5 s after the
+	// release, from 5.5 m side on (the side he throws from, the broadcast side when he faces it), chest high - his footwork
+	// and his throw judged on screen. The catch camera takes over for the ball's last 0.9 s when both are on.
 	static const bool bThrowCam = FParse::Param(FCommandLine::Get(), TEXT("TagThrowCam"));
 	static TWeakObjectPtr<AAthlete> GThrowCamWho;
 	static double GThrowCamUntil = -1.0;
@@ -8365,7 +8276,7 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 		if (GThrowCamSerial != Sim->serial) { GThrowCamWho = nullptr; GThrowCamUntil = -1.0; GThrowCamSerial = Sim->serial; }
 		for (const tag::Ent* E : Sim->ents)
 			if (E->side == tag::Side::Off && E->hasBall)
-				if (AAthlete* Qa = AthleteFor(E->p, Game->poss); Qa && Qa->IsThrowing())
+				if (AAthlete* Qa = AthleteFor(E->p, Game->poss); Qa && (Qa->IsThrowing() || (E == Sim->qb && !Sim->scramble && Sim->t > 0.0)))
 				{
 					GThrowCamWho = Qa;
 					GThrowCamUntil = Sim->t + 0.5;
@@ -8684,6 +8595,11 @@ void AMatchDirector::ReadUserInputSlot()
 		if (PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Top) || PC->IsInputKeyDown(EKeys::Y)) bAggroCatch = true;
 	}
 	else if (P.ball.mode == tag::BallMode::Held && P.ball.holder == P.qb) bAggroCatch = false;
+	// and the press is the man's play on the ball, either side (UserInput::playBall: the sim re-commits the pass's play to
+	// him if he can get his hands to it - the pass plan re-reads it, Game/PassPlan.h)
+	if (P.ball.mode == tag::BallMode::Air && P.user && P.user != P.ball.thrower &&
+		(PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top) || PC->WasInputKeyJustPressed(EKeys::Y)))
+		P.input.playBall = true;
 	// (the quarterback's L1 is the high pass, not a switch: it took him off the quarterback with the ball in his hands)
 	// the switch follows the ball, the button held with the stick picks the man that way, and the stick does not steer
 	// the new man for a beat (Game/MatchFeel.cpp; -TagSwitchOld: the sim's nearest-the-ball switch, as it was)

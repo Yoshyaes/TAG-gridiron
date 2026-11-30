@@ -3,8 +3,11 @@
 // the director did with the press: R1 with the ball covers it up, R1 on defense goes for the strip, L2 held strafes,
 // CROSS held after the whistle hurries up (no call screen: the last play again), TRIANGLE held spikes it, VIEW tapped
 // keeps the camera and VIEW held changes it. Before all that, on the first runs, the move buffer: a second move pressed
-// before the sim allows it still comes within 150 ms. PASS / FAIL lines, "TAG padplaytest done", then the game exits.
+// before the sim allows it still comes within 150 ms. And TRIANGLE for a pass in the air, by the user's receiver and by his
+// defender: the sim re-commits the play and the pass plan plans it as a human's. PASS / FAIL lines, "TAG padplaytest done",
+// then the game exits.
 #include "Game/MatchDirector.h"
+#include "Game/PassPlan.h"
 
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -106,6 +109,139 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 		}
 	}
 	if (T.FlagStage == 1 || T.FlagStage == 2) return; // (nothing else until it is settled)
+
+	// TRIANGLE for the ball in the air (UserInput::playBall), first on the user's offense - Spread Verts, the quarterback the
+	// CPU's from the snap (the user goes to his center), the user put on the man the pass is for once it is thrown - and on
+	// his defense, on the defender the sim plays the ball with. Two checks a side:
+	//  - the press is wired: pressed before the sim's freeze by a man in the sim's roll for the ball, it reaches the sim
+	//    (Ent::ballPressT) and the pass is committed again (Ball::fcCommits) - the first such press passes it; any such press
+	//    that does not is a FAIL at once (so TRIANGLE not wired to playBall fails);
+	//  - the play is planned as a human's: when the play is then his man's, the pass plan plans it as a human's
+	//    (FPassPlan::UserPlans, Game/PassPlan.h).
+	// Passes keep coming until the side is settled or the test's clock reaches kBallBudget s; then a side with no press at
+	// all is a FAIL (nothing proved the button), one whose presses all reached the sim but whose play never became his is
+	// logged, not failed - who plays the ball is the sim's roll, not the button's.
+	// Who is pressed with on defense: the man the sim already has playing it (fcBy on a breakup or interception), else the
+	// man contesting the catch (fcContBy) - only those are in the sim's catch roll (the first defender within reach at the
+	// ball, or the nearest one within the contest radius); a pass with neither, an open receiver, is passed over. (The gate
+	// of 2026-11-30 04:07 pressed with fcDefBy - #50, #72, #50 - men never in the roll: each press re-committed the pass, the
+	// play stayed the receiver's or went to the defender who was, and the fixed three tries ran out.) The press is worth
+	// Tune::userPlayBall on his odds - half a logit; for the test's own presses it is made decisive and put back when the
+	// press's play is over: the press is what is tested, not the odds.
+	constexpr float kBallBudget = 470.f;
+	static double GPressWas = -1.0;
+	static bool GWired[2] = {false, false};
+	static int32 GPresses[2] = {0, 0};
+	if (S && State == EMatchState::Live && Game->phase == tag::GamePhase::Scrimmage && !S->cfg.kick && (UserOff() || UserDef()))
+	{
+		const int32 Si = UserOff() ? 0 : 1;
+		const TCHAR* SideName = Si == 0 ? TEXT("receiver") : TEXT("defender");
+		const tag::Side Mine = Si == 0 ? tag::Side::Off : tag::Side::Def;
+		int32& Stg = T.BallStage[Si];
+		const tag::Ball& B = S->ball;
+		FPassPlan& PP = FPassPlan::Of(this);
+		if (Stg == 0 && Si == 0 && S->user == S->qb && S->t > 0.15 && B.mode == tag::BallMode::Held && B.holder == S->qb &&
+			S->cfg.offPlay && S->cfg.offPlay->type == tag::PlayType::Pass)
+			for (tag::Ent* E : S->ents)
+				if (E->side == tag::Side::Off && E->p && E->p->pos == tag::Pos::C) { S->setSlotEnt(0, E); break; }
+		if (Stg == 0 && T.BallSerial != S->serial && B.mode == tag::BallMode::Air && B.thrower && B.thrower == S->qb && !B.away)
+		{
+			T.BallSerial = S->serial;
+			// the man in the sim's roll for this ball on the user's side, if any
+			tag::Ent* Pick = B.fcBy && B.fcBy->side == Mine ? B.fcBy : Si == 0 ? B.target : B.fcContBy;
+			const TCHAR* Skip = !(B.fcFate >= 1 && B.fcFate <= 4) ? TEXT("nobody plays it")
+				: S->t >= B.fcFreezeT - 0.1 ? TEXT("already past its freeze")
+				: !Pick ? TEXT("no defender in the roll for it (an open receiver)")
+				: Pick->state == tag::EntState::Down ? TEXT("his man is down") : nullptr;
+			if (Skip)
+			{
+				++T.BallSkips[Si];
+				UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: a pass the %s cannot press for (fate %d, %.2f s to the freeze): %s; the next"), SideName, B.fcFate,
+					B.fcFreezeT - S->t, Skip);
+			}
+			else if (S->setSlotEnt(0, Pick))
+			{
+				T.BallWho = Pick;
+				T.BallPlans0 = PP.UserPlans();
+				T.BallCommits0 = B.fcCommits;
+				T.BallT = 0.f;
+				PadKey(EKeys::Gamepad_FaceButton_Top, true);
+				if (GPressWas < 0.0) GPressWas = tag::tune().userPlayBall;
+				tag::tune().userPlayBall = 8.0;
+				Stg = 1;
+				UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: TRIANGLE for the ball, the user on #%d (%s, %s), %.2f s before the freeze"), Pick->p ? Pick->p->number : -1, SideName,
+					Pick == B.fcBy ? TEXT("the man playing it") : Si == 0 ? TEXT("the target") : TEXT("the man contesting it"), B.fcFreezeT - S->t);
+			}
+		}
+		else if (Stg == 1 && (T.BallT += Dt) > 0.1f)
+		{
+			PadKey(EKeys::Gamepad_FaceButton_Top, false);
+			Stg = 2;
+		}
+	}
+	for (int32 Si = 0; Si < 2; ++Si)
+	{
+		int32& Stg = T.BallStage[Si];
+		if (Stg >= 9 || !S) continue;
+		const TCHAR* SideName = Si == 0 ? TEXT("receiver") : TEXT("defender");
+		if (Stg == 1 || Stg == 2)
+		{
+			// (the press's play over - the ball out of the air, or the down ended or replayed: what the sim and the plan made of it)
+			const bool bOver = S->serial != T.BallSerial || !S->isLive() || S->ball.mode != tag::BallMode::Air;
+			if (!bOver) continue;
+			if (Stg == 1) PadKey(EKeys::Gamepad_FaceButton_Top, false);
+			if (GPressWas >= 0.0) { tag::tune().userPlayBall = GPressWas; GPressWas = -1.0; }
+			const tag::Ball& B = S->ball;
+			const bool bSame = S->serial == T.BallSerial;
+			const bool bPressed = bSame && T.BallWho && T.BallWho->ballPressT > 0.0;
+			const bool bRecommit = bSame && B.fcCommits > T.BallCommits0;
+			const bool bHis = bSame && B.fcBy == T.BallWho;
+			const int32 Plans = FPassPlan::Of(this).UserPlans() - T.BallPlans0;
+			Stg = 0;
+			if (!bSame)
+			{
+				UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the %s's press for the ball lost its play; again on the next pass"), SideName);
+				continue;
+			}
+			++GPresses[Si];
+			if (!bPressed || !bRecommit)
+			{
+				// (a qualifying press - before the freeze, by a man in the sim's roll - that did not reach the sim)
+				Check(false, *FString::Printf(TEXT("TRIANGLE with the pass in the air never reached the sim for the user's %s (ballPressT %s, %d re-commits)"),
+					SideName, bPressed ? TEXT("set") : TEXT("not set"), B.fcCommits - T.BallCommits0));
+				Stg = 9;
+				continue;
+			}
+			if (!GWired[Si])
+			{
+				GWired[Si] = true;
+				Check(true, *FString::Printf(TEXT("TRIANGLE with the pass in the air presses for the ball (Ent::ballPressT) and re-commits it (the user's %s, %d re-commits)"),
+					SideName, B.fcCommits - T.BallCommits0));
+			}
+			if (bHis)
+			{
+				Check(Plans > 0, *FString::Printf(TEXT("the user's %s's play on the ball (%s) is the pass plan's, planned as a human's (%d user plans)"),
+					SideName, UTF8_TO_TCHAR(tag::catchClassName(B.fcClass)), Plans));
+				Stg = 9;
+			}
+			else
+			{
+				const int32 ByNum = B.fcBy && B.fcBy->p ? B.fcBy->p->number : -1;
+				UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the user's %s pressed for the ball (%d re-commits); the sim's roll gave the play to #%d (fate %d); again on the next pass"),
+					SideName, B.fcCommits - T.BallCommits0, ByNum, B.fcFate);
+			}
+		}
+		if (Stg == 0 && T.Clock > kBallBudget)
+		{
+			// (the budget's end, between presses)
+			if (!GPresses[Si])
+				Check(false, *FString::Printf(TEXT("TRIANGLE for the ball: no pass the user's %s could press for in %.0f s (%d passed over)"), SideName, kBallBudget, T.BallSkips[Si]));
+			else
+				UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the user's %s pressed for %d passes, each reached the sim; the sim's roll never gave him the play, so the plan as a human's went unchecked on this side"),
+					SideName, GPresses[Si]);
+			Stg = 9;
+		}
+	}
 
 	// first, on the first runs: the move buffer (Game/TagMoveBuffer.h). F (truck) once he has the ball, then G (stiff arm)
 	// pressed 0.47-0.55 s into the truck - before the 0.6 s the sim wants between a carrier's moves (PlaySim::startMove),
@@ -303,6 +439,20 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 		else if (State != EMatchState::Live && T.Step == 9 && S && !S->isLive() && S->result) { Check(false, TEXT("the play ended before L2 was held")); T.Step = 10; }
 		break;
 	default:
+		if (T.BallStage[0] == 0)
+		{
+			// (the user's offense is over: a receiver whose presses reached the sim but whose play the roll never made his is
+			// logged, as at the budget's end; no press at all fails)
+			if (!GPresses[0]) Check(false, TEXT("TRIANGLE for the ball: the user's offense was done before its receiver could press for a pass"));
+			else UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the user's receiver pressed for %d passes, each reached the sim; the play was never his"), GPresses[0]);
+			T.BallStage[0] = 9;
+		}
+		// (the defender's TRIANGLE for the ball still to come: more of the CPU's passes against his defense)
+		if (T.BallStage[1] < 9)
+		{
+			if (State == EMatchState::Presnap && UserOff() && Game->phase == tag::GamePhase::Scrimmage) UserTeam = tag::other(Game->poss);
+			break;
+		}
 		Done();
 		T.Step = 99;
 		T.Clock = -1e9f;

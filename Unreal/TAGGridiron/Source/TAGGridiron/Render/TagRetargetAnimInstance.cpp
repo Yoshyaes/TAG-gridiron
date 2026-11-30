@@ -72,6 +72,14 @@ void FTagRetargetProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeco
 					CopyCS[i].SetScale3D(FVector::OneVector); // component-space translations already carry any scale
 				}
 			}
+			// the quarterback's upper body from its own source over these legs (a throw or a pump fake over his footwork)
+			const USkeletalMeshComponent* Up = I->UpperSource.Get();
+			if (Up && I->UpperW > 0.001f && Up->GetSkeletalMeshAsset() == SM)
+			{
+				const bool bUpCached = (Up->IsUsingExternalInterpolation() || (Up->ShouldUseUpdateRateOptimizations() && Up->AnimUpdateRateParams != nullptr))
+					&& Up->GetCachedComponentSpaceTransforms().Num() == Up->GetComponentSpaceTransforms().Num();
+				SplitUpper(bUpCached ? Up->GetCachedComponentSpaceTransforms() : Up->GetComponentSpaceTransforms(), FMath::Min(I->UpperW, 1.f), DM->GetRefSkeleton());
+			}
 		}
 		else bCopy = false;
 	}
@@ -318,6 +326,7 @@ bool FTagRetargetProxy::Evaluate(FPoseContext& Output)
 		for (int32 k = 0; k < kDevN; ++k) Ja[k] = Jb[k];
 	};
 	ApplyFootballLayer(Output);
+	ApplyAim(Output);
 	Step(1);
 	if (bMeasure) MeasureArms(Output, 1);
 	ApplyOrient(Output);
@@ -505,6 +514,68 @@ void FTagRetargetProxy::ApplyTwist(FPoseContext& Output)
 			Delta.ToSwingTwist(Axis, Swing, Twist);
 			Output.Pose[B].SetRotation((FQuat::Slerp(FQuat::Identity, Twist.Inverse(), 1.f - T.Along) * Output.Pose.GetRefPose(B).GetRotation()).GetNormalized());
 		}
+	}
+}
+
+void FTagRetargetProxy::SplitUpper(const TArray<FTransform>& UpperCS, float W, const FReferenceSkeleton& DR)
+{
+	const int32 N = DR.GetNum();
+	if (CopyMap.Num() != N || CopyHave.Num() != N) return;
+	if (SplitMesh != CopyDstMesh || SplitParent.Num() != N)
+	{
+		SplitMesh = CopyDstMesh;
+		SplitParent.SetNum(N);
+		SplitUpperSet.SetNumZeroed(N);
+		SplitPel = DR.FindBoneIndex(TEXT("pelvis"));
+		const TCHAR* Sp[4] = {TEXT("spine_01"), TEXT("spine_03"), TEXT("spine_04"), TEXT("spine_05")};
+		for (int32 k = 0; k < 4; ++k) SplitSpine[k] = DR.FindBoneIndex(Sp[k]);
+		for (int32 i = 0; i < N; ++i)
+		{
+			int32 P = DR.GetParentIndex(i);
+			while (P != INDEX_NONE && CopyMap[P] == INDEX_NONE) P = DR.GetParentIndex(P);
+			SplitParent[i] = P;
+			const int32 Dp = DR.GetParentIndex(i); // (the ref skeleton lists parents first)
+			SplitUpperSet[i] = i == SplitSpine[0] || (Dp != INDEX_NONE && SplitUpperSet[Dp]);
+		}
+	}
+	if (SplitPel == INDEX_NONE || SplitSpine[0] == INDEX_NONE || SplitSpine[3] == INDEX_NONE || !CopyHave[SplitPel]) return;
+	auto UpAt = [&](int32 D) -> FTransform
+	{
+		const int32 S = CopyMap[D];
+		FTransform T = UpperCS.IsValidIndex(S) ? UpperCS[S] : FTransform::Identity;
+		T.SetScale3D(FVector::OneVector);
+		return T;
+	};
+	SplitNew.SetNum(N, EAllowShrinking::No);
+	const FTransform PelLegs = CopyCS[SplitPel], PelUp = UpAt(SplitPel);
+	// how much of each spine bone's turn is the upper capture's own (mesh space) rather than carried on the legs' hips
+	const float Share[4] = {0.3f, 0.55f, 0.8f, 1.f};
+	for (int32 i = 0; i < N; ++i)
+	{
+		if (!SplitUpperSet[i] || !CopyHave[i] || !UpperCS.IsValidIndex(CopyMap[i])) continue;
+		const int32 P = SplitParent[i];
+		const FTransform Ui = UpAt(i);
+		const FTransform ParentNew = P == INDEX_NONE ? PelLegs : (SplitUpperSet[P] ? SplitNew[P] : CopyCS[P]);
+		const FTransform ParentUp = P == INDEX_NONE ? PelUp : UpAt(P);
+		const FVector LocalT = ParentUp.InverseTransformPositionNoScale(Ui.GetLocation()); // (the bone's offset from its parent, as the upper capture has it)
+		int32 K = -1;
+		for (int32 k = 0; k < 4; ++k) if (SplitSpine[k] == i) K = k;
+		FQuat R;
+		if (K >= 0)
+		{
+			// a spine bone: between its turn carried on the legs' hips and the upper capture's own in mesh space
+			const FQuat OnLegs = PelLegs.GetRotation() * (PelUp.GetRotation().Inverse() * Ui.GetRotation());
+			R = FQuat::Slerp(OnLegs, Ui.GetRotation(), Share[K]).GetNormalized();
+		}
+		else R = (ParentNew.GetRotation() * (ParentUp.GetRotation().Inverse() * Ui.GetRotation())).GetNormalized(); // (on its parent as captured)
+		SplitNew[i] = FTransform(R, ParentNew.TransformPositionNoScale(LocalT));
+	}
+	for (int32 i = 0; i < N; ++i)
+	{
+		if (!SplitUpperSet[i] || !CopyHave[i] || !UpperCS.IsValidIndex(CopyMap[i])) continue;
+		FTransform& C = CopyCS[i];
+		C.SetRotation(FQuat::Slerp(C.GetRotation(), SplitNew[i].GetRotation(), W).GetNormalized());
+		C.SetTranslation(FMath::Lerp(C.GetTranslation(), SplitNew[i].GetTranslation(), W));
 	}
 }
 
@@ -984,6 +1055,25 @@ void FTagRetargetProxy::ApplyOrient(FPoseContext& Output) const
 	const FQuat Q(FVector::UpVector, FMath::DegreesToRadians(Deg));
 	RotateCS(P, B.Pelvis, Q, 1.f);         // the hips and both legs turn about the pelvis
 	RotateCS(P, B.Spine1, Q.Inverse(), 1.f); // the trunk turns back: the upper body keeps its facing
+	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(P), Output.Pose);
+}
+
+void FTagRetargetProxy::ApplyAim(FPoseContext& Output) const
+{
+	// the quarterback's trunk turned toward his target about the vertical, a share at each spine bone (the hips and legs
+	// stay as captured; the arms, neck and head go with the chest)
+	const float Deg = FMath::Clamp(In.AimYawDeg, -60.f, 60.f);
+	if (FMath::Abs(Deg) < 0.3f) return;
+	const FBoneContainer& BC = Output.Pose.GetBoneContainer();
+	const FBones B = Resolve(BC);
+	if (!B.bValid) return;
+	const FCompactPoseBoneIndex S4 = Find(BC, TEXT("spine_04"));
+	FCSPose<FCompactPose> P;
+	P.InitPose(Output.Pose);
+	const FCompactPoseBoneIndex Chain[4] = {B.Spine1, B.Spine3, S4, B.Spine5};
+	const float Share[4] = {0.15f, 0.25f, 0.3f, 0.3f};
+	for (int32 k = 0; k < 4; ++k)
+		if (Chain[k].IsValid()) RotateCS(P, Chain[k], FQuat(FVector::UpVector, FMath::DegreesToRadians(Deg * Share[k])), 1.f);
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(P), Output.Pose);
 }
 

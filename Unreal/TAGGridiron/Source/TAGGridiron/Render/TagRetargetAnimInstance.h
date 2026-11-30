@@ -71,6 +71,10 @@ struct FTagProcInput
 	// damped springs (ApplyImpact) - the jolt of two bodies meeting that no capture of one man has.
 	FVector ImpactCS = FVector::ZeroVector;
 	int32 ImpactSerial = 0;
+	// the quarterback's aim (Render/AthleteQB.cpp): the trunk turned about the vertical by this many degrees (UE yaw, + to his
+	// right), shared up the spine from spine_01 to spine_05, so his throw goes where the sim sends it from a capture that
+	// throws a little to one side of it (or to a target switched late in the wind-up)
+	float AimYawDeg = 0.f;
 };
 
 USTRUCT()
@@ -123,6 +127,17 @@ private:
 	FQuat HeadCap = FQuat::Identity;
 	bool bHeadPrev = false;                   // the eleven joints as copied (this evaluation)
 	void ApplyFootballLayer(FPoseContext& Output) const;
+	void ApplyAim(FPoseContext& Output) const;
+	/** Copy mode: spine_01 and every bone on it taken from a second source (UpperCS, its component space, same source mesh as
+	 *  the main one) over the main source's legs, weight W. The spine's turn is shared from the legs' hips (spine_01 mostly
+	 *  theirs) to the upper capture's own chest (spine_05 all of it, in mesh space): the throw keeps its facing whatever the
+	 *  legs' hips do, without a twist at one joint. */
+	void SplitUpper(const TArray<FTransform>& UpperCS, float W, const FReferenceSkeleton& DR);
+	const void* SplitMesh = nullptr;
+	TArray<int32> SplitParent;   // each bone's nearest ancestor the source has (INDEX_NONE: none)
+	TArray<uint8> SplitUpperSet; // spine_01 and everything on it
+	int32 SplitPel = INDEX_NONE, SplitSpine[4] = {INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE};
+	TArray<FTransform> SplitNew;
 	void ApplyStride(FPoseContext& Output) const;
 	void ApplyOrient(FPoseContext& Output) const;
 	void ApplyLean(FPoseContext& Output) const;
@@ -216,6 +231,11 @@ public:
 	void Configure(UIKRetargeter* Asset, USkeletalMeshComponent* Source);
 	TWeakObjectPtr<USkeletalMeshComponent> CopySource;
 	bool bCopy = false;
+	/** The quarterback's upper body over his legs (copy mode only; FTagRetargetProxy::SplitUpper): a second hidden source on
+	 *  the same mesh as CopySource playing the throw or pump fake, UpperW of it from spine_01 up (0: off). It must tick before
+	 *  this mesh (AAthlete adds the prerequisite). */
+	TWeakObjectPtr<USkeletalMeshComponent> UpperSource;
+	float UpperW = 0.f;
 
 	/** Football layer inputs; copied to the worker-thread proxy each update. */
 	FTagProcInput Proc;
