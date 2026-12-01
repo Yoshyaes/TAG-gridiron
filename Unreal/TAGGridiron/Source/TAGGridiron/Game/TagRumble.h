@@ -1,4 +1,4 @@
-// The pad's rumble (Settings > Vibration: Off / Low / Normal, GameUserSettings [TAG.Settings] Rumble). A few named
+// The pad's rumble (Settings > Vibration: Off / Low / Normal, TAG.ini [TAG.Settings] Rumble). A few named
 // effects, each the two motors (the heavy low one and the light high one) for a length: the hits given and taken, the
 // sack, the catch, the fumble, the kick, the snap, a touchdown. The director plays them for the events of the men the
 // players have (Game/MatchFeel.cpp, AMatchDirector::TickRumble) - never for the CPU's own, never while the game is paused

@@ -216,7 +216,7 @@ namespace RosterUI
 		bool Moves() const { return bLeft || bRight || bUp || bDown || bPrev || bNext; }
 	};
 
-	// ---- the saved roster edits (GameUserSettings.ini; UI/CreatePlayer.cpp)
+	// ---- the saved roster edits (TAG.ini; UI/CreatePlayer.cpp)
 	/** Scripted screen checks (-TagRosterShots) never touch the user's saves. */
 	bool NoSave();
 	/** The team's depth chart saved ([TAG.DepthChart] ABBR = "QB=12,7,3;FS=24,31"; jersey numbers), or forgotten. */

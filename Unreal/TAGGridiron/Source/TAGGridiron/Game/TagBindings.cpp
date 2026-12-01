@@ -1,4 +1,5 @@
 #include "Game/TagBindings.h"
+#include "Game/TagStore.h"
 
 #include "UI/GridironOverlay.h"
 #include "Misc/ConfigCacheIni.h"
@@ -38,10 +39,10 @@ namespace
 				if (!V.IsEmpty()) V += TEXT(",");
 				V += P.Key.GetFName().ToString() + TEXT(">") + P.Value.GetFName().ToString();
 			}
-			GConfig->SetString(Section, *FString::Printf(TEXT("Ctx%d"), c), *V, GGameUserSettingsIni);
+			TagStore::SetString(Section, *FString::Printf(TEXT("Ctx%d"), c), *V);
 		}
-		GConfig->SetInt(Section, TEXT("GlyphStyle"), GStyle, GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetInt(Section, TEXT("GlyphStyle"), GStyle);
+		TagStore::Flush();
 	}
 
 	void Ensure() { if (!GLoaded) Load(); }
@@ -295,12 +296,12 @@ void Load()
 	GLoaded = true;
 	for (int32 c = 0; c < NumCtx; ++c) GMap[c].Reset();
 	if (!GConfig || NoSave()) return;
-	GConfig->GetInt(Section, TEXT("GlyphStyle"), GStyle, GGameUserSettingsIni);
+	TagStore::GetInt(Section, TEXT("GlyphStyle"), GStyle);
 	GStyle = FMath::Clamp(GStyle, 0, 2);
 	for (int32 c = 0; c < NumCtx; ++c)
 	{
 		FString V;
-		if (!GConfig->GetString(Section, *FString::Printf(TEXT("Ctx%d"), c), V, GGameUserSettingsIni) || V.IsEmpty()) continue;
+		if (!TagStore::GetString(Section, *FString::Printf(TEXT("Ctx%d"), c), V) || V.IsEmpty()) continue;
 		TArray<FString> Pairs;
 		V.ParseIntoArray(Pairs, TEXT(","));
 		TMap<FKey, FKey> M;
@@ -314,6 +315,9 @@ void Load()
 		if (IsPermutation(M)) GMap[c] = M;
 		else UE_LOG(LogTemp, Warning, TEXT("TAG controls: the saved %s layout does not add up; the defaults instead"), *Info(static_cast<ECtx>(c)).Name);
 	}
+	int32 N = 0;
+	for (int32 c = 0; c < NumCtx; ++c) N += GMap[c].Num();
+	if (N) UE_LOG(LogTemp, Display, TEXT("TAG controls: %d remapped buttons loaded (%s)"), N, *TagStore::Path());
 }
 
 ECtx Current() { return GCur; }

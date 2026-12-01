@@ -1,6 +1,7 @@
-// The game's side of the recently-used store (Game/TagRecent.h): bound to GameUserSettings.ini [TAG.Recent] when the
+// The game's side of the recently-used store (Game/TagRecent.h): bound to TAG.ini [TAG.Recent] when the
 // module loads, and -TagRecentTest, its self-check.
 #include "Game/TagRecent.h"
+#include "Game/TagStore.h"
 
 #include "CoreMinimal.h"
 #include "Game/TagResult.h"
@@ -36,19 +37,19 @@ namespace
 			{
 				if (!GConfig || RecentReset()) return false;
 				FString V;
-				if (!GConfig->GetString(kRecentSection, *RecentKey(Category), V, GGameUserSettingsIni)) return false;
+				if (!TagStore::GetString(kRecentSection, *RecentKey(Category), V)) return false;
 				Out = TCHAR_TO_UTF8(*V);
 				return true;
 			};
 			R.store = [](const std::string& Category, const std::string& Value)
 			{
 				if (!GConfig || RecentNoSave()) return;
-				if (Value.empty()) GConfig->RemoveKey(kRecentSection, *RecentKey(Category), GGameUserSettingsIni); // (forgotten: no empty key left behind)
-				else GConfig->SetString(kRecentSection, *RecentKey(Category), UTF8_TO_TCHAR(Value.c_str()), GGameUserSettingsIni);
+				if (Value.empty()) TagStore::RemoveKey(kRecentSection, *RecentKey(Category)); // (forgotten: no empty key left behind)
+				else TagStore::SetString(kRecentSection, *RecentKey(Category), UTF8_TO_TCHAR(Value.c_str()));
 			};
 			R.commit = []()
 			{
-				if (GConfig && !RecentNoSave()) GConfig->Flush(false, GGameUserSettingsIni);
+				if (GConfig && !RecentNoSave()) TagStore::Flush();
 			};
 		}
 	};
@@ -118,12 +119,12 @@ namespace TagRecentTest
 			Check(H.size() == 3 && H[0] == "x" && H[1] == "z" && H[2] == "y" && Disk["k"] == "x|z|y",
 				FString::Printf(TEXT("saved as \"%s\" and read back in the same order"), UTF8_TO_TCHAR(Disk["k"].c_str())));
 		}
-		// the game's own binding: GameUserSettings.ini [TAG.Recent] (only when this run may write)
+		// the game's own binding: TAG.ini [TAG.Recent] (only when this run may write)
 		if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagRecentNoSave")))
 		{
 			R.use(Cat, "ini-check");
 			FString V;
-			GConfig->GetString(kRecentSection, *RecentKey(Cat), V, GGameUserSettingsIni);
+			TagStore::GetString(kRecentSection, *RecentKey(Cat), V);
 			Check(V.EndsWith(TEXT("|ini-check")), FString::Printf(TEXT("written to [TAG.Recent] %s = %s"), *RecentKey(Cat), *V));
 		}
 		R.forget(Cat);

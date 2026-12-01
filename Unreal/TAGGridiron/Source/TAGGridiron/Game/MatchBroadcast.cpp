@@ -8,6 +8,7 @@
 // published as plain data (Game/TagBroadcast.h: ReplayNow, ShotNow, PregameNow, WipeNow) for the on-screen graphics.
 // Nothing here reads or steps the sim's dice: every pick comes from the game's seed, the play's result and the store.
 #include "Game/MatchDirector.h"
+#include "Game/TagStore.h"
 #include "Game/TagClock.h"
 
 #include "Audio/TagAudio.h"
@@ -148,7 +149,7 @@ ETagPace TagPace::Setting()
 	{
 		bTagPaceRead = true;
 		int32 V = 0;
-		GConfig->GetInt(TEXT("TAG.Settings"), kTagPaceKey, V, GGameUserSettingsIni);
+		TagStore::GetInt(TEXT("TAG.Settings"), kTagPaceKey, V);
 		GTagPace = static_cast<ETagPace>(FMath::Clamp(V, 0, 3));
 	}
 	return GTagPace;
@@ -159,8 +160,8 @@ void TagPace::Step()
 	GTagPace = static_cast<ETagPace>((static_cast<int32>(Setting()) + 1) % 4); // Auto -> Full -> Standard -> Quick -> Auto
 	if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagMenuAudio"))) // (the scripted walk through the menus keeps nothing)
 	{
-		GConfig->SetInt(TEXT("TAG.Settings"), kTagPaceKey, static_cast<int32>(GTagPace), GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetInt(TEXT("TAG.Settings"), kTagPaceKey, static_cast<int32>(GTagPace));
+		TagStore::Flush();
 	}
 	UE_LOG(LogTemp, Display, TEXT("TAG presentation pace set: %s"), Name(GTagPace));
 }

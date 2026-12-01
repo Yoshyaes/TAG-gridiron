@@ -1,4 +1,5 @@
 #include "Booth/TagBooth.h"
+#include "Game/TagStore.h"
 #include "Audio/TagAudio.h"
 #include "Game/TagRecent.h"
 
@@ -27,7 +28,7 @@ namespace
 
 	FString Utf8(const std::string& S) { return FString(UTF8_TO_TCHAR(S.c_str())); }
 
-	// the commentary volume (Settings), in quarters; read from GameUserSettings the first time it is asked for
+	// the commentary volume (Settings), in quarters; read from TAG.ini the first time it is asked for
 	int32 GCommentary = 4;
 	bool GCommentaryRead = false;
 	const TCHAR* const kCommentaryKey = TEXT("VolumeCommentary");
@@ -46,16 +47,52 @@ namespace
 		return O;
 	}
 
+	/** The machine's booth file: %LOCALAPPDATA%/TAGGridiron/Booth.ini, [TAG.Booth] CacheDir= / ToolsDir=. Outside every
+	 *  build and outside the engine's GameUserSettings.ini, which UGameUserSettings::ValidateSettings deletes whole
+	 *  (FConfigBranch::Delete) whenever the file has no current [/Script/Engine.GameUserSettings] Version - a hand-made one,
+	 *  a fresh install, an engine upgrade - and which a re-cook wipes with the build's Saved folder: the [TAG.Booth] kept
+	 *  there was lost after every cook and the commentary went to captions. The dev tree's game writes it (it knows where
+	 *  its voice cache and speech service are), so a packaged build on the same machine voices with no edits. */
+	FString BoothUserIni() { return FPaths::Combine(FPlatformProcess::UserSettingsDir(), TEXT("TAGGridiron"), TEXT("Booth.ini")); }
+	bool BoothUserIniGet(const TCHAR* IniKey, FString& Out)
+	{
+		const FString File = BoothUserIni();
+		if (!FPaths::FileExists(File)) return false;
+		FConfigFile F;
+		F.Read(File);
+		return F.GetString(TEXT("TAG.Booth"), IniKey, Out) && !Out.IsEmpty();
+	}
+
 	/** Where the voice cache (Saved/BoothVoice) and the speech service (Tools/Booth) are. A packaged build has neither
-	 *  beside its exe: -TagBoothCache=<dir> / -TagBoothTools=<dir>, or [TAG.Booth] CacheDir= / ToolsDir= in Game.ini
-	 *  (a packaged build's Saved/Config/Windows/Game.ini), point at the dev tree's. Absent: the project's own, as always. */
+	 *  beside its exe. In order: -TagBoothCache=<dir> / -TagBoothTools=<dir>; [TAG.Booth] CacheDir= / ToolsDir= in
+	 *  TAG.ini (Game/TagStore.h) or Game.ini; the project's own where its speech service is there (the dev tree);
+	 *  the machine's booth file (BoothUserIni, written by the dev tree's game); the project's own. */
 	FString BoothDir(const TCHAR* Flag, const TCHAR* IniKey, const FString& Default)
 	{
 		FString Dir;
 		if (FParse::Value(FCommandLine::Get(), Flag, Dir) && !Dir.IsEmpty()) return FPaths::ConvertRelativePathToFull(Dir);
-		// (GameUserSettings.ini first: a packaged build keeps that file, and deletes its Saved Game.ini on exit)
-		if (GConfig && GConfig->GetString(TEXT("TAG.Booth"), IniKey, Dir, GGameUserSettingsIni) && !Dir.IsEmpty()) return FPaths::ConvertRelativePathToFull(Dir);
+		if (GConfig && TagStore::GetString(TEXT("TAG.Booth"), IniKey, Dir) && !Dir.IsEmpty()) return FPaths::ConvertRelativePathToFull(Dir);
 		if (GConfig && GConfig->GetString(TEXT("TAG.Booth"), IniKey, Dir, GGameIni) && !Dir.IsEmpty()) return FPaths::ConvertRelativePathToFull(Dir);
+		// the dev tree: its speech service is here - recorded in the machine's booth file for the packaged builds
+		const FString DevTools = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Tools/Booth"));
+		if (FPaths::FileExists(DevTools / TEXT(".venv/Scripts/python.exe")))
+		{
+			static bool bRecorded = false;
+			if (!bRecorded)
+			{
+				bRecorded = true;
+				const FString Cache = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("BoothVoice"));
+				FString OldTools, OldCache;
+				if (!BoothUserIniGet(TEXT("ToolsDir"), OldTools) || !BoothUserIniGet(TEXT("CacheDir"), OldCache) || OldTools != DevTools || OldCache != Cache)
+				{
+					const FString Text = FString::Printf(TEXT("; written by the TAG Gridiron dev tree's game (Booth/TagBooth.cpp): where a packaged build finds the booth\r\n[TAG.Booth]\r\nCacheDir=%s\r\nToolsDir=%s\r\n"), *Cache, *DevTools);
+					if (FFileHelper::SaveStringToFile(Text, *BoothUserIni()))
+						UE_LOG(LogTemp, Display, TEXT("TAG booth: the machine's booth file %s points at this tree"), *BoothUserIni());
+				}
+			}
+			return FPaths::ConvertRelativePathToFull(Default);
+		}
+		if (BoothUserIniGet(IniKey, Dir)) return FPaths::ConvertRelativePathToFull(Dir);
 		return FPaths::ConvertRelativePathToFull(Default);
 	}
 	FString BoothCacheDir() { return BoothDir(TEXT("TagBoothCache="), TEXT("CacheDir"), FPaths::ProjectSavedDir() / TEXT("BoothVoice")); }
@@ -67,7 +104,7 @@ int32 ATagBooth::CommentaryLevel()
 	if (!GCommentaryRead && GConfig)
 	{
 		GCommentaryRead = true;
-		GConfig->GetInt(TEXT("TAG.Settings"), kCommentaryKey, GCommentary, GGameUserSettingsIni);
+		TagStore::GetInt(TEXT("TAG.Settings"), kCommentaryKey, GCommentary);
 		GCommentary = FMath::Clamp(GCommentary, 0, 4);
 	}
 	return GCommentary;
@@ -78,8 +115,8 @@ void ATagBooth::StepCommentaryLevel()
 	GCommentary = (CommentaryLevel() + 4) % 5; // down a quarter a press, round to full again (as the other volumes)
 	if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagMenuAudio"))) // (the scripted walk through the menus keeps nothing)
 	{
-		GConfig->SetInt(TEXT("TAG.Settings"), kCommentaryKey, GCommentary, GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetInt(TEXT("TAG.Settings"), kCommentaryKey, GCommentary);
+		TagStore::Flush();
 	}
 	// what the new level sounds like: the settings' click at it
 	ATagAudio::Ui(TEXT("UiValue"), 1.f, 0.9f + 0.05f * GCommentary);
@@ -93,7 +130,7 @@ float ATagBooth::VoiceGain() const
 	if (ATagAudio::Get(this)) Master = ATagAudio::Level(0);
 	else if (GConfig)
 	{
-		GConfig->GetInt(TEXT("TAG.Settings"), TEXT("VolumeMaster"), Master, GGameUserSettingsIni);
+		TagStore::GetInt(TEXT("TAG.Settings"), TEXT("VolumeMaster"), Master);
 		Master = FMath::Clamp(Master, 0, 4);
 	}
 	return (Master / 4.f) * (CommentaryLevel() / 4.f);
@@ -121,7 +158,7 @@ void ATagBooth::BeginPlay()
 	const uint32 Seed = static_cast<uint32>(FPlatformTime::Cycles64() & 0x7fffffff) | 1u;
 	uint32 Fixed = 0;
 	Core = MakeUnique<tag::booth::Booth>(FParse::Value(Cmd, TEXT("TagBoothSeed="), Fixed) ? Fixed : Seed);
-	// what the booth said in earlier games (Game/TagRecent.h, saved in GameUserSettings [TAG.Recent] booth.*): the next
+	// what the booth said in earlier games (Game/TagRecent.h, saved in TAG.ini [TAG.Recent] booth.*): the next
 	// game picks the wordings heard least recently. -TagBoothNoMemory: every game picks as if it were the first
 	Core->enableMemory(!FParse::Param(Cmd, TEXT("TagBoothNoMemory")));
 	// -TagBoothRef: the referee announces each flag at his microphone in his own voice (Booth::enableReferee; the speech

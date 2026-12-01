@@ -1,4 +1,5 @@
 #include "Game/TagRumble.h"
+#include "Game/TagStore.h"
 
 #include "GameFramework/PlayerController.h"
 #include "Misc/CommandLine.h"
@@ -55,7 +56,7 @@ int32 FTagRumble::Level()
 	if (!GRumbleRead && GConfig)
 	{
 		GRumbleRead = true;
-		GConfig->GetInt(TEXT("TAG.Settings"), kRumbleKey, GRumbleLevel, GGameUserSettingsIni);
+		TagStore::GetInt(TEXT("TAG.Settings"), kRumbleKey, GRumbleLevel);
 		GRumbleLevel = FMath::Clamp(GRumbleLevel, 0, 2);
 	}
 	return GRumbleLevel;
@@ -66,8 +67,8 @@ void FTagRumble::StepLevel()
 	GRumbleLevel = (Level() + 2) % 3; // Normal -> Low -> Off -> Normal
 	if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagMenuAudio"))) // (the scripted walk through the menus keeps nothing)
 	{
-		GConfig->SetInt(TEXT("TAG.Settings"), kRumbleKey, GRumbleLevel, GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetInt(TEXT("TAG.Settings"), kRumbleKey, GRumbleLevel);
+		TagStore::Flush();
 	}
 	// what the new strength feels like (Off: nothing)
 	Get().Play(ETagRumble::Test, 1.f, TEXT("the settings' sample"));

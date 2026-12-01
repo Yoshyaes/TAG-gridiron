@@ -1,4 +1,5 @@
 #include "Audio/TagAudio.h"
+#include "Game/TagStore.h"
 #include "Game/TagClock.h"
 #include "Render/Coords.h"
 #include "Components/AudioComponent.h"
@@ -98,8 +99,8 @@ void ATagAudio::StepLevel(int32 Which)
 	GLevels[Which] = (GLevels[Which] + 4) % 5; // down a quarter a press, round to full again
 	if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagMenuAudio"))) // (the scripted walk through the menus keeps nothing)
 	{
-		GConfig->SetInt(TEXT("TAG.Settings"), kLevelKeys[Which], GLevels[Which], GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetInt(TEXT("TAG.Settings"), kLevelKeys[Which], GLevels[Which]);
+		TagStore::Flush();
 	}
 	if (ATagAudio* A = GTagAudio.Get())
 	{
@@ -226,7 +227,7 @@ void ATagAudio::BeginPlay()
 	if (GConfig)
 		for (int32 i = 0; i < 3; ++i)
 		{
-			GConfig->GetInt(TEXT("TAG.Settings"), kLevelKeys[i], GLevels[i], GGameUserSettingsIni);
+			TagStore::GetInt(TEXT("TAG.Settings"), kLevelKeys[i], GLevels[i]);
 			GLevels[i] = FMath::Clamp(GLevels[i], 0, 4);
 		}
 	SetLevels(GLevels[0] / 4.f, GLevels[1] / 4.f, GLevels[2] / 4.f);

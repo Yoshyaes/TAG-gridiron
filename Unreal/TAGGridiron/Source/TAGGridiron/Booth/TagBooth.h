@@ -58,7 +58,7 @@ public:
 	/** Start the speech service now (at boot), so the voices are loaded by the first kickoff. */
 	static void WarmService();
 	/** The settings screen's commentary volume, in quarters (0..4) like the sound's (ATagAudio::Level), kept in
-	 *  GameUserSettings [TAG.Settings] VolumeCommentary. The voices play at Master x Commentary. */
+	 *  TAG.ini [TAG.Settings] VolumeCommentary. The voices play at Master x Commentary. */
 	static int32 CommentaryLevel();
 	static void StepCommentaryLevel();
 	/** The voices' gain now: the settings' Master (ATagAudio::Level(0)) times Commentary, each in quarters. */

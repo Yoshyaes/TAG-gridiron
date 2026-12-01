@@ -1,6 +1,6 @@
 // The feel options and their numbers (Game/MatchFeel.cpp plays them): Settings > Movement (Authentic / Responsive),
 // Settings > Hit effects (the hit-stop and the camera's shake), Settings > Switch assist (the stick left alone for a
-// beat after a switch), each kept in GameUserSettings [TAG.Settings]. The A/B flags for the comparisons are here too.
+// beat after a switch), each kept in TAG.ini [TAG.Settings]. The A/B flags for the comparisons are here too.
 //
 // RESPONSIVE MOVEMENT - the numbers to tune are FTagResponsiveTune below (one place). Authentic is the sim's own steering
 // law (PlaySim::steerVel), fitted to tracking data, and stays exactly that: it is the default and nothing changes unless
@@ -41,7 +41,7 @@ struct FTagResponsiveTune
 
 namespace TagFeel
 {
-	// ---- the settings (GameUserSettings [TAG.Settings]; -TagMenuAudio, the scripted menu walk, saves nothing)
+	// ---- the settings (TAG.ini [TAG.Settings]; -TagMenuAudio, the scripted menu walk, saves nothing)
 	/** Settings > Movement: false Authentic (the default), true Responsive. -TagMovement=responsive|authentic overrides it. */
 	bool Responsive();
 	void ToggleMovement();

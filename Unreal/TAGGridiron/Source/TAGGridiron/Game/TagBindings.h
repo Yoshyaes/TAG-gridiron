@@ -5,7 +5,7 @@
 // the physical one the player chose. Moving an action onto a button swaps it with whatever was there, so each map
 // is a permutation and nothing is ever left without a button. FTagReader reads every button through the map of
 // the context in force (a TagBind::FScope the director opens around each part's input code); outside any scope
-// (menus, the play call) the buttons are what they say. Saved at once to GameUserSettings.ini [TAG.Controls].
+// (menus, the play call) the buttons are what they say. Saved at once to TAG.ini [TAG.Controls] (Game/TagStore.h).
 #pragma once
 
 #include "CoreMinimal.h"

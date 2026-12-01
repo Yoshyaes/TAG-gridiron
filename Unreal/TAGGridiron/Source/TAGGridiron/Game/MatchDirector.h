@@ -401,7 +401,7 @@ private:
 	/** A Sony pad is plugged in or paired right now (RawInput device list). */
 	bool FindPlayStationPad();
 	bool PadUI() const;
-	/** Settings (kept in GameUserSettings.ini, [TAG.Settings]). Captions: the booth's words as text; off unless asked for. */
+	/** Settings (kept in TAG.ini, [TAG.Settings]: Game/TagStore.h). Captions: the booth's words as text; off unless asked for. */
 	bool CaptionsOn() const { return bOptCaptions; }
 	void SetCaptionsOn(bool b);
 	/** The right stick's up / down as the game reads it (+ = pushed up). Pads come through GameInput with it either way

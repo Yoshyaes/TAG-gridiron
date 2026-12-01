@@ -1,4 +1,5 @@
 #include "Game/MatchDirector.h"
+#include "Game/TagStore.h"
 #include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 #include "Game/ForesightLab.h" // (foresight lab)
@@ -168,8 +169,8 @@ void AMatchDirector::BeginPlay()
 			}
 		}
 	}
-	if (GConfig) GConfig->GetBool(TEXT("TAG.Settings"), TEXT("Captions"), bOptCaptions, GGameUserSettingsIni);
-	if (GConfig) GConfig->GetBool(TEXT("TAG.Settings"), TEXT("InvertRightY"), bOptInvertRY, GGameUserSettingsIni);
+	if (GConfig) TagStore::GetBool(TEXT("TAG.Settings"), TEXT("Captions"), bOptCaptions);
+	if (GConfig) TagStore::GetBool(TEXT("TAG.Settings"), TEXT("InvertRightY"), bOptInvertRY);
 	{
 		TArray<FKey> All;
 		EKeys::GetAllKeys(All);
@@ -3960,8 +3961,8 @@ void AMatchDirector::SetInvertRightY(bool b)
 	bOptInvertRY = b;
 	if (GConfig)
 	{
-		GConfig->SetBool(TEXT("TAG.Settings"), TEXT("InvertRightY"), b, GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetBool(TEXT("TAG.Settings"), TEXT("InvertRightY"), b);
+		TagStore::Flush();
 	}
 }
 
@@ -3983,8 +3984,8 @@ void AMatchDirector::SetCaptionsOn(bool b)
 	if (Booth) Booth->SetCaptionsShown(b);
 	if (GConfig)
 	{
-		GConfig->SetBool(TEXT("TAG.Settings"), TEXT("Captions"), b, GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetBool(TEXT("TAG.Settings"), TEXT("Captions"), b);
+		TagStore::Flush();
 	}
 }
 

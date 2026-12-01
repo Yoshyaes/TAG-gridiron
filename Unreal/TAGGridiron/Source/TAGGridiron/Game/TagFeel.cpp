@@ -1,5 +1,6 @@
 // The feel options, the Responsive steering law and the camera's trauma shake (Game/TagFeel.h).
 #include "Game/TagFeel.h"
+#include "Game/TagStore.h"
 
 #include "Misc/CommandLine.h"
 #include "Misc/ConfigCacheIni.h"
@@ -24,7 +25,7 @@ namespace
 			{
 				bRead = true;
 				bValue = bDefault;
-				if (GConfig) GConfig->GetBool(kFeelSection, Key, bValue, GGameUserSettingsIni);
+				if (GConfig) TagStore::GetBool(kFeelSection, Key, bValue);
 			}
 			return bValue;
 		}
@@ -34,8 +35,8 @@ namespace
 			bValue = b;
 			if (GConfig && !FParse::Param(FCommandLine::Get(), TEXT("TagMenuAudio"))) // (the scripted walk through the menus keeps nothing)
 			{
-				GConfig->SetBool(kFeelSection, Key, bValue, GGameUserSettingsIni);
-				GConfig->Flush(false, GGameUserSettingsIni);
+				TagStore::SetBool(kFeelSection, Key, bValue);
+				TagStore::Flush();
 			}
 		}
 	};

@@ -1,4 +1,5 @@
 #include "Game/TagInput.h"
+#include "Game/TagStore.h"
 #include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 
@@ -29,8 +30,8 @@ namespace
 		{
 			if (GConfig)
 			{
-				GConfig->GetFloat(TEXT("TAG.Settings"), TEXT("StickDeadZone"), Dz, GGameUserSettingsIni);
-				GConfig->GetFloat(TEXT("TAG.Settings"), TEXT("StickOuter"), Outer, GGameUserSettingsIni);
+				TagStore::GetFloat(TEXT("TAG.Settings"), TEXT("StickDeadZone"), Dz);
+				TagStore::GetFloat(TEXT("TAG.Settings"), TEXT("StickOuter"), Outer);
 			}
 			const TCHAR* Cmd = FCommandLine::Get();
 			FParse::Value(Cmd, TEXT("TagStickDZ="), Dz);

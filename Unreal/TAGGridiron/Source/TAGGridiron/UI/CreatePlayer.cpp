@@ -12,8 +12,9 @@
 // ratings back to the archetype's, OPTIONS / F creates (or saves). A full team (53) releases a man to make room:
 // the form asks which (the lowest rated at his position first).
 //
-// Saved in GameUserSettings.ini: [TAG.CreatedPlayers], [TAG.Cut], [TAG.DepthChart] (by jersey numbers).
+// Saved in TAG.ini (Game/TagStore.h): [TAG.CreatedPlayers], [TAG.Cut], [TAG.DepthChart] (by jersey numbers).
 #include "UI/RosterUI.h"
+#include "Game/TagStore.h"
 
 #include "Audio/TagAudio.h"
 #include "Game/MatchDirector.h"
@@ -328,37 +329,37 @@ void RosterUI::SaveChart(const tag::Team& T)
 		for (const tag::Player* P : tag::chartOrder(T, S)) Nums += (Nums.IsEmpty() ? TEXT("") : TEXT(".")) + FString::FromInt(P->number);
 		Line += FString::Printf(TEXT("%s%s:%s"), Line.IsEmpty() ? TEXT("") : TEXT("|"), ANSI_TO_TCHAR(tag::dslotInfo(S).abbr), *Nums);
 	}
-	if (Line.IsEmpty()) GConfig->RemoveKey(CapStore::SecChart, *Str(T.abbr), GGameUserSettingsIni);
-	else GConfig->SetString(CapStore::SecChart, *Str(T.abbr), *Line, GGameUserSettingsIni);
-	GConfig->Flush(false, GGameUserSettingsIni);
+	if (Line.IsEmpty()) TagStore::RemoveKey(CapStore::SecChart, *Str(T.abbr));
+	else TagStore::SetString(CapStore::SecChart, *Str(T.abbr), *Line);
+	TagStore::Flush();
 }
 
 void RosterUI::SaveCreated(AMatchDirector* D)
 {
 	if (!GConfig || NoSave() || !D) return;
-	GConfig->EmptySection(CapStore::SecCreated, GGameUserSettingsIni);
+	TagStore::EmptySection(CapStore::SecCreated);
 	int32 N = 0;
 	for (auto& T : D->League)
 		for (auto& P : T->roster)
-			if (P->created) GConfig->SetString(CapStore::SecCreated, *FString::Printf(TEXT("P%d"), N++), *CapStore::PlayerLine(*T, *P), GGameUserSettingsIni);
-	GConfig->SetInt(CapStore::SecCreated, TEXT("Count"), N, GGameUserSettingsIni);
+			if (P->created) TagStore::SetString(CapStore::SecCreated, *FString::Printf(TEXT("P%d"), N++), *CapStore::PlayerLine(*T, *P));
+	TagStore::SetInt(CapStore::SecCreated, TEXT("Count"), N);
 	// (a man's number may have changed: the charts are saved by number)
 	for (auto& T : D->League) SaveChart(*T);
-	GConfig->Flush(false, GGameUserSettingsIni);
+	TagStore::Flush();
 }
 
 void RosterUI::SaveCuts(AMatchDirector* D)
 {
 	if (!GConfig || NoSave() || !D) return;
-	GConfig->EmptySection(CapStore::SecCut, GGameUserSettingsIni);
+	TagStore::EmptySection(CapStore::SecCut);
 	for (auto& T : D->League)
 	{
 		FString Nums;
 		for (const CapStore::FGone& G : CapStore::Gone)
 			if (G.bCut && G.TeamId == T->id && G.P && !G.P->created) Nums += (Nums.IsEmpty() ? TEXT("") : TEXT(",")) + FString::FromInt(G.P->number);
-		if (!Nums.IsEmpty()) GConfig->SetString(CapStore::SecCut, *Str(T->abbr), *Nums, GGameUserSettingsIni);
+		if (!Nums.IsEmpty()) TagStore::SetString(CapStore::SecCut, *Str(T->abbr), *Nums);
 	}
-	GConfig->Flush(false, GGameUserSettingsIni);
+	TagStore::Flush();
 }
 
 void RosterUI::Regrade(AMatchDirector* D)
@@ -402,7 +403,7 @@ void SGridironOverlay::LoadRosterEdits(AMatchDirector* D)
 	for (auto& T : D->League)
 	{
 		FString Line;
-		if (!GConfig->GetString(CapStore::SecCut, *Str(T->abbr), Line, GGameUserSettingsIni) || Line.IsEmpty()) continue;
+		if (!TagStore::GetString(CapStore::SecCut, *Str(T->abbr), Line) || Line.IsEmpty()) continue;
 		TArray<FString> Nums;
 		Line.ParseIntoArray(Nums, TEXT(","));
 		for (const FString& N : Nums)
@@ -419,11 +420,11 @@ void SGridironOverlay::LoadRosterEdits(AMatchDirector* D)
 	}
 	// the created players
 	int32 Count = 0;
-	GConfig->GetInt(CapStore::SecCreated, TEXT("Count"), Count, GGameUserSettingsIni);
+	TagStore::GetInt(CapStore::SecCreated, TEXT("Count"), Count);
 	for (int32 i = 0; i < Count; ++i)
 	{
 		FString Line, Abbr;
-		if (!GConfig->GetString(CapStore::SecCreated, *FString::Printf(TEXT("P%d"), i), Line, GGameUserSettingsIni)) continue;
+		if (!TagStore::GetString(CapStore::SecCreated, *FString::Printf(TEXT("P%d"), i), Line)) continue;
 		std::unique_ptr<tag::Player> P = CapStore::ParseLine(Line, Abbr);
 		tag::Team* T = P ? CapStore::TeamByAbbr(D, Abbr) : nullptr;
 		if (!T) continue;
@@ -440,7 +441,7 @@ void SGridironOverlay::LoadRosterEdits(AMatchDirector* D)
 	for (auto& T : D->League)
 	{
 		FString Line;
-		if (!GConfig->GetString(CapStore::SecChart, *Str(T->abbr), Line, GGameUserSettingsIni) || Line.IsEmpty()) continue;
+		if (!TagStore::GetString(CapStore::SecChart, *Str(T->abbr), Line) || Line.IsEmpty()) continue;
 		TArray<FString> Slots;
 		Line.ParseIntoArray(Slots, TEXT("|"));
 		for (const FString& SL : Slots)

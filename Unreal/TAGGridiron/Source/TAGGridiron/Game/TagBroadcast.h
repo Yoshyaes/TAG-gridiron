@@ -15,7 +15,7 @@ enum class ETagPace : uint8 { Auto, Full, Standard, Quick };
 
 namespace TagPace
 {
-	/** The saved choice (GameUserSettings.ini [TAG.Settings] Presentation; Auto until one is picked). */
+	/** The saved choice (TAG.ini [TAG.Settings] Presentation; Auto until one is picked). */
 	ETagPace Setting();
 	/** Auto -> Full -> Standard -> Quick -> Auto (the settings row), saved. */
 	void Step();

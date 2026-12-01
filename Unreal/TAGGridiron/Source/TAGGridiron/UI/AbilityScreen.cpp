@@ -7,9 +7,10 @@
 // carry - the X-Factors first, then the Superstar abilities - each one equipped, open, or locked with the reason
 // ("Needs DAC 76", "Needs Superstar grade"). Up / down moves in the column, left / right changes column, L1 / R1 the
 // man; cross equips or removes, square gives him the coach's picks, triangle the whole team; circle goes back. Every
-// change is saved at once (GameUserSettings.ini [TAG.Abilities]: one line a team, by jersey number), and loaded over
+// change is saved at once (TAG.ini [TAG.Abilities]: one line a team, by jersey number), and loaded over
 // the coach's picks when the game starts.
 #include "UI/GridironOverlay.h"
+#include "Game/TagStore.h"
 #include "Game/TagClock.h"
 #include "UI/TagTheme.h"
 
@@ -241,14 +242,14 @@ namespace AbilUI
 	void Save(const tag::Team& T)
 	{
 		if (!GConfig || NoSave()) return;
-		GConfig->SetString(Section, *Str(T.abbr), *TeamLine(T), GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::SetString(Section, *Str(T.abbr), *TeamLine(T));
+		TagStore::Flush();
 	}
 	void Forget(const tag::Team& T)
 	{
 		if (!GConfig || NoSave()) return;
-		GConfig->RemoveKey(Section, *Str(T.abbr), GGameUserSettingsIni);
-		GConfig->Flush(false, GGameUserSettingsIni);
+		TagStore::RemoveKey(Section, *Str(T.abbr));
+		TagStore::Flush();
 	}
 
 	// ---- in the game: the events waiting for the banner, the badges over the X-Factor men
@@ -284,7 +285,7 @@ void SGridironOverlay::LoadAbilityLoadouts(AMatchDirector* D)
 	for (auto& T : D->League)
 	{
 		FString Line;
-		if (!GConfig->GetString(Section, *Str(T->abbr), Line, GGameUserSettingsIni) || Line.IsEmpty()) continue;
+		if (!TagStore::GetString(Section, *Str(T->abbr), Line) || Line.IsEmpty()) continue;
 		TArray<FString> Parts;
 		Line.ParseIntoArray(Parts, TEXT("|"));
 		for (const FString& Part : Parts)

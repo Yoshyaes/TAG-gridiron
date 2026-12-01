@@ -2,7 +2,7 @@
 // commentary) each category used, most recent last, so the next pick can be the one used least recently - game ten does
 // not open the way game nine did. Plain C++ (like the Sim and the booth core), header only: the booth includes it as it
 // is and the headless BoothScript tool links nothing new. The game binds it to the saved config (Game/TagRecent.cpp:
-// GameUserSettings.ini, section [TAG.Recent], one key per category, the variants joined by '|'); BoothScript keeps it
+// TAG.ini, section [TAG.Recent], one key per category, the variants joined by '|'); BoothScript keeps it
 // in memory.
 //
 // Usage:

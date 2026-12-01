@@ -17,7 +17,7 @@ namespace TagInput
 	 *  measured against the dead zone and rescaled from it to the outer edge, (|v| - Dz) / (Outer - Dz) clamped to 1, and
 	 *  its direction is kept as it is. A per-axis dead zone (the engine's, 0.25 on each axis) snapped every push within
 	 *  14.5 deg of up / down / left / right onto it, and gave a full diagonal only 86 % of a straight push's speed.
-	 *  Dz < 0 / Outer < 0: the project's values (GameUserSettings [TAG.Settings] StickDeadZone / StickOuter, 0.15 / 0.95;
+	 *  Dz < 0 / Outer < 0: the project's values (TAG.ini [TAG.Settings] StickDeadZone / StickOuter, 0.15 / 0.95;
 	 *  -TagStickDZ= / -TagStickOuter= override them). -TagAxialStick: the old per-axis reading, to compare. */
 	FVector2D Stick(const FVector2D& Raw, float Dz = -1.f, float Outer = -1.f);
 	/** The dead zone and outer edge Stick uses by default. */

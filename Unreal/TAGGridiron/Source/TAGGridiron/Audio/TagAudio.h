@@ -109,7 +109,7 @@ public:
 
 	/** 0..1 each (the settings screen). */
 	void SetLevels(float Master, float Music, float Stadium);
-	/** The settings screen's volumes, in quarters (0..4), kept in GameUserSettings [TAG.Settings]. Which: 0 everything, 1 music, 2 stadium and field. */
+	/** The settings screen's volumes, in quarters (0..4), kept in TAG.ini [TAG.Settings] (Game/TagStore.h). Which: 0 everything, 1 music, 2 stadium and field. */
 	static int32 Level(int32 Which);
 	static void StepLevel(int32 Which);
 	float LevelMaster = 1.f, LevelMusic = 1.f, LevelStadium = 1.f;

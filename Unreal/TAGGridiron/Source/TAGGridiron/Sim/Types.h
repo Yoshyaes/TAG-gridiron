@@ -109,7 +109,7 @@ struct Player {
   StarGrade grade{};
   std::vector<AbilityId> abilities;
   AbilityId xFactor{};
-  /** Create-a-Player: made by the user (saved in GameUserSettings.ini, laid onto his team at startup), his archetype
+  /** Create-a-Player: made by the user (saved in TAG.ini, laid onto his team at startup), his archetype
    *  (Roster.h capArchetypes, -1 none) and his look: the face (an index into the character pack's heads) and the
    *  helmet (into the helmets of his position's facemask style); -1 = picked from his id like everybody's. */
   bool created = false;
