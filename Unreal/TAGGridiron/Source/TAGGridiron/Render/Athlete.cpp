@@ -21,6 +21,7 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "HAL/PlatformMemory.h"
 #include "HAL/IConsoleManager.h"
+#include "Containers/Ticker.h"
 #include "Math/RandomStream.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
@@ -41,6 +42,7 @@
 #include "Sim/PlaySim.h"
 #include "Sim/Abilities.h"
 #include "Game/TagContact.h"
+#include "Game/TacklePlan.h"
 
 FAthleteAssets& FAthleteAssets::Get()
 {
@@ -705,6 +707,14 @@ static FString PackJson(const TCHAR* Name)
 	return FPaths::FileExists(Mine) ? Mine : FPaths::ProjectContentDir() / TEXT("TAG/Anim/Pack") / Name;
 }
 
+/** The foresight lab's run (Game/ForesightLab.cpp, -TagForesight[=...] / -TagForesightFilm=): its own tackles play the
+ *  pack's two- and three-man tables and whiffs, which the game's tackles (the sim's captures) no longer use. */
+static bool ForesightLabOn()
+{
+	static const bool bOn = [] { const TCHAR* Cmd = FCommandLine::Get(); FString V; return FParse::Param(Cmd, TEXT("TagForesight")) || FParse::Value(Cmd, TEXT("TagForesight="), V, false) || FParse::Value(Cmd, TEXT("TagForesightFilm="), V, false); }();
+	return bOn;
+}
+
 void FAthleteAssets::LoadPackIndex()
 {
 	FString Text;
@@ -1182,9 +1192,14 @@ void FAthleteAssets::SelectPack(int32 Seed)
 	PackFamily(TEXT("PrePlay"), {TEXT("OL_3pt"), TEXT("OL_3_pt")}, {}, StanceNone, 6, Seed + 40, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackStances.FindOrAdd(1000); });
 	PackFamily(TEXT("PrePlay"), {TEXT("DL_4pt"), TEXT("DL_3pt"), TEXT("Def_4pt")}, {}, StanceNone, 6, Seed + 41, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackStances.FindOrAdd(1001); });
 	// the timed families (PackTimed): started at the capture's own moment less a lead
-	LoadPackPairs(Seed);
+	// (the two- and three-man tackle tables only for the foresight lab's own tackles: the game's are the sim's captures,
+	// Game/TacklePlan.h - loaded, they were ~800 uncooked captures nothing played)
+	if (ForesightLabOn())
+	{
+		LoadPackPairs(Seed);
+		LoadPackGangs();
+	}
 	LoadPackDoubles();
-	LoadPackGangs();
 	LoadPackTurnovers();
 	// the turnovers' celebrations: the man with the recovered fumble holding it up, his teammates pointing the way it goes,
 	// the interception's (the general celebrations keep their own; these are only played for a takeaway)
@@ -1277,11 +1292,11 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		const std::initializer_list<const TCHAR*> TackleNone = {TEXT("Dive"), TEXT("Strip"), TEXT("Whiff"), TEXT("Miss"), TEXT("Sack"), TEXT("Pile"), TEXT("Gang"), TEXT("Sideline"), TEXT("Spin"), TEXT("Brkn"), TEXT("Broken"), TEXT("Hurdle"), TEXT("Truck"), TEXT("StiffArm"), TEXT("Celeb"), TEXT("Fumble"),
 			// a facemask tackle is a 15-yard foul, not a clean tackle: kept out until the penalty that calls for it exists
 			TEXT("FaceMask"), TEXT("Facemask"), TEXT("Horsecollar"), TEXT("HorseCollar")};
-		PackTimed(TEXT("Tackles"), {TEXT("_D1"), TEXT("_D2"), TEXT("_D8")}, {TEXT("__P01")}, TackleNone, 12, Seed + 80, TEXT("hit"), 2, 0.8f, 0.f, PackTackledFront);
-		PackTimed(TEXT("Tackles"), {TEXT("_D5"), TEXT("_D4"), TEXT("_D6")}, {TEXT("__P01")}, TackleNone, 12, Seed + 81, TEXT("hit"), 2, 0.8f, 0.f, PackTackledBehind);
-		PackTimed(TEXT("Tackles"), {TEXT("_D3"), TEXT("_D7")}, {TEXT("__P01")}, TackleNone, 12, Seed + 82, TEXT("hit"), 2, 0.8f, 0.f, PackTackledSide);
-		PackTimed(TEXT("Tackles"), {TEXT("Tackle")}, {TEXT("__P02")}, TackleNone, 16, Seed + 83, TEXT("release"), 6, 0.8f, 3.f, PackTacklers);
-		PackTimed(TEXT(""), {TEXT("Whiff"), TEXT("Miss_Tackle"), TEXT("MissTackle"), TEXT("Missed")}, {}, {TEXT("Strip"), TEXT("2man"), TEXT("Catch"), TEXT("Kick"), TEXT("Celeb")}, 8, Seed + 84, TEXT("hit"), 10, 0.8f, 0.f, PackWhiffs);
+		// (the one-man tackled / tackler families went with the old tackle path: the sim's tackles play its own captures,
+		// Game/TacklePlan.h; the whiffs stay for the foresight lab)
+		(void)TackleNone;
+		if (ForesightLabOn())
+			PackTimed(TEXT(""), {TEXT("Whiff"), TEXT("Miss_Tackle"), TEXT("MissTackle"), TEXT("Missed")}, {}, {TEXT("Strip"), TEXT("2man"), TEXT("Catch"), TEXT("Kick"), TEXT("Celeb")}, 8, Seed + 84, TEXT("hit"), 10, 0.8f, 0.f, PackWhiffs);
 		PackTimed(TEXT("BrokenTackles"), {TEXT("Stumble"), TEXT("Brkn"), TEXT("Broken")}, {TEXT("__P01")}, {TEXT("Strip"), TEXT("Fumble"), TEXT("Spin"), TEXT("Hurdle")}, 12, Seed + 85, TEXT("onset"), 3, 0.8f, 0.f, PackStumbles);
 		// contact reactions without the ball (AAthlete::ReadContacts): both men of the two-man bumps and jams (each man's part
 		// is a man jolted off his line who stays up); no event field marks the jolt, so the reaction finds it in the root's
@@ -1331,7 +1346,10 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 	if (bPackDrawn && !AAthlete::ArmSweepOff())
 	{
 		const double FreeNow = FPlatformMemory::GetStats().AvailablePhysical / (1024.0 * 1024.0);
-		if (FreeNow < PackFloorMB() + 900.0)
+		// (0.5 GB over the floor: what a re-draw adds beside the one in play is what that one lacks - the new seed's looks,
+		// the tackle set's rest after a first draw cut at its floor - the rest is in memory already; at 0.9 GB the uncooked
+		// game's re-draws were all skipped with 2.1-2.3 GB free and a first draw's cut held all game, fin_29)
+		if (FreeNow < PackFloorMB() + 500.0)
 		{
 			UE_LOG(LogTemp, Display, TEXT("TAG: pack re-draw skipped: %.0f MB free, no room for a second draw beside the one in play (it stays)"), FreeNow);
 			return;
@@ -1341,6 +1359,7 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 	PendingTimed.Reset();
 	PendingPairs.Reset();
 	PendingGangs.Reset();
+	PendingTackleSet.Reset();
 	const double SelectT0 = FPlatformTime::Seconds();
 	SelectPack(Seed);
 	UE_LOG(LogTemp, Display, TEXT("TAG: pack draw selected in %.0f ms"), (FPlatformTime::Seconds() - SelectT0) * 1000.0);
@@ -1364,27 +1383,57 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 	PackQueue.Reset();
 	PackQueuePos = 0;
 	PackChunk = 0;
+	PackMustN = 0;
 	TSet<FSoftObjectPath> Seen;
 	auto Push = [&](const FSoftObjectPath& P) { if (!Seen.Contains(P)) { Seen.Add(P); PackQueue.Add(P); } };
 	bool bMore = true;
+	// the sim's tackle captures, every man of each (Game/TacklePlan.h, Sim/TackleSet.h): the sim picks only among the loaded
+	// ones (PlaySim::captureMask), so a cut leaves it a deliberate spread - the order's floor with the plays' own families,
+	// the rest after them
+	int32 TackleFloorN = 0;
+	FTacklePlan::CaptureSetPaths(Seed, PendingTackleSet, &TackleFloorN);
 	if (!AAthlete::ArmSweepOff())
 	{
-		// what the plays are made of first and whole - every throw, catch, kick, tackle pair and gang, interleaved - as the
-		// share that loads whatever memory is free (the whole of it is ~0.3 MB a capture uncooked, 0.03 cooked); then the
-		// looks that change every quarter (celebrations, idles, stances) as far as the memory floor allows
-		for (int32 i = 0; bMore; ++i)
+		// by what a missing capture costs on screen (the game cut short by memory: the editor's uncooked game runs this 32 GB
+		// machine down to its last few hundred MB, and with the tackle set first the 30 Nov runs had no throw or catch
+		// loaded at all - every catch unplanned): the ball's families first and whole - throws, drops, catches, kicks, swats,
+		// interceptions - then the tackle set's floor, then the rest of what the plays are made of (the blocks, the
+		// carrier's moves, the bumps; and the foresight lab's tackle tables), all of it the share that loads whatever memory
+		// is free (uncooked a capture is ~0.25 MB of raw and compressed tracks and ~0.8 MB of the process with what the
+		// editor keeps of its package; cooked 0.026 MB); then the rest of the tackle set and the looks that change every
+		// quarter (celebrations, idles, stances) as far as the memory floor allows
+		auto BallFamily = [this](const TArray<FPackClip>* S)
 		{
-			bMore = false;
-			for (const FPendingTimed& T : PendingTimed) if (T.Clips.IsValidIndex(i)) { Push(T.Clips[i].Path); bMore = true; }
-			for (int32 k = 0; k < 6; ++k)
+			return S == &PackThrowsSet || S == &PackThrowsQuick || S == &PackThrowsDeep || S == &PackThrowsRollR || S == &PackThrowsRollL || S == &PackDropsSG || S == &PackDropsUC ||
+				S == &PackKickoffs || S == &PackFieldGoals || S == &PackPunts || S == &PackCatchStride || S == &PackCatchHigh || S == &PackCatchLow || S == &PackCatchOverShoulder ||
+				S == &PackCatchSideline || S == &PackCatchStand || S == &PackCatchComeback || S == &PackCatchDive || S == &PackCatchPitch || S == &PackCatchMiss || S == &PackCatchSpectacular ||
+				S == &PackCatchDrops || S == &PackQBSlide || S == &PackSwatRun || S == &PackSwatStrafe || S == &PackSwatBack || S == &PackShovelSet || S == &PackShovelMove ||
+				S == &PackKickCatchStand || S == &PackKickCatchRun || S == &PackDLBat || S == &PackDLHandsUp || S == &PackIntCatch;
+		};
+		for (int32 Pass = 0; Pass < 2; ++Pass)
+		{
+			bMore = true;
+			for (int32 i = 0; bMore; ++i)
 			{
-				int32 n = 0;
-				for (const FPendingPair& Q : PendingPairs)
-					if (Q.Kind == k && n++ == i) { Push(Q.TP); Push(Q.CP); bMore = true; break; }
+				bMore = false;
+				for (const FPendingTimed& T : PendingTimed) if (BallFamily(T.Sink) == (Pass == 0) && T.Clips.IsValidIndex(i)) { Push(T.Clips[i].Path); bMore = true; }
+				if (Pass == 0) continue;
+				for (int32 k = 0; k < 6; ++k)
+				{
+					int32 n = 0;
+					for (const FPendingPair& Q : PendingPairs)
+						if (Q.Kind == k && n++ == i) { Push(Q.TP); Push(Q.CP); bMore = true; break; }
+				}
+				if (PendingGangs.IsValidIndex(i)) { Push(PendingGangs[i].CP); Push(PendingGangs[i].TP); Push(PendingGangs[i].AP); bMore = true; }
 			}
-			if (PendingGangs.IsValidIndex(i)) { Push(PendingGangs[i].CP); Push(PendingGangs[i].TP); Push(PendingGangs[i].AP); bMore = true; }
+			if (Pass == 0)
+			{
+				for (int32 i = 0; i < FMath::Min(TackleFloorN, PendingTackleSet.Num()); ++i) Push(PendingTackleSet[i]);
+				PackMustN = PackQueue.Num();
+			}
 		}
 		PackEssentialN = PackQueue.Num();
+		for (int32 i = TackleFloorN; i < PendingTackleSet.Num(); ++i) Push(PendingTackleSet[i]);
 		bMore = true;
 		for (int32 i = 0; bMore; ++i)
 		{
@@ -1396,6 +1445,7 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 	for (int32 i = 0; bMore; ++i)
 	{
 		bMore = false;
+		if (i == 0) for (const FSoftObjectPath& P : PendingTackleSet) Push(P);
 		for (const FPendingFamily& F : PendingFamilies) if (F.Paths.IsValidIndex(i)) { Push(F.Paths[i]); bMore = true; }
 		for (const FPendingTimed& T : PendingTimed) if (T.Clips.IsValidIndex(i)) { Push(T.Clips[i].Path); bMore = true; }
 		if (i < 10 * PackScale)
@@ -1471,10 +1521,45 @@ void FAthleteAssets::LoadNextPackChunk()
 		UE_LOG(LogTemp, Display, TEXT("TAG: pack batch %d: %d of %d captures, %d rooted, %.0f MB of clips (%.1f MB a clip), %.0f MB used, %.0f s"), PackBatch, PackQueuePos, PackQueue.Num(), Rooted,
 			PackLoadedMB, Rooted ? PackLoadedMB / Rooted : 0.0, UsedMB, FPlatformTime::Seconds() - PackT0);
 	const bool bDone = PackQueuePos >= PackQueue.Num();
-	if (bDone || (PackLoadedMB > PackBudgetMB && !bEssential) || UsedMB > CeilingMB || bLowMem)
+	// short of free memory: the draw waits for it rather than stopping - the uncooked game's motion matching index runs
+	// its peak while the first draw streams (every 30 Nov run stopped in the same frame the databases were done, with the
+	// machine at 250-330 MB free; at the next quarter 2.4 GB was free and the draw landed whole). It goes on once the
+	// machine has its floor and 0.5 GB more again, and stops as before if that has not come back within two minutes.
+	// (past the essential share only once motion matching is ready: the uncooked game holds the kickoff for its indexes, and
+	// a draw waiting beside them held it a minute longer - 139 s against 68 s, mem3_29. Stopped there, the rest of the
+	// draw comes with the next quarter's)
+	const double Want = (bEssential ? 250.0 : PackFloorMB()) + 500.0;
+	// (and in the essential share before then only for the ball's families and the tackle set's floor, the first of it:
+	// waiting there for the blocks and the carrier's moves held the kickoff 50 s too, d3_29)
+	const bool bMayWait = (bEssential && PackQueuePos < PackMustN) || !bMotionMatch || bMMReady;
+	bool bGaveUp = !bMayWait && bLowMem;
+	if (!bDone && bMayWait && UsedMB <= CeilingMB && (bLowMem || (PackWaitT0 > 0.0 && FreeMB < Want)))
 	{
+		const double Now = FPlatformTime::Seconds();
+		if (PackWaitT0 <= 0.0)
+		{
+			PackWaitT0 = Now;
+			UE_LOG(LogTemp, Display, TEXT("TAG: pack batch %d waits for memory: %d of %d captures in, %.0f MB free (%.0f MB used)"), PackBatch, PackQueuePos, PackQueue.Num(), FreeMB, UsedMB);
+		}
+		if (Now - PackWaitT0 < 120.0)
+		{
+			PackLoadBudget(false); // (the engine's own loading budget while nothing of the pack is in flight)
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([this](float) { LoadNextPackChunk(); return false; }), 2.0f);
+			return;
+		}
+		bGaveUp = true;
+	}
+	else if (PackWaitT0 > 0.0)
+	{
+		UE_LOG(LogTemp, Display, TEXT("TAG: pack batch %d goes on after %.0f s: %.0f MB free"), PackBatch, FPlatformTime::Seconds() - PackWaitT0, FreeMB);
+		PackWaitT0 = 0.0;
+	}
+	if (bDone || (PackLoadedMB > PackBudgetMB && !bEssential) || UsedMB > CeilingMB || bGaveUp)
+	{
+		PackWaitT0 = 0.0;
 		UE_LOG(LogTemp, Display, TEXT("TAG: pack batch %d %s: %d of %d captures in %.0f s, %d rooted, %.0f MB of clips (%.0f MB used, %.0f MB free)"), PackBatch,
-			bDone ? TEXT("complete") : UsedMB > CeilingMB ? TEXT("stopped at the memory ceiling") : bLowMem ? TEXT("stopped: the machine is low on free memory") : TEXT("stopped at the clip budget"),
+			bDone ? TEXT("complete") : UsedMB > CeilingMB ? TEXT("stopped at the memory ceiling") : bGaveUp && bMayWait ? TEXT("stopped: the machine is low on free memory (2 min waited)")
+				: bGaveUp ? TEXT("stopped: the machine is low on free memory (motion matching not ready: the rest with the next quarter's draw)") : TEXT("stopped at the clip budget"),
 			PackQueuePos, PackQueue.Num(), FPlatformTime::Seconds() - PackT0, Rooted, PackLoadedMB, UsedMB, FreeMB);
 		OnPackBatchLoaded();
 		return;
@@ -1859,6 +1944,21 @@ void FAthleteAssets::FillPackLoaded()
 		Q.G.A = G;
 		PackGangs.Add(Q.G);
 	}
+	// the sim's tackle captures (Game/TacklePlan.h): rooted as they land, and the sim told which of them it may pick
+	{
+		TSet<const UAnimSequence*> Rooted;
+		for (const TObjectPtr<UAnimSequence>& S : BatchRoots[PackBatch % 2]) Rooted.Add(S.Get());
+		int32 NewIn = 0;
+		for (const FSoftObjectPath& P : PendingTackleSet)
+		{
+			UAnimSequence* Seq = Cast<UAnimSequence>(P.ResolveObject());
+			if (!Seq || !Seq->HasAnyFlags(RF_LoadCompleted) || Rooted.Contains(Seq)) continue;
+			Rooted.Add(Seq);
+			Keep(Seq);
+			++NewIn;
+		}
+		if (NewIn || PackChunk % 8 == 0) FTacklePlan::UpdateCaptureMask(false);
+	}
 	++PackChunk;
 }
 
@@ -1942,24 +2042,81 @@ void FAthleteAssets::OnPackBatchLoaded()
 	PendingTimed.Reset();
 	PendingPairs.Reset();
 	PendingGangs.Reset();
+	PendingTackleSet.Reset();
 	PackHandle.Reset();
 	PackQueue.Reset();
 	bPackLoading = false;
 	PackLoadBudget(false);
+	FTacklePlan::UpdateCaptureMask(true); // (what the sim may pick from now, with the draw before released)
 	PackLibraryCount = PackCelebrations.Num() + PackPostPlayIdles.Num() + PackGetUpsFaceDown.Num() + PackGetUpsFaceUp.Num() + PackInjuries.Num();
 	for (const auto& KV : PackStances) PackLibraryCount += KV.Value.Num();
 	UE_LOG(LogTemp, Display, TEXT("TAG: pack library tackle pairs: drive %d over %d behind %d side %d / %d dive %d, gang tackles %d"),
 		PackPairs[0].Num(), PackPairs[1].Num(), PackPairs[2].Num(), PackPairs[3].Num(), PackPairs[4].Num(), PackPairs[5].Num(), PackGangs.Num());
-	UE_LOG(LogTemp, Display, TEXT("TAG: pack library timed families: %d captures (throws %d/%d/%d/%d/%d, kicks %d/%d/%d, drops %d/%d, catches %d/%d/%d/%d/%d/%d/%d/%d, tackled %d/%d/%d, tacklers %d, whiffs %d, stumbles %d, jukes %d/%d, spins %d/%d, trucks %d, hurdles %d, stiff arms %d/%d, rush wins %d/%d, beaten %d/%d, pancakes %d, get-offs %d; index %d)"),
+	UE_LOG(LogTemp, Display, TEXT("TAG: pack library timed families: %d captures (throws %d/%d/%d/%d/%d, kicks %d/%d/%d, drops %d/%d, catches %d/%d/%d/%d/%d/%d/%d/%d, whiffs %d, stumbles %d, jukes %d/%d, spins %d/%d, trucks %d, hurdles %d, stiff arms %d/%d, rush wins %d/%d, beaten %d/%d, pancakes %d, get-offs %d; index %d)"),
 		PackTimedCount, PackThrowsSet.Num(), PackThrowsQuick.Num(), PackThrowsDeep.Num(), PackThrowsRollR.Num(), PackThrowsRollL.Num(), PackKickoffs.Num(), PackFieldGoals.Num(), PackPunts.Num(),
 		PackDropsSG.Num(), PackDropsUC.Num(), PackCatchStride.Num(), PackCatchHigh.Num(), PackCatchLow.Num(), PackCatchOverShoulder.Num(), PackCatchSideline.Num(), PackCatchStand.Num(), PackCatchComeback.Num(), PackCatchDive.Num() * 100 + PackCatchSpectacular.Num(),
-		PackTackledFront.Num(), PackTackledBehind.Num(), PackTackledSide.Num(), PackTacklers.Num(), PackWhiffs.Num(), PackStumbles.Num(), PackJukesL.Num(), PackJukesR.Num(), PackSpinsL.Num(), PackSpinsR.Num(),
+		PackWhiffs.Num(), PackStumbles.Num(), PackJukesL.Num(), PackJukesR.Num(), PackSpinsL.Num(), PackSpinsR.Num(),
 		PackTrucks.Num(), PackHurdles.Num(), PackStiffArmsL.Num(), PackStiffArmsR.Num(), PackRushWinsL.Num(), PackRushWinsR.Num(), PackBeatenL.Num(), PackBeatenR.Num(), PackPancakes.Num(), PackGetOffs.Num(), PackIndex.Num());
 	UE_LOG(LogTemp, Display, TEXT("TAG: pack library contact reactions: %d bumps and jams, %d carrier stumbles (AAthlete::ReadContacts)"), PackBumps.Num(), PackStumbles.Num());
 	const FPlatformMemoryStats Mem = FPlatformMemory::GetStats();
 	UE_LOG(LogTemp, Display, TEXT("TAG: pack library in play: %d celebrations, %d post-play idles, %d / %d get-ups, %d injuries, %d breakdowns, %d stances (batch %d, %d clips rooted, %.0f MB used)"),
 		PackCelebrations.Num(), PackPostPlayIdles.Num(), PackGetUpsFaceDown.Num(), PackGetUpsFaceUp.Num(), PackInjuries.Num(), Breakdowns.Num(), PackLibraryCount - PackCelebrations.Num() - PackPostPlayIdles.Num() - PackGetUpsFaceDown.Num() - PackGetUpsFaceUp.Num() - PackInjuries.Num(),
 		PackBatch - 1, BatchRoots[(PackBatch + 1) % 2].Num(), Mem.UsedPhysical / (1024.0 * 1024.0));
+	LogLibrary(*FString::Printf(TEXT("batch %d in"), PackBatch - 1));
+}
+
+void FAthleteAssets::LogLibrary(const TCHAR* When) const
+{
+	auto MB = [](const UAnimSequence* S)
+	{
+		double B = S ? S->GetApproxCompressedSize() : 0.0;
+#if WITH_EDITOR
+		if (S) B += S->GetApproxRawSize();
+#endif
+		return B / (1024.0 * 1024.0);
+	};
+	struct FGroup { const TCHAR* Name; std::initializer_list<const TArray<FPackClip>*> L; };
+	const FGroup Groups[] = {
+		{TEXT("throws"), {&PackThrowsSet, &PackThrowsQuick, &PackThrowsDeep, &PackThrowsRollR, &PackThrowsRollL, &PackShovelSet, &PackShovelMove}},
+		{TEXT("drops"), {&PackDropsSG, &PackDropsUC, &PackQBSlide}},
+		{TEXT("catches"), {&PackCatchStride, &PackCatchHigh, &PackCatchLow, &PackCatchOverShoulder, &PackCatchSideline, &PackCatchStand, &PackCatchComeback, &PackCatchDive, &PackCatchPitch,
+			&PackCatchMiss, &PackCatchSpectacular, &PackCatchDrops, &PackKickCatchStand, &PackKickCatchRun, &PackIntCatch}},
+		{TEXT("swats"), {&PackSwatRun, &PackSwatStrafe, &PackSwatBack, &PackDLBat, &PackDLHandsUp}},
+		{TEXT("kicks"), {&PackKickoffs, &PackFieldGoals, &PackPunts}},
+		{TEXT("blocks"), {&PackRushWinsL, &PackRushWinsR, &PackBeatenL, &PackBeatenR, &PackPancakes, &PackGetOffs, &PackGetOffsPass, &PackGetOffsRun, &PackGetOffsDL, &PackEngageOff, &PackEngageDef}},
+		{TEXT("carrier moves"), {&PackJukesL, &PackJukesR, &PackSpinsL, &PackSpinsR, &PackTrucks, &PackHurdles, &PackStiffArmsL, &PackStiffArmsR, &PackStumbles, &PackBumps}},
+	};
+	FString Line;
+	TSet<const UAnimSequence*> Counted;
+	for (const FGroup& G : Groups)
+	{
+		int32 N = 0, Empty = 0;
+		double M = 0.0;
+		for (const TArray<FPackClip>* L : G.L)
+		{
+			Empty += L->Num() == 0 ? 1 : 0;
+			for (const FPackClip& C : *L)
+			{
+				++N;
+				const UAnimSequence* S = Cast<UAnimSequence>(C.Anim.Get());
+				if (S && !Counted.Contains(S)) { Counted.Add(S); M += MB(S); }
+			}
+		}
+		Line += FString::Printf(TEXT("%s %d (%.0f MB%s), "), G.Name, N, M, Empty ? *FString::Printf(TEXT(", %d of %d families empty"), Empty, static_cast<int32>(G.L.size())) : TEXT(""));
+	}
+	// the sim's tackle set: its captures in the mask by kind, and its men's MB by the first kind they are in
+	int32 In[6], All[6];
+	double KindMB[6];
+	FTacklePlan::LoadedShares(In, All, KindMB);
+	// the rest of the draw: the looks (celebrations, idles, stances, get-ups, injuries)
+	double Rest = 0.0;
+	int32 RestN = 0;
+	for (const TObjectPtr<UAnimSequence>& S : BatchRoots[(PackBatch + 1) % 2])
+		if (S && !Counted.Contains(S.Get())) { ++RestN; Rest += MB(S.Get()); }
+	const FPlatformMemoryStats Mem = FPlatformMemory::GetStats();
+	UE_LOG(LogTemp, Display, TEXT("TAG library %s: %stackle set in the mask: tackles %d/%d (%.0f MB), sacks %d/%d (%.0f MB), whiffs %d/%d (%.0f MB), broken %d/%d (%.0f MB), gangs %d/%d (%.0f MB); %d other clips rooted (%.0f MB, the tackle set's men among them); process %.0f MB in use, %.0f MB committed, %.0f MB free"),
+		When, *Line, In[0], All[0], KindMB[0], In[1], All[1], KindMB[1], In[2], All[2], KindMB[2], In[3], All[3], KindMB[3], In[5], All[5], KindMB[5], RestN, Rest,
+		Mem.UsedPhysical / (1024.0 * 1024.0), Mem.UsedVirtual / (1024.0 * 1024.0), Mem.AvailablePhysical / (1024.0 * 1024.0));
 }
 
 void FAthleteAssets::LoadMotionMatching()
@@ -3203,7 +3360,7 @@ void AAthlete::PlayPreSnapShot(UAnimationAsset* Clip)
 
 void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 {
-	if (!Clip || bRagdoll) return;
+	if (!Clip || bRagdoll || bSimPin) return; // (a tackle's pinned capture is its planner's until it lets him go)
 	DropPlanScene();
 	OneShot = Clip;
 	bPreShot = false;
@@ -3229,6 +3386,7 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 void AAthlete::PlayClip(UAnimationAsset* Clip, bool bLoop, float Rate, float StartPos)
 {
 	if (!Clip) return;
+	if (bSimPin && Clip != SceneClip.Get()) return; // (nothing else plays over a pinned capture)
 	if (bInMatch || CurrentClip != Clip || bRestartClip)
 	{
 		const bool bRestart = bRestartClip && CurrentClip == Clip && !bInMatch;
@@ -4217,8 +4375,8 @@ void AAthlete::ReadContacts(const FString& Anim, const FVector& VelWorld, float 
 	// says how hard the hits on free men are)
 	static float StumbleDv = FParse::Value(FCommandLine::Get(), TEXT("TagStumbleDv="), StumbleDv) ? StumbleDv : 200.f;
 	static const bool bUserToo = FParse::Param(FCommandLine::Get(), TEXT("TagStumbleUser"));
-	const bool bBusy = !bLiveF || bPreSnap || IsDown() || bScene || bRagdoll || (OneShot && OneShotLeft > 0.f) || BlockPartner.IsValid() || TackleOn.IsValid() ||
-		CatchHoldLeft > 0.f || !(Anim == TEXT("run") || Anim == TEXT("idle")) || IsThrowing() || (Player->pos == tag::Pos::QB && bHasBallF) || (IsUserMan() && !bUserToo);
+	const bool bBusy = !bLiveF || bPreSnap || IsDown() || bScene || bRagdoll || (OneShot && OneShotLeft > 0.f) || BlockPartner.IsValid() ||
+		!(Anim == TEXT("run") || Anim == TEXT("idle")) || IsThrowing() || (Player->pos == tag::Pos::QB && bHasBallF) || (IsUserMan() && !bUserToo);
 	// the census: every contact of 100 cm/s or more on a man free to react, by how hard (logged every 50)
 	if (BestDv >= 100.f && !bBusy && bLiveF)
 	{
@@ -4672,78 +4830,6 @@ bool AAthlete::PlayKickCatch(bool bRunning, float CatchIn)
 	bOneShotCatch = true;
 	UE_LOG(LogTemp, Display, TEXT("TAG kick catch #%d: %s"), Player ? Player->number : -1, *GetNameSafe(P.Anim));
 	return true;
-}
-
-void AAthlete::ApplyHit(const FVector& TacklerVelW, float TacklerKg, const FVector& TacklerLoc)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (bHitApplied || TackledLeft <= 0.f) return;
-	bHitApplied = true;
-	// where the hit comes from: the tackler's motion, or his position if he was nearly still
-	FVector HitDir = FVector(TacklerVelW.X, TacklerVelW.Y, 0.f);
-	if (HitDir.Size() < 150.f) HitDir = GetActorLocation() - TacklerLoc;
-	HitDir.Z = 0.f;
-	HitDir = HitDir.GetSafeNormal();
-	const float Front = FVector::DotProduct(HitDir, GetActorForwardVector());  // + = pushed the way he faces (from behind)
-	const float Side = FVector::DotProduct(HitDir, GetActorRightVector());     // + = pushed to his right
-	UAnimationAsset* R = A.TackledHit;                                         // head on
-	if (Front > 0.5f && A.TackledFromBehind) R = A.TackledFromBehind;
-	else if (FMath::Abs(Front) <= 0.5f && A.TackledFromSide) R = A.Side(A.TackledFromSide, Side > 0.f); // knocked to the side the hit drives him
-	// every other hit the carrier's reaction is a library capture hit from that side, from 2 frames before he goes down
-	static int32 GHitSeq = 0;
-	float Start = 0.f;
-	if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(Front > 0.5f ? A.PackTackledBehind : FMath::Abs(Front) <= 0.5f ? A.PackTackledSide : A.PackTackledFront, GHitSeq++))
-		{ R = P->Anim; Start = P->Start; }
-	if (R && R != CurrentClip)
-	{
-		PlayClip(R, false, 1.f, Start);
-		TackledLeft = R->GetPlayLength() - Start;
-	}
-	// the pile moves with both players' momentum (kg * cm/s), the fall carries it
-	const float CarrierKg = Player ? static_cast<float>(Player->weightLb) * 0.4536f : 100.f;
-	const FVector P = LastVelW * CarrierKg + FVector(TacklerVelW.X, TacklerVelW.Y, 0.f) * TacklerKg;
-	const FVector V = P / FMath::Max(1.f, CarrierKg + TacklerKg);
-	PileVel = V.GetClampedToMaxSize(650.f) + HitDir * 120.f - FVector(0, 0, 60);
-	UE_LOG(LogTemp, Verbose, TEXT("TAG hit on #%d: %s (front %.2f side %.2f), pile %.0f cm/s"), Player ? Player->number : -1,
-		R ? *R->GetName() : TEXT("-"), Front, Side, PileVel.Size2D());
-}
-
-void AAthlete::PlayMissedTackle(bool bCarrierLeft)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!A.TackleMiss || bRagdoll) return;
-	bMissing = true;
-	static int32 GWhiffSeq = 0;
-	if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(A.PackWhiffs, GWhiffSeq++)) { PlayOneShotFrom(P->Anim, P->Start); return; }
-	PlayOneShot(A.Side(A.TackleMiss, !bCarrierLeft));
-	UE_LOG(LogTemp, Verbose, TEXT("TAG missed tackle #%d"), Player ? Player->number : -1);
-}
-
-void AAthlete::PlayBrokenTackle(bool bHitFromRight)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!A.BrokenStumble || bRagdoll) return;
-	static int32 GStumbleSeq = 0;
-	// (the carrier runs on from a broken tackle: of the stumbles, those that keep him off the turf - one that laid him out
-	// was played on a carrier the sim had running at 7 m/s, p6A_139 c18)
-	const int32 Seq = GStumbleSeq++;
-	const int32 N = A.PackStumbles.Num();
-	const int32 i = N ? FMath::Abs(Seq) % (N + 1) : 0; // (PickOr: the placed one is one among them)
-	for (int32 k = 0; i && k < N; ++k)
-	{
-		const FAthleteAssets::FPackClip& P = A.PackStumbles[(i - 1 + k) % N];
-		if (!PackGoesDown(P.Name, TEXT("pzmin"))) { PlayOneShotFrom(P.Anim, P.Start); return; }
-	}
-	PlayOneShot(A.Side(A.BrokenStumble, !bHitFromRight)); // the keyed one is hit on his right, stumbles left
-}
-
-void AAthlete::BeginTackleOn(AAthlete* Carrier)
-{
-	if (!Carrier || Carrier == this) return;
-	TackleOn = Carrier;
-	AlignT = 0.f;
-	UE_LOG(LogTemp, Verbose, TEXT("TAG paired tackle #%d on #%d at %.0f cm"), Player ? Player->number : -1, Carrier->Player ? Carrier->Player->number : -1,
-		FVector::Dist2D(GetActorLocation(), Carrier->GetActorLocation()));
 }
 
 void AAthlete::PlayDiveAttempt(float CatchIn)
@@ -5431,23 +5517,18 @@ void AAthlete::FaceFollowBody(bool bFollow)
 }
 
 void AAthlete::BeginPairedFall(UAnimationAsset* Clip, const FVector& From, const FVector& To, float YawW, float DriveTime,
-	float LieTime, bool bEaseIn, float Start, bool bRootDrive)
+	float LieTime, bool bEaseIn, float Start)
 {
 	if (!Clip || bRagdoll) return;
 	ClearReplayHold();
 	DropPlanScene();
+	if (bSimPin) { bSimPin = false; bScene = false; PinState = 0; } // (the fall has him: the tackle plan logs him taken)
 	OneShot = nullptr;
 	OneShotLeft = 0.f;
-	TackledLeft = 0.f;
-	FallHoldLeft = 0.f;
-	TackleOn = nullptr;
-	bMissing = false;
 	bGettingUp = false;
-	CatchHoldLeft = 0.f;
 	bFalling = true;
 	FallClip = Clip;
 	FallStart = Start;
-	bFallRoot = bRootDrive && Cast<UAnimSequence>(Clip) != nullptr;
 	FallT = 0.f;
 	FallLen = Clip->GetPlayLength() - Start;
 	FallLie = LieTime;
@@ -5460,11 +5541,6 @@ void AAthlete::BeginPairedFall(UAnimationAsset* Clip, const FVector& From, const
 	FallFromYaw = GetActorRotation().Yaw;
 	AnchorA = FVector(From.X, From.Y, FallFrom.Z);
 	AnchorB = FVector(To.X, To.Y, FallFrom.Z);
-	// where his body comes to rest, until the paired / gang tackle that started this fall says better (StartPairedTackle,
-	// StartGangTackle set it after this call). Left alone, a man down any other way - a solo fall, a catch going down - kept
-	// the last pile's spot or the world origin, and a pile-on aimed at him flew two men 60 m to the origin in 0.6 s
-	// (26 Nov overnight, seed 11 clip 6: StartPileOn lands on PileBodyEnd)
-	PileBodyEnd = AnchorB;
 	FallYaw = YawW;
 	bFallEase = bEaseIn;
 	FallEaseT = 0.2f;
@@ -5482,23 +5558,6 @@ void AAthlete::BeginPairedFall(UAnimationAsset* Clip, const FVector& From, const
 		FVector::Dist2D(AnchorA, AnchorB), LieTime);
 }
 
-void AAthlete::ShiftFallTarget(const FVector& Delta)
-{
-	// the pile ends somewhere else than first thought (help stopped it): where the drive is still going, it goes there
-	if (!bFalling || FallT >= FallDrive) return;
-	// from where the drive has him now: moving only the end point jumped him by the shift times the progress (a 35 cm
-	// pop of the pelvis); the start moves back by as much so this frame's spot stays put and the rest of the drive carries it
-	// (and no more than the rest of the drive carries at a pile's walking pace: a shift arriving with 0.07 s of drive
-	// left went by in two frames, the whole pile jumping 30 cm; what is left over only moves the umpire's spot)
-	const float D = FMath::Clamp(FallT / FallDrive, 0.f, 1.f);
-	const float P = 1.f - FMath::Square(1.f - D);
-	if (1.f - P < 1e-3f) return;
-	const FVector Dl = FVector(Delta.X, Delta.Y, 0.f).GetClampedToMaxSize(150.f * (FallDrive - FallT));
-	AnchorB += Dl;
-	AnchorA -= Dl * (P / (1.f - P));
-	PileBodyEnd += Dl;
-}
-
 float AAthlete::MassKg() const
 {
 	return Player ? static_cast<float>(Player->weightLb) * 0.4536f : 100.f;
@@ -5509,13 +5568,12 @@ void AAthlete::BeginScene(UAnimSequence* Clip, const FVector& AnchorW, float Yaw
 	if (!Clip || bRagdoll) return;
 	ClearReplayHold();
 	bPlanScene = false; // (BeginPlanScene sets it again after)
+	bSimPin = false;    // (a scene takes a pinned man - a help-up: the tackle plan logs him taken)
+	PinState = 0;
 	OneShot = nullptr;
 	OneShotLeft = 0.f;
-	TackledLeft = 0.f;
-	FallHoldLeft = 0.f;
 	bFalling = false;
 	bGettingUp = false;
-	bMissing = false;
 	bScene = true;
 	bSceneLoop = bLoop;
 	SceneClip = Clip;
@@ -5543,8 +5601,18 @@ void AAthlete::BeginScene(UAnimSequence* Clip, const FVector& AnchorW, float Yaw
 void AAthlete::TickScene(float DeltaTime)
 {
 	UAnimSequence* Seq = SceneClip.Get();
-	if (!Seq) { bScene = false; return; }
+	if (!Seq) { bScene = false; bSimPin = false; return; }
 	SceneT += DeltaTime;
+	if (bSimPin)
+	{
+		// a committed tackle's capture: where the planner put him and the clip time it set, from the sim's clock (no root
+		// motion of its own: the sim's path is the root)
+		SetActorLocationAndRotation(PinLoc, FRotator(0, PinYaw, 0));
+		SmoothedYaw = PinYaw;
+		PlayClip(Seq, false, 0.f, PinClipT);
+		if (UAnimSingleNodeInstance* SI = Body->GetSingleNodeInstance()) SI->SetPosition(PinClipT, true);
+		return;
+	}
 	if (bSceneLoop)
 	{
 		// a wait in place: the loop runs on its own clock, the body on its anchor
@@ -5589,7 +5657,6 @@ void AAthlete::BeginPlanScene(UAnimSequence* Clip, const FVector& AnchorW, float
 	SceneEaseYaw = FMath::FindDeltaAngleDegrees(YawW, WasYaw);
 	SetActorLocationAndRotation(FVector(Was.X, Was.Y, SceneAnchor.Z), FRotator(0, WasYaw, 0));
 	SmoothedYaw = WasYaw;
-	CatchHoldLeft = 0.f;
 }
 
 void AAthlete::DropPlanScene()
@@ -5636,17 +5703,150 @@ void AAthlete::HandBackPlanScene()
 	if (!Seq) return;
 	// the same capture plays on as his one-shot, from where it is (CurrentClip is it already: no restart, no crossfade);
 	// the follower steers its steps onto his sim spot from here, and its catch tail / drop cut rules end it
+	PlayOnAsOneShot(Seq, T, !bPlanDrop, bPlanDrop, PlanKey);
+}
+
+/** A bone's height over the capture's root (cm, component space) at T s. 0 when the skeleton has no such bone. */
+static float ClipBoneHeight(const UAnimSequence* Seq, FName Bone, float T)
+{
+	const USkeleton* Sk = Seq ? Seq->GetSkeleton() : nullptr;
+	if (!Sk) return 0.f;
+	const FReferenceSkeleton& R = Sk->GetReferenceSkeleton();
+	const int32 B = R.FindBoneIndex(Bone);
+	if (B == INDEX_NONE) return 0.f;
+	const FAnimExtractContext Ctx(static_cast<double>(T), false);
+	FTransform X = FTransform::Identity;
+	for (int32 i = B; i != INDEX_NONE; i = R.GetParentIndex(i))
+	{
+		FTransform L;
+		Seq->GetBoneTransform(L, FSkeletonPoseBoneIndex(i), Ctx, false);
+		X = X * L;
+	}
+	FTransform Root;
+	Seq->GetBoneTransform(Root, FSkeletonPoseBoneIndex(0), Ctx, false);
+	return static_cast<float>(X.GetLocation().Z - Root.GetLocation().Z);
+}
+
+void AAthlete::PinSim(UAnimSequence* Clip, float ClipT, const FVector& ActorW, float YawW, uint8 State, bool bSnapshot)
+{
+	if (!Clip || bRagdoll) return;
+	UTagRetargetAnimInstance* RI = MHBody ? Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance()) : nullptr;
+	if (!bSimPin)
+	{
+		// the planner has him from here: whatever else held his body lets go (a plan scene, a fall, a one-shot, the
+		// quarterback's state machine and its upper body), from the pose shown now
+		ClearReplayHold();
+		DropPlanScene();
+		if (QB.State != 0) QBEndAct(TEXT("tackle"));
+		QB = FQBRun();
+		if (RI) { RI->UpperW = 0.f; RI->Proc.AimYawDeg = 0.f; }
+		if (UpperBody) UpperBody->SetComponentTickEnabled(false);
+		OneShot = nullptr;
+		OneShotLeft = 0.f;
+		bOneShotCatch = bOneShotDrop = bOneShotRep = bOneShotPA = false;
+		bFalling = false;
+		bGettingUp = false;
+		BlockPartner = nullptr;
+		MeshMate = nullptr;
+		MeshSepMate = nullptr;
+		VisOffset = FVector::ZeroVector;
+		bSimPin = true;
+		bScene = true;
+		bSceneLoop = false;
+		bPlanScene = false;
+		SceneClip = nullptr;
+	}
+	if (SceneClip.Get() != Clip)
+	{
+		// a new clip (his capture, a re-commit's, the get-up): crossfaded in from the pose shown now - with bSnapshot (the
+		// actor turned under a body on the turf: a get-up laid along the lying man) from that pose as it is in the world,
+		// taken into the new actor's frame as StartGetUp does: blended in the old frame the lying body swung round and its
+		// feet went 70-80 cm through the turf for a frame or two (tk5b, 30 Nov)
+		USkeletalMeshComponent* V = Visible();
+		if (bSnapshot && RI && V && V->GetSkeletalMeshAsset())
+		{
+			const int32 NB = V->GetNumBones();
+			const FTransform NewC = V->GetRelativeTransform() * FTransform(FRotator(0.f, YawW, 0.f), ActorW);
+			const FReferenceSkeleton& R = V->GetSkeletalMeshAsset()->GetRefSkeleton();
+			TArray<FTransform> CS, Loc;
+			CS.SetNum(NB);
+			Loc.SetNum(NB);
+			for (int32 i = 0; i < NB; ++i) CS[i] = V->GetBoneTransform(i).GetRelativeTransform(NewC);
+			for (int32 i = 0; i < NB; ++i)
+			{
+				const int32 P = R.GetParentIndex(i);
+				Loc[i] = P == INDEX_NONE ? CS[i] : CS[i].GetRelativeTransform(CS[P]);
+			}
+			RI->SnapshotMesh = MoveTemp(Loc);
+			++RI->SnapshotSerial;
+		}
+		// (the crossfade as long as his head needs to get where the capture has it: entered late - a short lead-in, the man
+		// already going down in it at its key frame - the 0.2 s fade took the head 120 cm down in three frames, at catches.
+		// At most 2.5 m/s: a capture whose head is far below his is faded in over up to half a second)
+		float Blend = 0.2f;
+		if (RI && !bSnapshot && V && V->GetSkeletalMeshAsset())
+		{
+			const int32 Head = V->GetBoneIndex(TEXT("head"));
+			if (Head != INDEX_NONE)
+			{
+				const float ShownZ = static_cast<float>((V->GetBoneLocation(TEXT("head")) - V->GetComponentLocation()).Z);
+				const float ClipZ = ClipBoneHeight(Clip, TEXT("head"), FMath::Min(ClipT + 0.2f, Clip->GetPlayLength())) * static_cast<float>(V->GetComponentScale().Z);
+				if (ClipZ > 0.f) Blend = FMath::Clamp(FMath::Abs(ShownZ - ClipZ) / 250.f, 0.2f, 0.5f);
+			}
+		}
+		SceneClip = Clip;
+		SceneStart = ClipT;
+		SceneT = 0.f;
+		CurrentClip = nullptr;
+		PlayClip(Clip, false, 0.f, ClipT);
+		if (RI && !bSnapshot)
+		{
+			RI->Proc.BlendTime = Blend;
+			++RI->Proc.ClipSerial;
+		}
+	}
+	PinState = State;
+	PinClipT = ClipT;
+	PinYaw = YawW;
+	PinLoc = FVector(ActorW.X, ActorW.Y, ActorW.Z);
+}
+
+void AAthlete::UnpinSim(bool bPlayOn)
+{
+	if (!bSimPin) return;
+	UAnimSequence* Seq = SceneClip.Get();
+	const float T = FMath::Clamp(PinClipT, 0.f, Seq ? FMath::Max(0.f, Seq->GetPlayLength() - 1.f / 30.f) : 0.f);
+	// (up off the turf: after the whistle the sim, stopped, still calls him down - he stands, he does not fall again)
+	if (PinState != 0) bStoodUp = true;
+	bSimPin = false;
+	bScene = false;
+	PinState = 0;
+	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
+	VisOffset.Z = 0.f;
+	SmoothedYaw = static_cast<float>(GetActorRotation().Yaw);
+	CurrentAnim.Reset();
+	OneShot = nullptr;
+	OneShotLeft = 0.f;
+	if (MHBody)
+		if (UTagRetargetAnimInstance* RI = Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance())) RI->Proc.BlendTime = 0.2f; // (the default again: PinSim's entry fade)
+	if (bPlayOn && Seq) PlayOnAsOneShot(Seq, T, false, false, -1.f);
+	else if (MHBody)
+		if (UTagRetargetAnimInstance* RI = Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance())) ++RI->Proc.ClipSerial;
+}
+
+void AAthlete::PlayOnAsOneShot(UAnimSequence* Seq, float T, bool bCatch, bool bDrop, float KeyT)
+{
 	OneShot = Seq;
 	bPreShot = false;
 	bOneShotPA = false;
 	bOneShotRep = false;
 	RunDblOn = nullptr;
-	bOneShotCatch = !bPlanDrop;
-	bOneShotDrop = bPlanDrop;
+	bOneShotCatch = bCatch;
+	bOneShotDrop = bDrop;
 	OneShotRate = 1.f;
 	OneShotStart = OneShotPos = T;
 	OneShotAge = 1.f;
-	OneShotKeyT = PlanKey;
+	OneShotKeyT = KeyT;
 	OneShotLeft = FMath::Max(0.05f, Seq->GetPlayLength() - T - 0.07f);
 	if (UAnimSingleNodeInstance* SI = Body->GetSingleNodeInstance()) { SI->SetPosition(T, false); SI->SetPlayRate(1.f); }
 	// (and its own steps this frame for the follower's first: else the first frame back is the drift onto the spot)
@@ -5680,33 +5880,6 @@ FVector AAthlete::SceneTravel(const UAnimSequence* Seq, float From, float To, fl
 	return FRotator(0, Yaw, 0).RotateVector(FVector(T.X, T.Y, 0.f));
 }
 
-FVector AAthlete::FallRootTravel(const UAnimationAsset* Clip, float Start, float Yaw) const
-{
-	const UAnimSequence* Seq = Cast<UAnimSequence>(Clip);
-	if (!Seq) return FVector::ZeroVector;
-	// to where he comes to rest on the turf, not to the clip's end: some captures lie still and then get up and walk on
-	// (the momentum tackle lies from 1.6 s and walks 2.5 m from 3.5 s), and the ball is spotted where he went down
-	static TMap<TPair<const UAnimSequence*, int32>, double> RestAt;
-	const double Len = FMath::Max<double>(Start, Seq->GetPlayLength() - 1.0 / 30.0);
-	const TPair<const UAnimSequence*, int32> Key(Seq, FMath::RoundToInt(Start * 100.f));
-	double End = Len;
-	if (const double* Found = RestAt.Find(Key)) End = *Found;
-	else
-	{
-		constexpr double Step = 1.0 / 15.0, Hold = 0.5;
-		auto RootAt = [&](double T) { return Seq->ExtractRootMotionFromRange(Start, T, FAnimExtractContext(0.0, true)).GetLocation(); };
-		for (double T = Start + 0.4; T + Hold <= Len; T += Step)
-			if (FVector::Dist2D(RootAt(T), RootAt(T + Hold)) < 10.0) { End = T; break; }
-		RestAt.Add(Key, End);
-	}
-	const FTransform RM = Seq->ExtractRootMotionFromRange(Start, End, FAnimExtractContext(0.0, true));
-	const USkeletalMeshComponent* V = Visible();
-	FTransform Crel = V ? V->GetComponentTransform().GetRelativeTransform(GetActorTransform()) : FTransform::Identity;
-	Crel.SetScale3D(FVector::OneVector);
-	const FVector T = (Crel.Inverse() * RM * Crel).GetLocation();
-	return FRotator(0, Yaw, 0).RotateVector(FVector(T.X, T.Y, 0.f));
-}
-
 void AAthlete::TickFall(const FVector& SimLoc, float DeltaTime)
 {
 	FallT += DeltaTime;
@@ -5714,28 +5887,6 @@ void AAthlete::TickFall(const FVector& SimLoc, float DeltaTime)
 	const float D = FMath::Clamp(FallT / FallDrive, 0.f, 1.f);
 	FVector At = FMath::Lerp(AnchorA, AnchorB, 1.f - FMath::Square(1.f - D));
 	float Yaw = FallYaw;
-	// a library capture: its root carries the body through the fall, its travel and its turn (the placed cuts travel
-	// within the pose). The captures are root locked, so the body is drawn as Pc(t) Q(t)^-1 Rest Crel Actor(t) (Pc the
-	// capture's pose, Q its root track, Rest the root's rest, Crel the mesh in the actor); for the capture's world to stay
-	// put, Actor(t) = Crel^-1 Rest^-1 Q(t) Q(s)^-1 Rest Crel Actor(s), and ExtractRootMotionFromRange(s, t) is exactly
-	// Rest^-1 Q(t) Q(s)^-1 Rest. The old code took only the translation (turned by the root's rest) and kept the heading
-	// fixed: each man travelled along a direction that depended on his own root heading (the hero root rests turned
-	// 180, and the pack's tackles turn a median 155 deg), so the two men of a pair drifted apart at ~1 m/s against the
-	// capture's own pelvis-to-pelvis distances (Tools/Art/pair_truth.py, -TagPairLog).
-	if (bFallRoot)
-		if (const UAnimSequence* Seq = Cast<UAnimSequence>(FallClip.Get()))
-		{
-			const double End = FallClipTime();
-			const FTransform RM = Seq->ExtractRootMotionFromRange(FallStart, End, FAnimExtractContext(0.0, true));
-			const USkeletalMeshComponent* V = Visible();
-			FTransform Crel = V ? V->GetComponentTransform().GetRelativeTransform(GetActorTransform()) : FTransform::Identity;
-			// the capture's own distances, not scaled with this man's body (0.93-1.08): two men of a pair scaled apart
-			// travelled their shared root paths by different amounts and the pair drifted into each other (13 cm)
-			Crel.SetScale3D(FVector::OneVector);
-			const FTransform Now = Crel.Inverse() * RM * Crel * FTransform(FRotator(0, FallYaw, 0), At);
-			At = FVector(Now.GetLocation().X, Now.GetLocation().Y, At.Z);
-			Yaw = Now.Rotator().Yaw;
-		}
 	if (bFallEase && FallT < FallEaseT)
 	{
 		const float E = FMath::SmoothStep(0.f, 1.f, FallT / FallEaseT);
@@ -5926,13 +6077,10 @@ void AAthlete::ResetPose()
 	ClearReplayHold();
 	bReplaying = false;
 	if (bPlanScene) { bPlanScene = false; bScene = false; } // (a planned play on the ball never outlives its play)
+	if (bSimPin) { bSimPin = false; bScene = false; PinState = 0; } // (nor a tackle's capture)
 	VisOffset = FVector::ZeroVector;
 	bGettingUp = false;
 	bStoodUp = false;
-	TackledLeft = 0.f;
-	bHitApplied = false;
-	bMissing = false;
-	TackleOn = nullptr;
 	BlockPartner = nullptr;
 	MeshMate = nullptr;
 	MeshSepMate = nullptr;
@@ -5943,7 +6091,6 @@ void AAthlete::ResetPose()
 	LineLoop = 0;
 	SmoothedPush = 0.f;
 	BlockAlign = FVector::ZeroVector;
-	AlignT = -1.f;
 	DownTime = 0.f;
 	// new play: the players are teleported to the formation, so the motion history starts over
 	TrajPos.Reset();
@@ -5954,12 +6101,10 @@ void AAthlete::ResetPose()
 	LeanSmoothed = FVector::ZeroVector;
 	// a fall still running (a long library capture with its lie) ends here too: otherwise TickFall keeps the actor at
 	// the last play's pile, root motion and all, and the next play starts from wherever he lies
-	if (bFalling || FallHoldLeft > 0.f)
+	if (bFalling)
 	{
 		bFalling = false;
-		bFallRoot = false;
 		FallClip = nullptr;
-		FallHoldLeft = 0.f;
 		CurrentClip = nullptr;
 		CurrentAnim.Reset();
 	}
@@ -6188,13 +6333,13 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	// himself - walking or standing, not live, nothing else holding his body. Scripted test scenes (their men are meant
 	// to meet) and -TagNoAvoid: never.
 	static const bool bNoAvoid = FParse::Param(FCommandLine::Get(), TEXT("TagNoAvoid")) || FParse::Param(FCommandLine::Get(), TEXT("TagMoveTest")) ||
-		FParse::Param(FCommandLine::Get(), TEXT("TagTackleTest")) || FParse::Param(FCommandLine::Get(), TEXT("TagLineTest")) || FParse::Param(FCommandLine::Get(), TEXT("TagGapTest"));
+		FParse::Param(FCommandLine::Get(), TEXT("TagLineTest")) || FParse::Param(FCommandLine::Get(), TEXT("TagGapTest"));
 	if (!bAvoidListed) { GAvoidAll.Add(this); bAvoidListed = true; }
 	AvoidFrame = GFrameCounter;
 	AvoidVelW = FVector(VelWorld.X, VelWorld.Y, 0.f);
-	bAvoidUpright = !bRagdoll && !bFalling && Anim != TEXT("down") && Anim != TEXT("tackle") && Anim != TEXT("dive");
-	const bool bAvoidMe = !bNoAvoid && !bLiveF && bAvoidUpright && !bGettingUp && (Anim == TEXT("run") || Anim == TEXT("idle")) &&
-		CatchHoldLeft <= 0.f && FallHoldLeft <= 0.f && TackledLeft <= 0.f && !(bOneShotRep && OneShot && OneShotLeft > 0.f) &&
+	bAvoidUpright = !bRagdoll && !bFalling && !(bSimPin && PinState != 0) && Anim != TEXT("down") && Anim != TEXT("tackle") && Anim != TEXT("dive");
+	const bool bAvoidMe = !bNoAvoid && !bLiveF && bAvoidUpright && !bGettingUp && !bSimPin && (Anim == TEXT("run") || Anim == TEXT("idle")) &&
+		!(bOneShotRep && OneShot && OneShotLeft > 0.f) &&
 		!BlockPartner.IsValid() && !MeshMate.IsValid() && !MeshSepMate.IsValid();
 	if (!AvoidOff.IsNearlyZero(0.5f))
 	{
@@ -6277,7 +6422,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 			OneShot = nullptr;
 			OneShotLeft = 0.f;
 		}
-		bMissing = false;
 	}
 	LiveT = bLiveF && !bPreSnap ? LiveT + DeltaTime : 0.f;
 	if (Anim != TEXT("down") && FVector(VelWorld.X, VelWorld.Y, 0.f).SizeSquared() > 100.f) LastVelW = FVector(VelWorld.X, VelWorld.Y, 0.f);
@@ -6298,6 +6442,16 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		// (a planned play on the ball runs until the planner hands him back, whatever the sim calls his state meanwhile -
 		// never into the next play)
 		if (bPlanScene && bPreSnap) DropPlanScene();
+		// (a committed tackle's capture likewise runs until its planner lets him go - never into the next play)
+		if (bSimPin && bPreSnap) UnpinSim(false);
+		if (bSimPin)
+		{
+			// (the planner's pin for this frame: no root motion, no follower, no warps - the layers' own were zeroed above)
+			OrientWarpSm = 0.f;
+			if (RI) RI->Proc.OrientWarpDeg = 0.f;
+			TickScene(DeltaTime);
+			return;
+		}
 		if (Anim == TEXT("scene") || bPlanScene)
 		{
 			TickScene(DeltaTime);
@@ -6308,33 +6462,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		VisOffset = (GetActorLocation() - Location).GetClampedToMaxSize2D(300.f);
 		VisOffset.Z = 0.f;
 		CurrentAnim.Reset();
-	}
-	if (CatchHoldLeft > 0.f)
-	{
-		// hit as he caught it: the catch plays out where he made it (the sim has already put him where the tackle ends;
-		// the director's pair takes him from here). The one-shot catch ran before the tackled-carrier branch, so the
-		// fall hold never held him and he jumped 2 m to the sim's spot (p92 clip 36)
-		CatchHoldLeft -= DeltaTime;
-		SetActorLocation(CatchHoldAt);
-		if (CatchHoldLeft > 0.f) return;
-		VisOffset = (CatchHoldAt - Location).GetClampedToMaxSize2D(300.f);
-		VisOffset.Z = 0.f;
-	}
-	if (FallHoldLeft > 0.f)
-	{
-		// down, held where the hit landed while the director pairs the tackle (same frame, normally); a keyed solo
-		// fall if nobody claims him
-		FallHoldLeft -= DeltaTime;
-		SetActorLocation(Location + VisOffset);
-		if (FallHoldLeft <= 0.f) BeginSoloFall(Location, PileVel);
-		return;
-	}
-	if (TackledLeft > 0.f)
-	{
-		TackledLeft -= DeltaTime;
-		SetActorLocation(Location + VisOffset);
-		if (TackledLeft <= 0.f) BeginSoloFall(Location, PileVel);
-		return;
 	}
 	const bool bGroundHold = !bGettingUp && OneShot && OneShotLeft > 0.f && !bPreSnap && OneShotAge > 0.25f && BodyOnTurf();
 	if (bGettingUp)
@@ -6621,72 +6748,11 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 			if (A.Idle) PlayClip(A.Idle, true);
 			return;
 		}
-		// tackled ball carrier: the sim resolves the tackle in one tick and moves him forward by the yards after
-		// contact. Keep the body where the hit landed, play the hit, carry it with the pile, then let it fall.
-		const float Jump = FVector::Dist2D(PrevActorLoc, Location);
-		if (bChanged && A.TackledHit && Jump < 800.f && PrevActorLoc != FVector::ZeroVector)
-		{
-			VisOffset = FVector(PrevActorLoc.X - Location.X, PrevActorLoc.Y - Location.Y, 0.f);
-			SetActorLocation(Location + VisOffset);
-			PileVel = (Location - PrevActorLoc).GetSafeNormal2D() * 320.f + FVector(VelWorld.X, VelWorld.Y, 0.f) * 0.4f - FVector(0, 0, 50);
-			if (bPancakePending) // knocked over backward by the blocker's drive, not carried by a pile
-			{
-				PileVel = PancakeDir * 170.f - FVector(0, 0, 40);
-				bPancakePending = false;
-			}
-			bHitApplied = true; // the paired fall plays the hit
-			FallHoldLeft = FMath::Max(0.12f, CatchHold); // (longer when the director holds the tackle for a catch)
-			CatchHold = 0.f;
-			UE_LOG(LogTemp, Verbose, TEXT("TAG tackled #%d held %.0f cm behind the sim spot"), Player ? Player->number : -1, Jump);
-			return;
-		}
-		BeginSoloFall(Location, FVector(VelWorld.X, VelWorld.Y, 0.f));
-		return;
-	}
-	// hand keyed contact and evasion clips (in place; the sim moves the actor)
-	if (Anim == TEXT("tackle") && A.TackleKeyed && !bMissing)
-	{
-		if (bChanged)
-		{
-			// variety: rotate wrap / high / low, starting from a per-player offset so a gang tackle mixes heights
-			UAnimationAsset* Pool[6] = {A.TackleKeyed.Get(), A.TackleHigh.Get(), A.TackleLow.Get(), A.TackleShoulder.Get(),
-				A.TackleArm.Get(), A.TackleAssist.Get()};
-			// game-wide rotation: every tackle takes the next variant, so simultaneous gang tacklers and consecutive
-			// plays never show the same one (a per-player hash over three variants collides too often)
-			static int32 GTackleSeq = 0;
-			++TackleCount;
-			const int32 Seq = GTackleSeq++;
-			UAnimationAsset* T = A.Side(Pool[Seq % 6], (Seq / 6 + (Player ? Player->id : 0)) % 2 == 1); // wrap from either side
-			float Start = 0.f;
-			// a library tackler by default (the placed six are one entry among them), from 6 frames before his arms close
-			if (const FAthleteAssets::FPackClip* P = FAthleteAssets::PickOr(A.PackTacklers, Seq)) { T = P->Anim; Start = P->Start; }
-			PlayClip(T ? T : A.TackleKeyed.Get(), false, OneShotRate, Start);
-		}
-		// paired: ease into wrap distance of the carrier (his body, not the sim spot) and square up to him
-		if (AAthlete* C = TackleOn.Get(); C && AlignT >= 0.f && AlignT < 0.6f)
-		{
-			AlignT += DeltaTime;
-			const FVector Me = Location + VisOffset, Him = C->GetActorLocation();
-			FVector To = Him - Me;
-			To.Z = 0.f;
-			const float D = To.Size();
-			if (D > 1.f)
-			{
-				const FVector Want = (Him - To / D * 62.f) - Location; // wrap distance, chest to chest
-				const FVector Off = FVector(Want.X, Want.Y, 0.f).GetClampedToMaxSize(250.f); // the pairing window is 3 yd
-				VisOffset = FMath::Lerp(VisOffset, Off, 1.f - FMath::Exp(-14.f * DeltaTime));
-				SetActorLocation(Location + VisOffset);
-				// (at a man's turn rate, as in Drive: a receiver going after the man who picked him off, still on his part of
-				// the interception capture with the carrier behind him, was squared up 75 deg in a frame - to15 c030)
-				// (counted from the frame's start: on top of Drive's own turn to the sim's facing it made 40 deg a frame)
-				const float Sq = SmoothedYaw + FMath::FindDeltaAngleDegrees(SmoothedYaw, To.Rotation().Yaw) * FMath::Clamp(DeltaTime * 14.f, 0.f, 1.f);
-				SmoothedYaw = YawFrameStart + FMath::Clamp(FMath::FindDeltaAngleDegrees(YawFrameStart, Sq), -600.f * DeltaTime, 600.f * DeltaTime);
-				SetActorRotation(FRotator(0, SmoothedYaw, 0));
-			}
-		}
-		// pileup: once the wrap clip has played out on a carrier who went down, the tackler goes down with him (a
-		// ragdoll driven onto the carrier; ragdolls collide, so gang tacklers land on and around him) instead of
-		// freezing upright in the clip's last pose until the next play
+		// (a tackled man is the tackle plan's, pinned to the sim's own capture - Game/TacklePlan.h. Down with nothing pinning
+		// him - a pancake, a knockdown, no capture of the tackle loaded - he goes down on his own: back the way a blocker
+		// drove him, else the way he was going)
+		BeginSoloFall(Location, bPancakePending ? PancakeDir * 170.f : FVector(VelWorld.X, VelWorld.Y, 0.f));
+		bPancakePending = false;
 		return;
 	}
 	if (Anim == TEXT("dive") && A.TackleDive)
@@ -6898,7 +6964,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 			if (bOnTurf && A.GetUpDown && A.GetUpUp)
 			{
 				OneShot = nullptr;
-				bMissing = false;
 				StartGetUp(Location);
 				return;
 			}
@@ -6918,7 +6983,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 				// dive's pose, 3.3 m ahead of the actor, on top of the actor having moved there - the one pop of p58 / p59)
 				if (GetWorld()) DropTravelUntil = GetWorld()->GetTimeSeconds() + 0.4;
 			}
-			bMissing = false;
 			OneShot = nullptr;
 			bPreShot = false;
 			CurrentAnim.Reset(); // one-shot done: let whatever state follows (re)start next frame (crossfaded)
@@ -7744,23 +7808,4 @@ FVector AAthlete::MarkerFeet() const
 		MarkerFrame = GFrameCounter;
 	}
 	return FVector(At.X + MarkerOffSm.X, At.Y + MarkerOffSm.Y, 3.f);
-}
-
-void AAthlete::BreakFree()
-{
-	if (!bFalling) return;
-	bFalling = false;
-	bGettingUp = false;
-	FallHoldLeft = 0.f;
-	TackledLeft = 0.f;
-	// he goes on from where the capture had him: the gap to the sim's spot is eased off as after any capture
-	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
-	VisOffset.Z = 0.f;
-	// crossfade out of the fall pose shown now: with CurrentClip cleared the stumble (or the run) that follows started
-	// without a blend, the body snapped from the paired capture's lean to the stumble's first frame (a foot 119 cm in one
-	// frame, to11 c129)
-	if (MHBody)
-		if (UTagRetargetAnimInstance* R = Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance())) ++R->Proc.ClipSerial;
-	CurrentClip = nullptr;
-	CurrentAnim.Reset();
 }

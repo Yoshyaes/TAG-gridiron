@@ -219,8 +219,6 @@ public:
 	FVector SepNow = FVector::ZeroVector; // the push that keeps him out of another body, eased (AMatchDirector::ResolveEngagedOverlap)
 	float VisOffsetCm() const { return static_cast<float>(VisOffset.Size2D()); } // how far the body is from its sim spot (telemetry)
 	float GetExertion() const { return Exertion; } // 0..1, the face's breathing (UpdateFace); the stadium's sweat on the kit reads it (A6)
-	/** How long a fall eases from where he was onto its anchor (a pile-on from a few yards away travels there). */
-	void SetFallEaseTime(float T) { FallEaseT = FMath::Max(0.05f, T); }
 
 	/** Feed the procedural football layer (throw, ball security, catch, block, tackle, stance, look). */
 	void SetFootball(const FAthleteFootball& F, float DeltaTime);
@@ -285,13 +283,9 @@ public:
 	/** The ball out of his hand with his throw's release frame (and a beat past it) still to show: a hit as he throws has him
 	 *  down in the sim already, and the throw goes on before the fall. */
 	bool QBThrowGoesOn() const;
-	/** Paired tackle: the first tackler's hit decides the carrier's reaction (head on / from behind / from the side)
-	 *  and the pile's momentum (both players' masses and velocities). */
-	void ApplyHit(const FVector& TacklerVelW, float TacklerKg, const FVector& TacklerLoc);
-	/** Broken tackle: the defender whiffs (bCarrierLeft: the carrier slipped by on his left). */
-	void PlayMissedTackle(bool bCarrierLeft);
-	/** Broken tackle: the carrier bounces off contact (bHitFromRight: the defender came from his right). */
-	void PlayBrokenTackle(bool bHitFromRight);
+	/** The same rule at sim time Ts for a release at RelT (the tackle plan asks before this frame's feed): his throw still
+	 *  has him, so a hit as he throws takes him once it is through its release. */
+	bool QBThrowHolds(double Ts, double RelT) const;
 	/** Layout dive at an incompletion just out of reach (gets back up at the end). */
 	void PlayDiveAttempt(float CatchIn = -1.f);
 	/** A scrambling quarterback's slide (the sim ends the play where he goes down). */
@@ -319,8 +313,6 @@ public:
 	 *  answer it on springs (FTagRetargetProxy::ApplyImpact). */
 	void AddImpact(const FVector& DvW) { ImpactAccW += FVector(DvW.X, DvW.Y, 0.f); }
 	double BallHandForceUntil = 0.0;
-	/** Paired tackle: this defender's tackle is on Carrier; ease into wrap distance and face him. */
-	void BeginTackleOn(AAthlete* Carrier);
 	/** Paired block: the man this lineman is locked up with this frame (null when not engaged). */
 	void SetBlockPartner(AAthlete* Partner) { BlockPartner = Partner; }
 	AAthlete* GetBlockPartner() const { return BlockPartner.Get(); }
@@ -389,8 +381,8 @@ public:
 	void PlayPancakeFinish();
 	/** Keyed fall to the turf, see bFalling. bEaseIn: glide from where the actor is onto From in the first 0.15 s. */
 	void BeginPairedFall(UAnimationAsset* Clip, const FVector& From, const FVector& To, float YawW, float DriveTime,
-		float LieTime, bool bEaseIn, float Start = 0.f, bool bRootDrive = false);
-	bool IsFalling() const { return bFalling; }
+		float LieTime, bool bEaseIn, float Start = 0.f);
+	bool IsFalling() const { return bFalling || (bSimPin && PinState == 1); }
 	/** His part in a staged capture (a field goal's snap, hold and kick): the clip plays from Start with its root
 	 *  carrying the body from the world anchor and heading, as captured. It runs while the director drives him with
 	 *  the anim "scene" (any other drive ends it); at its end he holds the last pose. A loop stays on its anchor. */
@@ -411,14 +403,21 @@ public:
 	/** Back to the follower: the capture plays on as his one-shot from where it is (no new clip, no crossfade), his body's
 	 *  place off the sim spot the offset the follower's steps make up. */
 	void HandBackPlanScene();
-	float SceneClipTime() const { return bPlanScene ? PlanClipT : SceneStart + SceneT * SceneRate; }
+	/** A committed tackle's capture (Game/TacklePlan.h): the body shows Clip at ClipT with the actor at ActorW / YawW, all
+	 *  three set by the planner from the sim's clock every frame - nothing else moves him or changes his clip (no root
+	 *  motion, no follower, no foot lock, lean, stride or orientation warp, no quarterback layers) until UnpinSim. A clip
+	 *  other than the one shown crossfades in from the pose shown. State: 0 on his feet, 1 down, 2 getting up. */
+	void PinSim(class UAnimSequence* Clip, float ClipT, const FVector& ActorW, float YawW, uint8 State, bool bSnapshot = false);
+	/** Back to the follower where the body is (the offset to the sim spot eased out as after any capture). bPlayOn: the
+	 *  pinned clip plays on as his one-shot from where it is (no crossfade), as a plan scene's hand-back. */
+	void UnpinSim(bool bPlayOn);
+	bool IsPinned() const { return bSimPin; }
+	float SceneClipTime() const { return bSimPin ? PinClipT : bPlanScene ? PlanClipT : SceneStart + SceneT * SceneRate; }
 	/** The scene clip's play rate (after BeginScene, which resets it to 1): a field goal's operation timed to the sim's. */
 	void SetSceneRate(float Rate) { SceneRate = FMath::Clamp(Rate, 0.5f, 2.f); }
 	/** On the ground, falling, or getting up: the body is not his to move. */
-	bool IsDown() const { return bFalling || bGettingUp || bRagdoll || FallHoldLeft > 0.f || TackledLeft > 0.f; }
-	bool IsGettingUp() const { return bGettingUp; }
-	/** Torn out of a tackle that had begun: off the fall's capture and back on his feet where the sim has him. */
-	void BreakFree();
+	bool IsDown() const { return bFalling || bGettingUp || bRagdoll || bSimPin; }
+	bool IsGettingUp() const { return bGettingUp || (bSimPin && PinState == 2); }
 	/** His hips over the turf as shown (cm), and where they are. */
 	float PelvisZ() const;
 	FVector PelvisAt() const;
@@ -440,26 +439,11 @@ public:
 	bool BonePair(const TCHAR* Ln, const TCHAR* Rn, FVector& L, FVector& R) const;
 	FVector4f KeepOut[12];
 	int32 KeepOutN = 0;
-	/** Where the pile ends: the carrier's anchor at the end of the drive. */
-	FVector FallAnchorEnd() const { return AnchorB; }
 	FVector GetLastVel() const { return LastVelW; }
-	FVector PileBodyEnd = FVector::ZeroVector; // the carrier's body at the end of a paired fall
-	/** Move where a running paired fall's drive ends (the sim's pile stopped somewhere else). */
-	void ShiftFallTarget(const FVector& Delta);
 	/** The running fall's clip time (its start plus the time fallen, held a frame short of the end). */
 	float FallClipTime() const;
-	/** Where a root-carried fall (BeginPairedFall with bRoot) takes his actor from its start, facing Yaw: the same root
-	 *  motion TickFall applies, so a fall can be planned to end where it will. Zero for a clip without root motion. */
-	FVector FallRootTravel(const UAnimationAsset* Clip, float Start, float Yaw) const;
 	/** Where a scene clip's root motion takes him between two clip times, turned to a scene yaw (BeginScene's frame). */
 	FVector SceneTravel(const UAnimSequence* Seq, float From, float To, float Yaw) const;
-	/** The velocity a fall's glide starts at (cm/s; set after BeginPairedFall: a pile shares one, the momentum of the men
-	 *  in it, so neither drives into the other while the closing speed is spent in the hit). */
-	void SetFallCarry(const FVector& V) { FallV0 = FVector(V.X, V.Y, 0.f).GetClampedToMaxSize(1000.f); }
-	/** Tackled with nobody to pair him with (the tackler already on his way down): he goes down on his own, now. */
-	void FallAlone(const FVector& SimLoc) { if (!bFalling && !bGettingUp) { FallHoldLeft = 0.f; TackledLeft = 0.f; BeginSoloFall(SimLoc, LastVelW); } }
-	/** Hit as he caught it: stay on the catch (held where the hit landed) for Secs before any fall takes him down. */
-	void HoldForCatch(float Secs) { if (!bFalling && !InPlanScene()) { CatchHoldLeft = Secs; CatchHoldAt = GetActorLocation(); } } // (a planned catch is held on its capture already)
 	/** Body mass (kg) from the player's weight (100 without one). */
 	float MassKg() const;
 	/** Pancaked: the next fall goes over backward along PushDirW (away from the blocker), about a metre, instead of
@@ -662,16 +646,18 @@ private:
 	FVector SceneEaseOff = FVector::ZeroVector; // where he stood off the capture's start, eased out over 0.3 s
 	float SceneEaseYaw = 0.f;                   // and how far he faced off its start heading (deg)
 	void TickScene(float DeltaTime);
+	// a committed tackle's capture pinned by Game/TacklePlan (PinSim): its clip time and the actor's place, set each frame
+	bool bSimPin = false;
+	uint8 PinState = 0;           // 0 on his feet, 1 down, 2 getting up
+	float PinClipT = 0.f, PinYaw = 0.f;
+	FVector PinLoc = FVector::ZeroVector;
+	/** The clip shown plays on as his one-shot from T (a plan scene's hand-back, an unpinned capture). */
+	void PlayOnAsOneShot(class UAnimSequence* Seq, float T, bool bCatch, bool bDrop, float KeyT);
 	float FallStart = 0.f;        // seconds into FallClip the fall starts (a library capture's contact)
-	bool bFallRoot = false;       // the clip's root motion carries the body through the fall (library captures)
 	float FallT = 0.f, FallLen = 0.f, FallLie = 0.f, FallDrive = 0.4f, FallFromYaw = 0.f, FallYaw = 0.f;
 	FVector FallFrom = FVector::ZeroVector, AnchorA = FVector::ZeroVector, AnchorB = FVector::ZeroVector;
 	FVector FallV0 = FVector::ZeroVector; // his velocity going into the fall (the glide onto it starts at it)
 	bool bFallEase = false;
-	float FallHoldLeft = 0.f; // down, waiting for the director to pair the fall; a solo fall after this
-	float CatchHold = 0.f;    // (unused: the hold is CatchHoldLeft)
-	float CatchHoldLeft = 0.f;  // HoldForCatch: on his catch, where he made it, whatever the sim's tackle moved him to
-	FVector CatchHoldAt = FVector::ZeroVector;
 	void TickFall(const FVector& SimLoc, float DeltaTime);
 	void BeginSoloFall(const FVector& SimLoc, const FVector& MoveDirW);
 	float DownTime = 0.f;
@@ -692,7 +678,6 @@ private:
 	float FallEaseT = 0.2f;
 	float OrientWarpSm = 0.f; // the smoothed orientation warp (deg) handed to the retarget layer
 	float ClipStrideSm = 1.f; // the smoothed stride scale of a followed single clip
-	int32 TackleCount = 0;
 	float StillTime = 0.f;   // seconds standing still (post-play idles)
 	FVector StillRef = FVector::ZeroVector; // where he stood at the start of last frame's drive
 	// face (UTagFaceAnimInstance): blinks, effort, breathing, focus, celebration
@@ -700,11 +685,6 @@ private:
 	float BlinkClock = 0.f, NextBlink = 3.f, BlinkPhase = 10.f;
 	bool bDoubleBlink = false;
 	float Exertion = 0.f, FaceEffort = 0.f, FaceFocus = 0.f, FaceShout = 0.f;
-	// paired tackles: the carrier is held where the hit lands and carried with the pile before the ragdoll fall;
-	// the tackler eases into wrap distance of him
-	float TackledLeft = 0.f;
-	FVector PileVel = FVector::ZeroVector;
-	TWeakObjectPtr<AAthlete> TackleOn;
 	TWeakObjectPtr<AAthlete> BlockPartner;
 	TWeakObjectPtr<UAnimationAsset> LineHeld; // the line clip he is on, and for how long (a clip is given half a second)
 	float LineHeldT = 0.f, LineHeldRate = 1.f;
@@ -796,12 +776,9 @@ private:
 	bool bInjuredChain = false;   // getting up: the injury beat plays first, then the slow get-up
 	bool bInjuredMirror = false;  // ...on the same side
 	float OneShotRate = 1.f;      // per-player timing (style), so two players never move in lockstep
-	bool bHitApplied = false;     // the carrier's reaction already matched to the first tackler
-	bool bMissing = false;        // whiffing a tackle (one-shot), the tackle clips stand aside
 	FVector LastVelW = FVector::ZeroVector; // last moving velocity (the carrier's momentum into a tackle)
 	float InjuredLeft = 0.f;
 	FVector BlockAlign = FVector::ZeroVector;
-	float AlignT = -1.f;   // rotates tackle variants so the same player never repeats one back to back
 	bool bEngaged = false;   // hands on an opponent (football layer reach), picks the engaged block loop
 	void StartRagdoll(const FVector& VelWorld);
 	void SetupMetaHuman(int32 Arch, const FUniform& U);
@@ -1151,7 +1128,7 @@ struct FAthleteAssets
 	/** A returner fielding a kick: the pack's kick catches, set and on the run. */
 	TArray<FPackClip> PackKickCatchStand, PackKickCatchRun;
 	TArray<FPackClip> PackShovelSet, PackShovelMove;
-	TArray<FPackClip> PackTackledFront, PackTackledBehind, PackTackledSide, PackTacklers, PackWhiffs, PackStumbles;
+	TArray<FPackClip> PackWhiffs, PackStumbles; // (the whiffs: the foresight lab's only)
 	/** A man knocked off his line who stays up (AAthlete::ReadContacts): the pack's traffic bumps (walking, jogging or
 	 *  backpedalling into a man: Avoidance_Bump, TwoMan_Neg_Bump), the jams a receiver loses (DB_Jam_Loss, DB_WR_Jam) and
 	 *  a stumble off a hit (NonBC_Stumble_Hit). The ball carrier's are PackStumbles, upright ones only. */
@@ -1242,10 +1219,12 @@ struct FAthleteAssets
 	TArray<FSoftObjectPath> PackQueue;
 	int32 PackQueuePos = 0, PackChunk = 0;
 	int32 PackEssentialN = 0; // the queue's first share - the first rounds of every family - loaded unless memory is critical
+	int32 PackMustN = 0;      // the start of it a draw waits for memory for (the ball's families and the tackle set's floor)
 	bool bPackDrawn = false;  // a draw has landed (a re-draw with no room beside it keeps it instead of emptying the families)
 	static double PackFloorMB(); // free memory the pack loader leaves the machine (-TagMemFloorMB=, 1500 MB)
 	TSet<FSoftObjectPath> PackPlaced;
 	double PackBudgetMB = 0.0, PackT0 = 0.0;
+	double PackWaitT0 = 0.0; // the draw waiting for free memory since (platform s; 0: not waiting)
 	void LoadNextPackChunk();
 	void FillPackLoaded();
 	struct FPendingFamily { FFamilySink Sink; int32 Max = 0; bool bLoop = false; TArray<FSoftObjectPath> Paths; };
@@ -1253,6 +1232,7 @@ struct FAthleteAssets
 	struct FPendingPair { int32 Kind = 0; FPackPair P; FSoftObjectPath TP, CP; bool bBad = false; };
 	struct FPendingGang { FPackGang G; FSoftObjectPath CP, TP, AP; bool bBad = false; };
 	TArray<FPendingGang> PendingGangs;
+	TArray<FSoftObjectPath> PendingTackleSet; // the sim's tackle captures in this draw (FTacklePlan::CaptureSetPaths)
 	TArray<FPendingFamily> PendingFamilies;
 	TArray<FPendingTimed> PendingTimed;
 	TArray<FPendingPair> PendingPairs;
@@ -1262,6 +1242,9 @@ struct FAthleteAssets
 	void SelectPack(int32 Seed);
 	void ReseedPack(int32 Seed);
 	void OnPackBatchLoaded();
+	/** One line: what the library holds by family (captures and their MB) and the sim's capture mask by kind, with the
+	 *  process's memory - logged as each draw lands and at every quarter. */
+	void LogLibrary(const TCHAR* When) const;
 	/** Mirrored (other side) version of a keyed clip, built by Tools/Anim (<name>_M); the clip itself if none. */
 	TMap<UAnimationAsset*, UAnimationAsset*> MirrorOf;
 	UAnimationAsset* Side(UAnimationAsset* Clip, bool bMirror) const

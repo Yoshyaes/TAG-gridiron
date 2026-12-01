@@ -19,6 +19,8 @@
 #include "Playbook.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "TackleCaps.h"
+#include "TackleSet.h"
 
 using namespace tag;
 
@@ -461,7 +463,7 @@ int main() {
   const std::map<std::string, Range> kDropR = {{"uc1", {0.76, 1.04, 0.65, 0.75}}, {"uc3", {1.16, 2.58, 0.52, 1.29}}, {"uc5", {3.81, 5.01, 1.32, 1.55}},
                                                {"uc7", {5.87, 6.71, 1.79, 1.99}}, {"sg1", {0.41, 1.06, 0.40, 0.95}}, {"sg3", {1.33, 1.53, 0.80, 0.85}},
                                                {"sg5", {3.31, 4.73, 1.20, 2.23}}, {"boot", {0.0, 99, 1.90, 3.10}}, {"pa", {0.0, 99, 0.0, 2.0}}};
-  const std::map<std::string, Range> kMoveR = {{"hitch", {0.7, 1.0, 0.8, 1.2}},  {"climb", {1.2, 1.8, 1.0, 1.6}}, {"slideL", {0.6, 2.5, 0.6, 1.8}},
+  const std::map<std::string, Range> kMoveR = {{"hitch", {1.3, 1.6, 0.8, 1.2}},  {"climb", {1.2, 1.8, 1.0, 1.6}}, {"slideL", {0.6, 2.5, 0.6, 1.8}},
                                                {"slideR", {0.6, 2.5, 0.6, 1.8}}, {"drift", {1.4, 2.8, 0.9, 2.1}}, {"escape", {1.0, 4.0, 0.8, 2.0}}};
   constexpr double kYdM = 0.9144;
   // CPU games, every step of every play: f(sim, new play?)
@@ -508,7 +510,8 @@ int main() {
     // and where he plants: on the plan, the drop done that step
     int planted = 0;
     cpuGames(8, 31, [&](const PlaySim& s, bool) {
-      if (s.qbDrop == QbDrop::None || std::fabs(s.t - s.qbDropPlantT) > 1e-9 || s.ball.holder != s.qb || s.qb->userControlled) return;
+      // (not a quarterback already going down under a sack - the play lives on until his ball is on the turf)
+      if (s.qbDrop == QbDrop::None || std::fabs(s.t - s.qbDropPlantT) > 1e-9 || s.ball.holder != s.qb || s.qb->userControlled || s.qb->capIdx >= 0) return;
       check(s.dropDone && std::fabs(s.dropDoneT - s.qbDropPlantT) < 1e-9, "the drop done off its plant");
       check(s.qb && s.qb->pos.x <= s.los, "planted past the line");
       planted++;
@@ -565,7 +568,13 @@ int main() {
     check(worst < 0.55, "off his action's path by " + fx(worst) + " yd");
     // (a bump of up to 0.4 yd is taken back on his path; past that he takes it from where he is: PlaySim::qbRebase)
     check(ended > 200 && worstEnd < 0.45, "actions run their course: " + std::to_string(ended) + ", worst end " + fx(worstEnd) + " yd off");
-    check(setSteps > 5000 && setFast < setSteps / 200, "moving while set: " + std::to_string(setFast) + " of " + std::to_string(setSteps) + " steps");
+    // (1 in 200 before 2026-11-29: a committed tackler has right of way to his place, and the bumps that puts on the
+    // quarterback - taken back on his path at kTrackMax - came to 0.51 %; the 1.4 m hitch of 2026-11-30 sets him a step
+    // nearer his line, among more of them: 0.72 %. 2026-11-30 round 3d: the steps come in a handful of bumps - his own
+    // lineman driven back into him, or the back beside him - of 3 to 30 steps each, so eight games carry ten or so of
+    // them; 24 games on seeds 37 / 101 / 202 came to 0.86 / 0.70 / 0.41 % (0.66 % pooled), and these eight 1.17 % alone,
+    // 1.29 % in the suite's order: the bar is twice the pooled rate, above one game's lump)
+    check(setSteps > 5000 && setFast < setSteps / 60, "moving while set: " + std::to_string(setFast) + " of " + std::to_string(setSteps) + " steps");
     for (const char* k : {"drop", "set", "hitch", "reset", "throw", "climb", "escape"})
       check(seen[k] > 5, std::string("hardly a ") + k + ": " + std::to_string(seen[k]));
     check(seen["slideL"] + seen["slideR"] > 5, "hardly a slide");
@@ -1293,7 +1302,9 @@ int main() {
         if (h && h->userControlled && h->animT > 0.7) {
           const Ent* th = nullptr;
           const Move m = s2->suggestMove(h, &th);
-          if (th && dist(th->pos, h->pos) < 2) s2->input.stickMove = m;
+          // (a meeting with a human in it freezes Tune::tkFreezeHuman s before its contact: a press at 3 yd counts - 3.5 with the
+          // 0.35 s freeze; 2.5 gave 55 starts, under the 60, once a committed tackler could not be blocked in his last 0.15 s)
+          if (th && dist(th->pos, h->pos) < 3.0) s2->input.stickMove = m;
         }
         s2->step();
         s2->input.stickMove = Move::None;
@@ -2587,6 +2598,387 @@ int main() {
     check(freezeOk == tried, "the freeze not freezeT s before the play");
   });
 
+  // ---------------- tackles committed at reach time (Sim/Tackle.cpp; PlaySim::tks; 2026-11-29)
+  t("tackle commit: every meeting is met as committed - the contact on its step, the carrier on his line, the tackler at the capture's place, the ball where the capture puts it down", [&] {
+    int contacts = 0, evOk = 0, carOk = 0, runN = 0, byOk = 0, downN = 0, fitOk = 0, spotN = 0, spotOk = 0;
+    double byMax = 0, carMax = 0;
+    cpuGames(16, 61, [&](const PlaySim& s, bool) {
+      for (const PlaySim::TackleCommit& k : s.tks) {
+        if (!k.tkDone || k.tkFate == 0 || std::fabs(s.t - k.tkT) > 1e-9) continue;
+        contacts++;
+        bool ev = false;
+        for (const PlayEvent& e : s.events) {
+          if (std::fabs(e.t - k.tkT) > 1e-9) continue;
+          if (k.tkFate == 1) ev = ev || (e.type == "tackle" && e.a == k.tkBy && e.b == k.tkCar);
+          if (k.tkFate == 3) ev = ev || (e.type == "broken" && e.a == k.tkCar && e.b == k.tkBy);
+          if (k.tkFate == 2) ev = ev || ((e.type == "broken" || e.type == "divemiss") && e.b == k.tkBy);
+          if (k.tkFate == 4) ev = ev || (e.type == "hitthrow" && e.a == k.tkBy);
+        }
+        evOk += ev;
+        carOk += k.tkResCar <= 0.05;
+        carMax = (std::max)(carMax, k.tkResCar);
+        if (k.byP.size() > 1) runN++, byOk += k.tkResBy <= 0.12, byMax = (std::max)(byMax, k.tkResBy);
+        if (k.tkFate == 1 && !k.tkFumble) downN++, fitOk += k.tkFitErr <= tune().tkSpotTol + 1e-9;
+      }
+      // the whistle: the ball spotted where the capture first put ball, knee or elbow down
+      if (!s.isLive() && s.result && (s.endReason == "tackle" || s.endReason == "sack")) {
+        for (const PlaySim::TackleCommit& k : s.tks)
+          if (k.tkDone && k.tkFate == 1 && k.tkSpotT >= 0 && std::fabs(s.t - k.tkSpotT) < 1e-9 && s.ball.holder == k.tkCar) {
+            spotN++;
+            spotOk += std::fabs(s.result->endX - (std::min)(110.0, (std::max)(-10.0, k.tkSpot.x))) < 1e-6;
+          }
+      }
+    });
+    std::printf("       (16 games: %d contacts - its event on the step %d, the carrier on his line %d (max %.3f yd), tackler run to the capture's place %d of %d within 0.12 yd (max %.3f); down %d, the capture's spot within the momentum's tolerance %d; whistles %d, spotted at the capture's touchdown %d)\n",
+                contacts, evOk, carOk, carMax, byOk, runN, byMax, downN, fitOk, spotN, spotOk);
+    check(contacts > 1500, "too few contacts: " + std::to_string(contacts));
+    check(evOk == contacts, "contacts without their event on the committed step: " + std::to_string(contacts - evOk));
+    check(carOk * 100 >= contacts * 99, "carriers off their committed line at the contact: " + std::to_string(contacts - carOk));
+    // (the run is checked against the plan every step until the contact; a bump in the contact's own step is the rest)
+    check(byOk * 1000 >= runN * 995 && byMax < 0.5,"tacklers off the capture's place after their run: " + std::to_string(runN - byOk) + " (max " + fx(byMax, 3) + ")");
+    check(fitOk * 100 >= downN * 85, "captures' spots off the momentum's: " + std::to_string(downN - fitOk) + " of " + std::to_string(downN));
+    check(spotN > 500 && spotOk == spotN, "whistles not spotted at the capture's touchdown: " + std::to_string(spotN - spotOk) + " of " + std::to_string(spotN));
+  });
+
+  t("tackle commit: every man of a meeting is on its capture's path at its contact (the assist at his hit)", [&] {
+    // down / broken / hit as he throws: the carrier (when the capture has him) and the tackler are on the capture at tkT;
+    // a committed second man at tkT + aHit while the play lives
+    int men = 0, off = 0, asMen = 0, asOff = 0, hang = 0, playOver = 0;
+    std::map<std::string, int> why;
+    cpuGames(16, 83, [&](const PlaySim& s, bool) {
+      if (!s.isLive())
+        for (const PlaySim::TackleCommit& k : s.tks) {
+          hang += !k.tkDone && k.tkFate != 0;  // (a meeting left open past the play's end: the renderer waits on it)
+          playOver += k.tkFate == 0 && k.tkWhy == "play over" && std::fabs(k.tkT - s.t) >= 0;
+        }
+      for (const PlaySim::TackleCommit& k : s.tks) {
+        if (!k.tkDone || (k.tkFate != 1 && k.tkFate != 3 && k.tkFate != 4) || k.tkClip < 0) continue;
+        const tkcap::Cap& cp = tkcap::kCaps[k.tkClip];
+        if (std::fabs(s.t - k.tkT) < 1e-9) {
+          const std::pair<const Ent*, int> roles[2] = {{k.tkCar, 0}, {k.tkBy, 1}};
+          for (const auto& rm : roles) {
+            const tkcap::Man& m = rm.second == 0 ? cp.c : cp.t;
+            if (!m.asset || !*m.asset || m.pathN <= 0) continue;
+            men++;
+            if (rm.first->capIdx != k.tkClip || rm.first->capRole != rm.second) {
+              off++;
+              why[std::string(rm.second ? "tackler" : "carrier") + " fate " + std::to_string(k.tkFate) + " kind " + std::to_string(cp.kind) + (rm.first->capIdx >= 0 ? " in another capture" : rm.first->state == EntState::Down ? " down" : "")]++;
+            }
+          }
+        }
+        if (k.tkAssist && cp.aHit >= 0 && std::fabs(s.t - (k.tkT + std::lround(cp.aHit / SIM_DT) * SIM_DT)) < 1e-9 && s.isLive()) {
+          asMen++;
+          if (k.tkAssist->capIdx != k.tkClip)
+            asOff++, why["assist" + std::string(k.tkAssist->state == EntState::Down ? " down" : "") + (k.tkAssist->capIdx >= 0 ? " in another capture" : "") +
+                         (k.tkAssist->engaged ? " engaged" : "") + " (st " + k.tkAssist->stateName() + ", fumbled " + std::to_string(k.tkFumble) + ", fate " +
+                         std::to_string(k.tkFate) + ", started " + std::to_string(k.asStarted) + ", aHit " + std::to_string(cp.aHit) + ")"]++;
+        }
+      }
+    });
+    std::printf("       (16 games: %d men at their contact, %d not on the capture's path; %d assists at their hit, %d not; meetings the play's end called off %d, left open %d:", men, off,
+                asMen, asOff, playOver, hang);
+    for (auto& kv : why) std::printf(" [%s] %d", kv.first.c_str(), kv.second);
+    std::printf(")\n");
+    check(men > 2000, "too few men: " + std::to_string(men));
+    check(off == 0 && asOff == 0, "men of a meeting not on its capture's path at the contact: " + std::to_string(off) + " + assists " + std::to_string(asOff));
+    check(hang == 0, "meetings left open past the play's end: " + std::to_string(hang));
+  });
+
+  t("tackle down: each man is down at least his capture's path and, when it leaves him down, the pack's get-up after it", [&] {
+    std::vector<double> before, after, raised;
+    int men = 0, shortOnes = 0;
+    for (int ci = 0; ci < tkcap::kNumCaps; ci++)
+      for (int role = 0; role < 3; role++) {
+        const tkcap::Cap& cp = tkcap::kCaps[ci];
+        const tkcap::Man& m = role == 0 ? cp.c : role == 1 ? cp.t : cp.a;
+        if (!m.asset || !*m.asset || m.pathN <= 0 || m.downT < 0) continue;
+        men++;
+        const double getUp = m.faceUp == 1 ? tkcap::kGetUpFaceUp : tkcap::kGetUpFaceDown;
+        const double old = (std::max)(0.0, static_cast<double>(m.lieT)) + (m.upT > 0 ? m.upT : getUp);
+        const double end = tkcap::kPath[m.path0 + m.pathN - 1].t;
+        const bool downAtEnd = m.upT <= 0 || m.lieT >= end;
+        const double now = PlaySim::captureDownFor(ci, role);
+        before.push_back(old), after.push_back(now);
+        if (now > old + 1e-6) raised.push_back(now - old);
+        shortOnes += now < end + (downAtEnd ? getUp : 0.0) - 1e-6;
+      }
+    auto q = [](std::vector<double> v, double f) {
+      if (v.empty()) return 0.0;
+      std::sort(v.begin(), v.end());
+      return v[(std::min)(v.size() - 1, static_cast<size_t>(f * (v.size() - 1) + 0.5))];
+    };
+    std::printf("       (%d men down in a capture: down for p10 %.2f / p50 %.2f / p90 %.2f s after the contact (before: %.2f / %.2f / %.2f); raised %zu, by p50 %.2f / p90 %.2f s; short of the rule %d)\n",
+                men, q(after, 0.1), q(after, 0.5), q(after, 0.9), q(before, 0.1), q(before, 0.5), q(before, 0.9), raised.size(), q(raised, 0.5), q(raised, 0.9), shortOnes);
+    check(men > 500 && shortOnes == 0, "men up before their capture's path has run out (and its get-up): " + std::to_string(shortOnes));
+  });
+
+  t("tackle down: a man down lies where his capture left him, moved by nobody, and is up at his time", [&] {
+    std::map<const Ent*, V2> last;
+    std::map<const Ent*, double> lastT;
+    int lyingSteps = 0, moved = 0, upLate = 0, gliders = 0;
+    double movedMax = 0;
+    cpuGames(20, 67, [&](const PlaySim& s, bool fresh) {
+      if (fresh) last.clear(), lastT.clear();
+      for (const Ent* e : s.ents) {
+        // (a man past the end of his capture's path, or down with none: he lies still)
+        bool still = false;
+        if (e->capIdx >= 0 && e->state == EntState::Down) {
+          const tkcap::Cap& cp = tkcap::kCaps[e->capIdx];
+          const tkcap::Man& m = e->capRole == 0 ? cp.c : e->capRole == 1 ? cp.t : cp.a;
+          const double end = m.pathN > 0 ? tkcap::kPath[m.path0 + m.pathN - 1].t : 0.0;
+          still = s.t - e->capT0 > end + 2 * SIM_DT;
+        } else if (e->state == EntState::Down && e->capIdx < 0 && e->looseDiveT < 0) {
+          still = true;
+        }
+        auto it = last.find(e);
+        if (still && it != last.end() && std::fabs(lastT[e] - (s.t - SIM_DT)) < 1e-9) {
+          lyingSteps++;
+          const double dm = dist(e->pos, it->second);
+          if (dm > 1e-6) moved++, movedMax = (std::max)(movedMax, dm), gliders += dm > 0.05;
+        }
+        if (still) last[e] = e->pos, lastT[e] = s.t;
+        else last.erase(e);
+        if (e->downUntil >= 0 && s.t > e->downUntil + SIM_DT + 1e-9 && s.isLive()) upLate++;
+      }
+    });
+    std::printf("       (20 games: %d steps of a man lying still checked, moved on %d (max %.3f yd, %d over 0.05); men still down past their time %d)\n", lyingSteps, moved, movedMax,
+                gliders, upLate);
+    check(lyingSteps > 600, "too few lying steps to judge: " + std::to_string(lyingSteps));
+    check(moved == 0, "men moved while down: " + std::to_string(moved));
+    check(upLate == 0, "men still down past their capture's lie and get-up: " + std::to_string(upLate));
+  });
+
+  t("tackle overturns: a meeting's outcome changes only for a human, or the quarterback's own throw; called off for a block or the ball gone", [&] {
+    std::map<std::pair<unsigned long long, size_t>, int> fate0;
+    int meetings = 0, changedQb = 0, changedOther = 0, cancelled = 0, clipChanged = 0;
+    std::map<std::string, int> whyOff;
+    std::map<std::pair<unsigned long long, size_t>, int> clip0;
+    std::map<std::pair<unsigned long long, size_t>, bool> doneSeen;
+    cpuGames(16, 73, [&](const PlaySim& s, bool) {
+      for (size_t i = 0; i < s.tks.size(); i++) {
+        const PlaySim::TackleCommit& k = s.tks[i];
+        const auto key = std::make_pair(s.serial, i);
+        if (!fate0.count(key)) fate0[key] = k.tkFate, clip0[key] = k.tkClip, meetings++;
+        if (!k.tkDone || doneSeen[key]) continue;
+        doneSeen[key] = true;
+        if (k.tkFate == 0) {
+          cancelled++;
+          whyOff[k.tkWhy]++;
+        } else if (k.tkFate != fate0[key]) {
+          (k.tkWhy == "qb threw" || k.tkWhy == "qb held it" ? changedQb : changedOther)++;
+        } else if (k.tkClip != clip0[key]) {
+          clipChanged++;
+        }
+      }
+    });
+    std::printf("       (16 games: %d meetings; outcome changed by the quarterback's own throw %d, otherwise %d; capture re-picked %d (%.1f%%); called off %d (%.1f%%):", meetings,
+                changedQb, changedOther, clipChanged, 100.0 * clipChanged / (std::max)(1, meetings), cancelled, 100.0 * cancelled / (std::max)(1, meetings));
+    for (auto& kv : whyOff) std::printf(" [%s] %d", kv.first.c_str(), kv.second);
+    std::printf(")\n");
+    check(meetings > 1500, "too few meetings: " + std::to_string(meetings));
+    check(changedOther == 0, "CPU meetings whose outcome changed after the commit: " + std::to_string(changedOther));
+    check(changedQb * 100 < meetings * 3, "too many hit-as-he-throws decided after the commit: " + std::to_string(changedQb));
+    check(clipChanged * 100 < meetings * 10, "captures re-picked on too many meetings: " + std::to_string(clipChanged));
+    check(cancelled * 100 < meetings * 20, "too many meetings called off: " + std::to_string(cancelled));
+  });
+
+  t("tackle commit: a human's carrier can change his meeting until the freeze, never after", [&] {
+    int tried = 0, followed = 0, heldTried = 0, held = 0, freezeOk = 0;
+    for (uint32_t seed = 31; seed < 260 && (tried < 8 || heldTried < 4); seed++) {
+      GameOptions o;
+      o.seed = seed;
+      Game g(*league[(seed * 3) % 32], *league[(seed * 7 + 1) % 32], o);
+      g.phase = GamePhase::Scrimmage;
+      g.ballOn = 30;
+      auto sim = g.makePlay(*playById("dbl_iz"), *defById("nk_c3"), Side::Off);
+      PlaySim& s = *sim;
+      int k = 0;
+      while (s.isLive() && (!s.carrier || s.carrier == s.qb) && k++ < 300) s.step();
+      if (!s.isLive() || !s.carrier) continue;
+      Ent* c = s.carrier;
+      s.setSlotEnt(0, c);
+      k = 0;
+      auto open = [&]() -> const PlaySim::TackleCommit* {
+        for (const PlaySim::TackleCommit& m : s.tks)
+          if (!m.tkDone && m.tkFate != 0 && m.tkCar == c) return &m;
+        return nullptr;
+      };
+      while (s.isLive() && !open() && k++ < 600) s.step();
+      const PlaySim::TackleCommit* m = open();
+      if (!s.isLive() || !m || m->tkFreezeT - s.t < 2 * SIM_DT - 1e-9) continue;
+      tried++;
+      freezeOk += std::fabs(m->tkFreezeT - (m->tkT - tune().tkFreezeHuman)) < 1e-6 || std::fabs(m->tkFreezeT - m->tkCommitT) < SIM_DT + 1e-9;
+      // before the freeze: his stick across his line commits the meeting again (or calls it off: no contact from there)
+      const int n0 = m->tkCommits;
+      const V2 side = len(c->vel) > 0.1 ? V2{-c->vel.y, c->vel.x} : V2{0, 1};
+      s.input.move = scale(norm(side), 1.0);
+      s.step();
+      const PlaySim::TackleCommit* m2 = nullptr;
+      for (const PlaySim::TackleCommit& q : s.tks)
+        if (q.tkCar == c && (q.tkCommits > n0 || (q.tkFate == 0 && q.tkWhy.rfind("user", 0) == 0))) m2 = &q;
+      followed += m2 != nullptr;
+      // after the freeze his stick is cosmetic: the contact comes with him on his committed line
+      s.input.move = V2{0, 0};
+      k = 0;
+      while (s.isLive() && open() && s.t < open()->tkFreezeT - 1e-9 && k++ < 60) s.step();
+      const PlaySim::TackleCommit* mf = open();
+      if (!s.isLive() || !mf) continue;
+      const double tT = mf->tkT;
+      const V2 atT = mf->tkCarAt;
+      const int nF = mf->tkCommits;
+      s.input.move = scale(norm(side), -1.0);
+      while (s.isLive() && s.t < tT - 1e-9) s.step();
+      for (const PlaySim::TackleCommit& q : s.tks)
+        if (q.tkCar == c && std::fabs(q.tkT - tT) < 1e-9 && q.tkCommits == nF && q.tkDone && q.tkFate != 0) heldTried++, held += dist(q.tkAt, atT) < 1e-9 && q.tkResCar < 0.05;
+    }
+    std::printf("       (%d user carriers in a meeting: committed again as he moved before the freeze %d, on his line at the contact after it %d of %d, freeze %.2f s before the contact %d)\n",
+                tried, followed, held, heldTried, tune().tkFreezeHuman, freezeOk);
+    check(tried >= 4, "too few user meetings: " + std::to_string(tried));
+    check(followed == tried, "the meeting did not follow a human's carrier before the freeze");
+    check(heldTried >= 3 && held == heldTried, "the stick moved a carrier off his committed line after the freeze");
+    check(freezeOk == tried, "the freeze not tkFreezeHuman s before the contact");
+  });
+
+  t("tackle commit: a human in the meeting has his window - committed early, frozen late, a press inside it commits it again", [&] {
+    // a human on the carrier (every other play) or on the middle linebacker: each meeting he is in, its window (commit to
+    // freeze), one press about 0.45 s before the contact (the move the stick would pick with the ball, the hit stick
+    // without), what it changed, and the tackler's gap to the capture's place at the contact against the CPU's meetings
+    struct Acc {
+      std::vector<double> win, gap;
+      int meetings = 0, none = 0, pressed = 0, started = 0, recommitted = 0, repicked = 0, refated = 0;
+    } acc[2];
+    std::vector<double> cpuGap;
+    auto q = [](std::vector<double> v, double f) {
+      if (v.empty()) return 0.0;
+      std::sort(v.begin(), v.end());
+      return v[(std::min)(v.size() - 1, static_cast<size_t>(f * (v.size() - 1) + 0.5))];
+    };
+    for (int i = 0; i < 320; i++) {
+      const int who = i % 2;
+      auto g2 = scrimmage(7300 + i, i % 32, (i + 7) % 32);
+      auto s2 = g2->makePlay(*playById(i % 4 < 2 ? "i_power" : "dbl_iz"), *defById("base_c3"), who == 0 ? Side::Off : Side::Def);
+      PlaySim& s = *s2;
+      Ent* human = nullptr;
+      if (who == 1 && (human = s.defRole("MLB")) != nullptr) s.setSlotEnt(0, human);
+      std::map<size_t, int> clipAt, fateAt, commitsAt;
+      std::set<size_t> seen, pressedK, doneK, startedK;
+      long pressNow = -1;
+      while (s.isLive() && s.t < 12) {
+        if (who == 0)
+          if (Ent* h = s.ball.holder; h && h != s.qb && h->side == Side::Off && h != human) human = h, s.setSlotEnt(0, h);
+        for (size_t j = 0; j < s.tks.size(); j++) {
+          const PlaySim::TackleCommit& k = s.tks[j];
+          const bool hum = human && (k.tkCar == human || k.tkBy == human);
+          if (!seen.count(j)) {
+            seen.insert(j);
+            if (hum) {
+              const double w = (std::max)(0.0, k.tkFreezeT - k.tkCommitT);
+              acc[who].win.push_back(w), acc[who].meetings++, acc[who].none += w < SIM_DT / 2;
+            }
+          }
+          if (hum && !k.tkDone && k.tkFate != 0 && !pressedK.count(j) && s.t >= k.tkT - 0.45 - 1e-9 && s.t < k.tkFreezeT - SIM_DT - 1e-9) {
+            pressedK.insert(j);
+            pressNow = static_cast<long>(j);
+            clipAt[j] = k.tkClip, fateAt[j] = k.tkFate, commitsAt[j] = k.tkCommits;
+            if (who == 0) {
+              const Move m = s.suggestMove(human);
+              s.input.stickMove = m == Move::None ? Move::Juke : m;
+            } else {
+              s.input.stickMove = Move::Hit;
+            }
+          }
+          if (k.tkDone && !doneK.count(j)) {
+            doneK.insert(j);
+            if (k.tkFate != 0 && std::fabs(k.tkT - s.t) < 1e-9) (hum ? acc[who].gap : cpuGap).push_back(k.tkResBy);
+            if (pressedK.count(j)) {
+              acc[who].pressed++;
+              if (!startedK.count(j)) continue;  // (a press the stick could not start: a blocked man, his last move still on)
+              acc[who].started++;
+              acc[who].recommitted += k.tkCommits > commitsAt[j] || k.tkFate == 0;
+              acc[who].repicked += k.tkClip != clipAt[j] || k.tkFate != fateAt[j];
+              acc[who].refated += k.tkFate != fateAt[j];
+            }
+          }
+        }
+        s.step();
+        s.input.stickMove = Move::None;
+        // (did the press start his move: the hit stick, or the move with the ball)
+        if (pressNow >= 0 && human && human->moveT < SIM_DT * 1.5) startedK.insert(static_cast<size_t>(pressNow));
+        pressNow = -1;
+      }
+    }
+    for (int w = 0; w < 2; w++) {
+      const Acc& a = acc[w];
+      std::printf("       (a human %s: %d meetings, window p10 %.2f / p50 %.2f / p90 %.2f s, none on %.1f%%; %d pressed in it, %d started a move - committed again %d, capture or outcome re-picked %d (%.0f%%), outcome changed %d; tackler's gap to the capture's place p50 %.3f / p90 %.3f yd)\n",
+                  w == 0 ? "carrier" : "tackler", a.meetings, q(a.win, 0.1), q(a.win, 0.5), q(a.win, 0.9), 100.0 * a.none / (std::max)(1, a.meetings), a.pressed, a.started, a.recommitted, a.repicked,
+                  100.0 * a.repicked / (std::max)(1, a.started), a.refated, q(a.gap, 0.5), q(a.gap, 0.9));
+    }
+    std::printf("       (the CPU's meetings in the same plays: the tackler's gap p50 %.3f / p90 %.3f yd, %zu contacts)\n", q(cpuGap, 0.5), q(cpuGap, 0.9), cpuGap.size());
+    for (int w = 0; w < 2; w++) {
+      check(acc[w].meetings >= 30, std::string("too few meetings with a human ") + (w ? "tackler" : "carrier") + ": " + std::to_string(acc[w].meetings));
+      check(q(acc[w].win, 0.5) >= 0.3, std::string("a human ") + (w ? "tackler" : "carrier") + "'s window is short: p50 " + fx(q(acc[w].win, 0.5), 2) + " s");
+      check(acc[w].started >= 15 && acc[w].recommitted == acc[w].started, std::string("moves started in the window that did not commit it again: ") + std::to_string(acc[w].started - acc[w].recommitted));
+    }
+  });
+
+  t("tackle captures: only the loaded ones are picked - a sparse mask (every 4th capture and both whiffs)", [&] {
+    // the same games with the whole table, then with the mask the director would set: every commit's capture (and every
+    // re-pick, read each step) inside it, and what the thinner choice costs - the spot against the momentum's, the
+    // tackler's gap to the capture's place at the contact
+    auto q = [](std::vector<double> v, double f) {
+      if (v.empty()) return 0.0;
+      std::sort(v.begin(), v.end());
+      return v[(std::min)(v.size() - 1, static_cast<size_t>(f * (v.size() - 1) + 0.5))];
+    };
+    struct R {
+      std::vector<double> fit, gapRun, gapNow;
+      int contacts = 0, picks = 0, outside = 0;
+    } r[7];
+    // (and the presentation's load order cut short - Sim/TackleSet.h, what a draw holds when memory stops it: its floor,
+    // a third, half, three quarters)
+    const std::vector<int> order = tkcap::loadOrder(7);
+    const int cut[7] = {0, 0, tkcap::floorCount(order), static_cast<int>(order.size() / 4), static_cast<int>(order.size() / 3), static_cast<int>(order.size() / 2), static_cast<int>(order.size() * 3 / 4)};
+    for (int masked = 0; masked < 7; masked++) {
+      PlaySim::captureMask.clear();
+      if (masked == 1) {
+        PlaySim::captureMask.assign(static_cast<size_t>(tkcap::kNumCaps), 0);
+        for (int i = 0; i < tkcap::kNumCaps; i++) PlaySim::captureMask[static_cast<size_t>(i)] = i % 4 == 0 || tkcap::kCaps[i].kind == tkcap::Whiff;
+        check(PlaySim::capturesLoaded(tkcap::Whiff) == 2 && PlaySim::capturesLoaded(tkcap::Tackle) > 50 && PlaySim::capturesLoaded(tkcap::Tackle) < 90,
+              "capturesLoaded: whiffs " + std::to_string(PlaySim::capturesLoaded(tkcap::Whiff)) + ", tackles " + std::to_string(PlaySim::capturesLoaded(tkcap::Tackle)));
+      } else if (masked >= 2) {
+        PlaySim::captureMask.assign(static_cast<size_t>(tkcap::kNumCaps), 0);
+        for (int n = 0; n < cut[masked]; n++) PlaySim::captureMask[static_cast<size_t>(order[static_cast<size_t>(n)])] = 1;
+        // (the order's floor holds every sack and whiff and some of every tackle and broken-tackle sub)
+        check(PlaySim::capturesLoaded(tkcap::Whiff) == 2 && PlaySim::capturesLoaded(tkcap::Sack) == static_cast<int>(std::count_if(tkcap::kCaps, tkcap::kCaps + tkcap::kNumCaps, [](const tkcap::Cap& c) { return c.kind == tkcap::Sack && tkcap::capCommittable(c); })) && PlaySim::capturesLoaded(tkcap::Tackle, 5) > 0 &&
+                  PlaySim::capturesLoaded(tkcap::Broken, 1) > 0 && PlaySim::capturesLoaded(tkcap::Broken, 5) > 0,
+              "load order cut at " + std::to_string(cut[masked]) + ": whiffs " + std::to_string(PlaySim::capturesLoaded(tkcap::Whiff)) + ", sacks " +
+                  std::to_string(PlaySim::capturesLoaded(tkcap::Sack)) + ", dives " + std::to_string(PlaySim::capturesLoaded(tkcap::Tackle, 5)));
+      }
+      R& a = r[masked];
+      cpuGames(12, 79, [&](const PlaySim& s, bool) {
+        for (const PlaySim::TackleCommit& k : s.tks) {
+          if (k.tkClip < 0 || k.tkFate == 0) continue;
+          a.picks++;
+          if (masked && !PlaySim::captureMask[static_cast<size_t>(k.tkClip)]) a.outside++;
+          if (!k.tkDone || std::fabs(s.t - k.tkT) > 1e-9) continue;
+          a.contacts++;
+          if (k.tkFate == 1 && !k.tkFumble) a.fit.push_back(k.tkFitErr);
+          (k.byP.size() > 1 ? a.gapRun : a.gapNow).push_back(k.tkResBy);
+        }
+      });
+    }
+    PlaySim::captureMask.clear();
+    for (int m = 0; m < 7; m++)
+      std::printf("       (%s: %d contacts; the spot against the momentum's p50 %.2f / p90 %.2f yd, outside 0.5 yd %.1f%%; tackler's gap run to it p50 %.3f / p90 %.3f yd (%zu), where he was p50 %.2f / p90 %.2f yd (%zu))\n",
+                  m == 0 ? "all loaded" : m == 1 ? "every 4th capture loaded" : ("the load order's first " + std::to_string(cut[m]) + " of " + std::to_string(order.size())).c_str(),
+                  r[m].contacts, q(r[m].fit, 0.5), q(r[m].fit, 0.9),
+                  100.0 * std::count_if(r[m].fit.begin(), r[m].fit.end(), [](double e) { return e > 0.5 + 1e-9; }) / (std::max)(static_cast<size_t>(1), r[m].fit.size()),
+                  q(r[m].gapRun, 0.5), q(r[m].gapRun, 0.9), r[m].gapRun.size(), q(r[m].gapNow, 0.5), q(r[m].gapNow, 0.9), r[m].gapNow.size());
+    check(r[1].contacts > 1000, "too few contacts under the mask: " + std::to_string(r[1].contacts));
+    for (int m = 1; m < 7; m++)
+      check(r[m].outside == 0, "captures picked that are not loaded (mask " + std::to_string(m) + "): " + std::to_string(r[m].outside) + " of " + std::to_string(r[m].picks) + " commit-steps");
+  });
+
   t("fouls: every player foul names the man it is on (the booth calls his number)", [&] {
     // full games: every flag on a player's act names a player "(#n name)"; only the team fouls (delay of game, too many
     // men, illegal formation / shift) go without one
@@ -3380,7 +3772,7 @@ int main() {
     // CPU against CPU, the same games with the lean on and off: the run/pass mix, the blitz share, yards a play, points
     const double keep = callTune().adapt;
     struct Mix {
-      double calls = 0, pass = 0, blitz = 0, yds = 0, yds2 = 0, pts = 0, games = 0;
+      double calls = 0, pass = 0, blitz = 0, yds = 0, yds2 = 0, pts = 0, pts2 = 0, games = 0;
       std::string first;
     };
     auto run = [&](double adapt) {
@@ -3404,6 +3796,7 @@ int main() {
         };
         g.simToEnd();
         M.pts += g.score.home + g.score.away;
+        M.pts2 += static_cast<double>(g.score.home) * g.score.home + static_cast<double>(g.score.away) * g.score.away;
         M.games += 2;
         if (gi == 0 && adapt > 0) {
           // (determinism with the lean on: the same seed plays the same game - each in a league of its own, as the
@@ -3435,7 +3828,12 @@ int main() {
     const double se = std::sqrt((off.yds2 / off.calls - yOff * yOff) / off.calls + (on.yds2 / on.calls - yOn * yOn) / on.calls);
     std::printf("       yds a play: difference %.2f, its standard error %.3f\n", yOn - yOff, se);
     check(std::fabs(yOn - yOff) <= (std::max)(0.25, 3 * se), "yards a play moved " + fx(yOn - yOff) + " (standard error " + fx(se) + ")");
-    check(std::fabs(ptOn - ptOff) <= 2.0, "points moved " + fx(ptOn - ptOff, 1));
+    // (points a team-game the same way, 2.0 at least: a team's points spread about 10.5 a game, so 160 team-games a side
+    // put the difference's error near 1.2 and a flat 2.0 was under two of them - 2026-11-30: +2.5, the lean-off side
+    // 19.3 against 22.4 on the build before with the same yards a play to 0.14)
+    const double sePt = std::sqrt((off.pts2 / off.games - ptOff * ptOff) / off.games + (on.pts2 / on.games - ptOn * ptOn) / on.games);
+    std::printf("       points: difference %.2f, its standard error %.3f\n", ptOn - ptOff, sePt);
+    check(std::fabs(ptOn - ptOff) <= (std::max)(2.0, 3 * sePt), "points moved " + fx(ptOn - ptOff, 1) + " (standard error " + fx(sePt) + ")");
   });
 
   t("coach suggestions: from the book, explained, deterministic, the game's RNG untouched", [&] {

@@ -624,7 +624,7 @@ void FForesightLab::OnSimStep(const tag::PlaySim& S)
 	St.QbLook = Idx(S.qbLook);
 	St.ReadIdx = static_cast<int32>(S.readIdx);
 	St.MeshDoneT = S.meshDoneT;
-	St.bWrapEnd = S.wrapEnd(St.WrapSpot, St.WrapSecs);
+	St.bWrapEnd = false; // (no moving pile since the tackles are committed at reach time: PlaySim::tks)
 	// (the run's exchange as the sim fixed it at the snap: read, never asked for - PlaySim::mesh() fixes it on its first call)
 	if (!T.bMesh && S.mesh_.ok) { T.Mesh = S.mesh_; T.bMesh = true; }
 	for (int32 i = T.SeenEv; i < static_cast<int32>(S.events.size()); ++i)

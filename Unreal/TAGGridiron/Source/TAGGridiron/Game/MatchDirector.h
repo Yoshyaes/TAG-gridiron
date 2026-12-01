@@ -833,9 +833,6 @@ private:
 	/** -TagLineTest: one tackle against one end, every trench interaction in turn, filmed side on. */
 	bool bLineTest = false;
 	void TickLineTest(float Dt);
-	/** -TagTackleTest: every paired tackle in turn, filmed side on. */
-	bool bTackleTest = false;
-	void TickTackleTest(float Dt);
 	/** -TagTackleCam [-TagTcDir=<dir>] [-TagTcClips=<n>] [-TagQuarterLen=<s>]: a CPU game where every defender closing
 	 *  on the ball carrier starts a close, low side-on clip (frames t<clip>_<frame>.png) that runs to 3 s past the
 	 *  tackle, and per frame the bones of every man near the ball (<dir>/../tcdata/t<clip>.csv) and the sim's events
@@ -850,14 +847,6 @@ private:
 	void TickTackleCam(float Dt);
 	void TcRecord();
 	void TcFlush();
-	/** Pair a tackle: Tk tackles Cr, the sim put the carrier down at SimSpot (world). Pair -1 picks from the hit
-	 *  (angle, yards after contact); both men fall together, anchored in the pair's authored relation. */
-	void StartPairedTackle(AAthlete* Tk, AAthlete* Cr, const FVector& SimSpot, int32 Pair, bool bDive, float PileSecs = 0.f, bool bBigHit = false,
-		int32 Strip = 0);
-	/** Strip = 1 / 2 (sack): the tackle the sim fumbles at - one of the pack's strip captures, picked like a pair. The
-	 *  capture's punch comes LastStripOut s after the contact, out of the arm bLastStripRight (-1: no strip capture fit). */
-	float LastStripOut = -1.f;
-	bool bLastStripRight = true;
 	/** A fumble this play: the ball drawn in the carrier's arm until the capture's punch, then eased onto the sim's loose
 	 *  ball (the rigid body, BallPhysics.h) over 0.25 s. */
 	unsigned long long FumbleSerial = 0;
@@ -873,33 +862,6 @@ private:
 	unsigned long long TurnoverCelebSerial = 0;
 	tag::Ent* TurnoverCelebMan = nullptr; // (he celebrates once he is up off the turf)
 	float TurnoverWaitT = 0.f;            // (how long the shot has waited for him)
-	/** The last paired tackle (a pile started at the sim's wrap is retargeted when the sim ends it). */
-	TWeakObjectPtr<AAthlete> PileCarrier, PileTackler;
-	FVector PileSpot = FVector::ZeroVector;
-	/** A gang tackle from the pack's three-man captures (pack_gangs.json): Tk and As on Cr at once. False when none
-	 *  fits where the two are (the caller pairs Tk and Cr and As piles on). */
-	bool StartGangTackle(AAthlete* Tk, AAthlete* Cr, AAthlete* As, const FVector& SimSpot);
-	TWeakObjectPtr<AAthlete> GangAssist;
-	/** A tackle landed a beat after the catch waits until the catch has the ball secured (the catch plays, then the
-	 *  hit): the fall took over on the catch's own frame and the ball just turned up in his hands as he went down. */
-	struct FHeldTackle
-	{
-		TWeakObjectPtr<AAthlete> Tk, Cr, As;
-		FVector Spot = FVector::ZeroVector;
-		bool bDive = false, bBig = false, bWrap = false;
-		int32 Strip = 0;
-		float PileSecs = 0.f, Left = 0.f;
-	};
-	TArray<FHeldTackle> HeldTackles;
-	const tag::Ent* LastCatcher = nullptr;
-	double LastCatchT = -10.0;
-	void FireHeldTackle(const FHeldTackle& H);
-	TWeakObjectPtr<AAthlete> LastPileCarrier;
-	FVector LastPileDir = FVector::ForwardVector;
-	double LastPileT = -10.0;
-	FVector LastPileSpot = FVector::ZeroVector;
-	/** A second man arriving on the pile. */
-	void StartPileOn(AAthlete* As, AAthlete* Cr);
 	/** Bodies meeting (any two men whose torsos come within reach closing at speed): each takes his share of the
 	 *  collision's velocity change by mass (restitution 0.15), handed to his body layer's springs (AAthlete::AddImpact).
 	 *  A pair is struck once, then not again for 0.6 s. Logged as "TAG contact". */
@@ -1134,4 +1096,5 @@ private:
 	friend struct FTagBcHighlight;
 	friend class FForesightLab;    // (foresight lab: Game/ForesightLab.h)
 	friend class FPassPlan;        // (the pass's play on the ball planned at the release: Game/PassPlan.h)
+	friend class FTacklePlan;      // (the tackles as the sim commits them: Game/TacklePlan.h)
 };

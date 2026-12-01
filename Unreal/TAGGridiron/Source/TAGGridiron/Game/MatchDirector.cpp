@@ -1,8 +1,8 @@
 #include "Game/MatchDirector.h"
 #include "Game/TagBindings.h"
-#include "Game/TackleMomentum.h"
 #include "Game/ForesightLab.h" // (foresight lab)
 #include "Game/PassPlan.h"
+#include "Game/TacklePlan.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
 #include "Misc/ScopeExit.h"
@@ -341,12 +341,6 @@ void AMatchDirector::BeginPlay()
 		bMoveTest = true;
 		StartMatch(3, 7, false, true, 0, false, 900);
 	}
-	else if (FParse::Param(FCommandLine::Get(), TEXT("TagTackleTest")))
-	{
-		bLineup = true;
-		bTackleTest = true;
-		StartMatch(3, 7, false, true, 0, false, 900);
-	}
 	else if (FParse::Param(FCommandLine::Get(), TEXT("TagLineTest")))
 	{
 		bLineup = true;
@@ -548,10 +542,10 @@ void AMatchDirector::TickLineup(float Dt)
 		const tag::Pos GapPick[] = {tag::Pos::QB, tag::Pos::RB, tag::Pos::WR, tag::Pos::LB, tag::Pos::CB};
 		const tag::TeamKey GapSide[] = {tag::TeamKey::Home, tag::TeamKey::Home, tag::TeamKey::Home, tag::TeamKey::Away, tag::TeamKey::Away};
 		const tag::TeamKey Side[] = {tag::TeamKey::Home, tag::TeamKey::Away, tag::TeamKey::Home, tag::TeamKey::Away, tag::TeamKey::Home, tag::TeamKey::Away};
-		for (int32 i = 0; i < ((bGapTest || bTackleTest) ? 5 : bMoveTest ? 4 : 6); ++i)
+		for (int32 i = 0; i < (bGapTest ? 5 : bMoveTest ? 4 : 6); ++i)
 		{
-			const tag::TeamKey Sd = (bGapTest || bTackleTest) ? GapSide[i] : Side[i];
-			const std::vector<tag::Player*> D = tag::depth(Game->teamOf(Sd), (bGapTest || bTackleTest) ? GapPick[i] : bMoveTest ? MovePick[i] : Pick[i]);
+			const tag::TeamKey Sd = bGapTest ? GapSide[i] : Side[i];
+			const std::vector<tag::Player*> D = tag::depth(Game->teamOf(Sd), bGapTest ? GapPick[i] : bMoveTest ? MovePick[i] : Pick[i]);
 			if (!D.empty()) Lineup.Add(AthleteFor(D[0], Sd));
 		}
 		for (auto& KV : Athletes)
@@ -574,11 +568,6 @@ void AMatchDirector::TickLineup(float Dt)
 	if (bLineTest)
 	{
 		TickLineTest(Dt);
-		return;
-	}
-	if (bTackleTest)
-	{
-		TickTackleTest(Dt);
 		return;
 	}
 	// 0-9 s pre-snap stances facing the camera, 9-13 s from behind, 13-15 s celebrating, 15-17 s contact / evasion:
@@ -830,22 +819,8 @@ void AMatchDirector::TickMoveTest(float Dt)
 	}
 }
 
-// the pairs as captured (Tools/Anim/mocap_pairs.py from the PT_* clips' jsons; both men of a pair come from one mocap
-// group in a shared space, cut at the hit): the carrier's actor in the tackler's clip frame (m; x left, y back) and his
-// yaw relative to the tackler (deg, + turns left); where the carrier's pelvis ends (his clip frame)
 namespace
 {
-	struct FTacklePairDef { float Ox, Oy, Yaw, EndX, EndY, TacklerLie, CarrierLie; };
-	const FTacklePairDef GPairs[FAthleteAssets::PairCount] = {
-		{-0.07f, -0.62f, 151.3f, -0.99f, 1.29f, 0.45f, 1.05f},  // Drive: Tackle_D_Win_12_D1 - driven back onto his back, tackler on top
-		{0.01f, -0.65f, -77.7f, -1.93f, -2.10f, 1.05f, 0.45f},  // Over: Tackle_O_Win_12_D1 - the tackler goes low, the carrier pitches over him
-		{-0.05f, -0.34f, -9.8f, 1.93f, -2.39f, 0.45f, 1.05f},   // Behind: Tackle_Neu_12_D5
-		{-0.00f, -0.38f, -58.5f, 1.76f, 0.73f, 0.45f, 1.05f},   // Side: Tackle_Neu_12_D3 (from his right; mirrored from his left)
-		{-0.04f, -1.23f, 0.f, 0.28f, -5.08f, 0.70f, 0.90f},     // Dive: Tackle_Dive_Low_from_D5 - shoestring from behind at full speed, he slides
-	};
-	// clip frame (x left, y back, m) -> actor local (forward, right, cm)
-	FVector ClipToActor(float X, float Y) { return FVector(-Y * 100.f, -X * 100.f, 0.f); }
-
 	// -TagTackleCheck: every paired / gang tackle against the sim's carrier ("TAG tcheck" lines; Fred 2026-11-22: the
 	// carrier turned into the tackler and the tackler into the carrier - captures whose __P01 was the tackler). At the
 	// start: the sim's ball holder, the man the capture's carrier role went to, both captures' carry scores
@@ -937,281 +912,11 @@ namespace
 	}
 }
 
-void AMatchDirector::StartPairedTackle(AAthlete* Tk, AAthlete* Cr, const FVector& SimSpot, int32 Pair, bool bDive, float PileSecs, bool bBigHit, int32 Strip)
+/** -TagTackleCheck from the tackle plan (Game/TacklePlan.cpp): a committed tackle's men on their captures at the contact. */
+void TagTackleCheckStart(const TCHAR* Kind, AAthlete* Tk, AAthlete* Cr, AAthlete* As, UAnimationAsset* TClip, UAnimationAsset* CClip, UAnimationAsset* AClip,
+	float Start, const tag::PlaySim* S, double Now)
 {
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	LastStripOut = -1.f;
-	if (!Tk || !Cr || Tk->IsFalling() || Cr->IsFalling()) return;
-	if (Strip && !A.PackStrips.Num()) Strip = 0;
-	const FVector H = Cr->GetActorLocation(); // held where the hit landed
-	FVector Fc = Cr->GetLastVel().GetSafeNormal2D();
-	if (Fc.IsNearlyZero()) Fc = Cr->GetActorForwardVector();
-	const FVector Rc(-Fc.Y, Fc.X, 0.f);       // his right
-	const FVector Rel = (Tk->GetActorLocation() - H).GetSafeNormal2D();
-	const float Front = FVector::DotProduct(Rel, Fc), Right = FVector::DotProduct(Rel, Rc);
-	const float Yac = FVector::DotProduct(SimSpot - H, Fc);
-	const float Yc = Fc.Rotation().Yaw;
-	// the kinds the hit's angle allows: head on (driven back, or pitched forward over the tackler), from behind, from
-	// the side (his right, or the mirror / the library's SideL from his left), the dive
-	TArray<int32, TInlineAllocator<2>> Kinds;
-	if (Pair >= 0) Kinds.Add(Pair);
-	else if (bDive) Kinds.Add(FAthleteAssets::PairDive);
-	else if (Front > 0.45f) { Kinds.Add(FAthleteAssets::PairOver); Kinds.Add(FAthleteAssets::PairDrive); }
-	else if (Front < -0.45f) Kinds.Add(FAthleteAssets::PairBehind);
-	else Kinds.Add(FAthleteAssets::PairSide);
-	// every capture of those kinds (the placed pair and the pack library's two-man tackles), ranked by how far the pile
-	// would still have to slide after the capture's own travel to reach the sim's spot. The best few take turns, so the
-	// fall that plays is one whose bodies get there by themselves (the old pick took the next capture in turn and slid
-	// the pair up to 1.5 m over the turf in 0.45 s to make up the rest).
-	// The tackler's own place counts double: the pair starts at the captured contact, and a tackler far from where the
-	// capture has him glides there (through the carrier when he is on the other side).
-	struct FCand { int32 Pair; int32 Lib; bool bMirror; float Resid; };
-	TArray<FCand, TInlineAllocator<64>> Cands;
-	auto TravelOf = [&](float EndX, float EndY) { return FRotator(0, Yc, 0).RotateVector(ClipToActor(EndX, EndY)); };
-	const FVector TkAt = Tk->GetActorLocation();
-	auto Cost = [&](float Ox, float Oy, float YawRel, const FVector& Trav)
-	{
-		const FVector Off = FRotator(0, Yc + YawRel, 0).RotateVector(ClipToActor(Ox, Oy));
-		// (what the drive cannot take off, below, is left on the field as a man down past the spot the ball is then put on:
-		// a capture that runs on 3.2 m was played where the sim had 0.9 m left and he fell 2-3 yd beyond the mark, p60)
-		const double Res = FVector::Dist2D(SimSpot, H + Trav);
-		return static_cast<float>(0.5 * Res + 1.5 * FMath::Max(0.0, Res - (PileSecs > 0.f ? 240.0 : 150.0)) + FVector::Dist2D(TkAt, H - Off));
-	};
-	// momentum (Game/TackleMomentum.h): both men's speed into the hit against each capture's own just after the contact.
-	// Only the root-driven captures can be measured: their terms count from the best of them (MinMom), so a placed pair
-	// is neither favoured nor passed over by it.
-	const float VTk = static_cast<float>(Tk->GetLastVel().Size2D()), VCr = static_cast<float>(Cr->GetLastVel().Size2D());
-	float MinMom = 1e9f;
-	auto Mom = [&](const UAnimationAsset* MT, const UAnimationAsset* MC, float MStart)
-	{
-		const float Mo = TackleMomentum::Cost(MT, MC, MStart, VTk, VCr);
-		MinMom = FMath::Min(MinMom, Mo);
-		return Mo;
-	};
-	// a fumble at the tackle: the pack's strip captures, the ball punched out of the carrying arm (a sack's strip from the
-	// sack captures where there are), ranked the same way (Lib 9000 + index)
-	if (Strip)
-	{
-		bool bAnySack = false;
-		for (const FAthleteAssets::FPackStrip& S : A.PackStrips) bAnySack |= S.bSack;
-		for (int32 i = 0; i < A.PackStrips.Num(); ++i)
-		{
-			const FAthleteAssets::FPackStrip& S = A.PackStrips[i];
-			if (!S.T || !S.C || (bAnySack && S.bSack != (Strip == 2))) continue;
-			Cands.Add({FAthleteAssets::PairDrive, 9000 + i, false, Cost(S.Ox, S.Oy, S.Yaw, Cr->FallRootTravel(S.C, S.Start, Yc)) + Mom(S.T, S.C, S.Start)});
-		}
-	}
-	for (const int32 K : Kinds)
-	{
-		if (Strip) break;
-		const bool bMirror = K == FAthleteAssets::PairSide && Right < 0.f; // the tackler on his left: the mirrored pair
-		if (A.Side(A.PairT[K], bMirror) && A.Side(A.PairC[K], bMirror))
-		{
-			const FTacklePairDef& P = GPairs[K];
-			Cands.Add({K, -1, bMirror, Cost(bMirror ? -P.Ox : P.Ox, P.Oy, bMirror ? -P.Yaw : P.Yaw, TravelOf(bMirror ? -P.EndX : P.EndX, P.EndY))});
-		}
-		const int32 LK = K == FAthleteAssets::PairDrive ? 0 : K == FAthleteAssets::PairOver ? 1 : K == FAthleteAssets::PairBehind ? 2 : K == FAthleteAssets::PairDive ? 5 : bMirror ? 4 : 3;
-		const TArray<FAthleteAssets::FPackPair>& Lib = A.PackPairs[LK];
-		for (int32 i = 0; i < Lib.Num(); ++i)
-		{
-			const FAthleteAssets::FPackPair& L = Lib[i];
-			if (!L.T || !L.C) continue;
-			// captures where the two part at once (pelvises over 1.3 m apart through the next 1.2 s, the capture's own
-			// numbers): a hit stick blowing the carrier back, a shoestring trip. Only for the plays that are that (the sim's
-			// big hit, a dive); on an ordinary tackle they read as two men falling down near each other.
-			const bool bStick = L.Name.Contains(TEXT("Hitstick"));
-			if (bStick && !bBigHit) continue;
-			if (L.Sep > 1.3f && !bDive && !bBigHit) continue;
-			// (a library capture's root carries the actor: its travel is the root's, as TickFall plays it. The record's
-			// pelvis end was 35-50 deg off it on the momentum tackles and the carrier came to rest 2.2-2.7 m off the
-			// planned spot - the worst shown-vs-scored plays of p60 / p61)
-			Cands.Add({K, LK * 1000 + i, false, Cost(L.Ox, L.Oy, L.Yaw, Cr->FallRootTravel(L.C, L.Start, Yc)) - (bBigHit && bStick ? 80.f : 0.f) + Mom(L.T, L.C, L.Start)});
-		}
-	}
-	if (MinMom < 1e8f)
-		for (FCand& Cd : Cands)
-			if (Cd.Lib >= 0) Cd.Resid -= MinMom;
-	if (Cands.IsEmpty())
-	{
-		if (Strip) StartPairedTackle(Tk, Cr, SimSpot, Pair, bDive, PileSecs, bBigHit, 0); // (no strip capture: an ordinary pair, the ball out at the hit)
-		return;
-	}
-	Cands.Sort([](const FCand& X, const FCand& Y) { return X.Resid < Y.Resid; });
-	int32 NGood = 1;
-	while (NGood < Cands.Num() && NGood < 4 && Cands[NGood].Resid < Cands[0].Resid + 35.f) ++NGood;
-	static int32 GPairSeq = 0;
-	const FCand& C = Cands[(GPairSeq++) % NGood];
-	Pair = C.Pair;
-	bool bMirror = C.bMirror;
-	UAnimationAsset* TClip;
-	UAnimationAsset* CClip;
-	FTacklePairDef P;
-	float Start = 0.f;
-	bool bRoot = false;
-	if (C.Lib >= 9000)
-	{
-		// the strip: as a library pair, root driven from the contact; the punch's moment and arm for the ball
-		const FAthleteAssets::FPackStrip& S = A.PackStrips[C.Lib - 9000];
-		TClip = S.T; CClip = S.C;
-		P = {S.Ox, S.Oy, S.Yaw, 0.f, 0.f, 0.45f, 1.05f};
-		Start = S.Start;
-		bRoot = true;
-		LastStripOut = FMath::Max(0.f, S.Out - S.Start);
-		bLastStripRight = S.bRightHand;
-		UE_LOG(LogTemp, Display, TEXT("TAG strip tackle %s: #%d strips #%d (ball out %.2f s after the contact, %s arm)"), *S.Name, Tk->Player ? Tk->Player->number : -1,
-			Cr->Player ? Cr->Player->number : -1, LastStripOut, S.bRightHand ? TEXT("right") : TEXT("left"));
-	}
-	else if (C.Lib < 0)
-	{
-		TClip = A.Side(A.PairT[Pair], bMirror);
-		CClip = A.Side(A.PairC[Pair], bMirror);
-		P = GPairs[Pair];
-	}
-	else
-	{
-		// the capture's root carries the fall (and its turn) from the contact
-		const FAthleteAssets::FPackPair& L = A.PackPairs[C.Lib / 1000][C.Lib % 1000];
-		TClip = L.T; CClip = L.C;
-		P = {L.Ox, L.Oy, L.Yaw, L.EndX, L.EndY, L.TLie, L.CLie};
-		Start = L.Start;
-		bRoot = true;
-	}
-	const float Ox = bMirror ? -P.Ox : P.Ox, YawRel = bMirror ? -P.Yaw : P.Yaw, EndX = bMirror ? -P.EndX : P.EndX;
-	const float Yt = Yc + YawRel;
-	// the carrier lies where the clip takes him; the pile drives what is left onto the sim's spot (within reason), spread
-	// over the part of the fall the two are still on their feet (a moving pile: over the drive the sim gives it)
-	const FVector Travel = bRoot ? Cr->FallRootTravel(CClip, Start, Yc) : TravelOf(EndX, P.EndY);
-	const bool bPile = PileSecs > 0.f;
-	// (the sim's spot only places the umpire's ball; the shown ball stays with the shown carrier. A short drive, done
-	// before the bodies land: a man lying on the turf and still gliding toward a spot looked pulled by a string)
-	// (to 2.4 m for a pile, 1.5 m otherwise: at 1.4 / 0.7 the shown spot ended a median 0.9 yd off the scored one, at 2.0 / 1.1 0.6 yd)
-	const FVector Drive = (FVector(SimSpot.X, SimSpot.Y, H.Z) - (H + Travel)).GetClampedToMaxSize2D(bPile ? 240.f : 150.f);
-	// the pair's relation: the tackler where the pair puts him relative to the carrier. The two close the gap between
-	// where they are and that relation together (each moves half of it), so neither glides far.
-	const FVector Off = FRotator(0, Yt, 0).RotateVector(ClipToActor(Ox, P.Oy));
-	FVector Gap = (Tk->GetActorLocation() - (H - Off));
-	Gap.Z = 0.f;
-	Gap = Gap.GetClampedToMaxSize2D(160.f) * 0.5f;
-	const FVector CFrom = H + Gap, CTo = CFrom + FVector(Drive.X, Drive.Y, 0.f);
-	const FVector TFrom = CFrom - Off, TTo = CTo - Off;
-	const float DriveT = bPile ? FMath::Clamp(PileSecs, 0.45f, 0.7f) : 0.4f;
-	const float Jit = FMath::Frac(FPlatformTime::Seconds() * 7.13) * 0.35f; // not every pile gets up on the same beat
-	Cr->BeginPairedFall(CClip, CFrom, CTo, Yc, DriveT, P.CarrierLie + Jit, true, Start, bRoot);
-	Cr->PileBodyEnd = CTo + Travel; // where his body comes to rest (a second man lands on that)
-	Tk->BeginPairedFall(TClip, TFrom, TTo, Yt, DriveT, P.TacklerLie, true, Start, bRoot);
-	// a longer glide for a longer gap (at most ~2.5 m/s on top of the run; 60 cm in the fixed 0.2 s skated)
-	const float Close = FVector::Dist2D(Tk->GetActorLocation(), TFrom);
-	Tk->SetFallEaseTime(FMath::Clamp(Close / 250.f, 0.2f, 0.4f));
-	Cr->SetFallEaseTime(FMath::Clamp(Gap.Size2D() / 250.f, 0.2f, 0.4f));
-	// the pile carries the two men's momentum (mass weighted), the closing speed between them is spent in the hit
-	{
-		const float Mt = Tk->MassKg(), Mc = Cr->MassKg();
-		const FVector Vp = (Tk->GetLastVel() * Mt + Cr->GetLastVel() * Mc) / FMath::Max(1.f, Mt + Mc);
-		Tk->SetFallCarry(Vp);
-		Cr->SetFallCarry(Vp);
-	}
-	PileCarrier = Cr;
-	PileTackler = Tk;
-	PileSpot = SimSpot;
-	if (const UAnimSequence* CSq = Cast<UAnimSequence>(CClip); CSq && bRoot)
-	{
-		const FVector RMv = CSq->ExtractRootMotionFromRange(Start, CSq->GetPlayLength(), FAnimExtractContext(0.0, true)).GetTranslation();
-		UE_LOG(LogTemp, Display, TEXT("TAG pair travel: record (%.0f, %.0f) = %.0f cm, root from %.2f s to %.2f s (%.0f, %.0f) = %.0f cm, sim spot %.0f cm from the carrier, drive (%.0f, %.0f), #%d from (%.0f, %.0f) planned to (%.0f, %.0f), spot (%.0f, %.0f)"),
-			EndX, P.EndY, Travel.Size2D(), Start, CSq->GetPlayLength(), RMv.X, RMv.Y, RMv.Size2D(), FVector::Dist2D(SimSpot, H), Drive.X, Drive.Y,
-			Cr->Player ? Cr->Player->number : -1, CFrom.X, CFrom.Y, (CTo + Travel).X, (CTo + Travel).Y, SimSpot.X, SimSpot.Y);
-	}
-	UE_LOG(LogTemp, Display, TEXT("TAG tackle pair %s%s: #%d on #%d (front %.2f right %.2f, yac %.0f cm, slide %.0f cm, cost %.0f, over %.2f s, close %.0f cm, %d candidates%s)"),
-		*TClip->GetName(), bMirror ? TEXT(" (mirror)") : TEXT(""), Tk->Player ? Tk->Player->number : -1,
-		Cr->Player ? Cr->Player->number : -1, Front, Right, Yac, Drive.Size2D(), C.Resid, DriveT, FVector::Dist2D(Tk->GetActorLocation(), TFrom), Cands.Num(),
-		bPile ? TEXT(", moving pile") : TEXT(""));
-	if (bRoot) // (the momentum check: capture against game speed at the contact, -TagNoTackleMomentum for the A/B)
-		UE_LOG(LogTemp, Display, TEXT("TAG tackle momentum: capture T %.1f C %.1f m/s, game T %.1f C %.1f m/s (%s)"), TackleMomentum::CaptureSpeed(TClip, Start) * 0.01f,
-			TackleMomentum::CaptureSpeed(CClip, Start) * 0.01f, VTk * 0.01f, VCr * 0.01f, *TClip->GetName());
-	TackleCheckBegin(C.Lib >= 9000 ? TEXT("strip") : C.Lib < 0 ? TEXT("placed") : TEXT("pair"), Tk, Cr, nullptr, TClip, CClip, nullptr, Start, Sim.get(), C.Lib >= 9000,
-		GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0);
-}
-
-bool AMatchDirector::StartGangTackle(AAthlete* Tk, AAthlete* Cr, AAthlete* As, const FVector& SimSpot)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!Tk || !Cr || !As || As == Tk || A.PackGangs.IsEmpty() || Tk->IsFalling() || Cr->IsFalling() || As->IsFalling()) return false;
-	const FVector H = Cr->GetActorLocation();
-	FVector Fc = Cr->GetLastVel().GetSafeNormal2D();
-	if (Fc.IsNearlyZero()) Fc = Cr->GetActorForwardVector();
-	const float Yc0 = Fc.Rotation().Yaw;
-	const FVector TkAt = Tk->GetActorLocation(), AsAt = As->GetActorLocation();
-	const float VTk = static_cast<float>(Tk->GetLastVel().Size2D()), VCr = static_cast<float>(Cr->GetLastVel().Size2D()); // (momentum, as a pair's)
-	// every captured gang tackle, turned by up to 45 deg off the carrier's run: how far each of our two tacklers is
-	// from where the capture has its man, and how far the pile would still slide to the sim's spot
-	struct FFit { int32 G; float Phi, ET, EA, ER, Cost; };
-	TArray<FFit, TInlineAllocator<512>> Fits;
-	for (int32 g = 0; g < A.PackGangs.Num(); ++g)
-	{
-		const FAthleteAssets::FPackGang& G = A.PackGangs[g];
-		if (!G.C || !G.T || !G.A) continue;
-		FFit Best{g, 0.f, 0.f, 0.f, 0.f, 1e9f};
-		// (where the carrier comes to rest by the capture's own root, as the fall plays it: the stored pelvis end was off
-		// it, and the carrier of a gang tackle lay 2.5 yd past the scored spot in every game, p60-p72 c002)
-		const FVector Trav0 = Cr->FallRootTravel(G.C, G.Start, Yc0);
-		for (float Phi = -45.f; Phi <= 45.f; Phi += 7.5f)
-		{
-			const FRotator R(0, Yc0 + Phi, 0);
-			const float ET = FVector::Dist2D(H + R.RotateVector(ClipToActor(G.Tx, G.Ty)), TkAt);
-			const float EA = FVector::Dist2D(H + R.RotateVector(ClipToActor(G.Ax, G.Ay)), AsAt);
-			const float ER = FVector::Dist2D(SimSpot, H + FRotator(0, Phi, 0).RotateVector(Trav0));
-			// (and heavily what the 1.5 m drive cannot take off: it is left on the field past the scored spot)
-			const float Cost = ET + 0.6f * EA + 0.3f * FMath::Min(ER, 400.f) + 1.5f * FMath::Max(0.f, ER - 150.f) + FMath::Abs(Phi) * 1.2f;
-			if (Cost < Best.Cost) Best = {g, Phi, ET, EA, ER, Cost};
-		}
-		Best.Cost += TackleMomentum::Cost(G.T, G.C, G.Start, VTk, VCr); // (the tackler and the carrier through the hit)
-		Fits.Add(Best);
-	}
-	if (Fits.IsEmpty()) return false;
-	Fits.Sort([](const FFit& X, const FFit& Y) { return X.Cost < Y.Cost; });
-	int32 NGood = 1;
-	while (NGood < Fits.Num() && NGood < 3 && Fits[NGood].Cost < Fits[0].Cost + 30.f) ++NGood;
-	static int32 GGangSeq = 0;
-	const FFit F = Fits[(GGangSeq++) % NGood];
-	// the first tackler must be nearly where the capture has him (he glides the rest); the second man can come from
-	// further, he is running in. Otherwise the pair and a man piling on.
-	if (F.ET > 130.f || F.EA > 260.f)
-	{
-		UE_LOG(LogTemp, Display, TEXT("TAG gang tackle: no capture fits #%d + #%d on #%d (best: tackler off %.0f cm, second %.0f cm)"),
-			Tk->Player ? Tk->Player->number : -1, As->Player ? As->Player->number : -1, Cr->Player ? Cr->Player->number : -1, F.ET, F.EA);
-		return false;
-	}
-	const FAthleteAssets::FPackGang& G = A.PackGangs[F.G];
-	const float Yc = Yc0 + F.Phi;
-	const FRotator R(0, Yc, 0);
-	const FVector Travel = Cr->FallRootTravel(G.C, G.Start, Yc);
-	// (to 1.5 m, as a pair: at 70 cm the rest was left on the field past the mark)
-	const FVector Drive = (FVector(SimSpot.X, SimSpot.Y, H.Z) - (H + Travel)).GetClampedToMaxSize2D(150.f);
-	const float DriveT = 0.4f;
-	const FVector D(Drive.X, Drive.Y, 0.f);
-	const FVector TFrom = H + R.RotateVector(ClipToActor(G.Tx, G.Ty));
-	const FVector AFrom = H + R.RotateVector(ClipToActor(G.Ax, G.Ay));
-	const float Jit = FMath::Frac(FPlatformTime::Seconds() * 7.13) * 0.35f;
-	Cr->BeginPairedFall(G.C, H, H + D, Yc, DriveT, 1.05f + Jit, true, G.Start, true);
-	Cr->PileBodyEnd = H + D + Travel;
-	Tk->BeginPairedFall(G.T, TFrom, TFrom + D, Yc + G.TYaw * -1.f, DriveT, 0.45f, true, G.Start, true);
-	As->BeginPairedFall(G.A, AFrom, AFrom + D, Yc + G.AYaw * -1.f, DriveT, 0.3f, true, G.Start, true);
-	// each closes the gap to his place in the capture at a run, not in a fixed 0.2 s
-	Tk->SetFallEaseTime(FMath::Clamp(F.ET / 450.f, 0.15f, 0.35f));
-	As->SetFallEaseTime(FMath::Clamp(F.EA / 450.f, 0.15f, 0.6f));
-	{
-		const float Mt = Tk->MassKg(), Mc = Cr->MassKg(), Ma = As->MassKg();
-		const FVector Vp = (Tk->GetLastVel() * Mt + Cr->GetLastVel() * Mc + As->GetLastVel() * Ma) / FMath::Max(1.f, Mt + Mc + Ma);
-		Tk->SetFallCarry(Vp);
-		Cr->SetFallCarry(Vp);
-		As->SetFallCarry(Vp);
-	}
-	PileCarrier = Cr;
-	PileTackler = Tk;
-	PileSpot = SimSpot;
-	UE_LOG(LogTemp, Display, TEXT("TAG gang tackle %s: #%d + #%d on #%d (turned %.0f deg, tackler off %.0f cm, second %.0f cm, slide %.0f cm)"),
-		*G.Name, Tk->Player ? Tk->Player->number : -1, As->Player ? As->Player->number : -1, Cr->Player ? Cr->Player->number : -1, F.Phi, F.ET, F.EA, Drive.Size2D());
-	TackleCheckBegin(TEXT("gang"), Tk, Cr, As, G.T, G.C, G.A, G.Start, Sim.get(), false, GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0);
-	return true;
+	TackleCheckBegin(Kind, Tk, Cr, As, TClip, CClip, AClip, Start, S, false, Now);
 }
 
 FVector AMatchDirector::HuddleSpot(bool bOff, bool bQB, int32 Slot, int32 Count, const FVector& BallW, int32 InDir, float& OutYaw) const
@@ -2022,182 +1727,6 @@ void AMatchDirector::TickCrew(float Dt)
 	}
 }
 
-void AMatchDirector::StartPileOn(AAthlete* As, AAthlete* Cr)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!As || !Cr || As->IsFalling()) return;
-	// the man joining a tackle already going down: the third man of the pack's gang tackles (wrapping the carrier from
-	// his side and going down on the pile, root driven), the capture whose man is nearest where ours is relative to the
-	// carrier. The keyed pile-on clip (a dive onto bodies) somersaulted head first into the turf when it landed short.
-	{
-		const FVector H = Cr->GetActorLocation();
-		const float Yc0 = Cr->GetActorRotation().Yaw;
-		const FVector AsAt = As->GetActorLocation();
-		const double NowT = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
-		const bool bAnother = LastPileCarrier.Get() == Cr && NowT - LastPileT < 1.5; // a second man in: not on the first one
-		int32 BestG = -1;
-		float BestCost = 1e9f, BestPhi = 0.f, BestEA = 0.f;
-		for (int32 g = 0; g < A.PackGangs.Num(); ++g)
-		{
-			const FAthleteAssets::FPackGang& G = A.PackGangs[g];
-			if (!G.A) continue;
-			for (float Phi = -180.f; Phi < 180.f; Phi += 15.f)
-			{
-				const FVector From = H + FRotator(0, Yc0 + Phi, 0).RotateVector(ClipToActor(G.Ax, G.Ay));
-				const float EA = FVector::Dist2D(From, AsAt);
-				// (turned freely: the carrier is already down in his own capture; nearer his own heading is a little better)
-				float Cost = EA + FMath::Abs(Phi) * 0.15f;
-				if (bAnother && FVector::Dist2D(From, LastPileSpot) < 90.f) Cost += 300.f;
-				if (Cost < BestCost) { BestCost = Cost; BestG = g; BestPhi = Phi; BestEA = EA; }
-			}
-		}
-		if (BestG >= 0 && BestEA < 220.f)
-		{
-			const FAthleteAssets::FPackGang& G = A.PackGangs[BestG];
-			const float Yc = Yc0 + BestPhi;
-			const FVector AFrom = H + FRotator(0, Yc, 0).RotateVector(ClipToActor(G.Ax, G.Ay));
-			As->BeginPairedFall(G.A, AFrom, AFrom, Yc - G.AYaw, 0.3f, 0.3f, true, G.Start, true);
-			As->SetFallEaseTime(FMath::Clamp(BestEA / 450.f, 0.15f, 0.45f));
-			As->SetFallCarry(As->GetLastVel() * 0.5f); // half his run into a pile that is already going down
-			LastPileCarrier = Cr;
-			LastPileT = NowT;
-			LastPileSpot = AFrom;
-			LastPileDir = FRotator(0, Yc - G.AYaw, 0).Vector();
-			UE_LOG(LogTemp, Display, TEXT("TAG pile-on #%d on #%d: %s third man (off %.0f cm, turned %.0f)"), As->Player ? As->Player->number : -1,
-				Cr->Player ? Cr->Player->number : -1, *G.Name, BestEA, BestPhi);
-			return;
-		}
-	}
-	if (!A.PileOn) return;
-	// he lands across the pile: chest over the carrier's body (the carrier's anchor end, pelvis a little past it), in a
-	// slot of his own. The tackler already lies on one side of the carrier: the first man in lands on the far side of
-	// the carrier from him, a second one beside the first (two men landing their chests on the same point from two sides
-	// lay inside each other, 33 cm of torso overlap, -TagTackleCam)
-	// (a pile spot more than 4 m off the carrier is not his: the actor then - see AAthlete::BeginPairedFall's PileBodyEnd)
-	const bool bPileFar = Cr->IsFalling() && FVector::Dist2D(Cr->PileBodyEnd, Cr->GetActorLocation()) >= 400.f;
-	if (bPileFar)
-		UE_LOG(LogTemp, Warning, TEXT("TAG pile-on #%d on #%d: the carrier's pile spot %.0f cm off him, landing on his body instead"), As->Player ? As->Player->number : -1,
-			Cr->Player ? Cr->Player->number : -1, FVector::Dist2D(Cr->PileBodyEnd, Cr->GetActorLocation()));
-	const FVector Pile0 = Cr->IsFalling() && !bPileFar ? Cr->PileBodyEnd : Cr->GetActorLocation();
-	FVector ToPile = Pile0 - As->GetActorLocation();
-	ToPile.Z = 0.f;
-	if (!ToPile.Normalize()) ToPile = As->GetActorForwardVector();
-	const double Now = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
-	const bool bSecond = LastPileCarrier.Get() == Cr && Now - LastPileT < 1.5;
-	FVector Away = FVector::ZeroVector; // from the tackler's body across the carrier's
-	if (AAthlete* PT = PileTackler.Get(); PT && PileCarrier.Get() == Cr && PT->IsFalling())
-		Away = (Pile0 - PT->BoneWorld(TEXT("spine_03"))).GetSafeNormal2D();
-	FVector Pile = Pile0 + Away * 28.f;
-	if (bSecond)
-	{
-		// beside the first man, on the side he comes from, landing a little short (hands on the pile) along his own line
-		// (turning him to lie parallel swung his diving chest through his neighbour on the way in)
-		const FVector Side = FVector::CrossProduct(FVector::UpVector, LastPileDir).GetSafeNormal2D();
-		const float Sgn = FVector::DotProduct(As->GetActorLocation() - Pile0, Side) >= 0.f ? 1.f : -1.f;
-		Pile = LastPileSpot + Side * Sgn * 75.f - ToPile * 40.f;
-		if (FVector::DotProduct(ToPile, LastPileDir) > 0.5f) ToPile = LastPileDir; // nearly the same line: alongside him
-	}
-	LastPileCarrier = Cr;
-	LastPileT = Now;
-	LastPileDir = ToPile;
-	LastPileSpot = Pile;
-	const FVector At = Pile - ToPile * 165.f; // the pile-on clip lands his chest 1.65 m ahead of where it starts
-	As->BeginPairedFall(A.PileOn, At, At, ToPile.Rotation().Yaw, 0.3f, 0.25f, true);
-	// from a few yards off he covers the ground at a sprinter's ~4.5 m/s, not in the fixed 0.2 s ease (3 m in six frames)
-	As->SetFallEaseTime(FMath::Clamp(FVector::Dist2D(As->GetActorLocation(), At) / 450.f, 0.2f, 0.7f));
-}
-
-void AMatchDirector::TickTackleTest(float Dt)
-{
-	// a back running at 7 m/s along +X; the tackler arrives from the rep's angle. Reps (5 s): 0 head on (no gain),
-	// 1 head on (falls forward for yards), 2 from behind, 3 from his right, 4 from his left, 5 shoestring dive,
-	// 6 head on with a second man piling on
-	if (Lineup.Num() < 5) return;
-	// (once the pack library's first draw is in: the reps play its two-man captures, not only the placed pairs)
-	static float TStart = -1.f;
-	if (TStart < 0.f)
-	{
-		if (FAthleteAssets::Get().bPackLoading || FAthleteAssets::Get().PackBatch == 0) return;
-		TStart = LineupT;
-	}
-	const float T = LineupT - TStart;
-	AAthlete* Cr = Lineup[1];
-	AAthlete* Tk = Lineup[3];
-	AAthlete* As = Lineup[4];
-	const int32 Rep = static_cast<int32>(T / 5.f);
-	const float R = T - Rep * 5.f;
-	if (Rep > 6)
-	{
-		FPlatformMisc::RequestExit(false);
-		return;
-	}
-	static int32 LastRep = -1;
-	static bool bHit = false, bPile = false;
-	if (Rep != LastRep)
-	{
-		LastRep = Rep;
-		bHit = bPile = false;
-		Cr->ResetPose();
-		Tk->ResetPose();
-		As->ResetPose();
-	}
-	for (int32 i = 0; i < Lineup.Num(); ++i) Lineup[i]->SetActorHiddenInGame(!(i == 1 || i == 3 || (i == 4 && Rep == 6)));
-	const FVector O = TagCoords::ToWorld(40, tag::FIELD_W * 0.5, 1);
-	const float HitT = 1.2f, RunV = 700.f;
-	const float Run = FMath::Min(R, HitT);
-	const FVector CrP = O + FVector(-RunV * (HitT - Run), 0.f, 0.f);
-	// where the tackler comes from (relative to the hit point), and how fast
-	FVector From(260.f, 0.f, 0.f);
-	if (Rep == 2) From = FVector(-260.f, 0.f, 0.f);
-	else if (Rep == 3) From = FVector(40.f, 300.f, 0.f);
-	else if (Rep == 4) From = FVector(40.f, -300.f, 0.f);
-	else if (Rep == 5) From = FVector(-320.f, 60.f, 0.f);
-	const float Approach = FMath::Clamp(R / HitT, 0.f, 1.f);
-	const FVector TkP = O + From * (1.f - Approach) * 1.6f + From.GetSafeNormal() * 55.f;
-	const FVector TkV = R < HitT ? -From.GetSafeNormal() * 600.f : FVector::ZeroVector;
-	auto Foot = [&](AAthlete* Who) { FAthleteFootball F; F.bHasBall = Who == Cr; Who->SetFootball(F, Dt); };
-	Foot(Cr);
-	Foot(Tk);
-	Foot(As);
-	if (!bHit && R >= HitT)
-	{
-		bHit = true;
-		const FVector Spot = O + FVector(Rep == 1 ? 230.f : Rep == 0 || Rep == 6 ? -40.f : 120.f, 0.f, 0.f);
-		const int32 Pairs[] = {FAthleteAssets::PairDrive, FAthleteAssets::PairOver, FAthleteAssets::PairBehind,
-			FAthleteAssets::PairSide, FAthleteAssets::PairSide, FAthleteAssets::PairDive, FAthleteAssets::PairDrive};
-		StartPairedTackle(Tk, Cr, Spot, Pairs[Rep], Rep == 5);
-	}
-	if (Rep == 6 && bHit && !bPile && R >= HitT + 0.25f)
-	{
-		bPile = true;
-		StartPileOn(As, Cr);
-	}
-	// sim-side positions (the falls own the bodies once they start)
-	const FVector Spot = O;
-	Cr->Drive(R < HitT ? CrP : Spot, 0.f, R < HitT ? FVector(RunV, 0, 0) : FVector::ZeroVector, 9.f, R < HitT ? TEXT("run") : TEXT("down"), R, Dt, false);
-	Tk->Drive(R < HitT ? TkP : O + From.GetSafeNormal() * 60.f, TkV.IsNearlyZero() ? (-From).Rotation().Yaw : TkV.Rotation().Yaw, TkV, 9.f,
-		R < HitT ? TEXT("run") : TEXT("tackle"), R, Dt, false);
-	if (Rep == 6)
-	{
-		const FVector AsFrom = O + FVector(300.f, -220.f, 0.f);
-		const FVector AsP = R < HitT + 0.25f ? FMath::Lerp(AsFrom + FVector(400.f, -300.f, 0.f), AsFrom, FMath::Clamp(R / (HitT + 0.25f), 0.f, 1.f)) : AsFrom;
-		As->Drive(AsP, (O - AsFrom).Rotation().Yaw, R < HitT + 0.25f ? (AsFrom - (AsFrom + FVector(400.f, -300.f, 0.f))) : FVector::ZeroVector, 9.f,
-			TEXT("run"), R, Dt, false);
-	}
-	// side on from the field side, low, 30 mm
-	const FVector At = O + FVector(60.f, -720.f, 170.f), Look = O + FVector(60.f, 0.f, 60.f);
-	Camera->SetActorLocation(At);
-	Camera->SetActorRotation((Look - At).Rotation());
-	if (UCineCameraComponent* C = Camera->GetCineCameraComponent())
-	{
-		C->CurrentFocalLength = 30.f;
-		C->FocusSettings.ManualFocusDistance = (Look - At).Size();
-	}
-	static int32 Shot = 0;
-	if (T >= 0.1f * Shot && Shot < 360)
-		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("tag_tackletest_r%d_%03d.png"), Rep, FMath::RoundToInt(R * 100.f)), false, false), ++Shot;
-}
-
 void AMatchDirector::TickLineTest(float Dt)
 {
 	// a right tackle (home, +X) against the end over him (away, -X), filmed side on. Each 4 s rep: stance, get-off and
@@ -2375,7 +1904,7 @@ void AMatchDirector::TickGapTest(float Dt)
 			C->FocusSettings.ManualFocusDistance = (Look - At).Size();
 		}
 	};
-	static bool bSnap = false, bPitch = false, bDive = false, bTackle = false;
+	static bool bSnap = false, bPitch = false, bDive = false;
 	if (T < 6.f)
 	{
 		// 1) under center, the snap, the toss to the back sweeping right (-Y)
@@ -2505,7 +2034,6 @@ void AMatchDirector::TickGapTest(float Dt)
 			// the sim resolves the tackle in one tick and moves the carrier forward by the yards after contact
 			const FVector Spot = RbAt + FVector(140.f, 0.f, 0.f);
 			RB->Drive(Spot, 0.f, FVector::ZeroVector, 9.f, TEXT("down"), Kt - HitT, Dt, false);
-			if (!bTackle) { LB->BeginTackleOn(RB); bTackle = true; }
 			LB->Drive(O + FVector(900.f - 300.f * HitT, -360.f, 0.f), 180.f, FVector::ZeroVector, 9.f, TEXT("tackle"), Kt - HitT, Dt, false);
 			const float Ct = Kt - HitT - 0.25f;
 			const FVector CbTgt = O + FVector(-900.f + 700.f * HitT + 160.f, -300.f + 110.f, 0.f);
@@ -2513,7 +2041,6 @@ void AMatchDirector::TickGapTest(float Dt)
 			if (Ct < 0.f) CB->Drive(CbAt, -90.f, FVector(0.f, -420.f, 0.f), 9.f, TEXT("run"), Kt, Dt, false);
 			else
 			{
-				if (Ct < Dt * 1.5f) CB->BeginTackleOn(RB);
 				CB->Drive(CbAt, -90.f, FVector::ZeroVector, 9.f, TEXT("tackle"), Ct, Dt, false);
 			}
 		}
@@ -5707,28 +5234,6 @@ bool AMatchDirector::BreakCamera(FVector& T, FVector& Look) const
 	return true;
 }
 
-void AMatchDirector::FireHeldTackle(const FHeldTackle& H)
-{
-	AAthlete* Tk = H.Tk.Get();
-	AAthlete* Cr = H.Cr.Get();
-	if (!Tk || !Cr || Cr->IsFalling()) return;
-	UE_LOG(LogTemp, Display, TEXT("TAG catch, then the hit: #%d on #%d"), Tk->Player ? Tk->Player->number : -1, Cr->Player ? Cr->Player->number : -1);
-	if (H.bWrap)
-	{
-		StartPairedTackle(Tk, Cr, H.Spot, -1, H.bDive, H.PileSecs);
-		return;
-	}
-	GangAssist = nullptr;
-	AAthlete* As = H.As.Get();
-	if (As && !H.bDive && !H.bBig && !H.Strip && StartGangTackle(Tk, Cr, As, H.Spot)) GangAssist = As;
-	else
-	{
-		StartPairedTackle(Tk, Cr, H.Spot, -1, H.bDive, 0.f, H.bBig, H.Strip);
-		if (As && As != Tk) StartPileOn(As, Cr);
-	}
-	if (!Cr->IsFalling()) Cr->FallAlone(H.Spot);
-}
-
 /** The quarterback's committed footwork and throw this frame, for his state machine (FQBFeed, Render/AthleteQB.cpp). */
 static FQBFeed QBFeedOf(const tag::PlaySim& S, const tag::Ent& Q, int32 Dir, float Alpha)
 {
@@ -5848,6 +5353,9 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			}
 		}
 	}
+	// ---- the tackles as the sim commits them (Game/TacklePlan.h): each man of a meeting pinned to his part of the sim's
+	// capture, its clip on the sim's clock and his pelvis on the sim's path - set before the men are driven this frame
+	FTacklePlan::Of(this).Tick(*this, Dt, Alpha);
 	for (tag::Ent* E : Sim->ents)
 	{
 		const FVector2D* PV = nullptr;
@@ -6042,49 +5550,12 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			UE_LOG(LogTemp, Verbose, TEXT("TAG blocks: %d engaged, mean chest to chest %.0f cm"), NPairs, SumD / NPairs);
 		}
 	}
-	// paired tackles: a defender whose tackle just started squares up to the carrier he is hitting (the man down or
-	// still holding the ball within 3 yd)
-	for (tag::Ent* E : Sim->ents)
-	{
-		if (E->anim != tag::Anim::Tackle || E->animT > 0.06 || AthOf(E)->IsFalling()) continue;
-		const tag::Ent* Best = nullptr;
-		double BestD = 3.0;
-		for (const tag::Ent* C : Sim->ents)
-			if (C->side != E->side && (C->anim == tag::Anim::Down || C->hasBall) && tag::dist(C->pos, E->pos) < BestD)
-			{
-				Best = C;
-				BestD = tag::dist(C->pos, E->pos);
-			}
-		if (Best)
-		{
-			AAthlete* Tk = AthOf(E);
-			Tk->BeginTackleOn(AthOf(Best));
-			if (Best->anim == tag::Anim::Down && !AthOf(Best)->IsFalling())
-			{
-				const FVector TvW = Dir > 0 ? FVector(E->vel.x, -E->vel.y, 0) * YD : FVector(-E->vel.x, E->vel.y, 0) * YD;
-				AthOf(Best)->ApplyHit(TvW, static_cast<float>(E->p->weightLb) * 0.4536f, Tk->GetActorLocation());
-			}
-		}
-	}
 	// keyed one-shots on sim events (new events only; a new play restarts the list)
 	if (Sim.get() != EventSim || Sim->events.size() < SeenEvents)
 	{
 		EventSim = Sim.get();
 		SeenEvents = 0;
-		HeldTackles.Reset();
-		LastCatcher = nullptr;
-		LastCatchT = -10.0;
 	}
-	// a tackle held for the catch: the hit once the catch has the ball in (see FHeldTackle)
-	for (int32 i = HeldTackles.Num() - 1; i >= 0; --i)
-		if ((HeldTackles[i].Left -= Dt) <= 0.f)
-		{
-			const FHeldTackle H = HeldTackles[i];
-			HeldTackles.RemoveAt(i);
-			FireHeldTackle(H);
-		}
-	// (a catch takes ~0.35 s from the ball in his hands to it tucked away, in the pack's catch captures)
-	constexpr double CatchSecure = 0.35;
 	// -TagCatchCheck: every contact with the ball measured (see the ball's drawing below)
 	static const bool bCatchCheckOn = FParse::Param(FCommandLine::Get(), TEXT("TagCatchCheck"));
 	for (; SeenEvents < Sim->events.size(); ++SeenEvents)
@@ -6109,12 +5580,6 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					HlClip, HlFrame, FMath::IsNaN(In) ? TEXT("none") : TEXT("in"), FMath::IsNaN(In) ? 0.f : In, *Ka->TelemetryAnim(), Ka->OneShotClipT(), Ka->OneShotKeyT, HandsGap,
 					Sim->ball.fcT > 0.0 ? Sim->ball.fcT - Sim->t : -9.0, Sim->ball.fcRev, *GetNameSafe(Ka->ShownClip()));
 			}
-		if ((Ev.type == "catch" || Ev.type == "int") && Ev.a)
-		{
-			LastCatcher = Ev.a;
-			LastCatchT = Ev.t;
-		}
-		const double SinceCatch = Ev.b && Ev.b == LastCatcher ? Ev.t - LastCatchT : 99.0;
 		if (Ev.type == "handoff" && Ev.a)
 		{
 			AAthlete* Q = AthOf(Ev.a);
@@ -6259,114 +5724,20 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			if (Ru && Bl && !Ru->IsFalling() && !Bl->IsFalling() && Ev.a->engagedBy.size() < 2)
 				AAthlete::PlayRepHold(Ru, Bl, GHoldSeq++, Ev.note == "bull" || Ev.note == "longarm");
 		}
-		else if (Ev.type == "wrap" && Ev.a && Ev.b)
-		{
-			// a pile on the move: the paired tackle starts at the hit, not where the drive ends. The pair's capture (one
-			// whose carrier carries on for yards, picked by its travel) plays from the contact while the sim drives the
-			// pile; before, the carrier jogged on in his locomotion with the tackler's solo capture falling beside him,
-			// and both popped back up into the paired fall at the end.
-			AAthlete* Tk = AthOf(Ev.a);
-			AAthlete* Cr = AthOf(Ev.b);
-			tag::V2 End;
-			double Secs = 0.0;
-			if (Tk && Cr && Tk != Cr && Sim->wrapEnd(End, Secs))
-			{
-				if (SinceCatch < CatchSecure)
-				{
-					FHeldTackle H;
-					H.Tk = Tk;
-					H.Cr = Cr;
-					H.Spot = ToWorld(End.x, End.y, Dir);
-					H.bDive = Ev.note == "dive";
-					H.bWrap = true;
-					H.PileSecs = FMath::Max(0.05f, static_cast<float>(Secs - (CatchSecure - SinceCatch)));
-					H.Left = static_cast<float>(CatchSecure - SinceCatch);
-					HeldTackles.Add(H);
-				}
-				else
-					StartPairedTackle(Tk, Cr, ToWorld(End.x, End.y, Dir), -1, Ev.note == "dive", FMath::Max(0.05f, static_cast<float>(Secs)));
-			}
-		}
 		else if (Ev.type == "tackle" && Ev.a && Ev.b)
 		{
-			// the sim's tackle: both men to the ground together, the carrier's body from the hit to the spot
-			AAthlete* Tk = AthOf(Ev.a);
-			AAthlete* Cr = AthOf(Ev.b);
-			const FVector Spot = ToWorld(Ev.b->pos.x, Ev.b->pos.y, Dir);
-			if (Tk && Cr && Tk != Cr && Cr->IsFalling() && PileCarrier.Get() == Cr)
-			{
-				// the pile started at the wrap: it ends where the sim stopped it (help arrived, the sideline)
-				const FVector Delta = (Spot - PileSpot).GetClampedToMaxSize2D(150.f);
-				Cr->ShiftFallTarget(Delta);
-				if (AAthlete* PT = PileTackler.Get()) PT->ShiftFallTarget(Delta);
-				PileSpot = Spot;
-			}
-			else if (Tk && Cr && Tk != Cr && SinceCatch < CatchSecure && !Cr->IsFalling())
-			{
-				// hit as he caught it: the catch first, then the tackle (the pair, the gang or the strip, picked then)
-				FHeldTackle H;
-				H.Tk = Tk;
-				H.Cr = Cr;
-				H.Spot = Spot;
-				H.bDive = Ev.note == "dive";
-				for (size_t k = SeenEvents + 1; k < Sim->events.size(); ++k)
-				{
-					if (Sim->events[k].type == "assist" && Sim->events[k].b == Ev.b && Sim->events[k].a && !H.As.IsValid()) H.As = AthOf(Sim->events[k].a);
-					if (Sim->events[k].type == "fumble" && Sim->events[k].a == Ev.b) H.Strip = Sim->events[k].note == "sack" ? 2 : 1;
-				}
-				for (size_t k = SeenEvents; k-- > 0 && Sim->events[k].t >= Ev.t - 1e-6;)
-					if (Sim->events[k].type == "bighit" && Sim->events[k].b == Ev.b) H.bBig = true;
-				H.Left = static_cast<float>(CatchSecure - SinceCatch);
-				HeldTackles.Add(H);
-				Cr->HoldForCatch(H.Left + 0.1f); // (on the catch, where the hit landed, until the pair takes him)
-				continue;
-			}
-			else if (Tk && Cr && Tk != Cr)
-			{
-				// a gang tackle: a second man in on it at the same moment (the sim's assist, this step): the three go down
-				// together in a captured three-man tackle when one fits where the two are, else the pair and a pile-on
-				AAthlete* As = nullptr;
-				for (size_t k = SeenEvents + 1; k < Sim->events.size(); ++k)
-					if (Sim->events[k].type == "assist" && Sim->events[k].b == Ev.b && Sim->events[k].a) { As = AthOf(Sim->events[k].a); break; }
-				GangAssist = nullptr;
-				// the hit stick's big hit (the sim's "bighit" just before this tackle): a hit-stick capture
-				bool bBig = false;
-				for (size_t k = SeenEvents; k-- > 0 && Sim->events[k].t >= Ev.t - 1e-6;)
-					if (Sim->events[k].type == "bighit" && Sim->events[k].b == Ev.b) bBig = true;
-				// the ball comes out at this tackle (the sim's fumble, this step): one of the pack's strip captures, the
-				// ball punched out of the carrying arm as captured (a sack's strip on a sack)
-				int32 StripK = 0;
-				for (size_t k = SeenEvents + 1; k < Sim->events.size(); ++k)
-					if (Sim->events[k].type == "fumble" && Sim->events[k].a == Ev.b) StripK = Sim->events[k].note == "sack" ? 2 : 1;
-				if (As && Ev.note != "dive" && !bBig && !StripK && StartGangTackle(Tk, Cr, As, Spot)) GangAssist = As;
-				else StartPairedTackle(Tk, Cr, Spot, -1, Ev.note == "dive", 0.f, bBig, StripK);
-			}
-			// the sim's tackle always puts the carrier on the ground: when no pair could start (the tackler already falling
-			// from a dive or a block), he falls on his own rather than standing there tackled
-			if (Cr && !Cr->IsFalling()) Cr->FallAlone(Spot);
-		}
-		else if (Ev.type == "assist" && Ev.a && Ev.b)
-		{
-			// (a tackle held for the catch takes its assist with it, as a gang tackle or a pile-on, when it goes)
-			bool bHeld = false;
-			for (const FHeldTackle& H : HeldTackles) bHeld = bHeld || H.Cr.Get() == AthOf(Ev.b);
-			if (AAthlete* As = AthOf(Ev.a); As && As != GangAssist.Get() && !bHeld) StartPileOn(As, AthOf(Ev.b));
+			// (the sim's tackle: both men - and a committed second man from his hit - are on the capture the sim committed for it
+			// about 0.4 s ago, pinned to its root path from the contact: Game/TacklePlan.h. Nothing is started here.)
 		}
 		else if (Ev.type == "fumble" && Ev.a)
 		{
-			// the ball out: kept in the carrier's arm until a strip capture's punch (started by the tackle this same step),
-			// then flown by the sim's rigid ball. A second man's strip of a carrier already going down in the pile: his punch.
+			// the ball out: from the carrier's arm onto the sim's rigid ball (the tackle's capture has no punch of its own). A
+			// second man's strip of a carrier already going down: his punch (not over a man on a tackle's capture).
 			AAthlete* Cr = AthOf(Ev.a);
 			FumbleSerial = Sim->serial;
 			FumbleWT = GetWorld()->GetTimeSeconds();
 			FumbleCarrier = Cr;
 			FumbleOutIn = 0.f;
-			if (Cr && LastStripOut >= 0.f && PileCarrier.Get() == Cr)
-			{
-				FumbleOutIn = LastStripOut;
-				Cr->ForceBallHand(bLastStripRight, LastStripOut + 0.1f);
-			}
-			LastStripOut = -1.f;
 			if (Ev.note == "strip" && Ev.b)
 				if (AAthlete* Sp = AthOf(Ev.b); Sp && Sp != Cr && !Sp->IsFalling()) Sp->PlayStripPunch(Cr);
 			FRotator Hr;
@@ -6383,7 +5754,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		else if (Ev.type == "recover" && Ev.a)
 		{
 			// the ball is his: scooped up on the run, or he is on it on the turf (his dive already playing; a man the ball
-			// came to without one goes down on it now) and the men around pile on
+			// came to without one goes down on it now)
 			AAthlete* Rc = AthOf(Ev.a);
 			if (Rc && Ev.note == "scoop") Rc->PlayScoop();
 			else if (Rc)
@@ -6392,13 +5763,6 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				for (size_t k = 0; k < SeenEvents; ++k)
 					if (Sim->events[k].type == "dive" && Sim->events[k].a == Ev.a && Ev.t - Sim->events[k].t < 1.0) bDove = true;
 				if (!bDove) Rc->PlayLooseDive(0.12f, ToWorld(Sim->ball.pos.x, Sim->ball.pos.y, Dir));
-				TArray<TPair<double, const tag::Ent*>, TInlineAllocator<8>> Near;
-				for (const tag::Ent* E : Sim->ents)
-					if (E != Ev.a && E->state != tag::EntState::Down && E->looseDiveT < 0 && tag::dist(E->pos, Ev.a->pos) < 2.6)
-						Near.Add(TPair<double, const tag::Ent*>(tag::dist(E->pos, Ev.a->pos), E));
-				Near.Sort([](const TPair<double, const tag::Ent*>& X, const TPair<double, const tag::Ent*>& Y) { return X.Key < Y.Key; });
-				for (int32 k = 0; k < Near.Num() && k < 2; ++k)
-					if (AAthlete* As = AthOf(Near[k].Value); As && !As->IsFalling()) StartPileOn(As, Rc);
 			}
 			UE_LOG(LogTemp, Display, TEXT("TAG fumble recovered by #%d (%s, %s)"), Ev.a->p ? Ev.a->p->number : -1, UTF8_TO_TCHAR(Ev.note.c_str()),
 				Ev.a->side == tag::Side::Def ? TEXT("defense") : TEXT("offense"));
@@ -6423,45 +5787,18 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			}
 			UE_LOG(LogTemp, Display, TEXT("TAG pancake: #%d puts #%d down"), Ev.b->p ? Ev.b->p->number : -1, Ev.a->p ? Ev.a->p->number : -1);
 		}
-		else if ((Ev.type == "broken") && Ev.a && Ev.b)
+		else if ((Ev.type == "broken" || Ev.type == "trucked") && Ev.a && Ev.b)
 		{
-			// broken tackle: the defender whiffs, the carrier bounces off and keeps going (a move that beat him plays
-			// on: the spin, the stiff arm, the hurdle carry the carrier; a truck puts the tackler down, "trucked")
-			AAthlete* Cr = AthOf(Ev.a);
-			AAthlete* Df = AthOf(Ev.b);
-			if (Cr && Df && Ev.note == "wrap")
+			// a broken tackle, a whiff, a man run over: both men are on their parts of the capture the sim committed for it
+			// (Game/TacklePlan.h) - the carrier's on his feet, the tackler's however it leaves him
+			if (Ev.type == "broken" && !Ev.note.empty() && Ev.note != "whiff")
 			{
-				// torn out of a wrap: the carrier comes off the paired capture and stumbles on, the tackler goes to the turf
-				// with what is left of his
-				Cr->BreakFree();
-				Cr->PlayBrokenTackle(FVector::DotProduct(Df->GetActorLocation() - Cr->GetActorLocation(), Cr->GetActorRightVector()) > 0.f);
-				if (PileCarrier.Get() == Cr) { PileCarrier = nullptr; PileTackler = nullptr; }
-				UE_LOG(LogTemp, Display, TEXT("TAG wrap broken: #%d tears free of #%d"), Ev.a->p ? Ev.a->p->number : -1, Ev.b->p ? Ev.b->p->number : -1);
-			}
-			else if (Cr && Df)
-			{
-				if (Ev.note.empty())
-					Cr->PlayBrokenTackle(FVector::DotProduct(Df->GetActorLocation() - Cr->GetActorLocation(), Cr->GetActorRightVector()) > 0.f);
-				if (Ev.note != "truck")
-					Df->PlayMissedTackle(FVector::DotProduct(Cr->GetActorLocation() - Df->GetActorLocation(), Df->GetActorRightVector()) < 0.f);
-			}
-			if (!Ev.note.empty() && Ev.note != "wrap")
 				UE_LOG(LogTemp, Display, TEXT("TAG move won: #%d %s beats #%d"), Ev.a->p ? Ev.a->p->number : -1, UTF8_TO_TCHAR(Ev.note.c_str()), Ev.b->p ? Ev.b->p->number : -1);
-		}
-		else if (Ev.type == "trucked" && Ev.a && Ev.b)
-		{
-			// run over: knocked onto his back the way the runner was going (the pancake's fall)
-			if (AAthlete* Df = AthOf(Ev.b))
-				if (AAthlete* Cr = AthOf(Ev.a))
-				{
-					const FVector Here = Df->GetActorLocation();
-					const float Yaw = (Cr->GetActorLocation() - Here).Rotation().Yaw;
-					if (UAnimationAsset* Fall = FAthleteAssets::Get().PairC[FAthleteAssets::PairDrive])
-						// (eased in: put on the capture's heading in a frame, a safety pancaked out of a double-team rep turned 95 deg
-						// at once and his feet swung 74 cm, to10 c020)
-						Df->BeginPairedFall(Fall, Here, Here, Yaw, 0.3f, 0.9f, true);
-				}
-			UE_LOG(LogTemp, Display, TEXT("TAG truck: #%d runs over #%d"), Ev.a->p ? Ev.a->p->number : -1, Ev.b->p ? Ev.b->p->number : -1);
+			}
+			else if (Ev.type == "trucked")
+			{
+				UE_LOG(LogTemp, Display, TEXT("TAG truck: #%d runs over #%d"), Ev.a->p ? Ev.a->p->number : -1, Ev.b->p ? Ev.b->p->number : -1);
+			}
 		}
 		else if (Ev.type == "move" && Ev.a)
 		{
@@ -7124,7 +6461,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		}
 		// tackles: wrap the ball carrier at the waist (only in the attempt itself, at arm's length: a pursuer runs with
 		// his arms pumping, and a man still 2 m off with both arms held out at the carrier's hips read as a puppet)
-		if (Holder && Holder != E && E->side != Holder->side && (E->anim == tag::Anim::Tackle || E->anim == tag::Anim::Dive) &&
+		// (not a man on a committed tackle's capture: its own arms are the tackle - Game/TacklePlan.h)
+		if (Holder && Holder != E && E->side != Holder->side && (E->anim == tag::Anim::Tackle || E->anim == tag::Anim::Dive) && !FTacklePlan::Of(this).Owns(E) &&
 			FVector::Dist2D(Me, AthOf(Holder)->GetActorLocation()) < 160.f)
 		{
 			AAthlete* H = AthOf(Holder);
@@ -7818,7 +7156,7 @@ FVector AMatchDirector::FocusPoint() const
 
 void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 {
-	if (bTackleTest || bLineTest) return; // the look-dev scenes frame their own shots
+	if (bLineTest) return; // the look-dev scene frames its own shots
 	const double Y = YD;
 	// a dead ball keeps flying (an overthrow out of the back of the end zone, a kick into the stands): the operators
 	// stay on the field, so the framing never follows it more than a few yards past the end lines and sidelines
@@ -8793,14 +8131,6 @@ void AMatchDirector::Tick(float Dt)
 	TickHighlights(Dt);
 	if (bTackleCam) TcRecord();
 	{
-		// -TagPairLog: a paired fall's two pelvises (the pose shown last frame) beside the clip time, to check the pair
-		// against the capture's own distances (Tools/Art/pair_truth.py)
-		static const bool bPairLog = FParse::Param(FCommandLine::Get(), TEXT("TagPairLog"));
-		AAthlete* PC = PileCarrier.Get();
-		AAthlete* PT = PileTackler.Get();
-		if (bPairLog && PC && PT && PC->IsFalling() && PT->IsFalling())
-			UE_LOG(LogTemp, Display, TEXT("TAG pairdist %s | %s %.1f"), *PT->TelemetryAnim(), *PC->TelemetryAnim(),
-				FVector::Dist2D(PT->BoneWorld(TEXT("pelvis")), PC->BoneWorld(TEXT("pelvis"))));
 		// -TagTackleCheck: the tackles started, against the sim's carrier and the ball as drawn last frame
 		if (Ball) TackleCheckTick(Sim.get(), Ball->GetActorLocation(), GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0);
 	}
@@ -9013,6 +8343,7 @@ void AMatchDirector::Tick(float Dt)
 		// a new quarter: a fresh draw of the pack library streams in behind the game
 		PackQ = Game->q;
 		FAthleteAssets& A = FAthleteAssets::Get();
+		A.LogLibrary(*FString::Printf(TEXT("quarter %d"), PackQ));
 		A.ReseedPack(A.PackSeed + PackQ * 1000);
 	}
 	switch (State)

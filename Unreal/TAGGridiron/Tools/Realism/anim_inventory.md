@@ -693,3 +693,17 @@ from the press, its release within 50 ms of the ball's) in place of the deleted 
 (build-sim, simtests 88/88, digest as blessed, build-editor, input, multi, padplay, feel, hitstop, hitstop-off, replay,
 shots, pace, callcoach, soak, crashes): all pass but one padplay check, the user defender's TRIANGLE play on the ball
 ("the play stayed another man's", the pass plan's user plans - not a quarterback path).
+
+### Step 4 against sim rounds 3c/3d and the tackle plan (2026-11-30, t5c_* 14 seeds)
+
+`tk5_*` (round 3c reach + facing, tackle plan) put the ball > 30 cm from the hands on 4.4 % of catches: 20 of the 22 were
+dump-offs flying 0.05-0.15 s, under the plan's 0.15 s run-in and still carrying the release offset; through the body was
+captures picked with their hands 25-40 cm below the ball. Planner: run-in down to 0.02 s (crossfaded in), the hands'
+height off the ball costed steeply past 8 cm, the release offset gone by half the flight, and the pick line logs the
+capture's reach against the sim's. 14 seeds (sim 3d): far 4 / 502 (0.8 %; r2F 2.7 %, tk5 4.4 %), through the body 14
+(2.8 %; 4.6 %, 4.0 %), drawn vs sim ball 0 cm after the blend, the catch on the sim's step. Reach at the pick (median, cm,
+capture vs the sim's hand point along fcManFace): chest 37 / 47, low 38 / 34, high 28 / 8, over the shoulder 34 / -39, toe
+tap 31 / -51 - the shoulder and toe-tap hand points sit behind the man along his committed facing (root gap 83 / 78 cm).
+Tackled within 0.5 s of the catch: 213; the ball stays in the carrying arm (35-47 cm from the wrist bone in the fall).
+Glides 79 (35 of them loose-ball dives on Catch_Run_0_Ankles_Fall, 19 tackle-plan broken-tackle clips) and the live / post
+pop-ups (get-ups, tackle clips) are not the pass plan's.

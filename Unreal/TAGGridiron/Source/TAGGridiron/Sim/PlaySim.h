@@ -48,7 +48,7 @@ constexpr double SIM_DT = 1.0 / 60.0;
  *  (2026-11-12: 150 games seed 11, validated on 200 games seed 29: loss 18.4 -> 15.2, 15 -> 10 stats out of NFL tolerance;
  *  2026-11-19, with scrambles, the slide and second-level sheds: seeds 11/29/41, held-out 53, loss 21.2 -> 5.5 -> 2.8). */
 struct Tune {
-  double tackleBase = 3.5;   // tackle success logit base (refit 2026-11-20 after the sideline-route fix, with engArmK / runShed)
+  double tackleBase = 2.9;   // tackle success logit base (3.5 before 2026-11-29: one roll a meeting, at reach time - Sim/Tackle.cpp - where every tick in reach was a try; refit with fallMu / driveBase / fumbleK / assistRange, 200 games x seeds 11/29/41/53; refit 2026-11-20 after the sideline-route fix, with engArmK / runShed)
   // (accBase / accMidK / deepErr / intBias re-centred 2026-11-21 when a pass became catchable only within his hands'
   // reach - inHands - instead of from 1.6 yd at any height: were 0.2944 / 0.35 / 0.01498 / 0.71. 6 seeds x 200 games
   // against the old numbers: comp 64.74 vs 64.97, ypa 7.15 vs 7.11, ints 0.88 vs 0.89, 20+ yd comp 36.7 vs 38.2)
@@ -107,7 +107,7 @@ struct Tune {
   double breakdownK = 1.98;  // ... per yard away
   double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch)
   double penScale = 1.10;    // penalty rate multiplier
-  double assistRange = 1.6;  // a closing pursuer this near joins the tackle (yd)
+  double assistRange = 1.84;  // a pursuer this near (+ 0.3 yd) at a tackle's whistle shares it (yd) (1.6, and at the contact, before 2026-11-29: Sim/Tackle.cpp)
   double tackleReach = 0.44;  // contact reach beyond the two bodies (yd)
   double pursuitK = 0.97;  // pursuit lead base
   double deepKeep = 0.8;   // how far a deep defender stays over the top of a carrier (1 = 4 yd cap)
@@ -125,7 +125,7 @@ struct Tune {
   double throwAwayK = 0.1848;    // (0.4568 before 2026-11-29) x how readily a quarterback throws it away (hot read with nobody, under pressure, late)
   double lateOpen = -0.5;     // a late quarterback throws to his most open man above this openness
   double holdCall = 0.46;     // offensive holding: x the play's holding risk the officials flag (0.54 gave 1.2 a team game; 2023 NFL 0.88)
-  double driveBase = 1.3;     // yards after contact: the pile drive's base (yd, before ratings, mass, speed, help)
+  double driveBase = 1.9;     // yards after contact: the pile drive's base (yd, before ratings, mass, speed, help; cut short when the next man gets there) (1.3 before 2026-11-29, when the moving pile stopped itself: Sim/Tackle.cpp)
   double engArmK = 1.5;       // (2.0 until 2026-11-25, when the run doubles began to hold: comboHold 0.8 with 1.5, 4 held-out seeds 53/67/71/83 mean loss 1.21 -> 1.16) (fit 2026-11-20: first contact earlier, at the line) x a blocked defender's chance to reach out for a runner going by him
   double runPress = 1.0;      // a ball carrier's tempo behind the line on a run (x top speed; 1 = flat out)
   double mesh = 1.0;          // > 0: the run exchange is a mesh both men arrive at together (PlaySim::mesh); 0: the old exchange
@@ -135,7 +135,7 @@ struct Tune {
   double lbFill = 0.0;        // run keys: a linebacker fills downhill on run blocks before the handoff (x his top speed; 0: keyed on the handoff)
   double lbKeyT = 0.15;       // ... s after his reaction time
   double pursueAvoid = 1.0;   // pursuers steer around bodies in their path (look-ahead 1.5 + 2x this yd; 0: straight at the ball)
-  double fallMu = 0.35;      // a tackled carrier's forward fall past his momentum's share (yd, mean)
+  double fallMu = 0.35;      // a tackled carrier's forward fall past his momentum's share (yd, mean; since 2026-11-29 the capture picked puts the ball down within Tune::tkSpotTol of it: Sim/Tackle.cpp)
   double lbRead = 0.8;       // read step: a zone linebacker on a run holds depth and shuffles with the flow until he reads it (x top speed cap; 0: drops)
   // read keys (Research/NextLevel/02 A4): linebackers and box safeties read the play from what they can see, not from
   // the play's type - the line (low and firing out is run, high hats in a set are pass; a draw's line shows pass for
@@ -299,9 +299,24 @@ struct Tune {
   // the plays his legs can make (the arrival model runs him flat out from his read), so the odds of one are read higher
   // (2026-11-29, 200 games x seeds 11/29/41/53: 0 / 0.6 / 1.2 -> 0.56 / 0.71 / 0.91 interceptions a team game, NFL 0.80)
   double defPlay = 0.9;
+  // tackles committed at reach time (Sim/Tackle.cpp, 2026-11-29): a tackler and the man with the ball meet - the one roll
+  // made - once the sim's own law has the tackler at the capture's contact this many s ahead (a CPU-only meeting, frozen
+  // at its commit); the capture picked puts the ball down within tkSpotTol yd of where the momentum would (else the
+  // nearest), from among those filmed within tkAngTol deg of the approach
+  double tackleCommitT = 0.4;
+  // ... and a meeting with a human's man in it (carrier, tackler or assist) is committed this far out when the geometry
+  // allows, and frozen only this close to the contact, so his press inside about half a second still counts (it is
+  // committed again - a new roll - and the capture re-picked); in reach already, whatever the geometry leaves (2026-11-29;
+  // the freeze was 0.35 s before, with the commit at 0.4: a 0.07 s median window, none on 30 % of meetings)
+  double tkCommitHuman = 0.7;
+  // the quarterback's hitch up into the throw (m; the side-on step-up captures travel 1.3-1.6 m: 0.85 before 2026-11-30)
+  double hitchLen = 1.4;
+  double tkFreezeHuman = 0.2;
+  double tkSpotTol = 0.5;
+  double tkAngTol = 35;
   double freezeT = 0.35;
   double userPlayBall = 0.5;
-  double fumbleK = 0.704;        // x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
+  double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
   // has it (the stars stand above it, the rest a shade below): a tackle logit and a throw placement factor for every man
@@ -475,7 +490,7 @@ double moveWindow(Move m);
 /** The quarterback's footwork from the snap to the throw, in the mocap pack's vocabulary (Saved/QBInv/qb_metrics.json):
  *  every move is a committed action with a start, a planned length and a path inside what the pack's captures show, and
  *  between moves he is set. Drop: the dropback (QbDrop says which). Set: feet set, open-ended. Hitch: a step up into the
- *  throw (0.8-1.2 s, 0.7-1.0 m). Climb: up into the pocket away from an edge rush (1.0-1.6 s, 1.2-1.8 m). SlideL / SlideR:
+ *  throw (0.8-1.2 s, 1.3-1.6 m: the side-on step-up captures' own). Climb: up into the pocket away from an edge rush (1.0-1.6 s, 1.2-1.8 m). SlideL / SlideR:
  *  across the pocket away from an inside rush (+y / -y, offense frame; 0.6-1.8 s, 0.6-2.5 m). Drift: back from a rush in
  *  front (0.9-2.1 s, 1.4-2.8 m). Escape: out of a closing pocket, still to still (0.8-2.0 s, 1.0-4.0 m). Reset: the feet
  *  set again after a move (0.5 s in place). Throw: the wind-up's own step toward the target (PlaySim::pendingThrow). Pump:
@@ -559,6 +574,16 @@ class Ent {
   /** Pancaked: down on his back for the rest of the stun (run blocking). */
   bool pancaked = false;
   double tackleCd = 0;
+  /** In a tackle-family capture (Sim/Tackle.cpp): its index (tkcap::kCaps, -1 none), his part in it (0 carrier, 1
+   *  tackler, 2 assist), the contact's sim time (his path's t 0) and the contact frame (capO the carrier's pelvis there,
+   *  yd; capH his facing, rad). The sim moves him on the capture's root path, then he lies where it left him until
+   *  downUntil (sim s; < 0 none) - down, out of the play and an obstacle nobody moves. A man the capture keeps on his feet
+   *  (a broken tackle's carrier, a stumbling tackler) is let go at capT0 + capHold. capFix: his start off the capture's
+   *  relation (yd), taken out over its first 0.25 s. */
+  int capIdx = -1, capRole = 0;
+  double capT0 = 0, capH = 0, capHold = -1, downUntil = -1;
+  double capStart = 0;  // when he went into it (an assist joins at the capture's aHit): capFix fades from here
+  V2 capO{0, 0}, capFix{0, 0};
   bool protecting = false;  // a ball carrier with the ball covered up (UserInput::protectBall)
   bool strafing = false;    // a defender strafing (UserInput::strafe): square to the line, eyes on the ball
   double stripT = 0;        // a defender going for the ball: his tackles in this window are strip attempts
@@ -1411,8 +1436,8 @@ class PlaySim {
   Ent* offRole(const std::string& role) const;
   Ent* defRole(const std::string& role) const;
   bool isLive() const { return phase == SimPhase::Live; }
-  /** The two men in the wrap-up tackle being driven (the pile moves them, not their legs). */
-  bool inWrap(const Ent* e) const { return wrap_ && (e == wrap_->c || e == wrap_->d); }
+  /** A man in a tackle's capture (its root path moves him, not his legs: Ent::capIdx). */
+  bool inWrap(const Ent* e) const { return e->capIdx >= 0; }
   /** Optional observer called after every step (headless realism metrics). */
   std::function<void(const PlaySim&)> onStep;
 
@@ -1493,10 +1518,63 @@ class PlaySim {
   bool intBlind = false;    // (telemetry: an interception by a man who could not see the ball - PlayResult::intBlind)
   double intFaceDeg = -1;
   bool pbuBlind = false;
-  /** A pile on the move (stepWrap): where the carrier goes down if nothing stops it (his yards still to drive plus the
-   *  fall), and the seconds the drive takes. False when no pile is moving. Read only (the presentation starts the paired
-   *  tackle at the wrap, not at its end). */
-  bool wrapEnd(V2& outSpot, double& outSecs) const;
+  /** A tackler and the man with the ball meeting, COMMITTED at reach time (Sim/Tackle.cpp, 2026-11-29): Tune::
+   *  tackleCommitT s before the contact the one roll is made and the capture the renderer plays is chosen
+   *  (TackleCaps.h, by its key), and the sim makes it so - the tackler steered on a plan to the capture's place on the
+   *  carrier, the carrier held on his line (a CPU man; a human's until the freeze), the contact on the committed step,
+   *  then both men on the capture's root paths. Units: yd, yd/s, radians in the offense frame, sim seconds. */
+  struct TackleCommit {
+    Ent* tkBy = nullptr;      // the tackler
+    Ent* tkCar = nullptr;     // the man with the ball (the quarterback on a sack)
+    Ent* tkAssist = nullptr;  // a committed second man (a gang capture's third man), else nullptr
+    /** 1 down (a tackle; tkSack: a sack), 2 whiff (missed, no contact), 3 broken (contact, he stays up), 4 hit as he
+     *  throws (the pass comes out knocked off its line, the passer goes down) */
+    int tkFate = 0;
+    int tkKind = -1;          // the capture's kind (tkcap::Kind: 0 tackle 1 sack 2 whiff 3 broken 5 gang)
+    int tkMove = 0;           // the carrier's move in it (Move as int: the one that beat him on a broken tackle)
+    bool tkArm = false, tkDive = false, tkBig = false, tkSack = false, tkFumble = false, tkStrip = false;
+    double tkT = -1;          // the contact's step
+    double tkCommitT = -1;    // when it was (last) committed
+    double tkFreezeT = -1;    // from here nothing changes it: Tune::tkFreezeHuman s before tkT with a human's man in it, else the commit itself
+    int tkCommits = 0, tkRev = 0;  // commits of this meeting; the ones that changed it (each explained in tkWhy)
+    std::string tkWhy;        // "user", "off his line: carrier|tackler", "qb threw", "ball gone", ...
+    V2 tkAt{0, 0};            // the contact: the carrier's place on the field (x, y, yd; no height) - his pelvis's ground point, the capture frame's origin
+    V2 tkCarAt{0, 0}, tkCarVel{0, 0};  // the carrier at tkT as predicted (the sim puts him there)
+    double tkCarFace = 0;
+    V2 tkByAt{0, 0}, tkByVel{0, 0};    // the tackler at tkT
+    double tkByFace = 0;
+    V2 tkAsAt{0, 0};          // the assist at his hit (tkT + the capture's aHit)
+    double tkH = 0;           // the contact frame's heading (the carrier's facing at tkT)
+    int tkClip = -1;          // tkcap::kCaps index; tkClipKey its key (the carrier's asset; a whiff's the tackler's)
+    const char* tkClipKey = "";
+    double tkClipStart = 0;   // asset s of the contact in the clips (each man's own start: kCaps[tkClip].c/t/a.start)
+    V2 tkRest{0, 0};          // the carrier's rest point (his pelvis when he lies still)
+    V2 tkSpot{0, 0};          // where the ball is spotted: the capture's first touchdown of ball / knee / elbow
+    double tkSpotT = -1;      // its sim time (the whistle); < 0 none (broken, whiff, fumble, hit as he throws)
+    double tkDownUntilCar = -1, tkDownUntilBy = -1, tkDownUntilAs = -1;  // each man up again (< 0: stays up)
+    bool tkDone = false;      // the contact has happened
+    double tkFitErr = 0;      // (diagnostics) the capture's spot against the momentum's (yd)
+    double tkResCar = 0, tkResBy = 0;  // (diagnostics) each man off his committed place at the contact (yd)
+    // (the commit's own: its draws' key, the carrier's held want, the predicted paths from tkBt0, a step apart)
+    uint64_t key = 0;
+    V2 hold{0, 0};
+    double bt0 = 0;
+    std::vector<V2> carP, byP, asP;
+    double target = 0, latY = 0;      // the momentum's forward fall (yd along his goal) and drift
+    bool asStarted = false;
+    int keepFate = 0, prevClip = -1;  // (a re-commit: the fate it keeps - 0 a new roll, a human's - and the capture it had)
+  };
+  std::vector<TackleCommit> tks;  // this play's meetings in order (an open one, not yet at its contact, last)
+  /** The captures the presentation has loaded (one entry per tkcap::kCaps entry, non-zero: loaded); empty (the default):
+   *  all of them. Every pick and re-pick of a meeting's capture is made among these - the nearest loaded one of the kind
+   *  wanted; a kind with none loaded at all is picked from the whole table (and counted). Process-wide, as the library
+   *  the game streams is: set it when the director reseeds the pack (per quarter), clear it for the headless tools. */
+  static std::vector<uint8_t> captureMask;
+  /** How many captures of a kind (tkcap::Kind) and sub (< 0: any) the mask lets the sim pick. */
+  static int capturesLoaded(int kind, int sub = -1);
+  /** s after the contact a man in capture ci as role (0 carrier 1 tackler 2 assist) is up again: his capture's lie and
+   *  get-up, and never before its path has run out (plus the pack's get-up when it leaves him down); < 0: he stays up. */
+  static double captureDownFor(int ci, int role);
 
  private:
   // ---- the expanded playbook's mechanics (Playbook.h RunScheme / PlayMotion / DefCall)
@@ -1554,6 +1632,7 @@ class PlaySim {
     bool route = false;
     V2 hold{0, 0};
     V2 in{1, 0};  // (the way the ball comes in at the play: he turns to it when he is not running)
+    bool turn = false;  // (a receiver who turns to a ball from well off his run: catchFace in PlaySim.cpp)
   };
   PlanMan plan1_, plan2_;
   V2 planWantAt(const PlanMan& pm, const Ent* e, const V2& pos, const V2& vel, double posT, size_t& idx, double pd) const;
@@ -1808,27 +1887,32 @@ class PlaySim {
   void collide();
   void updateBall(double dt);
   void intercept(Ent* e);
-  void checkTackles();
   bool clearPath(const Ent* d, const Ent* c) const;
-  bool tryTackle(Ent* d, Ent* c, int gang, bool arm, bool dive = false);
-  /** A tackle made with the pile still moving: the carrier drives on for his yards after contact with the tackler
-   *  wrapped on him (stepWrap, ~2.2 yd/s), until the yards are spent, help arrives or the sideline stops it; then he goes
-   *  down there (finishTackle). The old tackle jumped him up to four yards ahead in one step, a spot no body reached. */
-  struct Wrap {
-    Ent* c = nullptr;
-    Ent* d = nullptr;
-    double left = 0;     // yards still to drive
-    double natFall = 0;  // the forward fall at the end (body over the feet)
-    double latY = 0;     // sideways drift of the fall
-    bool dive = false, arm = false;
-    double vd = 0, md = 0;
-    V2 off{0, 0};        // the tackler's place on the carrier
-    double total = 0;    // the whole drive (yd)
-    bool rolled = false; // his one chance to tear out of it has been taken
-  };
-  std::optional<Wrap> wrap_;
-  void stepWrap(double dt);
-  void finishTackle(Ent* d, Ent* c, double fall, double latY, bool dive, bool arm, double vd, double md, bool isSack, Ent* help);
+  // ---- tackles committed at reach time (Sim/Tackle.cpp; PlaySim::tks)
+  /** Each step after the men have moved: the whistle of a tackle whose ball has touched down, the contacts due, a
+   *  re-commit of the open meeting (a human's man before the freeze; a man off his committed line), a new meeting. */
+  void tackleStep();
+  /** Commit (or re-commit, k.key set) the meeting of tackler d and carrier c: the contact about n0 steps ahead (arm / now:
+   *  the next step, where they are), the roll, the capture. False: no contact his legs can make inside the window. */
+  bool tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool dive, bool now);
+  void tkContact(TackleCommit& k);
+  void tkCancel(TackleCommit& k, const char* why);
+  /** The open meeting e is in (not yet at its contact), or nullptr. */
+  TackleCommit* tkOpen(const Ent* e);
+  const TackleCommit* tkOpen(const Ent* e) const;
+  /** Put e in capture ci as role (0 carrier 1 tackler 2 assist) from contact time T0 in the frame (O, H). */
+  void startCapture(Ent* e, int ci, int role, double T0, const V2& O, double H);
+  /** move()'s part for a man in a capture or down: true when it moved him (nothing else may). */
+  bool stepCapture(Ent* e, double dt);
+  std::vector<PlanMan> tkPlans_;      // the committed tacklers' and assists' runs to their places
+  const PlanMan* tkPlanOf(const Ent* e) const;
+  /** A committed tackler (or second man) inside kLateBlock s of his contact: no blocker picks him up now. */
+  bool tkLateLock(const Ent* e) const;
+  double tkSpotDue_ = -1;             // a tackle's whistle: when the ball touches down, and where
+  V2 tkSpotAt_{0, 0};
+  bool tkSpotSack_ = false, tkSpotOn_ = false;
+  double tkLastUserT_ = -9;
+  uint64_t tkPlayKey_ = 0;            // (the play's tackle key: one draw from its stream, at its first meeting)
   void fumble(Ent* c, Ent* by, const char* how = "hit");
   void checkBounds();
 };

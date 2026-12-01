@@ -1888,8 +1888,9 @@ bool AMatchDirector::StartShot(const FTagBcBeat& B)
 	if (!BcIsOpen(B.Type) && !PlaceShot(false))
 	{
 		// never a broken frame: no posed subject, no clear lens - the wide reset instead (but not a third wide running:
-		// a lead shot with no lens after two wides is not shown at all)
-		if (const int32 N = St.Seq.Num(); B.bLead && N >= 2 && St.Seq[N - 1] == ETagShot::Wide && St.Seq[N - 2] == ETagShot::Wide)
+		// a shot with no lens after two wides is not shown at all - the lead's rule, now any beat's: with the tackled men on
+		// the turf through their get-ups a second beat's subject was in the pile, and its wide made three, gate shots 30 Nov)
+		if (const int32 N = St.Seq.Num(); N >= 2 && St.Seq[N - 1] == ETagShot::Wide && St.Seq[N - 2] == ETagShot::Wide)
 		{
 			UE_LOG(LogTemp, Display, TEXT("TAG shot dropped: %s %s (no lens, and the last two shots were wides)"), BcShotName(B.Type), *BcWho(B.Subject.Get()));
 			St.Shot = FTagBcShot();
@@ -3595,7 +3596,17 @@ void AMatchDirector::BroadcastAtSnap()
 	if (N[0] != 11 || N[1] != 11)
 	{
 		++St.SnapBad;
-		UE_LOG(LogTemp, Warning, TEXT("TAG snap: %d visitors and %d home men on the field (11 a side)"), N[0], N[1]);
+		// (and who of the sim's 22 is not shown on the field: hidden, off it, no body)
+		FString Who;
+		for (const tag::Ent* E : Sim->ents)
+		{
+			if (!E || !E->p) continue;
+			const AAthlete* A = Athletes.FindRef(E->p->id).Get();
+			if (A && !A->IsHidden() && OnField(A->GetActorLocation())) continue;
+			Who += FString::Printf(TEXT(" #%d %s"), E->p->number, !A ? TEXT("no body") : A->IsHidden() ? TEXT("hidden") : *FString::Printf(TEXT("off the field at %.0f, %.0f%s"),
+				A->GetActorLocation().X, A->GetActorLocation().Y, A->IsPinned() ? TEXT(" (pinned)") : TEXT("")));
+		}
+		UE_LOG(LogTemp, Warning, TEXT("TAG snap: %d visitors and %d home men on the field (11 a side);%s"), N[0], N[1], *Who);
 	}
 	if (bWalking)
 	{

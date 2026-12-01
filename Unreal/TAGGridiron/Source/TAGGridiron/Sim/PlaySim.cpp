@@ -467,6 +467,12 @@ bool setTune(const std::string& name, double v) {
   if (name == "fcKd") return t.fcKd = v, true;
   if (name == "fateBias") return t.fateBias = v, true;
   if (name == "defPlay") return t.defPlay = v, true;
+  if (name == "tackleCommitT") return t.tackleCommitT = v, true;
+  if (name == "tkCommitHuman") return t.tkCommitHuman = v, true;
+  if (name == "hitchLen") return t.hitchLen = v, true;
+  if (name == "tkFreezeHuman") return t.tkFreezeHuman = v, true;
+  if (name == "tkSpotTol") return t.tkSpotTol = v, true;
+  if (name == "tkAngTol") return t.tkAngTol = v, true;
   if (name == "freezeT") return t.freezeT = v, true;
   if (name == "userPlayBall") return t.userPlayBall = v, true;
   return false;
@@ -811,6 +817,25 @@ namespace {
 // the turf, z its height): above his waist within an arm and a lean of his shoulders (0.95 yd: arm and hand ~0.42 of
 // his height, plus a lean / a step's reach), a ball over his head as high as he can jump for it (a foot); below his
 // waist he bends to it, a long arm's length out from his feet. Past that a ball goes by him - or is caught laid out.
+// a committed catch's hand point, flat from his spot (yd: PlaySim::commitMan)
+// (2026-11-30, the catch renderer's contact-frame hands, medians out from the root: chest 57 cm, helmet-high 49, above the head
+// 30, waist 44, knees 45 - so a ball over his head 0.35 yd out and a low one 0.5, not 0.65)
+constexpr double kHandChest = 0.6, kHandHigh = 0.5, kHandOverhead = 0.35, kHandLow = 0.5, kHandShoulderF = 0.5, kHandShoulderL = 0.25, kHandToeTap = 0.6;
+// (a defender's play on it - a pick, a breakup in the air - keeps the old reach: the interception captures are their own,
+// and his reach is what the interception rate was fitted with)
+constexpr double kDefHandChest = 0.35, kDefHandHigh = 0.15, kDefHandLow = 0.45;
+constexpr double kTurnFace = 60 * kPi / 180;  // a ball this far off his run turns a receiver not running flat out to it
+constexpr double kTurnSpeed = 6.0;            // yd/s: past it he runs on under it (the deep ball)
+constexpr double kTurnT = 0.35;               // s he takes to turn to it before the catch
+/** The way a man faces at the ball (Ball::fcManFace): slow, to the ball; on the run, his run - unless turn is set, he is
+ *  under kTurnSpeed and the ball comes from more than kTurnFace off it (a check-down, a back settling): then to the ball.
+ *  in: the way the ball comes from (unit). */
+double catchFace(const V2& vel, const V2& in, bool turn) {
+  const double sp = len(vel);
+  if (sp <= 3.0) return angleOf(in);
+  if (turn && sp < kTurnSpeed && dot(scale(vel, 1.0 / sp), in) < std::cos(kTurnFace)) return angleOf(in);
+  return angleOf(vel);
+}
 bool handsAt(double hm, double flat, double z) {
   const double sh = 0.82 * hm;
   if (z < 0.12 || z > hm + 0.75) return false;
@@ -3039,7 +3064,6 @@ void PlaySim::step(double dt) {
       runCrossDy_ = carrier->pos.y - by;
     }
   }
-  if (wrap_ && phase == SimPhase::Live) stepWrap(dt);
   updateBall(dt);
   if (!cfg.kick && qb && passPlay()) {
     if (!passThrown && ball.holder == qb) {
@@ -3056,7 +3080,7 @@ void PlaySim::step(double dt) {
         if (d->free() && dist(d->pos, qb->pos) < 1.0 && t - throwStart > 0.25) foulRough.add(0.5 * dt, d->p);
     }
   }
-  if (phase == SimPhase::Live) checkTackles();
+  if (phase == SimPhase::Live) tackleStep();
   if (phase == SimPhase::Live) checkBounds();
   settleFate();  // (the pass forecast against this step's plays on the ball)
   if (onStep) onStep(*this);
@@ -3657,12 +3681,37 @@ void PlaySim::setCarrier(Ent* e) {
 // ------------------------------------------------------------------ AI
 void PlaySim::think(Ent* e, double dt) {
   e->stickDrove = false;  // (applyUser says so when his stick drives this step: steerVel's player steering)
-  if (wrap_ && (e == wrap_->c || e == wrap_->d)) {
+  if (e->state == EntState::Down || e->capIdx >= 0) {
     e->want = V2{0, 0};
     return;
   }
-  if (e->state == EntState::Down) {
-    e->want = V2{0, 0};
+  // a tackle committed at reach time (Sim/Tackle.cpp): the carrier holds his line to the contact, the tackler runs his
+  // plan to his place on him - a human's man on his stick until the freeze (moving him re-commits it), the plan after it
+  // (a human's man with nothing on the stick or the buttons keeps to the commitment too: only his input moves him off it)
+  auto humanInput = [&]() {
+    const UserInput& in = inputOf(e);
+    return len(in.move) >= 0.05 || in.stickMove != Move::None || in.juke || in.dive;
+  };
+  if (const TackleCommit* k = tkOpen(e); k && !(e->userControlled && t < k->tkFreezeT - 1e-9 && humanInput())) {
+    if (e == k->tkCar) {
+      // (the quarterback in his pocket goes on with his own committed actions - a new one moves him off his line and the
+      // meeting is committed again from there)
+      // (nor the quarterback on his way to the mesh: his feet are the exchange's until the ball is handed on)
+      if (!qbTracked(e) && !(e == qb && (e->state == EntState::QB || (meshOn() && !handedOff)))) {
+        e->want = k->hold;
+        return;
+      }
+    } else if (const PlanMan* tp = tkPlanOf(e)) {
+      size_t idx = e->routeIdx;
+      e->want = planWantAt(*tp, e, e->pos, e->vel, t - SIM_DT, idx, 0.0);
+      return;
+    }
+  }
+  // the ball carrier going down: the rest pull up short of the pile (nobody piles in, nobody is shoved into it)
+  if (ball.holder && ball.holder->capIdx >= 0 && ball.holder->capRole == 0 && ball.holder->state == EntState::Down && e != ball.holder) {
+    const V2 to = sub(ball.holder->pos, e->pos);
+    const double dl = len(to);
+    e->want = dl > 2.2 ? scale(norm(to), (std::min)(e->vmax * 0.5, (dl - 2.0) * 2.0)) : V2{0, 0};
     return;
   }
   if (e->looseDiveT >= 0) {
@@ -3815,8 +3864,9 @@ bool PlaySim::applyUser(Ent* e) {
 }
 
 bool PlaySim::startMove(Ent* e, Move m, double side) {
-  if (!e || m == Move::None || e->state == EntState::Down || e->engaged || e->stun > 0 || (wrap_ && (e == wrap_->c || e == wrap_->d)))
-    return false;
+  if (!e || m == Move::None || e->state == EntState::Down || e->engaged || e->stun > 0 || e->capIdx >= 0) return false;
+  // in a committed tackle past its freeze the move changes nothing (cosmetic: the renderer may show the press)
+  if (const TackleCommit* k = tkOpen(e); k && t >= k->tkFreezeT - 1e-9) return false;
   const bool carrierMove = m != Move::Hit && m != Move::Cut;
   Ent* c = ball.holder;
   if (carrierMove) {
@@ -4483,7 +4533,9 @@ struct MoveSpec {
   QbAct k;
   double dLo, dHi, tLo, tHi;
 };
-constexpr MoveSpec kMoves[] = {{QbAct::Hitch, 0.7, 1.0, 0.8, 1.2},  {QbAct::Climb, 1.2, 1.8, 1.0, 1.6},
+// (the hitch 1.3-1.6 m: every side-on step-up capture travels that far - 0.7-1.0 m before 2026-11-30 played them at 0.6
+// of their stride)
+constexpr MoveSpec kMoves[] = {{QbAct::Hitch, 0.7, 1.6, 0.8, 1.2},  {QbAct::Climb, 1.2, 1.8, 1.0, 1.6},
                                {QbAct::SlideL, 0.6, 2.5, 0.6, 1.8}, {QbAct::SlideR, 0.6, 2.5, 0.6, 1.8},
                                {QbAct::Drift, 1.4, 2.8, 0.9, 2.1},  {QbAct::Escape, 1.0, 4.0, 0.8, 2.0}};
 const DropSpec* dropSpec(QbDrop k) {
@@ -4511,6 +4563,8 @@ constexpr double kRebase = 0.4;            // yd off his action's path (bumped) 
 constexpr double kArmFwd = 0.12;          // s of the wind-up the arm is coming through (cock to release: 0.03-0.2, median 0.125)
 constexpr double kHitThrowErr = 2.5;       // x a throw's placement error when he is hit as he throws
 constexpr double kUserLabelHold = 0.12;    // s a human's stick holds a new way before its label changes
+constexpr double kGunSide = 75 * kPi / 180;  // a drop from the gun: side-on to the field (the captures start 60-90 deg)
+constexpr double kGunOpen = 0.35;          // ... opened square over the last this share of it
 }  // namespace
 
 double PlaySim::windup(const Ent* q, ThrowKind k, bool human) const {
@@ -4578,7 +4632,10 @@ void PlaySim::startDrop(Ent* q, double dropX) {
   }
   T = onSteps(T);
   qbDropPlantT = t + T;
-  startQbAct(q, QbAct::Drop, to, T);
+  // (from the gun he takes it side-on - the front shoulder downfield, a right-hander's chest to his right, -y - as every
+  // shotgun drop capture starts; under centre he turns his back as he reverses out, which his facing has never described)
+  const bool gun = k == QbDrop::SG1 || k == QbDrop::SG3 || k == QbDrop::SG5;
+  startQbAct(q, QbAct::Drop, to, T, V2{0, 0}, gun ? -kGunSide : 0.0);
 }
 
 void PlaySim::qbRebase(Ent* q) {
@@ -4666,9 +4723,16 @@ void PlaySim::pocketStep(Ent* q, double dropX, bool readNear) {
     }
     // the hitch up into the throw: as the man he reads comes open (he throws off it: a throw may start once the step is
     // under way, Tune::hitchPlantU), or set a long while with nothing there
-    if (hitchN_ < tune().hitchMax && q->pos.x < los - 3.5 && (readNear ? setFor > 0.2 : setFor > tune().hitchWait)) {
+    // (room for its 1.4 m: he ends it 2.5 yd or more behind the line, off his linemen's backs)
+    if (hitchN_ < tune().hitchMax && q->pos.x < los - 4.0 && (readNear ? setFor > 0.2 : setFor > tune().hitchWait)) {
       const double side = qbLook ? clamp((qbLook->pos.y - q->pos.y) * 0.05, -0.3, 0.3) : 0.0;
-      if (go(QbAct::Hitch, V2{1, side}, 0.85)) {
+      // (only into a clean pocket: no rusher, blocked or not, within 1.8 yd of where the step ends - the captures' 1.4 m
+      // step into a man taking on his blocker in front of him was a sack walked into: +0.8 points of sack rate)
+      const V2 end = add(q->pos, scale(norm(V2{1, side}), tune().hitchLen * kM));
+      bool clean = true;
+      for (const Ent* d : def)
+        if ((d->state == EntState::Rush || d->isDL) && d->state != EntState::Down && dist(d->pos, end) < 1.8) clean = false;
+      if (clean && go(QbAct::Hitch, V2{1, side}, tune().hitchLen)) {
         hitchN_++;
         return;
       }
@@ -6331,7 +6395,7 @@ void PlaySim::impulse(Ent* e, const V2& dv, double dur) {
 }
 
 void PlaySim::move(Ent* e, double dt) {
-  if (wrap_ && (e == wrap_->c || e == wrap_->d)) return;  // the pile moves them (stepWrap)
+  if (stepCapture(e, dt)) return;  // a man in a tackle's capture, or down: its root path, or where it left him
   if (e->engaged) return;  // engaged pairs are moved by updateEngagements
   if (e->looseDiveT >= 0) {
     // in the air after a loose ball: he flies along the dive to the spot he left his feet for (no steering in the air)
@@ -6344,8 +6408,9 @@ void PlaySim::move(Ent* e, double dt) {
     return;
   }
   if (e->state == EntState::Down || (e->pancaked && e->stun > 0)) {
-    e->vel = scale(e->vel, 0.85);
-    e->pos = add(e->pos, scale(e->vel, dt));
+    // on the turf he stays where he went down: no glide (a man on the ground slid on at 85 % a step - the "fell on the
+    // ground and glided across the screen" of the playtests)
+    e->vel = V2{0, 0};
     return;
   }
   if (e->pancaked) {  // back on his feet
@@ -6386,7 +6451,13 @@ void PlaySim::move(Ent* e, double dt) {
   // ball left him flying over his own shoulder. Running for it, he faces where he runs.)
   if (e == qb && ball.holder == e && e->state == EntState::QB) {
     if (pendingThrow && pendingThrow->tgt) qbThrowFace = angleOf(sub(pendingThrow->tgt->pos, e->pos)), e->face = qbThrowFace;
-    else if (!dropDone || ns < 3.3 || e->vel.x < -0.5 * ns) e->face = 0;  // (at a run, not backing up: he turns and goes)
+    // a drop from the gun is taken side-on, as the captures take it (QbAction::face from the snap), and opened square to the
+    // field over its last kGunOpen of the way: he was square from the snap and the capture opened him 60-90 deg in 0.3 s
+    else if (qbAct.kind == QbAct::Drop && qbAct.face != 0 && qbAct.dur > 0 && t <= qbAct.end() + 1e-9) {
+      const double u = clamp((t - qbAct.t0) / qbAct.dur, 0.0, 1.0);
+      const double o = clamp((u - (1 - kGunOpen)) / kGunOpen, 0.0, 1.0);
+      e->face = qbAct.face * (1 - o * o * (3 - 2 * o));
+    } else if (!dropDone || ns < 3.3 || e->vel.x < -0.5 * ns) e->face = 0;  // (at a run, not backing up: he turns and goes)
   } else if (e == qb && e->anim == Anim::Throw && e->animT < 0.6 && passThrown) e->face = qbThrowFace;  // the follow-through
   else if (e->side == Side::Off && e->state == EntState::PassBlock) e->face = 0;
   else if (e->strafing && ball.mode != BallMode::Air) e->face = angleOf(sub(ball.holder ? ball.holder->pos : V2{ball.pos.x, ball.pos.y}, e->pos));  // (L2: eyes on the ball)
@@ -6413,9 +6484,19 @@ void PlaySim::move(Ent* e, double dt) {
     const Ent* rb = offRole("RB");
     if (rb && dist(rb->pos, e->pos) > 0.3) e->face = angleOf(sub(rb->pos, e->pos));
   }
-  // the committed man in the last of his run: on the run he faces where he goes, slower he turns to the ball coming in
-  // (Ball::fcManFace is this at the play)
-  if (const PlanMan* pm = planOf(e); pm && pm->T - t < 0.6) e->face = ns > 3.0 ? angleOf(e->vel) : angleOf(pm->in);
+  // the committed man in the last of his run: on the run he faces where he goes, slower he turns to the ball coming in, and
+  // a receiver turning to a ball from well off his run (catchFace) comes round to it over the last kTurnT s - square to it
+  // at the play (Ball::fcManFace is this at the play)
+  if (const PlanMan* pm = planOf(e); pm && pm->T - t < 0.6) {
+    const double to = catchFace(e->vel, pm->in, pm->turn);
+    if (ns > 3.0) {
+      const double run = angleOf(e->vel);
+      const double f = clamp(1 - (pm->T - t) / kTurnT, 0.0, 1.0);
+      e->face = run + std::remainder(to - run, 2 * kPi) * f;
+    } else {
+      e->face = to;
+    }
+  }
   if (e->anim == Anim::Kneel && kneelT >= 0) {
     // (down on a knee with the kick: he stays there)
   } else if ((e->anim != Anim::Throw && e->anim != Anim::Juke && e->anim != Anim::Tackle) || e->animT > 0.5)
@@ -6433,6 +6514,11 @@ void PlaySim::engage(Ent* blocker, Ent* d) {
   if (blocker->engaged || (d->engaged && d->engaged != blocker && d->engagedBy.size() >= 2)) return;
   if (contains(blocker->beatBy, d)) return;
   if (blocker->stun > 0 || d->stun > 0) return;
+  // (nobody blocks a man in a tackle's capture, or one who is down: nobody moves him)
+  if (blocker->capIdx >= 0 || d->capIdx >= 0 || blocker->state == EntState::Down || d->state == EntState::Down) return;
+  // (a committed tackler inside the last kLateBlock s of his run to the carrier: a block that late does not stop him - it
+  // called the meeting off a few frames before the contact, the tackler pinned on screen and then dropped)
+  if (tkLateLock(d) || tkLateLock(blocker)) return;
   // a stunt man crossing his own blocker's face (the penetrator) or looping off him (the looper) is not his to block:
   // the twist is beaten only by the protection passing the two off (Tune::stunts)
   if (d->stunt && !d->stuntDone && blocker->snapTarget == d && blocker->state == EntState::PassBlock && t < 1.6) return;
@@ -6756,13 +6842,23 @@ void PlaySim::updateEngagements(double dt) {
 
 void PlaySim::collide() {
   const std::vector<Ent*>& es = ents;
+  // (a man in a tackle's capture - on its path, or lying where it left him - is in the way and nobody moves him: the man
+  // on his feet gives way all of it; two in captures are a pile, as the captures have them. Any other man on the ground
+  // is not in the way, as before. The two of a committed tackle do not collide before their contact either: the
+  // capture's relation has them that close)
+  auto flat = [](const Ent* x) { return x->capIdx < 0 && (x->state == EntState::Down || (x->pancaked && x->stun > 0)); };
   for (size_t i = 0; i < es.size(); i++) {
     Ent* a = es[i];
-    if (a->state == EntState::Down || (a->pancaked && a->stun > 0)) continue;  // on the ground: no longer in the way
+    if (flat(a)) continue;
+    const bool ga = a->capIdx >= 0;
+    const TackleCommit* ka = tkOpen(a);
     for (size_t j = i + 1; j < es.size(); j++) {
       Ent* b = es[j];
-      if (b->state == EntState::Down || (b->pancaked && b->stun > 0)) continue;
+      if (flat(b)) continue;
+      const bool gb = b->capIdx >= 0;
+      if (ga && gb) continue;
       if (a->engaged == b || b->engaged == a) continue;
+      if (ka && ka == tkOpen(b)) continue;
       // a rusher who has just beaten his man goes past him (the rip, the swim): the two do not collide while the beaten
       // blocker is still reeling. (The win used to move the rusher half a yard past his man in one tick instead.)
       if ((a->slipT > 0 && contains(a->beatBy, b)) || (b->slipT > 0 && contains(b->beatBy, a))) continue;  // (pass rush wins: a run block shed leaves the man in the hole)
@@ -6776,8 +6872,9 @@ void PlaySim::collide() {
       const double pen = rr - d;
       double wa = b->mass / (a->mass + b->mass);
       // (the man a pass's play is committed to holds his line to it: the other body gives way)
-      const bool pa = planOf(a) != nullptr, pb = planOf(b) != nullptr;
+      const bool pa = planOf(a) != nullptr || ka != nullptr, pb = planOf(b) != nullptr || tkOpen(b) != nullptr;
       if (pa != pb) wa = pa ? 0.0 : 1.0;
+      if (ga || gb) wa = ga ? 0.0 : 1.0;
       const double wb = 1 - wa;
       a->pos = sub(a->pos, scale(n, pen * wa));
       b->pos = add(b->pos, scale(n, pen * wb));
@@ -7046,6 +7143,8 @@ struct PlanStats {
   std::vector<double> miss, handGap;
   std::map<std::string, long> failKind;
   std::vector<double> failT, failD;
+  std::map<std::string, std::vector<double>> reach;  // (a receiver's hand point, flat from him, by class)
+  long recv = 0, behind = 0, behindSlow = 0, behindFar = 0, turned = 0;              // (... the ball behind his shoulders' line; men turned to it off their run)
   const bool on = std::getenv("TAG_PLAN_STATS") != nullptr;
   static double pct(std::vector<double>& v, double q) {
     if (v.empty()) return 0;
@@ -7065,6 +7164,9 @@ struct PlanStats {
     std::printf("  no man got there, by kind:");
     for (auto& kv : failKind) std::printf(" %s %ld", kv.first.c_str(), kv.second);
     std::printf("\n  their time to the model's contact p50 %.2f p90 %.2f s; his distance to it p50 %.2f p90 %.2f yd\n", pct(failT, 0.5), pct(failT, 0.9), pct(failD, 0.5), pct(failD, 0.9));
+    std::printf("  a receiver's hand point flat from him (yd, p50 / p90):");
+    for (auto& kv : reach) std::printf(" %s %.2f / %.2f", kv.first.c_str(), pct(kv.second, 0.5), pct(kv.second, 0.9));
+    std::printf("; the ball behind his shoulders' line %ld of %ld (%.1f%%; %ld of them under %.0f yd/s, %ld over 0.3 yd behind); turned to it off his run %ld\n", behind, recv, 100.0 * behind / (std::max)(1L, recv), behindSlow, kTurnSpeed, behindFar, turned);
   }
 } gPlan;
 }  // namespace
@@ -7889,9 +7991,12 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     const double runSp = len(run);
     const V2 toBall = sub(bf, e->pos);
     const V2 runDir = runSp > 0.5 ? scale(run, 1.0 / runSp) : len(toBall) > 0.05 ? norm(toBall) : scale(r.in, -1.0);
-    // where his hands meet it, flat from his spot on the turf: toward the ball coming in (chest 0.35 yd out, a high ball
-    // nearly overhead, a low one a long arm out); over the shoulder out in front of his run and to the ball's side; a toe
-    // tap reaching over the sideline from a spot inside it; a layout a body's length along his run; a swat an arm out
+    // where his hands meet it, flat from his spot on the turf (his pelvis's ground point): toward the ball coming in, as
+    // far out as the catch captures hold it (the hands' furthest reach before the ball is secured, 373 Catching captures,
+    // pelvis to the wrists' midpoint flat, p50: chest 0.46 m, high 0.38 m, low 0.50 m - and the ball a hand beyond the
+    // wrists: chest 0.6 yd out, high 0.5 (over his head 0.35), low 0.5; they were 0.35 / 0.15 / 0.45 and the bodies were steered
+    // a median 62 cm to them, 2026-11-30); over the shoulder out in front of his run and to the ball's side; a toe tap
+    // reaching over the sideline from a spot inside it; a layout a body's length along his run; a swat an arm out
     V2 hf;
     if (kind == 3) {
       r.cls = CatchClass::Swat;
@@ -7901,20 +8006,20 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
       hf = scale(runDir, 1.1);
     } else if (B.z > sh + 0.45) {
       r.cls = CatchClass::High;
-      hf = scale(r.in, 0.15);
+      hf = scale(r.in, defMan ? kDefHandHigh : B.z > hm + 0.1 ? kHandOverhead : kHandHigh);
     } else if (B.z < 0.5 * hm) {
       r.cls = CatchClass::Low;
-      hf = scale(r.in, 0.45);
+      hf = scale(r.in, defMan ? kDefHandLow : kHandLow);
     } else if (!defMan && B.x - los > 12 && runSp > 3.0 && dot(norm(vf), runDir) > 0.5) {
       r.cls = CatchClass::Shoulder;
       const V2 lft{-runDir.y, runDir.x};
-      hf = add(scale(runDir, 0.25), scale(lft, dot(toBall, lft) >= 0 ? 0.2 : -0.2));
+      hf = add(scale(runDir, kHandShoulderF), scale(lft, dot(toBall, lft) >= 0 ? kHandShoulderL : -kHandShoulderL));
     } else if (!defMan && (B.y < 1.0 || B.y > FIELD_W - 1.0)) {
       r.cls = CatchClass::ToeTap;
-      hf = V2{0, B.y < 1.0 ? -0.45 : 0.45};
+      hf = V2{0, B.y < 1.0 ? -kHandToeTap : kHandToeTap};
     } else {
       r.cls = CatchClass::Chest;
-      hf = scale(r.in, 0.35);
+      hf = scale(r.in, defMan ? kDefHandChest : kHandChest);
     }
     r.spot = sub(bf, hf);
     if (!defMan) {
@@ -8006,7 +8111,9 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     const double fc = len(r.vel) > 3.0 ? angleOf(r.vel) : angleOf(r.in);
     const double near = k * 0.01;  // (nearer the model's contact, a shade better)
     const bool arms = r.cls == CatchClass::Swat ? hl <= hm * 0.5 + 0.65 && B.z < hm + 0.9 : r.cls != CatchClass::Dive && handsAt(hm, hl, B.z) && (hl >= 0.2 || B.z > sh + 0.3 || B.z < 0.5 * hm);
-    if (arms && std::fabs(hl - 0.4) + near < reachScore) reachScore = std::fabs(hl - 0.4) + near, reachT = r, reachJ = static_cast<size_t>(j);
+    // (the reach most like the captures' own: the ball kHandChest out)
+    const double canon = defMan ? kDefHandChest + 0.05 : kHandChest;
+    if (arms && std::fabs(hl - canon) + near < reachScore) reachScore = std::fabs(hl - canon) + near, reachT = r, reachJ = static_cast<size_t>(j);
     const bool layout = (defMan ? kind >= 3 && !soon : kind <= 2) && B.z <= 1.25 && B.z >= 0.1 && hl >= 0.3 && hl <= 1.9 && B.x < 99.0 && dot(scale(hfa, 1.0 / hl), fromAngle(fc)) > 0.5;
     if (layout && hl + near < diveScore) diveScore = hl + near, diveT = r, diveJ = static_cast<size_t>(j);
   }
@@ -8028,11 +8135,14 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     attempt(bestJ);  // (pm is the chosen one's plan)
     best.cls = keep;
   }  i = bestJ;
+  // (a receiver who is not running away from it - a check-down, a back settling - turns to a ball coming from more than
+  // 60 deg off his run: not on an over-the-shoulder ball, a layout or a toe tap; a defender as before)
+  pm.turn = !defMan && kind <= 2 && best.cls != CatchClass::Shoulder && best.cls != CatchClass::Dive && best.cls != CatchClass::ToeTap;
   const V3& B = P[bestJ];
   cls = best.cls;
   manAt = best.at;
   manVel = best.vel;
-  face = len(best.vel) > 3.0 ? angleOf(best.vel) : angleOf(best.in);
+  face = catchFace(best.vel, best.in, pm.turn);
   const V2 hfa{B.x - best.at.x, B.y - best.at.y};
   const V2 fd = fromAngle(face);
   hand = V3{dot(hfa, fd), fd.x * hfa.y - fd.y * hfa.x, B.z};
@@ -8181,6 +8291,14 @@ void PlaySim::playFirst() {
       const V2 fd = fromAngle(b.fcManFace);
       const V2 hw{e->pos.x + fd.x * b.fcHand.x - fd.y * b.fcHand.y, e->pos.y + fd.y * b.fcHand.x + fd.x * b.fcHand.y};
       gPlan.handGap.push_back(jsHypot(b.pos.x - hw.x, b.pos.y - hw.y, b.pos.z - b.fcHand.z));
+      if (e->side == Side::Off && (b.fcFate == 1 || b.fcFate == 2)) {
+        gPlan.recv++;
+        gPlan.reach[catchClassName(b.fcClass)].push_back(jsHypot(b.fcHand.x, b.fcHand.y));
+        gPlan.behind += b.fcHand.x < -0.05;
+        gPlan.behindSlow += b.fcHand.x < -0.05 && len(b.fcManVel) < kTurnSpeed;
+        gPlan.behindFar += b.fcHand.x < -0.3;
+        gPlan.turned += len(b.fcManVel) > 3.0 && std::fabs(std::remainder(b.fcManFace - angleOf(b.fcManVel), 2 * kPi)) > 0.5;
+      }
     }
   }
   const V2 bp{b.pos.x, b.pos.y};
@@ -8359,56 +8477,6 @@ void PlaySim::intercept(Ent* e) {
 }
 
 // ------------------------------------------------------------------ tackling
-void PlaySim::checkTackles() {
-  if (wrap_) return;  // a pile on the move: it ends itself (stepWrap)
-  Ent* c = ball.holder;
-  if (!c || ball.mode != BallMode::Held) return;
-  // QB in pocket is a sack target; others are carriers
-  const std::vector<Ent*>& foes = defendersOf(c);
-  int gang = 0;
-  for (Ent* d : foes) {
-    if (d->state == EntState::Down || d->stun > 0) continue;
-    const double dd = dist(d->pos, c->pos);
-    const bool qbPocket = c == qb && !passThrown && !scramble && cfg.offPlay->type != PlayType::Run;
-    const double range = c->radius + d->radius + (d->userControlled && inputOf(d).dive ? 1.0 : qbPocket ? 0.3 : tune().tackleReach) +
-                         (d->moveOn(Move::Hit) ? 0.6 : d->moveOn(Move::Cut) ? 0.4 : 0);
-    if (d->engaged) {
-      // engaged defenders can still reach out for a nearby carrier
-      // a hazard per second (a blocked man gets an arm free now and then), not a per-tick roll
-      // against a runner the shed-and-tackle stays a per-tick roll (calibrated for run defence)
-      const double armP = (qbPocket ? (0.5 + d->r().blockShed * 0.01) * SIM_DT * d->fx.sackArm : (0.06 + d->r().blockShed * 0.0012) * tune().engArmK) *
-                          (d->engagedBy.size() >= 2 ? tune().dblArm : 1.0);  // (a double team takes up both his arms)
-      // (his free side only: the runner going by on his blocker's side is behind the block - Tune::armSide)
-      bool freeSide = true;
-      if (tune().armSide > 0 && !qbPocket && dd > 1e-6) {
-        const V2 toB = norm(sub(d->engaged->pos, d->pos));
-        freeSide = dot(scale(sub(c->pos, d->pos), 1 / dd), toB) < tune().armShut;
-      }
-      if (dd < range + 0.1 && d->tackleCd <= 0 && freeSide && rng.chance(armP)) {
-        if (tryTackle(d, c, gang, true)) return;
-      }
-      continue;
-    }
-    if (d->tackleCd > 0) continue;
-    if (dd > range) {
-      // diving / shoestring tackle from just out of reach when the carrier isn't pulling away
-      if (dd < range + 1.1) {
-        const V2 away = norm(sub(c->pos, d->pos));
-        const double sep = dot(sub(c->vel, d->vel), away);
-        // only a last resort: carrier is pulling away / as fast as me, or I'm trailing
-        const bool behind = dot(norm(sub(d->pos, c->pos)), c->speed() > 0.5 ? norm(c->vel) : V2{goalDir(c), 0}) < -0.2;
-        const bool cantClose = sep > -0.4 && (behind || c->vmax >= d->vmax * 0.98);
-        if (cantClose && sep < 1.5 && rng.chance(0.05) && clearPath(d, c)) {
-          if (tryTackle(d, c, gang + 1, false, true)) return;
-        }
-      }
-      continue;
-    }
-    gang++;
-    if (tryTackle(d, c, gang, false)) return;
-  }
-}
-
 /** No other body between tackler and carrier (can't dive through a lineman). */
 bool PlaySim::clearPath(const Ent* d, const Ent* c) const {
   const V2 ab = sub(c->pos, d->pos);
@@ -8420,278 +8488,6 @@ bool PlaySim::clearPath(const Ent* d, const Ent* c) const {
     if (dist(o->pos, add(d->pos, scale(ab, tt))) < o->radius + 0.15) return false;
   }
   return true;
-}
-
-bool PlaySim::tryTackle(Ent* d, Ent* c, int gang, bool arm, bool dive) {
-  if (runContactX_ < -98 && c == carrier && c->side == Side::Off && !passThrown && !cfg.kick && cfg.offPlay->type == PlayType::Run) runContactX_ = c->pos.x - los;
-  const double gd = goalDir(c);
-  const V2 rel = norm(sub(d->pos, c->pos));
-  const V2 cdir = c->speed() > 0.5 ? norm(c->vel) : V2{gd, 0};
-  const double facing = dot(rel, cdir);  // +1 = defender in front
-  const double mc = c->mass;
-  const double md = d->mass;
-  const double vc = c->speed();
-  const double vd = d->speed();
-  const double carrierSkill = facing > 0.3 ? c->r().breakTackle * 0.6 + c->r().strength * 0.4 : c->r().elusiveness * 0.7 + c->r().agility * 0.3;
-  const bool dropback = cfg.offPlay->type != PlayType::Run;
-  const bool isSack = dropback && c == qb && c->pos.x < los && !passThrown && !scramble;
-  // calibrated to a ~12% missed-tackle rate per attempt (PFF league average)
-  double x = tune().tackleBase + (d->r().tackling - 70) / 13 - (carrierSkill - 70) / 15;
-  x += facing > 0.3 ? 0.35 : facing < -0.3 ? -0.55 : 0;
-  x += -std::log(mc / md) * 1.4;
-  x += -(vc / (std::max)(1.0, c->vmax)) * 0.35 + (vd / (std::max)(1.0, d->vmax)) * 0.2;
-  x += (gang - 1) * 0.9;
-  if (arm) x -= isSack ? 1.1 : tune().armPen;  // (a sack's arm is the pass rush's own, fitted with it)
-  if (dive) x -= 1.3;
-  if (isSack) x += 0.6;
-  if (c->moveOn(Move::Juke)) x -= 0.6 + (std::max)(0.0, c->r().elusiveness - 70) * 0.02;
-  if (c->userControlled && inputOf(c).juke) x -= 0.4;
-  // a strip attempt (R1): he punches at the ball, not wraps the man - the carrier goes down less often (about 70 % of
-  // the time against 88), the ball comes out far more often (finishTackle). Covered up, the carrier just goes down.
-  const bool strip = d->stripT > 0;
-  if (strip) x -= 0.9;
-  if (c->protecting) x += 0.15;
-  x += moveTackleAdj(d, c, facing, arm, dive);
-  // abilities: the tackler's (Sure Tackler, Enforcer, Finisher on a sack), the carrier's (Battering Ram / Juggernaut
-  // against a man in front, Ankle Taker / Phantom against one from the side, more off a live move, Escape Hatch)
-  x += d->fx.tackleAdj + (facing > 0.3 ? c->fx.powerAdj : c->fx.elusAdj);
-  if (c->move != Move::None && c->moveOn(c->move)) x += c->fx.moveAdj;
-  if (isSack) x += d->fx.sackFinish + c->fx.qbEscape;
-  if (abilOn_) x += tune().abilTackle;
-  const double p = sigmoid(x);
-  if (tackleLog) tackleLog->push_back(TackleLogEntry{p, facing, dive, arm, gang, c->pos.x - los, vc, c->move != Move::None && c->moveOn(c->move)});
-  d->tackleCd = 0.55;
-  d->anim = Anim::Tackle;
-  d->animT = 0;
-  if (rng.chance(p)) {
-    // hit as he throws: the arm already coming through (the captures' cock-to-release, the last kArmFwd s of the
-    // wind-up) - the ball comes out, knocked off its line, and the passer goes down under the hit: a pass, not a sack.
-    // Earlier in the wind-up the ball is still back: a sack, or the ball out of his hand (finishTackle's strip).
-    if (isSack && pendingThrow && ball.holder == c && ball.mode == BallMode::Held && t >= pendingThrow->at - kArmFwd - 1e-9) {
-      const PendingThrow pt = *pendingThrow;
-      pendingThrow.reset();
-      hitThrow_ = true;
-      if (pt.away) throwAway(c);
-      else if (pt.tgt) throwBall(c, pt.tgt, pt.lob, pt.style, pt.shovel ? 1 : 0);
-      hitThrow_ = false;
-      if (passThrown) {
-        lastThrow = pt;
-        lastThrow->at = t;
-      }
-      if (!pressured) notePressure(c, "hit");
-      pressured = true;
-      c->state = EntState::Down;
-      c->anim = Anim::Down;
-      c->animT = 0;
-      ev("hitthrow", d, c);
-      return true;
-    }
-    // tackle! forward progress from momentum
-    const V2 pc = scale(c->vel, mc);
-    const V2 pd = scale(d->vel, md);
-    const V2 vComb = scale(add(pc, pd), 1 / (mc + md));
-    double fall = vComb.x * gd * 0.38 + (c->r().strength - d->r().strength) * 0.006 + rng.normal(tune().fallMu, 0.35);
-    fall = clamp(fall, -1.5, 2.6);
-    if (isSack) fall = (std::min)(fall, 0.3);
-    // yards after contact: ball carriers drive the pile forward unless gang-tackled
-    double drive = 0;
-    if (!isSack && vComb.x * gd > -1) {
-      double help = 0;
-      for (Ent* o : defendersOf(c))
-        if (o != d && o->free() && dist(o->pos, c->pos) < 2.2) help++;
-      const double mu = tune().driveBase + (c->r().breakTackle * 0.5 + c->r().strength * 0.5 - d->r().tackling) * 0.025 + (mc - md) * 0.012 +
-                        c->speed() * 0.07 - help * 0.55 - (facing > 0.3 ? 0.25 : 0) - (d->moveOn(Move::Cut) ? 0.8 : 0) +
-                        (c->moveOn(Move::Truck) && facing > 0.2 ? 0.5 : 0) +  // cut at the knees / the shoulder still driving
-                        c->fx.driveAdd - d->fx.stopDrive;                     // (abilities: the pile's way)
-      drive = clamp(rng.normal(mu, 0.75), 0, 4);
-    }
-    // (a strip: the ball is the target, decided at the hit - no pile to drive)
-    if (strip) drive = 0;
-    // a big hit stops him where he stands: no pile to drive, he goes back the way the hit came
-    if (d->moveOn(Move::Hit) && facing > -0.3 && !isSack) {
-      drive = 0;
-      fall = (std::min)(fall, 0.2) - 0.4;
-      ev("bighit", d, c);
-    }
-    // QB sneak: the whole line surges, QB lunges over the pile
-    if (cfg.offPlay->run && cfg.offPlay->run->style == RunStyle::Sneak && c == qb)
-      fall += 0.9 + rng.range(0, 0.8) + (c->r().strength - 60) * 0.01;
-    if (drive > 0.4 && !cfg.kick) {
-      // the pile moves: the carrier drives on with the tackler wrapped on him (stepWrap) and goes down at its end
-      Wrap w;
-      w.c = c;
-      w.d = d;
-      w.left = drive;
-      w.total = drive;
-      w.natFall = fall;
-      w.latY = vComb.y * 0.25;
-      w.dive = dive;
-      w.arm = arm;
-      w.vd = vd;
-      w.md = md;
-      w.off = sub(d->pos, c->pos);
-      if (len(w.off) > 1.0) w.off = scale(norm(w.off), 1.0);
-      wrap_ = w;
-      ev("wrap", d, c);
-      return true;
-    }
-    finishTackle(d, c, fall + drive, vComb.y * 0.25, dive, arm, vd, md, isSack, nullptr);
-    return true;
-  }
-  // missed / broken tackle
-  brokenTackles++;
-  d->stripT = 0;  // (the punch missed with the man)
-  // the move that beat him (the presentation plays its clip instead of a stumble)
-  Move won = Move::None;
-  for (Move m : {Move::Truck, Move::StiffArm, Move::Spin, Move::Hurdle, Move::Juke})
-    if (c->moveOn(m)) {
-      won = m;
-      break;
-    }
-  ev(dive ? "divemiss" : "broken", c, d, moveName(won));
-  d->stun = (dive ? 1.0 : 0.6) + rng.range(0, 0.6);
-  if (dive) d->anim = Anim::Dive;
-  d->state = d->state == EntState::Rush ? EntState::Pursue : d->state;
-  double keep = dive ? 0.82 : 0.68;
-  if (won == Move::Truck && facing > 0.2) {
-    // run over: the tackler goes down on his back, the runner barely breaks stride
-    keep = 0.85;
-    d->pancaked = true;
-    d->stun = 1.8 + rng.range(0, 0.5);
-    d->anim = Anim::Down;
-    d->animT = 0;
-    d->vel = scale(cdir, 1.6);
-    ev("trucked", c, d);
-  } else if (won == Move::StiffArm) {
-    keep = 0.85;  // the hand in his chest: shoved off, the runner keeps his line
-    d->stun += 0.4;
-    impulse(d, scale(norm(sub(d->pos, c->pos)), 2.6), 0.25);
-  } else if (won == Move::Spin) {
-    keep = 0.82;  // spun out of it: he comes out of the turn still running
-  } else if (won == Move::Hurdle) {
-    keep = 0.85;
-  }
-  if (d->moveOn(Move::Hit) || d->moveOn(Move::Cut)) {
-    d->stun += 0.8;  // the whiffed lunge: on the turf
-    d->anim = Anim::Dive;
-  }
-  impulse(c, scale(c->vel, keep - 1), 0.3);
-  if (won == Move::None) c->animT = 0;  // (a move's own clip plays on)
-  return false;
-}
-
-bool PlaySim::wrapEnd(V2& outSpot, double& outSecs) const {
-  if (!wrap_ || !wrap_->c) return false;
-  const Wrap& w = *wrap_;
-  const double gd = goalDir(w.c);
-  outSpot = V2{w.c->pos.x + (w.left + w.natFall) * gd, w.c->pos.y + w.latY};
-  outSecs = w.left / (2.2 + (w.c->r().strength - 60) * 0.015);  // stepWrap's pile speed
-  return true;
-}
-
-void PlaySim::stepWrap(double dt) {
-  Wrap& w = *wrap_;
-  Ent* c = w.c;
-  Ent* d = w.d;
-  const double gd = goalDir(c);
-  // help arriving stops the pile (the next man in finishes it, an assist)
-  Ent* help = nullptr;
-  for (Ent* o : defendersOf(c))
-    if (o != d && o->free() && o->state != EntState::Down && dist(o->pos, c->pos) < c->radius + o->radius + 0.35) {
-      help = o;
-      break;
-    }
-  const double v = 2.2 + (c->r().strength - 60) * 0.015;  // a pile moves at a hard walk
-  const double step = (std::min)(w.left, v * dt);
-  const bool edge = c->pos.y < 0.15 || c->pos.y > FIELD_W - 0.15;  // driven to the sideline: the drive ends there
-  if (!edge && !help) {
-    c->pos = V2{c->pos.x + step * gd, c->pos.y};
-    w.left -= step;
-  }
-  c->vel = V2{(edge || help ? 0.0 : step / dt) * gd, 0};
-  d->pos = add(c->pos, w.off);
-  d->vel = c->vel;
-  c->anim = Anim::Run;
-  d->anim = Anim::Tackle;
-  // a tackle is not over at the hit. Halfway through the drive, one man on him and nobody else there yet, the carrier
-  // has his chance to tear out of it: his strength and balance against the tackler's grip, and the stick - a user
-  // working a move through the wrap doubles it, a user doing nothing all but gives it up. And the next man in can
-  // take the ball instead of the body.
-  if (!w.rolled && !help && !edge && w.left < 0.5 * w.total && tune().wrapBreak > 0) {
-    w.rolled = true;
-    double p = tune().wrapBreak + (c->r().breakTackle - 70) * 0.004 + (c->r().strength - d->r().tackling) * 0.002 + (w.arm ? 0.05 : 0) + c->fx.wrapBreak;
-    if (c->userControlled) p *= (inputOf(c).juke || inputOf(c).stickMove != Move::None || c->move != Move::None) ? 2.2 : 0.5;
-    if (rng.chance(clamp(p, 0.005, 0.3))) {
-      wrap_.reset();
-      d->stun = (std::max)(d->stun, 0.9);
-      d->tackleCd = 1.2;
-      d->anim = Anim::Idle;
-      brokenTackles++;
-      ev("broken", c, d, "wrap");
-      return;
-    }
-  }
-  if (help && !w.rolled && rng.chance(0.03 + (help->r().tackling - 70) * 0.0006)) {
-    // the second man punches at the ball while the first holds him up
-    const Wrap done = w;
-    wrap_.reset();
-    done.d->state = EntState::Down;  // (he goes to the ground with the carrier, as the capture has him)
-    done.d->anim = Anim::Tackle;
-    fumble(c, help, "strip");
-    return;
-  }
-  if (w.left <= 1e-6 || help || edge) {
-    const Wrap done = w;
-    wrap_.reset();
-    finishTackle(done.d, done.c, done.natFall, done.latY, done.dive, done.arm, done.vd, done.md, false, help);
-  }
-}
-
-void PlaySim::finishTackle(Ent* d, Ent* c, double fall, double latY, bool dive, bool arm, double vd, double md, bool isSack, Ent* help) {
-  const double gd = goalDir(c);
-  c->pos = V2{c->pos.x + fall * gd, c->pos.y + latY};
-  c->state = EntState::Down;
-  c->anim = Anim::Down;
-  c->animT = 0;
-  d->state = EntState::Down;
-  d->anim = Anim::Tackle;
-  tacklers.push_back(d);
-  ev("tackle", d, c, dive ? "dive" : arm ? "arm" : "");  // presentation: the paired fall
-  foulMask.add(0.0012 + 0.0024 * (vd / (std::max)(1.0, d->vmax)) * (arm || dive ? 1.5 : 1), d->p);
-  // gang tackle: the man who stopped the pile, then pursuers arriving with the tackle (about a third of NFL tackles
-  // are shared). Anyone free within ~2 yd and closing, nearest first, up to two assists.
-  {
-    std::vector<std::pair<double, Ent*>> near;
-    if (help) near.push_back(std::make_pair(-1.0, help));
-    for (Ent* o : defendersOf(c)) {
-      if (o == d || o == help || !o->free() || o->state == EntState::Down) continue;
-      const double od = dist(o->pos, c->pos);
-      const double closing = dot(sub(o->vel, c->vel), norm(sub(c->pos, o->pos)));
-      if (od < 1.4 || (od < tune().assistRange && closing > 1.0)) near.push_back(std::make_pair(od, o));
-    }
-    std::stable_sort(near.begin(), near.end(), [](const std::pair<double, Ent*>& a, const std::pair<double, Ent*>& b) { return a.first < b.first; });
-    for (size_t k = 0; k < near.size() && k < 2; k++) {
-      tacklers.push_back(near[k].second);
-      ev("assist", near[k].second, c);
-    }
-  }
-  if (isSack) sackBy = d;
-  // fumble?
-  const double hit = (md * vd) / 900;
-  // the hit stick jars it loose; a spin or a hurdle leaves the ball out away from the body
-  const double moveF = (d->moveOn(Move::Hit) ? 2.4 : 1) * (c->moveOn(Move::Spin) ? 1.5 : 1) * (c->moveOn(Move::Hurdle) && !dive ? 1.8 : 1)
-                     * (d->stripT > 0 ? 4.5 : 1)        // a strip attempt that lands: the punch at the ball (R1)
-                     * (c->protecting ? 0.25 : 1);      // covered up (R1): both arms on it
-  const bool stripTry = d->stripT > 0;
-  d->stripT = 0;
-  const double pf = 0.0118 * std::exp((70 - c->r().carrying) / 16) * (0.6 + hit) * (isSack ? 3.5 : 1) *
-                    (cfg.weather.precip != Precip::None ? 1.3 : 1) * (cfg.kick ? 0.12 : 1) * moveF *  // returners: ~1% (they are picked for it)
-                    c->fx.fumble * d->fx.hitFumble * tune().fumbleK;  // (abilities: Vise Grip; Ball Punch, Enforcer)
-  if (rng.chance(pf) && !(isSack && rng.chance(0.3))) {
-    fumble(c, d, isSack ? "sack" : stripTry ? "strip" : "hit");
-    return;
-  }
-  endPlay(isSack ? "sack" : "tackle");
 }
 
 void PlaySim::fumble(Ent* c, Ent* byEnt, const char* how) {
@@ -8755,14 +8551,19 @@ void PlaySim::checkBounds() {
 // ------------------------------------------------------------------ end of play
 void PlaySim::endPlay(const std::string& reason) {
   if (phase == SimPhase::Dead) return;
-  wrap_.reset();
   phase = SimPhase::Dead;
+  // a meeting not yet at its contact when the play ends (a touchdown, out of bounds, the whistle) is called off: its men are
+  // never put on its capture, and the renderer is told so (tkFate 0, tkWhy) rather than left waiting for the contact
+  for (TackleCommit& k : tks)
+    if (!k.tkDone && k.tkFate != 0) tkCancel(k, "play over");
   endReason = reason;
   const Ball& b = ball;
   Ent* holder = b.holder;
   const OffPlay& play = *cfg.offPlay;
   const double L = los;
   double endX = holder ? holder->pos.x : L;
+  // a tackle's whistle: the ball is spotted where its capture first puts ball, knee or elbow on the turf (tkSpotAt_)
+  if (tkSpotOn_ && holder && b.mode == BallMode::Held && (reason == "tackle" || reason == "sack")) endX = tkSpotAt_.x;
   bool turnover = false;
   std::optional<Side> td;
   bool safety = false;

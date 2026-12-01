@@ -31,7 +31,8 @@ EXE = a.exe
 
 # name: (default, lo, hi, first step)
 P = {
-    "tackleBase": (3.5, 2.4, 4.2, 0.25),
+    "tackleBase": (2.9, 2.4, 4.2, 0.25),
+    "fallMu": (0.35, -0.6, 1.0, 0.15),
     "behindK": (0.25, 0.0, 1.5, 0.15),
     "accBase": (0.15, 0.10, 0.50, 0.04),
     "accSlope": (0.0145, 0.008, 0.03, 0.003),
@@ -80,7 +81,7 @@ P = {
     "breakdownK": (1.98, 0.8, 3.0, 0.3),
     "catchKeep": (0.22, 0.25, 0.7, 0.06),
     "penScale": (1.10, 0.8, 2.0, 0.15),
-    "assistRange": (1.6, 1.4, 4.0, 0.4),
+    "assistRange": (1.84, 1.4, 4.0, 0.4),
     "tackleReach": (0.44, 0.3, 0.9, 0.08),
     "pursuitK": (0.97, 0.4, 1.1, 0.1),
     "deepKeep": (0.8, 0.0, 1.5, 0.25),
@@ -105,7 +106,7 @@ P = {
     "paBite": (2.0, 0.5, 3.0, 0.3),
     "throwAwayK": (0.1848, 0.1, 1.5, 0.2),
     "behindHotK": (1.0, 0.0, 1.5, 0.3),
-    "driveBase": (1.3, 0.2, 3.0, 0.3),
+    "driveBase": (1.9, 0.2, 3.0, 0.3),
     "engArmK": (1.5, 0.5, 4.0, 0.5),
     "lbFill": (0.0, 0.0, 1.0, 0.3),
     "lbRead": (0.8, 0.0, 1.2, 0.2),
@@ -123,7 +124,7 @@ P = {
     "accMidK": (0.6, 0.0, 0.8, 0.1),
     "rushEarly": (0.6, 0.3, 1.2, 0.1),
     "rushLate": (2.5, 1.0, 4.0, 0.4),
-    "fumbleK": (0.704, 0.4, 1.5, 0.15),
+    "fumbleK": (0.85, 0.4, 1.5, 0.15),
     "slideK": (0.654, 0.2, 0.9, 0.15),
     # (backs read blocks, 02 A7: the open / shut side of a blocked man, the press of the aiming point; on by default)
     "readOpen": (0.6, 0.2, 1.2, 0.15),

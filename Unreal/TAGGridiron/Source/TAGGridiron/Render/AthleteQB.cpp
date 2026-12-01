@@ -365,6 +365,12 @@ bool AAthlete::QBThrowGoesOn() const
 	return F.Ts < FMath::Min(QB.ThrowAt, F.RelT) + 0.15;
 }
 
+bool AAthlete::QBThrowHolds(double Ts, double RelT) const
+{
+	if (!QBThrowShown() || RelT < 0.0) return false;
+	return Ts < FMath::Min(QB.ThrowAt, RelT) + 0.15;
+}
+
 void AAthlete::QBEndAct(const TCHAR* Why)
 {
 	if (QB.State == QOff || !Player || QB.WarpN == 0) return; // (nothing shown of it: already logged)

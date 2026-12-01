@@ -16,7 +16,11 @@ using namespace TagCoords;
 namespace
 {
 	// ---- the plan's bounds
-	constexpr double kMinRun = 0.15;     // s of run-in the shortest (reactive) start needs
+	// s of run-in the shortest start needs (crossfaded in from the pose shown: a back's dump-off 2-4 m from the passer flies
+	// 0.05-0.15 s, and at 0.15 those 21 catches in 14 games had no plan, 20 of them far from the hands, tk5 2026-11-30)
+	// (0.02: a flight of one or two sim steps - a ball batted at the line and picked, a pitch to a back at the mesh - was
+	// unplanned at 0.05 and caught a metre off the hands, the tackle on him a frame later)
+	constexpr double kMinRun = 0.02;
 	constexpr double kRunCpu = 0.9;      // s of run-in at most (a CPU man)
 	constexpr double kRunUser = 0.5;     // ... a man a human drives (his stick has him until then)
 	// cm the body is eased onto its capture's path before the contact, at most (past it the capture is moved to the body,
@@ -312,7 +316,7 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	// (a catch takes some of his speed: 0.6 of it; a swat, a bat none)
 	const FVector WantExit = W.ManVelW * (W.Kind == 3 ? 1.f : W.Class == tag::CatchClass::Dive ? 0.3f : 0.6f);
 	const FAthleteAssets& AA = FAthleteAssets::Get();
-	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f; int32 Side = 0; };
+	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f, ReachF = 0, ReachL = 0; int32 Side = 0; };
 	TArray<FC> Cands;
 	TSet<const UAnimationAsset*> Seen;
 	auto Add = [&](const FAthleteAssets::FPackClip& Cp, float Extra, bool bName)
@@ -411,6 +415,12 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 			const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : W.FaceW;
 			Cx.WarpDeg = FMath::Abs(DYaw(Cx.Yaw + G.Yaw(Cx.S), FaceAtS));
 			Cx.Dz = static_cast<float>(FMath::Abs(Cx.Hand.Z - BallZ));
+			{
+				// (the capture's own reach at its contact: its hands against its root, along and across its hips' facing)
+				const FVector R = Rot(-G.BodyYaw(Cx.K), Flat(Cx.Hand - G.Root(Cx.K)));
+				Cx.ReachF = static_cast<float>(R.X);
+				Cx.ReachL = static_cast<float>(-R.Y);
+			}
 			Cx.Gap = static_cast<float>(FVector::Dist2D(WorldOf(Cx.Anchor, Cx.Yaw, G.Root(Cx.K)), W.ManW));
 			const FVector ExitV = Rot(Cx.Yaw, Flat(G.Root(Cx.K + 0.4) - G.Root(Cx.K))) / 0.4;
 			Cx.Exit = static_cast<float>(FVector::Dist2D(ExitV, WantExit));
@@ -434,7 +444,7 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 					}
 			}
 			Cx.Thru = Thru;
-			Cx.Cost = Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
+			Cx.Cost = Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + FMath::Max(0.f, Cx.Dz - 8.f) / 6.0 + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
 				(Thru < 35.f ? 2.0 + (35.f - Thru) / 5.0 : 0.0) + (RunMax - RunIn) * 2.0 + (Cx.K - Cx.S < 0.3 ? 1.0 : 0.0);
 			if (Cx.Pair && RecA)
 			{
@@ -465,13 +475,14 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	M.Anchor = Pick.Anchor;
 	M.Yaw = Pick.Yaw;
 	M.HandW = WorldOf(Pick.Anchor, Pick.Yaw, Pick.Hand);
+	const FVector SimReach = Rot(-W.FaceW, Flat(W.HandW - W.ManW)); // (the sim's hand point against its man, along his facing)
 	M.Crel = Crel;
 	M.CrelFull = CrelFull;
 	M.bUser = bUser;
 	if (bUser) ++UserPlanCount;
-	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm%s%s"),
+	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm, its reach %.0f fwd %.0f left (the sim's %.0f fwd %.0f left)%s%s"),
 		W.Kind == 4 ? (Pick.Pair ? TEXT("int pair") : TEXT("int")) : W.Kind == 3 ? TEXT("breakup") : W.Kind == 2 ? TEXT("drop") : TEXT("catch"), Num, *Pick.Name, Pick.Cost, Cands.Num(), ClassName,
-		Pick.K - Pick.S, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), bUser ? TEXT(", user") : TEXT(""),
+		Pick.K - Pick.S, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), Pick.ReachF, Pick.ReachL, SimReach.X, -SimReach.Y, bUser ? TEXT(", user") : TEXT(""),
 		W.bTip ? TEXT(", tipped ball") : TEXT(""));
 	// the receiver's part of a two-man interception, from the same moment of the capture
 	if (Pick.Pair && RecA && Pick.RecWarp >= 0.f && Pick.RecWarp < 90.f)
@@ -622,7 +633,10 @@ void FPassPlan::Tick(AMatchDirector& D, float Dt)
 			: ToWorld(B.pos.x - B.vel.x * Bt, B.pos.y - B.vel.y * Bt, D.Dir, B.pos.z - B.vel.z * Bt - 0.5 * tag::G * Bt * Bt);
 		RelOff = D.ReleaseSerial == S.serial ? D.ReleaseHandW - Launch : FVector::ZeroVector;
 		RelT0 = Now;
-		RelT1 = Now + FMath::Clamp(0.5 * (B.flightT - B.t), 0.15, 0.3);
+		// (over half the flight, 0.3 s at most - and done before the ball meets anyone: a 0.1 s dump-off was still carrying
+		// the hand's 80 cm offset when it was caught)
+		RelT1 = Now + FMath::Clamp(0.5 * (B.flightT - B.t), 0.03, 0.3);
+		if (B.fcT > Now) RelT1 = FMath::Min(RelT1, Now + 0.5 * (B.fcT - Now));
 		bRelease = !RelOff.IsNearlyZero(1.0);
 		UE_LOG(LogTemp, Display, TEXT("TAG plan release: the ball %.0f cm off the sim's launch at the hand%s; commit %d, fate %d #%d %s at %.2f s"), RelOff.Size(),
 			B.away ? TEXT(" (thrown away)") : TEXT(""), B.fcCommits, B.fcFate, B.fcBy && B.fcBy->p ? B.fcBy->p->number : -1, UTF8_TO_TCHAR(tag::catchClassName(B.fcClass)), B.fcT - Now);
