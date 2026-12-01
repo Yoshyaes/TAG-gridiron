@@ -11,6 +11,7 @@
 //     hit-stop and the camera's shake (-TagNoHitStop, -TagOldShake);
 //   - the latency log's presses (Game/TagLatency.h).
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Render/Athlete.h"
 #include "Game/TagRumble.h"
 #include "Game/TagLatency.h"
@@ -192,7 +193,7 @@ void AMatchDirector::SettleBufferedMoves()
 {
 	if (!Sim || MoveBufferOff()) return;
 	tag::PlaySim& P = *Sim;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	const int32 Slots = FMath::Min(P.userSlots(), static_cast<int32>(UE_ARRAY_COUNT(MoveBufs)));
 	for (int32 s = 0; s < Slots; ++s)
 	{
@@ -282,7 +283,7 @@ float AMatchDirector::MoveRefusedA(int32 Slot, FString* What) const
 {
 	if (Slot < 0 || Slot >= static_cast<int32>(UE_ARRAY_COUNT(MoveBufs)) || !Sim || MoveBufs[Slot].Serial != Sim->serial) return 0.f;
 	const FTagMoveBuf& B = MoveBufs[Slot];
-	const double Age = FPlatformTime::Seconds() - B.RefusedAt;
+	const double Age = TagClock::Now() - B.RefusedAt;
 	if (Age < 0.0 || Age > RefusedShow) return 0.f;
 	if (What) *What = B.Refused;
 	return static_cast<float>(1.0 - Age / RefusedShow);
@@ -453,7 +454,7 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 	if (!Sim || !PC) return;
 	tag::PlaySim& P = *Sim;
 	FTagFeelCtl& F = FeelCtl;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	if (F.WindSerial != P.serial)
 	{
 		F.WindIdx = -1;
@@ -702,7 +703,7 @@ void AMatchDirector::FeelSwitch(bool bPress, bool bKeyHeld)
 		return;
 	}
 	FTagFeelCtl& F = FeelCtl;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	if (F.SwitchSerial != P.serial)
 	{
 		F.SwitchSerial = P.serial;
@@ -833,7 +834,7 @@ void AMatchDirector::FeelAfterStep()
 		if (bMulti)
 			for (FTagHuman& Hm : Humans)
 				if (Hm.Slot == 0) F = &Hm.Ctl.Feel;
-		const double Now = FPlatformTime::Seconds();
+		const double Now = TagClock::Now();
 		if (F->WindIdx >= 0 && F->WindUpAt < 0.0)
 		{
 			F->WindUpAt = Now;
@@ -874,7 +875,7 @@ void AMatchDirector::OnContactsFound()
 	if (!Sim) return;
 	tag::PlaySim& P = *Sim;
 	FTagHitStop& H = HitStop;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	if (ContactSoundSerial != P.serial)
 	{
 		if (CsContacts > 0)
@@ -965,7 +966,7 @@ void AMatchDirector::StartHitStop(int32 Steps, float Trauma, const FString& Why)
 		return;
 	}
 	if (H.bOn) return; // (one at a time)
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	H.bOn = true;
 	H.Steps = Steps;
 	H.Began = Now;
@@ -981,7 +982,7 @@ void AMatchDirector::TickHitStop()
 {
 	FTagHitStop& H = HitStop;
 	if (!H.bOn) return;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	// (cut short by the pause menu, or once the play is gone: a replay, a kick, the next call)
 	const bool bCut = bEnginePaused || (State != EMatchState::Live && State != EMatchState::Post);
 	if (Now < H.Until && !bCut) return;
@@ -1027,7 +1028,7 @@ void AMatchDirector::FeelNotePresses(const FTagReader& PC)
 		EKeys::Gamepad_RightThumbstick, EKeys::SpaceBar, EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::F, EKeys::G, EKeys::Q, EKeys::E, EKeys::R,
 		EKeys::V, EKeys::Tab, EKeys::J, EKeys::K, EKeys::X, EKeys::P, EKeys::T};
 	const FTagInputHub& Hub = FTagInputHub::Get();
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	for (const FKey& K : Keys)
 	{
 		if (!PC->WasInputKeyJustPressed(K)) continue;

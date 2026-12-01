@@ -8,6 +8,7 @@
 // are swapped into slot 0 and the director's members while his input is read, so the one-player code serves all four.
 // A menu one person works (his side's play call, the try) takes only his device's buttons.
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 #include "Game/TagResult.h"
 
@@ -156,10 +157,10 @@ void AMatchDirector::TickLobby()
 	if (!bLobby || !Overlay) return;
 	static double LobbyOpened = 0.0;
 	static bool bWasLobby = false;
-	if (!bWasLobby) LobbyOpened = FPlatformTime::Seconds();
+	if (!bWasLobby) LobbyOpened = TagClock::Now();
 	bWasLobby = bLobby;
 	// (the button that opened the lobby is not a join)
-	if (FPlatformTime::Seconds() - LobbyOpened < 0.3) return;
+	if (TagClock::Now() - LobbyOpened < 0.3) return;
 	FTagInputHub& Hub = FTagInputHub::Get();
 	auto OwnerOf = [this](int32 Dev)
 	{
@@ -511,20 +512,20 @@ void AMatchDirector::UpdateHumanMarkers(APlayerController* PC, const FVector2D& 
 		for (int32 k = 0; k <= 36 && bOk; ++k)
 		{
 			const float A = 2.f * PI * k / 36.f;
-			bOk = PC->ProjectWorldLocationToScreen(Feet + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 62.f, S, true);
+			bOk = TagClock::Project(PC, Feet + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 62.f, S, true);
 			M.Ring.Add(S);
 		}
 		const FVector Rt(-Fw.Y, Fw.X, 0.f);
 		for (const FVector& Pt : {Feet + Fw * 62.f + Rt * 20.f, Feet + Fw * 92.f, Feet + Fw * 62.f - Rt * 20.f})
 		{
-			bOk = bOk && PC->ProjectWorldLocationToScreen(Pt, S, true);
+			bOk = bOk && TagClock::Project(PC, Pt, S, true);
 			M.Notch.Add(S);
 		}
-		bOk = bOk && PC->ProjectWorldLocationToScreen(FVector(Feet.X, Feet.Y, U->GetActorLocation().Z + 225.f), M.Head, true);
+		bOk = bOk && TagClock::Project(PC, FVector(Feet.X, Feet.Y, U->GetActorLocation().Z + 225.f), M.Head, true);
 		M.bOn = bOk;
 		M.Number = E->p ? FString::FromInt(E->p->number) : FString();
 		// his sprint (a pad's R2) while the play is live
-		if (H.bPad && State == EMatchState::Live && PC->ProjectWorldLocationToScreen(FVector(Feet.X, Feet.Y, U->GetActorLocation().Z), M.StaminaAt, true))
+		if (H.bPad && State == EMatchState::Live && TagClock::Project(PC, FVector(Feet.X, Feet.Y, U->GetActorLocation().Z), M.StaminaAt, true))
 		{
 			M.StaminaV = H.Ctl.SprintStamina;
 			M.bSprint = H.Ctl.bSprinting;
@@ -558,7 +559,7 @@ namespace
 	void Tap(int32 Dev, const FKey& K, double Hold = 0.08)
 	{
 		SendKey(Dev, K, true);
-		GHeld.Add({Dev, K, FPlatformTime::Seconds() + Hold});
+		GHeld.Add({Dev, K, TagClock::Now() + Hold});
 	}
 }
 
@@ -574,7 +575,7 @@ void AMatchDirector::TickMultiTest(float Dt)
 	// caller) and K. Each step waits for its moment, sends its keys and checks what came of them.
 	const int32 PadA = 9101, PadB = 9102, PadC = 9103, Kbd = 9104;
 	for (int32 i = GHeld.Num() - 1; i >= 0; --i)
-		if (FPlatformTime::Seconds() >= GHeld[i].Up) { SendKey(GHeld[i].Dev, GHeld[i].K, false); GHeld.RemoveAt(i); }
+		if (TagClock::Now() >= GHeld[i].Up) { SendKey(GHeld[i].Dev, GHeld[i].K, false); GHeld.RemoveAt(i); }
 	if (IsMoviePlayerEnabled() && GetMoviePlayer()->IsMovieCurrentlyPlaying()) return;
 	MultiT += Dt;
 	auto Next = [this] { ++MultiStep; MultiT = 0.f; };

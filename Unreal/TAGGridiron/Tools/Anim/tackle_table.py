@@ -41,7 +41,7 @@ offset from his body facing.
 Per man: start (asset s of the contact), len (asset s), speed (pelvis ground speed over the 0.2 s before), minZ (lowest
 pelvis after the contact), downT (s to the pelvis first under 0.45 m, -1 never), lieT (s to the pelvis rising past
 0.45 m for good; the capture's end if he is down at the end; -1 never down), upT (lieT to the pelvis over 0.85 m; 0 if
-down at the end; to his highest pelvis if he never reaches 0.85), faceUp (1 on his back, 0 face down: the chest's
+down at the end - or left kneeling, his pelvis never past 0.75 m after it; to his highest pelvis if he never reaches 0.85), faceUp (1 on his back, 0 face down: the chest's
 forward axis over his lying stretch; -1 never down), restX/restY (pelvis at lieT; at the capture's end if never down).
 Per capture: appAng / offX / offY / tYaw (the tackler from the carrier), vClose (closing speed along the line between
 the pelvises over the 0.2 s before contact), spotT / spotX / spotY (the carrier's first frame after the contact with the
@@ -76,6 +76,8 @@ DOWN_Z, UP_Z, WRAP_Z, BROKEN_Z = 0.45, 0.85, 0.60, 0.60
 CONTACT_D = 0.9
 JUMP_M = 0.30     # a root step out of line with its neighbours by this (m, 30 Hz second difference): dropped (2026-11-30)
 LONG_SPOT = 2.0   # listed: tackles whose ball is down this long after the contact (the sim does not pick them)
+KNEEL_Z = 0.75    # m: a rise in the capture that never brings his pelvis this high leaves him down at its end (upT 0;
+                  # the renderer's own test of a rise that has him up, TacklePlan.cpp, 2026-11-30 round 3e)
 BALL_Z, KNEE_Z, ELBOW_Z = 0.15, 0.12, 0.12
 JOINTS = ("AITrajectory", "Hips", "LeftUpLeg", "RightUpLeg", "Spine3", "LeftArm", "RightArm", "LeftFootball", "RightFootball",
           "LeftLeg", "RightLeg", "LeftForeArm", "RightForeArm")
@@ -311,6 +313,13 @@ def man_stats(M, k, F):
             else:
                 tu = last_down + 1 + int(np.argmax(z[last_down + 1:]))
             rec["upT"] = max(0.0, (tu - tl) / HZ)
+            rec["upFull"] = 1 if len(ups) else 0  # (the report's: his rise in the capture reaches 0.85 m)
+            # (a capture that leaves him kneeling - his hips never past KNEEL_Z after he comes up off the turf - leaves him
+            # down at its end: upT 0, so the sim's downUntil takes the get-up after it and the renderer draws a whole one;
+            # its partial rise as upT had the sim up p50 0.48 s after his hips left the turf, a get-up at the 1.35x cap, 3e)
+            if not len(ups) and float(z[last_down + 1:].max()) < KNEEL_Z:
+                rec["upT"] = 0.0
+                rec["kneel"] = 1
             rest_i = last_down
         seg = z[f_down:rest_i + 1]
         lying = np.where(seg <= seg.min() + 0.08)[0] + f_down
@@ -332,6 +341,7 @@ def man_stats(M, k, F):
         x, y = F.pt((px, py))
         pts.append((float(t), x, y, wrap(h - F.h)))
     rec["path"] = pts
+    rec["zs"] = [float(np.interp(k / HZ + t, tt, z)) for t in ts]  # (the report's: his pelvis height on the path's times)
     # the run-in: the asset's frames before the contact, 10 Hz from its first frame (t < 0, s before the contact), in the
     # same frame - what the renderer can run both men in on (empty when the capture starts at the contact)
     pre = []
@@ -435,6 +445,99 @@ def pp_rel(o, h_math, p):
     F = Frame(o, h_math)
     fx, ly = F.pt(p)
     return ly, -fx
+
+
+def _names_ok(n, any1, any2, none):
+    return (not any1 or any(t in n for t in any1)) and (not any2 or any(t in n for t in any2)) and not any(t in n for t in none)
+
+
+def getup_report(caps, gu_list, k_up, k_down):
+    """Each man a committable capture leaves on the turf: the sim's downUntil (Tackle.cpp downFor) against the get-up the
+    renderer draws for him (Game/TacklePlan.cpp SetUpGetUp / PickGetUp: the GetUps family for how he lies, by the pack
+    library's name rules, the one whose rise is nearest the sim's, played at its rise over the sim's in 0.75-1.35x, timed
+    so his hips pass 0.85 m at downUntil, never started before he lies still when his capture ends down). Assumes the
+    shown capture is the committed one (no substitute) and all of a family loaded (the game loads 8 of each)."""
+    lead = 0.15
+    ins = ("InPlace", "LowIntensity", "Low_Intensity")
+    fam = {
+        0: [g for g in gu_list if _names_ok(g[0], ("Splat", "Knees"), ins, ("BackSplat", "Backsplat", "Back_Splat", "TwoMan", "2Man", "Man_", "PTM_", "Idle", "BC_"))],
+        1: [g for g in gu_list if _names_ok(g[0], ("BackSplat", "Backsplat", "Back_Splat", "Sitting", "Sit_"), ins, ("TwoMan", "2Man", "Man_", "PTM_", "Idle", "BC_"))],
+    }
+    # (and the keyed A_TAG_GetUp_FaceUp / FaceDown the renderer always tries: RawArt/Anim/ClipsHero/*.json cut them from
+    # these captures - their rise sits inside the cut)
+    for f, src in ((1, "getup_inplace_backsplat_fbsep15_7633_5__p01"), (0, "getup_nonbc_15_splat_d1_lowintensity__p01")):
+        for g in gu_list:
+            if g[0].lower().endswith(src):
+                fam[f].append((g[0] + " (keyed)",) + tuple(g[1:]))
+    print("\n== get-ups: the sim's downUntil against the drawn get-up (the renderer's timing; s) ==")
+    for f in (1, 0):
+        r = sorted(g[2] for g in fam[f])
+        print("  drawn family %s: %d clips, rise (onset -> 0.85 m) %s: %s" % ("face up" if f else "face down", len(r),
+              ("p10 %.2f p50 %.2f p90 %.2f" % (np.percentile(r, 10), np.median(r), np.percentile(r, 90))) if r else "-",
+              ", ".join("%s %.2f" % (g[0].replace("A_TAG_Pack_", ""), g[2]) for g in fam[f])))
+    rows = collections.defaultdict(list)
+    for c in caps:
+        if c["kind"] in (2, 4) or c["t"] is None:
+            continue
+        if c["kind"] in (0, 1, 5) and ((c["spot"] and c["spot"][0] > LONG_SPOT) or (c["c"] is not None and 0 <= c["c"]["downT"] < 0.1)):
+            continue
+        for role in ("c", "t", "a"):
+            m = c[role]
+            if m is None or m["downT"] < 0:
+                continue
+            fu = m["faceUp"]
+            getup = k_up if fu == 1 else k_down
+            end = m["path"][-1][0]
+            up = m["upT"] if m["upT"] > 0 else getup
+            down_at_end = m["upT"] <= 0 or m["lieT"] >= end
+            du = max(max(0.0, m["lieT"]) + up, end + (getup if down_at_end else 0.0))
+            lie_at = m["lieT"] if m["lieT"] >= 0 else end
+            if m.get("kneel"):
+                cat = "kneels"
+            elif m["upT"] <= 0:
+                cat = "ends down"
+            elif m.get("upFull"):
+                cat = "up in it"
+            else:
+                cat = "nearly up"
+            # his own rise holds him up: hips 0.75 m at downUntil (the renderer then draws no get-up)
+            zs, ts = m["zs"], [p[0] for p in m["path"]]
+            hips = float(np.interp(du, ts, zs))
+            if m["upT"] > 0 and hips >= 0.75:
+                rows[cat].append(dict(own=True))
+                continue
+            rise = m["upT"] if m["upT"] > 0 else getup
+            F = fam[1 if fu == 1 else 0] or fam[0] + fam[1]
+            g = min(F, key=lambda g: abs(g[2] - rise))
+            d, onset = g[2], g[3]
+            rate = min(1.35, max(0.75, d / max(0.2, rise)))
+            c0 = max(0.0, onset - lead)
+            need = (onset + d - c0) / rate
+            gu_t0 = du - need
+            late = 0.0
+            if m["upT"] <= 0 and gu_t0 < lie_at - lead:
+                late = (lie_at - lead + need) - du
+            rows[cat].append(dict(own=False, du=du - lie_at, rise=rise, d=d, rate=rate, cap=rate >= 1.35 - 1e-9, late=late,
+                                  early=max(0.0, (lie_at - lead) - gu_t0) if m["upT"] > 0 else 0.0))
+    for cat in ("ends down", "kneels", "nearly up", "up in it"):
+        R = rows[cat]
+        if not R:
+            continue
+        g = [r for r in R if not r["own"]]
+        print("  %-9s %4d men: own rise holds him up %d; a get-up drawn %d" % (cat, len(R), len(R) - len(g), len(g)))
+        if not g:
+            continue
+        def q(k):
+            v = np.array([r[k] for r in g])
+            return "p10 %.2f p50 %.2f p90 %.2f" % (np.percentile(v, 10), np.median(v), np.percentile(v, 90))
+        nl = sum(1 for r in g if r["late"] > 0.02)
+        print("      the sim's rise (Rise) %s; drawn %s; rate %s (at the 1.35 cap %d)" % (q("rise"), q("d"), q("rate"), sum(r["cap"] for r in g)))
+        print("      downUntil after he lies still %s; up late on screen %d (by %s)" % (q("du"), nl,
+              ("p50 %.2f max %.2f" % (np.median([r["late"] for r in g if r["late"] > 0.02]), max(r["late"] for r in g))) if nl else "-"))
+        ne = sum(1 for r in g if r["early"] > 0.02)
+        if ne:
+            print("      the get-up started before his capture's own rise is done %d (by p50 %.2f max %.2f)" % (
+                ne, np.median([r["early"] for r in g if r["early"] > 0.02]), max(r["early"] for r in g)))
 
 
 # ------------------------------------------------------------------ main
@@ -775,6 +878,7 @@ def main():
     # ------------------------------------------------------------------ get-up durations (GetUps)
     gu = {0: [], 1: []}
     gu45 = {0: [], 1: []}
+    gu_list = []  # (asset, face up, rise s from its onset to 0.85 m, onset s): the report's
     for asset in getups:
         M = man(asset)
         z = M.z
@@ -793,6 +897,7 @@ def main():
         fu = 1 if float(np.mean(M.chest_up[:max(1, min(6, onset + 1))])) > 0 else 0
         t85 = crossing(z, g85 - 1, UP_Z)
         gu[fu].append((t85 - onset) / HZ)
+        gu_list.append((asset, fu, (t85 - onset) / HZ, onset / HZ))
         gu45[fu].append((t85 - crossing(z, lastd, DOWN_Z)) / HZ)
     k_up = float(np.median(gu[1])) if gu[1] else 1.6
     k_down = float(np.median(gu[0])) if gu[0] else 1.4
@@ -832,6 +937,7 @@ def main():
     for c in caps:
         if c["kind"] in (0, 1, 5) and c["spot"] and c["spot"][0] > LONG_SPOT:
             print("   %-7s %-70s spotT %.2f downT %.2f" % (KINDS[c["kind"]], c["key"], c["spot"][0], c["c"]["downT"]))
+    getup_report(caps, gu_list, k_up, k_down)
     print("\n== coverage ==")
     by = collections.Counter((c["kind"], c["sub"]) for c in caps)
     for kd in range(6):

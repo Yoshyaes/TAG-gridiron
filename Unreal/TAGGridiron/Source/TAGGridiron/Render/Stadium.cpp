@@ -1,4 +1,5 @@
 ﻿#include "Render/Stadium.h"
+#include "Game/TagClock.h"
 
 #include "Render/Athlete.h"
 #include "Render/Coords.h"
@@ -2440,7 +2441,7 @@ void AStadium::UpdatePrecip(float Dt)
 	const double Dist = FMath::Clamp(Focus > 50.0 ? FMath::Min(Focus, ToTurf) : ToTurf, 300.0, 30000.0);
 	// world cm one pixel covers per cm of distance (the material keeps flakes and streaks at least MinPx wide)
 	FVector2D ViewSize(1920.0, 1080.0);
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(ViewSize);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(ViewSize);
 	const float PxCm = 2.f * FMath::Tan(HalfFov) / static_cast<float>(FMath::Max(ViewSize.X, 64.0));
 	for (int32 Layer = 0; Layer < PrecipLayers.Num(); ++Layer)
 	{

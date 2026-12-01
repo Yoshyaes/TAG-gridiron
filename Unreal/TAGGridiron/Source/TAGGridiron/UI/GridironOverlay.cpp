@@ -1,4 +1,5 @@
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 
 #include "Game/MatchDirector.h"
 #include "Audio/TagAudio.h"
@@ -463,7 +464,7 @@ int32 SGridironOverlay::PaintPresnap(FSlateWindowElementList& Out, int32 Layer, 
 		const FVector2D Scale(Local.X / IconViewport.X, Local.Y / IconViewport.Y);
 		const FVector2D T = Highlight.Threat * Scale;
 		const float Rr = Highlight.ThreatR * Scale.X;
-		const float Pulse = 0.75f + 0.25f * FMath::Sin(FPlatformTime::Seconds() * 9.0);
+		const float Pulse = 0.75f + 0.25f * FMath::Sin(TagClock::Now() * 9.0);
 		TArray<FVector2f> P;
 		for (int32 k = 0; k <= 40; ++k)
 			P.Add(FVector2f(T.X + FMath::Cos(2.f * PI * k / 40) * Rr, T.Y + FMath::Sin(2.f * PI * k / 40) * Rr * 0.38f));
@@ -2423,7 +2424,7 @@ int32 SGridironOverlay::PaintLineBars(FSlateWindowElementList& Out, int32 Layer,
 		if (!UserMarker.bOn || UserMarker.Ring.Num() <= 2) continue;
 		const FVector2D Local = G.GetLocalSize();
 		const FVector2D Sc(Local.X / FMath::Max(1.0, UserMarker.Viewport.X), Local.Y / FMath::Max(1.0, UserMarker.Viewport.Y));
-		const float Pulse = 0.8f + 0.2f * FMath::Sin(FPlatformTime::Seconds() * 5.0);
+		const float Pulse = 0.8f + 0.2f * FMath::Sin(TagClock::Now() * 5.0);
 		const FLinearColor Core(UserMarker.Color.R, UserMarker.Color.G, UserMarker.Color.B, 0.95f);
 		const FLinearColor Glow(UserMarker.Color.R * 0.6f, UserMarker.Color.G * 0.9f, UserMarker.Color.B, 0.35f * Pulse);
 		TArray<FVector2f> R, N;

@@ -3,6 +3,7 @@
 // moves he takes), a tick for who is winning the rep, and the move just tried. The sim keeps the numbers
 // (tag::Ent::rushEnergy / blockPower, PlaySim::rushMove); this is the drawing.
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 
 #include "Render/Athlete.h"
 #include "UI/GridironOverlay.h"
@@ -18,7 +19,7 @@ void AMatchDirector::UpdateLineBars()
 	if (!Overlay) return;
 	TArray<FLineBarUI> Bars;
 	FVector2D VP(1920, 1080);
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 	static const bool bAllBars = FParse::Param(FCommandLine::Get(), TEXT("TagLineBars")); // automation: shown in a CPU game
 	if (Sim && Game && PC && State == EMatchState::Live && (UserDef() || bAllBars) && !Sim->passThrown)
@@ -58,7 +59,7 @@ void AMatchDirector::UpdateLineBars()
 			AAthlete* Ab = AthOf(B);
 			if (!Ad || !Ab || Ad->IsHidden()) continue;
 			FVector2D Scr;
-			if (!PC->ProjectWorldLocationToScreen((Ad->GetActorLocation() + Ab->GetActorLocation()) * 0.5f + FVector(0, 0, 205), Scr, true)) continue;
+			if (!TagClock::Project(PC, (Ad->GetActorLocation() + Ab->GetActorLocation()) * 0.5f + FVector(0, 0, 205), Scr, true)) continue;
 			FLineBarUI L;
 			L.Screen = Scr;
 			L.Energy = static_cast<float>(D->rushEnergy);
@@ -102,29 +103,29 @@ void AMatchDirector::UpdateLineBars()
 			for (int32 k = 0; k <= 36 && bOk; ++k)
 			{
 				const float A = 2.f * PI * k / 36.f;
-				bOk = PC->ProjectWorldLocationToScreen(Feet + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 62.f, S, true);
+				bOk = TagClock::Project(PC, Feet + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 62.f, S, true);
 				M.Ring.Add(S);
 			}
 			// the notch: a short wedge out of the ring the way he faces
 			const FVector Rt(-Fw.Y, Fw.X, 0.f);
 			for (const FVector& Pt : {Feet + Fw * 62.f + Rt * 20.f, Feet + Fw * 92.f, Feet + Fw * 62.f - Rt * 20.f})
 			{
-				bOk = bOk && PC->ProjectWorldLocationToScreen(Pt, S, true);
+				bOk = bOk && TagClock::Project(PC, Pt, S, true);
 				M.Notch.Add(S);
 			}
-			bOk = bOk && PC->ProjectWorldLocationToScreen(FVector(Feet.X, Feet.Y, U->GetActorLocation().Z + 225.f), M.Head, true);
+			bOk = bOk && TagClock::Project(PC, FVector(Feet.X, Feet.Y, U->GetActorLocation().Z + 225.f), M.Head, true);
 			M.bOn = bOk;
 			M.Number = Sim->user->p ? FString::FromInt(Sim->user->p->number) : FString();
 			static const bool bMarkerCheck = FParse::Param(FCommandLine::Get(), TEXT("TagMarkerCheck"));
 			static double MarkerLogT = 0.0;
-			if (bMarkerCheck && FPlatformTime::Seconds() - MarkerLogT > 0.25)
+			if (bMarkerCheck && TagClock::Now() - MarkerLogT > 0.25)
 			{
-				MarkerLogT = FPlatformTime::Seconds();
+				MarkerLogT = TagClock::Now();
 				FVector2D SPel, SAct, SFeet;
 				const FVector Pel = U->PelvisAt(), Act = U->GetActorLocation();
-				PC->ProjectWorldLocationToScreen(FVector(Pel.X, Pel.Y, 3.f), SPel, true);
-				PC->ProjectWorldLocationToScreen(FVector(Act.X, Act.Y, 3.f), SAct, true);
-				PC->ProjectWorldLocationToScreen(Feet, SFeet, true);
+				TagClock::Project(PC, FVector(Pel.X, Pel.Y, 3.f), SPel, true);
+				TagClock::Project(PC, FVector(Act.X, Act.Y, 3.f), SAct, true);
+				TagClock::Project(PC, Feet, SFeet, true);
 				USkeletalMeshComponent* Vis = U->Visible();
 				const FVector VisAt = Vis ? Vis->GetComponentLocation() : FVector::ZeroVector;
 				UE_LOG(LogTemp, Display, TEXT("TAG markercheck: #%d pelvis-actor %.0f cm, visroot-actor %.0f cm, screen ring(%.0f,%.0f) pelvis(%.0f,%.0f) actor(%.0f,%.0f) vp %.0fx%.0f vis=%s pelvisbone=%d"),
@@ -140,7 +141,7 @@ void AMatchDirector::UpdateLineBars()
 		FVector2D Scr;
 		const bool bShow = Sim && Game && PC && PadUI() && State == EMatchState::Live && Sim->user && (UserOff() || UserDef());
 		AAthlete* U = bShow ? AthleteFor(Sim->user->p, Sim->user->side == tag::Side::Off ? Game->poss : tag::other(Game->poss)) : nullptr;
-		if (U && !U->IsHidden() && PC->ProjectWorldLocationToScreen(FVector(U->MarkerFeet().X, U->MarkerFeet().Y, U->GetActorLocation().Z), Scr, true)) Overlay->SetStamina(Scr, VP, SprintStamina, bSprinting);
+		if (U && !U->IsHidden() && TagClock::Project(PC, FVector(U->MarkerFeet().X, U->MarkerFeet().Y, U->GetActorLocation().Z), Scr, true)) Overlay->SetStamina(Scr, VP, SprintStamina, bSprinting);
 		else Overlay->SetStamina(FVector2D::ZeroVector, VP, -1.f, false);
 	}
 }

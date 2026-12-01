@@ -79,7 +79,7 @@ P = {
     "contested": (0.51, 0.3, 1.4, 0.15),
     "breakdownBase": (1.32, 0.5, 3.0, 0.3),
     "breakdownK": (1.98, 0.8, 3.0, 0.3),
-    "catchKeep": (0.22, 0.25, 0.7, 0.06),
+    "catchKeep": (0.33, 0.2, 0.7, 0.06),
     "penScale": (1.10, 0.8, 2.0, 0.15),
     "assistRange": (1.84, 1.4, 4.0, 0.4),
     "tackleReach": (0.44, 0.3, 0.9, 0.08),
@@ -88,7 +88,7 @@ P = {
     "yacNoise": (2.5, 1.0, 4.0, 0.4),
     "runNoise": (1.0, 0.5, 2.0, 0.2),
     "releaseRate": (5, 1.0, 20.0, 3.0),
-    "intBias": (2.76, -0.5, 4.0, 0.4),
+    "intBias": (2.6, -0.5, 4.0, 0.4),
     # (the plays on a pass committed at the release, 2026-11-29: the commit's model of the arrival - a defender's blend
     # toward the ball after his reaction, the receiver's catch odds read easier by fateBias)
     "fcKr": (0.8356, 0.6, 1.0, 0.04),

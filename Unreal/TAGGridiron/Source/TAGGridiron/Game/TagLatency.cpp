@@ -1,5 +1,6 @@
 // The input latency log and the frame-pacing A/B flags (Game/TagLatency.h).
 #include "Game/TagLatency.h"
+#include "Game/TagClock.h"
 
 #include "DynamicRHI.h"
 #include "Features/IModularFeatures.h"
@@ -99,7 +100,7 @@ void FTagLatency::Start()
 		UE_LOG(LogTemp, Display, TEXT("TAG latency log on: Reflex %s; r.GTSyncType %d, r.OneFrameThreadLag %d, rhi.SyncSlackMS %.1f, t.MaxFPS %.0f, r.VSync %d"),
 			bReflexAvailable ? TEXT("available") : TEXT("not available"), LatCVarInt(TEXT("r.GTSyncType")), LatCVarInt(TEXT("r.OneFrameThreadLag")), LatCVarFloat(TEXT("rhi.SyncSlackMS")),
 			LatCVarFloat(TEXT("t.MaxFPS")), LatCVarInt(TEXT("r.VSync")));
-	LastSummaryT = FPlatformTime::Seconds();
+	LastSummaryT = TagClock::Now();
 }
 
 void FTagLatency::NotePress(const FKey& Key, double Arrived)
@@ -108,7 +109,7 @@ void FTagLatency::NotePress(const FKey& Key, double Arrived)
 	FPress P;
 	P.Key = Key;
 	P.Arrived = Arrived;
-	P.Read = FPlatformTime::Seconds();
+	P.Read = TagClock::Now();
 	P.ReadFrame = GFrameCounter;
 	Waiting.Add(P);
 	if (Waiting.Num() > 64) Waiting.RemoveAt(0); // (never stepped: the play ended under it)
@@ -117,7 +118,7 @@ void FTagLatency::NotePress(const FKey& Key, double Arrived)
 void FTagLatency::NoteStep()
 {
 	if (!On() || Waiting.Num() == 0) return;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	for (FPress& P : Waiting)
 		if (P.Stepped < 0.0)
 		{
@@ -139,7 +140,7 @@ float FTagLatency::PipelineMs() const
 void FTagLatency::EndFrame()
 {
 	if (!On()) return;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	// this frame's timings (the engine's last measured values)
 	SumDt += FApp::GetDeltaTime();
 	SumGame += FPlatformTime::ToMilliseconds(GGameThreadTime);
@@ -177,7 +178,7 @@ void FTagLatency::EndFrame()
 void FTagLatency::LogSummary(const TCHAR* Why)
 {
 	if (!On()) return;
-	LastSummaryT = FPlatformTime::Seconds();
+	LastSummaryT = TagClock::Now();
 	if (Frames > 0)
 	{
 		Fps = SumDt > 0.0 ? static_cast<float>(Frames / SumDt) : 0.f;

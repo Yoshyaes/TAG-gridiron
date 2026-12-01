@@ -283,6 +283,11 @@ public:
 	/** The ball out of his hand with his throw's release frame (and a beat past it) still to show: a hit as he throws has him
 	 *  down in the sim already, and the throw goes on before the fall. */
 	bool QBThrowGoesOn() const;
+	/** His run loop with the ball (Render/AthleteQB.cpp): the ball re-gripped into the hand the loop keeps at his chest; the
+	 *  carry on this frame, and whether it is the right arm's tuck (the loop keeping neither hand at his chest). */
+	void QBCarryInto(const UAnimSequence* Loop, float Blend);
+	bool QBCarryOn() const { return QB.CarryTo >= 0 && QB.CarryFrame + 1 >= GFrameCounter; }
+	bool QBCarryTuck() const { return QBCarryOn() && QB.bCarryTuck; }
 	/** The same rule at sim time Ts for a release at RelT (the tackle plan asks before this frame's feed): his throw still
 	 *  has him, so a hit as he throws takes him once it is through its release. */
 	bool QBThrowHolds(double Ts, double RelT) const;
@@ -725,6 +730,14 @@ private:
 		float ThrowFrom = 0.f, ThrowRel = 0.f, ThrowOnset = 0.f, ThrowBearing = 0.f, ThrowYaw = 0.f;
 		float ThrowShownT = -1.f; // (the throw's clip time last shown: it never runs backwards)
 		FVector HitVelW = FVector::ZeroVector; // (a hit as he throws: the hitter's velocity, the way he falls after the release)
+		// his run with the ball (the scramble / run loop): the hand it holds at his chest, re-gripped into over the crossfade
+		// from the hand it was in (0 right, 1 left); tucked in the right arm when the loop holds neither at his chest
+		const UAnimSequence* CarryLoop = nullptr;
+		int8 CarryFrom = -1, CarryTo = -1;
+		bool bCarryTuck = false;
+		double CarryT0 = 0.0;
+		float CarryBlend = 0.f;
+		uint64 CarryFrame = 0;
 		bool bSplit = false, bLegsOn = false, bReleased = false, bHit = false, bPump = false;
 		float AimBase = 0.f, AimNow = 0.f;
 		// the upper source: its clip, start (sim time), from (clip time), weight now / wanted

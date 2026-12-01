@@ -10,6 +10,7 @@
 // change is saved at once (GameUserSettings.ini [TAG.Abilities]: one line a team, by jersey number), and loaded over
 // the coach's picks when the game starts.
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 #include "UI/TagTheme.h"
 
 #include "Game/MatchDirector.h"
@@ -732,7 +733,7 @@ void SGridironOverlay::PumpAbilities()
 				}
 		UE_LOG(LogTemp, Display, TEXT("TAG abilities in this game: %d X-Factors%s"), Xf, bZoneAll ? TEXT(" (all in the zone: -TagZoneAll)") : TEXT(""));
 	}
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	if (bZoneShots && BannerAt > 0 && Now > BannerAt)
 	{
 		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("tag_zone_banner_%02d.png"), BannerShots++), true, false);
@@ -773,14 +774,14 @@ void SGridironOverlay::PumpAbilities()
 	if (!G || !S || Director->State != EMatchState::Presnap || !G->abilOn()) return;
 	APlayerController* PC = Director->GetWorld() ? Director->GetWorld()->GetFirstPlayerController() : nullptr;
 	if (!PC) return;
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(BadgeVp);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(BadgeVp);
 	for (const tag::Ent* E : S->ents)
 	{
 		if (E->p->xFactor == tag::AbilityId::None) continue;
 		AAthlete* At = Director->AthleteFor(E->p, E->side == tag::Side::Off ? G->poss : tag::other(G->poss));
 		if (!At || At->IsHidden()) continue;
 		FVector2D Scr;
-		if (!PC->ProjectWorldLocationToScreen(At->GetActorLocation() + FVector(0, 0, 232), Scr, true)) continue;
+		if (!TagClock::Project(PC, At->GetActorLocation() + FVector(0, 0, 232), Scr, true)) continue;
 		const tag::AbilityDef& A = tag::abilityDef(E->p->xFactor);
 		const tag::ZoneState* Z = G->abil.zone(*E->p);
 		FBadge B;
@@ -807,7 +808,7 @@ int32 SGridironOverlay::PaintAbilities(FSlateWindowElementList& Out, int32 Layer
 	const FVector2D Scale(Local.X / BadgeVp.X, Local.Y / BadgeVp.Y);
 	const FSlateFontInfo F = Font(12, "Bold");
 	const FLinearColor Flame = GradeColor(tag::StarGrade::XFactor);
-	const float Pulse = 0.7f + 0.3f * FMath::Sin(FPlatformTime::Seconds() * 6.0);
+	const float Pulse = 0.7f + 0.3f * FMath::Sin(TagClock::Now() * 6.0);
 	for (const FBadge& B : Badges)
 	{
 		const FVector2D C = B.Screen * Scale;

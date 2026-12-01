@@ -8,6 +8,7 @@
 // published as plain data (Game/TagBroadcast.h: ReplayNow, ShotNow, PregameNow, WipeNow) for the on-screen graphics.
 // Nothing here reads or steps the sim's dice: every pick comes from the game's seed, the play's result and the store.
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 
 #include "Audio/TagAudio.h"
 #include "Booth/TagBooth.h"
@@ -124,9 +125,9 @@ FString AMatchDirector::CameraTelemetryCols()
 		const AAthlete* HA = AthleteFor(Hd->p, Hd->side == tag::Side::Off ? Game->poss : tag::other(Game->poss));
 		APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 		FVector2D VP(0.0, 0.0);
-		if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+		if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 		FVector2D S2;
-		if (HA && !HA->IsHidden() && PC && VP.X > 0.0 && VP.Y > 0.0 && PC->ProjectWorldLocationToScreen(HA->GetActorLocation() + FVector(0, 0, 90), S2, false))
+		if (HA && !HA->IsHidden() && PC && VP.X > 0.0 && VP.Y > 0.0 && TagClock::Project(PC, HA->GetActorLocation() + FVector(0, 0, 90), S2, false))
 			Hold = S2.X >= 0.0 && S2.Y >= 0.0 && S2.X <= VP.X && S2.Y <= VP.Y ? 1 : 0;
 	}
 	return FString::Printf(TEXT(",%.1f,%.1f,%.1f,%.4f,%.4f,%.4f,%.1f,%.1f,%d,%.1f,%d"), L.X, L.Y, L.Z, CamFrame.Fwd.X, CamFrame.Fwd.Y, CamFrame.Fwd.Z, CamFrame.Focal,
@@ -1232,7 +1233,7 @@ void AMatchDirector::TickReplay(float Dt, bool bSkip)
 		St.bSkipReplay = true;
 		++St.Skips;
 		St.SkipFrame = GFrameCounter;
-		St.SkipLockUntil = FPlatformTime::Seconds() + 0.3;
+		St.SkipLockUntil = TagClock::Now() + 0.3;
 		UE_LOG(LogTemp, Display, TEXT("TAG skip: replay (angle %d of %d, %.1f s in)"), St.Run + 1, St.Runs.Num(), St.RShown);
 		if (St.Phase == 1)
 		{
@@ -1600,7 +1601,7 @@ void AMatchDirector::BroadcastPlayDead(const tag::PlayResult& R, const tag::Ent*
 	static const int32 BigGain = FParse::Param(FCommandLine::Get(), TEXT("TagCutIns")) ? 5 : 20; // review: more samples
 	St.WhistleSimT = Sim ? Sim->t : 0.0;
 	++St.PlayN;
-	St.WhistleT = FPlatformTime::Seconds();
+	St.WhistleT = TagClock::Now();
 	St.bLeadThisPlay = St.bReplayThisPlay = false;
 	St.BeatSecsThisPlay = St.ReplaySecsThisPlay = 0.f;
 	if (St.Test.Mode == 3) // (the pace test: each play at the next pace in turn)
@@ -1858,7 +1859,7 @@ float AMatchDirector::BroadcastAfterPlay()
 	}
 	St.bProgram = true;
 	// (a replay skipped a moment ago: the first capper waits out the 0.3 s too - TickBeats starts it)
-	const double Lock = St.SkipLockUntil - FPlatformTime::Seconds();
+	const double Lock = St.SkipLockUntil - TagClock::Now();
 	if (Lock > 0.0) St.GapLeft = static_cast<float>(Lock);
 	else
 	{
@@ -1884,7 +1885,7 @@ bool AMatchDirector::StartShot(const FTagBcBeat& B)
 	}
 	St.Shot = FTagBcShot();
 	St.Shot.Beat = B;
-	St.LastShotT = FPlatformTime::Seconds();
+	St.LastShotT = TagClock::Now();
 	if (!BcIsOpen(B.Type) && !PlaceShot(false))
 	{
 		// never a broken frame: no posed subject, no clear lens - the wide reset instead (but not a third wide running:
@@ -2291,13 +2292,13 @@ bool AMatchDirector::BroadcastSkipPress(APlayerController* PC)
 		PC->WasInputKeyJustPressed(EKeys::Enter);
 	if (!bDown || (Overlay && Overlay->HasModal())) return false; // (a menu's press is the menu's)
 	FTagBcState& St = Bc();
-	if (FPlatformTime::Seconds() < St.SkipLockUntil)
+	if (TagClock::Now() < St.SkipLockUntil)
 	{
 		// (0.3 s after a skip a press skips nothing: a double press does not take the next beat with it)
 		if (State == EMatchState::Post || State == EMatchState::Wait || State == EMatchState::Replay)
 		{
 			++St.SkipsRefused;
-			UE_LOG(LogTemp, Display, TEXT("TAG skip refused: %.2f s after the last"), 0.3 - (St.SkipLockUntil - FPlatformTime::Seconds()));
+			UE_LOG(LogTemp, Display, TEXT("TAG skip refused: %.2f s after the last"), 0.3 - (St.SkipLockUntil - TagClock::Now()));
 		}
 		return false;
 	}
@@ -2313,8 +2314,8 @@ bool AMatchDirector::BroadcastSkip(bool bPress)
 		// the open: straight to the kickoff (and past the booth's hold on it, as the confirm press always did)
 		++St.Skips;
 		St.SkipFrame = GFrameCounter;
-		St.SkipLockUntil = FPlatformTime::Seconds() + 0.3;
-		BoothSkipUntil = FPlatformTime::Seconds() + 45.0;
+		St.SkipLockUntil = TagClock::Now() + 0.3;
+		BoothSkipUntil = TagClock::Now() + 45.0;
 		UE_LOG(LogTemp, Display, TEXT("TAG skip: the open (stage %d, %.1f s in)"), St.Open.Stage, St.Open.T);
 		EndOpen(TEXT("skipped"));
 		Timer = 0.f;
@@ -2325,8 +2326,8 @@ bool AMatchDirector::BroadcastSkip(bool bPress)
 		// a halftime or postgame show: the rest of it (to the second half's kickoff, or to the final box score)
 		++St.Skips;
 		St.SkipFrame = GFrameCounter;
-		St.SkipLockUntil = FPlatformTime::Seconds() + 0.3;
-		BoothSkipUntil = FPlatformTime::Seconds() + 45.0;
+		St.SkipLockUntil = TagClock::Now() + 0.3;
+		BoothSkipUntil = TagClock::Now() + 45.0;
 		UE_LOG(LogTemp, Display, TEXT("TAG skip: the %s show (stage %d, %.1f s in)"), St.Show.Kind == 1 ? TEXT("halftime") : TEXT("postgame"), St.Show.Stage + 1, St.Show.T);
 		if (St.Test.Mode == 5 || St.Test.Mode == 6) St.Test.bShowSkipped = true;
 		EndShow(TEXT("skipped"));
@@ -2337,7 +2338,7 @@ bool AMatchDirector::BroadcastSkip(bool bPress)
 	{
 		++St.Skips;
 		St.SkipFrame = GFrameCounter;
-		St.SkipLockUntil = FPlatformTime::Seconds() + 0.3;
+		St.SkipLockUntil = TagClock::Now() + 0.3;
 		UE_LOG(LogTemp, Display, TEXT("TAG skip: the %s shot (%.1f of %.1f s)"), BcShotName(St.Shot.Beat.Type), St.Shot.T, St.Shot.Beat.Secs);
 		const bool bLead = St.Shot.Beat.bLead;
 		EndShot(TEXT("skipped"));
@@ -2350,7 +2351,7 @@ bool AMatchDirector::BroadcastSkip(bool bPress)
 		// the last of the beat after the whistle, on the game camera (as SPACE / CROSS always did): on to the replay or the call
 		++St.Skips;
 		St.SkipFrame = GFrameCounter;
-		St.SkipLockUntil = FPlatformTime::Seconds() + 0.3;
+		St.SkipLockUntil = TagClock::Now() + 0.3;
 		UE_LOG(LogTemp, Display, TEXT("TAG skip: the rest of the play's beat (%.1f s)"), Timer);
 		Timer = -1.f;
 		return true;
@@ -2377,7 +2378,7 @@ void AMatchDirector::TickBeats(float SDt)
 	if (St.WhistleT >= 0.0 && (State == EMatchState::Call || State == EMatchState::Presnap || State == EMatchState::Kick || State == EMatchState::Live ||
 		State == EMatchState::Final))
 	{
-		const float Secs = static_cast<float>(FPlatformTime::Seconds() - St.WhistleT);
+		const float Secs = static_cast<float>(TagClock::Now() - St.WhistleT);
 		const bool bRoutine = !St.bLeadThisPlay && !St.bReplayThisPlay && St.BeatSecsThisPlay <= 0.f;
 		const bool bBreak = BreakLeft > 0.f || bSetAfterBreak;
 		const int32 Pi = BcPaceIdx(St.PaceAtWhistle);
@@ -2444,7 +2445,7 @@ void AMatchDirector::TickBeats(float SDt)
 			St.bProgram = false;
 		}
 		// (the gap after a skip is 0.3 s of real time whatever the frame rate or the watched game's speed: the lock's)
-		else if (!ShotView.bOn && (St.GapLeft -= SDt) <= 0.f && FPlatformTime::Seconds() >= St.SkipLockUntil)
+		else if (!ShotView.bOn && (St.GapLeft -= SDt) <= 0.f && TagClock::Now() >= St.SkipLockUntil)
 		{
 			St.GapLeft = 0.f;
 			if (St.Queue.Num())
@@ -2488,7 +2489,7 @@ bool AMatchDirector::BeginPregameOpen()
 	Timer = 1e6f; // (held by the open: TickOpen lets it go)
 	O.bOn = true;
 	O.Stage = 1;
-	O.Started = FPlatformTime::Seconds();
+	O.Started = TagClock::Now();
 	// the matchup (the card is the graphics' to draw: PregameNow)
 	PregameView = FTagPregameView();
 	PregameView.bOn = true;
@@ -2612,12 +2613,12 @@ void AMatchDirector::TickOpen(float InDt)
 	// (measured: the lens clear, somebody on screen, both units seen)
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 	FVector2D VP(0.0, 0.0);
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 	int32 Seen = 0, KickSeen = 0, RecvSeen = 0;
 	auto OnScreen = [PC, &VP](const AActor* A)
 	{
 		FVector2D S2;
-		return A && !A->IsHidden() && PC && VP.X > 0.0 && PC->ProjectWorldLocationToScreen(A->GetActorLocation() + FVector(0, 0, 100), S2, false) &&
+		return A && !A->IsHidden() && PC && VP.X > 0.0 && TagClock::Project(PC, A->GetActorLocation() + FVector(0, 0, 100), S2, false) &&
 			S2.X >= 0.0 && S2.Y >= 0.0 && S2.X <= VP.X && S2.Y <= VP.Y;
 	};
 	for (int32 i = 0; i < O.Men.Num(); ++i)
@@ -3241,14 +3242,14 @@ void AMatchDirector::TickShow(float InDt)
 	{
 		APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 		FVector2D VP(0.0, 0.0);
-		if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+		if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 		int32 KickSeen = 0, RecvSeen = 0;
 		const FTagBcOpen& O = St.Open;
 		for (int32 i = 0; i < O.Men.Num(); ++i)
 		{
 			const AAthlete* A = O.Men[i] ? Athletes.FindRef(O.Men[i]->id).Get() : nullptr;
 			FVector2D S2;
-			if (A && !A->IsHidden() && PC && VP.X > 0.0 && PC->ProjectWorldLocationToScreen(A->GetActorLocation() + FVector(0, 0, 100), S2, false) && S2.X >= 0.0 &&
+			if (A && !A->IsHidden() && PC && VP.X > 0.0 && TagClock::Project(PC, A->GetActorLocation() + FVector(0, 0, 100), S2, false) && S2.X >= 0.0 &&
 				S2.Y >= 0.0 && S2.X <= VP.X && S2.Y <= VP.Y)
 				(O.bKickSide[i] ? KickSeen : RecvSeen)++;
 		}
@@ -3603,8 +3604,8 @@ void AMatchDirector::BroadcastAtSnap()
 			if (!E || !E->p) continue;
 			const AAthlete* A = Athletes.FindRef(E->p->id).Get();
 			if (A && !A->IsHidden() && OnField(A->GetActorLocation())) continue;
-			Who += FString::Printf(TEXT(" #%d %s"), E->p->number, !A ? TEXT("no body") : A->IsHidden() ? TEXT("hidden") : *FString::Printf(TEXT("off the field at %.0f, %.0f%s"),
-				A->GetActorLocation().X, A->GetActorLocation().Y, A->IsPinned() ? TEXT(" (pinned)") : TEXT("")));
+			Who += FString::Printf(TEXT(" #%d %s"), E->p->number, !A ? TEXT("no body") : A->IsHidden() ? TEXT("hidden") : *FString::Printf(TEXT("off the field at %.0f, %.0f%s (the sim's man at %.1f, %.1f yd; %s)"),
+				A->GetActorLocation().X, A->GetActorLocation().Y, A->IsPinned() ? TEXT(" (pinned)") : TEXT(""), E->pos.x, E->pos.y, *A->TelemetryAnim()));
 		}
 		UE_LOG(LogTemp, Warning, TEXT("TAG snap: %d visitors and %d home men on the field (11 a side);%s"), N[0], N[1], *Who);
 	}
@@ -3764,17 +3765,17 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 				const uint64 Frames = St.SkipFrame - T.InjectFrame;
 				Check(Frames <= 2, FString::Printf(TEXT("the press skipped at once (%llu frames after it was sent, the controller reads it the next)"), Frames), Tg);
 				T.bAwaitSkip = false;
-				T.SkipAtT = FPlatformTime::Seconds();
+				T.SkipAtT = TagClock::Now();
 				T.SerialAt = ShotView.Serial;
 				T.bSecondPress = true;
 			}
-			else if (FPlatformTime::Seconds() - T.InjectT > 1.0)
+			else if (TagClock::Now() - T.InjectT > 1.0)
 			{
 				Check(false, TEXT("the press skipped nothing within a second"), Tg);
 				T.bAwaitSkip = false;
 			}
 		}
-		else if (T.bSecondPress && FPlatformTime::Seconds() - T.SkipAtT > 0.1)
+		else if (T.bSecondPress && TagClock::Now() - T.SkipAtT > 0.1)
 		{
 			// a second press 0.1 s after the skip: refused (the 0.3 s rule)
 			T.bSecondPress = false;
@@ -3783,9 +3784,9 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 			PadKey(EKeys::Gamepad_FaceButton_Bottom, true);
 			T.bReleasePending = true;
 			T.bAwaitRefusal = true;
-			T.InjectT = FPlatformTime::Seconds();
+			T.InjectT = TagClock::Now();
 		}
-		else if (T.bAwaitRefusal && FPlatformTime::Seconds() - T.InjectT > 0.12)
+		else if (T.bAwaitRefusal && TagClock::Now() - T.InjectT > 0.12)
 		{
 			T.bAwaitRefusal = false;
 			Check(St.Skips == T.SkipsAt && St.SkipsRefused > T.RefusedAt, FString::Printf(TEXT("a second press 0.1 s after a skip skips nothing (skips %d -> %d, refused %d -> %d)"),
@@ -3804,7 +3805,7 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 				T.InjectSerial = Ser;
 				T.SkipsAt = St.Skips;
 				T.InjectFrame = GFrameCounter;
-				T.InjectT = FPlatformTime::Seconds();
+				T.InjectT = TagClock::Now();
 				PadKey(EKeys::Gamepad_FaceButton_Bottom, true);
 				T.bReleasePending = true;
 				T.bAwaitSkip = true;
@@ -3869,7 +3870,7 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 			Check(Sh.MostKickSeen >= 9 && Sh.MostRecvSeen >= 9, FString::Printf(TEXT("both kickoff units on screen (at most %d and %d of 11)"), Sh.MostKickSeen, Sh.MostRecvSeen), Tg);
 			Check(HalftimeView.bOn && HalftimeView.Stage == 4 && HalftimeView.bStatsUp, FString::Printf(TEXT("HalftimeNow: on, stage %d, stats asked %d"), HalftimeView.Stage, HalftimeView.bStatsUp ? 1 : 0), Tg);
 			T.bAwaitSkip = true; // (now waiting for the end of the show and the kickoff)
-			T.InjectT = FPlatformTime::Seconds();
+			T.InjectT = TagClock::Now();
 			return;
 		}
 		if (T.Mode == 5 && T.bAwaitSkip && State != EMatchState::Wait && T.Clock > 0.f)
@@ -3896,7 +3897,7 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 			TagResult::Finish(ModeName, T.Pass, T.Fail);
 			return;
 		}
-		if (T.Clock > 900.f || (T.Mode == 5 && T.bAwaitSkip && FPlatformTime::Seconds() - T.InjectT > 60.0))
+		if (T.Clock > 900.f || (T.Mode == 5 && T.bAwaitSkip && TagClock::Now() - T.InjectT > 60.0))
 		{
 			Check(false, T.bShowSeen ? TEXT("the show did not finish in time") : TEXT("the show never began"), Tg);
 			T.bDone = true;
@@ -3910,7 +3911,7 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 		{
 			T.InjectAtOpenT = -1.f;
 			T.InjectFrame = GFrameCounter;
-			T.InjectT = FPlatformTime::Seconds();
+			T.InjectT = TagClock::Now();
 			T.SkipsAt = St.Skips;
 			PadKey(EKeys::Gamepad_FaceButton_Bottom, true);
 			T.bReleasePending = true;
@@ -3926,14 +3927,14 @@ void AMatchDirector::TickBroadcastTests(float Dt)
 		{
 			// the kickoff is set up: how soon after the press
 			const uint64 Frames = GFrameCounter - T.InjectFrame;
-			const double Secs = FPlatformTime::Seconds() - T.InjectT;
+			const double Secs = TagClock::Now() - T.InjectT;
 			Check(St.Skips > T.SkipsAt && Frames <= 3 && Secs <= 0.3, FString::Printf(TEXT("one press reaches the kickoff (%llu frames, %.3f s after it was sent)"), Frames, Secs), Tg);
 			T.bAwaitSkip = false;
 			T.bDone = true;
 			TagResult::Finish(TEXT("TagOpenTest"), T.Pass, T.Fail);
 			return;
 		}
-		if (T.bAwaitSkip && FPlatformTime::Seconds() - T.InjectT > 2.0)
+		if (T.bAwaitSkip && TagClock::Now() - T.InjectT > 2.0)
 		{
 			Check(false, TEXT("the press did not reach the kickoff within 2 s"), Tg);
 			T.bDone = true;
@@ -4149,9 +4150,9 @@ void AMatchDirector::TickBroadcast(float Dt)
 		static double NextOpenShot = 0.0;
 		static bool bOpenOver = false;
 		if (bOpenShots && Game && State != EMatchState::Wait) bOpenOver = true; // (the kickoff: done)
-		if (bOpenShots && !bOpenOver && Game && State == EMatchState::Wait && OpenShotN < 90 && FPlatformTime::Seconds() >= NextOpenShot)
+		if (bOpenShots && !bOpenOver && Game && State == EMatchState::Wait && OpenShotN < 90 && TagClock::Now() >= NextOpenShot)
 		{
-			NextOpenShot = FPlatformTime::Seconds() + 1.0;
+			NextOpenShot = TagClock::Now() + 1.0;
 			int32 Shown = 0;
 			for (const auto& KV : Athletes) Shown += KV.Value && !KV.Value->IsHidden() ? 1 : 0;
 			UE_LOG(LogTemp, Display, TEXT("TAG open shot %d: open %s stage %d, %d field players shown, booth holding %s, camera %s lens %.0f mm"), OpenShotN,

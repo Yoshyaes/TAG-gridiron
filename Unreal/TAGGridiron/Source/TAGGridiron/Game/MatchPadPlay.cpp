@@ -246,54 +246,103 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 	// first, on the first runs: the move buffer (Game/TagMoveBuffer.h). F (truck) once he has the ball, then G (stiff arm)
 	// pressed 0.47-0.55 s into the truck - before the 0.6 s the sim wants between a carrier's moves (PlaySim::startMove),
 	// so it is refused when pressed - must still come, from the buffer, within its 150 ms. -TagNoMoveBuffer: it fails.
-	static struct FBufTest { int32 Stage = 0, Tries = 0; float T = 0.f; double PressAnimT = 0.0; unsigned long long Serial = 0; } BT;
+	// Only a qualifying run counts: the truck pressed in space - the sim's 0.6 s after his catch or handoff gone by
+	// (PlaySim::startMove refuses a carrier's move before it), no tackle meeting open on him (Sim/Tackle.cpp commits a human's
+	// meeting up to 0.7 s out) freezing within 0.8 s and no tackler within 1.5 yd - and the stiff arm pressed in its window on a carrier still free
+	// (no meeting past or within 0.25 s of its freeze, where startMove refuses every move). A run a tackle ends first is no
+	// verdict on the buffer and is tried again, up to kBufRuns runs; the check fails when a qualifying press is not played
+	// from the buffer (or no run in kBufRuns qualified). (It took the truck on the first frame with the ball - inside the
+	// handoff's 0.6 s, refused - and counted every run a committed tackle ended: 4 of 4 in the 1 Dec 06:29 quick gate.)
+	static struct FBufTest { int32 Stage = 0, Tries = 0; float T = 0.f; double PressAnimT = 0.0; unsigned long long Serial = 0, Seen = 0; } BT;
+	constexpr int32 kBufRuns = 16;
+	constexpr float kBufClock = 300.f;
 	if (T.Step == 0 && BT.Stage < 9)
 	{
 		tag::Ent* U = S ? S->user : nullptr;
 		const bool bRun = State == EMatchState::Live && S && UserOff() && U && U->hasBall && U != S->qb && S->ball.mode == tag::BallMode::Held &&
 			U->state != tag::EntState::Down && !U->protecting;
-		if (BT.Stage > 0 && (!bRun || S->serial != BT.Serial))
+		// (a meeting open on him, and how soon it freezes: s; huge when none)
+		auto MeetFreezeIn = [S](const tag::Ent* E)
 		{
-			// the run ended before the check could finish (a tackle, a pile): again on the next one
+			double In = 1e9;
+			if (S && E)
+				for (const tag::PlaySim::TackleCommit& K : S->tks)
+					if (K.tkFate != 0 && !K.tkDone && (K.tkCar == E || K.tkBy == E || K.tkAssist == E)) In = FMath::Min(In, K.tkFreezeT - S->t);
+			return In;
+		};
+		auto Again = [&](const TCHAR* Why)
+		{
 			PadKey(EKeys::F, false);
 			PadKey(EKeys::G, false);
-			UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the move buffer's run ended at stage %d, again on the next run"), BT.Stage);
+			UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the move buffer's run did not qualify at stage %d (%s), again on the next run"), BT.Stage, Why);
 			BT.Stage = 0;
-			if (++BT.Tries >= 4) { Check(false, TEXT("the move buffer: no run long enough to press a second move in 4 tries")); BT.Stage = 9; }
+			if (++BT.Tries >= kBufRuns) { Check(false, *FString::Printf(TEXT("the move buffer: no run in %d qualified for the check (a truck in space, a free carrier at the second press)"), kBufRuns)); BT.Stage = 9; }
+		};
+		// (and a clock: the move buffer may not hold the rest of the test - past kBufClock s it gives up, failing, and the
+		// checks after it still run)
+		if (BT.Stage < 9 && T.Clock > kBufClock)
+		{
+			PadKey(EKeys::F, false);
+			PadKey(EKeys::G, false);
+			Check(false, *FString::Printf(TEXT("the move buffer: no run qualified for the check in %.0f s of the test (%d runs)"), kBufClock, BT.Tries));
+			BT.Stage = 9;
+		}
+		else if (BT.Stage == 0 && BT.Seen != 0 && (!bRun || S->serial != BT.Seen))
+		{
+			// (a run that never gave the truck a moment in space: counted, so a game of crowded runs ends the check)
+			BT.Seen = 0;
+			Again(TEXT("no moment in space for the first press"));
+		}
+		else if (BT.Stage > 0 && (!bRun || S->serial != BT.Serial))
+		{
+			// the run ended before the check could finish (a tackle, a pile): again on the next one
+			Again(TEXT("the run ended"));
 		}
 		else if (bRun)
 		{
 			BT.T += Dt;
 			switch (BT.Stage)
 			{
-			case 0: PadKey(EKeys::F, true); BT.Serial = S->serial; BT.T = 0.f; BT.Stage = 1; break;
+			case 0:
+				// (in space, and past the sim's own gap after his catch / handoff: else the truck is refused and proves nothing)
+				BT.Seen = S->serial;
+				// (a meeting may be open - a human's is committed up to 0.7 s out and a move before its freeze commits it again -
+				// as long as its freeze is more than 0.8 s off: the truck's 0.5 s, the buffer's 150 ms and a margin. With no meeting
+				// open and no defender within 3 yd asked for, 12 of 13 runs never qualified and the test ran out of time, 1 Dec 07:29)
+				if (U->animT > 0.65 && MeetFreezeIn(U) > 0.8 && !TackleNear(U) && !S->inWrap(U) && !U->engaged && U->stun <= 0)
+				{
+					PadKey(EKeys::F, true);
+					BT.Serial = S->serial;
+					BT.Seen = 0;
+					BT.T = 0.f;
+					BT.Stage = 1;
+				}
+				break;
 			case 1: PadKey(EKeys::F, false); BT.Stage = 2; break;
 			case 2: // the truck on: wait for the window
 				// (a carrier a tackle has wrapped up - or about to: a tackler within 1.5 yd - gets no move from the sim at all,
 				// PlaySim::startMove; a press then is rightly refused and proves nothing about the buffer. Seed 7's first run
 				// was wrapped 0.23 s into the truck and the check failed, 26 Nov overnight: wait for a free carrier instead)
-				if (S->inWrap(U) || U->engaged || U->stun > 0)
+				if (S->inWrap(U) || U->engaged || U->stun > 0) { Again(TEXT("wrapped or engaged in the truck")); break; }
+				if (U->move == tag::Move::Truck && U->animT >= 0.47 && U->animT <= 0.55)
 				{
-					BT.Stage = 0;
-					break;
-				}
-				if (U->move == tag::Move::Truck && U->animT >= 0.47 && U->animT <= 0.55 && !TackleNear(U))
-				{
+					// (the second press only on a carrier still free through the buffer's 150 ms and the 0.6 s gap: no tackler
+					// within 1.5 yd, no meeting frozen or about to be)
+					if (TackleNear(U) || MeetFreezeIn(U) < 0.25) { Again(TEXT("a tackle on him at the second press")); break; }
 					BT.PressAnimT = U->animT;
 					PadKey(EKeys::G, true);
 					BT.T = 0.f;
 					BT.Stage = 3;
 				}
-				else if (BT.T > 1.5f) BT.Stage = 0; // (no truck came, or the window was missed: press again)
+				else if (BT.T > 1.5f) Again(TEXT("no truck came, or its window went by")); // (press again)
 				break;
 			case 3: PadKey(EKeys::G, false); BT.Stage = 4; break;
 			case 4:
-				if (U->move != tag::Move::StiffArm && (S->inWrap(U) || U->engaged || U->stun > 0))
+				if (U->move != tag::Move::StiffArm && (S->inWrap(U) || U->engaged || U->stun > 0 || MeetFreezeIn(U) <= 0.0))
 				{
-					// (wrapped up inside the buffer's 150 ms: the sim refuses any move then, rightly - not a lost press)
-					UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the carrier was wrapped up before the buffered stiff arm could come; again on a free run"));
-					BT.Stage = 0;
-					if (++BT.Tries >= 6) { Check(false, TEXT("the move buffer: no free run long enough to press a second move in 6 tries")); BT.Stage = 9; }
+					// (wrapped up, or his meeting frozen, inside the buffer's 150 ms: the sim refuses any move then, rightly - not
+					// a lost press)
+					Again(TEXT("wrapped up or his tackle frozen before the buffered stiff arm could come"));
 				}
 				else if (U->move == tag::Move::StiffArm)
 				{
@@ -319,7 +368,13 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 		{
 			// (a carrier wrapped up or down takes no stick input from the sim: hold R1 on a free carrier, and if a tackle takes
 			// him during the hold, let go and try again on the next run - seed 7's rerun was wrapped mid-hold, 26 Nov)
-			if (S->inWrap(S->user) || S->user->state == tag::EntState::Down)
+			// (nor one the sim has in a committed tackle meeting (PlaySim::tks, Sim/Tackle.cpp): the meeting drives him from its
+			// commit - without stick input, or past its freeze - and PlaySim::applyUser, where R1 sets Ent::protecting, is not
+			// run for him; one fast padplay run in three held R1 over a commit and failed)
+			bool bMet = false;
+			for (const tag::PlaySim::TackleCommit& K : S->tks)
+				bMet |= K.tkFate != 0 && !K.tkDone && (K.tkCar == S->user || K.tkBy == S->user || K.tkAssist == S->user);
+			if (S->inWrap(S->user) || S->user->state == tag::EntState::Down || bMet)
 			{
 				if (T.HoldT > 0.f) { PadKey(EKeys::Gamepad_RightShoulder, false); T.HoldT = 0.f; }
 				break;
@@ -412,7 +467,11 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 		// (a scrimmage down's defense: the side switched to punted on the next snap, the user then had the ball for a
 		// 15-play drive, and the two checks landed on his kickoff's cover men, who do not strafe - gate 2026-11-25 16:17)
 		if (State == EMatchState::Presnap && UserOff() && Game->phase == tag::GamePhase::Scrimmage) UserTeam = tag::other(Game->poss);
-		if (State == EMatchState::Live && S && UserDef() && S->user && S->t > 0.5 && Game->phase == tag::GamePhase::Scrimmage && S->user->side == tag::Side::Def)
+		// (and not a field goal's or a kick's: the place kick play drives both units (Sim/PlaceKick.cpp, PlaySim::thinkPlace)
+		// and the sim reads no stick for them - the strip is taken before that, the L2 strafe is not, and the quick gate of
+		// 1 Dec 04:48 failed "L2 held on defense strafes" on the field goal block unit)
+		if (State == EMatchState::Live && S && UserDef() && S->user && S->t > 0.5 && Game->phase == tag::GamePhase::Scrimmage && S->user->side == tag::Side::Def &&
+			!S->cfg.place && !S->cfg.kick)
 		{
 			if (T.HoldT == 0.f) PadKey(EKeys::Gamepad_RightShoulder, true);
 			if ((T.HoldT += Dt) > 0.1f)
@@ -427,6 +486,17 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 	case 9: // L2 held: the strafe
 		if (State == EMatchState::Live && S && UserDef() && S->user)
 		{
+			// (a defender the sim has in a committed tackle meeting runs the meeting's plan, not the stick - PlaySim::applyUser,
+			// where L2 sets Ent::strafing, is not run for him: let go and hold it again once he is free, as the R1 cover-up does)
+			bool bMet = false;
+			for (const tag::PlaySim::TackleCommit& K : S->tks)
+				bMet |= K.tkFate != 0 && !K.tkDone && (K.tkBy == S->user || K.tkAssist == S->user || K.tkCar == S->user);
+			if (bMet || S->inWrap(S->user))
+			{
+				if (T.HoldT > 0.f) { PadKey(EKeys::Gamepad_LeftTrigger, false); T.HoldT = 0.f; }
+				T.Wait = 1.f; // (step 9's: held off by a meeting this play - the play ending is no failure then, see below)
+				break;
+			}
 			if (T.HoldT == 0.f) PadKey(EKeys::Gamepad_LeftTrigger, true);
 			if ((T.HoldT += Dt) > 0.3f)
 			{
@@ -436,7 +506,12 @@ void AMatchDirector::TickPadPlayTest(float Dt)
 				T.Step = 10;
 			}
 		}
-		else if (State != EMatchState::Live && T.Step == 9 && S && !S->isLive() && S->result) { Check(false, TEXT("the play ended before L2 was held")); T.Step = 10; }
+		else if (State != EMatchState::Live && T.Step == 9 && S && !S->isLive() && S->result)
+		{
+			// (a meeting had him to the whistle: the strip and the strafe again on the next defensive play)
+			if (T.Wait > 0.f) { T.Wait = 0.f; T.Step = 8; UE_LOG(LogTemp, Display, TEXT("TAG padplaytest: the defender was in a tackle meeting to the whistle; R1 and L2 again on the next play")); }
+			else { Check(false, TEXT("the play ended before L2 was held")); T.Step = 10; }
+		}
 		break;
 	default:
 		if (T.BallStage[0] == 0)

@@ -820,7 +820,18 @@ namespace {
 // a committed catch's hand point, flat from his spot (yd: PlaySim::commitMan)
 // (2026-11-30, the catch renderer's contact-frame hands, medians out from the root: chest 57 cm, helmet-high 49, above the head
 // 30, waist 44, knees 45 - so a ball over his head 0.35 yd out and a low one 0.5, not 0.65)
-constexpr double kHandChest = 0.6, kHandHigh = 0.5, kHandOverhead = 0.35, kHandLow = 0.5, kHandShoulderF = 0.5, kHandShoulderL = 0.25, kHandToeTap = 0.6;
+// (round 3h: the renderer's measure - the capture's hands, their middle or the reaching hand, at its contact frame, from
+// the pelvis ground point in the capture's own root facing - on 519 BVH captures: chest 32 cm forward (the hips' facing 35),
+// a toe tap 34, a low ball 18 cm to the side (the hips' 13), a swat 17 forward and 38 to the side. 3c's 0.6 yd chest was
+// the furthest reach before the catch, flat, with the ball a hand beyond the wrists: the hands come in as it arrives)
+constexpr double kHandChest = 0.36, kHandHigh = 0.5, kHandOverhead = 0.35, kHandLow = 0.5, kHandShoulderF = 0.35, kHandShoulderL = 0.25, kHandToeTap = 0.6;
+constexpr double kHandLowSide = 0.15;  // yd a low ball's hand point lies to his side at most
+constexpr double kHandToeTapSide = 0.25;  // ... a toe tap's
+constexpr double kSwatF = 0.2, kSwatSide = 0.4;  // yd a swat's reach is in front of him at least, and to his side at most
+// (round 3e, the catch renderer's 14 games against the captures' contact-frame hands, forward along the committed facing:
+// over the shoulder 31-34 cm in front - 0.35 yd, not 0.5 - and a high ball 28 cm: at least 0.3 yd in front of him; a toe tap
+// reaching over the sideline is in front of him too, the over-the-shoulder reach)
+constexpr double kHandHighF = 0.3, kHandToeTapF = 0.37;
 // (a defender's play on it - a pick, a breakup in the air - keeps the old reach: the interception captures are their own,
 // and his reach is what the interception rate was fitted with)
 constexpr double kDefHandChest = 0.35, kDefHandHigh = 0.15, kDefHandLow = 0.45;
@@ -829,10 +840,10 @@ constexpr double kTurnSpeed = 6.0;            // yd/s: past it he runs on under 
 constexpr double kTurnT = 0.35;               // s he takes to turn to it before the catch
 /** The way a man faces at the ball (Ball::fcManFace): slow, to the ball; on the run, his run - unless turn is set, he is
  *  under kTurnSpeed and the ball comes from more than kTurnFace off it (a check-down, a back settling): then to the ball.
- *  in: the way the ball comes from (unit). */
-double catchFace(const V2& vel, const V2& in, bool turn) {
+ *  in: the way the ball comes from (unit); look: when set, where he faces when not running (PlanMan::look, a toe tap). */
+double catchFace(const V2& vel, const V2& in, bool turn, const V2& look = V2{0, 0}) {
   const double sp = len(vel);
-  if (sp <= 3.0) return angleOf(in);
+  if (sp <= 3.0) return len(look) > 0.5 ? angleOf(look) : angleOf(in);
   if (turn && sp < kTurnSpeed && dot(scale(vel, 1.0 / sp), in) < std::cos(kTurnFace)) return angleOf(in);
   return angleOf(vel);
 }
@@ -1304,8 +1315,10 @@ void PlaySim::alignDefense() {
     const bool strongL = nl >= nr;
     set("SS", L + (gl ? 4 : 7.5), by + (strongL ? 5.5 : -5.5));
   }
-  // never let defenders line up in the neutral zone
-  for (Ent* e : def) e->pos.x = (std::max)(e->pos.x, L + 0.95);
+  // never let defenders line up in the neutral zone, nor past the back of the end zone (a two-high shell at a try from the
+  // 2 put both safeties 12.5 yd deep, half a yard out of bounds behind the end line: 9 men on the field at the snap, the
+  // fast shots gate)
+  for (Ent* e : def) e->pos.x = (std::min)((std::max)(e->pos.x, L + 0.95), (std::max)(L + 0.95, END_LINE - 0.75));
   spaceFront(false);
 }
 
@@ -3015,6 +3028,9 @@ void PlaySim::step(double dt) {
   }
   updateEngagements(dt);
   collide();
+  // (a quarterback a body has pushed off his action's path takes it from where he is - also on a step his think does not
+  // reach his own (stunned: a capture's body driven through him kept pushing him 0.66 yd off it, never taken up, 3f)
+  if (qb) qbRebase(qb);
   noteWinReps();
   for (Ent* e : off) {
     // (a lineman 16 yd downfield is done blocking, whatever he was doing: a block was once carried 40 yd past the line)
@@ -3688,9 +3704,12 @@ void PlaySim::think(Ent* e, double dt) {
   // a tackle committed at reach time (Sim/Tackle.cpp): the carrier holds his line to the contact, the tackler runs his
   // plan to his place on him - a human's man on his stick until the freeze (moving him re-commits it), the plan after it
   // (a human's man with nothing on the stick or the buttons keeps to the commitment too: only his input moves him off it)
+  // (R1 is his input too: a carrier covering up - or letting go of it, for the step that takes it off - is his own, so
+  // applyUser sets it and the meeting is committed again with it; held to the meeting, the step that sets it never ran,
+  // 2026-12-01)
   auto humanInput = [&]() {
     const UserInput& in = inputOf(e);
-    return len(in.move) >= 0.05 || in.stickMove != Move::None || in.juke || in.dive;
+    return len(in.move) >= 0.05 || in.stickMove != Move::None || in.juke || in.dive || (e->hasBall && (in.protectBall || e->protecting));
   };
   if (const TackleCommit* k = tkOpen(e); k && !(e->userControlled && t < k->tkFreezeT - 1e-9 && humanInput())) {
     if (e == k->tkCar) {
@@ -4558,7 +4577,6 @@ bool isMove(QbAct k) {
 constexpr double kMoveThrowV = 2.5 * kM;   // a throw on the move: 2.5 m/s or more at the commit (the captures' 2.5-5.5)
 constexpr double kThrowStep = 0.4 * kM;    // a set throw's step into it (the captures: 0.27-0.51 m over the wind-up)
 constexpr double kThrowStepV = 0.6 * kM;   // ... his speed along it at the release (root 0.5-1.5 m/s through it)
-constexpr double kTrackMax = 3.0;          // yd/s he may make up off his action's path in a step (after a bump)
 constexpr double kRebase = 0.4;            // yd off his action's path (bumped) before he takes it from where he is
 constexpr double kArmFwd = 0.12;          // s of the wind-up the arm is coming through (cock to release: 0.03-0.2, median 0.125)
 constexpr double kHitThrowErr = 2.5;       // x a throw's placement error when he is hit as he throws
@@ -6422,7 +6440,7 @@ void PlaySim::move(Ent* e, double dt) {
     const V2 pv = qbAct.velAt(t);
     V2 v = scale(sub(qbAct.posAt(t), e->pos), 1.0 / dt);
     const V2 dv = sub(v, pv);
-    if (len(dv) > kTrackMax) v = add(pv, scale(norm(dv), kTrackMax));
+    if (len(dv) > kQbTrackMax) v = add(pv, scale(norm(dv), kQbTrackMax));  // (yd/s he may make up off its path in a step after a bump)
     e->vel = v;
   } else {
     e->vel = steerVel(e, e->vel, e->want, dt);
@@ -6488,7 +6506,7 @@ void PlaySim::move(Ent* e, double dt) {
   // a receiver turning to a ball from well off his run (catchFace) comes round to it over the last kTurnT s - square to it
   // at the play (Ball::fcManFace is this at the play)
   if (const PlanMan* pm = planOf(e); pm && pm->T - t < 0.6) {
-    const double to = catchFace(e->vel, pm->in, pm->turn);
+    const double to = catchFace(e->vel, pm->in, pm->turn, pm->look);
     if (ns > 3.0) {
       const double run = angleOf(e->vel);
       const double f = clamp(1 - (pm->T - t) / kTurnT, 0.0, 1.0);
@@ -6859,6 +6877,9 @@ void PlaySim::collide() {
       if (ga && gb) continue;
       if (a->engaged == b || b->engaged == a) continue;
       if (ka && ka == tkOpen(b)) continue;
+      // (nor a man in a capture and the man a pass's play is committed to: neither can give way - the capture's path is the
+      // renderer's, the pass's man is held to his commitment - and pushing him off it broke the play's commit, round 3h)
+      if ((ga && planOf(b)) || (gb && planOf(a))) continue;
       // a rusher who has just beaten his man goes past him (the rip, the swim): the two do not collide while the beaten
       // blocker is still reeling. (The win used to move the rusher half a yard past his man in one tick instead.)
       if ((a->slipT > 0 && contains(a->beatBy, b)) || (b->slipT > 0 && contains(b->beatBy, a))) continue;  // (pass rush wins: a run block shed leaves the man in the hole)
@@ -7145,6 +7166,17 @@ struct PlanStats {
   std::vector<double> failT, failD;
   std::map<std::string, std::vector<double>> reach;  // (a receiver's hand point, flat from him, by class)
   long recv = 0, behind = 0, behindSlow = 0, behindFar = 0, turned = 0;              // (... the ball behind his shoulders' line; men turned to it off their run)
+  // (a receiver's committed hand point along his facing, x forward / y left (yd), by class and how the contact was found:
+  // "spot" on his spot, "reach" the arms' fallback; and the arrival model's run against the facing he is committed to, deg)
+  std::map<std::string, std::vector<double>> handX, handY, runOff;
+  // (the interceptions made: on the first play, or off a tip - by what tipped it: 2 a receiver's drop, 3 / 30 a breakup)
+  std::map<std::string, long> ints;
+  int tipKind = 0;
+  // (a receiver at his catch, by class: his speed and downfield speed (yd/s), contested)
+  std::map<std::string, std::vector<double>> catchSp, catchVx;
+  std::map<std::string, long> catchCont;
+  std::string lastCatch;                                  // (the class of the last catch: YAC by class)
+  std::map<std::string, std::vector<double>> yacBy;
   const bool on = std::getenv("TAG_PLAN_STATS") != nullptr;
   static double pct(std::vector<double>& v, double q) {
     if (v.empty()) return 0;
@@ -7167,6 +7199,24 @@ struct PlanStats {
     std::printf("  a receiver's hand point flat from him (yd, p50 / p90):");
     for (auto& kv : reach) std::printf(" %s %.2f / %.2f", kv.first.c_str(), pct(kv.second, 0.5), pct(kv.second, 0.9));
     std::printf("; the ball behind his shoulders' line %ld of %ld (%.1f%%; %ld of them under %.0f yd/s, %ld over 0.3 yd behind); turned to it off his run %ld\n", behind, recv, 100.0 * behind / (std::max)(1L, recv), behindSlow, kTurnSpeed, behindFar, turned);
+    std::printf("  interceptions:");
+    for (auto& kv : ints) std::printf(" %s %ld", kv.first.c_str(), kv.second);
+    std::printf("\n  YAC by catch class (n, mean):");
+    for (auto& kv : yacBy) { double m = 0; for (double x : kv.second) m += x / kv.second.size(); std::printf(" %s %zu %.2f", kv.first.c_str(), kv.second.size(), m); }
+    std::printf("\n  a receiver at his catch (n, speed p50, downfield speed p50 / mean yd/s, contested %%):");
+    for (auto& kv : catchSp) {
+      std::vector<double>& vx = catchVx[kv.first];
+      double m = 0;
+      for (double x : vx) m += x / (std::max)(size_t(1), vx.size());
+      std::printf(" %s %zu %.2f %.2f/%.2f %.0f%%", kv.first.c_str(), kv.second.size(), pct(kv.second, 0.5), pct(vx, 0.5), m, 100.0 * catchCont[kv.first] / (std::max)(size_t(1), kv.second.size()));
+    }
+    std::printf("\n  a receiver's committed hand point along his facing (yd: n, forward p10 / p50 / p90, left |p50|; the model's run off his facing p50 / p90 deg):\n");
+    for (auto& kv : handX) {
+      std::vector<double> ay;
+      for (double y : handY[kv.first]) ay.push_back(std::fabs(y));
+      std::vector<double>& ro = runOff[kv.first];
+      std::printf("    %-14s %5zu  %6.2f %6.2f %6.2f  %5.2f  %5.0f %5.0f\n", kv.first.c_str(), kv.second.size(), pct(kv.second, 0.1), pct(kv.second, 0.5), pct(kv.second, 0.9), pct(ay, 0.5), pct(ro, 0.5), pct(ro, 0.9));
+    }
   }
 } gPlan;
 }  // namespace
@@ -7595,6 +7645,7 @@ void PlaySim::commitPass(const char* why) {
         b.fcT = bt + dt;
       }
     }
+    if (atRelease && gPlan.on) gPlan.ints["release fate " + std::to_string(b.fcFate)]++;  // (the forecast's outcome at the release)
     if (atRelease) {
       b.fcFate0 = b.fcFate, b.fcBy0 = b.fcBy, b.fcAt0 = b.fcAt, b.fcZ0 = b.fcZ, b.fcT0 = b.fcT, b.fc2Fate0 = b.fc2Fate, b.fc2By0 = b.fc2By;
       b.fc2At0 = b.fc2At, b.fc2Z0 = b.fc2Z, b.fc2T0 = b.fc2T, b.fcDefBy0 = b.fcDefBy;
@@ -7975,7 +8026,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
   // pass's placement there, his spot, and his plan run forward to it with the sim's own law (as move() will run it)
   struct Try {
     CatchClass cls = CatchClass::None;
-    V2 spot{0, 0}, at{0, 0}, vel{0, 0}, in{1, 0};
+    V2 spot{0, 0}, at{0, 0}, vel{0, 0}, in{1, 0}, runDir{1, 0};
     double miss = 1e9;
   };
   auto attempt = [&](size_t j) {
@@ -7991,6 +8042,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     const double runSp = len(run);
     const V2 toBall = sub(bf, e->pos);
     const V2 runDir = runSp > 0.5 ? scale(run, 1.0 / runSp) : len(toBall) > 0.05 ? norm(toBall) : scale(r.in, -1.0);
+    r.runDir = runDir;
     // where his hands meet it, flat from his spot on the turf (his pelvis's ground point): toward the ball coming in, as
     // far out as the catch captures hold it (the hands' furthest reach before the ball is secured, 373 Catching captures,
     // pelvis to the wrists' midpoint flat, p50: chest 0.46 m, high 0.38 m, low 0.50 m - and the ball a hand beyond the
@@ -8021,43 +8073,95 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
       r.cls = CatchClass::Chest;
       hf = scale(r.in, defMan ? kDefHandChest : kHandChest);
     }
-    r.spot = sub(bf, hf);
-    if (!defMan) {
-      // (his feet in: and if that puts the ball back over his body - at the end line, the sideline - he takes it to his side)
-      r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
-      if (dist(r.spot, bf) < 0.2 && B.z > 0.5 * hm && B.z < sh + 0.45) {
-        const V2 lat{-r.in.y, r.in.x};
-        const double sgn = clamp(bf.y + lat.y * 0.35, 0.35, FIELD_W - 0.35) == bf.y + lat.y * 0.35 ? 1.0 : -1.0;
-        r.spot = add(bf, scale(lat, 0.35 * sgn));
-        r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
+    // a receiver's hand point in the frame of the way he will face at it (catchFace - the facing commitMan commits him
+    // to): the hands in front of him as the captures have them. On the run with the ball coming from behind the way he
+    // faces, "toward the ball" was behind him - 0.46 yd behind at the median, relabelled over the shoulder after the fact
+    // (2026-11-30, the catch renderer: 39 cm behind against the captures' 31-34 cm in front): that is an over-the-shoulder
+    // catch, out in front and to the ball's side. The facing is first the arrival model's run; when the run his plan makes
+    // arrives facing more than 20 deg off it, the hands are laid again in that one (once)
+    // (and a defender's swat the same way, in the facing he is committed to - his run on the run: "toward where the ball
+    // comes from" put a trailing man's hand behind him, 18 cm, the renderer's body 92 cm off the sim's man, round 3h)
+    const bool layR = (!defMan && kind <= 2 && r.cls != CatchClass::Dive) || (kind == 3 && r.cls == CatchClass::Swat);
+    const CatchClass cls0 = r.cls;
+    const V2 hf0 = hf;
+    auto layIn = [&](const V2& f) {
+      r.cls = cls0;
+      const V2 l{-f.y, f.x};
+      double hx = dot(hf0, f), hy = dot(hf0, l);
+      if (r.cls == CatchClass::Chest && hx < 0) r.cls = CatchClass::Shoulder;
+      if (r.cls == CatchClass::Shoulder) {
+        hx = kHandShoulderF;
+        hy = std::fabs(hy) > 0.05 ? (hy > 0 ? kHandShoulderL : -kHandShoulderL) : (dot(toBall, l) >= 0 ? kHandShoulderL : -kHandShoulderL);
+      } else if (r.cls == CatchClass::High) {
+        hx = (std::max)(hx, kHandHighF);
+      } else if (r.cls == CatchClass::ToeTap) {
+        hx = kHandToeTapF;
+        hy = clamp(hy, -kHandToeTapSide, kHandToeTapSide);
+      } else if (r.cls == CatchClass::Low) {
+        hy = clamp(hy, -kHandLowSide, kHandLowSide);
+      } else if (r.cls == CatchClass::Swat) {
+        hx = (std::max)(hx, kSwatF);
+        hy = clamp(hy, -kSwatSide, kSwatSide);
       }
+      hf = add(scale(f, hx), scale(l, hy));
+    };
+    // (the classes that turn to a ball from well off his run - PlanMan::turn: a receiver's but over the shoulder, a toe tap;
+    // never a defender's)
+    auto turnsFor = [defMan](CatchClass c) { return !defMan && c != CatchClass::Shoulder && c != CatchClass::ToeTap; };
+    // his spot from the hand point, and his plan run forward to it with the sim's own law (as move() will run it)
+    auto runPlan = [&]() {
+      r.spot = sub(bf, hf);
+      if (!defMan) {
+        // (his feet in: and if that puts the ball back over his body - at the end line, the sideline - he takes it to his side)
+        r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
+        if (dist(r.spot, bf) < 0.2 && B.z > 0.5 * hm && B.z < sh + 0.45) {
+          const V2 lat{-r.in.y, r.in.x};
+          const double sgn = clamp(bf.y + lat.y * 0.35, 0.35, FIELD_W - 0.35) == bf.y + lat.y * 0.35 ? 1.0 : -1.0;
+          r.spot = add(bf, scale(lat, 0.35 * sgn));
+          r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
+        }
+      }
+      PlanMan q;
+      q.e = e;
+      q.on = true;
+      q.spot = r.spot;
+      q.T = T;
+      q.in = r.in;
+      q.goT = (std::min)(goT, T - 0.3);  // (a third of a second at least to get to his spot)
+      q.route = route;
+      q.hold = e->vel;
+      const int n = (std::max)(0, static_cast<int>(std::lround((T - bt) / SIM_DT)));
+      V2 p = e->pos, v = e->vel;
+      size_t idx = e->routeIdx;
+      double pd = e->pressDelay;
+      for (int k = 0; k < n; k++) {
+        const double posT = bt + k * SIM_DT;
+        if (pd > 0 && (k > 0 || stepMoved_)) pd -= SIM_DT;  // (at the top of a step its own has been taken off)
+        const V2 w = planWantAt(q, e, p, v, posT, idx, pd);
+        v = steerLaw(e, v, w, SIM_DT, nullptr);
+        const double ns = len(v);
+        if (ns > e->vmax) v = scale(v, e->vmax / ns);
+        p = add(p, scale(v, SIM_DT));
+      }
+      r.at = p;
+      r.vel = v;
+      r.miss = dist(p, r.spot);
+      pm = q;
+    };
+    // (a toe tap not on the run faces the ball where he meets it: PlanMan::look)
+    auto lookFor = [&](CatchClass c, const V2& from) { return c == CatchClass::ToeTap && dist(bf, from) > 0.05 ? norm(sub(bf, from)) : V2{0, 0}; };
+    if (layR) {
+      const V2 f = fromAngle(catchFace(scale(runDir, runSp), r.in, turnsFor(r.cls), lookFor(r.cls, e->pos)));
+      layIn(f);
+      runPlan();
+      const V2 fa = fromAngle(catchFace(r.vel, r.in, turnsFor(r.cls), lookFor(r.cls, r.at)));
+      if (dot(fa, f) < std::cos(20 * kPi / 180)) {
+        layIn(fa);
+        runPlan();
+      }
+    } else {
+      runPlan();
     }
-    PlanMan q;
-    q.e = e;
-    q.on = true;
-    q.spot = r.spot;
-    q.T = T;
-    q.in = r.in;
-    q.goT = (std::min)(goT, T - 0.3);  // (a third of a second at least to get to his spot)
-    q.route = route;
-    q.hold = e->vel;
-    const int n = (std::max)(0, static_cast<int>(std::lround((T - bt) / SIM_DT)));
-    V2 p = e->pos, v = e->vel;
-    size_t idx = e->routeIdx;
-    double pd = e->pressDelay;
-    for (int k = 0; k < n; k++) {
-      const double posT = bt + k * SIM_DT;
-      if (pd > 0 && (k > 0 || stepMoved_)) pd -= SIM_DT;  // (at the top of a step its own has been taken off)
-      const V2 w = planWantAt(q, e, p, v, posT, idx, pd);
-      v = steerLaw(e, v, w, SIM_DT, nullptr);
-      const double ns = len(v);
-      if (ns > e->vmax) v = scale(v, e->vmax / ns);
-      p = add(p, scale(v, SIM_DT));
-    }
-    r.at = p;
-    r.vel = v;
-    r.miss = dist(p, r.spot);
-    pm = q;
     return r;
   };
   // the contact the arrival's model gave first, then the steps around it, nearer first: the first his legs get him to
@@ -8113,7 +8217,11 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     const bool arms = r.cls == CatchClass::Swat ? hl <= hm * 0.5 + 0.65 && B.z < hm + 0.9 : r.cls != CatchClass::Dive && handsAt(hm, hl, B.z) && (hl >= 0.2 || B.z > sh + 0.3 || B.z < 0.5 * hm);
     // (the reach most like the captures' own: the ball kHandChest out)
     const double canon = defMan ? kDefHandChest + 0.05 : kHandChest;
-    if (arms && std::fabs(hl - canon) + near < reachScore) reachScore = std::fabs(hl - canon) + near, reachT = r, reachJ = static_cast<size_t>(j);
+    // (a receiver's: a step where the ball is in front of the way he faces before one where it has gone by him - every yard
+    // behind him counts as a yard off the canonical reach; which steps his arms make is unchanged)
+    // (and a defender's swat: a reach behind the way he faces put the swat's point behind him, round 3h)
+    const double back = (!defMan && kind <= 2) || kind == 3 ? (std::max)(0.0, -dot(hfa, fromAngle(fc))) : 0.0;
+    if (arms && std::fabs(hl - canon) + near + back < reachScore) reachScore = std::fabs(hl - canon) + near + back, reachT = r, reachJ = static_cast<size_t>(j);
     const bool layout = (defMan ? kind >= 3 && !soon : kind <= 2) && B.z <= 1.25 && B.z >= 0.1 && hl >= 0.3 && hl <= 1.9 && B.x < 99.0 && dot(scale(hfa, 1.0 / hl), fromAngle(fc)) > 0.5;
     if (layout && hl + near < diveScore) diveScore = hl + near, diveT = r, diveJ = static_cast<size_t>(j);
   }
@@ -8142,17 +8250,25 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
   cls = best.cls;
   manAt = best.at;
   manVel = best.vel;
-  face = catchFace(best.vel, best.in, pm.turn);
+  pm.look = !defMan && kind <= 2 && best.cls == CatchClass::ToeTap && jsHypot(B.x - best.at.x, B.y - best.at.y) > 0.05 ? norm(V2{B.x - best.at.x, B.y - best.at.y}) : V2{0, 0};
+  face = catchFace(best.vel, best.in, pm.turn, pm.look);
   const V2 hfa{B.x - best.at.x, B.y - best.at.y};
   const V2 fd = fromAngle(face);
   hand = V3{dot(hfa, fd), fd.x * hfa.y - fd.y * hfa.x, B.z};
   side = hand.y > 0.12 ? 1 : hand.y < -0.12 ? -1 : 0;
   // (a ball he meets behind the way he faces, on the run, is taken over his shoulder)
+  const CatchClass cls0 = cls;
   if (!defMan && hand.x < -0.15 && B.z >= 0.5 * hm && (cls == CatchClass::Chest || cls == CatchClass::High || cls == CatchClass::Low)) cls = CatchClass::Shoulder;
+  if (gPlan.on && ((!defMan && kind <= 2) || kind == 3)) {
+    const std::string k = std::string(catchClassName(cls)) + (cls != cls0 ? "<" + std::string(catchClassName(cls0)) : "") + (how == 1 ? " spot" : how == 2 ? " reach" : " lay");
+    gPlan.handX[k].push_back(hand.x);
+    gPlan.handY[k].push_back(hand.y);
+    gPlan.runOff[k].push_back(std::fabs(std::remainder(angleOf(best.runDir) - face, 2 * kPi)) * 180 / kPi);  }
   return true;
 }
 
 void PlaySim::commitTip(int kind, Ent* tipper) {
+  gPlan.tipKind = kind;
   // the tipped ball's play, off the ball as it really comes off: its flight is exact from here, and the man who plays it
   // is got to his spot the same way as the first play's (a change from the release's is an overturn, "tip: ...")
   Ball& b = ball;
@@ -8315,6 +8431,7 @@ void PlaySim::playFirst() {
     return;
   }
   if (b.fcFate == 4) {
+    if (gPlan.on) gPlan.ints["first"]++;
     gContact.add(b.fcContBy == e && !b.fcBatted && b.fcTipKind == 30 ? 4 : 6, e, b.pos);
     intBlind = !canSeeBall(e);  // (telemetry: never, with eyes on the ball - the commit gives a pick only to a man who sees it)
     intFaceDeg = ballFacingDeg(e);
@@ -8404,6 +8521,7 @@ void PlaySim::playSecond() {
     return;
   }
   if (b.fc2Fate == 4) {
+    if (gPlan.on) gPlan.ints["tip " + std::to_string(gPlan.tipKind)]++;
     gContact.add(6, e, b.pos);
     intBlind = !canSeeBall(e);
     intFaceDeg = ballFacingDeg(e);
@@ -8435,6 +8553,13 @@ void PlaySim::catchBy(Ent* e, bool dive, bool contested) {
       catchNear = o->man == e ? 0 : o->man ? 1 : !o->zone.empty() ? 2 : 3;
     }
   gContact.add(dive ? 1 : 0, e, b.pos);
+  if (gPlan.on && b.fcBy == e) {
+    const std::string k = catchClassName(b.fcClass);
+    gPlan.catchSp[k].push_back(len(e->vel));
+    gPlan.catchVx[k].push_back(e->vel.x);
+    gPlan.catchCont[k] += contested;
+    gPlan.lastCatch = k + (contested ? " cont" : "");
+  }
   ev(dive ? "divecatch" : "catch", e);
   e->anim = Anim::Catch;
   e->animT = 0;
@@ -8768,6 +8893,7 @@ void PlaySim::endPlay(const std::string& reason) {
       if (e->wrIn && e->p) r.winReps.push_back(PlayResult::WinRep{e->p, e->side == Side::Def, e->wrCls, e->wrEng, e->wrBeat, e->wrFree});
   r.airYards = catcher ? jsRoundI(catchX - L) : ball.targetSpot ? jsRoundI(ball.targetSpot->x - L) : 0;
   r.yac = (catcher && !intBy) ? jsRoundI(endX - catchX) : 0;
+  if (gPlan.on && catcher && !intBy) gPlan.yacBy[gPlan.lastCatch].push_back(endX - catchX);
   r.deepContested = deepContested;
   r.catchSep = catchSep;
   r.throwSep = throwSep;

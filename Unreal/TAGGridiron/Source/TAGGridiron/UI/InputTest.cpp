@@ -5,6 +5,7 @@
 // at a dozen angles and lengths, through a pad of the hub's and through the controller ("stick ..." lines). PASS / FAIL
 // lines, "TAG inputtest done", then the game exits.
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
@@ -187,7 +188,7 @@ void SGridironOverlay::StartInputTest()
 
 	// ---- a play call: formation families (R1), formations (d-pad up / down), pages (d-pad left / right)
 	Do([W] { if (auto O = W.Pin()) if (O->Director) O->Director->StartMatch(O->SelHome, O->SelAway, true, true, 1, false, 300); });
-	Do([S] { S->StepT = FPlatformTime::Seconds(); });
+	Do([S] { S->StepT = TagClock::Now(); });
 	Until([W, S, Check]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();
@@ -230,7 +231,7 @@ void SGridironOverlay::StartInputTest()
 			UE_LOG(LogTemp, Display, TEXT("TAG inputtest waiting for the play call: state %d, kick meter %d stage %d, right stick (%.2f, %.2f) cooked y %.2f, modal %d"),
 				static_cast<int32>(D.State), D.UK.bOn ? 1 : 0, D.UK.Stage, RS.X, RS.Y, PC ? PC->GetInputAnalogKeyState(EKeys::Gamepad_RightY) : 0.f, O->HasModal() ? 1 : 0);
 		}
-		if (FPlatformTime::Seconds() - S->StepT > 150) { Check(false, TEXT("no play call within 150 s")); S->I = S->Steps.Num() - 2; return false; }
+		if (TagClock::Now() - S->StepT > 150) { Check(false, TEXT("no play call within 150 s")); S->I = S->Steps.Num() - 2; return false; }
 		return false;
 	});
 	Frames(30);
@@ -274,11 +275,11 @@ void SGridironOverlay::StartInputTest()
 		const int32 DA = H.Find(FInputDeviceId::CreateFromInternalId(A), true);
 		const int32 Twin = H.Dev(DA) && H.Dev(DA)->TwinOf >= 0 ? A : B;
 		Send(Twin, EKeys::Gamepad_DPad_Left, true);
-		S->StepT = FPlatformTime::Seconds();
+		S->StepT = TagClock::Now();
 	});
 	// (the hub gives the pad's own copy a quarter second to come: wait that out in time, not frames - 30 frames at 175 fps
 	// were 0.19 s, and the check ran before the hub had decided)
-	Until([S] { return FPlatformTime::Seconds() - S->StepT > 0.45; });
+	Until([S] { return TagClock::Now() - S->StepT > 0.45; });
 	Frames(2);
 	Do([] { Send(A, EKeys::Gamepad_DPad_Left, false); Send(B, EKeys::Gamepad_DPad_Left, false); });
 	Do([Check]
@@ -292,10 +293,10 @@ void SGridironOverlay::StartInputTest()
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Bottom, true); });
 	Frames(3);
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Bottom, false); });
-	Do([S] { S->StepT = FPlatformTime::Seconds(); });
+	Do([S] { S->StepT = TagClock::Now(); });
 	// (on defense the CPU snaps when its walk-up is done, 5.7-6.6 s after the call: 3.5 s into the pre-snap, not a fixed 6 s that
 	// the snap can beat - 28 Nov, the panel opened and the snap closed it before the check)
-	Until([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && O->Director && O->Director->State == EMatchState::Presnap && FPlatformTime::Seconds() - S->StepT > 3.5) || FPlatformTime::Seconds() - S->StepT > 20.0; });
+	Until([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && O->Director && O->Director->State == EMatchState::Presnap && TagClock::Now() - S->StepT > 3.5) || TagClock::Now() - S->StepT > 20.0; });
 	Shot(TEXT("presnap"));
 	Do([] { Send(C, EKeys::Gamepad_FaceButton_Left, true); });
 	Frames(3);
@@ -345,8 +346,8 @@ void SGridironOverlay::StartUiShots()
 	};
 	auto UntilT = [S](TFunction<bool()> F, double Secs)
 	{
-		S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); return true; });
-		S->Steps.Add([S, F, Secs] { return F() || FPlatformTime::Seconds() - S->StepT > Secs; });
+		S->Steps.Add([S] { S->StepT = TagClock::Now(); return true; });
+		S->Steps.Add([S, F, Secs] { return F() || TagClock::Now() - S->StepT > Secs; });
 	};
 
 	Frames(60);
@@ -489,8 +490,8 @@ void SGridironOverlay::StartCallTour()
 	};
 	auto UntilT = [S](TFunction<bool()> F, double Secs)
 	{
-		S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); return true; });
-		S->Steps.Add([S, F, Secs] { return F() || FPlatformTime::Seconds() - S->StepT > Secs; });
+		S->Steps.Add([S] { S->StepT = TagClock::Now(); return true; });
+		S->Steps.Add([S, F, Secs] { return F() || TagClock::Now() - S->StepT > Secs; });
 	};
 	// a tab by its id (a family / front), its first set, every type, the first page
 	auto ToTab = [Do, W](const FString& Id)

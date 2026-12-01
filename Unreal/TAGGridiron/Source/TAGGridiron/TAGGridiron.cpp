@@ -15,6 +15,7 @@
 #include "Components/SkinnedMeshComponent.h"
 #include "HAL/IConsoleManager.h"
 #include "UObject/UObjectIterator.h"
+#include "Game/TagClock.h"
 
 /**
  * Generic timed screenshot for any map (used by Tools/Art/compare_shots.py for look comparisons):
@@ -29,6 +30,7 @@ class FTAGGridironModule : public FDefaultGameModuleImpl
 public:
 	virtual void StartupModule() override
 	{
+		TagClock::Init(); // -TagFast: the fixed step, no frame cap (Game/TagClock.h)
 		SerialFirstFrames();
 		float At = -1.f;
 		if (FParse::Value(FCommandLine::Get(), TEXT("TagShotAt="), At) && At >= 0.f)

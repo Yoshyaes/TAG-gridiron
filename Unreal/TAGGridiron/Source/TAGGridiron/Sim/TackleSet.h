@@ -43,10 +43,12 @@ inline bool capClean(const Cap& c) {
 }
 
 /** Whether the sim can commit the capture at all (what the load order is made of): not a stumble, a tackler in it, and not
- *  one that holds the carrier up past 2 s before his ball is down (Tackle.cpp's kMaxSpotT: never picked, so never loaded). */
-constexpr float kSetMaxSpotT = 2.0f;
+ *  one that holds the carrier up past 2 s before his ball is down (Tackle.cpp's kMaxSpotT), nor one whose carrier is already
+ *  down at its contact (Tackle.cpp's kMinDownT): never picked, so never loaded. */
+constexpr float kSetMaxSpotT = 2.0f, kSetMinDownT = 0.1f;
 inline bool capCommittable(const Cap& c) {
-  return c.kind != Stumble && setHasMan(c.t) && !((c.kind == Tackle || c.kind == Sack || c.kind == Gang) && c.spotT > kSetMaxSpotT);
+  const bool tk = c.kind == Tackle || c.kind == Sack || c.kind == Gang;
+  return c.kind != Stumble && setHasMan(c.t) && !(tk && c.spotT > kSetMaxSpotT) && !(tk && setHasMan(c.c) && c.c.downT >= 0 && c.c.downT < kSetMinDownT);
 }
 
 /** Capture indices in load order for a draw (see the top of the file). */

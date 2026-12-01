@@ -1,4 +1,5 @@
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 #include "Game/ForesightLab.h" // (foresight lab)
 #include "Game/PassPlan.h"
@@ -142,6 +143,7 @@ void AMatchDirector::BeginPlay()
 	Super::BeginPlay();
 	PostTickHandle = FWorldDelegates::OnWorldPostActorTick.AddUObject(this, &AMatchDirector::OnPostActorTick);
 	TagResult::StartWatchdog(); // -TagTimeout=<s>: a test run that hangs ends with status 2 (Game/TagResult.h)
+	TagClock::OnGameStart(); // (-TagFast: the step logged, Slate's widgets on it - Game/TagClock.h)
 	FTagLatency::Get().Start(); // the frame-pacing A/B flags, the latency log (Game/TagLatency.h)
 	ATagBooth::WarmService(); // the booth's voices load while the menus are up
 	if (!FParse::Param(FCommandLine::Get(), TEXT("TagNoAudio"))) Audio = GetWorld()->SpawnActor<ATagAudio>();
@@ -225,6 +227,7 @@ void AMatchDirector::BeginPlay()
 	if (GEngine && GEngine->GameViewport)
 	{
 		GEngine->GameViewport->AddViewportWidgetContent(SAssignNew(Overlay, SGridironOverlay).Director(this), 10);
+		TagClock::TickWidgetWithoutDraw(Overlay); // (-TagFast -nullrhi: Slate does not tick it - Game/TagClock.h)
 	}
 	tag::Weather W;
 	W.tempF = 60;
@@ -265,7 +268,7 @@ void AMatchDirector::BeginPlay()
 	{
 		double QLen = 900.0;
 		FParse::Value(FCommandLine::Get(), TEXT("TagQuarterLen="), QLen);
-		SoakStart = FPlatformTime::Seconds();
+		SoakStart = TagClock::Now();
 		bWatch = true;
 		int32 SoakWx = 1; // dry unless -TagWeather= asks for wind (2), rain (3) or snow (4)
 		FParse::Value(FCommandLine::Get(), TEXT("TagWeather="), SoakWx);
@@ -292,7 +295,7 @@ void AMatchDirector::BeginPlay()
 	else if (FParse::Param(FCommandLine::Get(), TEXT("TagHighlights")))
 	{
 		bHighlights = true;
-		HlStart = FPlatformTime::Seconds();
+		HlStart = TagClock::Now();
 		if (Overlay) Overlay->SetBroadcastOnly(true);
 		bHlFull = FParse::Param(FCommandLine::Get(), TEXT("TagHlFull"));
 		double HlQLen = 900.0;
@@ -2538,8 +2541,7 @@ void AMatchDirector::TickHighlights(float Dt)
 		bHlHeld = bBusy;
 		bEnginePaused = bBusy;
 		UGameplayStatics::SetGamePaused(this, bBusy);
-		UE_LOG(LogTemp, Display, TEXT("TAG hl %s for compiles at clip %d"), bBusy ? TEXT("hold") : TEXT("resume"), HlClip);
-	}
+		UE_LOG(LogTemp, Display, TEXT("TAG hl %s for compiles at clip %d"), bBusy ? TEXT("hold") : TEXT("resume"), HlClip);	}
 	if (bBusy) return;
 	if (Overlay) Overlay->SetHint(TEXT(""));
 	const bool bRec = State == EMatchState::Live || State == EMatchState::Post || State == EMatchState::Replay ||
@@ -2621,12 +2623,12 @@ void AMatchDirector::TickHighlights(float Dt)
 	// -TagHlMaxClips=<n>: a filmed full game stops after n clips (the sim is deterministic: the same n plays every run,
 	// for like-for-like measurements in a third of the time)
 	static int32 FullMax = FParse::Value(FCommandLine::Get(), TEXT("TagHlMaxClips="), FullMax) ? FullMax : 0;
-	if (bHlFull ? ((bFinal || (FullMax > 0 && HlClip >= FullMax)) && !bHlInClip) : ((HlClip >= MaxClips && !bHlInClip) || FPlatformTime::Seconds() - HlStart > 1500.0 || bFinal))
+	if (bHlFull ? ((bFinal || (FullMax > 0 && HlClip >= FullMax)) && !bHlInClip) : ((HlClip >= MaxClips && !bHlInClip) || TagClock::Now() - HlStart > 1500.0 || bFinal))
 	{
 		if (bHlFull) HlFlush();
 		UE_LOG(LogTemp, Display, TEXT("TAG hl done: %d clips%s"), HlClip, bFinal ? TEXT(" (final)") : TEXT(""));
 		if (bHlFull && Game)
-			UE_LOG(LogTemp, Display, TEXT("TAG hl final score %d-%d after %.0f s"), Game->score.away, Game->score.home, FPlatformTime::Seconds() - HlStart);
+			UE_LOG(LogTemp, Display, TEXT("TAG hl final score %d-%d after %.0f s"), Game->score.away, Game->score.home, TagClock::Now() - HlStart);
 		FPlatformMisc::RequestExit(false);
 	}
 }
@@ -2654,7 +2656,7 @@ void AMatchDirector::HlTelemetry(int32 Frame)
 	// where each man is on screen (0..1, for the framing check) and how close the referee is to anyone (cm)
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 	FVector2D VP(1.0, 1.0);
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 	// refd: the closest any official on the field (the referee and the crew) comes to a player
 	float RefD = NAN;
 	TArray<AAthlete*, TInlineAllocator<8>> Refs;
@@ -2728,7 +2730,7 @@ void AMatchDirector::HlTelemetry(int32 Frame)
 		if (PC && A && VP.X > 0 && VP.Y > 0)
 		{
 			FVector2D S2;
-			if (PC->ProjectWorldLocationToScreen(W + FVector(0, 0, 90), S2, false)) Scr = S2 / VP;
+			if (TagClock::Project(PC, W + FVector(0, 0, 90), S2, false)) Scr = S2 / VP;
 		}
 		HlTele += FString::Printf(TEXT("%d,%s,%.3f,%s,%.2f,%.2f,%.2f,%.1f,%.1f,%.1f,%d,%d,%s,%s,%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%s,%d,%.2f,%d,%.1f,%.1f,%.1f,%.1f,%d,")
 			TEXT("%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.3f,%.3f,%.1f,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.0f,%.2f,%.0f,%.0f,%.1f,%.1f,%.1f,%.1f,%.1f,%.0f,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.0f,%.0f,%.0f,%.0f,%.2f,%d,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%s%s\n"),
@@ -4039,7 +4041,7 @@ void AMatchDirector::TickPauseTest()
 		if (PC) PC->InputKey(FInputKeyEventArgs(VP, IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(), PadHeld[i].Key, IE_Released, 0.f, false, FPlatformTime::Cycles64()));
 		PadHeld.RemoveAt(i);
 	}
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	auto Probe = [this](FVector* Out)
 	{
 		int32 n = 0;
@@ -4555,8 +4557,8 @@ void AMatchDirector::UpdateKick(float Dt)
 		if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 		{
 			FVector2D Scr, VP(1, 1);
-			if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
-			if (PC->ProjectWorldLocationToScreen(Ball->GetActorLocation(), Scr, true))
+			if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
+			if (TagClock::Project(PC, Ball->GetActorLocation(), Scr, true))
 				UE_LOG(LogTemp, Display, TEXT("TAG kick ball on screen: clip %d frame %d at %.3f %.3f, z %.2f yd, hops %d"), HlClip, HlFrame, Scr.X / FMath::Max(1.0, VP.X),
 					Scr.Y / FMath::Max(1.0, VP.Y), BallZ, K.Hops);
 		}
@@ -7530,7 +7532,7 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 		if (HA && !HA->IsHidden())
 		{
 			FVector2D VP(16.0, 9.0);
-			if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+			if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 			const double TanH = 18.0 / FMath::Max(static_cast<double>(CamFocal), 1.0); // (half the 36 mm filmback)
 			const double TanV = TanH * VP.Y / FMath::Max(VP.X, 1.0);
 			FRotator Rot = (CamLook - P).Rotation();
@@ -7614,7 +7616,7 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 		if (GThrowCamSerial != Sim->serial) { GThrowCamWho = nullptr; GThrowCamUntil = -1.0; GThrowCamSerial = Sim->serial; }
 		for (const tag::Ent* E : Sim->ents)
 			if (E->side == tag::Side::Off && E->hasBall)
-				if (AAthlete* Qa = AthleteFor(E->p, Game->poss); Qa && (Qa->IsThrowing() || (E == Sim->qb && !Sim->scramble && Sim->t > 0.0)))
+				if (AAthlete* Qa = AthleteFor(E->p, Game->poss); Qa && (Qa->IsThrowing() || (E == Sim->qb && Sim->t > 0.0))) // (and through his scramble)
 				{
 					GThrowCamWho = Qa;
 					GThrowCamUntil = Sim->t + 0.5;
@@ -7764,7 +7766,7 @@ void AMatchDirector::ReadUserInputSlot()
 		P.input.lob = Style == 1;
 		P.input.passStyle = Style;
 	};
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	// L1 held: a high pass; L2 held: a low one
 	const int32 ModStyle = PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder) ? 2 : PC->IsInputKeyDown(EKeys::Gamepad_LeftTrigger) ? 3 : -1;
 	// the pad's pass starts on the press (Game/MatchFeel.cpp: the windup as the button goes down, the pass settled during
@@ -8137,8 +8139,8 @@ void AMatchDirector::Tick(float Dt)
 	// (the soak's stall check: when the play log last grew)
 	static size_t GSoakLogN = 0;
 	static double GSoakLogT = 0.0;
-	if (SoakSecs > 0.f && Game && Game->log.size() != GSoakLogN) { GSoakLogN = Game->log.size(); GSoakLogT = FPlatformTime::Seconds(); }
-	if (SoakSecs > 0.f && Game && FPlatformTime::Seconds() - SoakStart > SoakSecs)
+	if (SoakSecs > 0.f && Game && Game->log.size() != GSoakLogN) { GSoakLogN = Game->log.size(); GSoakLogT = TagClock::Now(); }
+	if (SoakSecs > 0.f && Game && TagClock::Now() - SoakStart > SoakSecs)
 	{
 		UE_LOG(LogTemp, Display, TEXT("TAG soak done: %.0f s, Q%d %d-%d, pack batches %d"), SoakSecs, Game->q, Game->score.away, Game->score.home, FAthleteAssets::Get().PackBatch);
 		SGridironOverlay::LogChartTest(this); // (-TagChartTest: its own result line)
@@ -8153,7 +8155,7 @@ void AMatchDirector::Tick(float Dt)
 				UE_LOG(LogTemp, Display, TEXT("TAG soak %s: %s"), bOk ? TEXT("PASS") : TEXT("FAIL"), *What);
 			};
 			SoakCheck(SG.log.size() >= 4, FString::Printf(TEXT("the game was played (%d log lines)"), static_cast<int32>(SG.log.size())));
-			SoakCheck(SG.isFinal() || FPlatformTime::Seconds() - GSoakLogT < 180.0, FString::Printf(TEXT("no stall (last play %.0f s before the end)"), FPlatformTime::Seconds() - GSoakLogT));
+			SoakCheck(SG.isFinal() || TagClock::Now() - GSoakLogT < 180.0, FString::Printf(TEXT("no stall (last play %.0f s before the end)"), TagClock::Now() - GSoakLogT));
 			SoakCheck(SG.score.home >= 0 && SG.score.away >= 0 && SG.score.home != 1 && SG.score.away != 1, FString::Printf(TEXT("a legal score (%d-%d)"), SG.score.away, SG.score.home));
 			SoakCheck(SG.isFinal() || (SG.down >= 1 && SG.down <= 4 && SG.toGo > 0.0 && SG.ballOn >= 0.0 && SG.ballOn <= 100.0),
 				FString::Printf(TEXT("a legal down and spot (%d & %.1f at %.1f)"), SG.down, SG.toGo, SG.ballOn));
@@ -8367,9 +8369,9 @@ void AMatchDirector::Tick(float Dt)
 			// (the press has to come a moment into the wait: not the one that started the half from its menu)
 			static double BoothHeldSince = -1.0;
 			if (!bBoothHeld) BoothHeldSince = -1.0;
-			else if (BoothHeldSince < 0.0) BoothHeldSince = FPlatformTime::Seconds();
-			if (bBoothHeld && FPlatformTime::Seconds() < BoothSkipUntil) bBoothHeld = false;
-			else if (bBoothHeld && FPlatformTime::Seconds() - BoothHeldSince > 0.25 && !bWatch && PC && !(bPadTest || bPadPlayTest || bMultiTest || bArtTest || bCallShot || bMoveShot || bPauseTest) &&
+			else if (BoothHeldSince < 0.0) BoothHeldSince = TagClock::Now();
+			if (bBoothHeld && TagClock::Now() < BoothSkipUntil) bBoothHeld = false;
+			else if (bBoothHeld && TagClock::Now() - BoothHeldSince > 0.25 && !bWatch && PC && !(bPadTest || bPadPlayTest || bMultiTest || bArtTest || bCallShot || bMoveShot || bPauseTest) &&
 				!(Overlay && Overlay->HasModal()))
 			{
 				bool bHoldPress = false;
@@ -8378,7 +8380,7 @@ void AMatchDirector::Tick(float Dt)
 					bHoldPress = bHoldPress || PC->WasInputKeyJustPressed(SkipKey);
 				if (bHoldPress)
 				{
-					BoothSkipUntil = FPlatformTime::Seconds() + 45.0;
+					BoothSkipUntil = TagClock::Now() + 45.0;
 					bBoothHeld = false;
 					UE_LOG(LogTemp, Display, TEXT("TAG booth hold skipped by the player"));
 				}

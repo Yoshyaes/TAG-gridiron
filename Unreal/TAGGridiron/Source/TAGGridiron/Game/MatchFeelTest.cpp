@@ -19,6 +19,7 @@
 // is written to Saved/TagHitStop/ and compared with the other run's: the run without -TagNoHitStop must find the same
 // digest as the run with it (run that one first).
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Game/TagLatency.h"
 #include "Game/TagResult.h"
 #include "Render/Athlete.h"
@@ -499,7 +500,7 @@ void AMatchDirector::TickFeelTest(float Dt)
 						N.OldScore, N.OldPick && !FeelTestOpen(*S, N.OldPick) ? TEXT(", and he was locked in a block") : TEXT("")));
 				Check(!N.OldPick || !FeelTestOpen(*S, N.OldPick) || N.Score <= N.OldScore + 1e-9,
 					FString::Printf(TEXT("... no slower to the ball than the man the old rule took (%.2f s against %.2f s)"), N.Score, N.OldScore));
-				T.RealT0 = FPlatformTime::Seconds();
+				T.RealT0 = TagClock::Now();
 				T.bEarlyMoved = T.bLateMoved = false;
 				T.Phase = 2;
 			}
@@ -508,7 +509,7 @@ void AMatchDirector::TickFeelTest(float Dt)
 		}
 		{
 			// the stick (still held right) as the sim was given it last frame: nothing for 0.2 s, his again after 0.25
-			const double Since = FPlatformTime::Seconds() - T.RealT0;
+			const double Since = TagClock::Now() - T.RealT0;
 			const double Mv = tag::len(S->input.move);
 			if (Since > 0.04 && Since < 0.2 && Mv > 1e-6) T.bEarlyMoved = true;
 			if (Since > 0.35 && Mv > 0.3) T.bLateMoved = true;
@@ -613,7 +614,7 @@ void AMatchDirector::TickFeelTest(float Dt)
 			T.Skipped0 = HitStop.Skipped;
 			T.During0 = HitStop.StepsDuring;
 			T.bLeak = false;
-			T.RealT0 = FPlatformTime::Seconds();
+			T.RealT0 = TagClock::Now();
 			StartHitStop(4, 0.6f, TEXT("the feel test's hit-stop"));
 			Check(CamTrauma.Active(), TEXT("a big hit shakes the camera (trauma added)"));
 			T.Phase = 1;
@@ -634,7 +635,7 @@ void AMatchDirector::TickFeelTest(float Dt)
 				if (FeelSteps != T.Steps0) T.bLeak = true;
 				break;
 			}
-			const double HeldMs = (FPlatformTime::Seconds() - T.RealT0) * 1000.0;
+			const double HeldMs = (TagClock::Now() - T.RealT0) * 1000.0;
 			Check(HitStop.Count == T.Stops0 + 1 && !T.bLeak && HitStop.StepsDuring == T.During0 && HeldMs >= 50.0 && HeldMs <= 300.0,
 				FString::Printf(TEXT("the hit-stop holds the world %.0f ms (4 steps: 67) and no sim step is taken meanwhile (%d)"), HeldMs, HitStop.StepsDuring - T.During0));
 			T.Phase = 2;

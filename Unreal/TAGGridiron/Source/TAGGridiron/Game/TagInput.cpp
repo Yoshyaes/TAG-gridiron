@@ -1,4 +1,5 @@
 #include "Game/TagInput.h"
+#include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 
 #include "Framework/Application/NavigationConfig.h"
@@ -162,7 +163,7 @@ bool FTagInputHub::SecondCopy(int32 D, const FKey& K)
 	if (!Dv.bPad || Dv.Id.GetId() >= 9000) return false; // (the automation's made-up devices are all their own)
 	static const bool bOff = FParse::Param(FCommandLine::Get(), TEXT("TagNoInputDedupe")); // (the old way, to compare)
 	if (bOff) return false;
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	if (Dv.TwinOf >= 0)
 	{
 		// its pad's own copy may still be on the way: if it never comes, this is a pad of its own (Tick)
@@ -196,7 +197,7 @@ bool FTagInputHub::SecondCopy(int32 D, const FKey& K)
 
 void FTagInputHub::Tick(const float DeltaTime, FSlateApplication& SlateApp, TSharedRef<ICursor> Cursor)
 {
-	const double Now = FPlatformTime::Seconds();
+	const double Now = TagClock::Now();
 	for (int32 i = Pending.Num() - 1; i >= 0; --i)
 	{
 		const FPend P = Pending[i];
@@ -230,8 +231,8 @@ bool FTagInputHub::HandleKeyDownEvent(FSlateApplication& SlateApp, const FKeyEve
 		FTagDevice& Dv = Devs[D];
 		Dv.Down.Add(K);
 		Dv.PressGen.Add(K, Gen);
-		Dv.PressTime.Add(K, FPlatformTime::Seconds());
-		Dv.LastInput = FPlatformTime::Seconds();
+		Dv.PressTime.Add(K, TagClock::Now());
+		Dv.LastInput = TagClock::Now();
 		if (bSwallow) Dv.Swallowed.Add(K);
 	}
 	else bSwallow = Devs[D].TwinOf >= 0 || Devs[D].Swallowed.Contains(K); // (a second copy's repeats)
@@ -257,7 +258,7 @@ bool FTagInputHub::HandleAnalogInputEvent(FSlateApplication& SlateApp, const FAn
 	const int32 D = Touch(E.GetInputDeviceId(), true);
 	FTagDevice& Dv = Devs[D];
 	Dv.Axis.Add(K, E.GetAnalogValue());
-	if (FMath::Abs(E.GetAnalogValue()) > 0.5f) Dv.LastInput = FPlatformTime::Seconds();
+	if (FMath::Abs(E.GetAnalogValue()) > 0.5f) Dv.LastInput = TagClock::Now();
 	return Dv.TwinOf >= 0 || Filtered(D, K); // (a twin's sticks are its pad's: one copy is enough)
 }
 
@@ -332,8 +333,8 @@ void FTagInputHub::Inject(int32 D, const FKey& K, bool bDown)
 	{
 		Dv.Down.Add(K);
 		Dv.PressGen.Add(K, Gen);
-		Dv.PressTime.Add(K, FPlatformTime::Seconds());
-		Dv.LastInput = FPlatformTime::Seconds();
+		Dv.PressTime.Add(K, TagClock::Now());
+		Dv.LastInput = TagClock::Now();
 	}
 	else if (!bDown && Dv.Down.Remove(K) > 0) Dv.ReleaseGen.Add(K, Gen);
 }

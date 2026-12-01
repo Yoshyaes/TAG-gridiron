@@ -1,6 +1,7 @@
 // The broadcast's graphics (UI/BroadcastGfx.h): the score bug and its states, the lower third and the stat tags, the
 // drive summary and the third-down graphic, the matchup card; what in the game calls for each (Pump); -TagGfxShots.
 #include "UI/BroadcastGfx.h"
+#include "Game/TagClock.h"
 
 #include "UI/GridironOverlay.h"
 #include "UI/RosterUI.h"
@@ -2495,18 +2496,18 @@ void SGridironOverlay::StartGfxShots()
 	};
 	auto UntilT = [S](TFunction<bool()> F, double Secs)
 	{
-		S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); return true; });
-		S->Steps.Add([S, F, Secs] { return F() || FPlatformTime::Seconds() - S->StepT > Secs; });
+		S->Steps.Add([S] { S->StepT = TagClock::Now(); return true; });
+		S->Steps.Add([S, F, Secs] { return F() || TagClock::Now() - S->StepT > Secs; });
 	};
 	// a picture of what is up once it has come in (at least MinSecs; bSettle: and every move has finished), its texts
 	// against their boxes at the three resolutions
 	auto Shot = [S, W, Check, Frames](const FString& Name, double MinSecs, bool bSettle)
 	{
-		S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); return true; });
+		S->Steps.Add([S] { S->StepT = TagClock::Now(); return true; });
 		S->Steps.Add([S, W, MinSecs, bSettle]
 		{
 			const TSharedPtr<SGridironOverlay> O = W.Pin();
-			const double T = FPlatformTime::Seconds() - S->StepT;
+			const double T = TagClock::Now() - S->StepT;
 			return !O || T > 8.0 || (T >= MinSecs && (!bSettle || (O->GfxPtr && O->GfxPtr->Settled())));
 		});
 		S->Steps.Add([S, W, Name, Check]

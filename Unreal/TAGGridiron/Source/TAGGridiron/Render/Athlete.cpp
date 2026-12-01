@@ -1,4 +1,5 @@
 #include "Render/Athlete.h"
+#include "Game/TagClock.h"
 #include "Algo/Sort.h"
 
 #include "Components/SkeletalMeshComponent.h"
@@ -361,7 +362,14 @@ void FAthleteAssets::Load()
 		{
 			PackSeed = FDateTime::Now().GetDayOfYear();
 			FParse::Value(FCommandLine::Get(), TEXT("TagPackSeed="), PackSeed);
-			if (!FParse::Value(FCommandLine::Get(), TEXT("TagPackScale="), PackScale))
+			if (!FParse::Value(FCommandLine::Get(), TEXT("TagPackScale="), PackScale) && TagClock::Fast())
+			{
+				// -TagFast: the same draw every run, not one sized by what the machine has free at launch (the editor's 2 - what
+				// this PC's ~14 GB free gives it - and the cooked game's whole scale)
+				if (!FPlatformProperties::RequiresCookedData()) PackScale = FMath::Min(PackScale, 2);
+				UE_LOG(LogTemp, Display, TEXT("TAG: pack scale %d (-TagFast: fixed; -TagPackScale= overrides)"), PackScale);
+			}
+			else if (!FParse::Value(FCommandLine::Get(), TEXT("TagPackScale="), PackScale))
 			{
 				// the draw fits the memory the machine has free, not the machine: the uncooked game grows to ~15 GB and a
 				// full draw (scale 8, ~3.5 GB of library) on a PC with other programs open ran it out of RAM (2026-11-22:
@@ -671,7 +679,10 @@ void FAthleteAssets::PackFamily(const TCHAR* Category, std::initializer_list<con
 		const FString& N = Assets.Names[Ai];
 		auto AnyOf = [&N](std::initializer_list<const TCHAR*> L) { if (L.size() == 0) return true; for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; };
 		bool bOk = AnyOf(Any) && AnyOf(Any2);
-		for (const TCHAR* T : None) if (N.Contains(T)) { bOk = false; break; }
+		// (a leading '|': the word as a whole token - at the name's start or after a '_'. "BC_" (the ball carrier's) also
+		// matched every "NonBC_" capture and left the get-up families the keyed face-down clip and two face-up ones)
+		for (const TCHAR* T : None)
+			if (T[0] == TCHAR('|') ? N.StartsWith(T + 1, ESearchCase::CaseSensitive) || N.Contains(FString(TEXT("_")) + (T + 1), ESearchCase::CaseSensitive) : N.Contains(T)) { bOk = false; break; }
 		if (bOk) Hits.Add(D);
 	}
 	Hits.Sort([](const FAssetData& L, const FAssetData& R) { return L.AssetName.LexicalLess(R.AssetName); });
@@ -1169,8 +1180,8 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		// swing and a clap; looped by half a huddle they were the arms going every which way a user saw between plays)
 		TEXT("WaveOver"), TEXT("Rally"), TEXT("Big_Play"), TEXT("Reactions"), TEXT("Saftey"), TEXT("Safety"), TEXT("Small_Moment"), TEXT("Upset"), TEXT("HandClap"), TEXT("HomeRun"),
 		TEXT("Low_Crouch"), TEXT("Coach"), TEXT("Catch"), TEXT("Frustrated")}, 12, Seed + 2, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackPostPlayIdles; });
-	PackFamily(TEXT("GetUps"), {TEXT("Splat"), TEXT("Knees")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("BC_")}, 8, Seed + 3, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceDown; });
-	PackFamily(TEXT("GetUps"), {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("Sitting"), TEXT("Sit_")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("BC_")}, 8, Seed + 4, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceUp; });
+	PackFamily(TEXT("GetUps"), {TEXT("Splat"), TEXT("Knees")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("HelpUp"), TEXT("|BC_")}, 8, Seed + 3, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceDown; });
+	PackFamily(TEXT("GetUps"), {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("Sitting"), TEXT("Sit_")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("|BC_")}, 8, Seed + 4, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceUp; });
 	PackFamily(TEXT("Injuries"), {TEXT("FLD_PLYR_Injury")}, {}, {TEXT("2man"), TEXT("Reaction"), TEXT("Bench"), TEXT("Trainer"), TEXT("Cart")}, 6, Seed + 5, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackInjuries; });
 	PackFamily(TEXT(""), {TEXT("Breakdown")}, {}, {TEXT("Whiff"), TEXT("Tackle"), TEXT("2man"), TEXT("Trans")}, 8, Seed + 6, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return Breakdowns; });
 	struct FStanceRule { int32 Pos; std::initializer_list<const TCHAR*> Any; };
@@ -1343,7 +1354,7 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 	// draw in play stays. (A re-draw stopped by the memory floor used to empty every family first and land nothing: from
 	// the second quarter on every throw, catch and tackle fell back to the placed clips - the 26 Nov overnight matrix and
 	// every measured run had throws 0/0/0/0/0.)
-	if (bPackDrawn && !AAthlete::ArmSweepOff())
+	if (bPackDrawn && !AAthlete::ArmSweepOff() && !TagClock::Fast()) // (-TagFast: every quarter's draw, whatever is free)
 	{
 		const double FreeNow = FPlatformMemory::GetStats().AvailablePhysical / (1024.0 * 1024.0);
 		// (0.5 GB over the floor: what a re-draw adds beside the one in play is what that one lacks - the new seed's looks,
@@ -1429,6 +1440,11 @@ void FAthleteAssets::ReseedPack(int32 Seed)
 			if (Pass == 0)
 			{
 				for (int32 i = 0; i < FMath::Min(TackleFloorN, PendingTackleSet.Num()); ++i) Push(PendingTackleSet[i]);
+				// (and the get-ups the tackle plan stands its men up in: with the looks at the end of the queue, a draw cut at
+				// the essential share left both get-up families empty and every man rose in the keyed clip)
+				for (const FPendingFamily& F : PendingFamilies)
+					if (&F.Sink() == &PackGetUpsFaceDown || &F.Sink() == &PackGetUpsFaceUp)
+						for (const FSoftObjectPath& P : F.Paths) Push(P);
 				PackMustN = PackQueue.Num();
 			}
 		}
@@ -1502,6 +1518,33 @@ static void PackLoadBudget(bool bStreaming)
 
 void FAthleteAssets::LoadNextPackChunk()
 {
+	if (TagClock::Fast())
+	{
+		// -TagFast (Game/TagClock.h): the whole draw now, in this frame. Streamed behind a stepped game it lands plays later
+		// than at real time (the game runs ahead of the loader by its speed-up) and at other plays run to run - and the sim
+		// picks its tackles among what has landed (TacklePlan's captureMask), so the plays themselves moved (the gate's
+		// hit-stop pair, whose two runs must play the same game, did not). Nor is it cut by the machine's free memory: the
+		// same draw every run. The process ceiling and the clip budget stay.
+		const double T0 = FPlatformTime::Seconds();
+		const double CeilMB = FPlatformMemory::GetStats().TotalPhysical / (1024.0 * 1024.0) * 0.80;
+		bool bCeiling = false, bBudget = false;
+		while (PackQueuePos < PackQueue.Num())
+		{
+			bCeiling = FPlatformMemory::GetStats().UsedPhysical / (1024.0 * 1024.0) > CeilMB;
+			bBudget = PackLoadedMB > PackBudgetMB && PackQueuePos >= PackEssentialN;
+			if (bCeiling || bBudget) break;
+			TArray<FSoftObjectPath> Chunk;
+			for (int32 i = 0; i < 48 && PackQueuePos < PackQueue.Num(); ++i) Chunk.Add(PackQueue[PackQueuePos++]);
+			PackStreamer.RequestSyncLoad(Chunk);
+			FillPackLoaded();
+		}
+		const FPlatformMemoryStats Mem = FPlatformMemory::GetStats();
+		UE_LOG(LogTemp, Display, TEXT("TAG: pack batch %d %s (-TagFast: loaded at once): %d of %d captures in %.0f s, %d rooted, %.0f MB of clips (%.0f MB used, %.0f MB free)"), PackBatch,
+			bCeiling ? TEXT("stopped at the memory ceiling") : bBudget ? TEXT("stopped at the clip budget") : TEXT("complete"), PackQueuePos, PackQueue.Num(),
+			FPlatformTime::Seconds() - T0, BatchRoots[PackBatch % 2].Num(), PackLoadedMB, Mem.UsedPhysical / (1024.0 * 1024.0), Mem.AvailablePhysical / (1024.0 * 1024.0));
+		OnPackBatchLoaded();
+		return;
+	}
 	PackLoadBudget(!bMMLoading); // (the motion matching databases come in at the engine's own budget, not the pack's 1 ms a frame)
 	// the budget counts the clips themselves (their resource size), not the process, which grows with the world
 	// loading alongside; the process still gets a ceiling at 80 % of physical memory so a wrong estimate cannot swap
@@ -7487,7 +7530,9 @@ void AAthlete::SetFootball(const FAthleteFootball& InF, float Dt)
 		SecureA = 0.f;
 		ReachA = 0.f;
 	}
-	Ease(CarryA, F.bHasBall && !F.bSecure && !bThrow && !bKeyedArms && !bCarryClip ? 1.f : 0.f, bKeyedArms || bCarryClip ? 14.f : 6.f);
+	// (a quarterback's run loop that pumps both arms: the ball tucked high and tight in his right arm over it - QBCarryInto)
+	const bool bQBTuck = F.bHasBall && !bThrow && QBCarryTuck();
+	Ease(CarryA, bQBTuck || (F.bHasBall && !F.bSecure && !bThrow && !bKeyedArms && !bCarryClip) ? 1.f : 0.f, bQBTuck ? 10.f : bKeyedArms || bCarryClip ? 14.f : 6.f);
 	Ease(SecureA, F.bSecure && !bThrow && !bKeyedArms && !bRepClip && !(bCarryClip && !ArmSweepOff()) ? 1.f : 0.f, bCarryClip && !ArmSweepOff() ? 14.f : 9.f);
 	// (his part of a two-man capture has its hands where the two men put them: no reach over it. Nor a catch: the capture's
 	// own hands meet the ball where the pass plan flew it - Game/PassPlan.h; the catch reach IK that bent them onto it is gone)
@@ -7584,12 +7629,17 @@ bool AAthlete::GetBallHoldPose(FVector& OutLoc, FRotator& OutRot) const
 			// ~0.4 s, the hand latched until the other is clearly the tucked one (a fresh carry starts from this frame)
 			const float Side = FVector::Dist(TR.GetLocation(), Chest) - FVector::Dist(TL.GetLocation(), Chest); // > 0: the left nearer
 			const uint64 Fr = GFrameCounter;
+			// it changes hands only while the hands are together (the wrists within 35 cm: one passes it to the other), the
+			// latch then quick, so the hand that goes to the chest as they part has it; apart it stays in the hand that has
+			// it. (Arms swinging past each other in a run - a capture with the ball in one swinging hand - had it jump between
+			// them: 109 cm in a frame on a quarterback's scramble, q6_41 c001; 107 such jumps on other carriers in 14 games.)
+			const bool bTogether = FVector::Dist(MHBody->GetSocketLocation(TEXT("hand_r")), MHBody->GetSocketLocation(TEXT("hand_l"))) <= 35.f;
 			if (BallSideFrame + 1 < Fr) { BallSideEma = Side; bBallLeft = Side > 0.f; }
 			else if (BallSideFrame != Fr)
 			{
 				const float Dt = GetWorld() ? FMath::Clamp(GetWorld()->GetDeltaSeconds(), 0.f, 0.1f) : 1.f / 30.f;
-				BallSideEma += (Side - BallSideEma) * FMath::Min(1.f, Dt / 0.4f);
-				if (bBallLeft ? BallSideEma < -10.f : BallSideEma > 10.f) bBallLeft = !bBallLeft;
+				BallSideEma += (Side - BallSideEma) * FMath::Min(1.f, Dt / (bTogether ? 0.12f : 0.4f));
+				if (bTogether && (bBallLeft ? BallSideEma < -5.f : BallSideEma > 5.f)) bBallLeft = !bBallLeft;
 			}
 			BallSideFrame = Fr;
 			// (in the throw the ball is in the throwing hand's grip, fingers on the laces: cocking the arm back put that
@@ -7598,14 +7648,46 @@ bool AAthlete::GetBallHoldPose(FVector& OutLoc, FRotator& OutRot) const
 			const bool bForced = BallHandForce >= 0 && GetWorld() && GetWorld()->GetTimeSeconds() < BallHandForceUntil;
 			// (through the release frame too: the director reads the release point the frame the ball goes, after the state
 			// machine has marked it out - the latch then had the off hand at his hip)
-			const bool bLeft = QBThrowShown() ? false : bForced ? BallHandForce == 1 : bBallLeft;
-			const FTransform& T = bLeft ? TL : TR;
-			const FVector Hand = MHBody->GetSocketLocation(bLeft ? TEXT("hand_l") : TEXT("hand_r"));
-			const FVector Elbow = MHBody->GetSocketLocation(bLeft ? TEXT("lowerarm_l") : TEXT("lowerarm_r"));
-			FVector Long = T.GetUnitAxis(EAxis::Y);
-			if (FVector::DotProduct(Long, Hand - Elbow) < 0.f) Long = -Long; // the nose toward the hand
-			OutLoc = T.GetLocation();
-			OutRot = FRotationMatrix::MakeFromXZ(Long, T.GetUnitAxis(EAxis::Z)).Rotator();
+			auto InHand = [&](bool bL, FVector& Loc, FQuat& Rot)
+			{
+				const FTransform& T = bL ? TL : TR;
+				const FVector Hand = MHBody->GetSocketLocation(bL ? TEXT("hand_l") : TEXT("hand_r"));
+				const FVector Elbow = MHBody->GetSocketLocation(bL ? TEXT("lowerarm_l") : TEXT("lowerarm_r"));
+				FVector Long = T.GetUnitAxis(EAxis::Y);
+				if (FVector::DotProduct(Long, Hand - Elbow) < 0.f) Long = -Long; // the nose toward the hand
+				Loc = T.GetLocation();
+				Rot = FRotationMatrix::MakeFromXZ(Long, T.GetUnitAxis(EAxis::Z)).ToQuat();
+			};
+			FVector Loc;
+			FQuat Rot;
+			// a quarterback's run loop with it (QBCarryInto): the hand his loop holds at his chest, the ball carried there from
+			// the hand it was in over the re-grip; the latch left on that hand for after
+			if (QBCarryOn() && !QBThrowShown() && !bForced)
+			{
+				const bool bToL = QB.CarryTo == 1;
+				InHand(bToL, Loc, Rot);
+				const double Since = GetWorld() ? GetWorld()->GetTimeSeconds() - QB.CarryT0 : 1.0;
+				const bool bMid = QB.CarryBlend > 0.f && Since < QB.CarryBlend;
+				if (bMid)
+				{
+					FVector L0;
+					FQuat R0;
+					InHand(QB.CarryFrom == 1, L0, R0);
+					const float U = FMath::SmoothStep(0.f, 1.f, static_cast<float>(Since / QB.CarryBlend));
+					Loc = FMath::Lerp(L0, Loc, U);
+					Rot = FQuat::Slerp(R0, Rot, U);
+				}
+				// (the latch on the hand it is in: the new one once the re-grip is done - a tackle taking him half way through
+				// it left the ball where it came from, not jumped to the other hand)
+				bBallLeft = bMid ? QB.CarryFrom == 1 : bToL;
+				BallSideEma = bBallLeft ? 20.f : -20.f;
+				OutLoc = Loc;
+				OutRot = Rot.Rotator();
+				return true;
+			}
+			InHand(QBThrowShown() ? false : bForced ? BallHandForce == 1 : bBallLeft, Loc, Rot);
+			OutLoc = Loc;
+			OutRot = Rot.Rotator();
 			return true;
 		}
 		// in the right hand: the ball sits on the palm, held between the fingers and the thumb (its centre half a ball

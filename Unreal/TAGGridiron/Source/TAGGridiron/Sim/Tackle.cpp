@@ -43,6 +43,7 @@ constexpr int kSearch = 6;          // steps either side of the first estimate a
 constexpr double kHeadAgree = 45 * kPi / 180;  // run and facing further apart than this: the contact frame is his facing
 constexpr double kLateBlock = 0.15;  // s before the contact inside which no blocker picks up a committed tackler
 constexpr double kMaxSpotT = 2.0;    // s: a capture that holds the carrier up longer before his ball is down is not picked
+constexpr double kMinDownT = 0.1;    // s: a capture whose carrier is down sooner after its contact (down at it) is not picked
 
 V2 rotv(const V2& v, double h) {
   const double c = std::cos(h), s = std::sin(h);
@@ -195,6 +196,9 @@ std::vector<std::pair<int, int>> clipsFor(int kind, int sub, bool noDive, double
       if (!hasMan(c.t)) continue;
       // (a capture that holds the carrier up past kMaxSpotT before his ball is down is no tackle's: the whistle waits on it)
       if ((kind == tkcap::Tackle || kind == tkcap::Sack || kind == tkcap::Gang) && c.spotT > kMaxSpotT) continue;
+      // (nor one whose carrier is already down at its contact - his pelvis under 0.45 m there, downT 0: a meeting's carrier is
+      // on his feet; 4 tackles, Tackle_Breakdown_D2_Sep13_3417_2_CON among them, round 3e)
+      if ((kind == tkcap::Tackle || kind == tkcap::Sack || kind == tkcap::Gang) && hasMan(c.c) && c.c.downT >= 0 && c.c.downT < kMinDownT) continue;
       const double da = kind == tkcap::Whiff ? 0.0 : degDiff(c.appAng, bearing);
       const bool spd = kind == tkcap::Whiff || !hasMan(c.c) || std::fabs(c.c.speed - carMs) <= 3.0;
       out.push_back(std::make_pair(da <= angTol && spd ? 0 : da <= angTol * 2 ? 1 : 2, i));
@@ -295,9 +299,13 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     for (int i = 1; i <= nMax; i++) {
       const double T = bt + i * dt;
       if (qbT) {
-        const V2 q = qbAct.posAt(T);
-        v = scale(sub(q, p), 1.0 / dt);
-        p = q;
+        // (on his action's path - back onto it at kQbTrackMax at most when a bump has him off it, as move() takes him: he
+        // was put on it at once, and a quarterback bumped 0.26 yd off it one step before the contact met it off his line)
+        const V2 pv = qbAct.velAt(T);
+        v = scale(sub(qbAct.posAt(T), p), 1.0 / dt);
+        const V2 dv = sub(v, pv);
+        if (len(dv) > kQbTrackMax) v = add(pv, scale(norm(dv), kQbTrackMax));
+        p = add(p, scale(v, dt));
       } else {
         v = steerLaw(c, v, k.hold, dt, nullptr);
         if (it > 0) {
@@ -467,7 +475,9 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   }
   // a miss: through contact (his move, his power) or never touched (a dive, a whiff)
   if (fate == 3 && (dive || (won == Move::None && uK(k.key, 8) < 0.4))) fate = 2;
-  if (keep && !(k.keepFate == 4 && fate == 1)) fate = k.keepFate;
+  // (a hit as he throws stays one while his throw is on - a bump re-basing his action re-picks the contact's step, and that
+  // turned 4 back into a sack, 3f; tkContact makes it a sack at the hit if he held it)
+  if (keep && !(k.keepFate == 4 && fate == 1 && !pendingThrow)) fate = k.keepFate;
   // ---- the capture, and the contact's step: the first, about n0, his legs get him to its place for
   int kind = fate == 1 ? (isSack ? tkcap::Sack : tkcap::Tackle) : fate == 4 ? tkcap::Sack : fate == 3 ? tkcap::Broken : tkcap::Whiff;
   const int subW = fate == 1 && dive && kind == tkcap::Tackle ? 5 : fate == 3 ? moveSub(won) : -1;
@@ -580,6 +590,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   k.tkArm = arm, k.tkDive = dive, k.tkBig = bigHit, k.tkSack = isSack && (fate == 1 || fate == 4), k.tkFumble = fumbleIt, k.tkStrip = strip;
   k.tkT = bt + bestN * dt;
   k.tkCommitT = t;
+  k.tkProtect = c->protecting;  // (the roll above read it: the tackle's odds +0.15, the fumble's x0.25)
   bool human = c->userControlled || d->userControlled || (assist && assist->userControlled);
   k.tkFreezeT = human ? (std::max)(bt, k.tkT - tune().tkFreezeHuman) : bt;
   k.tkAt = Pn, k.tkCarAt = Pn, k.tkCarVel = Vn, k.tkCarFace = H;
@@ -759,6 +770,9 @@ void PlaySim::tkContact(TackleCommit& k) {
   }
   if (k.tkFate == 1) {
     d->tackleCd = 0.55;
+    // (a sacked quarterback's wind-up ends at the contact: his throw called off on this step, as he goes onto the capture's
+    // path - it stayed pending up to 0.35 s, never released, while the renderer took it for a throw going on, 2026-12-01)
+    if (c == qb && pendingThrow) pendingThrow.reset();
     startCapture(c, k.tkClip, 0, t, O, H);
     c->state = EntState::Down;
     startCapture(d, k.tkClip, 1, t, O, H);
@@ -867,7 +881,8 @@ void PlaySim::tackleStep() {
     if (t < k->tkFreezeT - 1e-9) {
       for (Ent* u : {k->tkCar, k->tkBy, k->tkAssist}) {
         if (!u || !u->userControlled) continue;
-        const bool pressed = u->moveT < dt + 1e-9 || (u == k->tkBy && inputOf(u).dive) || (u == c && inputOf(u).juke);
+        // (and the carrier's cover-up, R1, pressed or let go: the roll is made again with it - the fumble and the tackle odds)
+        const bool pressed = u->moveT < dt + 1e-9 || (u == k->tkBy && inputOf(u).dive) || (u == c && inputOf(u).juke) || (u == c && u->protecting != k->tkProtect);
         if (pressed || (u->stickDrove && t - tkLastUserT_ >= 3 * dt - 1e-9)) why = "user";
       }
     }

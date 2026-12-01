@@ -105,7 +105,12 @@ struct Tune {
   double contested = 0.51;  // (0.45 before 2026-11-29) catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
   double breakdownBase = 1.32;  // pursuit breakdown: speed over the carrier's
   double breakdownK = 1.98;  // ... per yard away
-  double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch)
+  double catchKeep = 0.33;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch;
+                            // 0.30 until 2026-12-01: round 3h's chest hand point, 0.36 yd from 0.6, put the receiver a step nearer
+                            // the line - YAC 4.78; 0.33 over 12 seeds x 200 games: 4.86, completion / ypa / INT within noise;
+                            // 0.22 until 2026-11-30 round 3f: the receiver met the ball a yard past it on a quarter of catches -
+                            // a yard clear of the man trailing him - until the 3e hand point put him 0.35 yd short of it, as the
+                            // captures have him; YAC 4.85 -> 4.65, back in band at 0.30 - fit.py, 200 games x 11/29/41, held-out 53)
   double penScale = 1.10;    // penalty rate multiplier
   double assistRange = 1.84;  // a pursuer this near (+ 0.3 yd) at a tackle's whistle shares it (yd) (1.6, and at the contact, before 2026-11-29: Sim/Tackle.cpp)
   double tackleReach = 0.44;  // contact reach beyond the two bodies (yd)
@@ -198,7 +203,9 @@ struct Tune {
   double lvl2Near = 1.36;    // ... and the yd the runner is from him when he works to get off it (a lineman's: 1.6)
   double rushEarly = 0.6;   // x the pass-rush shed hazard on 1st and 2nd down (the front plays the run first)
   double rushLate = 2.5;    // ... and on 3rd / 4th and 5+ (ears pinned back)
-  double intBias = 2.76;  // (2.3 before 2026-11-29: the pick now rolled once, at the release) a defender at the ball comes down with it (logit shift; NFL 2.35% of passes intercepted. 0.56 before only men with the ball in their hands' reach could intercept it - inHands, homeBall - 2026-11-21; 1.15 before eyes on the ball took the blind picks away - 54 % of them - 2026-11-24: 200 games x seeds 11/29/41, held-out 53: 0.78 -> 0.80 a team game)
+  double intBias = 2.6;   // (2.76 until 2026-11-30 round 3f: the 3e build came to 0.889 a team game over 12 seeds against the 3d
+                          // build's 0.828 - not the hand point (+0.02, t 0.7, 8 seeds) nor the capture table (+0.005) nor which
+                          // man the forecast reaches - a level shift taken back here; 2.3 before 2026-11-29: the pick now rolled once, at the release) a defender at the ball comes down with it (logit shift; NFL 2.35% of passes intercepted. 0.56 before only men with the ball in their hands' reach could intercept it - inHands, homeBall - 2026-11-21; 1.15 before eyes on the ball took the blind picks away - 54 % of them - 2026-11-24: 200 games x seeds 11/29/41, held-out 53: 0.78 -> 0.80 a team game)
   // eyes on the ball (Research/NextLevel/02 A2, Madden 26 / CFB 26's fix for "psychic" picks): a defender intercepts, or
   // breaks a pass up cleanly, only when he can see it - his body within eyesDeg of where the ball is coming from, or
   // within eyesDeg + eyesHead looking back over his shoulder once he has reacted to the throw and had eyesTurnT to turn
@@ -1562,6 +1569,8 @@ class PlaySim {
     std::vector<V2> carP, byP, asP;
     double target = 0, latY = 0;      // the momentum's forward fall (yd along his goal) and drift
     bool asStarted = false;
+    bool tkProtect = false;   // the carrier covered up (R1, Ent::protecting) when it was committed: a press or a release
+                              // of it before the freeze commits it again (a human's input, Tackle.cpp tackleStep)
     int keepFate = 0, prevClip = -1;  // (a re-commit: the fate it keeps - 0 a new roll, a human's - and the capture it had)
   };
   std::vector<TackleCommit> tks;  // this play's meetings in order (an open one, not yet at its contact, last)
@@ -1633,6 +1642,7 @@ class PlaySim {
     V2 hold{0, 0};
     V2 in{1, 0};  // (the way the ball comes in at the play: he turns to it when he is not running)
     bool turn = false;  // (a receiver who turns to a ball from well off his run: catchFace in PlaySim.cpp)
+    V2 look{0, 0};      // (a toe tap: not running, he faces the ball where he meets it at the sideline, not where it came from; 0 none)
   };
   PlanMan plan1_, plan2_;
   V2 planWantAt(const PlanMan& pm, const Ent* e, const V2& pos, const V2& vel, double posT, size_t& idx, double pd) const;
@@ -1742,6 +1752,9 @@ class PlaySim {
   void pocketStep(Ent* q, double dropX, bool readNear);
   /** Bumped off his action's path: the action taken up again from where he is (QbAction::n moves on, a pocket event). */
   void qbRebase(Ent* q);
+  /** yd/s a quarterback on his action may make up off its path in a step after a bump (move(); a tackle's commit predicts
+   *  him by the same law, Tackle.cpp). */
+  static constexpr double kQbTrackMax = 3.0;
   /** Feet under him for a read throw: set, resetting, or past the plant of the move he is in. */
   bool qbFeetReady() const;
   /** The quarterback's path is the action's (move() holds him to it): a planned action, his ball, in the pocket. */

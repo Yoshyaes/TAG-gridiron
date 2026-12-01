@@ -707,3 +707,99 @@ tap 31 / -51 - the shoulder and toe-tap hand points sit behind the man along his
 Tackled within 0.5 s of the catch: 213; the ball stays in the carrying arm (35-47 cm from the wrist bone in the fall).
 Glides 79 (35 of them loose-ball dives on Catch_Run_0_Ankles_Fall, 19 tackle-plan broken-tackle clips) and the live / post
 pop-ups (get-ups, tackle clips) are not the pass plan's.
+
+## Fast runs (2026-12-01: -TagFast, the fast gate, the parallel batch)
+
+`-TagFast` (`Game/TagClock.h/.cpp`): the engine steps a fixed 1/60 s a frame (the batch keeps its `-UseFixedTimeStep
+-FPS=30`) with no frame cap; the game's own timers read `TagClock::Now()` (the wall clock normally, the stepped clock under
+the flag); Slate's widget delta is the step; the capture draw loads whole, at once, in the frame it is asked for. With
+`-nullrhi` nothing is drawn: the bodies still pose every frame (`AlwaysTickPoseAndRefreshBones`), the overlay is ticked
+by `TagClock::TickWidgetWithoutDraw` (Slate skips widget paint and tick headless), screen projections go through
+`TagClock::Project / ViewSize` (the null RHI never sizes the viewport; giving the viewport a size makes the engine draw it
+into a render target that does not exist - `check(Target)`, SceneViewport.cpp). Normal speed is unchanged.
+
+Commands:
+
+    powershell -ExecutionPolicy Bypass -File Tools\QA\gate.ps1 -Full        fast full gate (-Realtime: the old one)
+    powershell -ExecutionPolicy Bypass -File Tools\QA\gate.ps1 -Quick       build, SimTests, digest, padplay/feel/replay/shots/soak
+    powershell -ExecutionPolicy Bypass -File Tools\Realism\run_seeds.ps1 -Prefix x          the 14 seeds, packaged, 4 at once
+    ... run_seeds.ps1 -Prefix x -Editor        the editor's game, fast, one at a time;  -Realtime: the old drawn runs
+
+### Timings (this PC: Ryzen 9800X3D, 32 GB, ~14-16 GB free with the user's programs; one measuring game = seed 29)
+
+| what | normal | fast | fast, no draw | parallel |
+|---|---|---|---|---|
+| seed 29 measuring game, wall (play part) | 5.9-7.7 min (~6.0 min, ~91 fps = 3.0-3.9x real time) | - | editor 2.9-3.1 min (2.1-2.3 min, ~250-300 fps = 9-11x) | packaged 1.6 min alone |
+| 14-seed batch | ~95 min | - | editor ~42 min (one at a time: ~13 GB a game) | packaged, 4 at once: 9.2 min (+20 s build; ~3.6 min after a code change) |
+| full gate | 92.6 min (simtests 947 s serial) | - | 28.8 min (input + gfx drawn; one game at a time) | SimTests `--jobs 4` 644 s beside the games |
+| quick gate (`-Quick`: builds, SimTests, digest, padplay / feel / replay / shots / soak) | - | - | 11.5 min (691 s; SimTests' 658 s beside the five modes is the floor) | |
+| soak / chart / pace / shots / postgame | 643 / 572 / 534 / 534 / 455 s | - | 139 / 132 / 121 / 117 / 140 s | |
+| feel / padplay / replay / hitstop pair | 151 / 145 / 204 / 424 s | - | 73 / 70 / 71 / 159 s | |
+| short modes (pause, input, controls, multi, artpad, recent, open, callcoach, gfx, mix x2, halftime) | 34-169 s | - | 32-92 s (launch + the capture draw's load is ~30-45 s of each) | |
+
+Where the time goes now: editor game launch to the menu ~25-30 s and the capture draw ~12-30 s per mode (22 modes: ~13 of
+the gate's 29 min); one editor game at a time (12-13 GB working set each with the whole draw; the gate starts another only
+with 12 GB free); SimTests' order-dependent chain (~600 s, the floor of `--jobs`; `--fresh`, every test on a new league, is
+225 s but changes 29 tests' numbers and fails 2). Play itself: game thread ~3.3-4 ms a frame with nothing drawn (sim,
+director, 22 athletes' motion matching / retarget / layers, telemetry rows) - no single item worth buffering (telemetry is
+written once per clip). The cooked game is ~1.5 GB a process and ~4x faster to start: 4 at once keep the CPU ~95 % busy.
+
+### Equivalence
+
+- Game modes, fast (`Saved/Gate/20261201_005911`, 1727 s) vs real time (`20261201_012758`, 5558 s), same tree, same day:
+  18 of 22 modes the same verdict and the same check counts. The other four are the game the CPU plays, not the speed:
+  `hitstop` FAILED in real time (its two runs loaded 1968 and 2632 captures by the free memory of the moment, so the
+  sim's tackle picks and the plays differed - the old gate's own flake) and passed fast (the same whole draw both runs);
+  `shots` passed in real time and failed fast on one snap of 26 (a man 11 yd past the end line at the snap: a play the
+  real-time game did not have); `pace` 27 checks real time / 15 fast (it tests the skip press on the beats its plays
+  bring; earlier real-time gates gave 18-27); `artpad` 42 / 40 and `chart` 6 / 7 (game-dependent counts; real-time gates
+  before gave 40 and 7). The fast game is the one a real-time run plays with the whole capture draw from its first play.
+  Run again (the `-Quick` gate), fast `shots` failed on the same snap (#26 at x 10190: reproducible); `padplay` (no
+  `-TagWeatherSeed`: a new game every run, fast or not) failed "R1 held with the ball covers it up" once in three fast runs.
+- Seed 29, telemetry: a fast editor run that loaded the same draw as a drawn run (`fz3` vs `gu_29`, both 1968 of 2573)
+  played the same 58 plays to the same score; catch_hands (37 catches, far 2.7 %, through 2.7 %, hand 11 / 16 / 53 cm),
+  ground_glide (3 glides, 6.3 m, worst 2.14 m, 5 pop-ups) and tackle_plan (62 meetings, 67 commits, pelvis on the path p90
+  9.6 cm) identical; 51 of 58 clips the same length to the frame. Two drawn runs (`nz1`, `nz2`) agreed with each other as
+  closely (same game, metrics within 0.2 cm) but only 20 of 53 clips matched in length: the drawn batch's timers ran on
+  the wall clock at ~3x real time.
+- Drawn runs are not one game: the editor loads 1920-2600 of the 2573-capture draw by the machine's free memory, and the
+  sim picks its tackles among what is loaded (`PlaySim::captureMask`), so seed 29 played three different games in five
+  drawn / memory-cut runs (scores 19-17, 7-21, 21-25). Their spread: far 0-2.7 %, through 2.7-3.1 %, hand median 11-13.6
+  cm, p90 16-22.6 cm, glides 3 (6.3-6.7 m), pop-ups 3-5. The final fast editor run (whole draw, every run the same game:
+  `fz4` = `fz5`, every measure identical): far 0 %, through 6.2 % (2 of 32), hand 11.7 / 14.8 cm, 2 glides 4.5 m, 6
+  pop-ups. Packaged (2776 of 2776, its own cooked draw, `pk1` = `pk2`): far 0 %, through 0 %, 12.2 / 17.3 cm, 3 glides 7.2 m.
+- 14 seeds, packaged, 4 at once (`pkA_*`): 507 catches, far 0.8 %, through 2.4 % (12 in flight), hand 11.7 / 16.5 cm,
+  72 glides >= 2 m, 76 pop-ups - against the last drawn set on the step-4 code (`tk5`, above): far 0.8 %, through 2.8 %,
+  79 glides.
+- The sim digest is untouched (`SimDigest`: every game as blessed); SimTests `--jobs 4` output is byte-identical to the
+  serial run.
+
+### Wall-clock dependencies found (what was done)
+
+- Game / test timers on `FPlatformTime::Seconds` -> `TagClock::Now()`: soak and highlight-run lengths, the hit-stop's hold,
+  the skip lock / whistle / shot / open timers of the broadcast, the booth hold's press window, feel-test and pace / open /
+  replay test waits, pause / input / controls / call-coach / menu-audio / multi test steps, the input hub's press times and
+  dedupe windows, the latency log's press timing, UI pulses and fades (TagTheme), the audio mix log's times.
+- Kept on the wall clock (about the process): the pack loader's memory waits and 2 min give-up, load and select timings,
+  the prespawn's 2.5 s budget, the pad-device rescan, the -TagTimeout watchdog, the booth's voice service, the bench timer,
+  `gate.ps1` / `run_seeds.ps1` timeouts (fast ones shortened per mode, `FastTimeout`).
+- Slate's widget delta (wall) -> the fixed step under `-TagFast`; headless Slate skips widget ticks -> the overlay ticked
+  by hand; the viewport size under `-nullrhi` -> projection helper.
+- The capture draw streamed behind the game at the loader's wall-clock pace, sized and cut by the machine's free memory
+  (pack scale from free GB at launch, 1.5 GB floor, re-draws skipped under 2 GB free) -> under `-TagFast` the whole draw
+  at once, scale fixed (editor 2), every quarter's re-draw.
+- Left as they are: the pack seed defaults to the day of the year (`FDateTime::Now`, Athlete.cpp; gate modes without
+  `-TagPackSeed` draw other captures on another day - the fast and real-time gates of one day agree); the engine seeds
+  `FMath::Rand` from the clock (fixing it under `-TagFast` was tried: replay / shot picks between plays still varied a little
+  and the pace test's count moved, so it was taken out); the measuring batch's drawn runs (old way) keep their wall-clock
+  presentation timers.
+### Step 4 against sim rounds 3e/3f (2026-12-01, fast packaged 14 seeds)
+
+Rounds 3e/3f laid the over-the-shoulder hand point in front of the man (many more true over-the-shoulder catches) and
+through the body rose to 4.8 % (`s5b_*`), 20 of the 25 on over-the-shoulder catches - 15 of them one capture,
+`Catch_Run_Helmet_180_OutFront_OneHand`, whose measured contact has its hands at the waist (107 cm) under balls at the
+helmet. Planner: a capture whose contact-frame hands are more than 15 cm outside the height band its name gives (Knees,
+Waist, Chest, Helmet, AboveHead) costs 6; the torso clearance under 35 cm costs 5 + (35 - d) / 3; hands below the ball
+cost more than hands above it. `t5f_*`: far 3 / 518 (0.6 %), through the body 6 (1.2 %; shoulder 20 -> 5), glides 57 -> 54,
+no post-catch overlap, 225 tackled at the catch with the ball in the carrying arm. Reach (median, capture vs sim hand
+point, cm): chest 37 / 51, toe tap 35 / 55, low |side| 7 / 24, swat 56 fwd / -18 fwd; shoulder 38 / 33 and high 25 / 27 match.

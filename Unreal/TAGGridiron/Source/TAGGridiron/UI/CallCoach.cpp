@@ -5,6 +5,7 @@
 // called (on 4th down his punt / kick / go). -TagCallCoachTest checks it in a game ("TAG RESULT TagCallCoachTest").
 // -TagNoCallTimer turns the timer off.
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 
 #include "Containers/Ticker.h"
 #include "Framework/Application/SlateApplication.h"
@@ -90,7 +91,7 @@ void SGridironOverlay::CallCoachOpen()
 	K.bArmed = false;
 	K.Elapsed = 0.f;
 	K.PickHow = TEXT("button");
-	K.OpenT = FPlatformTime::Seconds();
+	K.OpenT = TagClock::Now();
 	++K.Opens;
 	if (!Director || !Director->Game) return;
 	const tag::Game& G = *Director->Game;
@@ -279,7 +280,7 @@ void SGridironOverlay::CallCoachPicked(const FCallChoice& C)
 {
 	if (!Coach.IsValid()) return;
 	FCallCoach& K = *Coach;
-	const double Secs = FPlatformTime::Seconds() - K.OpenT;
+	const double Secs = TagClock::Now() - K.OpenT;
 	bool bSugg = false;
 	for (const FCallCoach::FSugg& S : K.Sugg) bSugg = bSugg || SameChoice(S.Choice, C);
 	UE_LOG(LogTemp, Display, TEXT("TAG call time %.1f s (%s, %s%s): %s"), Secs, *K.PickHow, bCallOffense ? TEXT("offense") : TEXT("defense"),
@@ -339,11 +340,11 @@ void SGridironOverlay::StartCallCoachTest()
 	// (never while a screen is up)
 	auto UntilCall = [S, W, Send, Axis](double Secs)
 	{
-		S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); S->Wait = 0; return true; });
+		S->Steps.Add([S] { S->StepT = TagClock::Now(); S->Wait = 0; return true; });
 		S->Steps.Add([S, W, Send, Axis, Secs]
 		{
 			const TSharedPtr<SGridironOverlay> O = W.Pin();
-			if ((O && O->IsPlayCall() && O->ModalContent == O->CallRoot) || FPlatformTime::Seconds() - S->StepT > Secs) { Axis(EKeys::Gamepad_RightY, 0.f); S->Wait = 0; return true; }
+			if ((O && O->IsPlayCall() && O->ModalContent == O->CallRoot) || TagClock::Now() - S->StepT > Secs) { Axis(EKeys::Gamepad_RightY, 0.f); S->Wait = 0; return true; }
 			const int32 F = ++S->Wait % 120, Sign = (S->Wait / 120) % 2 ? 1 : -1;
 			Axis(EKeys::Gamepad_RightY, F < 40 ? -1.f * Sign : F < 48 ? 1.f * Sign : 0.f);
 			// (a screen that is not a play call - the try choice after a touchdown of ours - takes CROSS too: its first button, the kick)
@@ -419,8 +420,8 @@ void SGridironOverlay::StartCallCoachTest()
 		Check(O && O->IsPlayCall() && L > 0.f && L <= 2.6f, FString::Printf(TEXT("the timer shows the last seconds (%.1f)"), L));
 	});
 	Shot(TEXT("timer"));
-	S->Steps.Add([S] { S->StepT = FPlatformTime::Seconds(); return true; });
-	S->Steps.Add([S, W] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return !O || !O->IsPlayCall() || FPlatformTime::Seconds() - S->StepT > 8.0; });
+	S->Steps.Add([S] { S->StepT = TagClock::Now(); return true; });
+	S->Steps.Add([S, W] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return !O || !O->IsPlayCall() || TagClock::Now() - S->StepT > 8.0; });
 	Do([W, S, Check]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();

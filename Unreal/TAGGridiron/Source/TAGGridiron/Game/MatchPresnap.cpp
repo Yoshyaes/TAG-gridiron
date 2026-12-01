@@ -2,6 +2,7 @@
 // audibles, line / linebacker shifts, the coverage shell and player assignments for the defense. The adjustments are
 // PlaySim's pre-snap API (deterministic, applied before the first step); this file is the controls and the drawing.
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 #include "Game/TagResult.h"
 
@@ -942,7 +943,7 @@ void AMatchDirector::UpdateIcons()
 		(Sim->passPlay() || PreMode == EPre::MotionPick || PreMode == EPre::Motion);
 	const bool bLive = State == EMatchState::Live && Sim && UserOff() && !Sim->passThrown;
 	FVector2D VP(1920, 1080);
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(VP);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(VP);
 	if (PC && (bPre || bLive))
 	{
 		const std::string First = Sim->readOrder.empty() ? std::string() : Sim->readOrder.front();
@@ -953,7 +954,7 @@ void AMatchDirector::UpdateIcons()
 			AAthlete* A = AthleteFor(E->p, E->side == tag::Side::Off ? Game->poss : tag::other(Game->poss));
 			if (!A || A->IsHidden()) continue;
 			FVector2D Scr;
-			if (!PC->ProjectWorldLocationToScreen(A->GetActorLocation() + FVector(0, 0, 245), Scr, true)) continue;
+			if (!TagClock::Project(PC, A->GetActorLocation() + FVector(0, 0, 245), Scr, true)) continue;
 			FArtIcon I;
 			I.Screen = Scr;
 			I.Button = FCString::Atoi(*KV.second) - 1;
@@ -982,9 +983,9 @@ void AMatchDirector::UpdateHighlight()
 		AAthlete* Me = AthleteFor(U->p, U->side == tag::Side::Off ? Game->poss : tag::other(Game->poss));
 		AAthlete* Him = Th ? AthleteFor(Th->p, Th->side == tag::Side::Off ? Game->poss : tag::other(Game->poss)) : nullptr;
 		FVector2D A, B, B2;
-		if (M != tag::Move::None && Me && Him && PC->ProjectWorldLocationToScreen(Me->GetActorLocation() + FVector(0, 0, 250), A, true) &&
-			PC->ProjectWorldLocationToScreen(Him->GetActorLocation() + FVector(0, 0, 4), B, true) &&
-			PC->ProjectWorldLocationToScreen(Him->GetActorLocation() + FVector(0, 55, 4), B2, true))
+		if (M != tag::Move::None && Me && Him && TagClock::Project(PC, Me->GetActorLocation() + FVector(0, 0, 250), A, true) &&
+			TagClock::Project(PC, Him->GetActorLocation() + FVector(0, 0, 4), B, true) &&
+			TagClock::Project(PC, Him->GetActorLocation() + FVector(0, 55, 4), B2, true))
 		{
 			Cue.bOn = true;
 			Cue.Carrier = A;

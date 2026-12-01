@@ -1041,10 +1041,15 @@ void FTacklePlan::TickMan(AMatchDirector& D, FMan& M, float Alpha)
 			RoleName(M.Role), M.Meet, *GetNameSafe(M.Seq.Get()), M.MapC, ClipAt(M, M.HitS), Key - Tr, M.ResOff.Size(), M.ResYaw, M.K, E->userControlled ? TEXT(" (user)") : TEXT(""));
 	}
 
-	if (M.Phase == 1 && M.Role == 0 && k.tkSack && S.pendingThrow && !M.bRead)
+	// (the sim keeps a sack's quarterback in his throw past the contact while it is pending - up to 0.35 s, s5b batch - and
+	// puts him on the capture's path once it is called off: held on the sim's man from his key frame on, not handed back)
+	const bool bSackThrowHeld = M.Role == 0 && k.tkSack && S.pendingThrow && !M.bRead;
+	if (M.Phase == 1 && bSackThrowHeld && Tr < Key - 1e-9)
 	{
 		// (a sack's quarterback on its run-in starts his throw: the hit may yet come as he throws - the throw is his state
-		// machine's again, and the capture waits for the contact)
+		// machine's again, and the capture waits for the contact. Only before the contact: from his key frame on, handed
+		// back and started again every frame, his throw's body drifted up to 1.9 m off the sim's man while the start's ease
+		// chased it - 317 of the batch's 379 starts more than 90 cm off the plan, and its 178 cm worst pelvis frame)
 		A->UnpinSim(false);
 		M.Phase = 0;
 		M.bNow = false;
@@ -1090,7 +1095,7 @@ void FTacklePlan::TickMan(AMatchDirector& D, FMan& M, float Alpha)
 						static_cast<float>(UOf(M).start), &S, D.GetWorld() ? D.GetWorld()->GetTimeSeconds() : 0.0);
 			}
 		}
-		else if (Tr > Key + kGrace)
+		else if (Tr > Key + kGrace && !bSackThrowHeld)
 		{
 			// (his contact went by with no capture: the fate changed at the contact - the ball gone - or the sim did not start
 			// his part, the second man already down): his part plays on as his one-shot, on his feet

@@ -1,4 +1,5 @@
 #include "UI/TagTheme.h"
+#include "Game/TagClock.h"
 
 #include "Audio/TagAudio.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -30,7 +31,7 @@ namespace TagTheme
 		return B.Get();
 	}
 
-	double Now() { return FPlatformTime::Seconds(); }
+	double Now() { return TagClock::Now(); }
 
 	void Box(FSlateWindowElementList& Out, int32 Layer, const FGeometry& G, const FVector2D& TL, const FVector2D& Size, const FLinearColor& C, float Radius)
 	{

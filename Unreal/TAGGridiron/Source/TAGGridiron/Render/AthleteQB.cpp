@@ -191,6 +191,36 @@ namespace
 		return M;
 	}
 
+	/** The hand a run loop keeps at his chest: its football joint (Madden's ball socket, 14 cm off the wrist) within 40 cm of
+	 *  spine_05 all through the loop - 0 right, 1 left; -1 when neither stays there (both arms pump). Measured once a loop. */
+	int8 LoopChestHand(const UAnimSequence* Seq)
+	{
+		static TMap<FObjectKey, int8> Seen;
+		if (const int8* Known = Seen.Find(FObjectKey(Seq))) return *Known;
+		int8 Hand = -1;
+		if (Seq && Seq->GetSkeleton())
+		{
+			int32 BR = BoneOf(Seq, TEXT("RightFootball")), BL = BoneOf(Seq, TEXT("LeftFootball"));
+			if (BR == INDEX_NONE || BL == INDEX_NONE) { BR = BoneOf(Seq, TEXT("hand_r")); BL = BoneOf(Seq, TEXT("hand_l")); }
+			const int32 Ch = BoneOf(Seq, TEXT("spine_05"));
+			if (BR != INDEX_NONE && BL != INDEX_NONE && Ch != INDEX_NONE)
+			{
+				float MaxR = 0.f, MaxL = 0.f;
+				for (double T = 0.0; T <= Seq->GetPlayLength() + 1e-4; T += 1.0 / 30.0)
+				{
+					const FVector C = RawCS(Seq, Ch, T).GetLocation();
+					MaxR = FMath::Max(MaxR, static_cast<float>(FVector::Dist(RawCS(Seq, BR, T).GetLocation(), C)));
+					MaxL = FMath::Max(MaxL, static_cast<float>(FVector::Dist(RawCS(Seq, BL, T).GetLocation(), C)));
+				}
+				Hand = MaxR <= 40.f && MaxR <= MaxL ? 0 : MaxL <= 40.f ? 1 : -1;
+				UE_LOG(LogTemp, Display, TEXT("TAG qb carry loop %s: the right ball joint up to %.0f cm from his chest, the left %.0f: %s"), *Seq->GetName(), MaxR, MaxL,
+					Hand == 0 ? TEXT("the right hand at his chest") : Hand == 1 ? TEXT("the left hand at his chest") : TEXT("neither - the right arm's tuck"));
+			}
+		}
+		Seen.Add(FObjectKey(Seq), Hand);
+		return Hand;
+	}
+
 	// ---- the quarterback's own captures (loaded once: the drops, the pocket's stances and moves, the stick's starts and
 	// stops, the ways out of the pocket, the pump fakes; the throws are the streamed families)
 	struct FQBClip { TStrongObjectPtr<UAnimSequence> Seq; FString Name; uint8 Kind = 0; int8 Side = 0; };
@@ -558,6 +588,31 @@ void AAthlete::QBHitThrow(const FVector& HitterVelW, float HitterKg)
 	UE_LOG(LogTemp, Display, TEXT("TAG qb hit as he throws #%d: %.1f m/s, %s"), Player ? Player->number : -1, HitterVelW.Size2D() / 100.f, *GetNameSafe(QB.Throw.Get()));
 }
 
+void AAthlete::QBCarryInto(const UAnimSequence* Loop, float Blend)
+{
+	// a scrambling (or running) quarterback carries the ball high and tight in the hand his loop keeps at his chest, or tucked
+	// in the right arm when it keeps neither - never low in the pumping arm (the ball stayed in the hand his scramble's capture
+	// left it in and pumped with that arm, q7_41 c001). Into a new loop: a deliberate re-grip over its crossfade, the ball
+	// carried from the hand it is in to that one (GetBallHoldPose) rather than a jump.
+	const bool bFresh = QB.CarryFrame + 1 < GFrameCounter;
+	QB.CarryFrame = GFrameCounter;
+	if (!bFresh && QB.CarryLoop == Loop) return;
+	const int8 H = LoopChestHand(Loop);
+	const int8 To = H >= 0 ? H : 0;
+	// (the jog into the run with the same hand: the re-grip under way goes on - restarted, a frame or two in, it jumped the rest)
+	if (!bFresh && QB.CarryTo == To) { QB.CarryLoop = Loop; QB.bCarryTuck = H < 0; return; }
+	const int8 From = bFresh || QB.CarryTo < 0 ? (bBallLeft ? 1 : 0) : QB.CarryTo;
+	QB.CarryLoop = Loop;
+	QB.CarryFrom = From;
+	QB.CarryTo = To;
+	QB.bCarryTuck = H < 0;
+	QB.CarryT0 = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	QB.CarryBlend = From != To ? FMath::Max(0.15f, Blend) : 0.f;
+	UE_LOG(LogTemp, Display, TEXT("TAG qb carry #%d: %s, the ball %s%s"), Player ? Player->number : -1, *GetNameSafe(Loop),
+		From == To ? (To ? TEXT("kept in the left hand") : TEXT("kept in the right hand")) : (To ? TEXT("re-gripped right to left") : TEXT("re-gripped left to right")),
+		QB.bCarryTuck ? TEXT(", tucked high in the right arm") : TEXT(""));
+}
+
 void AAthlete::QBPump()
 {
 	FQBLib& L = FQBLib::Get();
@@ -845,7 +900,9 @@ bool AAthlete::DriveQB(const FVector& Location, const FVector& VelWorld, float S
 		else if (ClipT > QB.ThrowRel + 0.25f) QB.AimNow = FMath::FInterpTo(QB.AimNow, 0.f, DeltaTime, 4.f);
 		if (RI) RI->Proc.AimYawDeg = QB.AimNow;
 		// the follow-through plays out; then he is free (never a stance from before the snap)
-		const bool bRunOff = QB.bReleased && ClipT > QB.ThrowRel + 0.35f && SpeedCm > 320.f;
+		// (or walked away from it: the follow-through's root stays on the throw's step - over 1 m off a sim's man walking on in 93
+		// of 699 follow-throughs, s5b)
+		const bool bRunOff = QB.bReleased && ClipT > QB.ThrowRel + 0.35f && (SpeedCm > 320.f || FVector::Dist2D(GetActorLocation(), Location) > 100.f);
 		if (ClipT >= Len - 0.07f || bRunOff)
 		{
 			QBEndAct(bRunOff ? TEXT("runs off") : TEXT("follow-through done"));
@@ -906,7 +963,11 @@ bool AAthlete::DriveQB(const FVector& Location, const FVector& VelWorld, float S
 	}
 	// ---- a new action from the sim
 	const bool bNew = F.ActN != QB.ActN;
-	if (bNew && !F.bCont && Act != QbAct::None && Act != QbAct::Throw && Act != QbAct::Pump)
+	// (the sim's way out of the pocket - a tuck, an escape to a run - is committed open-ended, cont: the sim steers him on it,
+	// PlaySim::startScramble. It is not the human's stick: his escape capture all the same. Read as the stick's, it was
+	// never started - none in 14 games - and a stance from before it held him while the sim's man ran 5-16 m away, s5b)
+	const bool bEscapeAct = Act == QbAct::Tuck || Act == QbAct::EscapeRun;
+	if (bNew && (!F.bCont || bEscapeAct) && Act != QbAct::None && Act != QbAct::Throw && Act != QbAct::Pump)
 	{
 		const bool bSameReplan = QB.State == QDrop && Act == QbAct::Drop;
 		QB.ActN = F.ActN;
@@ -920,6 +981,14 @@ bool AAthlete::DriveQB(const FVector& Location, const FVector& VelWorld, float S
 				const float Ct = QB.From + static_cast<float>(Ts - QB.StartTs) * QB.Rate;
 				QBRootBegin(C, Ct, FMath::Max(Ct + 0.05f, QB.RootCEnd), F.To, 0.f, false);
 			}
+		}
+		else if (bEscapeAct && F.ActDur <= 1e-3)
+		{
+			// (a human over the line of scrimmage with it: no committed path to lay a capture on - his running, as the stick has him)
+			if (QB.State != QOff) QBEndAct(TEXT("runs"));
+			QB.State = QOff;
+			QB.bYaw = false;
+			QB.bRoot = QB.bRootHold = false;
 		}
 		else if (Act == QbAct::Drop && F.Drop != static_cast<uint8>(tag::QbDrop::PA))
 		{
@@ -1135,6 +1204,19 @@ bool AAthlete::DriveQB(const FVector& Location, const FVector& VelWorld, float S
 			if (QB.Clip.IsValid()) { PlayClip(QB.Clip.Get(), true, QB.Rate, QB.From); bRepClip = true; return true; }
 		}
 	}
+	// ---- a stance holds him where his body is, closing at most 35 cm onto the sim's man (QBRootHold): while he is set that man
+	// is never more than a settle away. Over 1 m away, the sim has him going on something this machine has no action for (a
+	// designed run, a carrier made without one): the pocket is over, his running from here
+	if ((QB.State == QSet || QB.State == QBrace) && FVector::Dist2D(GetActorLocation(), Location) > 100.f)
+	{
+		UE_LOG(LogTemp, Display, TEXT("TAG qb #%d: the sim's man %.0f cm from his stance (act %s, sim act n %d), his running from here"), Player->number,
+			FVector::Dist2D(GetActorLocation(), Location), ActName(Act), F.ActN);
+		QBEndAct(TEXT("the sim's man away"));
+		QB.State = QOff;
+		QB.bYaw = false;
+		QB.bRoot = QB.bRootHold = false;
+		CurrentAnim.Reset();
+	}
 	// ---- a free man about to arrive and the sim keeps him set: he braces for it
 	if (QB.State == QSet && !QB.bBraced && L.Brace.IsValid() && F.RushEta < 0.45f && FVector::Dist2D(F.RushAt, Location) < 320.f && (Act == QbAct::Set || Act == QbAct::Reset))
 	{
@@ -1161,6 +1243,7 @@ bool AAthlete::DriveQB(const FVector& Location, const FVector& VelWorld, float S
 		QB.bYaw = false;
 		const bool bFlat = SpeedCm > 600.f && A.QBRun.IsValid();
 		UAnimSequence* Rn = bFlat ? A.QBRun.Get() : A.QBScramble.Get();
+		QBCarryInto(Rn, 0.25f);
 		bRepClip = true;
 		PlayClip(Rn, true, FMath::Clamp(SpeedCm / FMath::Max(bFlat ? A.QBRunSpeed : A.QBScrambleSpeed, 1.f), 0.75f, 1.45f));
 		return true;

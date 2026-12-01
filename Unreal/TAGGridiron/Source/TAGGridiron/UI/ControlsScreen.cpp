@@ -11,6 +11,7 @@
 // the resets), the swap read back through the game's reader and hints, then a game: a pre-snap call made on the button
 // it was moved to. PASS / FAIL lines, pictures (tag_controls_*.png), "TAG controls test done", then the game exits.
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 #include "UI/TagTheme.h"
 
 #include "Audio/TagAudio.h"
@@ -1259,19 +1260,19 @@ void SGridironOverlay::StartControlsTest()
 	Tap(Pad, K::Gamepad_FaceButton_Right);  // (back to the main menu)
 	Do([W, Check] { if (auto O = W.Pin()) Check(!O->Ctl || !O->CallRoot.IsValid(), TEXT("CIRCLE: back out of the screen")); });
 	Do([W] { if (auto O = W.Pin()) if (O->Director) O->Director->StartMatch(O->SelHome, O->SelAway, true, true, 1, false, 300); });
-	Do([S] { S->StepT = FPlatformTime::Seconds(); });
+	Do([S] { S->StepT = TagClock::Now(); });
 	S->Steps.Add([W, S, Check, Send]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();
 		if (O && O->IsPlayCall()) { S->Wait = 0; return true; }
 		if (++S->Wait % 45 == 0) { Send(Pad + 1, EKeys::Gamepad_FaceButton_Bottom, true); Send(Pad + 1, EKeys::Gamepad_FaceButton_Bottom, false); }
-		if (FPlatformTime::Seconds() - S->StepT > 150) { Check(false, TEXT("no play call within 150 s")); S->I = S->Steps.Num() - 2; return false; }
+		if (TagClock::Now() - S->StepT > 150) { Check(false, TEXT("no play call within 150 s")); S->I = S->Steps.Num() - 2; return false; }
 		return false;
 	});
 	Frames(30);
 	Tap(Pad + 1, K::Gamepad_FaceButton_Bottom);
-	Do([S] { S->StepT = FPlatformTime::Seconds(); });
-	S->Steps.Add([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && O->Director && O->Director->State == EMatchState::Presnap && O->PreRows.Num() > 0 && FPlatformTime::Seconds() - S->StepT > 2.5) || FPlatformTime::Seconds() - S->StepT > 20.0; });
+	Do([S] { S->StepT = TagClock::Now(); });
+	S->Steps.Add([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && !O->HasModal() && O->Director && O->Director->State == EMatchState::Presnap && O->PreRows.Num() > 0 && TagClock::Now() - S->StepT > 2.5) || TagClock::Now() - S->StepT > 20.0; });
 	Do([W, Check]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();
@@ -1283,8 +1284,8 @@ void SGridironOverlay::StartControlsTest()
 	Shot(TEXT("presnap_base"));
 	PadKey(K::Gamepad_FaceButton_Top);
 	// (the menu it opens, as soon as it is up: a CPU offense snaps on its own clock)
-	Do([S] { S->StepT = FPlatformTime::Seconds(); });
-	S->Steps.Add([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && O->Director && O->Director->PreMode == AMatchDirector::EPre::Audible) || FPlatformTime::Seconds() - S->StepT > 2.0; });
+	Do([S] { S->StepT = TagClock::Now(); });
+	S->Steps.Add([W, S] { const TSharedPtr<SGridironOverlay> O = W.Pin(); return (O && O->Director && O->Director->PreMode == AMatchDirector::EPre::Audible) || TagClock::Now() - S->StepT > 2.0; });
 	Do([W, Check]
 	{
 		const TSharedPtr<SGridironOverlay> O = W.Pin();

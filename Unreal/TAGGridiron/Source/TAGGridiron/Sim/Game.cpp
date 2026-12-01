@@ -638,17 +638,30 @@ void Game::cpuDefensePool(const std::string& formation, Rng& r, std::vector<cons
 }
 
 // ------------------------------------------------------------------ penalties
+/** A foul's candidates when no healthy man is listed at its spots (every one of them hurt - a league whose injuries never
+ *  heal, a long run of games): the roster's men at those spots, hurt or not, else anybody on it - a player foul always
+ *  names a man (2026-11-30: an unnecessary roughness on an offense with all its linemen and tight ends hurt named nobody). */
+static void foulFallback(std::vector<Player*>& c, const Team& t, std::initializer_list<Pos> spots, int per) {
+  if (!c.empty()) return;
+  for (Pos ps : spots) {
+    int n = 0;
+    for (const auto& p : t.roster)
+      if (p->pos == ps && n < per) c.push_back(p.get()), n++;
+  }
+  if (c.empty())
+    for (const auto& p : t.roster) c.push_back(p.get());
+}
+
 /** The man who jumped: a starter at the spots that false start / jump offside, the less aware the likelier. */
 static Player* jumper(Rng& rng, const Team& t, std::initializer_list<Pos> spots, int per) {
   std::vector<Player*> c;
   std::vector<double> w;
   for (Pos ps : spots) {
     const std::vector<Player*> d = depth(t, ps);
-    for (int i = 0; i < per && i < static_cast<int>(d.size()); i++) {
-      c.push_back(d[i]);
-      w.push_back((std::max)(5.0, 105 - d[i]->r.awareness));
-    }
+    for (int i = 0; i < per && i < static_cast<int>(d.size()); i++) c.push_back(d[i]);
   }
+  foulFallback(c, t, spots, per);
+  for (const Player* p : c) w.push_back((std::max)(5.0, 105 - p->r.awareness));
   return c.empty() ? nullptr : rng.weighted(c, w);
 }
 
@@ -676,6 +689,7 @@ static Player* foulManH(const Team& t, std::initializer_list<Pos> spots, int per
     const std::vector<Player*> d = depth(t, ps);
     for (int i = 0; i < per && i < static_cast<int>(d.size()); i++) c.push_back(d[i]);
   }
+  foulFallback(c, t, spots, per);
   return c.empty() ? nullptr : c[static_cast<size_t>(h % c.size())];
 }
 
@@ -735,8 +749,7 @@ std::optional<Penalty> Game::rollPostsnap(const PlayResult& res, const OffPlay& 
   // downfield on a pass or long run, a lineman otherwise - off a hash of the play, no draw from the rng)
   const bool longGain = res.yards >= 10;
   if (roll(0.0037)) {
-    const Player* who = !res.tacklers.empty() ? res.tacklers[0] : foulMan(defense(), {Pos::LB, Pos::S, Pos::CB, Pos::DE}, 2, res, 1);
-    return mkPen(onWho("Unnecessary Roughness", who), Side::Def, 15, true, PenaltySpot::End, false);
+    const Player* who = !res.tacklers.empty() ? res.tacklers[0] : foulMan(defense(), {Pos::LB, Pos::S, Pos::CB, Pos::DE}, 2, res, 1);    return mkPen(onWho("Unnecessary Roughness", who), Side::Def, 15, true, PenaltySpot::End, false);
   }
   if (roll(0.001)) return mkPen(onWho("Unnecessary Roughness", foulMan(offense(), {Pos::OT, Pos::OG, Pos::C, Pos::TE}, 2, res, 2)), Side::Off, 15, false, PenaltySpot::Los, true);
   if (roll(0.0013)) {

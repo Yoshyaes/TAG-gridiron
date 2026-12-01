@@ -429,7 +429,9 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 			// torso (from behind a front catch, across a waist catch from the far side) is the wrong capture however well its
 			// hands sit - the catch check's THRU, 6.8 % of round 2's first runs on the hand point alone. (Kept 35 cm clear of
 			// the capture's own pelvis-head line: the shown body is the retargeted one, with a helmet, and 25 cm here was 3-14
-			// cm on film, one frame before the hands, in 30 of 527 catches)
+			// cm on film, one frame before the hands, in 30 of 527 catches. With sim round 3f's over-the-shoulder hand points it
+			// was still the cheapest for one capture - OutFront_OneHand, its hands at the waist under a ball at the helmet - in
+			// 15 of its 35 picks: now all but ruled out, as is a ball coming down onto hands below it)
 			float Thru = 1e9f;
 			{
 				const int32 BP = BoneOf(Cx.Seq, TEXT("pelvis")), BH = BoneOf(Cx.Seq, TEXT("head")), BL = BoneOf(Cx.Seq, TEXT("hand_l")), BR = BoneOf(Cx.Seq, TEXT("hand_r"));
@@ -444,8 +446,19 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 					}
 			}
 			Cx.Thru = Thru;
-			Cx.Cost = Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + FMath::Max(0.f, Cx.Dz - 8.f) / 6.0 + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
-				(Thru < 35.f ? 2.0 + (35.f - Thru) / 5.0 : 0.0) + (RunMax - RunIn) * 2.0 + (Cx.K - Cx.S < 0.3 ? 1.0 : 0.0);
+			// (a capture whose hands at its measured contact are nowhere near the height its name says - a "Helmet" one-hander
+			// met at the waist: its contact frame is not the catch, and the ball came over its hands through the head in 15 of
+			// 35 picks, s5b 2026-12-01 - is taken only when nothing else will do)
+			float NameOff = 0.f;
+			{
+				const FString& N = Cx.Name;
+				const float Hz = static_cast<float>(Cx.Hand.Z);
+				const float Lo = N.Contains(TEXT("AboveHead")) ? 165.f : N.Contains(TEXT("Helmet")) ? 135.f : N.Contains(TEXT("Chest")) ? 95.f : N.Contains(TEXT("Waist")) ? 65.f : N.Contains(TEXT("Knees")) ? 20.f : -1.f;
+				const float Hi = N.Contains(TEXT("AboveHead")) ? 260.f : N.Contains(TEXT("Helmet")) ? 215.f : N.Contains(TEXT("Chest")) ? 160.f : N.Contains(TEXT("Waist")) ? 125.f : N.Contains(TEXT("Knees")) ? 90.f : -1.f;
+				if (Lo >= 0.f) NameOff = FMath::Max(0.f, FMath::Max(Lo - Hz, Hz - Hi));
+			}
+			Cx.Cost = (NameOff > 15.f ? 6.0 : 0.0) + Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + FMath::Max(0.f, Cx.Dz - 8.f) / (Cx.Hand.Z < BallZ ? 4.0 : 6.0) + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
+				(Thru < 35.f ? 5.0 + (35.f - Thru) / 3.0 : 0.0) + (RunMax - RunIn) * 2.0 + (Cx.K - Cx.S < 0.3 ? 1.0 : 0.0);
 			if (Cx.Pair && RecA)
 			{
 				// (the receiver of a two-man interception: where its part has him against where his body will be)

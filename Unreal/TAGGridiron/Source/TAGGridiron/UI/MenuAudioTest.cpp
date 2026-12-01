@@ -4,6 +4,7 @@
 // Nothing is saved. Run it with -TagAudioLog (every sound as a "TAG audio" line) and -TagAudioRec=<s> (the mix as a
 // wav); "TAG menuaudio <step>" lines mark where the walk is; "TAG menuaudio done", then the game exits.
 #include "UI/GridironOverlay.h"
+#include "Game/TagClock.h"
 
 #include "Audio/TagAudio.h"
 #include "Containers/Ticker.h"
@@ -25,8 +26,8 @@ void SGridironOverlay::StartMenuAudioTest()
 	auto Do = [S](TFunction<void()> F) { S->Steps.Add([F] { F(); return true; }); };
 	auto Wait = [S](double Secs)
 	{
-		S->Steps.Add([S] { S->T = FPlatformTime::Seconds(); return true; });
-		S->Steps.Add([S, Secs] { return FPlatformTime::Seconds() - S->T >= Secs; });
+		S->Steps.Add([S] { S->T = TagClock::Now(); return true; });
+		S->Steps.Add([S, Secs] { return TagClock::Now() - S->T >= Secs; });
 	};
 	auto TapOn = [Do, Wait](int32 Dev, const FKey& K, double After = 0.32)
 	{
@@ -129,7 +130,7 @@ void SGridironOverlay::StartMenuAudioTest()
 	{
 		if (!S->Steps.IsValidIndex(S->I)) return false;
 		static double Beat = 0.0;
-		if (FPlatformTime::Seconds() - Beat > 10.0) { Beat = FPlatformTime::Seconds(); UE_LOG(LogTemp, Display, TEXT("TAG menuaudio at step %d of %d"), S->I, S->Steps.Num()); }
+		if (TagClock::Now() - Beat > 10.0) { Beat = TagClock::Now(); UE_LOG(LogTemp, Display, TEXT("TAG menuaudio at step %d of %d"), S->I, S->Steps.Num()); }
 		if (S->Steps[S->I]()) ++S->I;
 		return true;
 	}));

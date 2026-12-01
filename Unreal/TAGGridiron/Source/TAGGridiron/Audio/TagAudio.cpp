@@ -1,4 +1,5 @@
 #include "Audio/TagAudio.h"
+#include "Game/TagClock.h"
 #include "Render/Coords.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundWave.h"
@@ -154,7 +155,7 @@ void ATagAudio::BoothLine(int32 Energy, bool bTalk)
 		// the fader the line asks for (TickMix rides it there): what was applied is in the mix test's lines
 		const float CrowdG = Energy < 0 ? 1.f : bLegacyMix ? kDuckOld : Energy >= 3 || Excite > 0.8f ? (Excite > 0.5f ? kBloom : 1.f) : Energy == 2 && !bTalk ? kDuckCall : kDuckTalk;
 		const float MusicG = Energy < 0 ? 1.f : bLegacyMix ? kDuckOldMusic : Energy >= 3 || Excite > 0.8f ? 1.f : Energy == 2 && !bTalk ? kDuckCallMusic : kDuckTalkMusic;
-		UE_LOG(LogTemp, Display, TEXT("TAG mix %.2f line e%d %s -> crowd %+.1f dB, music %+.1f dB (excite %.2f)"), FPlatformTime::Seconds() - T0, Energy,
+		UE_LOG(LogTemp, Display, TEXT("TAG mix %.2f line e%d %s -> crowd %+.1f dB, music %+.1f dB (excite %.2f)"), TagClock::Now() - T0, Energy,
 			Energy < 0 ? TEXT("off") : bTalk ? TEXT("talk") : TEXT("call"), 20.f * FMath::LogX(10.f, CrowdG), 20.f * FMath::LogX(10.f, MusicG), Excite);
 	}
 }
@@ -235,7 +236,7 @@ void ATagAudio::BeginPlay()
 	bMixTest = FParse::Param(Cmd, TEXT("TagMixTest"));
 	StartLimiter();
 	Rand.Initialize(static_cast<int32>(FPlatformTime::Cycles64() & 0x7fffffff));
-	T0 = FPlatformTime::Seconds();
+	T0 = TagClock::Now();
 	FindBanks();
 	// the menus' sounds, their playlist and the building's bed behind them: loaded in the background from here (one
 	// needed before it lands is loaded on the spot, as before: Pick)
@@ -425,13 +426,13 @@ void ATagAudio::Note(const TCHAR* Kind, FName Bank, float Vol, const USoundWave*
 {
 	Counts.FindOrAdd(Bank)++;
 	if (Take) TakeUses.FindOrAdd(Bank).FindOrAdd(Take->GetFName())++;
-	if (bLog) UE_LOG(LogTemp, Display, TEXT("TAG audio %.2f %s %s %.2f %s"), FPlatformTime::Seconds() - T0, Kind, *Bank.ToString(), Vol, Take ? *Take->GetName() : TEXT(""));
+	if (bLog) UE_LOG(LogTemp, Display, TEXT("TAG audio %.2f %s %s %.2f %s"), TagClock::Now() - T0, Kind, *Bank.ToString(), Vol, Take ? *Take->GetName() : TEXT(""));
 }
 
 void ATagAudio::PlayNow(const FLater& L)
 {
 	USoundWave* W = Pick(L.Bank);
-	if (!W || L.Vol <= 0.f) { if (bLog && !W) UE_LOG(LogTemp, Display, TEXT("TAG audio %.2f (no bank) %s"), FPlatformTime::Seconds() - T0, *L.Bank.ToString()); return; }
+	if (!W || L.Vol <= 0.f) { if (bLog && !W) UE_LOG(LogTemp, Display, TEXT("TAG audio %.2f (no bank) %s"), TagClock::Now() - T0, *L.Bank.ToString()); return; }
 	switch (L.Cat)
 	{
 	case ECat::Field:
@@ -675,7 +676,7 @@ void ATagAudio::MatchStart(const tag::Game& G)
 	Queue.Reset();
 	Counts.Reset();
 	TakeUses.Reset();
-	T0 = FPlatformTime::Seconds();
+	T0 = TagClock::Now();
 	// the crowd's beds are heard on the first frame: here now if they are not already. Everything else the match can
 	// play loads in the background (PreloadMatchBanks: the PA, the referee, the cadences and the music with it), and a
 	// sound needed before its load lands is loaded on the spot, as it always was (Pick)

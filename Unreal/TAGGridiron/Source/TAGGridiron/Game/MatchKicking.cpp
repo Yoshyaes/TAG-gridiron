@@ -4,6 +4,7 @@
 // plays the kick from it - the leg and the line of a place kick, a punt's distance, hang and landing spot, a
 // kickoff's - and the pack's captured kick scenes then show it.
 #include "Game/MatchDirector.h"
+#include "Game/TagClock.h"
 #include "Game/TagBindings.h"
 
 #include "Render/Athlete.h"
@@ -194,7 +195,7 @@ void AMatchDirector::TickUserKick(float Dt)
 			M.Sub = FString::Printf(TEXT("WIND %d MPH %s%s"), FMath::RoundToInt(Mph), Along > 0.5 ? TEXT("WITH") : Along < -0.5 ? TEXT("INTO") : TEXT(""),
 				FMath::Abs(Across) > 0.5 ? (Across > 0 ? TEXT(" > LEFT") : TEXT(" > RIGHT")) : TEXT(""));
 	}
-	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(M.Viewport);
+	if (GEngine && GEngine->GameViewport) TagClock::ViewSize(M.Viewport);
 	if (PC)
 	{
 		const double Mid = tag::FIELD_W / 2, Tn = FMath::Tan(FMath::DegreesToRadians(UK.AimDeg));
@@ -207,7 +208,7 @@ void AMatchDirector::TickUserKick(float Dt)
 		{
 			const double X = UK.SpotX + L * i / 24.0, F = (X - UK.SpotX) / Span;
 			FVector2D Scr;
-			if (PC->ProjectWorldLocationToScreen(ToWorld(X, Mid + (X - UK.SpotX) * Tn, UK.Dir, 0.3 + 4.0 * H * F * (1.0 - F)), Scr, true)) M.Arc.Add(Scr);
+			if (TagClock::Project(PC, ToWorld(X, Mid + (X - UK.SpotX) * Tn, UK.Dir, 0.3 + 4.0 * H * F * (1.0 - F)), Scr, true)) M.Arc.Add(Scr);
 		}
 	}
 	{
