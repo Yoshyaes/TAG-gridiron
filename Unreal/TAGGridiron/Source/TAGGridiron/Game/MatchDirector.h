@@ -1096,5 +1096,7 @@ private:
 	friend struct FTagBcHighlight;
 	friend class FForesightLab;    // (foresight lab: Game/ForesightLab.h)
 	friend class FPassPlan;        // (the pass's play on the ball planned at the release: Game/PassPlan.h)
+	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
+	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
 	friend class FTacklePlan;      // (the tackles as the sim commits them: Game/TacklePlan.h)
 };

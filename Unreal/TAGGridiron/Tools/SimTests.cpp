@@ -19,6 +19,7 @@
 #include "Playbook.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "BlockMirrorFixture.h"
 #include "TackleCaps.h"
 #include "TackleSet.h"
 
@@ -3133,6 +3134,258 @@ int main(int argc, char** argv) {
     check(r[1].contacts > 1000, "too few contacts under the mask: " + std::to_string(r[1].contacts));
     for (int m = 1; m < 7; m++)
       check(r[m].outside == 0, "captures picked that are not loaded (mask " + std::to_string(m) + "): " + std::to_string(r[m].outside) + " of " + std::to_string(r[m].picks) + " commit-steps");
+  });
+
+  t("block scenes: every scene happens as committed - its moment on its step, the pair on the capture's paths (a driven one's), the outcome's event at the moment", [&] {
+    // CPU games: each scene's lead (its capture's contact-to-moment time, 0.25-0.4 s), the defender on his path at every
+    // step (the blocker too once his start is taken out), the moment's event ("shed" with the named move, "rushfail",
+    // "pancake") on the scene's step, and how many were called off
+    auto q = [](std::vector<double> v, double f) {
+      if (v.empty()) return 0.0;
+      std::sort(v.begin(), v.end());
+      return v[(std::min)(v.size() - 1, static_cast<size_t>(f * (v.size() - 1) + 0.5))];
+    };
+    int n[6] = {0, 0, 0, 0, 0, 0}, atMoment = 0, eventOk = 0, cancelled = 0, badLead = 0, offPath = 0, pathSteps = 0, wantR = 0, sideOk = 0, stonedEarly = 0;
+    std::vector<double> offD, offB;
+    std::set<std::pair<unsigned long long, size_t>> seen, done;
+    cpuGames(16, 211, [&](const PlaySim& s, bool) {
+      for (size_t i = 0; i < s.bks.size(); i++) {
+        const PlaySim::BlockScene& b = s.bks[i];
+        const auto key = std::make_pair(s.serial, i);
+        if (!seen.count(key)) {
+          seen.insert(key);
+          n[b.bkScene]++;
+          if (b.bkScene == 1) wantR += b.bkSideWant < 0, sideOk += b.bkSide == b.bkSideWant;
+          if (b.bkScene == 2 && !b.bkUser) stonedEarly += b.bkT0 < 0.3 - 1e-9;
+          // (a stoned move cut short by the rep's outcome has its moment then: its lead is not its capture's)
+          if (b.bkScene != 5 && !(b.bkReleased && b.bkScene == 2 && b.bkTRel < b.bkT0 + 0.25 - 1e-9)) {
+            const double lead = b.bkTRel - b.bkT0;
+            const double want = (std::min)(0.4, (std::max)(0.25, static_cast<double>(bkcap::kCaps[b.bkClip].evT)));
+            badLead += std::fabs(lead - want) > SIM_DT / 2 + 1e-9;
+          }
+        }
+        if (b.bkScene == 5 || done.count(key)) continue;
+        if (b.bkCancelled) {
+          done.insert(key), cancelled++;
+          continue;
+        }
+        const bkcap::Cap& c = bkcap::kCaps[b.bkClip];
+        auto at = [&](const bkcap::Man& m, double cs) {
+          // (the capture's root at cs, laid in the scene's frame - the test's own reading of the table)
+          const bkcap::PathPt* P = bkcap::kPath + m.path0;
+          double x = P[0].x, y = P[0].y;
+          for (int j = 1; j < m.pathN; j++)
+            if (cs <= P[j].t) {
+              const double a = (cs - P[j - 1].t) / (P[j].t - P[j - 1].t);
+              x = P[j - 1].x + (P[j].x - P[j - 1].x) * a, y = P[j - 1].y + (P[j].y - P[j - 1].y) * a;
+              break;
+            } else if (j == m.pathN - 1)
+              x = P[j].x, y = P[j].y;
+          const V2 v{x / 0.9144, y / 0.9144};
+          return V2{b.bkO.x + v.x * std::cos(b.bkH) - v.y * std::sin(b.bkH), b.bkO.y + v.x * std::sin(b.bkH) + v.y * std::cos(b.bkH)};
+        };
+        const double cs = b.bkCs0 + (s.t - b.bkT0);
+        if (b.bkDrive && s.t > b.bkT0 + 1e-9 && s.t <= b.bkTRel + 1e-9) {
+          pathSteps++;
+          const double dd = dist(b.bkD->pos, at(c.d, cs));
+          offD.push_back(dd);
+          // (the blocker once his start is taken out: over 0.25 s, longer at 1.5 m/s at most)
+          if (b.bkB->bkIdx == static_cast<int>(i) && s.t >= b.bkT0 + b.bkB->bkFixDur + 1e-9) offB.push_back(dist(b.bkB->pos, at(c.b, cs)));
+          offPath += dd > 1e-6;
+        }
+        if (b.bkReleased && std::fabs(s.t - b.bkTRel) < 1e-9) {
+          done.insert(key);
+          atMoment++;
+          const char* want = b.bkScene == 1 || b.bkScene == 4 ? "shed" : b.bkScene == 2 ? "rushfail" : "pancake";
+          bool hit = false;
+          for (const PlayEvent& e : s.events)
+            hit = hit || (e.type == want && std::fabs(e.t - s.t) < 1e-9 && e.a == b.bkD && (b.bkScene == 3 || e.note == b.bkMove));
+          eventOk += hit || s.ball.mode == BallMode::Snap;
+        }
+      }
+    });
+    std::printf("       (16 games: scenes win %d, stoned %d, pancake %d, run shed %d, opening %d; at their moment %d, the event there %d, called off %d, lead off its capture's %d; the defender off his path p50 %.4f max %.4f yd over %d steps, the blocker after 0.25 s p50 %.3f p90 %.3f yd)\n",
+                n[1], n[2], n[3], n[4], n[5], atMoment, eventOk, cancelled, badLead, q(offD, 0.5), q(offD, 1), pathSteps, q(offB, 0.5), q(offB, 0.9));
+    check(n[1] > 300 && n[2] > 300 && n[4] > 100 && n[5] > 3000, "too few scenes to judge");
+    std::printf("       (wins on the side the sim wanted: %d of %d, %d of them to his right)\n", sideOk, n[1], wantR);
+    // (the table has every win mirrored: Tools/Anim/block_mirror.txt)
+    check(sideOk == n[1] && wantR > n[1] / 5, "wins not on the side wanted: " + std::to_string(n[1] - sideOk) + " of " + std::to_string(n[1]));
+    check(badLead == 0, "scenes whose lead is not their capture's: " + std::to_string(badLead));
+    check(stonedEarly == 0, "a CPU stoned move's scene in the snap's first 0.3 s: " + std::to_string(stonedEarly));
+    check(offPath == 0, "a defender off his scene's path: " + std::to_string(offPath) + " steps");
+    check(q(offB, 0.9) < 1e-6, "a blocker off his scene's path after his start was taken out: p90 " + fx(q(offB, 0.9), 4));
+    check(eventOk == atMoment, "scenes with no outcome event at their moment: " + std::to_string(atMoment - eventOk));
+    // (called off: a tackle's capture took one of the pair, or his blocker left him with nobody else on him - a climb, a
+    // pass-off: the outcome moot, he is free)
+    check(cancelled * 16 < atMoment, "too many scenes called off: " + std::to_string(cancelled) + " of " + std::to_string(atMoment + cancelled));
+  });
+
+  t("block scenes: a pancaked man rides his capture's path to its end, then lies where it left him, moved by nobody, until his stun is out", [&] {
+    std::map<const Ent*, V2> last;
+    int pancakes = 0, lying = 0, moved = 0, pathed = 0;
+    std::set<std::pair<unsigned long long, size_t>> seen;
+    cpuGames(40, 223, [&](const PlaySim& s, bool fresh) {
+      if (fresh) last.clear();
+      for (size_t i = 0; i < s.bks.size(); i++)
+        if (s.bks[i].bkScene == 3 && s.bks[i].bkReleased && !s.bks[i].bkCancelled && seen.insert(std::make_pair(s.serial, i)).second) pancakes++;
+      for (const Ent* e : s.ents) {
+        // (a man a tackle's capture has taken - a meeting committed before he went down - is on that capture's path: the
+        // tackle tests' own)
+        if (!e->pancaked || e->stun <= SIM_DT || e->capIdx >= 0) {
+          last.erase(e);
+          continue;
+        }
+        if (e->bkIdx >= 0) {
+          pathed++;
+          last.erase(e);
+          continue;
+        }
+        auto it = last.find(e);
+        if (it != last.end()) {
+          lying++;
+          moved += dist(it->second, e->pos) > 1e-9;
+        }
+        last[e] = e->pos;
+      }
+    });
+    std::printf("       (40 games: %d pancakes from scenes; %d steps on the capture's path, %d lying steps, moved on %d)\n", pancakes, pathed, lying, moved);
+    check(pancakes >= 3, "too few pancakes to judge: " + std::to_string(pancakes));
+    check(moved == 0, "a pancaked man moved while he lay there: " + std::to_string(moved));
+  });
+
+  t("block scenes: the win's side from the table's entries (the other side only with none), mirrored entries their sources' exact reflections, the named move's own capture", [&] {
+    // the fixture (Tools/BlockMirrorFixture.h, block_table.py --fixture): the pass captures and each pass win mirrored as
+    // Tools/Anim/block_mirror.txt would add it
+    // (and the sim's own table: the entries block_mirror.txt adds)
+    int nMainT = 0;
+    const bkcap::Cap* mainCaps = PlaySim::bkTable(nMainT);
+    for (int tb = 0; tb < 2; tb++) {
+    const bkcap::Cap* T = tb ? mainCaps : bkfix::kCaps;
+    const bkcap::PathPt* TP = tb ? bkcap::kPath : bkfix::kPath;
+    const int TN = tb ? nMainT : bkfix::kNumCaps;
+    int mir = 0, pts = 0, bad = 0;
+    for (int i = 0; i < TN; i++) {
+      const bkcap::Cap& m = T[i];
+      if (!m.mirrored) continue;
+      mir++;
+      check(m.src >= 0 && m.src < TN && !T[m.src].mirrored, std::string("a mirrored entry with no source: ") + m.key);
+      const bkcap::Cap& o = T[m.src];
+      bad += m.side != -o.side || m.offX != o.offX || m.offY != -o.offY || m.kind != o.kind || m.move != o.move || m.evT != o.evT;
+      for (int r = 0; r < 2; r++) {
+        const bkcap::Man& a = r ? m.d : m.b;
+        const bkcap::Man& b = r ? o.d : o.b;
+        bad += a.pathN != b.pathN || std::string(a.asset) != std::string(b.asset) + "_MIR" || a.start != b.start || a.downT != b.downT;
+        for (int j = 0; j < (std::min)(a.pathN, b.pathN); j++, pts++) {
+          const bkcap::PathPt& p = TP[a.path0 + j];
+          const bkcap::PathPt& q2 = TP[b.path0 + j];
+          bad += p.t != q2.t || p.x != q2.x || p.y != -q2.y || p.face != -q2.face;
+        }
+      }
+    }
+    std::printf("       (%s: %d mirrored entries, %d path points checked, %d off their reflection)\n", tb ? "the table" : "the fixture", mir, pts, bad);
+    check(mir >= (tb ? 77 : 5) && bad == 0, "mirrored entries not their sources' exact reflections: " + std::to_string(bad));
+    }
+    // the side: from the entries for the side wanted, the other side only when it has none
+    int nMain = 0;
+    const bkcap::Cap* mainT = PlaySim::bkTable(nMain);
+    for (int side : {1, -1})
+      for (uint64_t key = 1; key < 40; key++) {
+        const PlaySim::BkPick a = PlaySim::bkPick(bkfix::kCaps, bkfix::kNumCaps, 1, side, "rip", false, key, nullptr);
+        check(a.idx >= 0 && bkfix::kCaps[a.idx].side == side && !a.sideFell, "fixture: a win not on the side wanted (" + std::to_string(side) + ")");
+        const PlaySim::BkPick b = PlaySim::bkPick(mainT, nMain, 1, side, "rip", false, key, nullptr);
+        bool sideHas = false;
+        for (int i = 0; i < nMain; i++) sideHas = sideHas || (mainT[i].pick && (mainT[i].kind == bkcap::kPassWin || mainT[i].kind == bkcap::kPassWinBig) && mainT[i].side == side);
+        check(b.idx >= 0 && (sideHas ? mainT[b.idx].side == side && !b.sideFell : mainT[b.idx].side == -side && b.sideFell), "the table: a win's side not from its entries");
+      }
+    // the named move: spin -> the spin wins, a stopped spin -> the spin hold; swim / club -> the arm-over wins; bull / long
+    // arm -> the big win with no move, the bull rush hold; anything else -> any win, a hold with no spin
+    std::map<std::string, std::set<std::string>> got;
+    for (uint64_t key = 1; key < 400; key++)
+      for (const char* m : {"spin", "swim", "club", "bull", "longarm", "rip"}) {
+        for (int scene : {1, 2}) {
+          const PlaySim::BkPick p = PlaySim::bkPick(mainT, nMain, scene, 1, m, false, key, nullptr);
+          // (a mirrored entry stands for its source here: a stoned move has no side, so both are picked)
+          if (p.idx >= 0) got[std::string(scene == 1 ? "win " : "stoned ") + m].insert(mainT[p.idx].mirrored ? mainT[mainT[p.idx].src].key : mainT[p.idx].key);
+        }
+      }
+    for (const auto& kv : got) {
+      std::string all;
+      for (const std::string& k : kv.second) all += " " + k;
+      std::printf("       (%s:%s)\n", kv.first.c_str(), all.c_str());
+    }
+    auto only = [&](const std::string& what, std::initializer_list<const char*> want) {
+      std::set<std::string> w(want.begin(), want.end());
+      check(got[what] == w, what + ": not the captures of the move");
+    };
+    only("win spin", {"Dline_PassBlock_Stationary_to_Left_Win_v04", "Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v01"});
+    only("win swim", {"Dline_PassBlock_Stationary_to_Left_Win_v01", "Dline_PassBlock_Stationary_to_Left_Win_v03"});
+    only("win club", {"Dline_PassBlock_Stationary_to_Left_Win_v01", "Dline_PassBlock_Stationary_to_Left_Win_v03"});
+    only("win bull", {"Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v02"});
+    only("stoned spin", {"Dline_PassBlock_Stationary_to_Right_Loss_v02"});
+    only("stoned bull", {"DL_Move_BullRush_Loss_v1"});
+    check(got["win rip"].size() == 5, "win rip: not any of the five side wins");
+    // the mask: only loaded entries are picked; a scene with none of its kinds loaded picks from the whole table
+    std::vector<uint8_t> mask(static_cast<size_t>(nMain), 0);
+    for (int i = 0; i < nMain; i++) mask[static_cast<size_t>(i)] = std::string(mainT[i].key) == "Dline_PassBlock_Stationary_to_Left_Win_v03";
+    for (uint64_t key = 1; key < 40; key++) {
+      const PlaySim::BkPick p = PlaySim::bkPick(mainT, nMain, 1, 1, "spin", false, key, &mask);
+      check(p.idx >= 0 && std::string(mainT[p.idx].key) == "Dline_PassBlock_Stationary_to_Left_Win_v03" && !p.maskFell, "the mask: a win not loaded picked");
+      const PlaySim::BkPick r = PlaySim::bkPick(mainT, nMain, 3, 0, "", false, key, &mask);
+      check(r.idx >= 0 && r.maskFell, "the mask: a pancake with none loaded not taken from the whole table");
+    }
+  });
+
+  t("block scenes: a human rusher's move is rolled at his press and played - a win's capture of his move, a stoned one's, the shed at its moment", [&] {
+    int presses = 0, scenes = 0, wins = 0, winsAt = 0, ownCap = 0, shedAt = 0, ignoredInScene = 0;
+    std::map<std::string, int> byMove;
+    const char* moves[] = {"spin", "swim", "bull", "rip", "club", "longarm"};
+    for (int i = 0; i < 160; i++) {
+      auto g2 = scrimmage(9100 + i, i % 32, (i + 11) % 32);
+      auto s2 = g2->makePlay(*playById(i % 2 ? "dbl_curls" : "trips_flood"), *defById("base_c3"), Side::Def);
+      PlaySim& s = *s2;
+      Ent* h = s.defRole(i % 2 ? "RE" : "LE");
+      if (!h) continue;
+      s.setSlotEnt(0, h);
+      size_t seenN = 0;
+      while (s.isLive() && s.t < 6) {
+        const bool inScene = h->bkIdx >= 0;
+        if (!h->engagedBy.empty() && h->moveCd <= 0 && s.ball.mode != BallMode::Snap) {
+          s.input.rushMove = moves[(i + presses) % 6];
+          presses++;
+          const size_t before = s.bks.size();
+          s.step();
+          if (inScene) ignoredInScene += s.bks.size() == before;
+          continue;
+        }
+        s.step();
+        for (; seenN < s.bks.size(); seenN++) {
+          const PlaySim::BlockScene& b = s.bks[seenN];
+          if (!b.bkUser) continue;
+          scenes++;
+          byMove[b.bkMove]++;
+          wins += b.bkScene == 1;
+          const int mv = bkcap::kCaps[b.bkClip].move;
+          const int kd = bkcap::kCaps[b.bkClip].kind;
+          ownCap += b.bkMove == "spin" ? mv == bkcap::kMvSpin
+                    : b.bkMove == "swim" || b.bkMove == "club" ? (b.bkScene == 1 ? mv == bkcap::kMvArmOver : mv != bkcap::kMvSpin && kd != bkcap::kPassBull)
+                    : b.bkMove == "bull" || b.bkMove == "longarm" ? (b.bkScene == 1 ? kd == bkcap::kPassWinBig && mv == bkcap::kMvNone : kd == bkcap::kPassBull)
+                                                                   : (b.bkScene == 1 || (mv != bkcap::kMvSpin && kd != bkcap::kPassBull));
+        }
+        for (const PlaySim::BlockScene& b : s.bks)
+          if (b.bkUser && b.bkScene == 1 && b.bkReleased && !b.bkCancelled && std::fabs(s.t - b.bkTRel) < 1e-9) {
+            const bool ok = h->engagedBy.empty() && h->stun <= 0;
+            winsAt++;
+            shedAt += ok;
+          }
+      }
+    }
+    std::string mv;
+    for (const auto& kv : byMove) mv += " " + kv.first + " " + std::to_string(kv.second);
+    std::printf("       (160 plays: %d presses, %d scenes of a human's move (%d wins, %d at their moment and off his blocker there), the move's own capture %d;%s)\n", presses, scenes, wins, shedAt, ownCap,
+                mv.c_str());
+    check(scenes >= 60 && wins >= 10, "too few of a human's scenes: " + std::to_string(scenes) + " (" + std::to_string(wins) + " wins)");
+    check(ownCap == scenes, "a human's move shown on another move's capture: " + std::to_string(scenes - ownCap));
+    check(winsAt >= 10 && shedAt == winsAt, "a human's win not off his blocker at its moment: " + std::to_string(winsAt - shedAt) + " of " + std::to_string(winsAt));
   });
 
   t("fouls: every player foul names the man it is on (the booth calls his number)", [&] {

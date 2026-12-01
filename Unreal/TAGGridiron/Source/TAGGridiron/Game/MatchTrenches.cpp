@@ -4,6 +4,7 @@
 // (tag::Ent::rushEnergy / blockPower, PlaySim::rushMove); this is the drawing.
 #include "Game/MatchDirector.h"
 #include "Game/TagClock.h"
+#include "Game/BlockPlan.h"
 
 #include "Render/Athlete.h"
 #include "UI/GridironOverlay.h"
@@ -69,7 +70,13 @@ void AMatchDirector::UpdateLineBars()
 			L.Edge = static_cast<float>(D->linePush);
 			L.bUser = D->userControlled || (bAutoRush && D == AutoD);
 			// (the move he tried is called out over the user's own man only: over every pair it was a wall of text)
-			if (L.bUser && !D->lastMove.empty() && Sim->t - D->lastMoveT < 1.3)
+			FString Pending;
+			if (L.bUser && FBlockPlan::Of(this).UserMoveShown(D, Pending))
+			{
+				// (his move committed and on screen, its moment still to come: named, no verdict yet - Game/BlockPlan.h)
+				L.Move = Pending.ToUpper();
+			}
+			else if (L.bUser && !D->lastMove.empty() && Sim->t - D->lastMoveT < 1.3)
 			{
 				static const TMap<FString, FString> Names = {{TEXT("swim"), TEXT("SWIM")}, {TEXT("rip"), TEXT("RIP")}, {TEXT("spin"), TEXT("SPIN")},
 					{TEXT("bull"), TEXT("BULL RUSH")}, {TEXT("club"), TEXT("CLUB")}, {TEXT("longarm"), TEXT("LONG ARM")}, {TEXT("diprip"), TEXT("DIP & RIP")}};

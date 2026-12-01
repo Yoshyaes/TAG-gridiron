@@ -235,6 +235,9 @@ public:
 	void PlayPreSnapShot(UAnimationAsset* Clip);
 	bool PreShotPlaying() const { return bPreShot && OneShot != nullptr && OneShotLeft > 0.f; }
 	void PlayOneShotFrom(UAnimationAsset* Clip, float Start); // from Start seconds into the clip (a library capture's moment less its lead)
+	/** His part of a two-man capture as his one-shot (Game/BlockPlan.h, a shown-only scene that travels): from Start, at the
+	 *  capture's own rate (both men on one clock: the sim's), its hands as captured (no reach), for Secs at most. */
+	void PlayRepPart(class UAnimSequence* Clip, float Start, float Secs);
 	/** Seconds into the current keyed get-up (-1 when not getting up). */
 	float GetUpElapsed() const;
 	/** The sim says this player just caught the ball: pick the catch for the ball height, his speed, where the ball
@@ -322,35 +325,11 @@ public:
 	void SetBlockPartner(AAthlete* Partner) { BlockPartner = Partner; }
 	AAthlete* GetBlockPartner() const { return BlockPartner.Get(); }
 	const FString& GetAnimName() const { return CurrentAnim; }
-	/** Engaged rep state from the sim: Push -1 (blocker driving the defender) .. +1 (defender driving the blocker). */
-	void SetLinePush(float Push, bool bDefender, bool bPassPro) { LinePush = Push; bLineDefender = bDefender; bLinePassPro = bPassPro; }
 	/** The rusher beat his blocker with Move ("swim", "rip", "club", "spin", "bull", "longarm", "diprip"): play it to
 	 *  the side he beats him on. */
 	void PlayRushMove(const FString& Move, const AAthlete* Blocker);
 	/** The blocker was beaten by Rusher: open the hips, lunge and reach to the side he went, turn and chase. */
 	void PlayBeaten(const AAthlete* Rusher);
-	/** A pass rusher beats his blocker: both men play their own part of the same two-man capture from its start (the pack's
-	 *  rush wins; Which picks the capture, bBig one that leaves the blocker on his back). False when there is none. */
-	static bool PlayRepWin(AAthlete* Rusher, AAthlete* Blocker, int32 Which, bool bBig);
-	/** A rusher's move stoned: the pack's two-man capture of the rep he loses (the anchored bull rush for a power move). */
-	static bool PlayRepHold(AAthlete* Rusher, AAthlete* Blocker, int32 Which, bool bPower);
-	/** A double team (two blockers on one rusher): the three men on their parts of one of the pack's three-man captures,
-	 *  each blocker the part on his own side. Returns the seconds it runs (0: none played). */
-	static float PlayRepDouble(AAthlete* Rusher, AAthlete* B1, AAthlete* B2, int32 Which);
-	/** A run block's double team (the sim's combo, Tune::comboBlock): the down lineman and his two run blockers on a
-	 *  three-man capture of one (pack_dbl.json "run"), a drive when the blockers are winning the rep (bDrive), a stand-off
-	 *  or the start of a climb otherwise. Each part ends when the sim takes the double apart (RunDblHeld). The seconds it
-	 *  runs (0: none). Started from the down lineman's own drive (TryRunDouble), not the director. */
-	static float PlayRepRunDouble(AAthlete* Down, AAthlete* B1, AAthlete* B2, int32 Which, bool bDrive);
-	/** The down lineman: two run blockers on him now (the men whose block partner he is) start a run double. */
-	bool TryRunDouble();
-	/** The run blockers on this man this frame (up to two), and his co-blocker's for a blocker. */
-	int32 RunBlockersOn(AAthlete* Out[2]) const;
-	AAthlete* CoBlocker() const;
-	/** His part of a run double still fits what the sim has (a blocker still on the man, the man still with two on him). */
-	bool RunDblHeld() const;
-	TWeakObjectPtr<AAthlete> RunDblOn; // the down lineman of the run double he is part of
-	double RunDblNext = 0.0;           // (the down lineman) no new run double before this (world seconds)
 	/** A handoff: the quarterback and the back on their parts of one of the pack's handoffs, timed so the exchange
 	 *  comes ExchangeIn seconds from now. False when none fits. */
 	static bool PlayRepHandoff(AAthlete* QB, AAthlete* Back, bool bGun, float ExchangeIn, int32 Which);
@@ -411,7 +390,8 @@ public:
 	/** A committed tackle's capture (Game/TacklePlan.h): the body shows Clip at ClipT with the actor at ActorW / YawW, all
 	 *  three set by the planner from the sim's clock every frame - nothing else moves him or changes his clip (no root
 	 *  motion, no follower, no foot lock, lean, stride or orientation warp, no quarterback layers) until UnpinSim. A clip
-	 *  other than the one shown crossfades in from the pose shown. State: 0 on his feet, 1 down, 2 getting up. */
+	 *  other than the one shown crossfades in from the pose shown. State: 0 on his feet, 1 down, 2 getting up, 3 on his feet in a
+	 *  block (Game/BlockPlan.h: not down - IsDown false - and an upright body to the others). */
 	void PinSim(class UAnimSequence* Clip, float ClipT, const FVector& ActorW, float YawW, uint8 State, bool bSnapshot = false);
 	/** Back to the follower where the body is (the offset to the sim spot eased out as after any capture). bPlayOn: the
 	 *  pinned clip plays on as his one-shot from where it is (no crossfade), as a plan scene's hand-back. */
@@ -421,7 +401,7 @@ public:
 	/** The scene clip's play rate (after BeginScene, which resets it to 1): a field goal's operation timed to the sim's. */
 	void SetSceneRate(float Rate) { SceneRate = FMath::Clamp(Rate, 0.5f, 2.f); }
 	/** On the ground, falling, or getting up: the body is not his to move. */
-	bool IsDown() const { return bFalling || bGettingUp || bRagdoll || bSimPin; }
+	bool IsDown() const { return bFalling || bGettingUp || bRagdoll || (bSimPin && PinState != 3); } // (pin state 3: on his feet in a block)
 	bool IsGettingUp() const { return bGettingUp || (bSimPin && PinState == 2); }
 	/** His hips over the turf as shown (cm), and where they are. */
 	float PelvisZ() const;
@@ -773,13 +753,6 @@ private:
 	int32 LineWalk = -1;      // the pass-block walk he is on while the pile moves (index into BlockWalks, -1 none)
 	bool bRepClip = false;    // playing his part of a two-man capture: its hands are where the capture put them (no reach)
 	bool bOneShotRep = false; // the running one-shot is such a part
-	TWeakObjectPtr<AAthlete> PunchedPartner; // the man this lineman struck at first contact (one punch per engagement)
-	TArray<TWeakObjectPtr<AAthlete>> PunchedThisPlay; // everyone he has struck this play: a double team handing off or a
-	                                                  // partner flickering back does not re-punch
-	float SincePunch = 99.f;
-	float LinePush = 0.f, SmoothedPush = 0.f;
-	bool bLineDefender = false, bLinePassPro = true;
-	int32 LineLoop = 0; // engaged loop in use: +1 defender winning, -1 blocker winning, 0 hand fight
 	FVector PancakeDir = FVector::ZeroVector;
 	bool bPancakePending = false;
 	bool bFaceOnLeader = false; // bench / staff: the face always follows the head by leader pose
@@ -791,7 +764,6 @@ private:
 	float OneShotRate = 1.f;      // per-player timing (style), so two players never move in lockstep
 	FVector LastVelW = FVector::ZeroVector; // last moving velocity (the carrier's momentum into a tackle)
 	float InjuredLeft = 0.f;
-	FVector BlockAlign = FVector::ZeroVector;
 	bool bEngaged = false;   // hands on an opponent (football layer reach), picks the engaged block loop
 	void StartRagdoll(const FVector& VelWorld);
 	void SetupMetaHuman(int32 Arch, const FUniform& U);
@@ -975,18 +947,6 @@ struct FAthleteAssets
 	TObjectPtr<UAnimationAsset> JukeR;
 	TObjectPtr<UAnimationAsset> Kneel;          // QB victory formation
 	TObjectPtr<UAnimationAsset> BlockEngaged;   // hands inside, choppy feet (engaged OL / DL)
-	/** The pack's two-man pass-rush captures, each man his own part: D the defensive lineman's (__P01: in the wins he is
-	 *  the one who gets past and runs on), O the blocker's (__P02). Before, both men of every locked-up pair played the
-	 *  defender's half of the stand-off loop, a beaten blocker the winner's rush and the rusher the loser's half of it.
-	 *  Loops: the stand-off; Wins: the rusher past his man; BigWins: the blocker put on his back; Holds: a rush stoned. */
-	struct FLineRep { TStrongObjectPtr<UAnimSequence> D, O; };
-	TArray<FLineRep> RepLoops, RepWins, RepBigWins, RepHolds, RepPowerHolds;
-	/** The pack's three-man pass-block double teams (pack_dbl.json, Tools/Art/pack_dbl.py): the defender's part, the
-	 *  blocker on his left (A) and on his right (B), and the stretch [T0, T1] where both are on him and the pile holds. */
-	struct FDoubleRep { TStrongObjectPtr<UAnimSequence> D, A, B; float T0 = 0.f, T1 = 0.f; int32 Out = 0; };
-	TArray<FDoubleRep> RepDoubles;
-	// run blocks' double teams (pack_dbl.json Kind "run"; Out 0 drive, 1 hold, 2 climb; the defender's wins are left out)
-	TArray<FDoubleRep> RepRunDoubles;
 	/** The pack's two-man handoffs (pack_handoffs.json, Tools/Art/pack_handoffs.py): the quarterback's part, the back's,
 	 *  the exchange T seconds in, and whether it is from the shotgun / pistol. */
 	struct FHandoffRep
@@ -1079,10 +1039,9 @@ struct FAthleteAssets
 	TObjectPtr<UAnimationAsset> CatchHigh, CatchChest, CatchLow, CatchOverShoulder, CatchSidelineL, CatchSidelineR;
 	TObjectPtr<UAnimationAsset> SpinL, SpinR, StiffArmL, StiffArmR, Truck, Hurdle;   // ball carrier moves
 	TObjectPtr<UAnimationAsset> RushBull, RushSpinL, RushSpinR, RushClub;             // pass rush moves
-	// the fight in the trenches (Tools/Anim/clips_more3.py): engaged loops by who is winning the rep, the strike at
-	// contact, the power and edge moves, the beaten blocker, the pancake finish
-	TObjectPtr<UAnimationAsset> BullDriveLoop, AnchorLoop, DriveLoop, DrivenBackLoop, BlockPunch, LongArm, DipRip,
-		Beaten, BlockFinish;
+	// the trenches' fallback for the sim's at-once outcomes (kicks: Game/BlockPlan.h shows the scrimmage plays' block scenes):
+	// the power and edge moves, the beaten blocker, the pancake finish (Tools/Anim/clips_more3.py)
+	TObjectPtr<UAnimationAsset> LongArm, DipRip, Beaten, BlockFinish;
 	TObjectPtr<UAnimationAsset> TackleShoulder, TackleArm, TackleAssist;
 	TObjectPtr<UAnimationAsset> Stance4pt, StanceRB, StanceDB, StanceLB, StanceK;
 	TObjectPtr<UAnimationAsset> KickKickoff, KickFieldGoal, KickPunt;
@@ -1150,8 +1109,6 @@ struct FAthleteAssets
 	TArray<FPackClip> PackRushWinsL, PackRushWinsR, PackBeatenL, PackBeatenR, PackPancakes, PackGetOffs;
 	// get-offs by job (the shared PackGetOffs pool gave centers a DL get-off and DL a guard's pull)
 	TArray<FPackClip> PackGetOffsPass, PackGetOffsRun, PackGetOffsDL;
-	// first contact of a block from the captures (the blocker __P01, the defender __P02), started just before contact
-	TArray<FPackClip> PackEngageOff, PackEngageDef;
 	TMap<FString, TSharedPtr<FJsonObject>> PackIndex;
 	int32 PackTimedCount = 0;
 	void LoadPackIndex();

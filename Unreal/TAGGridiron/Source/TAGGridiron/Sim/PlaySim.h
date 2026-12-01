@@ -37,6 +37,10 @@
 
 namespace tag {
 
+namespace bkcap {
+struct Cap;  // Sim/BlockCaps.h (generated)
+}
+
 constexpr double G = 10.72;  // gravity in yd/s^2
 // The end line (back of the end zone) and the deepest spot a pass, route or zone may aim at.
 constexpr double END_LINE = 110.0;
@@ -93,7 +97,7 @@ struct Tune {
   double routePass = 1;  // > 0: a receiver past a break point takes the next leg from where he is (0: he loops back to touch it)
   double zoneVert = 0;  // 1: a deep zone's cushion goes by the threat's speed upfield, 0: by his speed any way
   double zoneUnder = 1.2;  // how far under a receiver in his zone an underneath defender sits (yd toward the quarterback)
-  double passProShed = 0.08;  // (0.075 before the 2026-11-22 playbook expansion: its quick game, screens and RPOs cut sacks 2.08 -> 1.9) pass-pro shed hazard base (per s) (0.045 before help blocks, 0.065 before blockers passed rushers off and backs picked up the blitz: pressured ~33%, sacks 6.7%)
+  double passProShed = 0.10;  // (0.08 before the block scenes of 2026-12-01: a win now takes effect its capture's 0.25-0.4 s after it is decided; 0.14 while every win went by the rusher's left, before the mirrored wins landed - with them, 0.10 / 0.12 -> 2.78 / 3.00 sacks a team game, pressured 30.4 / 32.7 %, 4 seeds x 200 games) (0.075 before the 2026-11-22 playbook expansion: its quick game, screens and RPOs cut sacks 2.08 -> 1.9) pass-pro shed hazard base (per s) (0.045 before help blocks, 0.065 before blockers passed rushers off and backs picked up the blitz: pressured ~33%, sacks 6.7%)
   // (refit 2026-11-29 for the quarterback's committed actions - the pack's drop timing and 0.33-0.47 s wind-ups; QbAct:
   // 200 games x seeds 11/29/41, held-out 53: qbThresh 3.06, qbDecay 0.25352, hotRate 0.5, quickMinT 0.7, passProHold 3.8,
   // accBase 0.19, accSlope 0.0157, deepReadK 1.68, throwAwayK 0.4568 before)
@@ -198,7 +202,7 @@ struct Tune {
   double passProHold = 4.04;  // (3.8 before 2026-11-29) s a pass block holds before it starts to give
   double setLead = 0.5;  // s ahead of the rusher a pass blocker sets up on his path
   double setReach = 1.4; // yd beyond touching at which a pass blocker's punch lands (he is engaged)
-  double runShed = 0.048;   // run-block shed hazard base (per s; fit 2026-11-20)
+  double runShed = 0.06;   // (0.048 before the block scenes of 2026-12-01: a defender off a run block now its capture's 0.25-0.4 s after it is decided, and a climbing blocker who leaves him first frees him with no shed; 0.06 / 0.072 / 0.08 -> stuffed runs 15.2 / 15.6 / 16.0 %, 4 seeds; 0.08 -> 15.8 over 12, the band's floor; 0.09 -> 16.4 / 15.6 over 12 in two builds a hair apart, 0.095 -> 15.8 on the capture's heading; off toward the ball, as the old shed - Block.cpp bkRelease - 0.055 / 0.065 / 0.085 -> stuffed 16.6 / 17.2 / 18.2 %, 4 seeds; 0.06 -> 16.5 % and 4.18 yd a carry over 12) run-block shed hazard base (per s; fit 2026-11-20)
   double lvl2Shed = 10.0;    // x that hazard for a linebacker or safety a lineman has climbed to (the second level)
   double lvl2Near = 1.36;    // ... and the yd the runner is from him when he works to get off it (a lineman's: 1.6)
   double rushEarly = 0.6;   // x the pass-rush shed hazard on 1st and 2nd down (the front plays the run first)
@@ -319,6 +323,18 @@ struct Tune {
   // the quarterback's hitch up into the throw (m; the side-on step-up captures travel 1.3-1.6 m: 0.85 before 2026-11-30)
   double hitchLen = 1.4;
   double tkFreezeHuman = 0.2;
+  // block scenes committed ahead (Sim/Block.cpp, 2026-12-01): a rusher's win, a stoned move, a run block's pancake and a
+  // defender off a run block are each committed to a block capture (BlockCaps.h) its own lead ahead of the moment (the
+  // capture's contact-to-win time, 0.25-0.4 s) and both men moved on its root paths meanwhile; the engaged pile's velocity
+  // eased in over bkPileTau s. 0: the sheds, pancakes and moves of before, at once (the pile set each tick).
+  double blockScenes = 1;
+  double bkPileTau = 0.2;
+  // a stoned move's scene drives the pair on its capture (1), or is shown only - its capture played over the sim's pile (0)
+  double bkStonedDrive = 0;
+  // a pass rep broken up because the ball was caught away from the quarterback takes effect at once (1), not as a scene (0):
+  // as a scene the rushers turned to chase up to 0.4 s late - YAC 4.86 -> 5.16 a catch, YPA 7.14 -> 7.26, 1.53 -> 1.47
+  // tacklers a tackle (12 seeds); at once, YAC 4.86 and YPA 7.18 again (4 seeds)
+  double bkCatchBreak = 1;
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
   double freezeT = 0.35;
@@ -591,6 +607,15 @@ class Ent {
   double capT0 = 0, capH = 0, capHold = -1, downUntil = -1;
   double capStart = 0;  // when he went into it (an assist joins at the capture's aHit): capFix fades from here
   V2 capO{0, 0}, capFix{0, 0};
+  /** In a block scene (Sim/Block.cpp; PlaySim::bks): its index (-1 none) and his part in it (0 the blocker, 1 the
+   *  defender). While the scene runs to its moment both men are on the capture's root paths; after it only a pancaked man
+   *  stays on his (to its end, then he lies there until his stun is out). bkFix: his start off the capture's relation (yd),
+   *  taken out over 0.25 s from bkFixT0. bkPileV: the engaged pile's eased velocity (yd/s; Tune::bkPileTau). */
+  int bkIdx = -1, bkRole = 0;
+  V2 bkFix{0, 0};
+  double bkFixT0 = 0, bkFixDur = 0.25;  // (bkFixDur: s the start is taken out over - at 1.5 m/s at most, 0.25 s at least)
+  V2 bkPileV{0, 0};
+  double bkHoldT = -1;  // (the scene's moment: he stays where its capture put him through that step - nobody pushes him)
   bool protecting = false;  // a ball carrier with the ball covered up (UserInput::protectBall)
   bool strafing = false;    // a defender strafing (UserInput::strafe): square to the line, eyes on the ball
   double stripT = 0;        // a defender going for the ball: his tackles in this window are strip attempts
@@ -1584,6 +1609,56 @@ class PlaySim {
   /** s after the contact a man in capture ci as role (0 carrier 1 tackler 2 assist) is up again: his capture's lie and
    *  get-up, and never before its path has run out (plus the pack's get-up when it leaves him down); < 0: he stays up. */
   static double captureDownFor(int ci, int role);
+  /** A block scene COMMITTED ahead of its moment (Sim/Block.cpp, 2026-12-01; Tune::blockScenes). When the sim decides a
+   *  rep's outcome - the shed hazard fires (a pass rusher's win, a defender off a run block), a run block's pancake roll, a
+   *  rusher's move stoned (the CPU's, shown; a human's, rolled at the press) or won (a human's) - it does not happen there:
+   *  a block capture (bkcap::kCaps, by bkClipKey) is picked and the moment falls on its own time from the contact to the
+   *  win / stoned / pancake frame (evT), clamped to 0.25-0.4 s ahead. Until bkTRel both men are moved on the capture's root
+   *  paths (bkcap time bkCs0 at bkT0, one sim s a capture s), in the frame (bkO: the defender's pelvis at the capture's
+   *  contact, yd; bkH: its x axis, rad); the blocker's start off the relation is taken out over 0.25 s. At bkTRel the
+   *  outcome takes effect (the old code's, with the stun drawn at the commit) and the event fires: "shed" (note: the named
+   *  move), "pancake", "rushfail". Frozen once committed: nothing changes it; it is called off (bkCancel) only if the pair
+   *  is broken up by something else (a tackle's capture, a blocker leaving downfield). Units: yd, rad, sim s. */
+  struct BlockScene {
+    Ent* bkD = nullptr;      // the defender (rusher)
+    Ent* bkB = nullptr;      // the blocker (the scene's; a second blocker on him rides as before)
+    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven)
+    int bkClip = -1;         // bkcap::kCaps index; bkClipKey its key
+    const char* bkClipKey = "";
+    const char* bkAssetB = "";  // each man's asset, and its s at bkT0 (start + bkCs0: the renderer starts it there)
+    const char* bkAssetD = "";
+    double bkStartB = 0, bkStartD = 0;
+    bool bkMir = false;      // a mirrored entry (its men's <asset>_MIR)
+    int bkSide = 0;          // a win: the side he goes by his man, +1 his left / -1 his right (the capture's); bkSideWant the sim's
+    int bkSideWant = 0;
+    std::string bkMove;      // the named move ("spin", "swim", "rip", ...: the event's note, the trench UI's)
+    int bkMoveCap = 0;       // the capture's own move (bkcap::Move: 0 none 1 spin 2 arm over 3 corner)
+    bool bkUser = false;     // a human's press
+    double bkT0 = -1, bkTRel = -1, bkCs0 = 0;
+    V2 bkO{0, 0};
+    double bkH = 0;
+    bool bkReleased = false, bkCancelled = false;
+    bool bkDrive = true;     // its capture moves the pair (false: shown only - an opening; a stoned move, Tune::bkStonedDrive 0)
+    V2 bkToGoal{0, 0};               // (the defender's way to his goal at the commit)
+    std::vector<double> bkStunDraw;  // (the beaten blockers' stun draws, made at the commit: the play's stream in its old order)
+  };
+  std::vector<BlockScene> bks;  // this play's block scenes in commit order
+  /** The block captures the presentation has loaded (one entry per bkcap::kCaps entry, non-zero loaded); empty: all.
+   *  Picks are made among these; a scene with none of its kinds loaded picks from the whole table (counted). */
+  static std::vector<uint8_t> blockMask;
+  /** The pick (table-agnostic: SimTests runs it on a fixture with mirrored entries). Among caps[0..n) of the scene's
+   *  kinds (pick 1, loaded by mask when it has any): a win's on the side wanted when there is one, else the other side
+   *  (sideFell); then the named move's (spin -> Spin, swim / club -> ArmOver, bull / longarm -> the big win with no move or
+   *  the bull rush hold; a stoned move of any other name -> a hold with no spin), else any; then (wantGap >= 0, m) one
+   *  whose pelvises' gap at the commit (Cap::gap0) is within 0.3 m of the sim's pair's; by key among equals. */
+  struct BkPick {
+    int idx = -1;
+    bool sideFell = false, moveHit = false, maskFell = false, gapFit = false;
+  };
+  static BkPick bkPick(const bkcap::Cap* caps, int n, int scene, int side, const std::string& move, bool blockerWins, uint64_t key,
+                       const std::vector<uint8_t>* mask, double wantGap = -1);
+  /** The block table (Sim/BlockCaps.h) as the sim reads it. */
+  static const bkcap::Cap* bkTable(int& n);
 
  private:
   // ---- the expanded playbook's mechanics (Playbook.h RunScheme / PlayMotion / DefCall)
@@ -1928,6 +2003,24 @@ class PlaySim {
   uint64_t tkPlayKey_ = 0;            // (the play's tackle key: one draw from its stream, at its first meeting)
   void fumble(Ent* c, Ent* by, const char* how = "hit");
   void checkBounds();
+  // ---- block scenes (Sim/Block.cpp; PlaySim::bks)
+  /** Scenes on: a scrimmage play with Tune::blockScenes (kicks and place kicks keep the old, at-once outcomes). */
+  bool bkOn() const;
+  /** Commit scene `scene` of defender d and blocker b (toGoal: d's way to his goal) with the named move; the stun draws
+   *  for `blockers` are made here. False: no capture (the old outcome then happens at once). */
+  bool bkCommit(Ent* d, Ent* b, int scene, const std::string& move, bool user, const V2& toGoal, const std::vector<Ent*>& blockers);
+  /** Each step before the piles move: every running scene's men on their paths, the moments due. */
+  void bkStep(double dt);
+  void bkRelease(BlockScene& s);
+  void bkCancel(BlockScene& s, const char* why);
+  /** The running (not yet at its moment) scene d is the defender of, or nullptr. */
+  BlockScene* bkRunning(const Ent* d);
+  /** A man the scene's capture moves now (its pair before the moment; a pancaked man on his path). */
+  bool bkDriven(const Ent* e) const;
+  /** The shed (the old code's, at its moment): the blockers off him, beaten and reeling; him off with the speed vOff. */
+  void doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw);
+  void doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toGoal);
+  uint64_t bkPlayKey_ = 0;
 };
 
 }  // namespace tag

@@ -467,6 +467,10 @@ bool setTune(const std::string& name, double v) {
   if (name == "fcKd") return t.fcKd = v, true;
   if (name == "fateBias") return t.fateBias = v, true;
   if (name == "defPlay") return t.defPlay = v, true;
+  if (name == "blockScenes") return t.blockScenes = v, true;
+  if (name == "bkPileTau") return t.bkPileTau = v, true;
+  if (name == "bkStonedDrive") return t.bkStonedDrive = v, true;
+  if (name == "bkCatchBreak") return t.bkCatchBreak = v, true;
   if (name == "tackleCommitT") return t.tackleCommitT = v, true;
   if (name == "tkCommitHuman") return t.tkCommitHuman = v, true;
   if (name == "hitchLen") return t.hitchLen = v, true;
@@ -2331,6 +2335,8 @@ bool PlaySim::userPresnapMove(const V2& stick, double dt, int slot) {
 
 bool PlaySim::rushMove(Ent* d, const std::string& m) {
   if (!d || d->engagedBy.empty() || d->moveCd > 0 || ball.mode == BallMode::Snap) return false;
+  // (a scene already running on him: a win or a stoned move he is in the middle of - the press waits for its moment)
+  if (bkOn() && bkRunning(d)) return false;
   const std::vector<Ent*> blockers = d->engagedBy;
   Ent* b = blockers[0];
   const bool passPro = b->state == EntState::PassBlock;
@@ -2358,18 +2364,20 @@ bool PlaySim::rushMove(Ent* d, const std::string& m) {
   d->lastMoveWon = won;
   d->moveCd = power ? 0.9 : 0.75;
   b->blockPower = (std::max)(0.05, b->blockPower - (power ? 0.12 : 0.04));
+  V2 goal = qb && ball.holder == qb ? qb->pos : V2{d->pos.x - goalDir(b) * 3, d->pos.y};
+  if (ball.holder && ball.holder->side != d->side) goal = ball.holder->pos;
   if (!won) {
-    ev("rushfail", d, b, m);
+    // (scenes on: the stoned move played on a capture of it, its "rushfail" at the stoned frame)
+    if (!(bkOn() && bkCommit(d, b, 2, m, true, norm(sub(goal, d->pos)), blockers))) ev("rushfail", d, b, m);
     d->stallT = power ? 0.4 : 0.55;  // (a stoned finesse move is a man out of position)
     d->rushEnergy = (std::max)(0.0, d->rushEnergy - cost * 0.4);
     return true;
   }
-  // won: off the block (as the hazard's shed)
+  // won: off the block (as the hazard's shed) - scenes on, committed to a capture of the win, the shed at its moment
+  if (bkOn() && bkCommit(d, b, passPro ? 1 : 4, m, true, norm(sub(goal, d->pos)), blockers)) return true;
   ev("shed", d, b, m);
   if (b->side == Side::Off) foulHold.add(tune().holdShed, b->p);
   if (passPro) noteBeat(d, blockers);
-  V2 goal = qb && ball.holder == qb ? qb->pos : V2{d->pos.x - goalDir(b) * 3, d->pos.y};
-  if (ball.holder && ball.holder->side != d->side) goal = ball.holder->pos;
   for (Ent* bb : blockers) {
     disengage(bb);
     bb->stun = (passPro ? 0.6 : 0.35) + rng.range(0, 0.3);
@@ -6573,6 +6581,7 @@ void PlaySim::engage(Ent* blocker, Ent* d) {
   blocker->engaged = d;
   blocker->engT = 0;
   d->engagedBy.push_back(blocker);
+  if (d->engagedBy.size() == 1) d->bkPileV = V2{0, 0};
   if (!d->engaged) d->engaged = blocker;
   if (lev) {
     // the rep's edge from the angle they met at (head leverage): square in front of him the blocker has it, at his
@@ -6606,6 +6615,8 @@ void PlaySim::engage(Ent* blocker, Ent* d) {
   if (scrim && blocker->isOL && blocker->state == EntState::RunBlock && isLB(d) && !contains(lbBlocked_, static_cast<const Ent*>(d))) lbBlocked_.push_back(d);
   blocker->anim = Anim::Block;
   d->anim = Anim::Block;
+  // (scenes on: the rep's opening capture, for the renderer - shown only, the pile is the sim's)
+  if (bkOn() && scrim) bkCommit(d, blocker, 5, "", false, norm(sub(goal, d->pos)), std::vector<Ent*>{blocker});
   if (!firstContact) firstContact = true;
 }
 
@@ -6689,10 +6700,18 @@ void PlaySim::noteBeat(Ent* d, const std::vector<Ent*>& blockers) {
 }
 
 void PlaySim::updateEngagements(double dt) {
+  // the block scenes first: their men on the captures' paths, the moments due (Sim/Block.cpp)
+  const bool scenes = bkOn();
+  if (scenes) bkStep(dt);
   for (Ent* d : ents) {
     if (d->engagedBy.empty()) continue;
     // TS keeps a reference to the array that disengage() later replaces: a snapshot is equivalent
     const std::vector<Ent*> blockers = d->engagedBy;
+    // (a scene running on him: its capture moves the pair, and one that ends the rep - a win, a pancake, a defender off a
+    // run block - is the rep's outcome already: no hazard, no move, until its moment)
+    BlockScene* const sc = scenes ? bkRunning(d) : nullptr;
+    const bool ending = sc && sc->bkScene != 2;
+    const bool drv = sc && sc->bkDrive;
     Ent* holder = ball.holder;
     const bool passPro = blockers[0]->state == EntState::PassBlock;
     // defender's goal
@@ -6739,12 +6758,22 @@ void PlaySim::updateEngagements(double dt) {
     V2 v = add(pileV, lateral);
     // pocket: pass blockers give ground in their sets, so the fight happens near the QB's depth
     if (passPro && !fgRush && dist(d->pos, goal) > 3.0) v = add(v, scale(toGoal, 1.1 * (std::max)(0.3, 1 - blockers[0]->engT / 2.2)));
-    d->vel = v;
+    // (eased in, scenes on: set outright each tick the pile's velocity jumped with every change of the rep's edge, and
+    // the feet could not follow it - Tune::bkPileTau)
+    if (scenes && tune().bkPileTau > 0) {
+      d->bkPileV = add(d->bkPileV, scale(sub(v, d->bkPileV), 1 - std::exp(-dt / tune().bkPileTau)));
+      v = d->bkPileV;
+    }
     const V2 dWas = d->pos;
-    d->pos = add(d->pos, scale(v, dt));
-    d->face = angleOf(toGoal);
-    if (d->anim != Anim::Block && (d->anim != Anim::Tackle || d->animT > 0.4)) d->anim = Anim::Block;
+    if (!drv) {
+      d->vel = v;
+      d->pos = add(d->pos, scale(v, dt));
+      d->face = angleOf(toGoal);
+      if (d->anim != Anim::Block && (d->anim != Anim::Tackle || d->animT > 0.4)) d->anim = Anim::Block;
+    }
     for (Ent* b : blockers) {
+      if (drv && b == sc->bkB) continue;  // (the scene's blocker is on its path; a second man on him rides as ever)
+      if (scenes && bkDriven(b)) continue;  // (nor a man another scene moves: after a turnover a defender can be both)
       if (b->anim != Anim::Block) b->anim = Anim::Block;
       // the blocker rides the pile at hand-fighting distance. He closes to that distance (or gives the ground back) at
       // a step's pace, 2.2 yd/s: set there outright, a lineman who engaged from 40 cm further out was moved those
@@ -6770,10 +6799,11 @@ void PlaySim::updateEngagements(double dt) {
     // the CPU's rusher works his moves through the rep: most are stoned (the hazard below decides the one that wins).
     // Shown only: a stable hash, not the play's rng.
     // (a field goal rep lasts a second and a half: the move comes early in it)
-    if (!d->userControlled && passPro && ball.mode != BallMode::Snap && blockers[0]->engT > (fgRush ? 0.35 : 0.7) && d->moveCd <= 0 && d->rushEnergy > 0.3) {
+    if (!sc && !d->userControlled && passPro && ball.mode != BallMode::Snap && blockers[0]->engT > (fgRush ? 0.35 : 0.7) && d->moveCd <= 0 && d->rushEnergy > 0.3) {
       const char* m = shedMove(d, blockers[0], passPro, push);
       const bool pw = !std::strcmp(m, "bull") || !std::strcmp(m, "club") || !std::strcmp(m, "longarm");
-      ev("rushfail", d, blockers[0], m);
+      // (scenes on: the stoned move is played - committed to a capture of it, its "rushfail" at the stoned frame)
+      if (!(scenes && bkCommit(d, blockers[0], 2, m, false, toGoal, blockers))) ev("rushfail", d, blockers[0], m);
       d->rushEnergy -= pw ? 0.24 : 0.2;
       blockers[0]->blockPower = (std::max)(0.05, blockers[0]->blockPower - (pw ? 0.1 : 0.04));
       d->lastMove = m;
@@ -6810,53 +6840,30 @@ void PlaySim::updateEngagements(double dt) {
     // the ball is caught (or handed off) away from the quarterback: a pass rusher stops rushing a quarterback who no
     // longer has it, turns and chases; his blocker cannot hold him (that is holding), so the rep breaks up in a beat
     // (the blockers turned convoy at the catch: a pass rep still running when the ball was caught)
-    if (passThrown && holder && holder != qb && holder->side != d->side && blockers[0]->engT > t - throwStart) lambda += tune().releaseRate;
+    const bool caughtAway = passThrown && holder && holder != qb && holder->side != d->side && blockers[0]->engT > t - throwStart;
+    if (caughtAway) lambda += tune().releaseRate;
+    if (ending) continue;  // (the scene's moment is the rep's outcome)
     // pancake: a run block won decisively puts the defender on his back (rare; the drive has to be dominant)
     if (!passPro && push < -0.6 && blockers[0]->engT > 0.5 &&
         pancakeRoll(d) < 1 - std::exp(-0.35 * (-push - 0.6) / 0.4 * dt)) {
-      if (ball.mode != BallMode::Snap) ev("pancake", d, blockers[0]);
-      for (Ent* b : blockers) {
-        disengage(b);
-        b->stun = 0.25;
-      }
-      d->engaged = nullptr;
-      d->engagedBy.clear();
-      d->linePush = 0;
-      d->pancaked = true;
-      d->stun = 2.4;
-      d->anim = Anim::Down;
-      d->animT = 0;
-      d->vel = scale(norm(V2{-toGoal.x, -toGoal.y}), 1.2);
+      if (!(scenes && bkCommit(d, blockers[0], 3, "", false, toGoal, blockers))) doPancake(d, blockers, toGoal);
       continue;
     }
     if (rng.chance(1 - std::exp(-lambda * dt))) {
       // shed! the beaten blocker is left behind and can't re-engage this rusher. The move that won it (for the
       // presentation): picked from the rusher's build and leverage, not from the rng, so the sim is unchanged
-      if (ball.mode != BallMode::Snap) {
-        const char* m = shedMove(d, blockers[0], passPro, push);
-        ev("shed", d, blockers[0], m);  // events start at the snap
-        d->lastMove = m;
-        d->lastMoveT = t;
-        d->lastMoveWon = true;
-      }
-      if (ball.mode != BallMode::Snap && blockers[0]->side == Side::Off) foulHold.add(tune().holdShed, blockers[0]->p);
-      if (passPro) noteBeat(d, blockers);
-      for (Ent* b : blockers) {
-        disengage(b);
-        b->stun = (passPro ? 0.6 : 0.35) + rng.range(0, 0.3);
-        if (passPro) b->slipT = b->stun;  // (while he reels: the fitted constants are for this window; 0.35 s cost the box score 5 stats)
-        if (!contains(b->beatBy, d)) b->beatBy.push_back(d);
-      }
-      // off the block with a burst: the half yard past his man that the old code moved him in one tick (a 46 cm jump
-      // of the rusher at every pass-rush win) is now covered by the speed he leaves with, over the next quarter second
-      d->engaged = nullptr;
-      d->engagedBy.clear();
-      d->stun = 0;
-      d->vel = scale(toGoal, passPro ? 3.5 : 2.5);
-      d->anim = Anim::Run;
+      // (scenes on: committed to a capture of the win, the shed at its moment)
+      const char* m = shedMove(d, blockers[0], passPro, push);
+      // (a rep breaking up because the ball was caught away from the quarterback is no rush win: he turns and chases at once,
+      // as before - Tune::bkCatchBreak)
+      if (!(scenes && !(caughtAway && tune().bkCatchBreak > 0) && bkCommit(d, blockers[0], passPro ? 1 : 4, m, false, toGoal, blockers)))
+        // off the block with a burst: the half yard past his man that the old code moved him in one tick (a 46 cm jump
+        // of the rusher at every pass-rush win) is now covered by the speed he leaves with, over the next quarter second
+        doShed(d, blockers, passPro, m, scale(toGoal, passPro ? 3.5 : 2.5), nullptr);
     }
   }
 }
+
 
 void PlaySim::collide() {
   const std::vector<Ent*>& es = ents;
@@ -6868,18 +6875,21 @@ void PlaySim::collide() {
   for (size_t i = 0; i < es.size(); i++) {
     Ent* a = es[i];
     if (flat(a)) continue;
-    const bool ga = a->capIdx >= 0;
+    const bool ga = a->capIdx >= 0 || bkDriven(a);
     const TackleCommit* ka = tkOpen(a);
     for (size_t j = i + 1; j < es.size(); j++) {
       Ent* b = es[j];
       if (flat(b)) continue;
-      const bool gb = b->capIdx >= 0;
+      const bool gb = b->capIdx >= 0 || bkDriven(b);
       if (ga && gb) continue;
       if (a->engaged == b || b->engaged == a) continue;
       if (ka && ka == tkOpen(b)) continue;
       // (nor a man in a capture and the man a pass's play is committed to: neither can give way - the capture's path is the
       // renderer's, the pass's man is held to his commitment - and pushing him off it broke the play's commit, round 3h)
       if ((ga && planOf(b)) || (gb && planOf(a))) continue;
+      // (nor a man a block scene moves and a committed tackler on his run: the scene's capture is the renderer's, the
+      // tackler is held to his capture's place - pushed off it by a scene's body he missed it by up to 0.21 yd, step 6b)
+      if ((a->capIdx < 0 && bkDriven(a) && tkOpen(b)) || (b->capIdx < 0 && bkDriven(b) && ka)) continue;
       // a rusher who has just beaten his man goes past him (the rip, the swim): the two do not collide while the beaten
       // blocker is still reeling. (The win used to move the rusher half a yard past his man in one tick instead.)
       if ((a->slipT > 0 && contains(a->beatBy, b)) || (b->slipT > 0 && contains(b->beatBy, a))) continue;  // (pass rush wins: a run block shed leaves the man in the hole)

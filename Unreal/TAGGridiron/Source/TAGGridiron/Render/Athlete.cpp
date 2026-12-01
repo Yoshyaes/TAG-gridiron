@@ -44,6 +44,7 @@
 #include "Sim/Abilities.h"
 #include "Game/TagContact.h"
 #include "Game/TacklePlan.h"
+#include "Game/BlockPlan.h"
 
 FAthleteAssets& FAthleteAssets::Get()
 {
@@ -140,27 +141,9 @@ void FAthleteAssets::Load()
 			RefTdSignal = LoadAsset<UAnimSequence>(*FString::Printf(TEXT("%s/Pack/Celebrations/A_TAG_Pack_Ref_Touchdown_Signal__REF01.A_TAG_Pack_Ref_Touchdown_Signal__REF01"), *AnimRoot), false);
 		if (bNativeAnim)
 		{
-			auto Rep = [&](TArray<FLineRep>& Sink, const TCHAR* N)
-			{
-				FLineRep R;
-				R.D.Reset(LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("%s/Pack/Blocking/A_TAG_Pack_%s__P01.A_TAG_Pack_%s__P01"), *AnimRoot, N, N), nullptr, LOAD_NoWarn | LOAD_Quiet));
-				R.O.Reset(LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("%s/Pack/Blocking/A_TAG_Pack_%s__P02.A_TAG_Pack_%s__P02"), *AnimRoot, N, N), nullptr, LOAD_NoWarn | LOAD_Quiet));
-				if (R.D.IsValid() && R.O.IsValid()) Sink.Add(MoveTemp(R));
-				else UE_LOG(LogTemp, Warning, TEXT("TAG: line rep %s not found"), N);
-			};
 			static const bool bNoReps = FParse::Param(FCommandLine::Get(), TEXT("TagNoLineReps"));
 			if (!bNoReps)
 			{
-				Rep(RepLoops, TEXT("Dline_PassBlock_HeadsUp_Base_Loop_v01"));
-				Rep(RepWins, TEXT("Dline_PassBlock_Stationary_to_Left_Win_v01"));
-				Rep(RepWins, TEXT("Dline_PassBlock_Stationary_to_Left_Win_v03"));
-				Rep(RepWins, TEXT("Dline_PassBlock_Stationary_to_Left_Win_v04"));
-				Rep(RepWins, TEXT("Dline_PassBlock_Disengage_Left_from_Stationary_v01"));
-				Rep(RepBigWins, TEXT("Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v01"));
-				Rep(RepBigWins, TEXT("Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v02"));
-				Rep(RepHolds, TEXT("Dline_PassBlock_Stationary_to_Right_Loss_v01"));
-				Rep(RepHolds, TEXT("Dline_PassBlock_Stationary_to_Right_Loss_v02"));
-				Rep(RepPowerHolds, TEXT("DL_Move_BullRush_Loss_v1"));
 				// (the pack walks forward, back, right and back-right; the two left-hand walks are their mirrors, built with
 				// the placed clips: mocap_map Block_Walk_L / Block_Walk_BackL)
 				for (const TCHAR* N : {TEXT("Pack/Blocking/A_TAG_Pack_MG_PASSBLOCK_WALK_0__P01"), TEXT("Pack/Blocking/A_TAG_Pack_MG_PASSBLOCK_WALK_90__P01"),
@@ -178,7 +161,7 @@ void FAthleteAssets::Load()
 					BlockWalkSpeed.Add(static_cast<float>(T.Size() / Sq->GetPlayLength()));
 					UE_LOG(LogTemp, Display, TEXT("TAG block walk %s: %.0f cm/s toward %s"), N, T.Size() / Sq->GetPlayLength(), *T.GetSafeNormal().ToCompactString());
 				}
-				UE_LOG(LogTemp, Display, TEXT("TAG line reps: %d loops, %d wins, %d big wins, %d holds, %d walks"), RepLoops.Num(), RepWins.Num(), RepBigWins.Num(), RepHolds.Num(), BlockWalks.Num());
+				UE_LOG(LogTemp, Display, TEXT("TAG line walks: %d"), BlockWalks.Num());
 				auto Walks = [&](FWalkSet& Set, const TCHAR* Gait)
 				{
 					for (const TCHAR* D : {TEXT("D1"), TEXT("D2"), TEXT("D3"), TEXT("D4"), TEXT("D5"), TEXT("D6"), TEXT("D7"), TEXT("D8")})
@@ -318,11 +301,6 @@ void FAthleteAssets::Load()
 		RushSpinL = Keyed(TEXT("A_TAG_Rush_Spin_L"));
 		RushSpinR = Keyed(TEXT("A_TAG_Rush_Spin_R"));
 		RushClub = Keyed(TEXT("A_TAG_Rush_Club"));
-		BullDriveLoop = Keyed(TEXT("A_TAG_Rush_BullDrive_Loop"));
-		AnchorLoop = Keyed(TEXT("A_TAG_Block_Anchor_Loop"));
-		DriveLoop = Keyed(TEXT("A_TAG_Block_Drive_Loop"));
-		DrivenBackLoop = Keyed(TEXT("A_TAG_Block_DrivenBack_Loop"));
-		BlockPunch = Keyed(TEXT("A_TAG_Block_Punch"));
 		LongArm = Keyed(TEXT("A_TAG_Rush_LongArm"));
 		DipRip = Keyed(TEXT("A_TAG_Rush_DipRip"));
 		Beaten = Keyed(TEXT("A_TAG_Block_Beaten"));
@@ -663,6 +641,10 @@ static const FPackAssets& PackAssets(const TCHAR* Category)
 		UE_LOG(LogTemp, Display, TEXT("TAG: pack assets %s: %d from the pack index (the cooked registry has %d)"), *Path, Out.Data.Num(), FromRegistry);
 	}
 	else UE_LOG(LogTemp, Display, TEXT("TAG: pack assets %s: %d in the registry"), *Path, Out.Data.Num());
+	// The families draw by name tokens, and a mirrored copy (<asset>_MIR, Tools/Anim/build_pack_mirrors.py) keeps its
+	// original's name: its "Left" win is a right win. Mirrors are played only where a table names them (Sim/BlockCaps.h).
+	if (const int32 Mirrors = Out.Data.RemoveAll([](const FAssetData& D) { return D.AssetName.ToString().EndsWith(TEXT("_MIR")); }))
+		UE_LOG(LogTemp, Display, TEXT("TAG: pack assets %s: %d mirrored copies left out of the families, %d drawn from"), *Path, Mirrors, Out.Data.Num());
 	Out.Names.Reserve(Out.Data.Num());
 	for (const FAssetData& D : Out.Data) Out.Names.Add(D.AssetName.ToString());
 	return Out;
@@ -806,7 +788,7 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 		// take no capture that puts its man on the turf: "Block_Impact" also matched RunBlock_Impact_Force, a drive
 		// block both men finish on the ground (pelvis 14-20 cm), and an ordinary run block laid both linemen out with
 		// the sim's men still up (p87 clip 34). The knockdowns are the pancake family's, played when the sim calls one.
-		const bool bUpright = &Sink == &PackEngageOff || &Sink == &PackEngageDef || &Sink == &PackGetOffs || &Sink == &PackGetOffsPass ||
+		const bool bUpright = &Sink == &PackGetOffs || &Sink == &PackGetOffsPass ||
 			&Sink == &PackGetOffsRun || &Sink == &PackGetOffsDL || &Sink == &PackRushWinsL || &Sink == &PackRushWinsR || &Sink == &PackBeatenL || &Sink == &PackBeatenR;
 		double PzMin = 1.0;
 		if (bUpright && (*E)->TryGetNumberField(TEXT("pzmin"), PzMin) && PzMin < 0.45) continue;
@@ -822,37 +804,6 @@ void FAthleteAssets::LoadPackDoubles()
 {
 	if (bDoublesLoaded) return;
 	bDoublesLoaded = true;
-	FString Text;
-	if (!FFileHelper::LoadFileToString(Text, *PackJson(TEXT("pack_dbl.json")))) return;
-	TArray<TSharedPtr<FJsonValue>> Rows;
-	if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Rows)) return;
-	auto Load = [](const FString& N)
-	{
-		return LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/TAG/AnimH/Pack/Blocking/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	};
-	for (const TSharedPtr<FJsonValue>& V : Rows)
-	{
-		const TSharedPtr<FJsonObject>* O = nullptr;
-		if (!V.IsValid() || !V->TryGetObject(O) || !O) continue;
-		// (the holds only, a second or more of them: the sheds are the sim's call and play the two-man wins)
-		const float T0 = static_cast<float>((*O)->GetNumberField(TEXT("T0"))), T1 = static_cast<float>((*O)->GetNumberField(TEXT("T1")));
-		// (a run block's double team, the combo: its steady stretch of 0.6 s or more, a drive, a stand-off or the start of a
-		// climb - not one the defender wins, which is the sim's call)
-		const FString Kind = (*O)->GetStringField(TEXT("Kind"));
-		const bool bRunRow = Kind == TEXT("run");
-		FString Out;
-		(*O)->TryGetStringField(TEXT("Out"), Out);
-		if (bRunRow ? (Out == TEXT("defwin") || T1 - T0 < 0.6f) : (Kind != TEXT("hold") || T1 - T0 < 1.0f)) continue;
-		FDoubleRep R;
-		R.D.Reset(Load((*O)->GetStringField(TEXT("D"))));
-		R.A.Reset(Load((*O)->GetStringField(TEXT("A"))));
-		R.B.Reset(Load((*O)->GetStringField(TEXT("B"))));
-		R.T0 = T0;
-		R.T1 = T1;
-		R.Out = Out == TEXT("hold") ? 1 : Out == TEXT("climb") ? 2 : 0;
-		if (R.D.IsValid() && R.A.IsValid() && R.B.IsValid()) (bRunRow ? RepRunDoubles : RepDoubles).Add(MoveTemp(R));
-	}
-	UE_LOG(LogTemp, Display, TEXT("TAG double teams: %d captures, run blocks' %d"), RepDoubles.Num(), RepRunDoubles.Num());
 	// and the handoffs
 	FString HText;
 	TArray<TSharedPtr<FJsonValue>> HRows;
@@ -1336,8 +1287,6 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		PackTimed(TEXT(""), {TEXT("PassBlock_OL_InitialMove")}, {}, {TEXT("lateral"), TEXT("2man"), TEXT("DbleTm")}, 10, Seed + 106, nullptr, 0, 0.8f, 0.f, PackGetOffsPass);
 		PackTimed(TEXT(""), {TEXT("InitMove_RunBlock"), TEXT("OL_InitMove_Zone"), TEXT("RunBlock_D1")}, {}, {TEXT("lateral"), TEXT("2man"), TEXT("Pull")}, 10, Seed + 107, nullptr, 0, 0.8f, 0.f, PackGetOffsRun);
 		PackTimed(TEXT(""), {TEXT("InitMove_DL"), TEXT("DL_InitialMove")}, {}, {TEXT("lateral"), TEXT("2man"), TEXT("OptionRead")}, 10, Seed + 108, nullptr, 0, 0.8f, 0.f, PackGetOffsDL);
-		PackTimed(TEXT("Blocking"), {TEXT("Block_Impact"), TEXT("GetEng")}, {TEXT("__P01")}, {TEXT("Loss_Big"), TEXT("Pancake"), TEXT("3man")}, 12, Seed + 109, TEXT("contact"), 4, 0.8f, 0.f, PackEngageOff);
-		PackTimed(TEXT("Blocking"), {TEXT("Block_Impact"), TEXT("GetEng")}, {TEXT("__P02")}, {TEXT("Loss_Big"), TEXT("Pancake"), TEXT("3man")}, 12, Seed + 110, TEXT("contact"), 4, 0.8f, 0.f, PackEngageDef);
 	}
 }
 
@@ -2126,7 +2075,7 @@ void FAthleteAssets::LogLibrary(const TCHAR* When) const
 			&PackCatchMiss, &PackCatchSpectacular, &PackCatchDrops, &PackKickCatchStand, &PackKickCatchRun, &PackIntCatch}},
 		{TEXT("swats"), {&PackSwatRun, &PackSwatStrafe, &PackSwatBack, &PackDLBat, &PackDLHandsUp}},
 		{TEXT("kicks"), {&PackKickoffs, &PackFieldGoals, &PackPunts}},
-		{TEXT("blocks"), {&PackRushWinsL, &PackRushWinsR, &PackBeatenL, &PackBeatenR, &PackPancakes, &PackGetOffs, &PackGetOffsPass, &PackGetOffsRun, &PackGetOffsDL, &PackEngageOff, &PackEngageDef}},
+		{TEXT("blocks"), {&PackRushWinsL, &PackRushWinsR, &PackBeatenL, &PackBeatenR, &PackPancakes, &PackGetOffs, &PackGetOffsPass, &PackGetOffsRun, &PackGetOffsDL}},
 		{TEXT("carrier moves"), {&PackJukesL, &PackJukesR, &PackSpinsL, &PackSpinsR, &PackTrucks, &PackHurdles, &PackStiffArmsL, &PackStiffArmsR, &PackStumbles, &PackBumps}},
 	};
 	FString Line;
@@ -3414,7 +3363,6 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 	OneShotPos = Start;
 	OneShotKeyT = -1.f; // (the timed starts set it after: a throw's release, a catch's contact)
 	bOneShotDrop = false;
-	RunDblOn = nullptr; // (a run double's part sets it again: PlayRepRunDouble)
 	OneShotRate = 1.f + StyleJitter * 0.07f; // each player's own timing, within 7 %
 	// (two frames short of the end: several captures' last frame snaps back - the falls already stop a frame short -
 	// and a one-shot played to its very end showed it, a 65 cm jump of a rusher's feet on a win's last frame, p36)
@@ -3424,6 +3372,15 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 	// StartBodyAsset's blend (it eases out of a previous clip only), and a rusher whose shed fired twice snapped from
 	// mid club back to its first frame, a 93 cm one-frame jump of his feet (to9 c034)
 	if (CurrentClip == Clip) bRestartClip = true;
+}
+
+void AAthlete::PlayRepPart(UAnimSequence* Clip, float Start, float Secs)
+{
+	if (!Clip || bRagdoll || bSimPin) return;
+	PlayOneShotFrom(Clip, Start);
+	OneShotRate = 1.f; // (the capture's own rate: the other man of it is on the same clock, the sim's)
+	OneShotLeft = FMath::Max(0.05f, FMath::Min(Secs, Clip->GetPlayLength() - Start - 0.07f));
+	bOneShotRep = true;
 }
 
 void AAthlete::PlayClip(UAnimationAsset* Clip, bool bLoop, float Rate, float StartPos)
@@ -5268,79 +5225,6 @@ void AAthlete::PlayRushMove(const FString& Move, const AAthlete* Blocker)
 	if (C) PlayOneShot(C);
 }
 
-bool AAthlete::PlayRepWin(AAthlete* Rusher, AAthlete* Blocker, int32 Which, bool bBig)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	const TArray<FAthleteAssets::FLineRep>& Pool = bBig && A.RepBigWins.Num() ? A.RepBigWins : A.RepWins;
-	if (!Rusher || !Blocker || !Pool.Num()) return false;
-	// the pack's two-man wins all beat the blocker to the rusher's left: a shed the sim sends to his right plays the
-	// one-man move for that side instead (played either way, the capture went left while the sim went right and the
-	// follower dragged the rusher across the turf - the most sliding capture in the arm audit's games; arm sweep 2)
-	if (!ArmSweepOff())
-	{
-		const FVector V = Rusher->IntentFrame + 1 >= GFrameCounter && !Rusher->IntentVelW.IsNearlyZero() ? Rusher->IntentVelW : Rusher->LastVelW;
-		if (FVector::DotProduct(FVector(V.X, V.Y, 0.f), Rusher->GetActorRightVector()) > 40.f) return false;
-	}
-	if ((Rusher->InBallPlay() || Blocker->InBallPlay()) && !PassSixOff()) return false; // (arm sweep 6: not over a play on the ball)
-	const FAthleteAssets::FLineRep& R = Pool[FMath::Abs(Which) % Pool.Num()];
-	// both from the capture's first frame: the two start it squared up at arm's length, as the stand-off leaves them
-	Rusher->PlayOneShotFrom(R.D.Get(), 0.f);
-	Rusher->OneShotRate = 1.f;
-	Rusher->OneShotLeft = R.D->GetPlayLength() - 0.07f;
-	Rusher->bOneShotRep = true;
-	Blocker->PlayOneShotFrom(R.O.Get(), 0.f);
-	Blocker->OneShotRate = 1.f;
-	Blocker->OneShotLeft = R.O->GetPlayLength() - 0.07f;
-	Blocker->bOneShotRep = true;
-	UE_LOG(LogTemp, Display, TEXT("TAG rush win #%d past #%d: %s"), Rusher->Player ? Rusher->Player->number : -1, Blocker->Player ? Blocker->Player->number : -1, *R.D->GetName());
-	return true;
-}
-
-bool AAthlete::PlayRepHold(AAthlete* Rusher, AAthlete* Blocker, int32 Which, bool bPower)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	const TArray<FAthleteAssets::FLineRep>& Pool = bPower && A.RepPowerHolds.Num() ? A.RepPowerHolds : A.RepHolds;
-	if (!Rusher || !Blocker || !Pool.Num()) return false;
-	const FAthleteAssets::FLineRep& R = Pool[FMath::Abs(Which) % Pool.Num()];
-	// from the capture's first frame, both men, as a win is played; it runs out back into the stand-off
-	Rusher->PlayOneShotFrom(R.D.Get(), 0.f);
-	Rusher->OneShotRate = 1.f;
-	Rusher->OneShotLeft = R.D->GetPlayLength() - 0.07f;
-	Rusher->bOneShotRep = true;
-	Blocker->PlayOneShotFrom(R.O.Get(), 0.f);
-	Blocker->OneShotRate = 1.f;
-	Blocker->OneShotLeft = R.O->GetPlayLength() - 0.07f;
-	Blocker->bOneShotRep = true;
-	UE_LOG(LogTemp, Display, TEXT("TAG rush stoned #%d by #%d: %s"), Rusher->Player ? Rusher->Player->number : -1, Blocker->Player ? Blocker->Player->number : -1, *R.D->GetName());
-	return true;
-}
-
-float AAthlete::PlayRepDouble(AAthlete* Rusher, AAthlete* B1, AAthlete* B2, int32 Which)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!Rusher || !B1 || !B2 || !A.RepDoubles.Num()) return 0.f;
-	const FAthleteAssets::FDoubleRep& R = A.RepDoubles[FMath::Abs(Which) % A.RepDoubles.Num()];
-	// the blocker more to the rusher's left takes the capture's left man
-	const FVector Rt = Rusher->GetActorRightVector();
-	const bool bB1Left = FVector::DotProduct(B1->GetActorLocation() - Rusher->GetActorLocation(), Rt) < FVector::DotProduct(B2->GetActorLocation() - Rusher->GetActorLocation(), Rt);
-	AAthlete* L = bB1Left ? B1 : B2;
-	AAthlete* Rr = bB1Left ? B2 : B1;
-	const float Len = R.T1 - R.T0;
-	auto Go = [&](AAthlete* Who, UAnimSequence* Part)
-	{
-		Who->PlayOneShotFrom(Part, R.T0);
-		Who->OneShotRate = 1.f;
-		Who->OneShotLeft = Len - 0.05f;
-		Who->bOneShotRep = true;
-	};
-	Go(Rusher, R.D.Get());
-	Go(L, R.A.Get());
-	Go(Rr, R.B.Get());
-	UE_LOG(LogTemp, Display, TEXT("TAG double team on #%d by #%d and #%d: %s (%.1f s)"), Rusher->Player ? Rusher->Player->number : -1, L->Player ? L->Player->number : -1,
-		Rr->Player ? Rr->Player->number : -1, *R.D->GetName(), Len);
-	return Len;
-}
-
 bool AAthlete::PlayRepHandoff(AAthlete* QB, AAthlete* Back, bool bGun, float ExchangeIn, int32 Which)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
@@ -5883,7 +5767,6 @@ void AAthlete::PlayOnAsOneShot(UAnimSequence* Seq, float T, bool bCatch, bool bD
 	bPreShot = false;
 	bOneShotPA = false;
 	bOneShotRep = false;
-	RunDblOn = nullptr;
 	bOneShotCatch = bCatch;
 	bOneShotDrop = bDrop;
 	OneShotRate = 1.f;
@@ -6128,12 +6011,6 @@ void AAthlete::ResetPose()
 	MeshMate = nullptr;
 	MeshSepMate = nullptr;
 	bMeshBack = bMeshFake = false;
-	PunchedPartner = nullptr;
-	PunchedThisPlay.Reset();
-	SincePunch = 99.f;
-	LineLoop = 0;
-	SmoothedPush = 0.f;
-	BlockAlign = FVector::ZeroVector;
 	DownTime = 0.f;
 	// new play: the players are teleported to the formation, so the motion history starts over
 	TrajPos.Reset();
@@ -6283,90 +6160,6 @@ void AAthlete::AvoidOthers(const FVector& Location, const FVector& VelWorld, flo
 	AvoidOff = FMath::VInterpConstantTo(AvoidOff, Want, DeltaTime, Rate);
 }
 
-int32 AAthlete::RunBlockersOn(AAthlete* Out[2]) const
-{
-	// the men driven this frame (or the last) whose block partner he is, run blocking (SetLinePush: not pass pro)
-	int32 N = 0;
-	for (const TWeakObjectPtr<AAthlete>& W : GAvoidAll)
-	{
-		AAthlete* B = W.Get();
-		if (!B || B == this || B->AvoidFrame + 1 < GFrameCounter || B->GetBlockPartner() != this || B->bLinePassPro || B->bLineDefender || B->bFalling) continue;
-		if (N < 2) Out[N] = B;
-		++N;
-	}
-	return N;
-}
-
-AAthlete* AAthlete::CoBlocker() const
-{
-	const AAthlete* On = BlockPartner.Get();
-	if (!On || bLineDefender) return nullptr;
-	for (const TWeakObjectPtr<AAthlete>& W : GAvoidAll)
-	{
-		AAthlete* B = W.Get();
-		if (B && B != this && B->AvoidFrame + 1 >= GFrameCounter && B->GetBlockPartner() == On && !B->bLineDefender && !B->bFalling) return B;
-	}
-	return nullptr;
-}
-
-bool AAthlete::RunDblHeld() const
-{
-	const AAthlete* D = RunDblOn.Get();
-	if (!D) return false;
-	if (D == this)
-	{
-		AAthlete* Two[2] = {nullptr, nullptr};
-		return RunBlockersOn(Two) >= 2;
-	}
-	return BlockPartner.Get() == D;
-}
-
-bool AAthlete::TryRunDouble()
-{
-	static const bool bNoRunDbl = FParse::Param(FCommandLine::Get(), TEXT("TagNoRunDouble"));
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (bNoRunDbl || !A.RepRunDoubles.Num() || !bLineDefender || bFalling || (OneShot && OneShotLeft > 0.f) || !GetWorld()) return false;
-	const double Now = GetWorld()->GetTimeSeconds();
-	if (Now < RunDblNext) return false;
-	AAthlete* Two[2] = {nullptr, nullptr};
-	if (RunBlockersOn(Two) != 2 || !Two[0] || !Two[1] || Two[0]->bOneShotRep || Two[1]->bOneShotRep) return false;
-	// (the blockers winning the rep drive him off the ball; otherwise the stand-off, or the double before one climbs)
-	static int32 GRunDblSeq = 0;
-	const float Len = PlayRepRunDouble(this, Two[0], Two[1], GRunDblSeq++, LinePush < -0.2f);
-	RunDblNext = Now + FMath::Max(0.5f, Len - 0.1f);
-	return Len > 0.f;
-}
-
-float AAthlete::PlayRepRunDouble(AAthlete* Down, AAthlete* B1, AAthlete* B2, int32 Which, bool bDrive)
-{
-	const FAthleteAssets& A = FAthleteAssets::Get();
-	if (!Down || !B1 || !B2 || !A.RepRunDoubles.Num()) return 0.f;
-	TArray<const FAthleteAssets::FDoubleRep*, TInlineAllocator<64>> Fit;
-	for (const FAthleteAssets::FDoubleRep& R : A.RepRunDoubles) if ((R.Out == 0) == bDrive) Fit.Add(&R);
-	if (!Fit.Num()) for (const FAthleteAssets::FDoubleRep& R : A.RepRunDoubles) Fit.Add(&R);
-	const FAthleteAssets::FDoubleRep& R = *Fit[FMath::Abs(Which) % Fit.Num()];
-	// the blocker more to the down lineman's left takes the capture's left man (as the pass doubles: PlayRepDouble)
-	const FVector Rt = Down->GetActorRightVector();
-	const bool bB1Left = FVector::DotProduct(B1->GetActorLocation() - Down->GetActorLocation(), Rt) < FVector::DotProduct(B2->GetActorLocation() - Down->GetActorLocation(), Rt);
-	AAthlete* L = bB1Left ? B1 : B2;
-	AAthlete* Rr = bB1Left ? B2 : B1;
-	const float Len = R.T1 - R.T0;
-	auto Go = [&](AAthlete* Who, UAnimSequence* Part)
-	{
-		Who->PlayOneShotFrom(Part, R.T0);
-		Who->OneShotRate = 1.f;
-		Who->OneShotLeft = Len - 0.05f;
-		Who->bOneShotRep = true;
-		Who->RunDblOn = Down;
-	};
-	Go(Down, R.D.Get());
-	Go(L, R.A.Get());
-	Go(Rr, R.B.Get());
-	UE_LOG(LogTemp, Display, TEXT("TAG run double team on #%d by #%d and #%d: %s (%s, %.1f s)"), Down->Player ? Down->Player->number : -1, L->Player ? L->Player->number : -1,
-		Rr->Player ? Rr->Player->number : -1, *R.D->GetName(), R.Out == 0 ? TEXT("drive") : R.Out == 1 ? TEXT("hold") : TEXT("climb"), Len);
-	return Len;
-}
-
 void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld, float VMaxYds, const FString& Anim, float AnimT, float DeltaTime, bool bLineman)
 {
 	FAthleteAssets& A = FAthleteAssets::Get();
@@ -6380,7 +6173,7 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	if (!bAvoidListed) { GAvoidAll.Add(this); bAvoidListed = true; }
 	AvoidFrame = GFrameCounter;
 	AvoidVelW = FVector(VelWorld.X, VelWorld.Y, 0.f);
-	bAvoidUpright = !bRagdoll && !bFalling && !(bSimPin && PinState != 0) && Anim != TEXT("down") && Anim != TEXT("tackle") && Anim != TEXT("dive");
+	bAvoidUpright = !bRagdoll && !bFalling && !(bSimPin && PinState != 0 && PinState != 3) && Anim != TEXT("down") && Anim != TEXT("tackle") && Anim != TEXT("dive");
 	const bool bAvoidMe = !bNoAvoid && !bLiveF && bAvoidUpright && !bGettingUp && !bSimPin && (Anim == TEXT("run") || Anim == TEXT("idle")) &&
 		!(bOneShotRep && OneShot && OneShotLeft > 0.f) &&
 		!BlockPartner.IsValid() && !MeshMate.IsValid() && !MeshSepMate.IsValid();
@@ -6493,6 +6286,24 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 			OrientWarpSm = 0.f;
 			if (RI) RI->Proc.OrientWarpDeg = 0.f;
 			TickScene(DeltaTime);
+			// (the capture's own hands - no reach pulled over them; and his motion history kept, so the locomotion that
+			// takes him back finds where he has been and not where he was before the pin)
+			bRepClip = true;
+			RecordTrajectory();
+			MeasureMotion(Location, DeltaTime);
+			// (and the planted-foot verdict told how the pin moved the body this frame - the root's travel, in the component's frame:
+			// the feet a pinned capture holds on the turf are measured like any other clip's, not left out)
+			if (RI && MHBody && DeltaTime > 1e-4f)
+			{
+				FVector V = (GetActorLocation() - PrevActorLoc) / DeltaTime;
+				V.Z = 0.f;
+				RI->Proc.RootVelCS = MHBody->GetComponentTransform().InverseTransformVectorNoScale(V.GetClampedToMaxSize(1500.f));
+				RI->Proc.bRootVelValid = true;
+				// (on his feet in a block's capture: the planted feet held to the turf as anywhere else - a pin's ease off where he stood
+				// and its crossfades slid them 5-45 cm/s with the lock off; the capture's own planted feet do not move, the lock holds them)
+				static const bool bNoPinLock = FParse::Param(FCommandLine::Get(), TEXT("TagNoFootLock"));
+				RI->Proc.bFootLock = PinState == 3 && !bNoPinLock;
+			}
 			return;
 		}
 		if (Anim == TEXT("scene") || bPlanScene)
@@ -6562,16 +6373,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		const float L = VisOffset.Size2D();
 		const float Keep = DeltaTime > 1e-4f && SimDelta.Size2D() / DeltaTime < 40.f ? 25.f : 8.f;
 		if (L > Keep) VisOffset *= FMath::Max(Keep, FMath::Max(L * FMath::Exp(-2.5f * DeltaTime), L - CatchUpCm * DeltaTime)) / L;
-	}
-	// two locked-up men keep their bodies apart whatever each one's lag behind the sim: with both up to 60 cm off their
-	// spots toward each other, pairs the sim holds 90 cm apart stood inside one another (pelvises under 30 cm in 1.8 %
-	// of live frames, p23, against 0.3 % before the follower). Each gives back half of what is missing to 95 cm.
-	if (const AAthlete* Bp = bGroundHold ? nullptr : BlockPartner.Get())
-	{
-		FVector Apart = Location + VisOffset - Bp->GetActorLocation();
-		Apart.Z = 0.f;
-		const float Gap = static_cast<float>(Apart.Size());
-		if (Gap > 1.f && Gap < 95.f) VisOffset += Apart / Gap * FMath::Min((95.f - Gap) * 0.5f, 400.f * DeltaTime);
 	}
 	// the handoff (PlayRepHandoffFit): the two men of the capture close onto where it has them around each other as the
 	// ball changes hands - the back's belly at the quarterback's hand, not a step wide of it. Each takes half of what is
@@ -6699,15 +6500,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 							const FVector LagV = VisOffset - MeshGoal;
 							const float Lag = LagV.Size2D();
 							if (Lag > 8.f) Ask -= LagV.GetSafeNormal2D() * FMath::Min((Lag - 8.f) * 2.5f, 200.f);
-							// a locked-up man also steps to hand-fighting distance of his man (the steps keep the spacing; the
-							// alignment offset below would slide him there under his planted feet)
-							if (const AAthlete* Bp = BlockPartner.Get())
-							{
-								FVector ToHim = Bp->GetActorLocation() - GetActorLocation();
-								ToHim.Z = 0.f;
-								const float Dh = static_cast<float>(ToHim.Size());
-								if (Dh > 1.f && Dh < 260.f && FMath::Abs(Dh - 110.f) > 10.f) Ask += ToHim / Dh * FMath::Clamp((Dh - 110.f) * 2.5f, -120.f, 120.f);
-							}
 							const float Eff = static_cast<float>(ClipVelW.Size()), WantSp = static_cast<float>(Ask.Size2D());
 							float Sc = 1.f, WarpWant = 0.f;
 							if (Eff > 60.f && !bGroundHold) // (on the turf: the capture's own travel, not stretched or turned toward the sim)
@@ -6985,14 +6777,10 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		if (!bOneShotCatch && !bOneShotDrop && !bDiveClip && !bOnTurf && !bOneShotPA && OneShotAge > 0.4f && LagTime > 0.25f) { OneShotLeft = 0.f; CutWhy = TEXT("lag"); }
 		// (a play on the ball past its moment, on a man running on: over 0.3 s after its key, as a catch's tail)
 		if (bOneShotDrop && !bBallComing && !bOnTurf && OneShotKeyT >= 0.f && OneShotPos > OneShotKeyT + 0.3f && SpeedCm > 450.f) { OneShotLeft = 0.f; CutWhy = TEXT("tail"); }
-		// (his part of a run double team, PlayRepRunDouble, once the sim takes the double apart: the climber off to his
-		// backer, the down lineman left with one man on him - a crossfade's worth more)
-		if (bOneShotRep && RunDblOn.IsValid() && OneShotAge > 0.1f && !RunDblHeld()) OneShotLeft = FMath::Min(OneShotLeft, 0.1f);
 		// (started again on the source only when another clip took it over for a frame: then from where it is, not from its
 		// first frame - a restart replayed a throw's windup or a catch's reach)
 		PlayClip(OneShot, false, OneShotRate, ArmSweepOff() || OneShotAge <= DeltaTime + 1e-4f ? OneShotStart : OneShotPos);
 		bRepClip = bOneShotRep;
-		if (!BlockAlign.IsNearlyZero(0.5f) && !bGroundHold) SetActorLocation(Location + VisOffset + BlockAlign);
 		if (OneShotLeft <= 0.f)
 		{
 			// (telemetry: a timed capture over before its key moment - the arm audit's "none" at the ball)
@@ -7001,7 +6789,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 				UE_LOG(LogTemp, Display, TEXT("TAG one-shot over before its key #%d: %s at %.2f, key %.2f, age %.2f, rate %.2f, speed %.0f (%s)"), Player ? Player->number : -1,
 					*GetNameSafe(OneShot), OneShotPos, OneShotKeyT, OneShotAge, OneShotRate, SpeedCm, CutWhy);
 			bOneShotRep = false;
-			RunDblOn = nullptr;
 			// a capture that leaves him on the turf (a pancake, the blocker of a bull rush, a layout dive): he gets up from
 			// there (the layout too: on the turf, motion matching stood it up into a run in a few frames)
 			if (bOnTurf && A.GetUpDown && A.GetUpUp)
@@ -7128,85 +6915,6 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 	SmoothedSpeed = FMath::FInterpTo(SmoothedSpeed, SpeedCm, DeltaTime, 10.f);
 	// near-stationary blockers: keyed engaged loop (hands on the chest plate) or the pass set before contact;
 	// moving blockers keep the crouch blend space
-	// paired block: locked-up linemen close to hand fighting distance (each takes half the correction, so the pair
-	// meets in the middle) and square their pads to each other; eases back off when they disengage
-	{
-		// a run double team (the sim's combo: two run blockers on this down lineman): the three of them on a three-man
-		// capture of it, again when it runs out (TryRunDouble; -TagNoRunDouble)
-		if (Anim == TEXT("block") && bLiveF && !bPreSnap && BlockPartner.IsValid() && bLineDefender && TryRunDouble()) return;
-		FVector Want = FVector::ZeroVector;
-		if (AAthlete* O = BlockPartner.Get(); O && Anim == TEXT("block"))
-		{
-			FVector To = O->GetActorLocation() - (Location + VisOffset); // (from where his body is, not his sim spot)
-			To.Z = 0.f;
-			// two on him (a double team on its ordinary loops: no capture, or between captures): the down lineman squares
-			// up to the pair, not to the one the sim lists first
-			if (bLineDefender)
-			{
-				AAthlete* Pair[2] = {nullptr, nullptr};
-				if (RunBlockersOn(Pair) == 2 && Pair[0] && Pair[1])
-				{
-					To = (Pair[0]->GetActorLocation() + Pair[1]->GetActorLocation()) * 0.5f - (Location + VisOffset);
-					To.Z = 0.f;
-				}
-			}
-			const float D = To.Size();
-			if (D > 1.f && D < 260.f)
-			{
-				Want = (To / D * (D - 110.f) * 0.5f).GetClampedToMaxSize(80.f); // hip to hip: both lean in, arms on the chest plate
-				// (within 20 cm of that the pair is left as it stands: corrected to the centimetre every frame, two men on
-				// their own captures were slid under their planted feet all rep - 27-35 cm/s on locked-up pairs, p27)
-				if (FMath::Abs(static_cast<float>(FVector::Dist2D(O->GetActorLocation(), GetActorLocation())) - 110.f) < 20.f) Want = BlockAlign;
-				// (and while he is on a capture that travels: his steps are steered to the spacing, and the offset working
-				// against them halved his ground speed under full-length strides - a cornerback on the pass-block walk
-				// covering 51 cm/s on steps of 100, p28)
-				if (bFollowActive) Want = BlockAlign;
-				// a double team's two blockers side by side, hip to hip but never inside each other: each takes half of
-				// what is missing to 62 cm between them, sideways to the man they block (whatever loops or parts they are on)
-				if (const AAthlete* Co = CoBlocker())
-				{
-					FVector Sep = Location + VisOffset + Want - Co->GetActorLocation();
-					Sep.Z = 0.f;
-					const float SepD = static_cast<float>(Sep.Size2D());
-					const FVector Across = FVector(-To.Y, To.X, 0.f) / D;
-					const float Lat = static_cast<float>(FVector::DotProduct(Sep, Across));
-					if (SepD < 62.f) Want += Across * ((Lat >= 0.f ? 1.f : -1.f) * (62.f - SepD) * 0.5f);
-				}
-				// squaring up at a human turn rate (a fifth of the angle a frame turned a man 36 degrees in one frame)
-				const float DYaw = FMath::FindDeltaAngleDegrees(SmoothedYaw, To.Rotation().Yaw) * FMath::Clamp(DeltaTime * 6.f, 0.f, 1.f);
-				SmoothedYaw += FMath::Clamp(DYaw, -240.f * DeltaTime, 240.f * DeltaTime);
-				SetActorRotation(FRotator(0, SmoothedYaw, 0));
-			}
-		}
-		// closing to hand-fighting range at a shuffle's pace (1.2 m/s): the old ease covered 80 cm at up to 6 m/s, a glide
-		BlockAlign = FMath::VInterpConstantTo(BlockAlign, Want, DeltaTime, 60.f);
-		if (!BlockAlign.IsNearlyZero(0.5f)) SetActorLocation(Location + VisOffset + BlockAlign);
-		// the strike: both men's hands shoot to the chest plate the moment they meet (once per engagement)
-		SincePunch += DeltaTime;
-		if (AAthlete* O = BlockPartner.Get(); O && Anim == TEXT("block") && O != PunchedPartner.Get() && A.BlockPunch &&
-			SincePunch > 1.f && !PunchedThisPlay.Contains(O) && PunchedThisPlay.Num() < 4)
-		{
-			PunchedPartner = O;
-			PunchedThisPlay.Add(O);
-			SincePunch = 0.f;
-			LineLoop = 0;
-			SmoothedPush = 0.f;
-			// three strikes in four from a capture of real first contact (his side's man in it), the keyed punch otherwise
-			// (every other one left the keyed punch a quarter of all one-shots)
-			const bool bDefender = Player && (Player->pos == tag::Pos::DE || Player->pos == tag::Pos::DT || Player->pos == tag::Pos::LB ||
-				Player->pos == tag::Pos::CB || Player->pos == tag::Pos::S);
-			const TArray<FAthleteAssets::FPackClip>& EPool = bDefender ? A.PackEngageDef : A.PackEngageOff;
-			const int32 PunchSeq = (Player ? Player->id : 0) + PunchedThisPlay.Num();
-			const FAthleteAssets::FPackClip* EP = (PunchSeq % 4) ? FAthleteAssets::PickOr(EPool, PunchSeq) : nullptr;
-			if (EP)
-			{
-				PlayOneShotFrom(EP->Anim, EP->Start);
-				OneShotLeft = FMath::Min(OneShotLeft, 0.9f); // the strike, then back to the engaged loop
-			}
-			else PlayOneShot(A.BlockPunch);
-			return;
-		}
-	}
 	if (Anim == TEXT("block") && SpeedCm < 220.f && A.BlockEngaged && A.BlockPassSet)
 	{
 		// locked up only with somebody to be locked up with: a blocker with nobody on him (a lineman uncovered, a back
@@ -7216,65 +6924,20 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 		UAnimationAsset* Ready = bBackOrEnd && A.BlockReadyBack ? A.BlockReadyBack.Get() : A.BlockReadyOL ? A.BlockReadyOL.Get() : A.BlockPassSet.Get();
 		UAnimationAsset* Loop = BlockPartner.IsValid() ? A.BlockEngaged.Get() : Ready;
 		float Rate = 1.f;
-		if (BlockPartner.IsValid())
-		{
-			// who is winning the rep picks the loop (with hysteresis, so a balanced rep doesn't flicker): the rusher
-			// walking his man into the pocket, the blocker anchoring / driving, or the hand fight in between
-			SmoothedPush = FMath::FInterpTo(SmoothedPush, LinePush, DeltaTime, 3.f);
-			if (LineLoop == 0) LineLoop = SmoothedPush > 0.32f ? 1 : SmoothedPush < -0.32f ? -1 : 0;
-			else if ((LineLoop == 1 && SmoothedPush < 0.22f) || (LineLoop == -1 && SmoothedPush > -0.22f)) LineLoop = 0;
-			UAnimationAsset* Want = nullptr;
-			float Authored = 100.f; // the loop's own ground speed (cm/s): the play rate follows the pile
-			if (LineLoop == 1)
-			{
-				if (bLineDefender) { Want = A.BullDriveLoop; Authored = 120.f; }
-				else if (bLinePassPro) { Want = A.AnchorLoop; Authored = 90.f; }
-				else { Want = A.DrivenBackLoop; Authored = 140.f; }
-			}
-			else if (LineLoop == -1)
-			{
-				if (bLineDefender) { Want = A.DrivenBackLoop; Authored = 140.f; }
-				else if (!bLinePassPro) { Want = A.DriveLoop; Authored = 160.f; }
-			}
-			if (Want)
-			{
-				Loop = Want;
-				Rate = FMath::Clamp(SpeedCm / Authored, 0.6f, 1.4f);
-			}
-		}
 		float StartAt = Player ? FMath::Frac(Player->id * 0.41f) : 0.f;
-		// a pass rush locked up and even: the pack's two-man stand-off, each man his own part, both on the pair's clock
-		// (the defender's id sets the pair's phase, so the pairs along a line are not in step)
-		const AAthlete* Him = BlockPartner.Get();
-		if (Him && LineLoop == 0 && bLinePassPro && A.RepLoops.Num() && Player && Him->Player)
-		{
-			const int32 DefId = bLineDefender ? Player->id : Him->Player->id;
-			const FAthleteAssets::FLineRep& R = A.RepLoops[FMath::Abs(DefId) % A.RepLoops.Num()];
-			UAnimSequence* Part = bLineDefender ? R.D.Get() : R.O.Get();
-			const float Len = FMath::Max(0.1f, static_cast<float>(FMath::Min(R.D->GetPlayLength(), R.O->GetPlayLength())));
-			Loop = Part;
-			Rate = 1.f;
-			StartAt = FMath::Fmod(static_cast<float>(GetWorld()->GetTimeSeconds()) + FMath::Frac(DefId * 0.37f) * Len, Len);
-			bRepClip = true;
-		}
 		// the pile on the move (a pocket giving ground, a bull rush walking his man back): the pass-block walk that goes
 		// that way, its steps steered at the sim by the follower; back to the stand-off once it settles
 		// (what he has to cover: the pile's motion and whatever his body is behind his spot)
+		// (the sim's engaged pile moves at its eased velocity, PlaySim bkPileV: the walk's steps cover it - Game/BlockPlan.h)
 		FVector AskW(VelWorld.X, VelWorld.Y, 0.f);
 		if (const float Lag = static_cast<float>(VisOffset.Size2D()); Lag > 8.f) AskW -= VisOffset.GetSafeNormal2D() * FMath::Min((Lag - 8.f) * 2.5f, 200.f);
-		if (Him)
-		{
-			FVector ToHim = Him->GetActorLocation() - GetActorLocation();
-			ToHim.Z = 0.f;
-			const float Dh = static_cast<float>(ToHim.Size());
-			if (Dh > 1.f && Dh < 260.f && FMath::Abs(Dh - 110.f) > 10.f) AskW += ToHim / Dh * FMath::Clamp((Dh - 110.f) * 2.5f, -120.f, 120.f);
-		}
 		const float AskSp = static_cast<float>(AskW.Size());
 		// (on the walk he stays on it until there has been nothing to cover for 0.4 s: slow steps at 0.4 of the capture's
 		// pace stand in for a shuffle, and the pick no longer alternates with the stand-off every half second)
 		LineStillT = AskSp < 22.f ? LineStillT + DeltaTime : 0.f;
-		// (with nobody on him too: an uncovered man sliding with the pocket walks it in his set, he does not skate in the stance)
-		const bool bWalk = A.BlockWalks.Num() && MHBody && (LineWalk >= 0 ? LineStillT < 0.4f : AskSp > 60.f);
+		// (with nobody on him too: an uncovered man sliding with the pocket walks it in his set, he does not skate in the stance;
+		// from 0.3 m/s - at 0.6 the engaged stand skated under a pocket giving ground at its 0.33 yd/s)
+		const bool bWalk = A.BlockWalks.Num() && MHBody && (LineWalk >= 0 ? LineStillT < 0.4f : AskSp > 30.f);
 		if (bWalk)
 		{
 			const FVector VelCS = MHBody->GetComponentTransform().InverseTransformVectorNoScale(AskW.GetSafeNormal());
@@ -7725,6 +7388,8 @@ FString AAthlete::TelemetryAnim() const
 		const UAnimSingleNodeInstance* SI = Body ? Body->GetSingleNodeInstance() : nullptr;
 		return FString::Printf(TEXT("qb:%s@%.2f"), *GetNameSafe(CurrentClip), SI ? const_cast<UAnimSingleNodeInstance*>(SI)->GetCurrentTime() : -1.f);
 	}
+	// (a planner's pin - a tackle's or a block's capture: a fall while it has him down, a clip otherwise)
+	if (bSimPin) return FString::Printf(TEXT("%s:%s@%.2f"), PinState == 1 ? TEXT("fall") : TEXT("clip"), *GetNameSafe(SceneClip), PinClipT);
 	if (OneShot && OneShotLeft > 0.f) return FString::Printf(TEXT("one:%s@%.2f"), *GetNameSafe(OneShot), OneShotClipT());
 	if (const UTagMotionMatchInstance* M = MatchInstance())
 	{

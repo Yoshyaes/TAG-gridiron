@@ -728,7 +728,9 @@ void PlaySim::tkContact(TackleCommit& k) {
   if (k.tkFate == 1 && k.tkSack && pendingThrow && t >= pendingThrow->at - kArmFwdTk - 1e-9) {
     k.tkFate = 4, k.tkRev++, k.tkWhy = "qb threw";
     gTk.why[k.tkWhy]++;
-  } else if (k.tkFate == 4 && !pendingThrow) {
+  } else if (k.tkFate == 4 && (!pendingThrow || t < pendingThrow->at - kArmFwdTk - 1e-9)) {
+    // (or the arm not yet coming through: the hit was committed on the contact's first estimate, and the contact found a
+    // step or two sooner - 0.133 s before the release, 2026-12-01 - he still has the ball in his hand: a sack)
     k.tkFate = 1, k.tkRev++, k.tkWhy = "qb held it";
     gTk.why[k.tkWhy]++;
   }

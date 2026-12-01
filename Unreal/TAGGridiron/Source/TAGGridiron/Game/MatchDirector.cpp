@@ -5,6 +5,7 @@
 #include "Game/ForesightLab.h" // (foresight lab)
 #include "Game/PassPlan.h"
 #include "Game/TacklePlan.h"
+#include "Game/BlockPlan.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
 #include "Misc/ScopeExit.h"
@@ -1828,12 +1829,8 @@ void AMatchDirector::TickLineTest(float Dt)
 			DLa = TEXT("run");
 		}
 	}
-	// hand fight while engaged; the rep's winner after the punch has settled
-	const float Push = !bEngaged || R < Contact + 0.6f ? 0.f : (Rep == 0 ? 0.85f : bRun ? -0.85f : 0.f);
 	OL->SetBlockPartner(bEngaged ? DL : nullptr);
 	DL->SetBlockPartner(bEngaged ? OL : nullptr);
-	OL->SetLinePush(Push, false, !bRun);
-	DL->SetLinePush(Push, true, !bRun);
 	auto Feed = [&](AAthlete* Me, AAthlete* Him)
 	{
 		FAthleteFootball F;
@@ -5359,6 +5356,9 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	// ---- the tackles as the sim commits them (Game/TacklePlan.h): each man of a meeting pinned to his part of the sim's
 	// capture, its clip on the sim's clock and his pelvis on the sim's path - set before the men are driven this frame
 	FTacklePlan::Of(this).Tick(*this, Dt, Alpha);
+	// ---- the blocks as the sim commits them (Game/BlockPlan.h): each scene's men pinned to their parts of its capture on the
+	// sim's clock and path, a still pass rep on the two-man stand-off loop - after the tackles (a tackle's capture has priority)
+	FBlockPlan::Of(this).Tick(*this, Dt, Alpha);
 	for (tag::Ent* E : Sim->ents)
 	{
 		const FVector2D* PV = nullptr;
@@ -5515,38 +5515,10 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			AAthlete* Me = AthOf(E);
 			AAthlete* Him = E->engaged && E->anim == tag::Anim::Block ? AthOf(E->engaged) : nullptr;
 			Me->SetBlockPartner(Him);
-			// who is winning the rep (the engaged loops follow it); pass or run blocking from the blocker's state
-			const tag::Ent* Blk = E->side == tag::Side::Off ? E : E->engaged;
-			Me->SetLinePush(Him ? static_cast<float>(E->linePush) : 0.f, E->side == tag::Side::Def,
-				!Blk || Blk->state != tag::EntState::RunBlock);
 			if (Him) { SumD += FVector::Dist2D(Me->GetActorLocation(), Him->GetActorLocation()); ++NPairs; }
 		}
 		static double LastBlockLog = 0.0;
 		const double NowT = GetWorld()->GetTimeSeconds();
-		// double teams: two pass blockers on one rusher - the three on a three-man capture of it, again when it runs out
-		{
-			static TMap<const tag::Ent*, double> DblUntil;
-			static unsigned long long DblSim = 0;
-			static int32 GDblSeq = 0;
-			if (DblSim != Sim->serial) { DblSim = Sim->serial; DblUntil.Reset(); }
-			for (const tag::Ent* E : Sim->def)
-			{
-				if (E->engagedBy.size() >= 2 && !DblUntil.Contains(E))
-					UE_LOG(LogTemp, Display, TEXT("TAG two on one: #%d (%s) by %s / %s, ball %d"), E->p->number, UTF8_TO_TCHAR(E->role.c_str()),
-						UTF8_TO_TCHAR(tag::entStateName(E->engagedBy[0]->state)), UTF8_TO_TCHAR(tag::entStateName(E->engagedBy[1]->state)), static_cast<int32>(Sim->ball.mode));
-				const bool bDbl = E->engagedBy.size() == 2 && E->engagedBy[0]->state == tag::EntState::PassBlock && E->engagedBy[1]->state == tag::EntState::PassBlock &&
-					Sim->ball.mode != tag::BallMode::Snap;
-				if (!bDbl) { DblUntil.Remove(E); continue; }
-				const double* Until = DblUntil.Find(E);
-				if (Until && NowT < *Until) continue;
-				AAthlete* Ru = AthOf(E);
-				AAthlete* Ba = AthOf(E->engagedBy[0]);
-				AAthlete* Bb = AthOf(E->engagedBy[1]);
-				if (!Ru || !Ba || !Bb || Ru->IsFalling() || Ba->IsFalling() || Bb->IsFalling()) continue;
-				const float Len = AAthlete::PlayRepDouble(Ru, Ba, Bb, GDblSeq++);
-				DblUntil.Add(E, NowT + FMath::Max(0.5f, Len - 0.1f));
-			}
-		}
 		if (NPairs && NowT - LastBlockLog > 3.0)
 		{
 			LastBlockLog = NowT;
@@ -5681,7 +5653,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			if (AAthlete* Q = AthOf(Ev.b))
 				Q->QBHitThrow(Dir > 0 ? FVector(Ev.a->vel.x, -Ev.a->vel.y, 0) * YD : FVector(-Ev.a->vel.x, Ev.a->vel.y, 0) * YD, Ev.a->p ? static_cast<float>(Ev.a->p->weightLb) * 0.4536f : 110.f);
 		}
-		else if (Ev.type == "shed" && Ev.a && Ev.b)
+		else if (Ev.type == "shed" && Ev.a && Ev.b && !FBlockPlan::Of(this).ShowsEvent(Ev))
 		{
 			// the rusher beat his blocker: his move (picked by the sim from his build and leverage) to the side he
 			// went, and the beaten blocker's lunge after him
@@ -5689,15 +5661,10 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			AAthlete* Bl = AthOf(Ev.b);
 			if (Ru && Bl)
 			{
-				// a pass rush win: the pack's two-man capture of one, each man his own part (the bull rush that runs the
-				// blocker over for a bull's win); a run block shed keeps the single moves
-				const bool bPassRep = Ev.b->state != tag::EntState::RunBlock; // (as SetLinePush reads it: the shed has already taken him out of his block)
-				static int32 GRepSeq = 0;
-				if (!(bPassRep && AAthlete::PlayRepWin(Ru, Bl, GRepSeq++, Ev.note == "bull")))
-				{
-					Ru->PlayRushMove(UTF8_TO_TCHAR(Ev.note.c_str()), Bl);
-					Bl->PlayBeaten(Ru);
-				}
+				// (the sim's at-once outcome - a kick's blocks, a scene it had no capture for: a scrimmage play's win is its block
+				// scene's, Game/BlockPlan.h)
+				Ru->PlayRushMove(UTF8_TO_TCHAR(Ev.note.c_str()), Bl);
+				Bl->PlayBeaten(Ru);
 			}
 		}
 		else if (Ev.type == "pump" && Ev.a)
@@ -5716,16 +5683,6 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 					Df->PlayBallDefense(Sp < 1.5 ? 2 : 0, false);
 				}
 			}
-		}
-		else if (Ev.type == "rushfail" && Ev.a && Ev.b)
-		{
-			// a move stoned: the pack's two-man capture of a rusher who does not get by (a bull rush anchored against)
-			AAthlete* Ru = AthOf(Ev.a);
-			AAthlete* Bl = AthOf(Ev.b);
-			static int32 GHoldSeq = 0;
-			// (a double-teamed rusher is on the three-man capture: a two-man one would leave the second blocker out)
-			if (Ru && Bl && !Ru->IsFalling() && !Bl->IsFalling() && Ev.a->engagedBy.size() < 2)
-				AAthlete::PlayRepHold(Ru, Bl, GHoldSeq++, Ev.note == "bull" || Ev.note == "longarm");
 		}
 		else if (Ev.type == "tackle" && Ev.a && Ev.b)
 		{
@@ -5770,7 +5727,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			UE_LOG(LogTemp, Display, TEXT("TAG fumble recovered by #%d (%s, %s)"), Ev.a->p ? Ev.a->p->number : -1, UTF8_TO_TCHAR(Ev.note.c_str()),
 				Ev.a->side == tag::Side::Def ? TEXT("defense") : TEXT("offense"));
 		}
-		else if (Ev.type == "pancake" && Ev.a && Ev.b)
+		else if (Ev.type == "pancake" && Ev.a && Ev.b && !FBlockPlan::Of(this).ShowsEvent(Ev))
 		{
 			// a run block won decisively: the defender goes down on his back (the sim's down state: hit, fall, get up)
 			// and the blocker finishes over him
@@ -7096,7 +7053,7 @@ void AMatchDirector::ResolveEngagedOverlap()
 	// any two men standing near each other (a locked-up pair, a rusher ripping past the blocker's shoulder, a crossing
 	// route through traffic): upper bodies clear each other; falls and tackles keep their own contact
 	TArray<AAthlete*, TInlineAllocator<64>> Every = All;
-	All.RemoveAll([](AAthlete* X) { return X->IsHidden() || X->IsFalling() || X->IsDown() || X->GetAnimName() == TEXT("tackle") || X->GetAnimName() == TEXT("dive"); });
+	All.RemoveAll([](AAthlete* X) { return X->IsHidden() || X->IsFalling() || X->IsDown() || X->IsPinned() || X->GetAnimName() == TEXT("tackle") || X->GetAnimName() == TEXT("dive"); });
 	TMap<AAthlete*, FVector> Push;
 	for (int32 i = 0; i < All.Num(); ++i)
 	for (int32 j = i + 1; j < All.Num(); ++j)
@@ -7104,6 +7061,9 @@ void AMatchDirector::ResolveEngagedOverlap()
 		AAthlete* A = All[i];
 		AAthlete* B = All[j];
 		if (FVector::DistSquared2D(A->GetActorLocation(), B->GetActorLocation()) > 160.f * 160.f) continue;
+		// (not a locked-up pair: the sim keeps their spacing and their walks keep it with their steps - pushed apart here at
+		// 1.5 m/s their planted feet slid; Game/BlockPlan.h)
+		if (A->GetBlockPartner() == B || B->GetBlockPartner() == A) continue;
 		const FVector CA = A->BoneWorld(TEXT("spine_04")), CB = B->BoneWorld(TEXT("spine_04"));
 		const FVector HA = A->BoneWorld(TEXT("head")), HB = B->BoneWorld(TEXT("head"));
 		FVector Sep = A->GetActorLocation() - B->GetActorLocation();
@@ -7669,6 +7629,28 @@ void AMatchDirector::UpdateCamera(float Dt, const FVector& InFocus)
 			P = Mid + PcSide * (650.f * CloseP + 1.8f * Sep) + FVector(0, 0, 100.f * CloseP);
 			CamLook = Mid;
 			bCcCamShot = true;
+		}
+	}
+	// -TagBlockCam (film only): a block scene as the plan shows it (Game/BlockPlan.h) - the pair from 6 m side on, waist high
+	static const bool bBlockCam = FParse::Param(FCommandLine::Get(), TEXT("TagBlockCam"));
+	if (bBlockCam && Sim && Game && !bCcCamShot && (State == EMatchState::Live || State == EMatchState::Post))
+	{
+		const AAthlete* Fa = nullptr;
+		const AAthlete* Fb = nullptr;
+		FString What;
+		if (FBlockPlan::Of(this).FilmPair(*this, Fa, Fb, What))
+		{
+			const FVector Mid = (Fa->GetActorLocation() + Fb->GetActorLocation()) * 0.5f;
+			const FVector Fo(Mid.X, Mid.Y, 90.f);
+			FVector Ax = (Fb->GetActorLocation() - Fa->GetActorLocation()).GetSafeNormal2D();
+			if (Ax.IsNearlyZero()) Ax = FVector(1, 0, 0);
+			FVector Sd(-Ax.Y, Ax.X, 0.f);
+			if (Sd.Y > 0.f) Sd = -Sd; // (from the broadcast side)
+			P = Fo + Sd * 600.f + FVector(0, 0, 70.f);
+			CamLook = Fo;
+			bCcCamShot = true;
+			static FString LastWhat;
+			if (What != LastWhat) { LastWhat = What; UE_LOG(LogTemp, Display, TEXT("TAG blockcam %s at clip %d frame %d"), *What, HlClip, HlFrame); }
 		}
 	}
 	bFilmCloseShot = bCcCamShot;
