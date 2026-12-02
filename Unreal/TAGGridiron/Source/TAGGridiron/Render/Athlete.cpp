@@ -868,9 +868,12 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 		// the families the sim plays on men who stay on their feet (an engagement, a get-off, a rush move won or lost)
 		// take no capture that puts its man on the turf: "Block_Impact" also matched RunBlock_Impact_Force, a drive
 		// block both men finish on the ground (pelvis 14-20 cm), and an ordinary run block laid both linemen out with
-		// the sim's men still up (p87 clip 34). The knockdowns are the pancake family's, played when the sim calls one.
-		const bool bUpright = &Sink == &PackGetOffs || &Sink == &PackGetOffsPass ||
-			&Sink == &PackGetOffsRun || &Sink == &PackGetOffsDL || &Sink == &PackRushWinsL || &Sink == &PackRushWinsR || &Sink == &PackBeatenL || &Sink == &PackBeatenR;
+		// the sim's men still up (p87 clip 34). Nor the pancake's finish: it plays on the blocker, whom the sim keeps on
+		// his feet (a quarter second's stun, then on to his next man) - its name filter's men all go to the turf
+		// (RunBlock_Impact_Force, the double teams' pancaked man), a lineman on a kick return lay 7.5 m across the turf
+		// (cf2); the blockers who stay up over their man come in from pack_fix.json (Tools/Anim/catalog_apply.py).
+		const bool bUpright = &Sink == &PackGetOffs || &Sink == &PackGetOffsPass || &Sink == &PackGetOffsRun || &Sink == &PackGetOffsDL ||
+			&Sink == &PackRushWinsL || &Sink == &PackRushWinsR || &Sink == &PackBeatenL || &Sink == &PackBeatenR || &Sink == &PackPancakes;
 		double PzMin = 1.0;
 		if (bUpright && (*E)->TryGetNumberField(TEXT("pzmin"), PzMin) && PzMin < 0.45) continue;
 		double Speed = 0.0;

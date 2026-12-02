@@ -81,7 +81,6 @@ CURATED = {
     "refile": {"BC_Juke_Left_Flick_Run_T1_v1": ("PackJukesL", "PackJukesR"), "BC_Spin_Right_Modified_Jog_T4_v1": ("PackSpinsR", "PackSpinsL")},
     # captures in a family their motion contradicts (every man)
     "family_out": {
-        "ImpactBlock_Wham_D1_to_D2_DefWin_v01": ["PackPancakes"], "ImpactBlock_Wham_D1_to_D3_DefWin_v01": ["PackPancakes"],
         "2man_Drop_FaceLOS_DefD5_Jump_BrokenUp_v1": ["PackStumbles"],  # a pass broken up: no carrier at all
         "FailBranchBrokenTackle_12_Truck_D1_v01": ["PackTrucks"], "FailBranchBrokenTackle_12_Truck_D7_v01": ["PackTrucks"],  # the carrier is the man put down
         "PassBlock_Reach_Sack_from_90_WhistleBlow_D5_v1": ["tackle_set"], "PassBlock_Reach_Sack_from_90_WhistleBlow_D8_v2": ["tackle_set"],  # QB held up, never down
@@ -205,6 +204,7 @@ CARRIER_RX = re.compile(r"\b(P0\d) \((?:the )?carrier\)|\b(P0\d) has the ball|ca
 CATCH_FAMS = ("PackCatchStride", "PackCatchHigh", "PackCatchLow", "PackCatchOverShoulder", "PackCatchSideline", "PackCatchStand",
               "PackCatchComeback", "PackCatchSpectacular")
 JUKE_SIDE = {"PackJukesL": 1, "PackJukesR": -1, "PackSpinsL": 1, "PackSpinsR": -1}
+PANCAKE_TAIL = 0.6  # s of the blocker's finish played past his man's going down (batch2: the pancake's finish)
 CJ = ["AITrajectory", "Hips", "Spine1", "Spine3", "Neck", "Head", "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand",
       "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase", "LeftFootball", "RightFootball"]
 CACHE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "TAGCatalog", "cache")
@@ -538,10 +538,29 @@ def batch2(fix, caps, reviewed, member, index, note, out, carrier_frame, counts)
             for m, man in r["men"].items():
                 for f in (CATCH_FAMS if fam == "catches" else (fam,)):
                     fam_out(man["asset"], f, "%s: %s" % (rr["verdict"], (rr.get("notes") or rr.get("use", ""))[:160]), "b2: out of a family its motion contradicts")
-    # the pancaked defender of a double team sat in the blocker's finish (PackPancakes plays on the blocker)
-    for cap in ("PassBlock_DbleTm_Impact_D1", "PassBlock_DbleTm_Impact_D3_v2"):
-        r, rr = need2(caps, cap, lambda x: "P02 (the defender)" in x.get("desc", ""), "P02 the defender")
-        fam_out(r["men"]["P02"]["asset"], "PackPancakes", "the pancaked defender, not the blocker who finishes: " + rr["desc"][:120], "b2: out of a family its motion contradicts")
+    # the pancake's finish (PackPancakes, AAthlete::PlayPancakeFinish - the director's pancake where no block scene shows
+    # it: the kick returns) plays on the blocker, whom the sim keeps on his feet. Its name filter's men all go to the turf
+    # (RunBlock_Impact_Force, the double teams' pancaked men: out by the upright rule, catalog_load.UPRIGHT_SINKS); in are
+    # the blockers of the sim's own pancake captures (BlockCaps RunPancake / PassPancake, the scenes' blocker part), who
+    # stay up over the man they put down, from the moment he goes (his index "hit") to PANCAKE_TAIL past it - the sim frees
+    # its blocker a quarter second after the pancake, and played to its end (up to 2.4 s more) the capture held the drawn
+    # man on his finish while the sim's ran on to his next block
+    for cap, r in sorted(caps.items()):
+        role = {}
+        for m, man in r["men"].items():
+            for s in man.get("sim_tables") or []:
+                if s.get("kind") in ("RunPancake", "PassPancake") and not s.get("mirrored"):
+                    role[s.get("role")] = m
+        if "blocker" not in role or "defender" not in role:
+            continue
+        ba, da = r["men"][role["blocker"]]["asset"], r["men"][role["defender"]]["asset"]
+        f = index.get(da, {}).get("hit")
+        if f is None or index.get(ba, {}).get("pzmin", 0.0) < 0.45:
+            fix["why"][ba + " +PackPancakes"] = "not added: %s" % ("no moment (the defender's hit)" if f is None else "the blocker goes down too")
+            continue
+        add_in(ba, "PackPancakes", f, "%s stays up over %s, put down at %.2f s (%s)" % (role["blocker"], role["defender"], f / HZ, cap),
+               "b2: pancake finish: the blocker who stays up")
+        fix["window"][ba] = [0.0, round(min(f / HZ + PANCAKE_TAIL, r["men"][role["blocker"]]["len"]), 2)]
     # the static stiff-arm poses (one held frame for 8 s): no one-shot
     for cap, r in reviewed.items():
         rr = r["review_result"]

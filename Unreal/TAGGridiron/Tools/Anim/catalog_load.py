@@ -118,7 +118,7 @@ KC_NONE = ["Idle", "Fake", "Fair", "Celeb", "Muff", "Drop"]
 JUKE_NONE = ["Spin", "Hurdle", "Truck", "StiffArm", "Stiff_Arm", "Hesi", "2man", "Strip", "Fumble", "Celeb", "Catch", "Tackle"]
 BLOCK_NONE = ["2man", "Celeb", "Idle", "Stance", "Double", "3Man", "Jammed", "FakeFG", "Option", "Stationary_to"]
 THROW_SINKS = {"PackThrowsSet", "PackThrowsQuick", "PackThrowsDeep", "PackThrowsRollR", "PackThrowsRollL"}
-UPRIGHT_SINKS = {"PackGetOffs", "PackGetOffsPass", "PackGetOffsRun", "PackGetOffsDL", "PackRushWinsL", "PackRushWinsR", "PackBeatenL", "PackBeatenR"}
+UPRIGHT_SINKS = {"PackGetOffs", "PackGetOffsPass", "PackGetOffsRun", "PackGetOffsDL", "PackRushWinsL", "PackRushWinsR", "PackBeatenL", "PackBeatenR", "PackPancakes"}
 # (sink, category, any, any2, none, field, lead frames, min after s, min event speed m/s); the max is not applied (every capture)
 TIMED = [
     ("PackThrowsSet", "Quarterback", ["Pass_Set", "Throw", "Pass_"], [], THROW_NONE, "release", 7, 0.6, 8.0),
@@ -229,7 +229,8 @@ def timed_members(index, fix=None):
         if not e:
             continue
         for sink, frame in fams.items():
-            if sink in out and not fixed_out(fix, a, sink):
+            # (an added man goes through the same upright test as the name filter's: PackTimed applies it to every clip)
+            if sink in out and not fixed_out(fix, a, sink) and not (sink in UPRIGHT_SINKS and e.get("pzmin", 1.0) < 0.45):
                 out[sink][a] = max(0.0, (frame - lead_of[sink]) / 30.0)
     return out
 
