@@ -316,7 +316,8 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	// (a catch takes some of his speed: 0.6 of it; a swat, a bat none)
 	const FVector WantExit = W.ManVelW * (W.Kind == 3 ? 1.f : W.Class == tag::CatchClass::Dive ? 0.3f : 0.6f);
 	const FAthleteAssets& AA = FAthleteAssets::Get();
-	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f, ReachF = 0, ReachL = 0; int32 Side = 0; };
+	// (Cls: the name its height / angle / gait are read from - the review's where it re-classed the capture, pack_fix.json)
+	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f, ReachF = 0, ReachL = 0; int32 Side = 0; FString Cls; };
 	TArray<FC> Cands;
 	TSet<const UAnimationAsset*> Seen;
 	auto Add = [&](const FAthleteAssets::FPackClip& Cp, float Extra, bool bName)
@@ -326,7 +327,9 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 		Seen.Add(Seq);
 		const double K = Cp.Contact;
 		if (K <= 0.0 || K > Seq->GetPlayLength() - 0.25) return;
-		Cands.Add({Seq, K, nullptr, Cp.Name, (bName ? NameCost(Cp.Name, Gait, Ang, WantH) : 0.5f) + Extra});
+		const FString& Cls = Cp.Class.Len() ? Cp.Class : Cp.Name;
+		Cands.Add({Seq, K, nullptr, Cp.Name, (bName ? NameCost(Cls, Gait, Ang, WantH) : 0.5f) + Extra});
+		Cands.Last().Cls = Cls;
 	};
 	auto AddList = [&](const TArray<FAthleteAssets::FPackClip>& L, float Extra, bool bName, bool bDownOk)
 	{
@@ -451,7 +454,7 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 			// 35 picks, s5b 2026-12-01 - is taken only when nothing else will do)
 			float NameOff = 0.f;
 			{
-				const FString& N = Cx.Name;
+				const FString& N = Cx.Cls.Len() ? Cx.Cls : Cx.Name;
 				const float Hz = static_cast<float>(Cx.Hand.Z);
 				const float Lo = N.Contains(TEXT("AboveHead")) ? 165.f : N.Contains(TEXT("Helmet")) ? 135.f : N.Contains(TEXT("Chest")) ? 95.f : N.Contains(TEXT("Waist")) ? 65.f : N.Contains(TEXT("Knees")) ? 20.f : -1.f;
 				const float Hi = N.Contains(TEXT("AboveHead")) ? 260.f : N.Contains(TEXT("Helmet")) ? 215.f : N.Contains(TEXT("Chest")) ? 160.f : N.Contains(TEXT("Waist")) ? 125.f : N.Contains(TEXT("Knees")) ? 90.f : -1.f;

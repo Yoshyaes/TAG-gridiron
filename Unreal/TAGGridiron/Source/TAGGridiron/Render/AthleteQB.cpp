@@ -170,7 +170,11 @@ namespace
 				}
 				int32 KP = -1;
 				float BestV = -1.f;
-				for (int32 k = 1; k < Vs.Num(); ++k) if (Vs[k] > BestV) { BestV = Vs[k]; KP = k; }
+				// (a release the visual review confirmed, pack_index.json release_rev: the fastest hand within 0.15 s of it -
+				// on the move the hand is often fastest in the last frames, the snap back to the run)
+				const float RevRel = FAthleteAssets::Get().ReviewedRelease(Seq);
+				for (int32 k = 1; k < Vs.Num(); ++k)
+					if (Vs[k] > BestV && (RevRel < 0.f || FMath::Abs(static_cast<float>(k * Dt) - RevRel) <= 0.15f)) { BestV = Vs[k]; KP = k; }
 				if (KP > 0 && BestV > 600.f)
 				{
 					int32 KR = KP;

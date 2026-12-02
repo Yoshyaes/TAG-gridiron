@@ -18,8 +18,11 @@ get up. Kinds:
   3 Broken   two-man captures where the carrier stays up (pelvis over 0.6 m after the contact): BrokenTackles pairs, the
              Tackles pairs named for a carrier move, BallCarrier pairs with a defender; contact by the pelvis rule;
              sub 1 truck 2 stiff arm 3 spin 4 hurdle 5 juke 0 none
-  4 Stumble  the game's stumble list (PackTimed BrokenTackles Stumble/Brkn/Broken __P01); the moment = pack_index `onset`;
-             solo, the man in `c`; sub by the D-code in the name
+  4 Stumble  the game's stumble list (PackTimed BrokenTackles Stumble/Brkn/Broken __P01, with pack_fix.json's ball men in
+             place of a __P01 the review found to be a tackler); the moment = pack_index `onset` (pack_fix's frame for
+             those); solo, the man in `c`; sub by the D-code in the name
+The visual review's overrides (Content/TAG/AnimH/Pack/pack_fix.json, Tools/Anim/catalog_apply.py): a capture any man of
+which is out of "tackle_set" (or "*") is left out of every kind - the duplicates, the "sacks" whose QB is held up.
   5 Gang     pack_gangs.json rows the game keeps; contact = Start; aHit = s after it the assist's pelvis is within 0.9 m
              of the carrier's; sub by the first tackler's bearing as for sacks
 
@@ -602,8 +605,24 @@ def main():
             out.append((asset, int(e[field])))
         return out
 
-    whiffs = packtimed("", ("Whiff", "Miss_Tackle", "MissTackle", "Missed"), (), ("Strip", "2man", "Catch", "Kick", "Celeb"), "hit", 10, 0.8)
-    stumbles = packtimed("BrokenTackles", ("Stumble", "Brkn", "Broken"), ("__P01",), ("Strip", "Fumble", "Spin", "Hurdle"), "onset", 3, 0.8)
+    # the catalog's reviewed overrides (pack_fix.json, Tools/Anim/catalog_apply.py): an asset out of a family or of this
+    # table ("tackle_set", "*"), and a ball man added to the stumbles in place of the man the name filter took
+    fxp = os.path.join(PACK, "pack_fix.json")
+    fix = json.load(open(fxp, encoding="utf-8")) if os.path.exists(fxp) else {}
+
+    def fixed_out(asset, fam):
+        L_ = fix.get("out", {}).get(asset)
+        return bool(L_) and ("*" in L_ or fam in L_)
+
+    def fixed_family(rows, fam):
+        rows = [(x, f) for x, f in rows if not fixed_out(x, fam)]
+        rows += sorted((x, int(d[fam])) for x, d in fix.get("in", {}).items() if fam in d and x in side and not fixed_out(x, fam))
+        return rows
+
+    whiffs = fixed_family(packtimed("", ("Whiff", "Miss_Tackle", "MissTackle", "Missed"), (), ("Strip", "2man", "Catch", "Kick", "Celeb"), "hit", 10, 0.8), "PackWhiffs")
+    stumbles = fixed_family(packtimed("BrokenTackles", ("Stumble", "Brkn", "Broken"), ("__P01",), ("Strip", "Fumble", "Spin", "Hurdle"), "onset", 3, 0.8), "PackStumbles")
+    keep_pairs = [p for p in keep_pairs if not fixed_out(p["C"], "tackle_set") and not fixed_out(p["T"], "tackle_set")]
+    keep_gangs = [g for g in keep_gangs if not any(fixed_out(g[k], "tackle_set") for k in ("C", "T", "A"))]
 
     # --- groups for sacks and broken tackles
     groups = collections.defaultdict(dict)
@@ -611,12 +630,14 @@ def main():
         m = re.match(r"^A_TAG_Pack_(.*)__P(\d+)$", asset)
         if m:
             groups[(c, m.group(1))][int(m.group(2))] = asset
+    # (and a group any man of which the review took out of this table: a duplicate, a "sack" whose QB is never down)
+    gone = lambda g: any(fixed_out(x, "tackle_set") for x in groups[g].values())
     sack_groups = sorted(g for g in groups if g[0] == "Tackles" and re.search("sack", g[1], re.I) and len(groups[g]) >= 2
-                         and not re.search("LosesBall|Celeb", g[1], re.I))
+                         and not re.search("LosesBall|Celeb", g[1], re.I) and not gone(g))
     brk_move = ("Truck", "StiffArm", "Stiff_Arm", "Spin", "Hurdle", "Juke", "Brkn", "Broken")
     broken_groups = []
     for g, parts in sorted(groups.items()):
-        if len(parts) != 2 or ci(g[1], ("Strip", "Fumble", "Facemask", "HorseCollar")):
+        if len(parts) != 2 or ci(g[1], ("Strip", "Fumble", "Facemask", "HorseCollar")) or gone(g):
             continue
         if g[0] == "BrokenTackles" or (g[0] == "Tackles" and ci(g[1], brk_move) and not ci(g[1], ("Sack",))) or \
                 (g[0] == "BallCarrier" and ci(g[1], ("Def",))):

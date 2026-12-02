@@ -1076,7 +1076,9 @@ struct FAthleteAssets
 	 *  were cut by hand. Every family keeps its placed clip and takes a library capture every other time. */
 	/** Contact: a catch's hands-on-the-ball moment in its clip (s), measured from the capture itself at load (CatchContactT:
 	 *  the hands closest together and slowest off the pelvis after their reach); < 0 unknown (then Start + its lead). */
-	struct FPackClip { TObjectPtr<UAnimationAsset> Anim; float Start = 0.f; float Len = 0.f; float Speed = 0.f; FString Name; FSoftObjectPath Path; float Contact = -1.f; FVector ContactHand = FVector::ZeroVector; };
+	/** Class: the name its gait / ball angle / height are read from by the catch pickers - its own, or the one the visual
+	 *  review gave it (pack_fix.json "class": a "Chest" dive whose hands meet the ball at the helmet). */
+	struct FPackClip { TObjectPtr<UAnimationAsset> Anim; float Start = 0.f; float Len = 0.f; float Speed = 0.f; FString Name; FSoftObjectPath Path; float Contact = -1.f; FVector ContactHand = FVector::ZeroVector; FString Class; };
 	TArray<FPackClip> PackThrowsSet, PackThrowsQuick, PackThrowsDeep, PackThrowsRollR, PackThrowsRollL;
 	TArray<FPackClip> PackKickoffs, PackFieldGoals, PackPunts, PackDropsSG, PackDropsUC;
 	TArray<FPackClip> PackCatchStride, PackCatchHigh, PackCatchLow, PackCatchOverShoulder, PackCatchSideline, PackCatchStand, PackCatchComeback, PackCatchDive;
@@ -1112,6 +1114,21 @@ struct FAthleteAssets
 	TMap<FString, TSharedPtr<FJsonObject>> PackIndex;
 	int32 PackTimedCount = 0;
 	void LoadPackIndex();
+	/** The visual review's overrides (pack_fix.json, Tools/Anim/catalog_apply.py from the mocap catalog's verdicts): an
+	 *  asset left out of a family or table ("out": a timed family's name, "turnovers", "*" every one), added to a timed
+	 *  family at its own event frame ("in": the man who has the ball where the name filter took his tackler), and the name
+	 *  a catch is classed by ("class"). Loaded with the index. */
+	TMap<FString, TSet<FString>> PackFixOut;
+	TMap<FString, TMap<FString, int32>> PackFixIn;
+	TMap<FString, FString> PackFixClass;
+	bool PackFixedOut(const FString& Asset, const TCHAR* Family) const
+	{
+		const TSet<FString>* S = PackFixOut.Find(Asset);
+		return S && (S->Contains(TEXT("*")) || S->Contains(Family));
+	}
+	/** A throw's release the visual review confirmed (pack_index.json "release_rev"), s; -1 none: the game's own hand measure
+	 *  looks for it within 0.15 s of this (on-the-move throws whose fastest hand is the clip's last frames). */
+	float ReviewedRelease(const UAnimSequence* Seq) const;
 	void PackTimed(const TCHAR* Category, std::initializer_list<const TCHAR*> Any, std::initializer_list<const TCHAR*> Any2,
 		std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, const TCHAR* Field, int32 LeadFrames, float MinAfter, float MinEventSpeed, TArray<FPackClip>& Sink);
 	static const FPackClip* Pick(const TArray<FPackClip>& L, int32 Seq) { return L.Num() ? &L[FMath::Abs(Seq) % L.Num()] : nullptr; }

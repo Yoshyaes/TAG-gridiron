@@ -28,6 +28,9 @@ with another man is caught.
                                           capture puts the tackler's motion on the carrier, frames the tackler shows the
                                           carry, the ball drawn nearer the tackler without a turnover; PASS = none.
                                           Idempotent: a fixed table checks clean.
+Where the visual review settled a capture's ball man (Content/TAG/AnimH/Pack/pack_fix.json "carrier", written by
+Tools/Anim/catalog_apply.py), that man is the carrier whatever the carry test reads (the two RunBlock_Reach_Tackle_Base90
+OffWin takedowns: the test read the driver as the carrier).
 Sources: D:/MaddenRef/MocapPack/BVH/<Category>/<clip>.bvh (TAG_MOCAP_BVH overrides), the clip sidecars in
 RawArt/Anim/PackHero/<Category> (the source clip, its first frame, mirror) and Content/TAG/AnimH/Pack/*.json.
 """
@@ -313,13 +316,24 @@ def main():
             print("%-5s %-10s %-72s %s" % (kind, v, name.replace("A_TAG_Pack_", "")[:72],
                                            "  ".join("%s %.2f/%.2f/%.2f" % (r, s[0], s[1], s[2]) for r, s in sc.items())))
 
+    # the visual review's ball man where it settled one (pack_fix.json "carrier", Tools/Anim/catalog_apply.py): over the
+    # carry test, which read the reach takedowns' driver as the carrier
+    fxp = os.path.join(PACK, "pack_fix.json")
+    review = (json.load(open(fxp, encoding="utf-8")) if os.path.exists(fxp) else {}).get("carrier", {})
+
+    def reviewed(v, c, t):
+        want = review.get(re.sub(r"^A_TAG_Pack_|__P0\d.*$", "", c))
+        if not want:
+            return v
+        return "ok" if c.endswith("__" + want) else "swap:T" if t.endswith("__" + want) else v
+
     new_pairs = []
     for p in pairs:
         sc = scores({"C": p["C"], "T": p["T"]}, "Tackles", p["Start"])
         if sc is None:
             new_pairs.append(p)
             continue
-        v = verdict(sc)
+        v = reviewed(verdict(sc), p["C"], p["T"])
         note("pair", v, p["T"], sc)
         if v == "swap:T":
             new_pairs.append(swap_pair(p))
@@ -337,7 +351,7 @@ def main():
         if sc is None:
             new_gangs.append(g)
             continue
-        v = verdict(sc)
+        v = reviewed(verdict(sc), g["C"], g["T"])
         note("gang", v, g["C"], sc)
         if v == "swap:T":
             new_gangs.append(rerole_gang(g))

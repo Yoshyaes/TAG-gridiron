@@ -1,0 +1,1471 @@
+{
+ "batch": "medium_GetUps_001",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_GetUps_001.json",
+ "items": [
+  {
+   "capture": "GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 6.5,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 4.0 m to his right, turns 111 deg right, down at 0.00 s, up at 3.73 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.73,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.04,
+     "travel_dir_deg": -89.0,
+     "turn_deg": -111.0,
+     "peak_speed": 1.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.73
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.04,
+      "spin": {
+       "hips_turn": -108.0,
+       "shoulders_turn": -64.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.2,
+       "net_m": -4.04
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up roll to the right and stand, walk off right",
+    "desc": "P01 starts flat on his back, rolls over his right side onto a knee and stands by ~3.7 s, turned about 110 deg right; he then walks slowly ~4 m off in that new direction and ends standing.",
+    "verdict": "duplicate",
+    "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's right.",
+    "notes": "Same take as Getup_NonBC_15_BackSplat_D3_LowIntensity: identical start pose, identical poses through the roll, 'up' at exactly 3.73 s in both, same path; this one is just 0.8 s shorter. Keep the unversioned (longer) one, or this one if the shorter tail is preferred.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_BackSplat_D3_LowIntensity_V3",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_BackSplat_D3_LowIntensity_V3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.33,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 4.0 m to his left, turns 72 deg left, holds an arm out straight at 6.37 s, down at 0.00 s, up at 4.47 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.47,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_BackSplat_D3_LowIntensity_V3__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.95,
+     "travel_dir_deg": 84.0,
+     "turn_deg": 72.0,
+     "peak_speed": 1.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.47
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 6.37,
+       "arm": "L",
+       "hold_s": 0.37
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.92,
+      "spin": {
+       "hips_turn": 170.0,
+       "shoulders_turn": 128.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.7,
+       "net_m": 3.92
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up sit-up and slow rise, walk off left",
+    "desc": "P01 starts flat on his back, sits up, twists to his left onto hands and a knee and rises in stages (pelvis halfway at ~2.4-3.2 s), standing by ~4.5 s turned ~70 deg left; he then walks about 4 m off to his left and ends standing.",
+    "verdict": "usable",
+    "use": "Non-carrier get-up from flat on the back after a pile or tackle, slow/tired, leaving to the man's left.",
+    "notes": "'Arm extended' at 6.37 s is a normal walking arm swing.",
+    "detector_wrong": [
+     "arm_extended at 6.37 s (walking arm swing)"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_BackSplat_D7_LowIntensity_V1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_BackSplat_D7_LowIntensity_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 6.23,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 3.8 m to his left, turns 83 deg left, holds an arm out straight at 4.67 s, down at 0.00 s, up at 3.90 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.9,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_BackSplat_D7_LowIntensity_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.82,
+     "travel_dir_deg": 82.0,
+     "turn_deg": 83.0,
+     "peak_speed": 1.5,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.9
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 4.67,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.78,
+      "spin": {
+       "hips_turn": 107.0,
+       "shoulders_turn": 84.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.5,
+       "net_m": 3.78
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up sit-up, turn left and stand, walk off",
+    "desc": "P01 starts flat on his back, sits up, swings his legs round to his left and gets up off one knee by ~3.9 s, now facing ~80 deg left of his start; he walks ~3.8 m off in that direction and ends standing.",
+    "verdict": "usable",
+    "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's left.",
+    "notes": "'Arm extended' at 4.67 s is a walking arm swing.",
+    "detector_wrong": [
+     "arm_extended at 4.67 s (walking arm swing)"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_BackSplat_D7_LowIntensity_V3",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_BackSplat_D7_LowIntensity_V3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 6.73,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 1.6 m to his left, turns 101 deg left, holds an arm out straight at 6.33 s, secures the ball at 2.70 s, down at 0.00 s, up at 5.20 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.7,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.2,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_BackSplat_D7_LowIntensity_V3__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.55,
+     "travel_dir_deg": 74.0,
+     "turn_deg": 101.0,
+     "peak_speed": 0.9,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      5.2
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 2.7,
+       "hands_together_t": 2.7,
+       "hands_gap": 0.3
+      },
+      "arm_extended": {
+       "t": 6.33,
+       "arm": "L",
+       "hold_s": 0.4
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.48,
+      "spin": {
+       "hips_turn": 112.0,
+       "shoulders_turn": 114.0,
+       "over_s": 1.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.6,
+       "net_m": 1.48
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up to a knee, rests, then stands",
+    "desc": "P01 starts on his back, sits up and turns left onto one knee by ~1.5 s, then stays kneeling with his hands at his chest until ~4.7 s before standing at ~5.2 s; he ends standing in place, turned ~100 deg left, having moved only ~1.6 m.",
+    "verdict": "usable",
+    "use": "Non-carrier get-up from the back with a pause on one knee (shaken up, catching breath); slower post-play recovery.",
+    "notes": "The ball dot drawn at his chest from 2.7-5.2 s is his hands resting there while kneeling; this is a non-carrier clip with no ball. Knee rest is ~1.5-4.7 s.",
+    "detector_wrong": [
+     "secures_ball at 2.70 s (hands at chest while kneeling, no ball)",
+     "arm_extended at 6.33 s (standing arm hang)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_InPlace_SidesplatL_FBSEP15_7638_1_5",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_InPlace_SidesplatL_FBSEP15_7638_1_5.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.13,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): holds an arm out straight at 2.67 s, down at 0.00 s, up at 2.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.23,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Getup_InPlace_SidesplatL_FBSEP15_7638_1_5__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceDown"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.07,
+     "travel_dir_deg": null,
+     "turn_deg": -12.0,
+     "peak_speed": 0.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.23
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 2.67,
+       "arm": "R",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.05,
+      "spin": {
+       "hips_turn": -69.0,
+       "shoulders_turn": -82.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.5,
+       "net_m": 0.05
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Quick in-place get-up from lying on the side",
+    "desc": "P01 starts lying down with his knees up, rolls onto his hip and gets his feet under him, standing by ~2.2 s in the same spot and facing roughly his start direction; he ends standing still.",
+    "verdict": "usable",
+    "use": "Quick in-place get-up for a man left lying on his side/back after a tackle or block; short (4 s) so it suits fast post-whistle resets.",
+    "notes": "The sheet doesn't clearly show which side he lies on at 0.00 s (it reads as half on his back with a knee bent); the name says side-splat left. Travel is ~0.1 m, truly in place. 'Arm extended' at 2.67 s is his arm hanging after standing.",
+    "detector_wrong": [
+     "arm_extended at 2.67 s (arm hanging after standing)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_BackSplat_D3_LowIntensity",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_BackSplat_D3_LowIntensity.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.33,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 4.3 m to his right, turns 100 deg right, holds an arm out straight at 6.80 s, down at 0.00 s, up at 3.73 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.73,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.8,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_BackSplat_D3_LowIntensity__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.31,
+     "travel_dir_deg": -81.0,
+     "turn_deg": -100.0,
+     "peak_speed": 1.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.73
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 6.8,
+       "arm": "L",
+       "hold_s": 0.53
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.25,
+      "spin": {
+       "hips_turn": -108.0,
+       "shoulders_turn": -64.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.2,
+       "net_m": -4.25
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up roll to the right and stand, walk off right",
+    "desc": "P01 starts flat on his back, rolls over his right side onto a knee and stands by ~3.7 s, turned about 100 deg right; he walks slowly ~4 m off in the new direction and ends standing, stretching his arms out at the very end.",
+    "verdict": "usable",
+    "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's right.",
+    "notes": "GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2 is the same take trimmed 0.8 s shorter (marked duplicate). The arms-out at 6.8-7.3 s is a stretch at the end, not a stiff arm; trim after ~6.6 s if unwanted.",
+    "detector_wrong": [
+     "arm_extended at 6.80 s (end-of-clip stretch)",
+     "near-duplicate check missed GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_BackSplat_D3_LowIntensity_Var1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_BackSplat_D3_LowIntensity_Var1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.1,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 4.1 m to his left, turns 85 deg left, holds an arm out straight at 3.33 s, down at 0.00 s, up at 1.93 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_BackSplat_D3_LowIntensity_Var1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.06,
+     "travel_dir_deg": 95.0,
+     "turn_deg": 85.0,
+     "peak_speed": 2.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.93
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 3.33,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.04,
+      "spin": {
+       "hips_turn": 120.0,
+       "shoulders_turn": 101.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.9,
+       "net_m": 4.04
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fast face-up roll left and spring up, walk off",
+    "desc": "P01 starts on his back, rolls to his left and pops up quickly, standing by ~1.9 s with a small bounce; he turns ~85 deg left and walks ~4 m away, ending standing.",
+    "verdict": "usable",
+    "use": "Quicker non-carrier get-up from the back, leaving to the man's left; good for players hustling back to the huddle.",
+    "notes": "The pelvis briefly overshoots to ~1.15 m at ~2.0 s as he springs up. 'Arm extended' at 3.33 s is a walking arm swing.",
+    "detector_wrong": [
+     "arm_extended at 3.33 s (walking arm swing)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_BackSplat_D5_LowIntensity",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_BackSplat_D5_LowIntensity.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.97,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 0.6 m to his left, turns 172 deg left, holds an arm out straight at 4.60 s, secures the ball at 3.33 s, down at 0.00 s, up at 4.30 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly']",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.3,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_BackSplat_D5_LowIntensity__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.59,
+     "travel_dir_deg": 86.0,
+     "turn_deg": 172.0,
+     "peak_speed": 0.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.3
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 3.33,
+       "hands_together_t": 2.83,
+       "hands_gap": 0.75
+      },
+      "arm_extended": {
+       "t": 4.6,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.59,
+      "spin": {
+       "hips_turn": 190.0,
+       "shoulders_turn": 169.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.8,
+       "net_m": 0.59
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-up, roll onto hands and knees, stand facing back",
+    "desc": "P01 starts on his back with his knees up, rolls over to his left onto hands and knees by ~1.3 s, stays there until ~3.5 s, then stands at ~4.3 s facing about the way his head pointed (turned ~170 deg); he ends standing in place.",
+    "verdict": "usable",
+    "use": "Non-carrier get-up from the back that ends facing the opposite way (towards where his head lay); in-place post-play recovery.",
+    "notes": "Frame-for-frame the same as MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly (same times, same poses), as the detector says; this copy is the loaded one, so keep this and treat the MADNMAR copy as the duplicate. The ball dot at 3.3-4.0 s is his hand under his chest while on all fours; no ball.",
+    "detector_wrong": [
+     "secures_ball at 3.33 s (hand at chest on all fours, no ball)",
+     "arm_extended at 4.60 s (arms hanging as he stands)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 16.4,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 1.8 m backward, turns 185 deg left, holds an arm out straight at 12.50 s, secures the ball at 4.13 s, down at 1.80 s, up at 11.43 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.8,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.13,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 11.43,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 12.5,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.81,
+     "travel_dir_deg": 151.0,
+     "turn_deg": 185.0,
+     "peak_speed": 1.2,
+     "falls_s": [
+      1.8
+     ],
+     "getups_s": [
+      11.43
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 4.13,
+       "hands_together_t": 4.13,
+       "hands_gap": 0.58
+      },
+      "arm_extended": {
+       "t": 12.5,
+       "arm": "L",
+       "hold_s": 0.3
+      },
+      "goes_down": {
+       "t": 1.8,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.87,
+      "spin": {
+       "hips_turn": 142.0,
+       "shoulders_turn": 145.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.2,
+       "net_m": 0.87
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.0,
+       "head_ahead": 0.48,
+       "head_over_pelvis": 0.29,
+       "fall_s": 0.27,
+       "contact_first": false,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Lies down on his back, rests, then gets up and walks off",
+    "desc": "P01 starts standing, sits down and lies back by ~1.8 s, lies flat on his back (hands on his chest at times) until ~10.5 s, then sits up and stands at ~11.4 s and turns round to walk ~2 m away; he ends standing.",
+    "verdict": "usable",
+    "use": "Post-play get-up from flat on the back (use the ~9.5-12.5 s part); the full clip suits a player lying winded after a play then rising.",
+    "notes": "The clip starts STANDING and lies down first, so blend into it after ~3 s (already lying face-up) rather than from frame 0. Get-up window ~10.5-12.5 s. The ball dot at 4.1-7.3 s is his hands on his chest while lying; no ball.",
+    "detector_wrong": [
+     "secures_ball at 4.13 s (hands on chest while lying, no ball)",
+     "arm_extended at 12.50 s (arm hanging after standing)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 16.67,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 2.4 m forward, down at 1.10 s, up at 11.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 11.23,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.37,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -4.0,
+     "peak_speed": 1.3,
+     "falls_s": [
+      1.1
+     ],
+     "getups_s": [
+      11.23
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.05,
+      "spin": {
+       "hips_turn": 13.0,
+       "shoulders_turn": 9.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.3,
+       "net_m": -0.05
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.2,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.35,
+       "fall_s": 0.3,
+       "contact_first": false,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Lies down on his back, rests, then squats up and walks on",
+    "desc": "P01 starts standing, squats and lies back by ~1.8 s, lies flat on his back until ~10.9 s, then sits up into a squat and stands at ~11.2 s; he walks ~2 m forward in his original facing and ends standing.",
+    "verdict": "usable",
+    "use": "Post-play get-up from flat on the back (use ~10.5-12.9 s); full clip for a man lying winded then getting up.",
+    "notes": "Starts STANDING and lies down first; enter after ~2 s when he is already face-up. Get-up window ~10.5-12.9 s, he ends facing the same way he lay (head behind him).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_Frontsplat_to_Stand_InPlace_Postplay_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_Frontsplat_to_Stand_InPlace_Postplay_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 9.43,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 2.8 m to his left, turns 131 deg left, holds an arm out straight at 3.37 s, down at 0.00 s, up at 3.17 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_Frontsplat_to_Stand_InPlace_Postplay_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceDown"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.82,
+     "travel_dir_deg": 120.0,
+     "turn_deg": 131.0,
+     "peak_speed": 1.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.17
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 3.37,
+       "arm": "L",
+       "hold_s": 0.67
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.43,
+      "spin": {
+       "hips_turn": 123.0,
+       "shoulders_turn": 114.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.4,
+       "net_m": 2.43
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Face-down push-up to a knee and stand, walk off left",
+    "desc": "P01 starts lying face down, pushes up onto one knee by ~1.5-2.4 s and stands at ~3.2 s facing his start direction; he stands a moment, then turns left and walks ~3 m away, ending standing.",
+    "verdict": "usable",
+    "use": "Get-up for a man lying face down (front splat) after a tackle, dive or pile; in place for the first ~6 s.",
+    "notes": "Truly face-down at the start. The walk-off after ~7 s turns ~130 deg left; trim at ~6.5 s for a pure in-place get-up. 'Arm extended' at 3.37 s is his arm swinging as he stands.",
+    "detector_wrong": [
+     "arm_extended at 3.37 s (arm swing while rising)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 9.43,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 2.8 m backward, turns 152 deg left, holds an arm out straight at 1.40 s, down at 0.00 s, up at 1.50 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.78,
+     "travel_dir_deg": 158.0,
+     "turn_deg": 152.0,
+     "peak_speed": 1.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.5
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 1.4,
+       "arm": "L",
+       "hold_s": 0.57
+      },
+      "backpedal": {
+       "dist": 2.78
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.04,
+      "spin": {
+       "hips_turn": 169.0,
+       "shoulders_turn": 153.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.5,
+       "net_m": 1.04
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sitting to standing, then walk back off",
+    "desc": "P01 starts sitting on the turf with his legs out, gets his feet under him and stands by ~1.5 s; he stands a few seconds, then turns round to his left and walks ~3 m back the way he faced away from.",
+    "verdict": "usable",
+    "use": "Get-up for a man left sitting after a play (sat-down tackle, slide); the first ~4 s are in place.",
+    "notes": "The walk away after ~5 s turns ~150 deg. The ball dot at ~4.2 s is his hands at his chest; no ball. The 'backpedal' tag is the walk away after turning, not a backpedal.",
+    "detector_wrong": [
+     "arm_extended at 1.40 s (arms forward to balance while rising)",
+     "secures_ball at ~4.2 s (hands at chest, no ball)",
+     "backpedal (he turns and walks off)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 8.67,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 4.8 m forward, down at 0.00 s, up at 1.67 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackGetUpsFaceUp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.79,
+     "travel_dir_deg": -2.0,
+     "turn_deg": 9.0,
+     "peak_speed": 1.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.67
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.19,
+      "spin": {
+       "hips_turn": 19.0,
+       "shoulders_turn": 10.0,
+       "over_s": 1.9,
+       "path_turn": 15.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.5,
+       "net_m": -0.19
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sitting to standing, then walk forward",
+    "desc": "P01 starts sitting with his legs out, rocks forward onto his feet and stands by ~1.7 s, then walks slowly ~4.8 m straight ahead in his start facing; he ends standing.",
+    "verdict": "usable",
+    "use": "Get-up for a man sitting on the turf who then jogs/walks on in the direction he faces (back to the huddle).",
+    "notes": "Not really in place: he walks ~4.8 m forward after rising; trim at ~2.5 s for the in-place get-up.",
+    "detector_wrong": [
+     "name vs motion: 'InPlace' but he walks ~4.8 m forward after rising"
+    ]
+   }
+  }
+ ]
+}

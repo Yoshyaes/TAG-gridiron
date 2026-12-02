@@ -1,0 +1,1820 @@
+{
+ "batch": "high_BallCarrier_001",
+ "priority": "high",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\high_BallCarrier_001.json",
+ "items": [
+  {
+   "capture": "BC_Agile_Juke_Left_Sloppy_v01",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Agile_Juke_Left_Sloppy_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 2.9 m/s (2.8 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 6.2 m forward, juke at 0.60 s, cut at 0.33 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Agile_Juke_Left_Sloppy_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.25,
+     "travel_dir_deg": 18.0,
+     "turn_deg": 7.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.6,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.8,
+       "forward_speed": 0.7,
+       "speed": 2.9,
+       "net_lateral_m": 1.92
+      },
+      "cut": {
+       "t": 0.33,
+       "path_turn": 44.0,
+       "body_turn": -11.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.92,
+      "spin": {
+       "hips_turn": 42.0,
+       "shoulders_turn": 26.0,
+       "over_s": 0.37,
+       "path_turn": 39.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 0.6,
+       "net_m": 1.92
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Jab-step juke to the left, then run on",
+    "desc": "The carrier slows, jab-steps hard to his left at about 0.3–0.6 s, moving about 2 m sideways, then straightens and runs forward. He holds the ball at his chest throughout.",
+    "verdict": "usable",
+    "use": "User juke left at moderate speed (PackJukesL); a 'sloppy' less crisp variant.",
+    "notes": "He ends 1.9 m to his left, as named.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Agile_Spin_Right_Sloppy_v01",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Agile_Spin_Right_Sloppy_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.73,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 368 deg counter-clockwise, ends 2.5 m to his right",
+   "auto_desc": "P01 (carrier): moves 5.7 m forward, turns 368 deg left, spin at 0.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Agile_Spin_Right_Sloppy_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.73,
+     "travel_dir_deg": -26.0,
+     "turn_deg": 368.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.77,
+       "turn": 368.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.47,
+      "spin": {
+       "hips_turn": 368.0,
+       "shoulders_turn": 386.0,
+       "over_s": 1.57,
+       "path_turn": 6.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 3.8,
+       "net_m": -2.47
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Spin counter-clockwise and exit to the right",
+    "desc": "The carrier spins a full turn counter-clockwise, over his left shoulder, between about 0.2 and 1.1 s, drifting to his right. He comes out running forward about 2.5 m to the right of his line, ball at his chest.",
+    "verdict": "usable",
+    "use": "User spin right at moderate speed (PackSpinsR).",
+    "notes": "The pack's 'Right' spins all turn counter-clockwise and end to the right, and the 'Left' spins turn clockwise; this one fits that pattern.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Dive_Tap_Stand_T4_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Dive_Tap_Stand_T4_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 4,
+   "len_s": 3.63,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 2.6 m/s (1.8 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 3.1 m forward, juke at 1.07 s, secures the ball at 1.07 s, down at 0.97 s, ends on knees.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 3.5 m/s, head 0.61 m from the pelvis across the ground and 0.02 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.97,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "diver",
+     "asset": "A_TAG_Pack_BC_Dive_Tap_Stand_T4_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "turnovers"
+     ],
+     "played": 4,
+     "positions_seen": {
+      "TE": 2,
+      "K": 1,
+      "LB": 1
+     },
+     "end_state": "on knees",
+     "travel_m": 3.14,
+     "travel_dir_deg": 1.0,
+     "turn_deg": 3.0,
+     "peak_speed": 3.7,
+     "falls_s": [
+      0.97
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.07,
+       "hands_together_t": 1.03,
+       "hands_gap": 0.3
+      },
+      "juke": {
+       "t": 1.07,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.8,
+       "forward_speed": 1.9,
+       "speed": 2.6,
+       "net_lateral_m": 0.03
+      },
+      "goes_down": {
+       "t": 0.97,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.03,
+      "spin": {
+       "hips_turn": -141.0,
+       "shoulders_turn": 84.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.8,
+       "net_m": 0.03
+      },
+      "air": {
+       "lower_foot_max": 0.4,
+       "frames_both_up": 7
+      },
+      "dive": {
+       "speed": 3.5,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": -0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier dives forward flat onto his front, then gets up",
+    "desc": "The carrier lunges forward from a jog and goes flat and almost horizontal at about 0.4–0.9 s. He lands on his front with the ball held out ahead of him at about 1.0 s and lies there until about 2.4 s. Then he pushes up to his knees and starts to stand.",
+    "verdict": "usable",
+    "use": "Carrier dive forward for the last yard: goal-line dive, line-to-gain dive or end-of-run dive.",
+    "notes": "This is a real forward dive, a gap-filler. The 3.5 m/s fall speed is low because he starts from a jog. The 'juke' and the turn are the push-up off the turf. The clip ends with him on his knees getting up, so blend out after the landing (about 1.1 s) for gameplay.",
+    "detector_wrong": [
+     "name vs motion: named a dive (it is a real forward dive)",
+     "juke P01 at 1.07 s",
+     "auto title 'Juke to his right'"
+    ]
+   }
+  },
+  {
+   "capture": "BC_JUKE_AGILE_RIGHT",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_JUKE_AGILE_RIGHT.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 5.1 m/s (3.1 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 6.5 m forward, juke at 0.57 s, holds an arm out straight at 0.73 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_JUKE_AGILE_RIGHT__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.52,
+     "travel_dir_deg": -21.0,
+     "turn_deg": -2.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.57,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.1,
+       "forward_speed": 4.1,
+       "speed": 5.1,
+       "net_lateral_m": -2.32
+      },
+      "arm_extended": {
+       "t": 0.73,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.32,
+      "spin": {
+       "hips_turn": -31.0,
+       "shoulders_turn": -46.0,
+       "over_s": 0.27,
+       "path_turn": 8.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.1,
+       "net_m": -2.32
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Quick juke to the right at speed",
+    "desc": "The carrier, running at moderate speed, plants his left foot and jumps sideways to his right at about 0.3–0.6 s, moving about 2.3 m. Then he runs straight on with the ball at his chest.",
+    "verdict": "usable",
+    "use": "User juke right at speed (PackJukesR).",
+    "notes": "He ends crouched, mid-stride, and there is an end snap, so blend out before the last frame.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_JUKE_OPTION_RIGHT",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_JUKE_OPTION_RIGHT.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 3.3 m/s (2.4 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 9.5 m forward, juke at 0.37 s, cut at 0.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_JUKE_OPTION_RIGHT__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.53,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -1.0,
+     "peak_speed": 8.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.37,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.4,
+       "forward_speed": 2.2,
+       "speed": 3.3,
+       "net_lateral_m": -0.97
+      },
+      "cut": {
+       "t": 0.2,
+       "path_turn": -46.0,
+       "body_turn": -14.0,
+       "side": "right",
+       "speed": 3.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.97,
+      "spin": {
+       "hips_turn": 34.0,
+       "shoulders_turn": 29.0,
+       "over_s": 0.2,
+       "path_turn": 28.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 2.4,
+       "net_m": -0.97
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.853,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Short cut to the right, then a burst upfield",
+    "desc": "The carrier makes a quick sidestep to his right at about 0.2–0.4 s, about 1 m, then accelerates hard straight forward to about 8.7 m/s.",
+    "verdict": "usable",
+    "use": "User juke right where the burst afterwards matters, e.g. making the first man miss and hitting the hole (PackJukesR).",
+    "notes": "The lateral move is small (about 1 m). It reads as a quick cut and burst more than a big juke. The ball is not drawn at the chest after the cut, so his carrying hand moves away from the chest.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Juke_Left_Flick_Run_T1_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Juke_Left_Flick_Run_T1_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Sprint forward 9.0 m",
+   "auto_desc": "P01 (carrier): moves 9.0 m forward, secures the ball at 0.43 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named left, he ends 1.6 m to his right",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Juke_Left_Flick_Run_T1_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.01,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -8.0,
+     "peak_speed": 7.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.43,
+       "hands_together_t": 0.0,
+       "hands_gap": 0.73
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.58,
+      "spin": {
+       "hips_turn": -43.0,
+       "shoulders_turn": -35.0,
+       "over_s": 0.67,
+       "path_turn": 15.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.4,
+       "net_m": -1.58
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.946,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full-speed run with a shoulder flick, drifting right",
+    "desc": "The carrier sprints straight ahead at about 7 m/s. There is no visible sideways step to the left, only a slight lean and flick early on, and he drifts about 1.6 m to his right over the clip.",
+    "verdict": "mislabelled",
+    "use": "A subtle shoulder fake at full speed (a 'flick'). It does not suit a left juke; if used, file it with right drifts or neutral fakes.",
+    "notes": "It is in PackJukesL, but he ends 1.6 m to his right and never moves left by more than a lean. A user pressing juke left would see him drift right.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BC_Juke_Right_Modified_Jog_T4_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Juke_Right_Modified_Jog_T4_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Run forward and right 7.1 m, turns 45 deg right",
+   "auto_desc": "P01 (carrier): moves 7.1 m forward and right, turns 45 deg right, secures the ball at 1.00 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['BC_Juke_Right_Modified_Run_T4_v1']",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.0,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "BC_Juke_Right_Modified_Run_T4_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Juke_Right_Modified_Jog_T4_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.11,
+     "travel_dir_deg": -36.0,
+     "turn_deg": -45.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.0,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.59
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.21,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -49.0,
+       "over_s": 1.0,
+       "path_turn": 56.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.2,
+       "net_m": -4.21
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jab step, then a rounded 45 deg cut to the right",
+    "desc": "The carrier jogs forward, gives a small jab to his left, then bends his path into a rounded cut about 45 deg to his right at about 0.4–1.0 s and runs on diagonally. The ball is at his chest.",
+    "verdict": "duplicate",
+    "use": "Soft jab-and-cut right at jogging speed. Use BC_Juke_Right_Modified_Run_T4_v1 instead.",
+    "notes": "This is frame-for-frame the same as BC_Juke_Right_Modified_Run_T4_v1, with identical measures and the same 4.6 m/s peak. 'Jog' and 'Run' do not differ. Keep the Run copy.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BC_Juke_Right_Modified_Run_T4_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Juke_Right_Modified_Run_T4_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Run forward and right 7.1 m, turns 45 deg right",
+   "auto_desc": "P01 (carrier): moves 7.1 m forward and right, turns 45 deg right, holds an arm out straight at 0.43 s, secures the ball at 0.97 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['BC_Juke_Right_Modified_Jog_T4_v1']",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "BC_Juke_Right_Modified_Jog_T4_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Juke_Right_Modified_Run_T4_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.07,
+     "travel_dir_deg": -36.0,
+     "turn_deg": -45.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.97,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.58
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.21,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -47.0,
+       "over_s": 1.0,
+       "path_turn": 57.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.2,
+       "net_m": -4.21
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jab step, then a rounded 45 deg cut to the right",
+    "desc": "The carrier runs forward, gives a small jab to his left, then bends into a rounded cut about 45 deg to his right at about 0.4–1.0 s and runs on diagonally. The ball is at his chest.",
+    "verdict": "usable",
+    "use": "Soft jab-and-cut right at moderate speed (about 4.6 m/s); more of a bend than a sharp juke (PackJukesR).",
+    "notes": "Keep this copy; BC_Juke_Right_Modified_Jog_T4_v1 is identical. He ends running diagonally, 45 deg off his entry line.",
+    "detector_wrong": [
+     "arm extended P01 at 0.43 s (part of the jab)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Spin_Left_Modified_Run_T1_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Spin_Left_Modified_Run_T1_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 302 deg clockwise, ends 7.9 m to his left",
+   "auto_desc": "P01 (carrier): moves 8.4 m to his left, turns 301 deg right, spin at 0.70 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Spin_Left_Modified_Run_T1_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.4,
+     "travel_dir_deg": 70.0,
+     "turn_deg": -301.0,
+     "peak_speed": 7.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.7,
+       "turn": -302.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 4.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": 7.9,
+      "spin": {
+       "hips_turn": -302.0,
+       "shoulders_turn": -305.0,
+       "over_s": 1.43,
+       "path_turn": 55.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 2.4,
+       "net_m": 7.9
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.936,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Spin clockwise and break away 90 deg to the left",
+    "desc": "The carrier spins clockwise, over his right shoulder, at about 0.2–0.9 s. He comes out running nearly at right angles to his left and carries on 7.9 m in that direction with the ball at his chest.",
+    "verdict": "usable",
+    "use": "User spin left when the escape lane is sideways, e.g. a spin to bounce outside (PackSpinsL).",
+    "notes": "The exit heading is about 90 deg left of the entry, which is much sharper than a normal spin that keeps the line. The game should rotate its target heading to match.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Spin_Right_Hold_Run_T1_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Spin_Right_Hold_Run_T1_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 326 deg counter-clockwise, ends 8.7 m to his right",
+   "auto_desc": "P01 (carrier): moves 12.5 m forward and right, turns 321 deg left, spin at 0.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Spin_Right_Hold_Run_T1_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.49,
+     "travel_dir_deg": -44.0,
+     "turn_deg": 321.0,
+     "peak_speed": 8.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.77,
+       "turn": 326.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 5.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -8.7,
+      "spin": {
+       "hips_turn": 326.0,
+       "shoulders_turn": 314.0,
+       "over_s": 1.57,
+       "path_turn": 42.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 4.4,
+       "net_m": -8.7
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast spin counter-clockwise, exit 45 deg to the right",
+    "desc": "From a run, the carrier spins a full turn counter-clockwise at about 0.2–1.0 s. He comes out running about 45 deg to his right and accelerates away, ending 8.7 m to the right of his line.",
+    "verdict": "usable",
+    "use": "User spin right at speed (PackSpinsR).",
+    "notes": "The exit heading is about 45 deg right of the entry. The ball is drawn at his chest only for the first 0.25 s; after that it is held away from the chest ('Hold').",
+    "detector_wrong": [
+     "quality: P01 foot slide (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Spin_Right_Modified_Jog_T4_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BC_Spin_Right_Modified_Jog_T4_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 378 deg counter-clockwise, ends 1.0 m to his left",
+   "auto_desc": "P01 (carrier): moves 10.5 m forward, turns 365 deg left, spin at 0.87 s, secures the ball at 0.47 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named right, he ends 1.0 m to his left",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Spin_Right_Modified_Jog_T4_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.54,
+     "travel_dir_deg": 5.0,
+     "turn_deg": 365.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.47,
+       "hands_together_t": 0.13,
+       "hands_gap": 0.77
+      },
+      "spin": {
+       "t": 0.87,
+       "turn": 378.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 3.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.0,
+      "spin": {
+       "hips_turn": 378.0,
+       "shoulders_turn": 360.0,
+       "over_s": 1.73,
+       "path_turn": 14.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 2.8,
+       "net_m": 1.0
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.904,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full spin counter-clockwise that keeps his line",
+    "desc": "Jogging forward, the carrier spins a full turn counter-clockwise at about 0.3–1.5 s and carries on along his original line. He ends about 1 m to the left of where he started, ball at his chest.",
+    "verdict": "mislabelled",
+    "use": "A spin that keeps the runner's line (e.g. spinning off a tackler who arrives from the side without changing direction). It does not suit a spin that exits right.",
+    "notes": "It is a real 360 deg spin, turning the same way as the pack's other 'Right' spins, but it ends 1 m to the left, not to the right. It sits in PackSpinsR; refile it as a neutral or in-line spin.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BehindRight_SG_Dive_Power_RH0_BootRt_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\BehindRight_SG_Dive_Power_RH0_BootRt_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.83,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "P01 (receiver): moves 10.4 m forward, juke at 2.50 s, secures the ball at 1.33 s, gets past P02 on his right at 1.10 s, ends standing. P02 (defender): moves 2.4 m back and right, turns 103 deg right, misses P01 at 1.20 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.5,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_BehindRight_SG_Dive_Power_RH0_BootRt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.37,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 10.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.27,
+       "hands_gap": 0.19
+      },
+      "juke": {
+       "t": 2.5,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.2,
+       "forward_speed": 4.1,
+       "speed": 4.6,
+       "net_lateral_m": 0.52
+      },
+      "beats_man": {
+       "t": 1.1,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.86,
+       "past": 6.79
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.52,
+      "spin": {
+       "hips_turn": -64.0,
+       "shoulders_turn": -94.0,
+       "over_s": 1.07,
+       "path_turn": 24.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 2.0,
+       "net_m": 0.52
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_BehindRight_SG_Dive_Power_RH0_BootRt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.44,
+     "travel_dir_deg": -140.0,
+     "turn_deg": -103.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.2,
+       "on": "P01",
+       "closest": 0.79,
+       "closest_reach": 0.29,
+       "closing_speed": 2.5
+      },
+      "backpedal": {
+       "dist": 2.44
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.57,
+      "spin": {
+       "hips_turn": -119.0,
+       "shoulders_turn": -68.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 2.1,
+       "net_m": -1.57
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.93,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun handoff to a back from behind-right; QB carries out a boot fake",
+    "desc": "The QB (P02) takes the snap in shotgun and turns to his right. The back (P01) starts behind-right of him and runs forward across to take the handoff at about 1.0–1.3 s, then runs on upfield with the ball. After the give, the QB drops away to his right as a bootleg carry-out fake.",
+    "verdict": "usable",
+    "use": "Shotgun dive/power handoff with the back starting behind-right of the QB, and a bootleg-right carry-out fake by the QB (handoffs/pafakes).",
+    "notes": "This is a handoff, not a contested catch. The detector's 'receiver/defender' roles are wrong; the named roles (P01 back, P02 QB) are right. P02 moves out of the cell after about 1.7 s.",
+    "detector_wrong": [
+     "whiff P02 (it is the handoff)",
+     "beats man P01",
+     "juke P01 at 2.5 s",
+     "auto title 'Contested catch' (it is a handoff)",
+     "roles receiver/defender (back and QB)"
+    ]
+   }
+  },
+  {
+   "capture": "MADNJUN04_0208_2_BC_running_D1_defender_gets_plowed_over_with_shoulder__Shockey_",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MADNJUN04_0208_2_BC_running_D1_defender_gets_plowed_over_with_shoulder__Shockey_.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 3.6 m",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.6 m forward, holds an arm out straight at 0.07 s, gets past P02 on his left at 0.27 s, ends standing. P02 (defender): moves 0.9 m to his left, turns 101 deg right, down at 0.63 s, ends on back.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MADNJUN04_0208_2_BC_running_D1_defender_gets_plowed_over_with_shoulder__Shockey___P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.62,
+     "travel_dir_deg": -2.0,
+     "turn_deg": -11.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "beats_man": {
+       "t": 0.27,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.53,
+       "past": 2.64
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.13,
+      "spin": {
+       "hips_turn": -31.0,
+       "shoulders_turn": -10.0,
+       "over_s": 0.8,
+       "path_turn": 15.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.4,
+       "net_m": -0.13
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_MADNJUN04_0208_2_BC_running_D1_defender_gets_plowed_over_with_shoulder__Shockey___P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 0.88,
+     "travel_dir_deg": 109.0,
+     "turn_deg": -101.0,
+     "peak_speed": 1.8,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.84,
+      "spin": {
+       "hips_turn": -116.0,
+       "shoulders_turn": -46.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.0,
+       "net_m": 0.84
+      },
+      "air": {
+       "lower_foot_max": 0.71,
+       "frames_both_up": 5
+      },
+      "dive": {
+       "speed": 1.2,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.01,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.06,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier lowers his shoulder and runs over the defender",
+    "desc": "The carrier (P01) drops his shoulder into the defender (P02) at contact (0.0–0.3 s) and drives straight through. P02 is knocked backwards onto his back by 0.6 s and stays down, while P01 runs on with the ball.",
+    "verdict": "usable",
+    "use": "Truck/run-over by the carrier: a broken tackle where the defender is flattened (truck stick, or a tackle_set loss for the defender).",
+    "notes": "This is a gap-filler: a carrier truck that pancakes the defender. P01's motion ends at about 1.2 s (drawn faded after); this is likely the flagged bone pop. Hand him to locomotion by then. P02 lies still on his back to the end.",
+    "detector_wrong": [
+     "quality: P01 bone pop (the track simply stops at about 1.2 s)",
+     "auto title '2 men: run forward 3.6 m' (it is a truck)"
+    ]
+   }
+  },
+  {
+   "capture": "R5HOPPC1_hurdle_dive_and_roll_1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\R5HOPPC1_hurdle_dive_and_roll_1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.67,
+   "n_men": 1,
+   "auto_title": "Dive by the player",
+   "auto_desc": "P01 (player): moves 7.0 m forward and right, turns 134 deg right, juke at 0.57 s, holds an arm out straight at 1.67 s, dive at 0.73 s, down at 0.83 s, up at 1.57 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a hurdle, his lower foot gets at most 0.89 m off the turf",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_R5HOPPC1_hurdle_dive_and_roll_1",
+     "loaded": true,
+     "load_via": [
+      "timed:PackHurdles"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.0,
+     "travel_dir_deg": -31.0,
+     "turn_deg": -134.0,
+     "peak_speed": 6.6,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [
+      1.57
+     ],
+     "tags": {
+      "juke": {
+       "t": 0.57,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 2.8,
+       "forward_speed": 6.0,
+       "speed": 6.6,
+       "net_lateral_m": -3.59
+      },
+      "dive": {
+       "t": 0.73,
+       "speed": 5.3,
+       "head_ahead": 0.49,
+       "fall_s": 0.1,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 1.67,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 0.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.59,
+      "spin": {
+       "hips_turn": -151.0,
+       "shoulders_turn": -144.0,
+       "over_s": 1.57,
+       "path_turn": 76.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 1.7,
+       "net_m": -3.59
+      },
+      "air": {
+       "lower_foot_max": 0.89,
+       "frames_both_up": 8
+      },
+      "dive": {
+       "speed": 5.3,
+       "head_ahead": 0.49,
+       "head_over_pelvis": -0.06,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": 0.21,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leap forward, shoulder roll, pop up",
+    "desc": "The runner leaps forward and up at about 0.4–0.6 s, with his pelvis rising to about 1.15 m. He dives head-first and lands in a forward shoulder roll at about 0.8 s, then comes up on his feet at about 1.6 s. Afterwards he turns round to his right and walks.",
+    "verdict": "usable",
+    "use": "Hurdle or dive over a low tackler that ends in a roll and recovery; a stumbling leap that stays up. It suits a hurdle user move whose landing is a roll.",
+    "notes": "A 0.89 m foot clearance with the pelvis at 1.15 m is a real leap over a low or diving tackler. The ball is never drawn at his chest, so he may not be carrying one; the game should check. Trim after about 1.7 s, because the turn and walk after that are not play.",
+    "detector_wrong": [
+     "name vs motion: named a hurdle, his lower foot gets at most 0.89 m off the turf (that is a real leap)",
+     "juke P01 at 0.57 s (the take-off)",
+     "arm extended P01 at 1.67 s"
+    ]
+   }
+  },
+  {
+   "capture": "SPIN_LEFT_ELITE",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\SPIN_LEFT_ELITE.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 320 deg clockwise, ends 4.0 m to his left",
+   "auto_desc": "P01 (carrier): moves 4.4 m to his left, turns 318 deg right, spin at 0.60 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_SPIN_LEFT_ELITE__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.42,
+     "travel_dir_deg": 65.0,
+     "turn_deg": -318.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.6,
+       "turn": -320.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.99,
+      "spin": {
+       "hips_turn": -320.0,
+       "shoulders_turn": -312.0,
+       "over_s": 1.1,
+       "path_turn": 35.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 4.0,
+       "net_m": 3.99
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Quick tight spin clockwise, exit up-left",
+    "desc": "The carrier spins a fast full turn clockwise in about 0.5 s (0.15–0.65 s). He comes out running about 50–60 deg to his left, ending 4 m to his left, with the ball at his chest throughout.",
+    "verdict": "usable",
+    "use": "User spin left by an elite-agility back (PackSpinsL).",
+    "notes": "This is the quickest spin in the set. He ends crouched, mid-stride.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "Spin_Left_Agile_Hold_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\Spin_Left_Agile_Hold_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Run forward 4.2 m, turns 346 deg right",
+   "auto_desc": "P01 (carrier): moves 4.2 m forward, turns 346 deg right, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 347 deg in 1.3 s (shoulders 360, path turns 169)",
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Spin_Left_Agile_Hold_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.21,
+     "travel_dir_deg": 27.0,
+     "turn_deg": -346.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.89,
+      "spin": {
+       "hips_turn": -347.0,
+       "shoulders_turn": -360.0,
+       "over_s": 1.3,
+       "path_turn": 169.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 2.6,
+       "net_m": 1.89
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.934,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full spin clockwise, drifting to the left",
+    "desc": "Running at moderate speed, the carrier spins a full turn clockwise in about 0.7 s (0.2–0.9 s). He comes out still running forward, having drifted about 2 m to his left, with the ball at his chest.",
+    "verdict": "usable",
+    "use": "User spin left at moderate speed (PackSpinsL).",
+    "notes": "This is a genuine 360 deg spin. The detector's 'the most his hips turn is 347 deg in 1.3 s' misses it, but the sheet shows the full turn inside about 0.7 s.",
+    "detector_wrong": [
+     "name vs motion: named a spin, the most his hips turn is 347 deg in 1.3 s (it is a real spin)",
+     "auto title 'Run forward 4.2 m, turns 346 deg right' (it is a spin)"
+    ]
+   }
+  }
+ ]
+}

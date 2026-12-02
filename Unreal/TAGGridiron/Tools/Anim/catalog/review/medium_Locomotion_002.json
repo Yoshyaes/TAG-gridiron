@@ -1,0 +1,387 @@
+{
+ "batch": "medium_Locomotion_002",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Locomotion_002.json",
+ "items": [
+  {
+   "capture": "Step_Loco_Swivel_D2_to_Fwd_Sprint_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Swivel_D2_to_Fwd_Sprint_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Sprint forward 15.4 m",
+   "auto_desc": "P01 (player): moves 15.4 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Swivel_D2_to_Fwd_Sprint_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Pivots"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "WR": 2
+     },
+     "end_state": "standing",
+     "travel_m": 15.39,
+     "travel_dir_deg": 9.0,
+     "turn_deg": -2.0,
+     "peak_speed": 8.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.42,
+      "spin": {
+       "hips_turn": 25.0,
+       "shoulders_turn": 57.0,
+       "over_s": 1.2,
+       "path_turn": 1.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.7,
+       "net_m": 2.42
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint with a slight swivel back to straight ahead",
+    "desc": "P01 sprints 15.4 m in 2.0 s (avg ~7.8 m/s, peak 8.6) on a near-straight line ~9 deg to his left; his facing eases ~10 deg to line up with the path early on, then he just sprints.",
+    "verdict": "usable",
+    "use": "Sprint where the runner squares his hips back to the run line (finishing an angled release into a straight sprint).",
+    "notes": "The swivel is small (~10 deg) and hard to see; most of the clip is a plain straight sprint, so 0.5 s onward loops as a sprint. Bone pop not visible.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "Step_Loco_Swivel_D2_to_Side_Sprint_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Swivel_D2_to_Side_Sprint_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.7,
+   "n_men": 1,
+   "auto_title": "Sprint forward 4.6 m",
+   "auto_desc": "P01 (player): moves 4.6 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Swivel_D2_to_Side_Sprint_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Pivots"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.57,
+     "travel_dir_deg": 9.0,
+     "turn_deg": -14.0,
+     "peak_speed": 8.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.75,
+      "spin": {
+       "hips_turn": -18.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.53,
+       "path_turn": 179.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.0,
+       "net_m": 0.75
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint with a slight swivel of the hips to the right",
+    "desc": "P01 sprints 4.6 m in 0.7 s (avg ~6.6 m/s, peak 8.6) on a line ~9 deg left; over the last ~0.2 s his facing turns ~14 deg to the right while he keeps running the same line.",
+    "verdict": "usable",
+    "use": "Start of a hip swivel during a sprint (e.g. receiver or defender opening his hips to the right).",
+    "notes": "Only ~14 deg of swivel by the end, so it does not reach a side-on position on the sheet; treat as a short transition clip, not a loop.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Step_Loco_Swivel_Fwd_to_D2_Sprint_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Swivel_Fwd_to_D2_Sprint_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Sprint forward 11.7 m",
+   "auto_desc": "P01 (player): moves 11.7 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Swivel_Fwd_to_D2_Sprint_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Pivots"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.65,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -24.0,
+     "peak_speed": 9.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.22,
+      "spin": {
+       "hips_turn": -29.0,
+       "shoulders_turn": -59.0,
+       "over_s": 1.27,
+       "path_turn": 3.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.8,
+       "net_m": -1.22
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint, hips swivel ~20 deg right then hold",
+    "desc": "P01 sprints 11.7 m in 1.5 s (avg ~7.8 m/s, peak 9.2); in the first ~0.3 s his facing turns ~20-25 deg to the right and he keeps that angle while the path bends only ~6 deg right.",
+    "verdict": "usable",
+    "use": "Sprint where the runner opens his hips to the right of his run line (pursuit angle, receiver stemming).",
+    "notes": "After ~0.4 s it is a steady angled sprint and loops (even strides, flat pelvis).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Step_Loco_Swivel_Fwd_to_Side_Sprint_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Swivel_Fwd_to_Side_Sprint_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "Sprint forward 3.5 m",
+   "auto_desc": "P01 (player): moves 3.5 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Swivel_Fwd_to_Side_Sprint_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Pivots"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.5,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -24.0,
+     "peak_speed": 8.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.38,
+      "spin": {
+       "hips_turn": -26.0,
+       "shoulders_turn": -64.0,
+       "over_s": 0.37,
+       "path_turn": 5.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 0.8,
+       "net_m": -0.38
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.928,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Short sprint with hips swiveling ~25 deg right",
+    "desc": "P01 sprints 3.5 m in 0.57 s (avg ~6.1 m/s, peak 8.6); from ~0.2 s his facing turns ~25 deg right while the path goes only slightly right.",
+    "verdict": "usable",
+    "use": "Brief hip swivel to the right during a sprint (transition).",
+    "notes": "Swivel reaches ~25 deg, about the same as Fwd_to_D2, not a side-on position, so 'Side' overstates it on the sheet. Short transition, not a loop.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Step_Loco_Swivel_Side_to_Fwd_Sprint_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Swivel_Side_to_Fwd_Sprint_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "Sprint forward 13.4 m",
+   "auto_desc": "P01 (player): moves 13.4 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Swivel_Side_to_Fwd_Sprint_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Pivots"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 13.4,
+     "travel_dir_deg": 23.0,
+     "turn_deg": 11.0,
+     "peak_speed": 8.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.19,
+      "spin": {
+       "hips_turn": 32.0,
+       "shoulders_turn": 76.0,
+       "over_s": 1.2,
+       "path_turn": 2.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.7,
+       "net_m": 5.19
+      },
+      "air": {
+       "lower_foot_max": 0.27,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint, hips swivel from turned-right back onto the run line",
+    "desc": "P01 starts sprinting with his facing ~20 deg right of his path, swivels left to line up with the path by ~0.4 s, then sprints straight on a line ~23 deg left of his start facing (13.4 m in 1.7 s, avg ~7.9 m/s).",
+    "verdict": "usable",
+    "use": "Runner squaring back up from an opened-hip sprint (mirror of Fwd_to_D2).",
+    "notes": "Swivel ~20-25 deg, not from a full side-on position. From ~0.5 s it is a straight sprint and loops. Bone pop not visible.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  }
+ ]
+}

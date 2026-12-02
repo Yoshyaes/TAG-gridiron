@@ -1,0 +1,907 @@
+{
+ "batch": "high_Misc_001",
+ "priority": "high",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\high_Misc_001.json",
+ "items": [
+  {
+   "capture": "BehindRight_SG_HB_Counter_RH8_TR_BootLT_v1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\BehindRight_SG_HB_Counter_RH8_TR_BootLT_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.43,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "First contact at 1.17 s. P01 (receiver): moves 5.8 m forward, turns 47 deg right, secures the ball at 1.33 s, gets past P02 on his right at 1.17 s, ends standing. P02 (defender): moves 5.9 m back and left, turns 311 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.17,
+   "key_moments": [
+    {
+     "t": 1.17,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_BehindRight_SG_HB_Counter_RH8_TR_BootLT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.85,
+     "travel_dir_deg": -21.0,
+     "turn_deg": -47.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.23,
+       "hands_gap": 0.27
+      },
+      "beats_man": {
+       "t": 1.17,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.88,
+       "past": 7.06
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.12,
+      "spin": {
+       "hips_turn": -126.0,
+       "shoulders_turn": -122.0,
+       "over_s": 1.37,
+       "path_turn": 97.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.7,
+       "net_m": -2.12
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_BehindRight_SG_HB_Counter_RH8_TR_BootLT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.9,
+     "travel_dir_deg": 124.0,
+     "turn_deg": -311.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.87,
+      "spin": {
+       "hips_turn": -256.0,
+       "shoulders_turn": -303.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.5,
+       "net_m": 4.87
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shotgun HB counter handoff, QB boots left",
+    "desc": "From the shotgun, the back (P01) starts behind and to the QB's right, steps toward him, takes the handoff at about 1.2-1.3 s and cuts out to the right. The QB (P02) then carries out a bootleg fake to the left.",
+    "verdict": "usable",
+    "use": "shotgun HB counter to the right with the QB's boot-left fake",
+    "notes": "This is a handoff, not a catch or a tackle. The handoff happens at about 1.17-1.33 s. P01's track ends about 2.9 s.",
+    "detector_wrong": [
+     "role: P01 receiver (actually the back taking a handoff)",
+     "role: P02 defender (actually the QB)",
+     "contested catch",
+     "beats man / first contact 1.17 s (it is the handoff mesh)"
+    ]
+   }
+  },
+  {
+   "capture": "EvenRight_SG_HB_Counter_RH8_TR_BootLT_v1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\EvenRight_SG_HB_Counter_RH8_TR_BootLT_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.23,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (1.0 m)",
+   "auto_desc": "P01 (receiver): moves 5.9 m forward, turns 66 deg right, secures the ball at 1.43 s, gets past P02 on his right at 1.10 s, ends standing. P02 (player): moves 4.3 m back and left, turns 280 deg right, misses P01 at 1.30 s, secures the ball at 0.67 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Counter_RH8_TR_BootLT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.86,
+     "travel_dir_deg": -7.0,
+     "turn_deg": -66.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.43,
+       "hands_together_t": 1.43,
+       "hands_gap": 0.25
+      },
+      "beats_man": {
+       "t": 1.1,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.42,
+       "past": 7.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.68,
+      "spin": {
+       "hips_turn": -133.0,
+       "shoulders_turn": -119.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 1.2,
+       "net_m": -0.68
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Counter_RH8_TR_BootLT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.31,
+     "travel_dir_deg": 131.0,
+     "turn_deg": -280.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.67,
+       "hands_together_t": 0.67,
+       "hands_gap": 0.19
+      },
+      "whiff": {
+       "t": 1.3,
+       "on": "P01",
+       "closest": 1.04,
+       "closest_reach": 0.36,
+       "closing_speed": 3.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.25,
+      "spin": {
+       "hips_turn": -238.0,
+       "shoulders_turn": -317.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.6,
+       "net_m": 3.25
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun HB counter handoff from even alignment, QB boots left",
+    "desc": "The back (P01) starts level with the QB on his right, takes a counter step, gets the handoff at about 1.1-1.3 s and runs out to the right. The QB (P02) then boots left.",
+    "verdict": "usable",
+    "use": "shotgun HB counter to the right, back aligned level with the QB",
+    "notes": "The handoff happens at about 1.1-1.3 s. The QB holds the ball from about 0.67 s, so 'ball secured P02' is the QB with the snap, not a catch.",
+    "detector_wrong": [
+     "role: P01 receiver (back)",
+     "role: P02 player (QB)",
+     "whiff 1.30 s (it is the handoff)",
+     "missed tackle"
+    ]
+   }
+  },
+  {
+   "capture": "Madnnov04_0735_2_DB_WR_Jam",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\Madnnov04_0735_2_DB_WR_Jam.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 18,
+   "len_s": 1.57,
+   "n_men": 2,
+   "auto_title": "2 men: sprint forward 6.6 m",
+   "auto_desc": "P01 (player): moves 6.6 m forward, gets past P02 on his right at 0.83 s, ends standing. P02 (player): moves 4.1 m back and left, turns 152 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.83,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Madnnov04_0735_2_DB_WR_Jam__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 17,
+     "positions_seen": {
+      "WR": 14,
+      "TE": 1,
+      "LB": 1,
+      "RB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.61,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 27.0,
+     "peak_speed": 6.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.83,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.31,
+       "past": 0.99
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.27,
+      "spin": {
+       "hips_turn": 32.0,
+       "shoulders_turn": -11.0,
+       "over_s": 1.2,
+       "path_turn": 59.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 2.6,
+       "net_m": -1.27
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Madnnov04_0735_2_DB_WR_Jam__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "S": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.07,
+     "travel_dir_deg": 140.0,
+     "turn_deg": 152.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.07
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.63,
+      "spin": {
+       "hips_turn": 154.0,
+       "shoulders_turn": 150.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.1,
+       "net_m": 2.63
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Receiver beats a press jam off the line",
+    "desc": "P01 (the receiver) comes out of his stance into P02 (the press DB), who faces him with his hands out. They tangle from about 0.3 to 0.8 s, then P01 releases forward and P02 turns to trail him.",
+    "verdict": "usable",
+    "use": "press coverage at the snap: the WR's release against the DB's jam, with the receiver winning",
+    "notes": "P01 is the WR and P02 the DB (P02 faces P01 at the start). P02's track ends about 1.5 s. The bone pop on P02 isn't visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Power_RH2_TL_BootRT_v1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\Normal_UC_HB_Power_RH2_TL_BootRT_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.8 m)",
+   "auto_desc": "P01 (receiver): moves 5.7 m forward, secures the ball at 1.53 s, ends standing. P02 (player): moves 9.9 m back and right, turns 311 deg left, misses P01 at 1.40 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.4,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH2_TL_BootRT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.66,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 4.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.53,
+       "hands_together_t": 1.47,
+       "hands_gap": 0.15
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.1,
+      "spin": {
+       "hips_turn": -29.0,
+       "shoulders_turn": -6.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.5,
+       "net_m": -1.1
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH2_TL_BootRT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.89,
+     "travel_dir_deg": -139.0,
+     "turn_deg": 311.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.4,
+       "on": "P01",
+       "closest": 0.83,
+       "closest_reach": 0.31,
+       "closing_speed": 7.9
+      },
+      "backpedal": {
+       "dist": 9.89
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.54,
+      "spin": {
+       "hips_turn": 262.0,
+       "shoulders_turn": 249.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 3.4,
+       "net_m": -6.54
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.943,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-centre HB power handoff, QB boots right",
+    "desc": "The QB (P02) drops back from centre to the waiting back (P01), hands off at about 1.4 s, then keeps going back and curls out to the right. The back runs forward, slightly to the right.",
+    "verdict": "usable",
+    "use": "under-centre HB power to the right side with the QB's boot fake to the same side",
+    "notes": "This is a handoff; it happens at about 1.40-1.53 s. P01's track ends about 2.0 s.",
+    "detector_wrong": [
+     "whiff 1.40 s (it is the handoff)",
+     "missed tackle",
+     "role: P01 receiver (back)",
+     "role: P02 player (QB)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Power_RH3_TR_BootRT_v1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\Normal_UC_HB_Power_RH3_TR_BootRT_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.17,
+   "n_men": 2,
+   "auto_title": "Juke to his left at 5.0 m/s (2.7 m/s sideways)",
+   "auto_desc": "First contact at 1.33 s. P01 (defender): moves 4.7 m forward, ends standing. P02 (carrier): moves 9.7 m back and left, turns 281 deg right, juke at 1.60 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.33,
+   "key_moments": [
+    {
+     "t": 1.33,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH3_TR_BootRT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.73,
+     "travel_dir_deg": 9.0,
+     "turn_deg": 7.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.71,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.27,
+       "path_turn": 7.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.5,
+       "net_m": 0.71
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH3_TR_BootRT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.71,
+     "travel_dir_deg": 138.0,
+     "turn_deg": -281.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.6,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.7,
+       "forward_speed": 4.2,
+       "speed": 5.0,
+       "net_lateral_m": 6.52
+      },
+      "backpedal": {
+       "dist": 9.71
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.52,
+      "spin": {
+       "hips_turn": -262.0,
+       "shoulders_turn": -237.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.7,
+       "net_m": 6.52
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.946,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Under-centre HB power handoff, QB actually boots left",
+    "desc": "The QB (P02) drops back from centre, hands off to the back (P01) at about 1.3-1.5 s, then keeps dropping and curls off to the offense's LEFT. The back runs forward, slightly left.",
+    "verdict": "mislabelled",
+    "use": "under-centre HB power to the left with the QB's boot-left fake (or mirror the clip for a boot right)",
+    "notes": "The name says BootRT, but the QB's boot goes to the offense's left (up on the sheet). Read the same way, the sibling RH2_TL_BootRT and the RH8 counters go to the sides their names give. The handoff itself is fine. P01's track ends about 2.0 s.",
+    "detector_wrong": [
+     "role: P01 defender (actually the back)",
+     "role: P02 carrier (actually the QB; he hands off)",
+     "first contact 1.33 s (it is the handoff mesh)",
+     "juke 1.60 s (the QB turning away after the handoff)"
+    ]
+   }
+  },
+  {
+   "capture": "R5S1JUS2_jump_tip_ball_D1_SCHUNG",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\R5S1JUS2_jump_tip_ball_D1_SCHUNG.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 11,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): moves 0.7 m to his right, holds an arm out straight at 0.33 s, leap at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_R5S1JUS2_jump_tip_ball_D1_SCHUNG",
+     "loaded": true,
+     "load_via": [
+      "timed:PackDLBat"
+     ],
+     "played": 11,
+     "positions_seen": {
+      "DT": 6,
+      "DE": 5
+     },
+     "end_state": "standing",
+     "travel_m": 0.67,
+     "travel_dir_deg": -64.0,
+     "turn_deg": 6.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.2,
+       "low_foot_max": 0.36,
+       "speed": 0.6
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.6,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": -22.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.7,
+       "net_m": -0.6
+      },
+      "air": {
+       "lower_foot_max": 0.36,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing jump to tip the ball, both arms up",
+    "desc": "From a crouch he jumps straight up (pelvis above 1.2 m from about 0.2 to 0.6 s) with his arms stretched above his head, lands crouched about 0.75 s and stands up almost in place.",
+    "verdict": "usable",
+    "use": "lineman or defender batting a pass at the line; a tip on a jump ball",
+    "notes": "The tip is at the top of the jump, about 0.3-0.45 s. A possible gap-filler for batted passes at the line. The bone pop isn't visible on the sheet.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

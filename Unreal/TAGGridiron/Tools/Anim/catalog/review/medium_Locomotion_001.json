@@ -1,0 +1,4081 @@
+{
+ "batch": "medium_Locomotion_001",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Locomotion_001.json",
+ "items": [
+  {
+   "capture": "2014_Idle_Hands_Idle",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2014_Idle_Hands_Idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Idle_Hands_Idle__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S1"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": 2.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.01,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": 12.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.2,
+       "net_m": -0.01
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle, hands fidgeting at the sides",
+    "desc": "P01 stands upright in place for 2.1 s, feet still, while his hands and forearms fidget at his sides; no turn and no travel.",
+    "verdict": "usable",
+    "use": "Standing idle between plays, sideline/huddle-area standing, background player idle.",
+    "notes": "Loops reasonably: start and end poses and pelvis height match (flat 1.0 m), no drift; the hand fidget may pop slightly at the seam, which the sheet can't settle.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Accel_Boost_FastJog_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Accel_Boost_FastJog_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Sprint forward 8.4 m",
+   "auto_desc": "P01 (player): moves 8.4 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Accel_Boost_FastJog_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Run_Starts_S2",
+      "mm:PSD_TAG_Stand_Run_Starts_S2_Agile",
+      "mm:PSD_TAG_Stand_Run_Starts_S2_Big",
+      "mm:PSD_TAG_Stand_Run_Starts_S2_Med"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.43,
+     "travel_dir_deg": 0.0,
+     "turn_deg": -3.0,
+     "peak_speed": 9.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.05,
+      "spin": {
+       "hips_turn": 22.0,
+       "shoulders_turn": -1.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.7,
+       "net_m": 0.05
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint stride at full speed, straight ahead",
+    "desc": "P01 is already running at speed from frame 0 and sprints straight forward 8.4 m in 1.0 s (peak 9.4 m/s), body leaned forward, ending still mid-stride.",
+    "verdict": "mislabelled",
+    "use": "Burst/boost sprint cycle for a carrier or pursuer at top speed; turbo boost layer.",
+    "notes": "Not a fast jog and no visible acceleration from a jog: speed is near-sprint throughout (avg ~8.2 m/s, peak 9.4). Start and end are both mid-stride at similar speed, so it may loop as a sprint cycle, but the 1.0 s window is short and the seam can't be confirmed from the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Accel_Jog_v2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Accel_Jog_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.93,
+   "n_men": 1,
+   "auto_title": "Sprint forward 5.7 m",
+   "auto_desc": "P01 (player): moves 5.7 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Accel_Jog_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Run_Starts_S1",
+      "mm:PSD_TAG_Stand_Run_Starts_S1_Agile",
+      "mm:PSD_TAG_Stand_Run_Starts_S1_Big",
+      "mm:PSD_TAG_Stand_Run_Starts_S1_Med"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.68,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 12.0,
+     "peak_speed": 7.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.67,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": -14.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.8,
+       "net_m": 0.67
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast run forward, slight drift left",
+    "desc": "P01 is already moving at the start and runs forward 5.7 m in 0.93 s (peak 7.4 m/s), drifting slightly to his left, ending mid-stride.",
+    "verdict": "mislabelled",
+    "use": "Run/acceleration stride at 6-7 m/s for a route runner or pursuer.",
+    "notes": "Speed (avg ~6.1, peak 7.4 m/s) is a fast run, not a jog, and it starts already moving. Path drifts ~7 deg left. Bone pop / end snap flags are not visible on the sheet; check in the editor before using as a loop.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "BehindLeft_SG_OutsideZone_BootLt_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\BehindLeft_SG_OutsideZone_BootLt_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "First contact at 1.13 s. P01 (receiver): moves 6.0 m forward and right, turns 54 deg right, secures the ball at 1.33 s, gets past P02 on his left at 1.00 s, ends standing. P02 (defender): moves 2.7 m back and left, turns 113 deg left, secures the ball at 0.63 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.13,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_BehindLeft_SG_OutsideZone_BootLt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.03,
+     "travel_dir_deg": -53.0,
+     "turn_deg": -54.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.2,
+       "hands_gap": 0.27
+      },
+      "beats_man": {
+       "t": 1.0,
+       "man": "P02",
+       "side": "left",
+       "lateral": 1.37,
+       "past": 4.41
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.82,
+      "spin": {
+       "hips_turn": -61.0,
+       "shoulders_turn": -60.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.6,
+       "net_m": -4.82
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.928,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_BehindLeft_SG_OutsideZone_BootLt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.7,
+     "travel_dir_deg": 132.0,
+     "turn_deg": 113.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.53,
+       "hands_gap": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.01,
+      "spin": {
+       "hips_turn": 117.0,
+       "shoulders_turn": 92.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.2,
+       "net_m": 2.01
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun outside zone handoff right, QB boots left",
+    "desc": "From shotgun, the QB (P02) catches the snap at ~0.6 s and hands to the back (P01, aligned behind and to his left) as the back crosses in front of him at ~1.1-1.3 s; P01 runs off to his right ~6 m with the ball, and P02 carries out a bootleg fake back and to his left.",
+    "verdict": "usable",
+    "use": "Shotgun outside zone run right with the back offset left and QB boot fake carry-out; mesh-point handoff reference.",
+    "notes": "P02's track ends around 2.0 s; P01 runs to the end (2.5 s). Both start in a crouched shotgun/back stance.",
+    "detector_wrong": [
+     "contested catch (it is a handoff, not a pass catch)",
+     "P02 role defender (he is the QB)",
+     "beats_man P01 (he runs past the QB to take the handoff)"
+    ]
+   }
+  },
+  {
+   "capture": "BehindRight_SG_OutsideZone_BootRt_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\BehindRight_SG_OutsideZone_BootRt_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 2,
+   "auto_title": "2 men: run forward and left 4.2 m, turns 67 deg left",
+   "auto_desc": "First contact at 1.27 s. P01 (receiver): moves 4.2 m forward and left, turns 67 deg left, secures the ball at 1.43 s, gets past P02 on his right at 1.10 s, ends standing. P02 (carrier): moves 2.5 m back and right, turns 109 deg right, holds an arm out straight at 1.00 s, secures the ball at 0.63 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.27,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_BehindRight_SG_OutsideZone_BootRt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.23,
+     "travel_dir_deg": 54.0,
+     "turn_deg": 67.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.43,
+       "hands_together_t": 1.43,
+       "hands_gap": 0.25
+      },
+      "beats_man": {
+       "t": 1.1,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.16,
+       "past": 2.64
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.42,
+      "spin": {
+       "hips_turn": 68.0,
+       "shoulders_turn": 63.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.7,
+       "net_m": 3.42
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_BehindRight_SG_OutsideZone_BootRt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.51,
+     "travel_dir_deg": -135.0,
+     "turn_deg": -109.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.57,
+       "hands_gap": 0.18
+      },
+      "arm_extended": {
+       "t": 1.0,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.78,
+      "spin": {
+       "hips_turn": -135.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.4,
+       "net_m": -1.78
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.956,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun outside zone handoff left, QB boots right",
+    "desc": "From shotgun, the QB (P02) takes the snap at ~0.6 s and hands to the back (P01, aligned behind and to his right) at ~1.3-1.4 s as he crosses; P01 runs forward and to his left ~4 m with the ball, and P02 carries out a bootleg fake back and to his right.",
+    "verdict": "usable",
+    "use": "Shotgun outside zone run left with the back offset right and QB boot fake carry-out; mirror of BehindLeft.",
+    "notes": "P02's 'arm extended' at 1.0 s is the handoff reach. P01 fades out at ~2.3 s.",
+    "detector_wrong": [
+     "beats_man P01 (he runs past the QB to take the handoff)"
+    ]
+   }
+  },
+  {
+   "capture": "EvenLeft_SG_OutsideZone_BootLt_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\EvenLeft_SG_OutsideZone_BootLt_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 2,
+   "auto_title": "2 men: run to his right 5.0 m, turns 69 deg right",
+   "auto_desc": "First contact at 1.40 s. P01 (receiver): moves 5.0 m to his right, turns 69 deg right, secures the ball at 1.60 s, ends standing. P02 (carrier): moves 3.8 m to his left, turns 83 deg left, holds an arm out straight at 1.00 s, secures the ball at 0.67 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.4,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_EvenLeft_SG_OutsideZone_BootLt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.96,
+     "travel_dir_deg": -71.0,
+     "turn_deg": -69.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.6,
+       "hands_together_t": 1.6,
+       "hands_gap": 0.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.68,
+      "spin": {
+       "hips_turn": -91.0,
+       "shoulders_turn": -78.0,
+       "over_s": 1.1,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.7,
+       "net_m": -4.68
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_EvenLeft_SG_OutsideZone_BootLt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.78,
+     "travel_dir_deg": 106.0,
+     "turn_deg": 83.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.67,
+       "hands_together_t": 0.53,
+       "hands_gap": 0.19
+      },
+      "arm_extended": {
+       "t": 1.0,
+       "arm": "L",
+       "hold_s": 0.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.64,
+      "spin": {
+       "hips_turn": 108.0,
+       "shoulders_turn": 67.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.2,
+       "net_m": 3.64
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun outside zone, back even on left takes handoff to the right, QB boots left",
+    "desc": "The back (P01) starts beside the QB on his left at the same depth; the QB (P02) catches the snap at ~0.7 s and hands off at ~1.4-1.6 s as P01 crosses in front, then P01 runs to his right ~5 m with the ball while P02 boots back to his left.",
+    "verdict": "usable",
+    "use": "Shotgun pistol/even alignment outside zone right with QB boot fake.",
+    "notes": "P01's track ends ~2.3 s (later frames are faded holds); P02 runs to ~2.3 s. Toe pop flag not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "EvenRight_SG_OutsideZone_BootRt_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\EvenRight_SG_OutsideZone_BootRt_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.2,
+   "n_men": 2,
+   "auto_title": "Juke to his right at 4.6 m/s (1.8 m/s sideways)",
+   "auto_desc": "First contact at 1.50 s. P01 (receiver): moves 6.6 m to his left, turns 48 deg left, secures the ball at 1.67 s, ends standing. P02 (receiver): moves 5.3 m to his right, turns 90 deg right, juke at 3.00 s, secures the ball at 0.70 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.5,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.0,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_EvenRight_SG_OutsideZone_BootRt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.6,
+     "travel_dir_deg": 65.0,
+     "turn_deg": 48.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.67,
+       "hands_together_t": 1.67,
+       "hands_gap": 0.27
+      },
+      "lateral": {
+       "dist": 6.6,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.0,
+      "spin": {
+       "hips_turn": 84.0,
+       "shoulders_turn": 90.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.0,
+       "net_m": 6.0
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_EvenRight_SG_OutsideZone_BootRt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.31,
+     "travel_dir_deg": -107.0,
+     "turn_deg": -90.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.7,
+       "hands_together_t": 0.6,
+       "hands_gap": 0.21
+      },
+      "juke": {
+       "t": 3.0,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.8,
+       "forward_speed": 4.3,
+       "speed": 4.6,
+       "net_lateral_m": -5.08
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.08,
+      "spin": {
+       "hips_turn": -103.0,
+       "shoulders_turn": -59.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 1.8,
+       "net_m": -5.08
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun outside zone, back even on right takes handoff to the left, QB boots right",
+    "desc": "The back (P01) starts beside the QB on his right; the QB (P02) catches the snap at ~0.7 s and hands off at ~1.5-1.7 s, then P01 runs to his left and bends upfield ~6.6 m with the ball while P02 boots back to his right.",
+    "verdict": "usable",
+    "use": "Shotgun even alignment outside zone left with QB boot fake; mirror of EvenLeft.",
+    "notes": "P02's track ends ~2.1 s and P01 holds still from ~2.8 s, so the usable window is 0-2.5 s.",
+    "detector_wrong": [
+     "juke P02 at 3.00 s (P02's capture has already ended; it is the held end)",
+     "P02 role receiver (he is the QB/handoff giver)"
+    ]
+   }
+  },
+  {
+   "capture": "MADNAUG04_0001_1_2_idle",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MADNAUG04_0001_1_2_idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNAUG04_0001_1_2_idle__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S2"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": 18.0,
+       "over_s": 1.03,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.2,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle, arms relaxed",
+    "desc": "P01 stands upright in place for 7 s with arms hanging and small sways; no travel and essentially no turn.",
+    "verdict": "usable",
+    "use": "Long standing idle for players or staff between plays, sideline, after the whistle.",
+    "notes": "Loops cleanly: pose, facing and pelvis height (flat ~1.0 m) match start to end.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNAUG04_0003_1_1_Idle",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MADNAUG04_0003_1_1_Idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.33,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNAUG04_0003_1_1_Idle__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S3"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -4.0,
+       "shoulders_turn": -6.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.3,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.02,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle, slight forward lean",
+    "desc": "P01 stands in place for 3.3 s, upright with a slight forward lean of the upper body and arms hanging; small weight shifts only.",
+    "verdict": "usable",
+    "use": "Standing idle for players between plays or on the sideline.",
+    "notes": "Loops cleanly: start and end pose and pelvis height match, no drift.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNAUG04_0006_1_1_Idle",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MADNAUG04_0006_1_1_Idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.1,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 1.67 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNAUG04_0006_1_1_Idle__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S1"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -2.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.67,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": 18.0,
+       "shoulders_turn": 18.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.944,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle with hand fidget",
+    "desc": "P01 stands in place for 4.1 s; around 0.9-2.7 s he brings a forearm up in front of him (adjusting gloves/hands) and lowers it again, ending in the same relaxed stand.",
+    "verdict": "usable",
+    "use": "Standing idle variant with a glove/hand adjust between plays.",
+    "notes": "Loops: start and end poses and pelvis height match, no drift.",
+    "detector_wrong": [
+     "arm extended at 1.67 s (it is a hand fidget, the arm is not out straight)"
+    ]
+   }
+  },
+  {
+   "capture": "MADNAUG04_0009_1_2_Idle",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MADNAUG04_0009_1_2_Idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 6.8,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNAUG04_0009_1_2_Idle__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S2"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.04,
+     "travel_dir_deg": null,
+     "turn_deg": -2.0,
+     "peak_speed": 0.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.04,
+      "spin": {
+       "hips_turn": 31.0,
+       "shoulders_turn": 50.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.4,
+       "net_m": -0.04
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle with a leg stretch and weight shifts",
+    "desc": "P01 stands in place for 6.8 s, mostly still with arms relaxed; around 4.3-4.7 s he lifts one knee/leg (a stretch or shake-out) and around 6.0 s shifts his feet, ending back in the same stand facing the same way.",
+    "verdict": "usable",
+    "use": "Long standing idle with a leg shake-out between plays or on the sideline.",
+    "notes": "Start and end poses match and there is no drift, so it can loop; the leg lift makes it a 'variation' idle rather than a base loop.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNMAY04_2316_1_8_Idle_Fidget_26",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MADNMAY04_2316_1_8_Idle_Fidget_26.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.9,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNMAY04_2316_1_8_Idle_Fidget_26__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S3"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.01,
+      "spin": {
+       "hips_turn": 8.0,
+       "shoulders_turn": 11.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": -0.01
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing idle, nearly still",
+    "desc": "P01 stands upright in place for 5.9 s with arms hanging; only tiny weight shifts and hand movement, no step.",
+    "verdict": "usable",
+    "use": "Base standing idle for players or staff.",
+    "notes": "Loops cleanly: pose and pelvis height (flat ~1.0 m) match start to end, no drift. 'Fidget' is very subtle on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BIGMAN_NonBC_RUN_D5_s40",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_BIGMAN_NonBC_RUN_D5_s40.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 75,
+   "len_s": 0.6,
+   "n_men": 1,
+   "auto_title": "Jog backward 1.1 m",
+   "auto_desc": "P01 (player): moves 1.1 m backward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_BIGMAN_NonBC_RUN_D5_s40__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Walk_Loops",
+      "mm:PSD_TAG_Walk_Loops_S1",
+      "mm:PSD_TAG_Walk_Loops_S1_Agile_Off",
+      "mm:PSD_TAG_Walk_Loops_S1_Big",
+      "mm:PSD_TAG_Walk_Loops_S1_Med_Off",
+      "mm:PSD_TAG_Walk_Loops_S4",
+      "mm:PSD_TAG_Walk_Loops_S4_Agile_Off",
+      "mm:PSD_TAG_Walk_Loops_S4_Big",
+      "mm:PSD_TAG_Walk_Loops_S4_Med_Off"
+     ],
+     "played": 75,
+     "positions_seen": {
+      "DT": 26,
+      "OT": 16,
+      "DE": 10,
+      "C": 10,
+      "OG": 6,
+      "S": 4,
+      "CB": 1,
+      "WR": 1,
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.15,
+     "travel_dir_deg": -169.0,
+     "turn_deg": 7.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.23,
+      "spin": {
+       "hips_turn": 16.0,
+       "shoulders_turn": 37.0,
+       "over_s": 0.27,
+       "path_turn": 2.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": -0.23
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Big man slow run cycle drifting backward",
+    "desc": "A big man in an upright running action with arms pumping travels 1.1 m backward (opposite his facing) over 0.6 s (avg ~1.8 m/s, peak 3.2), still facing forward.",
+    "verdict": "usable",
+    "use": "Big-man slow backward retreat/drop cycle (e.g. lineman dropping or backing off) in the locomotion set; already played 75 times.",
+    "notes": "Short 0.6 s cycle; pelvis ends with a small drop (end snap) so the loop seam may hitch. The leg action looks like a forward stride while the root moves backward, so the flagged foot slide is plausible; check in the editor. Whether 'D5' means a backward direction can't be settled from the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_Dline_FastJog_D3",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_Dline_FastJog_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 1,
+   "auto_title": "Cut to his right at 2.8 m/s (path turns 180 deg)",
+   "auto_desc": "P01 (player): moves 12.9 m forward, cut at 2.20 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.2,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_MG_Dline_FastJog_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 12.94,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -5.0,
+     "peak_speed": 9.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 2.2,
+       "path_turn": -180.0,
+       "body_turn": -13.0,
+       "side": "right",
+       "speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.2,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.1,
+       "net_m": -4.2
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "D-lineman fast jog, low forward lean, angled slightly right",
+    "desc": "A defensive lineman runs in a deep forward lean, travelling 12.9 m in 2.4 s (avg ~5.3 m/s) on a straight line ~19 deg to the right of his starting facing; no cut or turn.",
+    "verdict": "usable",
+    "use": "D-line pursuit / rush jog at medium-fast speed; lineman locomotion cycle.",
+    "notes": "Loops well: pelvis bob is regular (~0.85-0.9 m) and start/end strides look alike, no drift beyond the steady right angle. Peak 9.7 m/s is likely a one-frame spike; the path dots are evenly spaced.",
+    "detector_wrong": [
+     "cut at 2.20 s / path turns 180 deg (the path is a straight line)",
+     "ends crouched (it is his forward running lean)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_LB_Idle_v4",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_LB_Idle_v4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MG_LB_Idle_v4__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Idles",
+      "mm:PSD_TAG_Stand_Idles_S2"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -2.0,
+       "shoulders_turn": -1.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.811,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Linebacker ready stance, bouncing in place",
+    "desc": "P01 holds a linebacker's two-point ready crouch (knees bent, hands up in front) and bobs rhythmically up and down in place for 2.3 s, feet planted, facing forward.",
+    "verdict": "usable",
+    "use": "LB/DB pre-snap ready-stance idle; defender waiting for the snap.",
+    "notes": "Loops cleanly: steady pelvis bob (~0.78-0.85 m), same pose and facing at start and end, no drift.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_LB_Jog_D7_Shuffle_MLB",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_LB_Jog_D7_Shuffle_MLB.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.93,
+   "n_men": 1,
+   "auto_title": "Jog to his left 3.4 m",
+   "auto_desc": "P01 (player): moves 3.4 m to his left, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MG_LB_Jog_D7_Shuffle_MLB__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.36,
+     "travel_dir_deg": 86.0,
+     "turn_deg": -2.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 3.36,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.36,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.37,
+       "path_turn": 2.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 0.0,
+       "net_m": 3.36
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.894,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Linebacker shuffle to his left in a crouch",
+    "desc": "P01 stays in a linebacker's crouch facing forward and shuffles sideways to his left 3.4 m in 0.93 s (avg ~3.7 m/s), shoulders square.",
+    "verdict": "usable",
+    "use": "MLB/LB lateral shuffle to flow with a run or mirror a back (leftward).",
+    "notes": "Loops: two even pelvis bobs and matching start/end pose; facing holds square, path straight to his left.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_Loco_Heavy_Jog_LeanFwd_D1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_Loco_Heavy_Jog_LeanFwd_D1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 6368,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Jog forward 7.8 m",
+   "auto_desc": "P01 (player): moves 7.8 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MG_Loco_Heavy_Jog_LeanFwd_D1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Run_Loops_S3",
+      "mm:PSD_TAG_Run_Loops_S3_Agile_Off",
+      "mm:PSD_TAG_Run_Loops_S3_Big",
+      "mm:PSD_TAG_Run_Loops_S3_Med_Off",
+      "mm:PSD_TAG_Run_Loops_S6",
+      "mm:PSD_TAG_Run_Loops_S6_Agile_Off",
+      "mm:PSD_TAG_Run_Loops_S6_Big",
+      "mm:PSD_TAG_Run_Loops_S6_Med_Off"
+     ],
+     "played": 6368,
+     "positions_seen": {
+      "WR": 1125,
+      "CB": 790,
+      "LB": 704,
+      "DE": 666,
+      "S": 551,
+      "OT": 535,
+      "DT": 528,
+      "C": 517,
+      "OG": 473,
+      "QB": 181,
+      "TE": 149,
+      "RB": 141,
+      "P": 4,
+      "K": 3,
+      "FB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 7.77,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 2.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.46,
+      "spin": {
+       "hips_turn": 7.0,
+       "shoulders_turn": -19.0,
+       "over_s": 1.17,
+       "path_turn": 2.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.3,
+       "net_m": 0.46
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.765,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Heavy man jog forward with forward lean",
+    "desc": "P01 jogs straight forward 7.8 m in 2.3 s (avg ~3.3 m/s, peak 3.7) with a strong forward lean and short heavy strides.",
+    "verdict": "usable",
+    "use": "Lineman/heavy player jog cycle (to the huddle, to the line, pursuit at low speed).",
+    "notes": "Loops cleanly: very regular pelvis bob and matching start/end stride, slight leftward drift only. Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Agile_MC_Sprint_D2_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Agile_MC_Sprint_D2_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1831,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 12.1 m",
+   "auto_desc": "P01 (player): moves 12.1 m forward, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_Agile_MC_Sprint_D2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_Agile_MC_Sprint_D2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Agile_MC_Sprint_D2_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S2",
+      "mm:PSD_TAG_Sprint_Loops_S2_Agile",
+      "mm:PSD_TAG_Sprint_Loops_S2_Big_Off",
+      "mm:PSD_TAG_Sprint_Loops_S2_Med_Off"
+     ],
+     "played": 1831,
+     "positions_seen": {
+      "CB": 615,
+      "S": 375,
+      "LB": 321,
+      "WR": 274,
+      "RB": 72,
+      "DE": 45,
+      "TE": 44,
+      "DT": 35,
+      "OT": 25,
+      "OG": 15,
+      "QB": 7,
+      "C": 2,
+      "FB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 12.12,
+     "travel_dir_deg": 9.0,
+     "turn_deg": -10.0,
+     "peak_speed": 8.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.9,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.7,
+       "path_turn": 2.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 0.0,
+       "net_m": 1.9
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Agile player sprint, slight drift left",
+    "desc": "P01 sprints forward 12.1 m in 1.5 s (avg ~7.9 m/s, peak 8.6), upright with good arm drive, path bending ~9 deg to his left.",
+    "verdict": "usable",
+    "use": "Skill-player (WR/DB/RB without the ball) top-speed sprint cycle.",
+    "notes": "Sheet is frame-for-frame identical to MG_NonBC_Agile_MC_Sprint_D2 (the unloaded copy); keep this loaded one and treat the other as the duplicate. Start and end strides look alike so it loops, with a small steady left drift.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_BigGuy_MC_Sprint_D1_s50",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_BigGuy_MC_Sprint_D1_s50.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 4981,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Sprint forward 12.5 m",
+   "auto_desc": "P01 (player): moves 12.5 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_BigGuy_MC_Sprint_D1_s50__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S3",
+      "mm:PSD_TAG_Sprint_Loops_S3_Agile_Off",
+      "mm:PSD_TAG_Sprint_Loops_S3_Big",
+      "mm:PSD_TAG_Sprint_Loops_S3_Med_Off"
+     ],
+     "played": 4981,
+     "positions_seen": {
+      "WR": 1211,
+      "CB": 928,
+      "LB": 792,
+      "S": 592,
+      "DE": 331,
+      "TE": 296,
+      "RB": 248,
+      "DT": 182,
+      "OG": 130,
+      "C": 116,
+      "OT": 92,
+      "QB": 55,
+      "K": 6,
+      "FB": 1,
+      "P": 1
+     },
+     "end_state": "standing",
+     "travel_m": 12.48,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -9.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.23,
+      "spin": {
+       "hips_turn": -14.0,
+       "shoulders_turn": 16.0,
+       "over_s": 1.87,
+       "path_turn": 2.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.9,
+       "net_m": -1.23
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Big man sprint forward",
+    "desc": "A big man runs forward 12.5 m in 2.0 s (avg ~6.2 m/s, peak 7.1), upright with arms pumping, path drifting slightly to his right.",
+    "verdict": "usable",
+    "use": "Lineman top-speed run cycle (pursuit, downfield block).",
+    "notes": "Loops well: flat pelvis bob and matching start/end strides; small steady right drift. Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Bruiser_MC_Sprint_D2_s70",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Bruiser_MC_Sprint_D2_s70.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2866,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 10.6 m",
+   "auto_desc": "P01 (player): moves 10.6 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Bruiser_MC_Sprint_D2_s70__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S3",
+      "mm:PSD_TAG_Sprint_Loops_S3_Agile_Off",
+      "mm:PSD_TAG_Sprint_Loops_S3_Big_Off",
+      "mm:PSD_TAG_Sprint_Loops_S3_Med"
+     ],
+     "played": 2866,
+     "positions_seen": {
+      "CB": 922,
+      "S": 514,
+      "LB": 437,
+      "WR": 434,
+      "TE": 137,
+      "DE": 96,
+      "RB": 94,
+      "QB": 57,
+      "OT": 57,
+      "DT": 45,
+      "OG": 40,
+      "C": 31,
+      "FB": 1,
+      "K": 1
+     },
+     "end_state": "standing",
+     "travel_m": 10.6,
+     "travel_dir_deg": -12.0,
+     "turn_deg": -11.0,
+     "peak_speed": 7.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.12,
+      "spin": {
+       "hips_turn": -29.0,
+       "shoulders_turn": 21.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.0,
+       "net_m": -2.12
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Bruiser sprint forward, angled slightly right",
+    "desc": "P01 runs forward 10.6 m in 1.5 s (avg ~6.9 m/s, peak 7.7), upright, travelling ~12 deg right of his starting facing.",
+    "verdict": "usable",
+    "use": "Big skill / bruiser (TE, LB, FB) run cycle at 70% speed.",
+    "notes": "Loops: even pelvis bob and matching start/end stride. Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Bruiser_MC_Sprint_D3_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Bruiser_MC_Sprint_D3_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 114,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "Kick (left foot), with a run-up",
+   "auto_desc": "P01 (player): moves 18.3 m forward and right, kick at 0.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 contact off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Bruiser_MC_Sprint_D3_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S2",
+      "mm:PSD_TAG_Sprint_Loops_S2_Agile_Off",
+      "mm:PSD_TAG_Sprint_Loops_S2_Big_Off",
+      "mm:PSD_TAG_Sprint_Loops_S2_Med"
+     ],
+     "played": 114,
+     "positions_seen": {
+      "LB": 34,
+      "S": 34,
+      "CB": 28,
+      "WR": 9,
+      "RB": 3,
+      "DE": 2,
+      "QB": 1,
+      "OT": 1,
+      "DT": 1,
+      "TE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 18.28,
+     "travel_dir_deg": -32.0,
+     "turn_deg": 1.0,
+     "peak_speed": 11.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 0.5,
+       "foot": "L",
+       "foot_speed": 10.4,
+       "foot_height": 0.51
+      }
+     },
+     "measures": {
+      "net_lateral_m": -9.64,
+      "spin": {
+       "hips_turn": 28.0,
+       "shoulders_turn": -13.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 8.5,
+       "net_m": -9.64
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "contact_off",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Bruiser full sprint angled ~30 deg right",
+    "desc": "P01 sprints 18.3 m in 1.8 s (avg ~10 m/s, peak 11.9) on a straight line about 30 deg to the right of his starting facing; no kick, just running strides.",
+    "verdict": "usable",
+    "use": "Bruiser top-speed run cycle on a right-angled path (pursuit angle).",
+    "notes": "The travel line is ~30 deg right of where the facing arrows point, and ~10 m/s is very fast for a bruiser, so the root may be outrunning the feet (sideways slide); check in the editor. Otherwise even strides, loops.",
+    "detector_wrong": [
+     "kick (left foot) at 0.50 s (it is an ordinary running stride)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_MC_Run_D2_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_MC_Run_D2_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Sprint forward 7.7 m",
+   "auto_desc": "P01 (player): moves 7.7 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_MC_Run_D2_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.71,
+     "travel_dir_deg": 25.0,
+     "turn_deg": -8.0,
+     "peak_speed": 7.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.21,
+      "spin": {
+       "hips_turn": -22.0,
+       "shoulders_turn": 13.0,
+       "over_s": 0.4,
+       "path_turn": 1.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 0.0,
+       "net_m": 3.21
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low crouched run angled ~25 deg left",
+    "desc": "P01 runs in a low, bent-over crouch (pelvis ~0.82 m) at ~6.3 m/s avg (peak 7.0), covering 7.7 m in 1.2 s on a straight line about 25 deg to the left of where he faces.",
+    "verdict": "usable",
+    "use": "Low-pad run for a lineman/LB pursuing at a forward-left angle, or a blocker releasing low.",
+    "notes": "Loops: flat pelvis, even strides, start and end pose alike. Body faces straight ahead while travel is 25 deg left, so it is an angled (slightly crabbed) run; may slide if driven straight.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_MC_Run_D3_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_MC_Run_D3_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Sprint forward and right 7.4 m",
+   "auto_desc": "P01 (player): moves 7.4 m forward and right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_MC_Run_D3_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 7.38,
+     "travel_dir_deg": -31.0,
+     "turn_deg": 1.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.81,
+      "spin": {
+       "hips_turn": 11.0,
+       "shoulders_turn": -17.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.1,
+       "net_m": -3.81
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low crouched run angled ~30 deg right",
+    "desc": "P01 runs in a low crouch at ~6 m/s avg (peak 6.7), covering 7.4 m in 1.2 s on a straight line about 30 deg to the right of his facing.",
+    "verdict": "usable",
+    "use": "Low-pad run at a forward-right angle (mirror of D2): lineman/LB pursuit angle.",
+    "notes": "Loops cleanly (flat pelvis ~0.85 m, even strides). 'Ends crouched' is just the run's low posture.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_MC_Sprint_D2_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_MC_Sprint_D2_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.9,
+   "n_men": 1,
+   "auto_title": "Sprint forward 7.4 m",
+   "auto_desc": "P01 (player): moves 7.4 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_MC_Sprint_D2_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.37,
+     "travel_dir_deg": 15.0,
+     "turn_deg": -7.0,
+     "peak_speed": 10.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.96,
+      "spin": {
+       "hips_turn": -18.0,
+       "shoulders_turn": 23.0,
+       "over_s": 0.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 5.0,
+       "peak_right_ms": 0.0,
+       "net_m": 1.96
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.927,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low sprint angled ~15 deg left",
+    "desc": "P01 sprints with a forward lean (pelvis ~0.88 m), 7.4 m in 0.9 s (avg ~8.2 m/s, peak 10.5), on a line about 15 deg left of his facing.",
+    "verdict": "usable",
+    "use": "Fast low-pad sprint at a slight left angle (pursuit, kick coverage).",
+    "notes": "Loops: flat pelvis and matching start/end strides. Peak 10.5 m/s is above the average; end snap flag not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_MC_Sprint_D3_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_MC_Sprint_D3_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Sprint forward 9.4 m",
+   "auto_desc": "P01 (player): moves 9.4 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_MC_Sprint_D3_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.36,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -6.0,
+     "peak_speed": 10.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.68,
+      "spin": {
+       "hips_turn": -14.0,
+       "shoulders_turn": 27.0,
+       "over_s": 0.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 5.7,
+       "net_m": -4.68
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Low sprint angled ~30 deg right",
+    "desc": "P01 sprints with a forward lean, 9.4 m in 1.0 s (avg ~9 m/s, peak 10.0), on a straight line about 30 deg right of his facing.",
+    "verdict": "usable",
+    "use": "Fast low-pad sprint at a forward-right pursuit angle.",
+    "notes": "Loops: even strides, pelvis 0.85-0.92 m, start/end alike.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_MC_Sprint_D5",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_MC_Sprint_D5.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint backward 8.6 m",
+   "auto_desc": "P01 (player): moves 8.6 m backward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_MC_Sprint_D5__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 8.61,
+     "travel_dir_deg": -166.0,
+     "turn_deg": -0.0,
+     "peak_speed": 6.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 8.61
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.05,
+      "spin": {
+       "hips_turn": 22.0,
+       "shoulders_turn": 7.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -2.05
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast crouched backpedal",
+    "desc": "P01 stays bent forward facing ahead and moves straight backward 8.6 m in 1.5 s (avg ~5.6 m/s, peak 6.6), legs cycling quickly under a low, steady pelvis (~0.88 m).",
+    "verdict": "usable",
+    "use": "DB/LB fast backpedal (bail into deep zone, retreat in coverage).",
+    "notes": "Loops: very flat pelvis and matching start/end pose, slight leftward drift. 5.6 m/s is fast for a true backpedal; whether the feet keep up with the root (possible slide) can't be settled from the sheet. Bone pop not visible.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Crouch_Sprint_158",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Crouch_Sprint_158.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.4,
+   "n_men": 1,
+   "auto_title": "Sprint to his right 1.7 m",
+   "auto_desc": "P01 (player): moves 1.7 m to his right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Crouch_Sprint_158__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Crouch_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.74,
+     "travel_dir_deg": -74.0,
+     "turn_deg": -8.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.67,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.23,
+       "path_turn": 5.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 7.1,
+       "net_m": -1.67
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "0.4 s crouched slide to his right",
+    "desc": "P01 holds a crouched stance facing forward while his root moves 1.7 m to his right (slightly forward) in 0.4 s; the legs barely step, so there is no sprint visible.",
+    "verdict": "unusable",
+    "use": "None as a sprint; at most a short lateral push-off fragment if the feet turn out to step in the editor.",
+    "notes": "Only 0.4 s long; the travel (peak 7.5 m/s sideways) is far more than the leg motion shown, so it looks like a root slide / cut fragment. Verify in the editor before discarding.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Jog_D5",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Jog_D5.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 107,
+   "len_s": 0.83,
+   "n_men": 1,
+   "auto_title": "Jog backward 1.9 m",
+   "auto_desc": "P01 (player): moves 1.9 m backward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Jog_D5__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Walk_Loops",
+      "mm:PSD_TAG_Walk_Loops_S2",
+      "mm:PSD_TAG_Walk_Loops_S2_Agile",
+      "mm:PSD_TAG_Walk_Loops_S2_Big",
+      "mm:PSD_TAG_Walk_Loops_S2_Med",
+      "mm:PSD_TAG_Walk_Loops_S5",
+      "mm:PSD_TAG_Walk_Loops_S5_Agile",
+      "mm:PSD_TAG_Walk_Loops_S5_Big",
+      "mm:PSD_TAG_Walk_Loops_S5_Med"
+     ],
+     "played": 107,
+     "positions_seen": {
+      "OT": 19,
+      "DT": 18,
+      "OG": 13,
+      "S": 11,
+      "DE": 10,
+      "LB": 9,
+      "RB": 7,
+      "QB": 6,
+      "C": 6,
+      "CB": 5,
+      "WR": 2,
+      "TE": 1
+     },
+     "end_state": "crouched",
+     "travel_m": 1.95,
+     "travel_dir_deg": 176.0,
+     "turn_deg": 0.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.15,
+      "spin": {
+       "hips_turn": 4.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.15
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.835,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched backpedal at jog speed",
+    "desc": "P01 faces forward in a bent-over posture and backpedals straight back 1.9 m in 0.83 s (avg ~2.3 m/s, peak 3.3).",
+    "verdict": "usable",
+    "use": "DB/LB slow backpedal cycle (read-step, zone drop at low speed).",
+    "notes": "Loops: two even pelvis bobs, start and end pose match, straight path. 'Ends crouched' is the backpedal posture.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_Run_D1_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Run_D1_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 4126,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 3.3 m/s (path turns 180 deg)",
+   "auto_desc": "P01 (player): moves 2.1 m forward, cut at 0.33 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['DW__NonBC_Run_sp130']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "DW__NonBC_Run_sp130"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Run_D1_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S1",
+      "mm:PSD_TAG_Sprint_Loops_S1_Agile",
+      "mm:PSD_TAG_Sprint_Loops_S1_Big",
+      "mm:PSD_TAG_Sprint_Loops_S1_Med"
+     ],
+     "played": 4126,
+     "positions_seen": {
+      "WR": 1372,
+      "CB": 702,
+      "TE": 415,
+      "S": 399,
+      "LB": 377,
+      "RB": 295,
+      "DE": 196,
+      "DT": 117,
+      "OG": 79,
+      "OT": 63,
+      "C": 42,
+      "QB": 30,
+      "K": 27,
+      "P": 12
+     },
+     "end_state": "standing",
+     "travel_m": 2.13,
+     "travel_dir_deg": -3.0,
+     "turn_deg": -6.0,
+     "peak_speed": 11.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.33,
+       "path_turn": 180.0,
+       "body_turn": -1.0,
+       "side": "left",
+       "speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.11,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": -11.0,
+       "over_s": 0.3,
+       "path_turn": 179.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.4,
+       "net_m": -0.11
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.886,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint stride cycle, straight ahead (short root travel)",
+    "desc": "One full sprint stride pair straight forward in 0.57 s; the legs and arms show a long sprinting stride but the root only moves 2.1 m.",
+    "verdict": "usable",
+    "use": "Main non-carrier run/sprint cycle (already played 4126 times) where the game drives speed.",
+    "notes": "Sheet is frame-for-frame identical to DW__NonBC_Run_sp130 (unloaded); keep this loaded one. The path dots bunch up (root speed uneven, peak 11.5 m/s vs ~3.7 avg), so root motion is unreliable; use in-place/speed-warped. Pelvis ends with a small drop (end snap) - check the loop seam.",
+    "detector_wrong": [
+     "cut to his left / path turns 180 deg at 0.33 s (straight-line stride, no cut)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_Sprint_D1_99_MC_Testv2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_Sprint_D1_99_MC_Testv2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 3.07,
+   "n_men": 1,
+   "auto_title": "Kick (left foot), with a run-up",
+   "auto_desc": "P01 (player): moves 31.2 m forward, leap at 1.23 s, kick at 0.07 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 contact off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_Sprint_D1_99_MC_Testv2__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S2",
+      "mm:PSD_TAG_Sprint_Loops_S2_Agile",
+      "mm:PSD_TAG_Sprint_Loops_S2_Big",
+      "mm:PSD_TAG_Sprint_Loops_S2_Med"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "CB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 31.17,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -16.0,
+     "peak_speed": 10.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 0.07,
+       "foot": "L",
+       "foot_speed": 10.1,
+       "foot_height": 0.63
+      },
+      "leap": {
+       "t": 1.23,
+       "air_s": 0.07,
+       "low_foot_max": 0.26,
+       "speed": 10.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.58,
+      "spin": {
+       "hips_turn": -28.0,
+       "shoulders_turn": 8.0,
+       "over_s": 0.63,
+       "path_turn": 1.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 2.1,
+       "net_m": -0.58
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "contact_off",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Long straight top-speed sprint",
+    "desc": "P01 sprints straight ahead 31 m in 3.1 s (avg ~10 m/s, peak 10.8), upright, with regular strides from start to end; no kick and no leap.",
+    "verdict": "usable",
+    "use": "Top-speed straight sprint for any non-carrier (breakaway pursuit, deep route, kick coverage); long source for sprint loops.",
+    "notes": "Starts already at speed. Very regular pelvis bob; pick any whole stride pair to loop. Facing turns ~16 deg right over the run while the path stays straight, so check for drift at the seam.",
+    "detector_wrong": [
+     "kick (left foot) at 0.07 s (ordinary sprint stride)",
+     "leap at 1.23 s (ordinary sprint stride)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_WR_Jog_D4_50",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_WR_Jog_D4_50.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 150,
+   "len_s": 0.7,
+   "n_men": 1,
+   "auto_title": "Jog back and right 1.2 m",
+   "auto_desc": "P01 (player): moves 1.2 m back and right, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_WR_Jog_D4_50__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Walk_Loops",
+      "mm:PSD_TAG_Walk_Loops_S3",
+      "mm:PSD_TAG_Walk_Loops_S3_Agile",
+      "mm:PSD_TAG_Walk_Loops_S3_Big_Off",
+      "mm:PSD_TAG_Walk_Loops_S3_Med_Off",
+      "mm:PSD_TAG_Walk_Loops_S6",
+      "mm:PSD_TAG_Walk_Loops_S6_Agile",
+      "mm:PSD_TAG_Walk_Loops_S6_Big_Off",
+      "mm:PSD_TAG_Walk_Loops_S6_Med_Off"
+     ],
+     "played": 150,
+     "positions_seen": {
+      "LB": 25,
+      "DT": 24,
+      "DE": 19,
+      "CB": 18,
+      "S": 18,
+      "QB": 10,
+      "OG": 10,
+      "RB": 9,
+      "C": 6,
+      "OT": 6,
+      "WR": 5
+     },
+     "end_state": "standing",
+     "travel_m": 1.2,
+     "travel_dir_deg": -134.0,
+     "turn_deg": -0.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.86,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": 4.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.86
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.754,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched slow drift back and to his right",
+    "desc": "P01 stays in a bent-knee crouch facing forward and drifts 1.2 m diagonally back and to his right in 0.7 s (avg ~1.7 m/s), small steps.",
+    "verdict": "usable",
+    "use": "Slow back-right drift for a DB/WR (bail step, retreat at an angle) at 50% speed.",
+    "notes": "Loops: flat pelvis ~0.83 m, start/end pose alike. The foot slide flag is plausible (small steps for the travel) - check in the editor. The ball dot at 0.00 s is a false dot (hands at chest).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_WR_LookBack_Sprint_MaxSpeed_D1_MC",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_NonBC_WR_LookBack_Sprint_MaxSpeed_D1_MC.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Sprint forward 12.4 m",
+   "auto_desc": "P01 (player): moves 12.4 m forward, holds an arm out straight at 0.83 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.83,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_WR_LookBack_Sprint_MaxSpeed_D1_MC__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S2",
+      "mm:PSD_TAG_Sprint_Loops_S2_Agile",
+      "mm:PSD_TAG_Sprint_Loops_S2_Big_Off",
+      "mm:PSD_TAG_Sprint_Loops_S2_Med_Off"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.4,
+     "travel_dir_deg": 30.0,
+     "turn_deg": -11.0,
+     "peak_speed": 11.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.83,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.28,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": 10.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 7.6,
+       "peak_right_ms": 0.0,
+       "net_m": 6.28
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "WR max-speed sprint, path angled left",
+    "desc": "P01 sprints 12.4 m in 1.2 s (avg ~10 m/s, peak 11.3) on a line ~30 deg left of where his pelvis faces, upright with full arm drive.",
+    "verdict": "usable",
+    "use": "Receiver deep route at top speed looking back for the ball (go/post).",
+    "notes": "The look-back itself (head turn) can't be seen on the sheet; the angled path versus facing suggests the upper body is turned. Loops: even strides.",
+    "detector_wrong": [
+     "arm extended at 0.83 s (normal arm swing)",
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_TIGHTROPE_LEFT_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_TIGHTROPE_LEFT_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 78,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "Run forward 2.2 m",
+   "auto_desc": "P01 (player): moves 2.2 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MG_TIGHTROPE_LEFT_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Run_Loops",
+      "mm:PSD_TAG_Run_Loops_S3",
+      "mm:PSD_TAG_Run_Loops_S3_Agile",
+      "mm:PSD_TAG_Run_Loops_S3_Big",
+      "mm:PSD_TAG_Run_Loops_S3_Med",
+      "mm:PSD_TAG_Run_Loops_S6",
+      "mm:PSD_TAG_Run_Loops_S6_Agile",
+      "mm:PSD_TAG_Run_Loops_S6_Big",
+      "mm:PSD_TAG_Run_Loops_S6_Med"
+     ],
+     "played": 78,
+     "positions_seen": {
+      "DT": 15,
+      "TE": 11,
+      "LB": 10,
+      "OT": 9,
+      "WR": 9,
+      "OG": 6,
+      "DE": 6,
+      "C": 6,
+      "RB": 2,
+      "K": 2,
+      "S": 1,
+      "P": 1
+     },
+     "end_state": "standing",
+     "travel_m": 2.22,
+     "travel_dir_deg": 17.0,
+     "turn_deg": -10.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.65,
+      "spin": {
+       "hips_turn": -12.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.3,
+       "path_turn": 1.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.65
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sideline tightrope run, leaning left",
+    "desc": "P01 runs forward 2.2 m in 0.47 s (avg ~4.7 m/s) with his upper body leaned to his left and arms up/out for balance, the tightrope-the-sideline posture.",
+    "verdict": "usable",
+    "use": "Carrier or receiver tightroping a sideline on his left; balance run near the boundary.",
+    "notes": "Short one-stride-pair cycle; pelvis flat so it can loop, path drifts ~17 deg left. Bone pop not visible.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_TIGHTROPE_RIGHT_s99",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\MG_TIGHTROPE_RIGHT_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 208,
+   "len_s": 0.4,
+   "n_men": 1,
+   "auto_title": "Sprint forward 1.8 m",
+   "auto_desc": "P01 (player): moves 1.8 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MG_TIGHTROPE_RIGHT_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Sprint_Loops",
+      "mm:PSD_TAG_Sprint_Loops_S1",
+      "mm:PSD_TAG_Sprint_Loops_S1_Agile",
+      "mm:PSD_TAG_Sprint_Loops_S1_Big",
+      "mm:PSD_TAG_Sprint_Loops_S1_Med"
+     ],
+     "played": 208,
+     "positions_seen": {
+      "CB": 57,
+      "WR": 47,
+      "S": 39,
+      "LB": 23,
+      "RB": 11,
+      "DE": 9,
+      "DT": 8,
+      "TE": 4,
+      "OT": 3,
+      "C": 3,
+      "OG": 2,
+      "QB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 1.76,
+     "travel_dir_deg": -3.0,
+     "turn_deg": -9.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.08,
+      "spin": {
+       "hips_turn": -10.0,
+       "shoulders_turn": -37.0,
+       "over_s": 0.33,
+       "path_turn": 2.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.3,
+       "net_m": -0.08
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sideline tightrope run, leaning right",
+    "desc": "P01 runs forward 1.8 m in 0.4 s (avg ~4.5 m/s) with his upper body leaned to his right and an arm out for balance.",
+    "verdict": "usable",
+    "use": "Carrier or receiver tightroping a sideline on his right (mirror of LEFT).",
+    "notes": "Short cycle; pelvis flat, path straight. End snap / bone pop flags not visible; check the loop seam.",
+    "detector_wrong": [
+     "bone pop (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 6.1 m",
+   "auto_desc": "First contact at 1.37 s. P01 (player): moves 6.1 m forward, ends standing. P02 (player): moves 8.2 m backward, turns 300 deg left, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.37,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.14,
+     "travel_dir_deg": 28.0,
+     "turn_deg": 19.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.9,
+      "spin": {
+       "hips_turn": 38.0,
+       "shoulders_turn": 24.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.5,
+       "net_m": 2.9
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 8.16,
+     "travel_dir_deg": -155.0,
+     "turn_deg": 300.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 8.16
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.44,
+      "spin": {
+       "hips_turn": 222.0,
+       "shoulders_turn": 228.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 3.1,
+       "net_m": -3.44
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone mesh: back runs left, QB boots right",
+    "desc": "The back (P01) sits in a two-point stance, steps off at ~0.6 s and runs forward and to his left; the QB (P02, starting under center ahead of him) retreats, meets him at ~1.4 s, and the ball is drawn with the back afterwards while P02 carries on back and curls ~3 m to his right.",
+    "verdict": "mislabelled",
+    "use": "Under-center inside zone / boot mesh with the run to the left and the QB booting right.",
+    "notes": "Name says BootLT (and TR) but the QB ends ~3 m to his right and the back goes left: directions look mirrored. Whether it is a real handoff or a play-action fake (back clutching an empty hand) can't be settled; the ball dot sits with the back after the mesh. P02 is outside the cell window before ~1.0 s. Back holds from ~2.0 s.",
+    "detector_wrong": [
+     "backpedal P02 (he has turned and runs back facing away)",
+     "P02 turns 300 deg (a reverse pivot then a curl, not a spin)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.5 s, the defender ends crouched",
+   "auto_desc": "First contact at 1.30 s. P01 (receiver): moves 5.9 m forward, secures the ball at 1.47 s, ends standing. P02 (defender): moves 7.1 m backward, turns 129 deg right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.3,
+   "key_moments": [
+    {
+     "t": 1.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.91,
+     "travel_dir_deg": 27.0,
+     "turn_deg": 16.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.47,
+       "hands_together_t": 1.43,
+       "hands_gap": 0.24
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.68,
+      "spin": {
+       "hips_turn": 34.0,
+       "shoulders_turn": 17.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.4,
+       "net_m": 2.68
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 7.09,
+     "travel_dir_deg": 173.0,
+     "turn_deg": -129.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 7.09
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.92,
+      "spin": {
+       "hips_turn": -221.0,
+       "shoulders_turn": -216.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 2.1,
+       "net_m": 0.92
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone mesh: back runs left, QB retreats straight back",
+    "desc": "The back (P01) steps off from a two-point stance and runs forward-left; the QB (P02) comes back from under center, meets him at ~1.3-1.5 s, and the ball is drawn with the back afterwards while P02 keeps retreating roughly straight back and settles in a crouch.",
+    "verdict": "mislabelled",
+    "use": "Under-center inside zone to the left with the QB carrying out a straight drop.",
+    "notes": "No real boot: the QB ends almost straight behind his start, and the back runs left despite 'TR'. Handoff vs play-action fake can't be settled. Usable window ~0-2.0 s.",
+    "detector_wrong": [
+     "contested catch (it is a handoff mesh)",
+     "P02 role defender (he is the QB)",
+     "backpedal P02 (he has turned and runs back)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v3",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.7 s, the defender stays up",
+   "auto_desc": "First contact at 1.57 s. P01 (receiver): moves 5.0 m forward, secures the ball at 1.70 s, ends standing. P02 (defender): moves 8.7 m backward, turns 64 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.57,
+   "key_moments": [
+    {
+     "t": 1.57,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.01,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -12.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.7,
+       "hands_together_t": 1.7,
+       "hands_gap": 0.18
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.78,
+      "spin": {
+       "hips_turn": -37.0,
+       "shoulders_turn": -29.0,
+       "over_s": 1.03,
+       "path_turn": 93.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.3,
+       "net_m": -0.78
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v3__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.69,
+     "travel_dir_deg": 150.0,
+     "turn_deg": 64.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 8.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.39,
+      "spin": {
+       "hips_turn": 205.0,
+       "shoulders_turn": 217.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 2.9,
+       "net_m": 4.39
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone mesh: back runs right, QB boots left",
+    "desc": "The back (P01) jab-steps at ~0.6 s then runs forward and slightly to his right; the QB (P02) retreats from under center, meets him at ~1.6-1.7 s, then bends hard to his left (~4 m) on the bootleg while the ball is drawn with the back.",
+    "verdict": "usable",
+    "use": "Under-center inside zone right with a QB boot left (play-action boot or handoff with boot carry-out).",
+    "notes": "Directions match the name (TR back, BootLT QB). Handoff vs fake can't be settled from the sheet. P02 is outside the cell window before ~1.2 s; back holds from ~2.2 s.",
+    "detector_wrong": [
+     "contested catch (it is a handoff mesh)",
+     "P02 role defender (he is the QB)",
+     "backpedal P02 (he runs back facing away after the pivot)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 5.0 m",
+   "auto_desc": "First contact at 1.37 s. P01 (player): moves 5.0 m forward, ends standing. P02 (player): moves 6.8 m backward, turns 250 deg right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.37,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.01,
+     "travel_dir_deg": -27.0,
+     "turn_deg": -16.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.26,
+      "spin": {
+       "hips_turn": -41.0,
+       "shoulders_turn": -28.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.6,
+       "net_m": -2.26
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.75,
+     "travel_dir_deg": 167.0,
+     "turn_deg": -250.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 6.75
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.54,
+      "spin": {
+       "hips_turn": -228.0,
+       "shoulders_turn": -200.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.5,
+       "net_m": 1.54
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone mesh: back runs right, QB drifts left",
+    "desc": "The back (P01) steps off at ~0.5 s and runs forward-right; the QB (P02) comes back from under center, meets him at ~1.4 s, and the ball is drawn with the back while P02 keeps retreating and drifts ~1 m to his left.",
+    "verdict": "mislabelled",
+    "use": "Under-center inside zone to the right with a QB carry-out to the left.",
+    "notes": "Name says TL / BootRT but the back runs right and the QB ends to his left: mirrored. Handoff vs fake can't be settled. Back holds from ~1.9 s.",
+    "detector_wrong": [
+     "backpedal P02 (he has turned and runs back)",
+     "P02 turns 250 deg (pivot and curl, not a spin)"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.13,
+   "n_men": 2,
+   "auto_title": "Juke to his left at 4.4 m/s (2.6 m/s sideways)",
+   "auto_desc": "P01 (receiver): moves 6.0 m forward, secures the ball at 1.53 s, ends standing. P02 (receiver): moves 8.9 m back and left, turns 56 deg left, juke at 1.50 s, secures the ball at 2.07 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.5,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.03,
+     "travel_dir_deg": -20.0,
+     "turn_deg": -14.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.53,
+       "hands_together_t": 1.53,
+       "hands_gap": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.08,
+      "spin": {
+       "hips_turn": -35.0,
+       "shoulders_turn": -18.0,
+       "over_s": 0.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.5,
+       "net_m": -2.08
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.94,
+     "travel_dir_deg": 149.0,
+     "turn_deg": 56.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.07,
+       "hands_together_t": 1.97,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 1.5,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 2.6,
+       "forward_speed": 3.6,
+       "speed": 4.4,
+       "net_lateral_m": 4.64
+      },
+      "backpedal": {
+       "dist": 8.94
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.64,
+      "spin": {
+       "hips_turn": 215.0,
+       "shoulders_turn": 213.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 2.6,
+       "net_m": 4.64
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone mesh: back runs right, QB boots left",
+    "desc": "The back (P01) steps off and runs forward-right; the QB (P02) retreats from under center, meets him at ~1.4-1.5 s, then bends sharply to his left (~3.5 m) on the boot while the ball is drawn with the back.",
+    "verdict": "mislabelled",
+    "use": "Under-center inside zone right with a QB boot left (same layout as RH2or4 ... v3).",
+    "notes": "Name says TL / BootRT but the sheet shows the back going right and the QB booting left: mirrored. Handoff vs fake can't be settled. Back holds from ~2.1 s.",
+    "detector_wrong": [
+     "juke P02 at 1.50 s (it is the QB turning away after the mesh)",
+     "P02 ball secured at 2.07 s (P02 is not carrying the ball on the sheet)",
+     "P02 role receiver (he is the QB)"
+    ]
+   }
+  },
+  {
+   "capture": "Step_Loco_Decel_Sprint_to_Jog_Side_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Step_Loco_Decel_Sprint_to_Jog_Side_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Sprint forward 9.2 m, turns 76 deg right",
+   "auto_desc": "P01 (player): moves 9.2 m forward, turns 76 deg right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Step_Loco_Decel_Sprint_to_Jog_Side_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_Stand_Sprint_Stops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 9.15,
+     "travel_dir_deg": 22.0,
+     "turn_deg": -76.0,
+     "peak_speed": 8.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.43,
+      "spin": {
+       "hips_turn": -83.0,
+       "shoulders_turn": -54.0,
+       "over_s": 1.1,
+       "path_turn": 2.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 5.6,
+       "peak_right_ms": 0.0,
+       "net_m": 3.43
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint slows into a side-on jog",
+    "desc": "P01 sprints forward (~8.5 m/s at the start) on a line ~20 deg to his left, then between ~0.5 and 0.9 s drops his hips and turns his body ~75 deg to the right while still travelling the same way, finishing in a side-on jog with the path hooking right at the very end.",
+    "verdict": "usable",
+    "use": "Transition from a sprint into a sideways (crossover) jog: a defender or receiver throttling down and turning to face the play.",
+    "notes": "Transition, not a loop. Covers 9.2 m in 1.6 s. Pelvis drops from ~1.0 to ~0.88 m as he slows.",
+    "detector_wrong": [
+     "ends crouched (lower side-jog posture, not a crouch)"
+    ]
+   }
+  }
+ ]
+}

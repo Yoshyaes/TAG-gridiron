@@ -3323,7 +3323,8 @@ int main(int argc, char** argv) {
     only("win bull", {"Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v02"});
     only("stoned spin", {"Dline_PassBlock_Stationary_to_Right_Loss_v02"});
     only("stoned bull", {"DL_Move_BullRush_Loss_v1"});
-    check(got["win rip"].size() == 5, "win rip: not any of the five side wins");
+    // (six: Block_JumpSidePass_FBSEP10_1386_1 is a rusher's side-step win, the mocap catalog's review - pack_fix.json)
+    check(got["win rip"].size() == 6, "win rip: not any of the six side wins");
     // the mask: only loaded entries are picked; a scene with none of its kinds loaded picks from the whole table
     std::vector<uint8_t> mask(static_cast<size_t>(nMain), 0);
     for (int i = 0; i < nMain; i++) mask[static_cast<size_t>(i)] = std::string(mainT[i].key) == "Dline_PassBlock_Stationary_to_Left_Win_v03";

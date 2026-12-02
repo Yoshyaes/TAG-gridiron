@@ -7,7 +7,8 @@ these captures, and moves both men on its root paths; the renderer plays the cap
   python -I block_table.py [--data <TAGGridiron project>] [--bvh D:/MaddenRef/MocapPack/BVH] [--out <header>] [--jobs 3]
 
 Inputs: Content/TAG/AnimH/Pack/pack_blocks.json (the two-man block rows: A = __P01, B = __P02), the PackHero sidecars
-(source BVH, frames out), the BVH (ground world: x, -z, y up; both men of a capture share one world).
+(source BVH, frames out), the BVH (ground world: x, -z, y up; both men of a capture share one world), and pack_fix.json
+(Tools/Anim/catalog_apply.py: the visual review's blocker / defender, kind and never-picked captures, over the checks below).
 
 Per capture:
   roles   which man is the blocker and which the defender, from how each moves against the way he faces over the rep
@@ -115,6 +116,10 @@ def main():
     pack = os.path.join(a.data, "Content", "TAG", "AnimH", "Pack")
     raw = os.path.join(a.data, "RawArt", "Anim", "PackHero", "Blocking")
     rows = json.load(open(os.path.join(pack, "pack_blocks.json"), encoding="utf-8"))
+    # the catalog's reviewed overrides (Tools/Anim/catalog_apply.py): the blocker / defender, the kind, never picked
+    fx = os.path.join(pack, "pack_fix.json")
+    fix = json.load(open(fx, encoding="utf-8")) if os.path.exists(fx) else {}
+    review, fix_out = fix.get("blocks", {}), fix.get("out", {})
     side = {f[:-5]: os.path.join(raw, f) for f in os.listdir(raw) if f.startswith("A_TAG_Pack_") and f.endswith(".json")}
     todo, meta, skipped = [], {}, []
     for r in rows:
@@ -184,7 +189,14 @@ def main():
                 named_winner = expect_def if winner == "d" else expect_blk
                 votes.append(gainer == named_winner)
         swapped = bool(votes) and not any(votes)
-        if not votes: unverified.append(name)
+        # the visual review's reading where it settled the roles (pack_fix.json "blocks", Tools/Anim/catalog_apply.py): over the checks
+        rv = review.get(name, {})
+        if rv.get("def"):
+            want = A if rv["def"] == "P01" else B
+            if (want != expect_def) != swapped:
+                notes.append("%s: the review reads %s as the defender (the checks %s)" % (name, rv["def"], votes))
+            swapped = want != expect_def
+        elif not votes: unverified.append(name)
         dfd = (expect_blk if swapped else expect_def)
         blk = B if dfd == A else A
         if swapped: swaps.append("%s (named P0%d the defender; the checks: %s)" % (name, 1 if expect_def == A else 2, votes))
@@ -232,6 +244,7 @@ def main():
         elif defwin: kind = "RunDef"
         elif offwin and bDown < 0: kind = "RunOff"
         else: kind = "Other"
+        if rv.get("kind"): kind = rv["kind"]  # (the review's: a JumpSidePass is a rusher's side-step win, not a loop)
         # its moment
         rel = P[dfd][:, :2] - P[blk][:, :2]
         if kind in ("PassWin", "PassWinBig"):
@@ -276,6 +289,11 @@ def main():
             fwd = loc(P[dfd][min(n - 1, k + int(round(dDown * HZ)))])[0]
             pick = 1 if fwd <= PANCAKE_FWD else 0
             notes.append("pancake %s: the defender %+.2f m along his facing at his down time -> %s" % (name, fwd, "picked" if pick else "not picked"))
+        # (the review's: roles it could not settle, a duplicate of another capture - in the table, never picked)
+        dup = any(x in fix_out and ("*" in fix_out[x] or "block_set" in fix_out[x]) for x in (A, B))
+        if rv.get("pick") == 0 or dup:
+            if pick: notes.append("%s: not picked (the review: %s)" % (name, "a duplicate" if dup else "roles unsettled"))
+            pick = 0
         # the pelvises' gap at the scene's start (the capture's time at the commit: its moment less its lead), m: the sim
         # picks the captures whose gap is near its own pair's, so the blocker is not slid far onto the capture's relation
         ld = round(min(0.4, max(0.25, evT)) * 60) / 60
@@ -329,8 +347,9 @@ def main():
 // an engagement: the two apart or the rep's end). span: the engaged span. side: a rusher's win past the blocker on his left
 // (+1) or right (-1). move: the defender's move read from the geometry (Spin: hips turn 270+ deg upright; ArmOver: a hand
 // 0.1 m over his head while engaged - swim / club / swipe; Corner: hips turn 100+ deg), moveT its moment (s after the
-// contact, -1 none). off: the blocker at the contact. pick 0: in the table, never picked. swapped: the roles read from the
-// men's motion are the other way round from the pack's naming (Dline_ / DL_ / DefMove / RunBlock_: P01 the defender; the rest: P01 the blocker).
+// contact, -1 none). off: the blocker at the contact. pick 0: in the table, never picked (and the captures the visual review
+// could not settle or found duplicated: pack_fix.json). swapped: the roles read from the men's motion (or the visual review's,
+// pack_fix.json) are the other way round from the pack's naming (Dline_ / DL_ / DefMove / RunBlock_: P01 the defender; the rest: P01 the blocker).
 // mirrored: the entry is capture src mirrored (its men's <asset>_MIR, listed in Tools/Anim/block_mirror.txt): every path
 // point's y and heading negated, offY negated, side the other one; src -1: an entry of its own. A pancake (pass or run) is
 // picked (pick 1) for the sim's run pancake only when its defender is put down, not carried forward past his man.

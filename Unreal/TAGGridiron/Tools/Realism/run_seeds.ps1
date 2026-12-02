@@ -66,7 +66,13 @@ if ($Packaged) {
             $rel = $f.FullName.Substring($Cooked.Length + 1)
             if ($rel -match '^TAGGridiron\\Binaries\\Win64\\TAGGridiron\.(exe|pdb)$' -or $rel -match '\\Saved\\') { continue }
             $t = Join-Path $Stage $rel
-            if (Test-Path $t) { continue }
+            # (a link made before a re-cook still holds the old cook: the cook writes its files anew, so a staged copy
+            # whose time or size is not the cook's own is linked again - stale paks ran the old pack tables, cf1 2026-12-01)
+            $old = Get-Item $t -ErrorAction SilentlyContinue
+            if ($old) {
+                if ($old.LastWriteTimeUtc -eq $f.LastWriteTimeUtc -and $old.Length -eq $f.Length) { continue }
+                Remove-Item -Force $t
+            }
             New-Item -ItemType Directory -Force (Split-Path $t) | Out-Null
             New-Item -ItemType HardLink -Path $t -Target $f.FullName | Out-Null; $n++
         }

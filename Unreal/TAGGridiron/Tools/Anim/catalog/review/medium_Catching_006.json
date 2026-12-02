@@ -1,0 +1,4500 @@
+{
+ "batch": "medium_Catching_006",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Catching_006.json",
+ "items": [
+  {
+   "capture": "QB_Drop_UC_5step_Big_Hitch_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_5step_Big_Hitch_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 1,
+   "auto_title": "Sprint backward 4.4 m, turns 87 deg right",
+   "auto_desc": "P01 (player): moves 4.4 m backward, turns 87 deg right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_5step_Big_Hitch_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp",
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.43,
+     "travel_dir_deg": -178.0,
+     "turn_deg": -87.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.18,
+      "spin": {
+       "hips_turn": -119.0,
+       "shoulders_turn": -116.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 5.9,
+       "net_m": -0.18
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.905,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 5-step drop with a hitch",
+    "desc": "From under center the QB opens to his right and drops back about 4.4 m in long steps, sinks into a gather around 1.3-1.6 s, then hitches up and sets side-on, standing ready to throw to the end.",
+    "verdict": "usable",
+    "use": "Under-center 5-step drop with hitch (intermediate routes).",
+    "notes": "The ball is only drawn at his chest around 1.87 s, so his hands are apart for most of the drop (ball carried in one hand or the sheet misses it); check the hand pose in the editor. Set from ~2.1 s to the end (2.43 s). The auto 'turns 87 deg right' is the opening to the side-on stance.",
+    "detector_wrong": [
+     "auto: sprint backward (it is a measured 5-step drop)",
+     "index release 0.23 s"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_5step_Big_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_5step_Big_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.87,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.60 s",
+   "auto_desc": "P01 (carrier): moves 5.0 m backward, turns 84 deg right, juke at 0.77 s, secures the ball at 0.60 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_5step_Big_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp",
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.03,
+     "travel_dir_deg": -178.0,
+     "turn_deg": -84.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.6,
+       "hands_together_t": 0.1,
+       "hands_gap": 0.21
+      },
+      "juke": {
+       "t": 0.77,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 4.9,
+       "forward_speed": 2.4,
+       "speed": 5.5,
+       "net_lateral_m": -0.14
+      },
+      "backpedal": {
+       "dist": 5.03
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.14,
+      "spin": {
+       "hips_turn": -120.0,
+       "shoulders_turn": -118.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.9,
+       "net_m": -0.14
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.932,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 5-step drop (big steps)",
+    "desc": "From under center the QB opens to his right and drops back about 4.5 m in long steps with the ball at his chest from ~0.6 s, plants with a small hitch around 1.4-1.6 s and sets side-on at the end.",
+    "verdict": "usable",
+    "use": "Under-center 5-step drop.",
+    "notes": "'ball secured 0.60 s' is the snap reaching his chest; 'juke 0.77 s' is the crossover drop step. Ends at the set (1.87 s) with little hold, so blend straight into a throw or a pocket idle.",
+    "detector_wrong": [
+     "auto: catch running (it is a QB drop)",
+     "juke 0.77 s (crossover drop step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_5step_Screen_Rt",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_5step_Screen_Rt.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.23,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.67 s",
+   "auto_desc": "P01 (carrier): moves 9.6 m backward, juke at 0.83 s, secures the ball at 1.67 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.73,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_5step_Screen_Rt__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.63,
+     "travel_dir_deg": -180.0,
+     "turn_deg": -44.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.67,
+       "hands_together_t": 1.4,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 0.83,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.3,
+       "forward_speed": 1.2,
+       "speed": 3.5,
+       "net_lateral_m": -0.03
+      },
+      "backpedal": {
+       "dist": 9.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.03,
+      "spin": {
+       "hips_turn": -121.0,
+       "shoulders_turn": -111.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.8,
+       "net_m": -0.03
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.917,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center long drop for a screen, then squares up to throw",
+    "desc": "From under center the QB opens to his right and drops back a long way (about 7-8 m) over ~2 s, then turns his chest back toward the line and stands in a throwing stance with the ball up by his shoulder, stepping forward-right at the end.",
+    "verdict": "usable",
+    "use": "Screen pass setup (QB retreats to draw the rush, then throws the screen to the right).",
+    "notes": "'ball secured 1.67 s' is the ball arriving at his chest on the drop; no catch. Set/throwing stance ~2.3-4.2 s gives a long hold to blend a throw into. 'juke 0.83 s' is the drop's crossover step.",
+    "detector_wrong": [
+     "auto: catch running (it is a QB drop)",
+     "juke 0.83 s (crossover drop step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_7step_Big",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_7step_Big.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.63 s",
+   "auto_desc": "P01 (carrier): moves 6.7 m backward, turns 91 deg right, juke at 0.87 s, secures the ball at 0.63 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_7step_Big__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp",
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.74,
+     "travel_dir_deg": 178.0,
+     "turn_deg": -91.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.17,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.87,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 4.0,
+       "forward_speed": 1.4,
+       "speed": 4.2,
+       "net_lateral_m": 0.26
+      },
+      "backpedal": {
+       "dist": 6.74
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.26,
+      "spin": {
+       "hips_turn": -116.0,
+       "shoulders_turn": -106.0,
+       "over_s": 1.03,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.6,
+       "net_m": 0.26
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.917,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 7-step drop (big steps)",
+    "desc": "From under center the QB opens to his right and drops back about 6 m in long crossover steps with the ball at his chest from ~0.6 s, gathers with a low plant around 1.9-2.0 s and sets side-on at the end.",
+    "verdict": "usable",
+    "use": "Under-center 7-step (deep) drop.",
+    "notes": "'ball secured 0.63 s' is the snap reaching his chest; 'juke 0.87 s' is a crossover step. Set at ~2.3-2.57 s.",
+    "detector_wrong": [
+     "auto: catch running (it is a QB drop)",
+     "juke 0.87 s (crossover drop step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_7step_Hitch",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_7step_Hitch.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Run forward and right 1.3 m",
+   "auto_desc": "P01 (carrier): moves 1.3 m forward and right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_7step_Hitch__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.34,
+     "travel_dir_deg": -59.0,
+     "turn_deg": 22.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.14,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": 25.0,
+       "over_s": 0.67,
+       "path_turn": 177.0,
+       "low_pelvis": 0.65
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 4.7,
+       "net_m": -1.14
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.658,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB hitch step at the end of a deep drop (hitch only)",
+    "desc": "Already set side-on with the ball at his chest, the QB sinks low (~0.5 s), then steps up about 1.3 m on a diagonal and resets, ready to throw.",
+    "verdict": "usable",
+    "use": "Pocket hitch / step-up after a deep drop (chain after a 7-step drop).",
+    "notes": "Only the hitch: there is no drop in this clip (compare QB_Drop_UC_7step_Hitch_v03, which has the full drop). The auto 'run forward and right' is the step-up in the side-on frame.",
+    "detector_wrong": [
+     "auto: run forward and right (it is the hitch step-up)",
+     "index release 1.23 s"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_7step_Hitch_v03",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_7step_Hitch_v03.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 3.6 m/s (3.3 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 4.6 m backward, turns 98 deg right, juke at 0.80 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_7step_Hitch_v03__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackDropsUC"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.56,
+     "travel_dir_deg": 172.0,
+     "turn_deg": -98.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.8,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 3.3,
+       "forward_speed": 1.3,
+       "speed": 3.6,
+       "net_lateral_m": 0.61
+      },
+      "backpedal": {
+       "dist": 4.56
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.61,
+      "spin": {
+       "hips_turn": -129.0,
+       "shoulders_turn": -116.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 4.2,
+       "net_m": 0.61
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.871,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 7-step drop with a hitch",
+    "desc": "From under center the QB opens to his right and drops back about 6 m in crossover steps with the ball at his chest, sinks into a deep gather around 1.5 s, hitches up and sets side-on from ~2.3 s to the end.",
+    "verdict": "usable",
+    "use": "Under-center 7-step drop with hitch (deep routes).",
+    "notes": "'juke 0.80 s' is the crossover drop step, not a juke. Full drop plus hitch; QB_Drop_UC_7step_Hitch is just the hitch part.",
+    "detector_wrong": [
+     "auto: juke to his left (crossover drop step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_Rollout_LT",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_Rollout_LT.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.37 s",
+   "auto_desc": "P01 (carrier): moves 7.8 m to his left, juke at 0.77 s, holds an arm out straight at 0.70 s, secures the ball at 1.37 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.67,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_Rollout_LT__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.76,
+     "travel_dir_deg": 102.0,
+     "turn_deg": 19.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.1,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 0.77,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.8,
+       "forward_speed": 2.9,
+       "speed": 3.4,
+       "net_lateral_m": 7.6
+      },
+      "arm_extended": {
+       "t": 0.7,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "lateral": {
+       "dist": 7.76,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 7.6,
+      "spin": {
+       "hips_turn": 139.0,
+       "shoulders_turn": 135.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 0.0,
+       "net_m": 7.6
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center rollout to the left, ending on the run ready to throw",
+    "desc": "From under center the QB opens to his left, drops back and curves round on a wide arc to his left, then runs forward-left with the ball up by his shoulder, chest turning to face downfield ready to throw on the run.",
+    "verdict": "usable",
+    "use": "Sprint-out / rollout to the left; throw on the run.",
+    "notes": "'ball secured 1.37 s' is the ball coming up to his carry; no catch. 'arm extended 0.70 s' and 'juke 0.77 s' are the open/drop step. Ends left of and slightly ahead of his start.",
+    "detector_wrong": [
+     "auto: catch running (it is a rollout)",
+     "juke 0.77 s (drop step)",
+     "arm extended 0.70 s"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Drop_UC_Rollout_RT",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Drop_UC_Rollout_RT.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.0,
+   "n_men": 1,
+   "auto_title": "Run to his right 7.5 m",
+   "auto_desc": "P01 (player): moves 7.5 m to his right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.93,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Drop_UC_Rollout_RT__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.53,
+     "travel_dir_deg": -107.0,
+     "turn_deg": -42.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 7.53,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.22,
+      "spin": {
+       "hips_turn": -143.0,
+       "shoulders_turn": -114.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 2.0,
+       "net_m": -7.22
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center rollout to the right",
+    "desc": "From under center the QB opens to his right, drops back and curves round on a wide arc to his right, then runs along to his right side-on, ending set with the ball at his chest.",
+    "verdict": "usable",
+    "use": "Sprint-out / rollout to the right.",
+    "notes": "The ball is only drawn at his chest at the very end (~2.9 s); for most of the run his hands are apart (one-hand carry or the sheet misses it). Ends behind and to the right of his start.",
+    "detector_wrong": [
+     "index release 2.93 s"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Dropback_3step_Normal",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Dropback_3step_Normal.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Catch on the move, ball secured at 0.63 s",
+   "auto_desc": "P01 (carrier): moves 2.0 m backward, turns 83 deg right, juke at 0.67 s, secures the ball at 0.63 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Dropback_3step_Normal__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.01,
+     "travel_dir_deg": -179.0,
+     "turn_deg": -83.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.13,
+       "hands_gap": 0.23
+      },
+      "juke": {
+       "t": 0.67,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.7,
+       "forward_speed": 0.7,
+       "speed": 2.8,
+       "net_lateral_m": -0.03
+      },
+      "backpedal": {
+       "dist": 2.01
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.03,
+      "spin": {
+       "hips_turn": -104.0,
+       "shoulders_turn": -105.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.8,
+       "net_m": -0.03
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 3-step drop",
+    "desc": "From under center the QB opens to his right, takes three steps back (about 2 m) with the ball at his chest from ~0.6 s and sets side-on, holding the set to the end.",
+    "verdict": "usable",
+    "use": "Under-center 3-step drop.",
+    "notes": "'ball secured 0.63 s' is the snap reaching his chest; 'juke 0.67 s' is the plant step. One of several near-identical UC 3-step drops (QB_Drop_UC_3step_Quick, QB_DropBack_1316_3_UC_3_Step_Quick_v01, QB_Drop_UC_3step_Big); not frame-identical to any.",
+    "detector_wrong": [
+     "auto: catch on the move (it is a QB drop)",
+     "juke 0.67 s (plant step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Dropback_7step_Normal",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Dropback_7step_Normal.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.13,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.60 s",
+   "auto_desc": "P01 (carrier): moves 5.9 m backward, turns 90 deg right, juke at 0.87 s, secures the ball at 0.60 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Dropback_7step_Normal__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.9,
+     "travel_dir_deg": -178.0,
+     "turn_deg": -90.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.6,
+       "hands_together_t": 0.1,
+       "hands_gap": 0.17
+      },
+      "juke": {
+       "t": 0.87,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.9,
+       "forward_speed": 2.0,
+       "speed": 4.4,
+       "net_lateral_m": -0.2
+      },
+      "backpedal": {
+       "dist": 5.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.2,
+      "spin": {
+       "hips_turn": -118.0,
+       "shoulders_turn": -112.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.7,
+       "net_m": -0.2
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center 7-step drop",
+    "desc": "From under center the QB opens to his right and drops back about 5.5 m with the ball at his chest from ~0.6 s, gathers low around 1.6 s and sets side-on at the end.",
+    "verdict": "usable",
+    "use": "Under-center 7-step drop.",
+    "notes": "'ball secured 0.60 s' is the snap reaching his chest; 'juke 0.87 s' is a crossover drop step. Ends at the set (2.13 s) with little hold. Slightly shorter and quicker than QB_Drop_UC_7step_Big.",
+    "detector_wrong": [
+     "auto: catch running (it is a QB drop)",
+     "juke 0.87 s (crossover drop step)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Dropback_Rollout_L",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Dropback_Rollout_L.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.33,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.97 s",
+   "auto_desc": "P01 (carrier): moves 11.2 m to his left, turns 55 deg left, secures the ball at 0.97 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.97,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Dropback_Rollout_L__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.18,
+     "travel_dir_deg": 118.0,
+     "turn_deg": 55.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.97,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.26
+      },
+      "lateral": {
+       "dist": 11.18,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 9.88,
+      "spin": {
+       "hips_turn": 144.0,
+       "shoulders_turn": 116.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": 9.88
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Under-center rollout to the left",
+    "desc": "From under center the QB opens to his left, drops back and curves round to run to his left with the ball at his chest from ~1.0 s, turning his shoulders downfield to throw on the run by the end.",
+    "verdict": "usable",
+    "use": "Sprint-out / rollout to the left; throw on the run.",
+    "notes": "'ball secured 0.97 s' is the ball coming up to his chest; no catch. Steady running section ~1.5-3.3 s. Ends well to his left and slightly ahead of his start; a tighter arc than QB_Drop_UC_Rollout_LT.",
+    "detector_wrong": [
+     "auto: catch running (it is a rollout)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Dropback_Rollout_R",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\QB_Dropback_Rollout_R.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 1,
+   "auto_title": "Run to his right 11.9 m, turns 96 deg right",
+   "auto_desc": "P01 (player): moves 11.9 m to his right, turns 96 deg right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Dropback_Rollout_R__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.87,
+     "travel_dir_deg": -112.0,
+     "turn_deg": -96.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -10.98,
+      "spin": {
+       "hips_turn": -144.0,
+       "shoulders_turn": -116.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 2.1,
+       "net_m": -10.98
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Under-center rollout to the right",
+    "desc": "From under center the QB opens to his right, drops back and curves round to run about 10 m to his right, shoulders turned toward the line at the end ready to throw on the run.",
+    "verdict": "usable",
+    "use": "Sprint-out / rollout to the right; throw on the run.",
+    "notes": "The ball is drawn at his chest only around 1.1 s; for the rest his hands are apart (one-hand carry or the sheet misses it). Long steady run ~1.5-3.37 s.",
+    "detector_wrong": [
+     "index release 3.20 s"
+    ]
+   }
+  },
+  {
+   "capture": "RFSTNBK4_Run_WR_Fair_Catch_Stand_Looping__Floco_",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\RFSTNBK4_Run_WR_Fair_Catch_Stand_Looping__Floco_.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.17 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_RFSTNBK4_Run_WR_Fair_Catch_Stand_Looping__Floco___P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackCatchStand"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "R",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.01,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": 6.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.2,
+       "net_m": -0.01
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing fair-catch signal (looping)",
+    "desc": "Standing still, one arm raised straight above his head in the fair-catch signal for the whole clip, the other arm moving slightly in front of his chest.",
+    "verdict": "usable",
+    "use": "Punt returner signalling a fair catch while waiting under the ball (loop).",
+    "notes": "Gap-filler: fair catch. Only the signal/wait loop (1.03 s); the catch itself is not in this clip. 'arm extended 0.17 s' is the raised arm, held throughout.",
+    "detector_wrong": [
+     "index release 0.10 s",
+     "arm extended 0.17 s (the arm is up the whole clip)"
+    ]
+   }
+  },
+  {
+   "capture": "SPCI_Backpedal_Reach_INT_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SPCI_Backpedal_Reach_INT_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.8,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 5.4 m/s (path turns 139 deg)",
+   "auto_desc": "P01 (player): moves 1.6 m to his right, cut at 5.67 s, holds an arm out straight at 0.43 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.67,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 7.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_SPCI_Backpedal_Reach_INT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackIntCatch"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.58,
+     "travel_dir_deg": -93.0,
+     "turn_deg": 1.0,
+     "peak_speed": 11.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 5.67,
+       "path_turn": 139.0,
+       "body_turn": 8.0,
+       "side": "left",
+       "speed": 5.4
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.58,
+      "spin": {
+       "hips_turn": 110.0,
+       "shoulders_turn": 121.0,
+       "over_s": 1.23,
+       "path_turn": 25.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 5.8,
+       "peak_right_ms": 3.5,
+       "net_m": -1.58
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender drill: repeated backpedal, break and reach for an interception",
+    "desc": "A long multi-rep capture: the defender backpedals, turns and breaks forward, runs a loop and repeats the circuit about three times; at about 3.4-3.5 s and 5.1-5.2 s he is bent forward with the ball drawn at his chest (low reach/secure).",
+    "verdict": "usable",
+    "use": "Source for a backpedal-break-interception clip (cut one rep); defender INT on a ball in front of him.",
+    "notes": "Gap-filler: interception. Needs trimming: the 7.8 s capture is several reps of the same drill run in a loop. The reach/INT moments are not marked by the detector; the ball appears at his chest ~3.4-3.5 s and ~5.1-5.2 s, but the sheet's frames are too sparse to pin where the hands meet the ball (it looks low, around waist/knee height in front). 'cut 5.67 s' is a break in the drill loop.",
+    "detector_wrong": [
+     "auto: cut to his left (it is a looping backpedal/break drill)",
+     "arm extended 0.43 s",
+     "index release 7.20 s"
+    ]
+   }
+  },
+  {
+   "capture": "SplitBacks_UC_HB_Counter_RH4or6_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SplitBacks_UC_HB_Counter_RH4or6_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.17,
+   "n_men": 2,
+   "auto_title": "2 men: run forward and right 4.7 m",
+   "auto_desc": "First contact at 1.53 s. P01 (player): moves 4.7 m forward and right, ends standing. P02 (player): moves 4.3 m backward, turns 227 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.53,
+   "key_moments": [
+    {
+     "t": 1.53,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Counter_RH4or6_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.73,
+     "travel_dir_deg": -54.0,
+     "turn_deg": -42.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.82,
+      "spin": {
+       "hips_turn": -68.0,
+       "shoulders_turn": -52.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.3,
+       "net_m": -3.82
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Counter_RH4or6_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.35,
+     "travel_dir_deg": 153.0,
+     "turn_deg": 227.0,
+     "peak_speed": 3.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.35
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.95,
+      "spin": {
+       "hips_turn": 225.0,
+       "shoulders_turn": 248.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.5,
+       "net_m": 1.95
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-backs under-center counter handoff, back runs forward-right",
+    "desc": "The back (P01) comes out of a low stance off to one side, runs diagonally forward-right across behind the line, and takes the handoff from the QB (P02), who is dropping back toward him, at about 1.53-1.7 s; he runs on forward-right with the ball.",
+    "verdict": "usable",
+    "use": "Split-backs / pro-set HB counter handoff (4 or 6 hole).",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Named roles are right (P01 back, P02 QB). Mesh ~1.53-1.7 s; the back has it at his belly by ~1.9 s. Ends at 2.17 s, soon after the handoff.",
+    "detector_wrong": [
+     "auto: 2 men run forward and right (it is a handoff)"
+    ]
+   }
+  },
+  {
+   "capture": "SplitBacks_UC_HB_Draw_RH0_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SplitBacks_UC_HB_Draw_RH0_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.53 s",
+   "auto_desc": "P01 (receiver): moves 5.0 m forward, juke at 0.63 s, secures the ball at 1.53 s, ends crouched. P02 (receiver): moves 6.6 m backward, turns 78 deg right, juke at 0.90 s, secures the ball at 1.93 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Draw_RH0_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.99,
+     "travel_dir_deg": 23.0,
+     "turn_deg": 14.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.53,
+       "hands_together_t": 1.5,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.63,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.2,
+       "forward_speed": 0.9,
+       "speed": 2.4,
+       "net_lateral_m": 1.91
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.91,
+      "spin": {
+       "hips_turn": -46.0,
+       "shoulders_turn": -2.0,
+       "over_s": 0.7,
+       "path_turn": 48.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.3,
+       "net_m": 1.91
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.866,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Draw_RH0_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.6,
+     "travel_dir_deg": 179.0,
+     "turn_deg": -78.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.93,
+       "hands_together_t": 1.9,
+       "hands_gap": 0.27
+      },
+      "juke": {
+       "t": 0.9,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.0,
+       "forward_speed": 1.2,
+       "speed": 3.2,
+       "net_lateral_m": 0.15
+      },
+      "backpedal": {
+       "dist": 6.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.15,
+      "spin": {
+       "hips_turn": -115.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.4,
+       "net_m": 0.15
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-backs under-center draw handoff, back runs straight ahead",
+    "desc": "The back (P01), offset to one side, steps up and bends in behind the QB (P02), who drops back toward him; the handoff is at about 1.25-1.45 s and the back runs on straight ahead with the ball.",
+    "verdict": "usable",
+    "use": "Split-backs HB draw (0 hole) handoff.",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Named roles are right. Mesh ~1.25-1.45 s; ball secured 1.53 s is right. 'ball secured P02 1.93 s' is the QB's fake; 'juke 0.63 s / 0.90 s' are the back stepping out and the QB turning. The back's track ends ~2.3 s.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 receiver (back and QB)",
+     "juke P01 0.63 s / P02 0.90 s",
+     "ball secured P02 1.93 s (QB fake)",
+     "auto: catch running"
+    ]
+   }
+  },
+  {
+   "capture": "SplitBacks_UC_HB_Draw_RH1_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SplitBacks_UC_HB_Draw_RH1_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.0,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.5 s, the defender stays up",
+   "auto_desc": "First contact at 1.37 s. P01 (receiver): moves 3.7 m forward and right, juke at 0.57 s, secures the ball at 1.50 s, ends standing. P02 (defender): moves 6.7 m backward, turns 95 deg right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.37,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Draw_RH1_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.73,
+     "travel_dir_deg": -33.0,
+     "turn_deg": 23.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.5,
+       "hands_together_t": 1.47,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 0.57,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.5,
+       "forward_speed": 0.0,
+       "speed": 2.5,
+       "net_lateral_m": -2.03
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.03,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": -11.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.5,
+       "net_m": -2.03
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.862,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_SplitBacks_UC_HB_Draw_RH1_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.69,
+     "travel_dir_deg": 175.0,
+     "turn_deg": -95.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 6.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.57,
+      "spin": {
+       "hips_turn": -197.0,
+       "shoulders_turn": -209.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 3.7,
+       "net_m": 0.57
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-backs under-center draw handoff, back steps across then runs ahead",
+    "desc": "The back (P01), offset to one side, steps across behind the QB (P02) and then runs forward; the QB drops back to him and hands off at about 1.37-1.5 s, and the back runs on straight ahead with the ball.",
+    "verdict": "usable",
+    "use": "Split-backs HB draw (1 hole) handoff.",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Named roles are right (P01 back, P02 QB). Mesh ~1.37-1.5 s; ball secured 1.50 s is right. 'juke 0.57 s' is the back's first step across. The back's track ends ~2.1 s.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 defender (back and QB)",
+     "juke 0.57 s (first step across)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Split_Pro_3pt_Draw_Lt_PA_Dropback",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Split_Pro_3pt_Draw_Lt_PA_Dropback.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.23,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.8 s, the defender stays up",
+   "auto_desc": "First contact at 1.63 s. P01 (defender): moves 5.8 m backward, turns 85 deg right, ends standing. P02 (receiver): moves 5.2 m forward and right, juke at 0.57 s, secures the ball at 1.80 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.63,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_Draw_Lt_PA_Dropback__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.82,
+     "travel_dir_deg": -179.0,
+     "turn_deg": -85.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.82
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.11,
+      "spin": {
+       "hips_turn": -195.0,
+       "shoulders_turn": -188.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 3.6,
+       "net_m": -0.11
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.927,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_Draw_Lt_PA_Dropback__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.24,
+     "travel_dir_deg": -32.0,
+     "turn_deg": -6.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.8,
+       "hands_together_t": 1.7,
+       "hands_gap": 0.22
+      },
+      "juke": {
+       "t": 0.57,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.9,
+       "forward_speed": 0.4,
+       "speed": 2.0,
+       "net_lateral_m": -2.76
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.76,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 15.0,
+       "over_s": 0.8,
+       "path_turn": 33.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.9,
+       "net_m": -2.76
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-back draw handoff from a three-point stance (to the left)",
+    "desc": "P01 (the QB) holds the ball from about 1.0 s and drops back while P02 (the back) comes out of a three-point stance, steps across and runs forward; the handoff is at about 1.63-1.8 s and P02 runs on with the ball. The QB keeps backing away with his hands together at his chest (play-action fake).",
+    "verdict": "usable",
+    "use": "Pro/split-back HB draw handoff from a three-point stance, QB carrying out a play-action fake.",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Named roles are right (P01 QB, P02 back); the detector's defender/receiver roles are wrong. Mesh ~1.63-1.8 s; 'ball secured P02 1.80 s' is right. The QB keeps a ball marker after the mesh because his hands stay together at his chest (fake); there is one ball. Mirror-side companion of Split_Pro_3pt_Draw_Rt_PA_Dropback (high_Catching_003).",
+    "detector_wrong": [
+     "role: P01 defender (actually the QB)",
+     "role: P02 receiver (actually the back)",
+     "juke P02 0.57 s (back coming out of his stance)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Split_Pro_3pt_HB_Rt_Counter_Lt_PA_Dropback",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Split_Pro_3pt_HB_Rt_Counter_Lt_PA_Dropback.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 2.30 s",
+   "auto_desc": "P01 (receiver): moves 5.8 m backward, turns 86 deg right, secures the ball at 2.30 s, ends standing. P02 (receiver): moves 6.3 m to his left, turns 67 deg left, juke at 1.93 s, secures the ball at 1.40 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_HB_Rt_Counter_Lt_PA_Dropback__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.75,
+     "travel_dir_deg": -169.0,
+     "turn_deg": -86.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.3,
+       "hands_together_t": 2.3,
+       "hands_gap": 0.26
+      },
+      "backpedal": {
+       "dist": 5.75
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.09,
+      "spin": {
+       "hips_turn": -180.0,
+       "shoulders_turn": -184.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.6,
+       "net_m": -1.09
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_HB_Rt_Counter_Lt_PA_Dropback__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.35,
+     "travel_dir_deg": 71.0,
+     "turn_deg": 67.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.4,
+       "hands_gap": 0.51
+      },
+      "juke": {
+       "t": 1.93,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 2.0,
+       "forward_speed": 5.0,
+       "speed": 5.4,
+       "net_lateral_m": 5.99
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.99,
+      "spin": {
+       "hips_turn": 107.0,
+       "shoulders_turn": 113.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.0,
+       "net_m": 5.99
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-back counter handoff: back crosses in front of the QB and runs to his left",
+    "desc": "P01 (the QB) has the ball from the snap, turns away from the line and then back toward P02 (the back), who comes out of a three-point stance and runs across in front of him; the handoff is at about 1.4-1.6 s and the back runs on with the ball. The QB then backs away holding his hands at his chest (play-action fake).",
+    "verdict": "usable",
+    "use": "Pro/split-back HB counter handoff (back running left), QB carrying out a play-action fake.",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Named roles are right (P01 QB, P02 back). Mesh ~1.4-1.6 s ('ball secured P02 1.40 s' is right). 'ball secured P01 2.30 s' is the QB's hands-together fake after the handoff. 'juke P02 1.93 s' is the back cutting after the mesh. The back's track ends ~2.0 s.",
+    "detector_wrong": [
+     "ball secured P01 2.30 s (QB fake after the handoff)",
+     "juke P02 1.93 s",
+     "role: P01 receiver / P02 receiver (QB and back)",
+     "auto: catch running"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_0_Jump_ReachSide",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_0_Jump_ReachSide.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.83,
+   "n_men": 1,
+   "auto_title": "Jog backward 3.8 m",
+   "auto_desc": "P01 (player): moves 3.8 m backward, holds an arm out straight at 0.27 s, leap at 0.43 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_0_Jump_ReachSide__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.84,
+     "travel_dir_deg": -160.0,
+     "turn_deg": 7.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.43,
+       "air_s": 0.17,
+       "low_foot_max": 0.56,
+       "speed": 2.4
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.33
+      },
+      "backpedal": {
+       "dist": 3.84
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.3,
+      "spin": {
+       "hips_turn": 59.0,
+       "shoulders_turn": 51.0,
+       "over_s": 0.93,
+       "path_turn": 9.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -1.3
+      },
+      "air": {
+       "lower_foot_max": 0.56,
+       "frames_both_up": 5
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Backpedal, short jump and swat reaching out front-side at head height",
+    "desc": "Backpedalling, he jumps at about 0.35-0.5 s and swings one arm out in front of him and across to his right at about head height (around 0.43-0.6 s), lands and keeps backpedalling to the end.",
+    "verdict": "usable",
+    "use": "Backpedalling defender jumping to deflect a pass thrown at head height in front of / beside him.",
+    "notes": "Swat ~0.43-0.6 s at the top of the jump. The hand reaches about head height out in front and to the side, not straight above the head (compare Swat_Backpedal_0_AboveHead_ReachSide in high_Catching_003). The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate.",
+    "detector_wrong": [
+     "auto: jog backward (it is a backpedal jump swat)",
+     "index release 0.27 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_45_Jump",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_45_Jump.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 1,
+   "auto_title": "Jog back and right 3.9 m",
+   "auto_desc": "P01 (player): moves 3.9 m back and right, leap at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_45_Jump__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.91,
+     "travel_dir_deg": -145.0,
+     "turn_deg": 42.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.37,
+       "low_foot_max": 0.61,
+       "speed": 1.9
+      },
+      "backpedal": {
+       "dist": 3.91
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.25,
+      "spin": {
+       "hips_turn": 83.0,
+       "shoulders_turn": 67.0,
+       "over_s": 1.17,
+       "path_turn": 9.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -2.25
+      },
+      "air": {
+       "lower_foot_max": 0.61,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, full jump and swat above the head",
+    "desc": "Backpedalling back and to his right, he takes off at about 0.3 s into a full jump (pelvis high ~0.3-0.75 s) with one arm straight up above his head, reaching slightly to his front-left at about 0.5-0.6 s; he lands about 0.8 s, turns to face forward-left and backpedals on.",
+    "verdict": "usable",
+    "use": "Backpedalling defender leaping to bat a high throw over him (ball coming from his front-left).",
+    "notes": "Swat at the top of the jump ~0.5-0.6 s ('leap' 0.53 s). Long backpedal tail after landing (~0.9-2.3 s). The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate. Similar to Swat_Backpedal_45_Jump_ReachSide (high_Catching_003) but the arm goes straight up here rather than out to the side.",
+    "detector_wrong": [
+     "auto: jog back and right (it is a backpedal jump swat)",
+     "index release 0.20 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_135_Above_Head_Over_Shoulder_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_135_Above_Head_Over_Shoulder_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.07,
+   "n_men": 1,
+   "auto_title": "Run forward 6.0 m",
+   "auto_desc": "P01 (player): moves 6.0 m forward, holds an arm out straight at 0.27 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_135_Above_Head_Over_Shoulder_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.98,
+     "travel_dir_deg": 26.0,
+     "turn_deg": 2.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.59,
+      "spin": {
+       "hips_turn": 28.0,
+       "shoulders_turn": -5.0,
+       "over_s": 0.4,
+       "path_turn": 6.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 0.0,
+       "net_m": 2.59
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running swat, arm straight up and back over the shoulder",
+    "desc": "Running forward (drifting slightly left), he throws one arm straight up above his head and back over his left shoulder at about 0.27-0.45 s without jumping, then keeps running.",
+    "verdict": "usable",
+    "use": "Defender trailing a receiver, batting a ball coming over his shoulder from behind (deep coverage).",
+    "notes": "Swat ~0.27-0.4 s. Very little lead-in. The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate. Same move as Swat_Run_135_Above_Head_Over_Shoulder_v02, which adds a small hop.",
+    "detector_wrong": [
+     "index release 0.10 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_135_Above_Head_Over_Shoulder_v02",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_135_Above_Head_Over_Shoulder_v02.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Run forward 5.3 m",
+   "auto_desc": "P01 (player): moves 5.3 m forward, holds an arm out straight at 0.37 s, leap at 0.30 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_135_Above_Head_Over_Shoulder_v02__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.29,
+     "travel_dir_deg": 30.0,
+     "turn_deg": 12.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.3,
+       "air_s": 0.07,
+       "low_foot_max": 0.3,
+       "speed": 6.1
+      },
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.67,
+      "spin": {
+       "hips_turn": 46.0,
+       "shoulders_turn": 78.0,
+       "over_s": 0.6,
+       "path_turn": 1.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 5.7,
+       "peak_right_ms": 0.0,
+       "net_m": 2.67
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running hop swat, arm straight up and back over the shoulder",
+    "desc": "Running forward (drifting slightly left), he hops at about 0.25-0.4 s and raises one arm straight above his head, reaching back over his shoulder (0.3-0.55 s), then lands and runs on.",
+    "verdict": "usable",
+    "use": "Defender trailing a receiver, batting a ball coming over his shoulder from behind.",
+    "notes": "Swat ~0.3-0.5 s at the top of the hop; the hand is above and slightly behind the head. The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate. Second take of Swat_Run_135_Above_Head_Over_Shoulder_v01 (with a hop), not a copy.",
+    "detector_wrong": [
+     "index release 0.80 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Helmet_FBOCT_0260_2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Helmet_FBOCT_0260_2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Run forward 6.0 m, turns 139 deg left",
+   "auto_desc": "P01 (player): moves 6.0 m forward, turns 139 deg left, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Helmet_FBOCT_0260_2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.97,
+     "travel_dir_deg": -15.0,
+     "turn_deg": 139.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.55,
+      "spin": {
+       "hips_turn": 168.0,
+       "shoulders_turn": 111.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 5.0,
+       "net_m": -1.55
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running swat reaching up to his left, then pulls up and turns back",
+    "desc": "Running forward, he twists and swings one arm up and across to his left at about head/shoulder height around 0.2-0.45 s, reaches out in front at about chest-shoulder height around 0.6 s, then slows, turns about 140 deg to his left and stands looking back the way the ball came.",
+    "verdict": "usable",
+    "use": "Defender breaking up a ball thrown from behind him, then turning to look for the ball / play.",
+    "notes": "The swat moment is not clear-cut on the sheet: the best candidate is the arm swing at ~0.2-0.45 s (hand about head height, to his left); the later arm-out at ~0.6 s is lower (shoulder). The sheet can't settle which frame makes contact. The turn-back ends standing at ~1.9 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: run forward 6.0 m (the swat and turn-back are the point)",
+     "index release 0.13 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Helmet_FBOCT_0260_3",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Helmet_FBOCT_0260_3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Sprint forward and right 5.7 m, turns 45 deg right",
+   "auto_desc": "P01 (player): moves 5.7 m forward and right, turns 45 deg right, holds an arm out straight at 0.37 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Helmet_FBOCT_0260_3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.66,
+     "travel_dir_deg": -48.0,
+     "turn_deg": -45.0,
+     "peak_speed": 6.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.19,
+      "spin": {
+       "hips_turn": -53.0,
+       "shoulders_turn": -49.0,
+       "over_s": 0.83,
+       "path_turn": 1.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 5.1,
+       "net_m": -4.19
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprinting swat reaching back at head height, hands come together after",
+    "desc": "Sprinting forward and slightly right, he reaches one arm up and back at about head height around 0.2-0.4 s, then brings both hands together in front of his chest (~0.6-0.85 s) and keeps sprinting.",
+    "verdict": "usable",
+    "use": "Defender in trail position, deflecting a ball from behind at head height while running.",
+    "notes": "Swat ~0.2-0.4 s (reach up and back near the helmet). The ball marker drawn at his chest ~0.63-0.87 s is his hands meeting in front of him; the sheet can't tell whether that is a two-hand follow-through or a clutch/catch, so do not use it as an interception. The swat is drawn only as an arm reach.",
+    "detector_wrong": [
+     "arm extended 0.37 s (the high reach is ~0.2-0.37 s)",
+     "ball drawn at the chest 0.63-0.87 s (hands together, not a held ball)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Helmet_InFront_v5",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Helmet_InFront_v5.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.63,
+   "n_men": 1,
+   "auto_title": "Run forward 7.0 m",
+   "auto_desc": "P01 (player): moves 7.0 m forward, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Helmet_InFront_v5__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.04,
+     "travel_dir_deg": 1.0,
+     "turn_deg": -13.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.07,
+      "spin": {
+       "hips_turn": -38.0,
+       "shoulders_turn": -27.0,
+       "over_s": 0.37,
+       "path_turn": 4.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.0,
+       "net_m": 0.07
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running hop swat at head height in front",
+    "desc": "Running forward, he hops at about 0.25-0.45 s and reaches one arm up and forward to about helmet height in front of him (0.23-0.4 s), lands, slows into short choppy steps and settles in a low stance by the end.",
+    "verdict": "usable",
+    "use": "Defender breaking on a ball thrown across in front of him at head height.",
+    "notes": "Swat ~0.25-0.4 s; the 'arm extended' mark at 0.23 s is about right. Hand at helmet height out in front, matching the name. After ~1.0 s he chops his feet nearly in place. The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate.",
+    "detector_wrong": [
+     "index release 0.10 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Above_Head_Side_Far_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Above_Head_Side_Far_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): moves 0.7 m to his right, holds an arm out straight at 0.07 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Above_Head_Side_Far_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.66,
+     "travel_dir_deg": -77.0,
+     "turn_deg": 7.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.64,
+      "spin": {
+       "hips_turn": 31.0,
+       "shoulders_turn": 34.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 1.2,
+       "net_m": -0.64
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing rise and swat above the head, reaching far out to his left",
+    "desc": "From a ready stance he rises onto his toes (~0.1-0.3 s) and reaches one arm up above his head and far out to his left (about 0.1-0.6 s), then sinks back, steps about 1 m back to his right and settles in a stance.",
+    "verdict": "usable",
+    "use": "Stationary defender / lineman reaching to bat a pass thrown wide of him.",
+    "notes": "Swat ~0.2-0.5 s. No real jump (pelvis up only ~0.2 m). The reach goes out to the side ('Far'); in the side view the hand is only a little above the head because the arm is out sideways. Settled stance ~1.2-2.2 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: in place (the arm reach is the point)",
+     "index release 0.17 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Above_Head_Side_Turn_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Above_Head_Side_Turn_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.73,
+   "n_men": 1,
+   "auto_title": "Turns 87 deg right in place",
+   "auto_desc": "P01 (player): moves 0.9 m to his right, turns 87 deg right, holds an arm out straight at 0.27 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Above_Head_Side_Turn_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.9,
+     "travel_dir_deg": -84.0,
+     "turn_deg": -87.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.9,
+      "spin": {
+       "hips_turn": -140.0,
+       "shoulders_turn": -140.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.4,
+       "net_m": -0.9
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing rise and swat above the head to his left, then turns right",
+    "desc": "From a ready stance he rises (~0.1-0.3 s) and reaches one arm straight up above his head, out to his left (0.25-0.45 s), then turns about 90 deg to his right and steps back about 1 m, ending standing upright.",
+    "verdict": "usable",
+    "use": "Stationary defender batting a ball at his side, then turning to pursue/look to his right.",
+    "notes": "Swat ~0.25-0.45 s ('arm extended' 0.27 s is right). No real jump. Ends standing tall (1.3-1.73 s). The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: turns 87 deg right in place (the swat comes first)",
+     "index release 0.07 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Jump_High_Side_Turn_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Jump_High_Side_Turn_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Walk back and right 1.2 m",
+   "auto_desc": "P01 (player): moves 1.2 m back and right, holds an arm out straight at 0.30 s, leap at 0.57 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Jump_High_Side_Turn_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.2,
+     "travel_dir_deg": -141.0,
+     "turn_deg": -25.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.53,
+       "low_foot_max": 0.85,
+       "speed": 1.2
+      },
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.76,
+      "spin": {
+       "hips_turn": -101.0,
+       "shoulders_turn": -125.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.9,
+       "net_m": -0.76
+      },
+      "air": {
+       "lower_foot_max": 0.85,
+       "frames_both_up": 16
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing high jump, swat above the head, then turns and backs off",
+    "desc": "From a crouch he jumps high (pelvis up ~0.2-0.65 s) with one arm straight above his head (0.3-0.6 s), lands, turns about 90 deg to his right and steps back about 1.2 m, ending standing.",
+    "verdict": "usable",
+    "use": "Stationary defender / lineman leaping to bat a high pass, then turning to his right.",
+    "notes": "Swat at the top of the jump ~0.4-0.55 s; the hand is well above the head. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: walk back and right (the jump swat is the point)",
+     "index release 0.10 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Jump_High_Side_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Jump_High_Side_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): moves 0.8 m to his right, holds an arm out straight at 0.23 s, leap at 0.47 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Jump_High_Side_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.76,
+     "travel_dir_deg": -69.0,
+     "turn_deg": -25.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.47,
+       "low_foot_max": 0.79,
+       "speed": 1.1
+      },
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.71,
+      "spin": {
+       "hips_turn": -43.0,
+       "shoulders_turn": -48.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 1.1,
+       "net_m": -0.71
+      },
+      "air": {
+       "lower_foot_max": 0.79,
+       "frames_both_up": 14
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing high jump, swat above the head reaching to his left",
+    "desc": "From a crouch he jumps high (pelvis up ~0.15-0.65 s) with one arm straight up above his head, leaning out to his left (0.23-0.55 s), lands and settles standing, drifting a short way to his right.",
+    "verdict": "usable",
+    "use": "Stationary defender / lineman leaping to bat a high pass to his side.",
+    "notes": "Swat at the top of the jump ~0.4-0.55 s; hand well above the head. Ends standing ~0.8-1.67 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: in place (the jump swat is the point)",
+     "index release 0.77 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Jump_High_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Jump_High_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.9,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 1.77 s, leap at 0.57 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Jump_High_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.05,
+     "travel_dir_deg": null,
+     "turn_deg": -2.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.5,
+       "low_foot_max": 0.8,
+       "speed": 0.3
+      },
+      "arm_extended": {
+       "t": 1.77,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.05,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.3,
+       "net_m": -0.05
+      },
+      "air": {
+       "lower_foot_max": 0.8,
+       "frames_both_up": 15
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing high jump, swat straight above the head",
+    "desc": "From a crouch he jumps straight up (pelvis high ~0.1-0.6 s) with one arm straight above his head, slightly in front (0.4-0.6 s), lands in a crouch and stays in place.",
+    "verdict": "usable",
+    "use": "Lineman / stationary defender jumping to bat a pass at the line (batted ball).",
+    "notes": "Gap-filler: batted ball at the line. Swat at the top of the jump ~0.45-0.6 s ('leap' 0.57 s). The 'arm extended' mark at 1.77 s is after landing. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 1.77 s (the swat is at ~0.5 s)",
+     "auto: in place"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Stand_0_Jump_Side_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Stand_0_Jump_Side_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.2 m",
+   "auto_desc": "P01 (player): moves 1.2 m to his right, holds an arm out straight at 0.33 s, leap at 0.53 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Stand_0_Jump_Side_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.25,
+     "travel_dir_deg": -74.0,
+     "turn_deg": 5.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.27,
+       "low_foot_max": 0.39,
+       "speed": 2.0
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.2,
+      "spin": {
+       "hips_turn": 12.0,
+       "shoulders_turn": 19.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.0,
+       "net_m": -1.2
+      },
+      "air": {
+       "lower_foot_max": 0.39,
+       "frames_both_up": 8
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing jump, swat above the head angled out to his left",
+    "desc": "From a crouch he jumps (pelvis high ~0.2-0.6 s) with one arm up above his head, angled out to his left (0.33-0.6 s), lands in a crouch and settles, drifting about 1 m to his right overall.",
+    "verdict": "usable",
+    "use": "Stationary defender jumping to bat a pass to his side.",
+    "notes": "Swat ~0.35-0.55 s at the top of the jump. Lower and quicker than Swat_Stand_0_Jump_High_Side_v01. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "auto: jog to his right 1.2 m (it is a jump swat)",
+     "index release 0.33 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_AboveHead_Behind",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_AboveHead_Behind.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.6 m, turns 89 deg right",
+   "auto_desc": "P01 (player): moves 4.6 m forward and left, turns 89 deg right, holds an arm out straight at 0.27 s, leap at 0.47 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_AboveHead_Behind__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.6,
+     "travel_dir_deg": 44.0,
+     "turn_deg": -89.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.3,
+       "low_foot_max": 0.33,
+       "speed": 3.4
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.21,
+      "spin": {
+       "hips_turn": -89.0,
+       "shoulders_turn": -73.0,
+       "over_s": 1.43,
+       "path_turn": 5.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 0.0,
+       "net_m": 3.21
+      },
+      "air": {
+       "lower_foot_max": 0.33,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, leaping swat reaching back at crown height, then turns right",
+    "desc": "Drifting diagonally forward-left, he leaps (pelvis high ~0.15-0.6 s) and reaches one arm up and back behind his head to about the top of the helmet (0.27-0.5 s), lands about 0.7 s and turns about 90 deg to his right.",
+    "verdict": "usable",
+    "use": "Zone defender leaping to tip a ball going just over and behind his head.",
+    "notes": "Swat ~0.27-0.5 s. The hand only reaches about crown height (just above the helmet), lower than in Swat_Strafe_135_Jump_v1. Same footwork as Swat_Strafe_135_Jump_v1/v2 and Swat_Strafe_90_Helmet_WayBehind_v1 (legs frame-for-frame alike, ~0.06 s offset) but the arm swing differs, so it is a separate reach-height variant, not a copy. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.13 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_AboveHead_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_AboveHead_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.8 m",
+   "auto_desc": "P01 (player): moves 4.8 m forward and left, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_AboveHead_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.75,
+     "travel_dir_deg": 46.0,
+     "turn_deg": 26.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.42,
+      "spin": {
+       "hips_turn": 64.0,
+       "shoulders_turn": 86.0,
+       "over_s": 0.8,
+       "path_turn": 3.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 3.9,
+       "peak_right_ms": 0.0,
+       "net_m": 3.42
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, arm up above the head and slightly back",
+    "desc": "Running diagonally forward-left with his chest turned to his right, he raises one arm above his head and back behind it at about 0.23-0.45 s without jumping, then turns forward and runs on.",
+    "verdict": "usable",
+    "use": "Zone defender drifting while a ball goes over his head from behind.",
+    "notes": "Swat ~0.25-0.45 s; hand clearly above the head, a little behind. The swat is drawn only as an arm reach (no ball on the sheet), so the exact contact frame is an estimate.",
+    "detector_wrong": [
+     "index release 0.80 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_AboveHead_v3",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_AboveHead_v3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Run forward 6.0 m",
+   "auto_desc": "P01 (player): moves 6.0 m forward, holds an arm out straight at 0.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_AboveHead_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.04,
+     "travel_dir_deg": -22.0,
+     "turn_deg": -32.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.25,
+      "spin": {
+       "hips_turn": -56.0,
+       "shoulders_turn": -41.0,
+       "over_s": 1.17,
+       "path_turn": 2.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.3,
+       "net_m": -2.25
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Same take as Swat_Strafe_45_AboveHead_v1",
+    "desc": "Running diagonally forward-right, he reaches one arm up above his head and forward at about 0.3-0.5 s without jumping, then keeps running.",
+    "verdict": "duplicate",
+    "use": "Same as Swat_Strafe_45_AboveHead_v1.",
+    "notes": "Frame-for-frame the same as Swat_Strafe_45_AboveHead_v1 (identical poses at 0.17/0.33/0.50 s, same path, pelvis curve and speed), just 0.07 s shorter. Keep Swat_Strafe_45_AboveHead_v1: its name (ball from in front-side) fits the forward reach better than '135'. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 1.33 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_Chest_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Chest_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Run forward and left 5.3 m",
+   "auto_desc": "P01 (player): moves 5.3 m forward and left, holds an arm out straight at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Chest_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.31,
+     "travel_dir_deg": 42.0,
+     "turn_deg": 20.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.53,
+       "arm": "L",
+       "hold_s": 0.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.53,
+      "spin": {
+       "hips_turn": 74.0,
+       "shoulders_turn": 92.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 4.8,
+       "peak_right_ms": 0.0,
+       "net_m": 3.53
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, arm swept back at shoulder/chest height",
+    "desc": "Moving diagonally forward-left with his chest turned to his right, he sweeps one arm straight back behind him at about shoulder/upper-chest height around 0.3-0.4 s, then turns forward and runs on.",
+    "verdict": "usable",
+    "use": "Zone defender drifting while a chest-high ball is thrown behind or across him.",
+    "notes": "Swat ~0.3-0.4 s; the 'arm extended' mark at 0.53 s is the follow-through. The hand is at about shoulder height (roughly 1.5-1.6 m), the top of the 'Chest' band or a little above; a ball placed at mid-chest would pass just under the hand. Same family as Swat_Strafe_135_Chest_v2 (high_Catching_004). The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.53 s (swat ~0.3-0.4 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_Helmet_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Helmet_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.6 m",
+   "auto_desc": "P01 (player): moves 2.6 m to his left, holds an arm out straight at 1.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Helmet_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.62,
+     "travel_dir_deg": 68.0,
+     "turn_deg": -27.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.03,
+       "arm": "L",
+       "hold_s": 0.27
+      },
+      "lateral": {
+       "dist": 2.62,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.42,
+      "spin": {
+       "hips_turn": -40.0,
+       "shoulders_turn": -12.0,
+       "over_s": 0.37,
+       "path_turn": 4.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 0.0,
+       "net_m": 2.42
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting left, head-high swat reaching back to his left",
+    "desc": "Shuffling mostly to his left with a small rise (~0.3 s), he reaches one arm back and out to his left at about helmet height around 0.3-0.6 s, then settles standing facing forward.",
+    "verdict": "usable",
+    "use": "Zone defender sliding sideways, deflecting a head-high ball from behind him.",
+    "notes": "Swat ~0.33-0.55 s; the 'arm extended' mark at 1.03 s is late. Hand at helmet height behind/left, matching the name. Same footwork as Swat_Strafe_90_Helmet_Behind_v1 (legs alike frame-for-frame) but the arm reaches a different way, so a variant, not a copy. Ends standing ~1.1-1.5 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 1.03 s (swat ~0.35-0.55 s)",
+     "auto: jog to his left (the swat is the point)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_JumpHigh_InFront_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_JumpHigh_InFront_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Run forward 3.9 m",
+   "auto_desc": "P01 (player): moves 3.9 m forward, holds an arm out straight at 0.53 s, leap at 0.53 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_JumpHigh_InFront_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.93,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 16.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.4,
+       "low_foot_max": 0.68,
+       "speed": 3.2
+      },
+      "arm_extended": {
+       "t": 0.53,
+       "arm": "L",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.24,
+      "spin": {
+       "hips_turn": 62.0,
+       "shoulders_turn": 85.0,
+       "over_s": 0.7,
+       "path_turn": 4.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.1,
+       "net_m": -1.24
+      },
+      "air": {
+       "lower_foot_max": 0.68,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-right, high leap with the arm straight up in front",
+    "desc": "Running forward-right, he leaps high (pelvis up ~0.2-0.7 s) with one arm straight above his head, slightly in front (0.3-0.55 s), lands in a deep crouch about 0.9 s and stays low.",
+    "verdict": "usable",
+    "use": "Defender leaping to bat a high ball in front of him.",
+    "notes": "Swat at the top of the leap ~0.45-0.55 s ('leap; arm extended' 0.53 s). Ends in a low crouch, so blend out early if he must keep running. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 1.07 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_JumpHigh_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_JumpHigh_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward 5.8 m",
+   "auto_desc": "P01 (player): moves 5.8 m forward, holds an arm out straight at 0.23 s, leap at 0.50 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_JumpHigh_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.85,
+     "travel_dir_deg": 25.0,
+     "turn_deg": 17.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.5,
+       "air_s": 0.5,
+       "low_foot_max": 0.98,
+       "speed": 4.8
+      },
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": 25.0,
+       "shoulders_turn": 39.0,
+       "over_s": 0.2,
+       "path_turn": 1.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 0.2,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.98,
+       "frames_both_up": 15
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-left, high leap with both arms straight up",
+    "desc": "Running diagonally forward-left, he leaps high (pelvis up ~0.15-0.65 s) and reaches straight above his head (arm up from ~0.23 s, highest ~0.5-0.6 s), lands about 0.9 s into a crouch and steps on.",
+    "verdict": "usable",
+    "use": "Defender leaping to bat a high ball over him.",
+    "notes": "Swat at the top of the leap ~0.5-0.6 s; the 'arm extended' mark at 0.23 s is the take-off reach. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.23 s (the swat is at the top of the leap ~0.55 s)",
+     "index release 0.27 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_Jump_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Jump_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 1,
+   "auto_title": "Run forward 5.7 m, turns 123 deg right",
+   "auto_desc": "P01 (player): moves 5.7 m forward, turns 123 deg right, holds an arm out straight at 0.33 s, leap at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Jump_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.73,
+     "travel_dir_deg": 30.0,
+     "turn_deg": -123.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.33,
+       "low_foot_max": 0.33,
+       "speed": 3.6
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.9,
+      "spin": {
+       "hips_turn": -128.0,
+       "shoulders_turn": -92.0,
+       "over_s": 1.77,
+       "path_turn": 22.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.6,
+       "net_m": 2.9
+      },
+      "air": {
+       "lower_foot_max": 0.33,
+       "frames_both_up": 10
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, leaping swat back above the head, then turns right",
+    "desc": "Drifting diagonally forward-left, he leaps (pelvis high ~0.15-0.6 s) and reaches one arm up and back behind his head at about crown height (0.3-0.55 s), lands about 0.8 s, then turns about 120 deg to his right and walks/jogs on.",
+    "verdict": "usable",
+    "use": "Zone defender leaping to tip a ball going over and behind him, then turning to chase.",
+    "notes": "Swat ~0.33-0.55 s at the top of the leap; the hand goes well above the head at ~0.33 s and is still above the crown at ~0.53 s. Shares its footwork with Swat_Strafe_135_Jump_v2 (one-frame shift, arm held straight up longer there), Swat_Strafe_135_AboveHead_Behind (lower reach) and Swat_Strafe_90_Helmet_WayBehind_v1 (head-height reach): one base with different arm swings. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.20 s"
+    ]
+   }
+  }
+ ]
+}

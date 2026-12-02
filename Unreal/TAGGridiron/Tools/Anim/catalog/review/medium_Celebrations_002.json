@@ -1,0 +1,2937 @@
+{
+ "batch": "medium_Celebrations_002",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Celebrations_002.json",
+ "items": [
+  {
+   "capture": "PostPlay_16_OTF_Celeb_Wave_D1_V1",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_16_OTF_Celeb_Wave_D1_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 5.23,
+   "n_men": 1,
+   "auto_title": "Jog forward 2.8 m",
+   "auto_desc": "P01 (player): moves 2.8 m forward, holds an arm out straight at 1.13 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_OTF_Celeb_Wave_D1_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 2.76,
+     "travel_dir_deg": 0.0,
+     "turn_deg": -17.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.13,
+       "arm": "R",
+       "hold_s": 0.77
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": -34.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.9,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Jog in and wave one arm overhead",
+    "desc": "Jogs in, slows, and walks slowly forward waving one arm overhead from ~1.1 s to ~4.6 s.",
+    "verdict": "usable",
+    "use": "post-play wave to the crowd",
+    "notes": "Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_BC_15_Celeb_ChestPound_Var8",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_15_Celeb_ChestPound_Var8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 6,
+   "len_s": 6.87,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 2.2 m forward, turns 912 deg left, spin at 2.27 s, holds an arm out straight at 2.20 s, leap at 0.90 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.9,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_15_Celeb_ChestPound_Var8__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 6,
+     "positions_seen": {
+      "OG": 3,
+      "K": 2,
+      "OT": 1
+     },
+     "end_state": "standing",
+     "travel_m": 2.2,
+     "travel_dir_deg": 16.0,
+     "turn_deg": 912.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 2.27,
+       "turn": 587.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 1.6
+      },
+      "leap": {
+       "t": 0.9,
+       "air_s": 0.13,
+       "low_foot_max": 0.28,
+       "speed": 2.1
+      },
+      "arm_extended": {
+       "t": 2.2,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.61,
+      "spin": {
+       "hips_turn": 587.0,
+       "shoulders_turn": 587.0,
+       "over_s": 1.97,
+       "path_turn": 33.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 2.1,
+       "net_m": 0.61
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Hops and chest pounds, then turn and walk back",
+    "desc": "Hops forward several times in the first ~2 s pounding his chest with one fist and swinging the other arm out, then turns round and walks back the way he came.",
+    "verdict": "usable",
+    "use": "post-play celebration for a ball carrier after a big gain",
+    "notes": "",
+    "detector_wrong": [
+     "spin 2.27 s (turning round to walk back)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_BC_15_Celeb_DropBall_FistPump_v1",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_15_Celeb_DropBall_FistPump_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 9.33,
+   "n_men": 1,
+   "auto_title": "Run back and left 1.7 m, turns 183 deg left",
+   "auto_desc": "P01 (player): moves 1.7 m back and left, turns 183 deg left, holds an arm out straight at 8.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 8.03,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_15_Celeb_DropBall_FistPump_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.71,
+     "travel_dir_deg": 129.0,
+     "turn_deg": 183.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 8.03,
+       "arm": "L",
+       "hold_s": 0.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.32,
+      "spin": {
+       "hips_turn": 141.0,
+       "shoulders_turn": 148.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 1.2,
+       "net_m": 1.32
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Crouch to drop the ball, arms-out fist pumps",
+    "desc": "Crouches at ~0.3-1.0 s (setting/dropping the ball), stands, then fist-pumps and flexes with arms out wide while stepping forward, and turns back to his left and walks back.",
+    "verdict": "usable",
+    "use": "post-play celebration for a ball carrier",
+    "notes": "The ball is never drawn, so the drop itself cannot be confirmed on the sheet.",
+    "detector_wrong": [
+     "run back and left 1.7 m (he walks forward then loops back)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallHighStep_Var6",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallHighStep_Var6.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 3.67,
+   "n_men": 1,
+   "auto_title": "Run forward 12.2 m",
+   "auto_desc": "P01 (player): moves 12.2 m forward, holds an arm out straight at 0.37 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallHighStep_Var6__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebFumbleBC",
+      "family:PackCelebrations"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "OT": 2
+     },
+     "end_state": "standing",
+     "travel_m": 12.16,
+     "travel_dir_deg": -5.0,
+     "turn_deg": 27.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.11,
+      "spin": {
+       "hips_turn": 59.0,
+       "shoulders_turn": 38.0,
+       "over_s": 1.4,
+       "path_turn": 34.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 1.2,
+       "net_m": -1.11
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "High-step run holding the ball up high",
+    "desc": "Runs forward about 12 m with high steps, holding one arm (the ball) raised above his head the whole way.",
+    "verdict": "usable",
+    "use": "defender after a fumble recovery (or INT) showing the ball",
+    "notes": "The ball is not drawn (held above the head, not at the chest). Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallTwoHands_Var7",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallTwoHands_Var7.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.9,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 278 deg counter-clockwise, ends 1.7 m to his right",
+   "auto_desc": "P01 (carrier): moves 17.4 m forward, turns 359 deg left, spin at 1.03 s, holds an arm out straight at 4.27 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.03,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallTwoHands_Var7__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebFumbleBC",
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 17.37,
+     "travel_dir_deg": -6.0,
+     "turn_deg": 359.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.03,
+       "turn": 278.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 2.3
+      },
+      "arm_extended": {
+       "t": 4.27,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.71,
+      "spin": {
+       "hips_turn": 278.0,
+       "shoulders_turn": 269.0,
+       "over_s": 1.97,
+       "path_turn": 12.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 3.5,
+       "net_m": -1.71
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Ball held up in both hands, turning, then jog off",
+    "desc": "Holds the ball up above his head in both hands while hopping and turning about 270 degrees to show it around (~0-2 s), then lowers it and jogs forward (about 17 m in all).",
+    "verdict": "usable",
+    "use": "defender after a fumble recovery showing the ball",
+    "notes": "",
+    "detector_wrong": [
+     "spin 1.03 s (a slow turn showing the ball off, not a spin move)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_BC_15_Celeb_SpikeBall_V10",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_15_Celeb_SpikeBall_V10.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 9.43,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.2 m, turns 189 deg left",
+   "auto_desc": "P01 (player): moves 1.2 m backward, turns 189 deg left, holds an arm out straight at 4.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 4.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_15_Celeb_SpikeBall_V10__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.22,
+     "travel_dir_deg": 154.0,
+     "turn_deg": 189.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 4.77,
+       "arm": "L",
+       "hold_s": 0.83
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.53,
+      "spin": {
+       "hips_turn": 178.0,
+       "shoulders_turn": 172.0,
+       "over_s": 1.73,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.4,
+       "net_m": 0.53
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Spike the ball, arms out, turn and walk back",
+    "desc": "Holds the ball at his chest, spikes it hard to the ground at ~1.0 s, throws his arms out (~2.1 s), then turns round and walks back the way he came.",
+    "verdict": "usable",
+    "use": "post-play ball spike for a carrier (first down / touchdown)",
+    "notes": "The ball drawn at ~9.4 s is a hand pose. Foot slide not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_BC_INT_Celeb_Patriots_Brush_Off_Chest",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_INT_Celeb_Patriots_Brush_Off_Chest.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 9,
+   "len_s": 9.47,
+   "n_men": 1,
+   "auto_title": "Walk forward 4.8 m, turns 73 deg right",
+   "auto_desc": "P01 (carrier): moves 4.8 m forward, turns 73 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_INT_Celeb_Patriots_Brush_Off_Chest",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebInt",
+      "family:PackCelebrations"
+     ],
+     "played": 9,
+     "positions_seen": {
+      "S": 3,
+      "CB": 2,
+      "LB": 2,
+      "TE": 1,
+      "DE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.83,
+     "travel_dir_deg": 26.0,
+     "turn_deg": -73.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.08,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -103.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.5,
+       "net_m": 2.08
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk with ball, brushing off his chest",
+    "desc": "Walks forward with the ball tucked at his chest, brushing off his chest/shoulder with the other hand (~3-6 s), then stops and stands turned to his right holding the ball.",
+    "verdict": "usable",
+    "use": "interception celebration for the defender with the ball",
+    "notes": "Two 'balls' are drawn early because both hands are at the chest. Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_BC_TD_Celeb_Soulja_1",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_BC_TD_Celeb_Soulja_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 11.1,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 6.8 m backward, turns 200 deg right, spin at 5.33 s, holds an arm out straight at 1.47 s, leap at 5.57 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.33,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_BC_TD_Celeb_Soulja_1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "WR": 2
+     },
+     "end_state": "standing",
+     "travel_m": 6.8,
+     "travel_dir_deg": -179.0,
+     "turn_deg": -200.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 5.33,
+       "turn": -282.0,
+       "dir": "clockwise (turning right)",
+       "side": null,
+       "speed": 0.7
+      },
+      "leap": {
+       "t": 5.57,
+       "air_s": 0.3,
+       "low_foot_max": 0.38,
+       "speed": 0.2
+      },
+      "arm_extended": {
+       "t": 1.47,
+       "arm": "L",
+       "hold_s": 0.63
+      },
+      "backpedal": {
+       "dist": 6.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.1,
+      "spin": {
+       "hips_turn": -282.0,
+       "shoulders_turn": -298.0,
+       "over_s": 1.93,
+       "path_turn": 22.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 1.8,
+       "net_m": -0.1
+      },
+      "air": {
+       "lower_foot_max": 0.38,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Soulja Boy dance in place, then walk off",
+    "desc": "Dances in place with bouncing steps and cranking arms for ~5.5 s, including a jumping turn at ~5.3-5.6 s, then walks away about 6 m to his left.",
+    "verdict": "usable",
+    "use": "touchdown dance celebration for the scorer",
+    "notes": "Dance part ~0-6 s; the rest is a walk-off.",
+    "detector_wrong": [
+     "spin 5.33 s (dance jump-turn, not a spin move)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_ArmsOut_V12",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_ArmsOut_V12.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 4.93,
+   "n_men": 1,
+   "auto_title": "Turns 192 deg left in place",
+   "auto_desc": "P01 (player): turns 192 deg left, holds an arm out straight at 1.13 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_ArmsOut_V12__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "K": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.17,
+     "travel_dir_deg": null,
+     "turn_deg": 192.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.13,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.04,
+      "spin": {
+       "hips_turn": 119.0,
+       "shoulders_turn": 137.0,
+       "over_s": 1.7,
+       "path_turn": 11.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.1,
+       "net_m": -0.04
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk forward arms out wide, loop back",
+    "desc": "Walks forward, holds both arms out wide to the sides (~1.6-3.3 s) while curving round to his left, and walks back toward his start.",
+    "verdict": "usable",
+    "use": "post-play celebration for a non-carrier",
+    "notes": "Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "turns 192 deg left in place (he walks a ~4 m loop)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_DoubleFistPump_V9",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_DoubleFistPump_V9.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 5,
+   "len_s": 6.23,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 0.7 m backward, turns 520 deg left, spin at 0.83 s, holds an arm out straight at 0.77 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_DoubleFistPump_V9__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 5,
+     "positions_seen": {
+      "OT": 2,
+      "WR": 1,
+      "C": 1,
+      "K": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.67,
+     "travel_dir_deg": -160.0,
+     "turn_deg": 520.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.83,
+       "turn": 422.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 2.1
+      },
+      "arm_extended": {
+       "t": 0.77,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.23,
+      "spin": {
+       "hips_turn": 422.0,
+       "shoulders_turn": 423.0,
+       "over_s": 1.7,
+       "path_turn": 6.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 2.7,
+       "net_m": -0.23
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jump double fist pump, bounce and loop back",
+    "desc": "Jogs in, jumps and pulls both fists down hard (~0.4-0.8 s), bounces with more fist pumps, and walks a small loop back toward his start.",
+    "verdict": "usable",
+    "use": "post-play celebration for a non-carrier (sack, stop, big block)",
+    "notes": "",
+    "detector_wrong": [
+     "spin 0.83 s (turning during the fist pump)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_FistPump_V10",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_FistPump_V10.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 6.03,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 3.2 m forward, turns 179 deg left, spin at 4.67 s, holds an arm out straight at 0.73 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.67,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_FistPump_V10__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "K": 1,
+      "TE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 3.25,
+     "travel_dir_deg": -1.0,
+     "turn_deg": 179.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 4.67,
+       "turn": 327.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 1.2
+      },
+      "arm_extended": {
+       "t": 0.73,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.04,
+      "spin": {
+       "hips_turn": 327.0,
+       "shoulders_turn": 332.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 1.3,
+       "net_m": -0.04
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Jog in, fist pump, loop back",
+    "desc": "Jogs in, turns to his left, pumps one fist (~3.3 s) and walks a loop back toward his start.",
+    "verdict": "usable",
+    "use": "post-play celebration for a non-carrier",
+    "notes": "The ball drawn at ~3.3 s is his fist. Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "spin 4.67 s (turning on the walk back)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_FistPump_v4",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_FistPump_v4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 9.73,
+   "n_men": 1,
+   "auto_title": "Walk forward 5.3 m, turns 330 deg left",
+   "auto_desc": "P01 (player): moves 5.3 m forward, turns 330 deg left, holds an arm out straight at 8.90 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 8.9,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_FistPump_v4",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "TE": 2
+     },
+     "end_state": "standing",
+     "travel_m": 5.31,
+     "travel_dir_deg": 9.0,
+     "turn_deg": 330.0,
+     "peak_speed": 1.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 8.9,
+       "arm": "L",
+       "hold_s": 0.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.82,
+      "spin": {
+       "hips_turn": 218.0,
+       "shoulders_turn": 212.0,
+       "over_s": 1.43,
+       "path_turn": 46.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.4,
+       "net_m": 0.82
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.996,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Slow walk around with small fist pumps",
+    "desc": "Walks slowly forward-right then curves round to his left (about 330 degrees in all) with occasional small fist pumps over 9.7 s.",
+    "verdict": "usable",
+    "use": "low-key post-play celebration / walk back to the huddle",
+    "notes": "Foot slide not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_Swipe_",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_Swipe_.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 5,
+   "len_s": 3.37,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 1.4 m to his right, turns 170 deg left, spin at 1.87 s, holds an arm out straight at 0.50 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_Swipe___P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 5,
+     "positions_seen": {
+      "RB": 2,
+      "TE": 2,
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.35,
+     "travel_dir_deg": -77.0,
+     "turn_deg": 170.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.87,
+       "turn": 271.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 1.1
+      },
+      "arm_extended": {
+       "t": 0.5,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.31,
+      "spin": {
+       "hips_turn": 271.0,
+       "shoulders_turn": 270.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.5,
+       "net_m": -1.31
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog in, arm swipe, U-turn back",
+    "desc": "Jogs in, swipes both arms up and across at ~0.5 s, then turns round to his right and walks back the other way.",
+    "verdict": "usable",
+    "use": "short post-play celebration for a non-carrier",
+    "notes": "",
+    "detector_wrong": [
+     "spin 1.87 s (turning round to walk back)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_Celeb_VaporJetHands_V19",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_15_Celeb_VaporJetHands_V19.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 6.27,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.1 m, turns 187 deg left",
+   "auto_desc": "P01 (player): moves 1.1 m to his right, turns 187 deg left, secures the ball at 1.40 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_Celeb_VaporJetHands_V19__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "TE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.15,
+     "travel_dir_deg": -117.0,
+     "turn_deg": 187.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.23,
+       "hands_gap": 0.31
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.02,
+      "spin": {
+       "hips_turn": 207.0,
+       "shoulders_turn": 204.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.4,
+       "net_m": -1.02
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Hands up at face, U-turn with hops",
+    "desc": "Jogs in, holds both hands up in front of his face (~1.4-2.8 s), then turns round to his left and walks back with a few hops.",
+    "verdict": "usable",
+    "use": "post-play celebration for a non-carrier",
+    "notes": "The 'ball' drawn at head height is his hands. Bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "ball secured 1.40 s (hands raised to the face)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_16_Celeb_DemarcusLawrence",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_16_Celeb_DemarcusLawrence.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.47,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.2 m, turns 79 deg right",
+   "auto_desc": "P01 (player): moves 1.2 m forward, turns 79 deg right, holds an arm out straight at 0.70 s, secures the ball at 1.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_16_Celeb_DemarcusLawrence__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.21,
+     "travel_dir_deg": 11.0,
+     "turn_deg": -79.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.03,
+       "hands_together_t": 0.87,
+       "hands_gap": 0.7
+      },
+      "arm_extended": {
+       "t": 0.7,
+       "arm": "L",
+       "hold_s": 2.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.22,
+      "spin": {
+       "hips_turn": -65.0,
+       "shoulders_turn": -86.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.22
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog in, draw-the-bow arm pose",
+    "desc": "Jogs in and stops, then holds one arm extended up and forward with the other drawn back by his face, like drawing a bow, from ~0.7 to ~3.1 s.",
+    "verdict": "usable",
+    "use": "sack / defensive stop celebration for a non-carrier",
+    "notes": "",
+    "detector_wrong": [
+     "ball secured 1.03 s (hand at the face in the bow pose)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_16_Celeb_Generic_Point_to_Crowd_v01",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_16_Celeb_Generic_Point_to_Crowd_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 12.53,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 9.0 m forward, turns 148 deg left, spin at 1.37 s, holds an arm out straight at 7.60 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 7.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_16_Celeb_Generic_Point_to_Crowd_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "P": 1
+     },
+     "end_state": "standing",
+     "travel_m": 9.01,
+     "travel_dir_deg": -8.0,
+     "turn_deg": 148.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.37,
+       "turn": 388.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 2.8
+      },
+      "arm_extended": {
+       "t": 7.6,
+       "arm": "L",
+       "hold_s": 1.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.25,
+      "spin": {
+       "hips_turn": 388.0,
+       "shoulders_turn": 375.0,
+       "over_s": 1.93,
+       "path_turn": 24.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 3.4,
+       "net_m": -1.25
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog in, quick turn, walk pointing to the crowd",
+    "desc": "Jogs in with a quick turn round at ~1.4 s, then walks slowly forward pointing one arm out at shoulder height to the crowd for most of the 12.5 s, turning left at the end.",
+    "verdict": "usable",
+    "use": "generic post-play point to the crowd for a non-carrier",
+    "notes": "",
+    "detector_wrong": [
+     "spin 1.37 s (a quick turn while jogging in, not a spin move)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_16_Celeb_JonnyManziel_Money",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_16_Celeb_JonnyManziel_Money.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 4,
+   "len_s": 12.3,
+   "n_men": 1,
+   "auto_title": "Walk forward 3.1 m, turns 199 deg right",
+   "auto_desc": "P01 (player): moves 3.1 m forward, turns 199 deg right, holds an arm out straight at 10.33 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 10.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_16_Celeb_JonnyManziel_Money__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 4,
+     "positions_seen": {
+      "K": 1,
+      "OG": 1,
+      "C": 1,
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 3.13,
+     "travel_dir_deg": -3.0,
+     "turn_deg": -199.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 10.33,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.15,
+      "spin": {
+       "hips_turn": -200.0,
+       "shoulders_turn": -194.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.9,
+       "net_m": -0.15
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffle forward rubbing fingers ('money'), turn off",
+    "desc": "Shuffles slowly forward holding one hand up in front of his chest rubbing his fingers in the money sign for ~10 s, then turns about 200 degrees right and walks off.",
+    "verdict": "usable",
+    "use": "touchdown / big-play celebration (money sign)",
+    "notes": "PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03 is an identical copy; keep this one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_INT_Celeb_Broncos_Run_spin_with_arms_out",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_INT_Celeb_Broncos_Run_spin_with_arms_out.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 17,
+   "len_s": 9.63,
+   "n_men": 1,
+   "auto_title": "Jog forward 9.4 m, turns 149 deg right",
+   "auto_desc": "P01 (player): moves 9.4 m forward, turns 149 deg right, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 202 deg in 2.0 s (shoulders 197, path turns 29)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_INT_Celeb_Broncos_Run_spin_with_arms_out",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebIntMates"
+     ],
+     "played": 17,
+     "positions_seen": {
+      "LB": 4,
+      "DE": 4,
+      "S": 4,
+      "CB": 3,
+      "DT": 2
+     },
+     "end_state": "standing",
+     "travel_m": 9.39,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -149.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 9.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.75,
+      "spin": {
+       "hips_turn": -202.0,
+       "shoulders_turn": -197.0,
+       "over_s": 1.97,
+       "path_turn": 29.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 0.2,
+       "net_m": -4.75
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Run a wide arc with arms out",
+    "desc": "Jogs about 9 m in a wide curve to his right with both arms held out like wings, his body turning slowly through the arc (~200 degrees over 2 s), ending heading back the other way.",
+    "verdict": "usable",
+    "use": "interception celebration (also any big defensive play)",
+    "notes": "There is no quick spin: the 'spin' is the slow turn along the arc.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_Sack_Celeb_Browns_Generic_Sack",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_Sack_Celeb_Browns_Generic_Sack.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.6,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (carrier): moves 5.0 m back and right, turns 118 deg right, holds an arm out straight at 5.27 s, down at 0.00 s, up at 2.07 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_Sack_Celeb_Browns_Generic_Sack__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.01,
+     "travel_dir_deg": -128.0,
+     "turn_deg": -118.0,
+     "peak_speed": 2.5,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.07
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 5.27,
+       "arm": "R",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.96,
+      "spin": {
+       "hips_turn": -153.0,
+       "shoulders_turn": -156.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.5,
+       "net_m": -3.96
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Up from the turf after a sack, flex and point",
+    "desc": "Starts lying on the ground, gets up by ~2.1 s, then stands flexing and punching/pointing with one arm (~4-5.3 s) and walks off.",
+    "verdict": "usable",
+    "use": "sacker getting up and celebrating",
+    "notes": "The ball drawn at 0.00 s is his hands at the chest while lying down; a non-carrier.",
+    "detector_wrong": [
+     "role: carrier (he is the sacker, no ball)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_Sack_Celeb_Chargers_Hand_Wiggle",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_Sack_Celeb_Chargers_Hand_Wiggle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 8.2,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (carrier): moves 7.3 m backward, turns 317 deg right, down at 0.00 s, up at 2.13 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_Sack_Celeb_Chargers_Hand_Wiggle__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.26,
+     "travel_dir_deg": -158.0,
+     "turn_deg": -317.0,
+     "peak_speed": 2.6,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.13
+     ],
+     "tags": {
+      "backpedal": {
+       "dist": 7.26
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.73,
+      "spin": {
+       "hips_turn": -234.0,
+       "shoulders_turn": -242.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.9,
+       "net_m": -2.73
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Up from the turf after a sack, hops and hand wiggle",
+    "desc": "Starts lying on the ground, gets up by ~2.1-2.7 s, hops a few times wiggling his hands in front of his chest and walks off in a curve.",
+    "verdict": "usable",
+    "use": "sacker getting up and celebrating",
+    "notes": "The 'ball' drawn at the chest is his hands.",
+    "detector_wrong": [
+     "role: carrier (he is the sacker, no ball)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_Sack_Celeb_None_Fishing_Drink",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_Sack_Celeb_None_Fishing_Drink.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 12.3,
+   "n_men": 1,
+   "auto_title": "Throw on the move to his right (right hand)",
+   "auto_desc": "P01 (QB): moves 3.9 m to his right, turns 175 deg right, throw at 4.63 s, down at 0.00 s, up at 2.77 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.77,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.63,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_Sack_Celeb_None_Fishing_Drink__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.89,
+     "travel_dir_deg": -113.0,
+     "turn_deg": -175.0,
+     "peak_speed": 1.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.77
+     ],
+     "tags": {
+      "throw": {
+       "t": 4.63,
+       "hand": "R",
+       "ball_speed": 6.6,
+       "over_shoulder": 0.49,
+       "had_ball": true
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.58,
+      "spin": {
+       "hips_turn": -219.0,
+       "shoulders_turn": -216.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 0.7,
+       "net_m": -3.58
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Up from the turf, mimes fishing and a drink",
+    "desc": "Starts on the ground, springs up at ~2-2.8 s, mimes casting a fishing rod (~4.6 s) and reeling in (~6.8-8.2 s), mimes a drink at ~9.5 s, then walks off to his left.",
+    "verdict": "usable",
+    "use": "sacker getting up and celebrating",
+    "notes": "The 'throw' at 4.63 s is the cast; the 'ball' at the chest is his hands on the imaginary rod.",
+    "detector_wrong": [
+     "throw 4.63 s (mimed fishing cast)",
+     "role: QB (he is the sacker)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_Sack_Celeb_Steelers_Flex_Break_Over_Knee",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_Sack_Celeb_Steelers_Flex_Break_Over_Knee.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 7.93,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (carrier): moves 3.9 m to his left, turns 307 deg left, down at 0.00 s, up at 1.93 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_NonBC_Sack_Celeb_Steelers_Flex_Break_Over_Knee__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.85,
+     "travel_dir_deg": 97.0,
+     "turn_deg": 307.0,
+     "peak_speed": 2.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.93
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.82,
+      "spin": {
+       "hips_turn": 183.0,
+       "shoulders_turn": 193.0,
+       "over_s": 1.97,
+       "path_turn": 146.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.4,
+       "net_m": 3.82
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Up from the turf, break over the knee, flex",
+    "desc": "Starts on the ground, gets up by ~1.9 s, mimes snapping something over his knee with his arms raised (~2.6-5.3 s), flexes both arms (~6.1 s) and walks off.",
+    "verdict": "usable",
+    "use": "sacker getting up and celebrating",
+    "notes": "The 'ball' drawn at head height is his hands in the snapping gesture.",
+    "detector_wrong": [
+     "role: carrier (he is the sacker, no ball)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay__16_NonBC_TD_Celeb_Shmoney_Dance_v01",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay__16_NonBC_TD_Celeb_Shmoney_Dance_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 10.43,
+   "n_men": 1,
+   "auto_title": "Run backward 5.1 m, turns 174 deg right",
+   "auto_desc": "P01 (player): moves 5.1 m backward, turns 174 deg right, holds an arm out straight at 6.73 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 6.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay__16_NonBC_TD_Celeb_Shmoney_Dance_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.07,
+     "travel_dir_deg": -176.0,
+     "turn_deg": -174.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 6.73,
+       "arm": "L",
+       "hold_s": 0.43
+      },
+      "backpedal": {
+       "dist": 5.07
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.39,
+      "spin": {
+       "hips_turn": -193.0,
+       "shoulders_turn": -195.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 2.1,
+       "net_m": -0.39
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shmoney dance in place, then turn and go back",
+    "desc": "Jogs in, stops and does the Shmoney dance in place with arm swings and bounces (~1-7 s), then turns about 175 degrees right and walks back the way he came.",
+    "verdict": "usable",
+    "use": "touchdown dance celebration",
+    "notes": "The 'ball' drawn at the chest is his hand pose.",
+    "detector_wrong": [
+     "run backward 5.1 m (he turns and walks back facing forward)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_16_NonBC_TD_Celeb_Odell_BeckhamJr_v01",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_16_NonBC_TD_Celeb_Odell_BeckhamJr_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 1,
+   "len_s": 13.63,
+   "n_men": 1,
+   "auto_title": "Jog backward 7.0 m, turns 170 deg right",
+   "auto_desc": "P01 (player): moves 7.0 m backward, turns 170 deg right, holds an arm out straight at 6.60 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 6.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Postplay_16_NonBC_TD_Celeb_Odell_BeckhamJr_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackCelebrations"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "P": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.96,
+     "travel_dir_deg": -161.0,
+     "turn_deg": -170.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 6.6,
+       "arm": "L",
+       "hold_s": 0.67
+      },
+      "backpedal": {
+       "dist": 6.96
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.22,
+      "spin": {
+       "hips_turn": -177.0,
+       "shoulders_turn": -162.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.4,
+       "net_m": -2.22
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Deep-knee-bend dance, then turn and jog back",
+    "desc": "Jogs in and stops, dances with deep knee bends and leans (~2.5-3 s and ~5.8-6.7 s) and hops, then turns about 170 degrees right and jogs back the way he came.",
+    "verdict": "usable",
+    "use": "touchdown dance celebration (long, 13.6 s)",
+    "notes": "Foot slide not visible on the sheet.",
+    "detector_wrong": [
+     "jog backward 7.0 m (he turns and jogs back facing forward)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_Avoidance_Bump_BkpdVsStand_D2_v2",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_Avoidance_Bump_BkpdVsStand_D2_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.8,
+   "n_men": 2,
+   "auto_title": "2 men: walk backward 2.6 m, turns 178 deg left",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 2.6 m backward, turns 178 deg left, ends standing. P02 (player): moves 0.8 m to his left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_BkpdVsStand_D2_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.62,
+     "travel_dir_deg": -171.0,
+     "turn_deg": 178.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.62
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.4,
+      "spin": {
+       "hips_turn": 163.0,
+       "shoulders_turn": 148.0,
+       "over_s": 1.97,
+       "path_turn": 17.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.1,
+       "net_m": -0.4
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_BkpdVsStand_D2_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.85,
+     "travel_dir_deg": 104.0,
+     "turn_deg": -37.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.82,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -66.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.3,
+       "net_m": 0.82
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Backpedalling player bumps a standing man, turns away",
+    "desc": "P01 backpedals into P02 standing just behind him; they bump at ~0.4-0.9 s, P01 turns about 180 degrees and walks off past him, and P02 steps aside and stops.",
+    "verdict": "usable",
+    "use": "post-play traffic: players brushing past each other on the way back to the huddle",
+    "notes": "P02's track fades after ~2.1 s (he stands still from then).",
+    "detector_wrong": [
+     "first contact 0.00 s (they start close; the bump is ~0.4-0.9 s)",
+     "walk backward 2.6 m (only the first ~0.8 s is backwards)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_Avoidance_Bump_BkpdVsStand_D3",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_Avoidance_Bump_BkpdVsStand_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 2,
+   "auto_title": "2 men: walk backward 2.5 m, turns 158 deg left",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 2.5 m backward, turns 158 deg left, ends standing. P02 (player): moves 1.5 m backward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_BkpdVsStand_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.51,
+     "travel_dir_deg": 173.0,
+     "turn_deg": 158.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.51
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.31,
+      "spin": {
+       "hips_turn": 163.0,
+       "shoulders_turn": 141.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.31
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_BkpdVsStand_D3__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.54,
+     "travel_dir_deg": -175.0,
+     "turn_deg": 26.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.12,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 43.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.3,
+       "net_m": -0.12
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Backpedal into a standing man, bump, separate",
+    "desc": "P01 backpedals into P02 standing just behind him; they bump and hold each other at ~0.4-1.5 s, then P01 turns about 160 degrees and walks off while P02 walks away to the side.",
+    "verdict": "usable",
+    "use": "post-play traffic between players after the whistle",
+    "notes": "Different take from BkpdVsStand_D2_v2 (P02 moves further, contact longer). P02's track fades after ~2.9 s.",
+    "detector_wrong": [
+     "first contact 0.00 s (the bump is ~0.4-1.5 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_Avoidance_Bump_WalkVsStand_D2",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_Avoidance_Bump_WalkVsStand_D2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 2,
+   "auto_title": "2 men: walk forward 1.6 m",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 1.6 m forward, gets past P02 on his left at 2.07 s, ends standing. P02 (player): moves 1.1 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_WalkVsStand_D2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.55,
+     "travel_dir_deg": 22.0,
+     "turn_deg": 27.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 2.07,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.83,
+       "past": 1.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.59,
+      "spin": {
+       "hips_turn": 42.0,
+       "shoulders_turn": 70.0,
+       "over_s": 0.77,
+       "path_turn": 21.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.4,
+       "net_m": 0.59
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_WalkVsStand_D2__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.05,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -3.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.15,
+      "spin": {
+       "hips_turn": -51.0,
+       "shoulders_turn": -66.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.2,
+       "net_m": 0.15
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Walk into a standing man, hand-off bump, step past",
+    "desc": "P01 walks forward into P02 standing in his way; they put hands on each other at ~0.3-1.6 s, then P01 steps past on the right and walks on while P02 turns and walks off the other way.",
+    "verdict": "usable",
+    "use": "post-play traffic between players after the whistle",
+    "notes": "",
+    "detector_wrong": [
+     "beats man 2.07 s (stepping past after the bump, not a move)",
+     "first contact 0.00 s (contact ~0.3-1.6 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_Avoidance_Bump_WalkVsStand_D4",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_Avoidance_Bump_WalkVsStand_D4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 2,
+   "auto_title": "2 men: walk forward 1.9 m",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 1.9 m forward, gets past P02 on his left at 1.80 s, ends standing. P02 (player): turns 151 deg right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_WalkVsStand_D4__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.94,
+     "travel_dir_deg": 9.0,
+     "turn_deg": -4.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.8,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.6,
+       "past": 1.75
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.31,
+      "spin": {
+       "hips_turn": -42.0,
+       "shoulders_turn": -62.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.3,
+       "net_m": 0.31
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_WalkVsStand_D4__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.41,
+     "travel_dir_deg": -99.0,
+     "turn_deg": -151.0,
+     "peak_speed": 0.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.41,
+      "spin": {
+       "hips_turn": -174.0,
+       "shoulders_turn": -196.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.1,
+       "net_m": -0.41
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Walk into a standing man, bump, continue past",
+    "desc": "P01 walks into P02 standing just ahead; they bump and push hands at ~0.3-1.6 s, then P01 carries on forward past him while P02 turns and walks back the other way.",
+    "verdict": "usable",
+    "use": "post-play traffic between players after the whistle",
+    "notes": "Different take from WalkVsStand_D2 (P02 turns ~150 degrees and walks off behind).",
+    "detector_wrong": [
+     "beats man 1.80 s",
+     "first contact 0.00 s (contact ~0.3-1.6 s)"
+    ]
+   }
+  }
+ ]
+}

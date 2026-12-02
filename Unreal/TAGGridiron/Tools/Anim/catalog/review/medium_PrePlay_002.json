@@ -1,0 +1,1759 @@
+{
+ "batch": "medium_PrePlay_002",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_PrePlay_002.json",
+ "items": [
+  {
+   "capture": "Preplay_Fidgets_WR_Arm_Swinging_03",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_WR_Arm_Swinging_03.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 29,
+   "len_s": 6.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 4.77 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_WR_Look_Around_03']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 4.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_Fidgets_WR_Look_Around_03"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_WR_Arm_Swinging_03__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 29,
+     "positions_seen": {
+      "WR": 29
+     },
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 4.77,
+       "arm": "L",
+       "hold_s": 1.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR two-point stance hold, left foot forward",
+    "desc": "P01 holds a receiver's two-point stance (left foot forward, right foot back, knees bent, hands hanging) for 6 s with almost no visible movement; no step or turn.",
+    "verdict": "usable",
+    "use": "WR/TE pre-snap set stance idle (left foot up).",
+    "notes": "The arm swing the name promises is too small to see on the sheet. It looks the same as Preplay_Fidgets_WR_Look_Around_03 but the lengths differ (6.03 vs 5.77 s), so it is not frame-identical; the difference (arms vs head) can't be settled here. Loops: pose and pelvis flat throughout.",
+    "detector_wrong": [
+     "arm extended at 4.77 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_WR_Look_Around_02",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_WR_Look_Around_02.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 99,
+   "len_s": 4.63,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02M']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_Fidgets_WR_Arm_Swinging_02M"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_WR_Look_Around_02__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 99,
+     "positions_seen": {
+      "WR": 99
+     },
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 4.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 8.0,
+       "shoulders_turn": 8.0,
+       "over_s": 1.03,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR two-point stance hold, left foot forward",
+    "desc": "P01 holds a two-point receiver stance (left foot forward) for 4.6 s; only tiny head/arm movement, feet planted, facing fixed.",
+    "verdict": "usable",
+    "use": "WR/TE pre-snap set stance idle (left foot up).",
+    "notes": "The head look-around is not visible on the sheet (head direction isn't drawn). Same stance as the _03 versions; not frame-identical to its flagged pair Preplay_Fidgets_WR_Arm_Swinging_02M (that one is the mirrored, right-foot-forward set). Loops cleanly.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)",
+     "near-duplicate of Preplay_Fidgets_WR_Arm_Swinging_02M (02M versions are the mirrored right-foot-forward stance)"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_WR_Look_Around_02M",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_WR_Look_Around_02M.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 57,
+   "len_s": 6.5,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02', 'Preplay_Fidgets_WR_Look_Around_03M']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_Fidgets_WR_Arm_Swinging_02",
+    "Preplay_Fidgets_WR_Look_Around_03M"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_WR_Look_Around_02M__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 57,
+     "positions_seen": {
+      "WR": 57
+     },
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.93
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 4.0,
+       "shoulders_turn": 7.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR two-point stance hold, right foot forward (mirror)",
+    "desc": "P01 holds a two-point receiver stance with the right foot forward and left back (the mirror of the non-M clips) for 6.5 s; feet planted, almost no visible movement.",
+    "verdict": "usable",
+    "use": "WR/TE pre-snap set stance idle (right foot up), e.g. receivers aligned on the other side.",
+    "notes": "Look-around not visible on the sheet. Looks the same as Preplay_Fidgets_WR_Look_Around_03M apart from length (6.5 vs 6.8 s); can't tell the head motion apart here. Loops cleanly.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_WR_Look_Around_03",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_WR_Look_Around_03.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 62,
+   "len_s": 5.77,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_03']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_Fidgets_WR_Arm_Swinging_03"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_WR_Look_Around_03__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 62,
+     "positions_seen": {
+      "WR": 62
+     },
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 4.87
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": -7.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR two-point stance hold, left foot forward",
+    "desc": "P01 holds a two-point receiver stance (left foot forward) for 5.8 s; feet planted and facing fixed, only very small upper-body movement.",
+    "verdict": "usable",
+    "use": "WR/TE pre-snap set stance idle (left foot up).",
+    "notes": "Look-around not visible. Sheet looks like Preplay_Fidgets_WR_Arm_Swinging_03 but lengths differ, so not frame-identical. Loops cleanly.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_WR_Look_Around_03M",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_WR_Look_Around_03M.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 78,
+   "len_s": 6.8,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02', 'Preplay_Fidgets_WR_Look_Around_02M']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_Fidgets_WR_Arm_Swinging_02",
+    "Preplay_Fidgets_WR_Look_Around_02M"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_WR_Look_Around_03M__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 78,
+     "positions_seen": {
+      "WR": 78
+     },
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 3.0,
+       "shoulders_turn": 6.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR two-point stance hold, right foot forward (mirror)",
+    "desc": "P01 holds a two-point receiver stance with the right foot forward for 6.8 s; feet planted, almost no visible movement.",
+    "verdict": "usable",
+    "use": "WR/TE pre-snap set stance idle (right foot up).",
+    "notes": "Look-around not visible on the sheet; looks the same as Look_Around_02M apart from length. Loops cleanly.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "Stance_DL_3pt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Stance_DL_3pt.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 76,
+   "len_s": 3.7,
+   "n_men": 1,
+   "auto_title": "In place, ends on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "near-duplicate of ['PrePlay_Def_3pt_BalkMove_version01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "PrePlay_Def_3pt_BalkMove_version01"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Stance_DL_3pt",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_DL"
+     ],
+     "played": 76,
+     "positions_seen": {
+      "DE": 44,
+      "DT": 32
+     },
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -5.0,
+       "shoulders_turn": -4.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.01,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "D-lineman down stance hold",
+    "desc": "P01 holds a defensive lineman's down stance (low hips ~0.75 m, hand on the ground, staggered feet) for 3.7 s with only a tiny sway; no movement.",
+    "verdict": "usable",
+    "use": "DL pre-snap stance idle (3-technique, 5-technique, nose).",
+    "notes": "Loops cleanly (flat pelvis, same pose throughout). Whether one or both hands are down is hard to tell from the sheet. It is NOT a duplicate of PrePlay_Def_3pt_BalkMove_version01: that clip has a balk (hips rise ~0.1-0.4 s), this one is a steady hold.",
+    "detector_wrong": [
+     "near-duplicate of PrePlay_Def_3pt_BalkMove_version01 (that one has a balk/hip rise at the start; this is a steady hold)",
+     "ends on all fours (it is the lineman's down stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D2_Average_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D2_Average_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Run forward and right 4.0 m, turns 52 deg right",
+   "auto_desc": "P01 (player): moves 4.0 m forward and right, turns 52 deg right, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D2_Average_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.03,
+     "travel_dir_deg": -44.0,
+     "turn_deg": -52.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.78,
+      "spin": {
+       "hips_turn": -55.0,
+       "shoulders_turn": -63.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.5,
+       "net_m": -2.78
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, 45 deg to his right (average)",
+    "desc": "From a two-point stance (left foot forward) P01 dips at ~0.3 s, turns ~50 deg right and runs off forward-right, covering 4.0 m in 1.4 s (peak 6.3 m/s).",
+    "verdict": "usable",
+    "use": "WR/TE release off the line at a forward-right angle for a user-controlled receiver (average quickness).",
+    "notes": "Transition from stance into a run; not a loop. Ends mid-stride.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D2_Elite_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D2_Elite_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward and right 4.4 m, turns 46 deg right",
+   "auto_desc": "P01 (player): moves 4.4 m forward and right, turns 46 deg right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D2_Elite_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.39,
+     "travel_dir_deg": -40.0,
+     "turn_deg": -46.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.81,
+      "spin": {
+       "hips_turn": -71.0,
+       "shoulders_turn": -70.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.6,
+       "net_m": -2.81
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, 45 deg to his right (elite)",
+    "desc": "From a two-point stance (left foot forward) P01 sinks lower (hips ~0.68 m at ~0.3 s), turns ~46 deg right and explodes forward-right, 4.4 m in 1.3 s (peak 6.3 m/s).",
+    "verdict": "usable",
+    "use": "Elite WR release off the line at a forward-right angle for a user-controlled receiver.",
+    "notes": "Deeper, quicker dip than the Average/Good versions. Transition, not a loop.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D2_Good_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D2_Good_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 1,
+   "auto_title": "Run forward and right 4.0 m",
+   "auto_desc": "P01 (player): moves 4.0 m forward and right, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D2_Good_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.01,
+     "travel_dir_deg": -31.0,
+     "turn_deg": -43.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.04,
+      "spin": {
+       "hips_turn": -57.0,
+       "shoulders_turn": -60.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.4,
+       "net_m": -2.04
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, forward then bending right (good)",
+    "desc": "From a two-point stance (left foot forward) P01 pushes off forward and bends ~40 deg to his right, 4.0 m in 1.2 s (peak 6.0 m/s).",
+    "verdict": "usable",
+    "use": "WR/TE release off the line at a forward-right angle (good quickness).",
+    "notes": "Path starts straight and curves right (travel ~31 deg, facing ~43 deg). Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D3_Average_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D3_Average_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Sprint to his right 4.4 m, turns 93 deg right",
+   "auto_desc": "P01 (player): moves 4.4 m to his right, turns 93 deg right, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D3_Average_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.4,
+     "travel_dir_deg": -88.0,
+     "turn_deg": -93.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.4,
+      "spin": {
+       "hips_turn": -97.0,
+       "shoulders_turn": -107.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.9,
+       "net_m": -4.4
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, straight to his right (average)",
+    "desc": "From a two-point stance (left foot forward) P01 dips, turns ~90 deg right and runs flat to his right 4.4 m in 1.4 s (peak 6.7 m/s), upright by the end.",
+    "verdict": "usable",
+    "use": "WR/slot release flat to his right (motion-style or flat route start) for a user-controlled receiver.",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D3_Elite_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D3_Elite_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Run to his right 4.0 m, turns 87 deg right",
+   "auto_desc": "P01 (player): moves 4.0 m to his right, turns 87 deg right, holds an arm out straight at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D3_Elite_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.97,
+     "travel_dir_deg": -79.0,
+     "turn_deg": -87.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.53,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.9,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -110.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.7,
+       "net_m": -3.9
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, straight to his right (elite)",
+    "desc": "From a two-point stance (left foot forward) P01 drops his hips, turns ~87 deg right and runs to his right 4.0 m in 1.1 s (peak 6.3 m/s).",
+    "verdict": "usable",
+    "use": "Elite WR release flat to his right.",
+    "notes": "The 'arm extended' at 0.53 s is a normal running arm swing. Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.53 s (running arm swing)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D3_Good_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D3_Good_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Run to his right 3.6 m, turns 92 deg right",
+   "auto_desc": "P01 (player): moves 3.6 m to his right, turns 92 deg right, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D3_Good_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.6,
+     "travel_dir_deg": -88.0,
+     "turn_deg": -92.0,
+     "peak_speed": 6.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.6,
+      "spin": {
+       "hips_turn": -98.0,
+       "shoulders_turn": -105.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.8,
+       "net_m": -3.6
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, straight to his right (good)",
+    "desc": "From a two-point stance (left foot forward) P01 dips (hips ~0.65 m at ~0.4 s), turns ~92 deg right and runs to his right 3.6 m in 1.1 s (peak 6.4 m/s).",
+    "verdict": "usable",
+    "use": "WR release flat to his right (good quickness).",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D7_Average_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D7_Average_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.33,
+   "n_men": 1,
+   "auto_title": "Run to his left 4.5 m, turns 91 deg left",
+   "auto_desc": "P01 (player): moves 4.5 m to his left, turns 91 deg left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D7_Average_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.51,
+     "travel_dir_deg": 94.0,
+     "turn_deg": 91.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.5,
+      "spin": {
+       "hips_turn": 104.0,
+       "shoulders_turn": 98.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.8,
+       "net_m": 4.5
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, straight to his left (average)",
+    "desc": "From a two-point stance (left foot forward) P01 dips, turns ~90 deg left and runs to his left 4.5 m in 1.3 s (peak 6.5 m/s).",
+    "verdict": "usable",
+    "use": "WR/slot release flat to his left for a user-controlled receiver.",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D7_Elite_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D7_Elite_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Run to his left 3.0 m, turns 103 deg left",
+   "auto_desc": "P01 (player): moves 3.0 m to his left, turns 103 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D7_Elite_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.96,
+     "travel_dir_deg": 92.0,
+     "turn_deg": 103.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.96,
+      "spin": {
+       "hips_turn": 108.0,
+       "shoulders_turn": 99.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.9,
+       "net_m": 2.96
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, to his left and slightly back (elite)",
+    "desc": "From a two-point stance (left foot forward) P01 sinks, turns ~100 deg left and runs to his left, drifting slightly back, 3.0 m in 1.1 s (peak 6.0 m/s).",
+    "verdict": "usable",
+    "use": "Elite WR release flat to his left (e.g. jet/orbit motion start).",
+    "notes": "Turn slightly passes 90 deg so the path bends a little behind the line. Transition, not a loop.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D7_Good_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D7_Good_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Sprint to his left 4.2 m, turns 86 deg left",
+   "auto_desc": "P01 (player): moves 4.2 m to his left, turns 86 deg left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D7_Good_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.24,
+     "travel_dir_deg": 94.0,
+     "turn_deg": 86.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.23,
+      "spin": {
+       "hips_turn": 98.0,
+       "shoulders_turn": 90.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.0,
+       "net_m": 4.23
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, straight to his left (good)",
+    "desc": "From a two-point stance (left foot forward) P01 dips, turns ~86 deg left and runs to his left 4.2 m in 1.2 s (peak 7.1 m/s).",
+    "verdict": "usable",
+    "use": "WR release flat to his left (good quickness).",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D8_Average_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D8_Average_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Run forward and left 3.2 m, turns 46 deg left",
+   "auto_desc": "P01 (player): moves 3.2 m forward and left, turns 46 deg left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D8_Average_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.21,
+     "travel_dir_deg": 46.0,
+     "turn_deg": 46.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.32,
+      "spin": {
+       "hips_turn": 56.0,
+       "shoulders_turn": 40.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.8,
+       "net_m": 2.32
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, 45 deg to his left (average)",
+    "desc": "From a two-point stance (left foot forward) P01 dips at ~0.4 s, turns ~46 deg left and runs forward-left 3.2 m in 1.2 s (peak 6.1 m/s).",
+    "verdict": "usable",
+    "use": "WR/TE release off the line at a forward-left angle (average quickness).",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D8_Elite_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D8_Elite_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.2 m",
+   "auto_desc": "P01 (player): moves 4.2 m forward and left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D8_Elite_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.17,
+     "travel_dir_deg": 45.0,
+     "turn_deg": 40.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.96,
+      "spin": {
+       "hips_turn": 56.0,
+       "shoulders_turn": 51.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.4,
+       "net_m": 2.96
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, 45 deg to his left (elite)",
+    "desc": "From a two-point stance (left foot forward) P01 dips, turns ~40 deg left and runs forward-left 4.2 m in 1.3 s (peak 6.1 m/s).",
+    "verdict": "usable",
+    "use": "Elite WR release at a forward-left angle.",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_to_User_D8_Good_LF",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_to_User_D8_Good_LF.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.4,
+   "n_men": 1,
+   "auto_title": "Sprint forward and left 4.3 m, turns 49 deg left",
+   "auto_desc": "P01 (player): moves 4.3 m forward and left, turns 49 deg left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_to_User_D8_Good_LF__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.31,
+     "travel_dir_deg": 54.0,
+     "turn_deg": 49.0,
+     "peak_speed": 6.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.49,
+      "spin": {
+       "hips_turn": 77.0,
+       "shoulders_turn": 63.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.3,
+       "net_m": 3.49
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "WR release from stance, forward-left (good)",
+    "desc": "From a two-point stance (left foot forward) P01 dips at ~0.5 s, turns ~49 deg left and runs forward-left 4.3 m in 1.4 s (peak 6.9 m/s).",
+    "verdict": "usable",
+    "use": "WR/TE release off the line at a forward-left angle (good quickness).",
+    "notes": "Transition, not a loop.",
+    "detector_wrong": [
+     "arm extended at 0.00 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Stance_v1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\WR_Stance_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.17,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.07 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Stance_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "family:PackStances_WR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -0.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "WR two-point stance pose, left foot forward",
+    "desc": "A 0.17 s single pose of a receiver's two-point stance: left foot forward, right foot back, knees bent, hands hanging.",
+    "verdict": "usable",
+    "use": "Static WR/TE set stance pose (blend target / hold frame).",
+    "notes": "Only a pose, not motion; same stance as the Preplay_Fidgets_WR (non-M) clips.",
+    "detector_wrong": [
+     "arm extended at 0.07 s (arms hang in the stance)"
+    ]
+   }
+  },
+  {
+   "capture": "madnaug04_0116_1_1_Pre_Play_Dead_Ball_Trans_DL_4pt_TO_Obv_Offsides_TO_Stand_and_argue",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\madnaug04_0116_1_1_Pre_Play_Dead_Ball_Trans_DL_4pt_TO_Obv_Offsides_TO_Stand_and_argue.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.8,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.6 m",
+   "auto_desc": "P01 (player): moves 1.6 m backward, holds an arm out straight at 1.37 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_madnaug04_0116_1_1_Pre_Play_Dead_Ball_Trans_DL_4pt_TO_Obv_Offsides_TO_Stand_and_argue__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Game/MatchDirector.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.58,
+     "travel_dir_deg": -166.0,
+     "turn_deg": 11.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.37,
+       "arm": "L",
+       "hold_s": 0.47
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.37,
+      "spin": {
+       "hips_turn": 76.0,
+       "shoulders_turn": 62.0,
+       "over_s": 1.1,
+       "path_turn": 3.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.2,
+       "net_m": -0.37
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "D-lineman jumps offside from a 4-point stance, then backs off arguing",
+    "desc": "P01 starts in a four-point stance, lunges forward ~1 m out of it (the obvious offside) at ~0.4-0.9 s, stands up by ~1.4 s, turns, and walks back ~3 m while arguing with an arm pointed out in front (~2.1-2.9 s), ending standing upright facing forward.",
+    "verdict": "usable",
+    "use": "Dead-ball neutral-zone infraction / encroachment reaction for a defensive lineman.",
+    "notes": "Net travel is 1.6 m backward because the forward lunge is followed by the walk back. Usable as one piece, 0-3.8 s.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

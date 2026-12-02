@@ -721,6 +721,65 @@ void FAthleteAssets::LoadPackIndex()
 			const TSharedPtr<FJsonObject> Obj = KV.Value->AsObject();
 			PackIndex.Add(FString(KV.Key), Obj);
 		}
+	// the visual review's overrides (pack_fix.json, Tools/Anim/catalog_apply.py)
+	PackFixOut.Reset();
+	PackFixIn.Reset();
+	PackFixClass.Reset();
+	FString FixText;
+	TSharedPtr<FJsonObject> Fix;
+	if (FFileHelper::LoadFileToString(FixText, *PackJson(TEXT("pack_fix.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(FixText), Fix) && Fix.IsValid())
+	{
+		const TSharedPtr<FJsonObject>* O = nullptr;
+		if (Fix->TryGetObjectField(TEXT("out"), O))
+			for (const auto& KV : (*O)->Values)
+			{
+				const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
+				if (KV.Value.IsValid() && KV.Value->TryGetArray(L))
+					for (const TSharedPtr<FJsonValue>& V : *L) PackFixOut.FindOrAdd(FString(KV.Key)).Add(V->AsString());
+			}
+		if (Fix->TryGetObjectField(TEXT("in"), O))
+			for (const auto& KV : (*O)->Values)
+			{
+				const TSharedPtr<FJsonObject>* F = nullptr;
+				if (KV.Value.IsValid() && KV.Value->TryGetObject(F))
+					for (const auto& Fam : (*F)->Values) PackFixIn.FindOrAdd(FString(KV.Key)).Add(FString(Fam.Key), static_cast<int32>(Fam.Value->AsNumber()));
+			}
+		if (Fix->TryGetObjectField(TEXT("class"), O))
+			for (const auto& KV : (*O)->Values) PackFixClass.Add(FString(KV.Key), KV.Value->AsString());
+	}
+	UE_LOG(LogTemp, Display, TEXT("TAG pack fix: %d assets left out of a family, %d added to one, %d catches re-classed (pack_fix.json)"), PackFixOut.Num(), PackFixIn.Num(), PackFixClass.Num());
+}
+
+float FAthleteAssets::ReviewedRelease(const UAnimSequence* Seq) const
+{
+	const TSharedPtr<FJsonObject>* E = Seq ? PackIndex.Find(Seq->GetName()) : nullptr;
+	double Rev = 0.0, Rel = -1.0;
+	if (!E || !E->IsValid() || !(*E)->TryGetNumberField(TEXT("release_rev"), Rev) || Rev <= 0.0 || !(*E)->TryGetNumberField(TEXT("release"), Rel)) return -1.f;
+	return static_cast<float>(Rel / 30.0);
+}
+
+/** A timed family's name, as pack_fix.json names it (both stiff-arm sides are "PackStiffArms"). */
+static const TCHAR* TimedFamilyName(const FAthleteAssets& A, const TArray<FAthleteAssets::FPackClip>* S)
+{
+	const TPair<const TArray<FAthleteAssets::FPackClip>*, const TCHAR*> Names[] = {
+		{&A.PackThrowsSet, TEXT("PackThrowsSet")}, {&A.PackThrowsQuick, TEXT("PackThrowsQuick")}, {&A.PackThrowsDeep, TEXT("PackThrowsDeep")},
+		{&A.PackThrowsRollR, TEXT("PackThrowsRollR")}, {&A.PackThrowsRollL, TEXT("PackThrowsRollL")}, {&A.PackKickoffs, TEXT("PackKickoffs")},
+		{&A.PackFieldGoals, TEXT("PackFieldGoals")}, {&A.PackPunts, TEXT("PackPunts")}, {&A.PackDropsSG, TEXT("PackDropsSG")}, {&A.PackDropsUC, TEXT("PackDropsUC")},
+		{&A.PackCatchStride, TEXT("PackCatchStride")}, {&A.PackCatchHigh, TEXT("PackCatchHigh")}, {&A.PackCatchLow, TEXT("PackCatchLow")},
+		{&A.PackCatchOverShoulder, TEXT("PackCatchOverShoulder")}, {&A.PackCatchSideline, TEXT("PackCatchSideline")}, {&A.PackCatchStand, TEXT("PackCatchStand")},
+		{&A.PackCatchComeback, TEXT("PackCatchComeback")}, {&A.PackCatchDive, TEXT("PackCatchDive")}, {&A.PackCatchPitch, TEXT("PackCatchPitch")},
+		{&A.PackCatchMiss, TEXT("PackCatchMiss")}, {&A.PackQBSlide, TEXT("PackQBSlide")}, {&A.PackSwatRun, TEXT("PackSwatRun")}, {&A.PackSwatStrafe, TEXT("PackSwatStrafe")},
+		{&A.PackSwatBack, TEXT("PackSwatBack")}, {&A.PackShovelSet, TEXT("PackShovelSet")}, {&A.PackShovelMove, TEXT("PackShovelMove")},
+		{&A.PackKickCatchStand, TEXT("PackKickCatchStand")}, {&A.PackKickCatchRun, TEXT("PackKickCatchRun")}, {&A.PackDLBat, TEXT("PackDLBat")},
+		{&A.PackDLHandsUp, TEXT("PackDLHandsUp")}, {&A.PackIntCatch, TEXT("PackIntCatch")}, {&A.PackCatchDrops, TEXT("PackCatchDrops")},
+		{&A.PackCatchSpectacular, TEXT("PackCatchSpectacular")}, {&A.PackWhiffs, TEXT("PackWhiffs")}, {&A.PackStumbles, TEXT("PackStumbles")}, {&A.PackBumps, TEXT("PackBumps")},
+		{&A.PackJukesL, TEXT("PackJukesL")}, {&A.PackJukesR, TEXT("PackJukesR")}, {&A.PackSpinsL, TEXT("PackSpinsL")}, {&A.PackSpinsR, TEXT("PackSpinsR")},
+		{&A.PackTrucks, TEXT("PackTrucks")}, {&A.PackHurdles, TEXT("PackHurdles")}, {&A.PackStiffArmsL, TEXT("PackStiffArms")}, {&A.PackStiffArmsR, TEXT("PackStiffArms")},
+		{&A.PackRushWinsL, TEXT("PackRushWinsL")}, {&A.PackRushWinsR, TEXT("PackRushWinsR")}, {&A.PackBeatenL, TEXT("PackBeatenL")}, {&A.PackBeatenR, TEXT("PackBeatenR")},
+		{&A.PackPancakes, TEXT("PackPancakes")}, {&A.PackGetOffs, TEXT("PackGetOffs")}, {&A.PackGetOffsPass, TEXT("PackGetOffsPass")}, {&A.PackGetOffsRun, TEXT("PackGetOffsRun")},
+		{&A.PackGetOffsDL, TEXT("PackGetOffsDL")}};
+	for (const auto& P : Names) if (P.Key == S) return P.Value;
+	return TEXT("");
 }
 
 void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<const TCHAR*> Any, std::initializer_list<const TCHAR*> Any2,
@@ -728,6 +787,10 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 {
 	const FPackAssets& Assets = PackAssets(Category);
 	TArray<FAssetData> Hits;
+	// (the visual review's overrides, pack_fix.json: a capture out of this family, or one added to it at its own event
+	// frame - the man with the ball where the name filter took his tackler, a juke filed under the other side)
+	const TCHAR* Fam = TimedFamilyName(*this, &Sink);
+	TMap<FName, int32> FixFrame;
 	for (int32 Ai = 0; Ai < Assets.Data.Num(); ++Ai)
 	{
 		const FAssetData& D = Assets.Data[Ai];
@@ -735,6 +798,9 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 		auto AnyOf = [&N](std::initializer_list<const TCHAR*> L) { if (L.size() == 0) return true; for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; };
 		bool bOk = AnyOf(Any) && AnyOf(Any2);
 		for (const TCHAR* T : None) if (N.Contains(T)) { bOk = false; break; }
+		if (const TMap<FString, int32>* In = PackFixIn.Find(N))
+			if (const int32* F = In->Find(Fam)) { bOk = true; FixFrame.Add(D.AssetName, *F); }
+		if (bOk && PackFixedOut(N, Fam)) bOk = false;
 		if (bOk) Hits.Add(D);
 	}
 	Hits.Sort([](const FAssetData& L, const FAssetData& R) { return L.AssetName.LexicalLess(R.AssetName); });
@@ -771,8 +837,12 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 		if (!E || !E->IsValid()) continue;
 		FPackClip C;
 		C.Name = N;
+		const FString* Cls = PackFixClass.Find(N);
+		C.Class = Cls ? *Cls : N;
 		C.Len = static_cast<float>((*E)->GetNumberField(TEXT("len")));
-		if (Field && *Field)
+		if (const int32* F = FixFrame.Find(D.AssetName))
+			C.Start = FMath::Max(0.f, (static_cast<float>(*F) - LeadFrames) / 30.f);
+		else if (Field && *Field)
 		{
 			double Frame = 0.0;
 			if (!(*E)->TryGetNumberField(Field, Frame)) continue;
@@ -848,6 +918,10 @@ void FAthleteAssets::LoadPackDoubles()
 				const bool bBootL = HName.Contains(TEXT("BootLT"), ESearchCase::IgnoreCase) || HName.Contains(TEXT("Boot_Lt"), ESearchCase::IgnoreCase);
 				const bool bBootR = HName.Contains(TEXT("BootRT"), ESearchCase::IgnoreCase) || HName.Contains(TEXT("Boot_Rt"), ESearchCase::IgnoreCase);
 				R.Fake = bBootL ? 1 : bBootR ? -1 : 0;
+				// (the row's own where the visual review found the boot going the other way: Normal_UC_HB_Power_RH3_TR_BootRT_v1
+				// boots to the offense's left; Tools/Anim/catalog_apply.py)
+				double HFake = 0.0;
+				if ((*O)->TryGetNumberField(TEXT("Fake"), HFake)) R.Fake = static_cast<int32>(HFake);
 			}
 			{
 				const float Fw = -R.By, Lf = R.Bx, Hf = FMath::Cos(FMath::DegreesToRadians(R.BYaw)), Hl = FMath::Sin(FMath::DegreesToRadians(R.BYaw));
@@ -993,6 +1067,8 @@ void FAthleteAssets::LoadPackTurnovers()
 			if (Outcome != TEXT("loses") && Outcome != TEXT("tackled")) continue;
 			if (F(*O, TEXT("Out")) - F(*O, TEXT("Start")) > 1.1f) continue; // (a punch that comes a second after the contact: the sim's ball is long gone)
 			if ((*O)->HasField(TEXT("RoleBad"))) continue; // (the stripper taken for the carrier: Tools/Anim/pack_role_check.py)
+			// (a capture the visual review found a copy of another: pack_fix.json)
+			if (PackFixedOut((*O)->GetStringField(TEXT("T")), TEXT("turnovers")) || PackFixedOut((*O)->GetStringField(TEXT("C")), TEXT("turnovers"))) continue;
 			FStripRow R;
 			const FString Cat = (*O)->GetStringField(TEXT("Cat"));
 			R.TP = Path(Cat, (*O)->GetStringField(TEXT("T")));
@@ -1017,6 +1093,7 @@ void FAthleteAssets::LoadPackTurnovers()
 			// (a defender's dropped interception is a breakup, not this; a catch more than 3 s in starts too far back)
 			if (N.Contains(TEXT("Drop")) || F(*O, TEXT("T")) > 3.f || F(*O, TEXT("Gap")) > 0.4f) continue;
 			if ((*O)->HasField(TEXT("RoleBad"))) continue; // (the receiver holds it after the catch: Tools/Anim/pack_role_check.py)
+			if (PackFixedOut((*O)->GetStringField(TEXT("D")), TEXT("turnovers")) || PackFixedOut((*O)->GetStringField(TEXT("R")), TEXT("turnovers"))) continue;
 			// (the interceptor runs the return from the catch: not one whose capture puts him on the turf at all - 35 of 50.
 			// A CB lay on an interception's capture while the sim ran his return, the review's B2, p6A_71 c12; one that only
 			// ended standing, 2man_RAC_INT_In_Under_Denied, lay 1.5 s of its 14.6 and got up 35 m behind the ball)
@@ -1748,6 +1825,9 @@ static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
 			FVector Prev = FVector::ZeroVector;
 			bool bPrev = false;
 			TArray<float> Zs;
+			// (a release the visual review confirmed: the fastest hand within 0.15 s of it - an on-the-move throw's hand is
+			// fastest in its last frames, the snap back to the run: Pass_Rollout_R_Med_Long_D8_Oct_v1 at 1.60 s against 0.53)
+			const float RevRel = FAthleteAssets::Get().ReviewedRelease(Seq);
 			for (double T = 0.0; T <= Len - Dt + 1e-4; T += Dt)
 			{
 				const FTransform PvX = CS(Pv, T);
@@ -1756,7 +1836,7 @@ static FThrowMeasure ThrowReleaseMeasure(const UAnimSequence* Seq)
 				if (bPrev)
 				{
 					const float V = static_cast<float>(FVector::Dist(H, Prev)) / static_cast<float>(Dt);
-					if (V > BestV) { BestV = V; Out.Peak = static_cast<float>(T); }
+					if (V > BestV && (RevRel < 0.f || FMath::Abs(static_cast<float>(T) - RevRel) <= 0.15f)) { BestV = V; Out.Peak = static_cast<float>(T); }
 				}
 				// (forward is -Y in the pack rig's component frame: a two-hand catch in front measured (x, -27))
 				const float F = static_cast<float>(-H.Y);
@@ -1838,8 +1918,9 @@ void FAthleteAssets::FillPackLoaded()
 				T.Sink == &PackCatchDrops || T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun || T.Sink == &PackCatchDive || T.Sink == &PackCatchMiss || T.Sink == &PackIntCatch))
 				C.Contact = CatchContactT(Seq, C.Start + (T.Sink == &PackCatchDive || T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? 6.f : 4.f) / 30.f, &C.ContactHand,
 					// (not the kick catches: their marks were right, 8-21 cm off the ball, and searched by name their keys moved)
-					T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? -1.f : C.Name.Contains(TEXT("Ankles")) ? 30.f : C.Name.Contains(TEXT("Knees")) ? 60.f : C.Name.Contains(TEXT("Waist")) ? 100.f : C.Name.Contains(TEXT("Chest")) ? 130.f
-					: C.Name.Contains(TEXT("Helmet")) ? 170.f : C.Name.Contains(TEXT("AboveHead")) || C.Name.Contains(TEXT("Above_Head")) ? 205.f : -1.f);
+					// (the height its class gives: the review's where it re-classed one - a "Chest" dive met at the helmet)
+					T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? -1.f : C.Class.Contains(TEXT("Ankles")) ? 30.f : C.Class.Contains(TEXT("Knees")) ? 60.f : C.Class.Contains(TEXT("Waist")) ? 100.f : C.Class.Contains(TEXT("Chest")) ? 130.f
+					: C.Class.Contains(TEXT("Helmet")) ? 170.f : C.Class.Contains(TEXT("AboveHead")) || C.Class.Contains(TEXT("Above_Head")) ? 205.f : -1.f);
 			// (a swat's: the reaching hand at full stretch)
 			else if (!AAthlete::ArmSweepOff() && (T.Sink == &PackSwatRun || T.Sink == &PackSwatStrafe || T.Sink == &PackSwatBack || T.Sink == &PackDLBat || T.Sink == &PackDLHandsUp))
 			{
@@ -4521,7 +4602,7 @@ static const FAthleteAssets::FPackClip* BestCatchFit(const FVector& LastVelW, co
 			if (!C.Anim || Seen.Contains(C.Anim.Get())) continue;
 			Seen.Add(C.Anim.Get());
 			if (bStayUp && PackGoesDown(C.Name, TEXT("pzmin"))) continue; // (a catch he runs on from: none that lays him out)
-			const FString& N = C.Name;
+			const FString& N = C.Class.Len() ? C.Class : C.Name; // (its class: the review's name for it where it re-classed one)
 			const int32 G = N.Contains(TEXT("Catch_Run_")) ? 0 : N.Contains(TEXT("Catch_Strafe_")) ? 1 : N.Contains(TEXT("Catch_Stand_")) ? 2 : (N.Contains(TEXT("Catch_Backpedal_")) || N.Contains(TEXT("Bkpd"))) ? 3 : -1;
 			int32 CA = -1;
 			for (const int32 Deg : {180, 135, 90, 45, 0})
@@ -4676,7 +4757,7 @@ void AAthlete::PlayCatch(float BallZCm, float SpeedCm, const FVector& BallVelW, 
 			const TCHAR* Want = BallZCm > 200.f ? TEXT("AboveHead") : BallZCm > 160.f ? TEXT("Helmet") : BallZCm > 112.f ? TEXT("Chest") : BallZCm > 72.f ? TEXT("Waist") : TEXT("Knees");
 			TArray<const FAthleteAssets::FPackClip*, TInlineAllocator<32>> Fit;
 			for (const FAthleteAssets::FPackClip& Cl : *Lib)
-				if (Cl.Name.Contains(Want)) Fit.Add(&Cl);
+				if ((Cl.Class.Len() ? Cl.Class : Cl.Name).Contains(Want)) Fit.Add(&Cl);
 			if (Fit.Num()) P = Fit[FMath::Abs(Seq) % Fit.Num()];
 		}
 		if (!P) P = CatchIn >= 0.f ? FAthleteAssets::Pick(*Lib, Seq) : FAthleteAssets::PickOr(*Lib, Seq);

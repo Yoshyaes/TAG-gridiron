@@ -1,0 +1,464 @@
+{
+ "batch": "high_Celebrations_001",
+ "priority": "high",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\high_Celebrations_001.json",
+ "items": [
+  {
+   "capture": "PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D1_v3",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D1_v3.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 3,
+   "len_s": 5.77,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends standing",
+   "auto_desc": "First contact at 0.17 s. P01 (player): moves 0.5 m forward, ends standing. P02 (player): moves 4.5 m forward, gets past P01 on his left at 1.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.17,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D1_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "CB": 1,
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.54,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -3.0,
+     "peak_speed": 0.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.09,
+      "spin": {
+       "hips_turn": -82.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.4,
+       "net_m": -0.09
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D1_v3__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.46,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 6.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.5,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.84,
+       "past": 4.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.2,
+      "spin": {
+       "hips_turn": 14.0,
+       "shoulders_turn": 16.0,
+       "over_s": 1.53,
+       "path_turn": 57.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.4,
+       "net_m": 0.2
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.928,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Walker bumps a standing man and walks past",
+    "desc": "P02 walks straight at P01, who is standing, bumps him chest to chest around 0.2-0.6 s, slips past him and walks off. P01 turns to watch him, then stands facing forward again.",
+    "verdict": "usable",
+    "use": "after the whistle: players walking back through the crowd at the pile or to the huddle",
+    "notes": "P02's track ends about 3.2 s; P01 then just stands for over 2 s. The foot slide on P01 isn't visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D3_v3",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D3_v3.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 3.87,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (player): ends standing. P02 (player): moves 4.3 m forward, gets past P01 on his left at 0.67 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 root jump"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D3_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "CB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.22,
+     "travel_dir_deg": null,
+     "turn_deg": 2.0,
+     "peak_speed": 0.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.06,
+      "spin": {
+       "hips_turn": 73.0,
+       "shoulders_turn": 90.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.4,
+       "net_m": 0.06
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "root_jump"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_2Man0_18_Avoidance_Bump_WalkVsStand_D3_v3__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.35,
+     "travel_dir_deg": -18.0,
+     "turn_deg": -24.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.67,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.48,
+       "past": 3.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.33,
+      "spin": {
+       "hips_turn": -33.0,
+       "shoulders_turn": -57.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.4,
+       "net_m": -1.33
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.923,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Walker brushes past a standing man's shoulder",
+    "desc": "P02 starts already touching P01's shoulder and walks away past his left side. P01 turns a little and ends standing.",
+    "verdict": "usable",
+    "use": "after the whistle: a player walking past a teammate or opponent standing near the pile",
+    "notes": "The contact is at frame 0, so there is no approach to blend from. The root jump on P01 isn't visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_Avoidance_Bump_JogVsWalk_D2",
+   "category": "Celebrations",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Celebrations\\Postplay_Avoidance_Bump_JogVsWalk_D2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 6,
+   "len_s": 1.57,
+   "n_men": 2,
+   "auto_title": "Spin move: player beats player to his left",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 3.4 m forward and left, turns 323 deg right, spin at 0.73 s, gets past P02 on his left at 0.20 s, ends standing. P02 (player): moves 1.1 m forward and left, turns 102 deg right, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_JogVsWalk_D2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 5,
+     "positions_seen": {
+      "S": 2,
+      "TE": 1,
+      "LB": 1,
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 3.42,
+     "travel_dir_deg": 40.0,
+     "turn_deg": -323.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.73,
+       "turn": -323.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.3
+      },
+      "beats_man": {
+       "t": 0.2,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.46,
+       "past": 2.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.19,
+      "spin": {
+       "hips_turn": -323.0,
+       "shoulders_turn": -338.0,
+       "over_s": 1.5,
+       "path_turn": 24.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 2.2,
+       "net_m": 2.19
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_Avoidance_Bump_JogVsWalk_D2__P02",
+     "loaded": true,
+     "load_via": [
+      "timed:PackBumps"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "RB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.08,
+     "travel_dir_deg": 43.0,
+     "turn_deg": -102.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.74,
+      "spin": {
+       "hips_turn": -119.0,
+       "shoulders_turn": -98.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.74
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jogger bumps a walker and spins off him",
+    "desc": "P01 jogs into P02 at the start, spins off the contact through a full turn by about 1 s and jogs on forward-left. P02 is knocked back a step and turns away.",
+    "verdict": "usable",
+    "use": "after the whistle: a player jogging back who glances off another player",
+    "notes": "The spin is a real turn off the contact (about 320 degrees), so the 'spin' tag is right. A ball is drawn at P01's chest at 0.00 s only; that is just his hands held at the chest.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}
