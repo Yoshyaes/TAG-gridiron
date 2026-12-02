@@ -1067,8 +1067,9 @@ struct FAthleteAssets
 	 *  the seed, delivered into Sink() when the batch has loaded (the sink's own entries up to its first registration
 	 *  are kept: the keyed breakdowns stay first). */
 	using FFamilySink = TFunction<TArray<TObjectPtr<UAnimationAsset>>&()>;
+	/** FixName: the name pack_fix.json's "out" leaves an asset out of this family by ("*" alone: only the duplicates). */
 	void PackFamily(const TCHAR* Category, std::initializer_list<const TCHAR*> Any, std::initializer_list<const TCHAR*> Any2,
-		std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, bool bLoop, FFamilySink Sink);
+		std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, bool bLoop, FFamilySink Sink, const TCHAR* FixName = TEXT("*"));
 	static bool LoopsCleanly(const UAnimSequence* Seq);
 	/** The timed families: a whole capture started at its moment (pack_index.json, Tools/Art/pack_index.py: the
 	 *  right hand's peak = a throw's release or a catch's reach, the right foot's peak = a kick's contact, the pelvis
@@ -1121,6 +1122,10 @@ struct FAthleteAssets
 	TMap<FString, TSet<FString>> PackFixOut;
 	TMap<FString, TMap<FString, int32>> PackFixIn;
 	TMap<FString, FString> PackFixClass;
+	/** The usable stretch of a capture the review found (pack_fix.json "window": [start s, end s]): a one-shot of it starts
+	 *  no earlier and ends there (AAthlete::PlayOneShotFrom) - a track that stops early, a frozen or walking tail, a carrier
+	 *  who goes down after his truck. */
+	TMap<FString, FVector2f> PackFixWindow;
 	bool PackFixedOut(const FString& Asset, const TCHAR* Family) const
 	{
 		const TSet<FString>* S = PackFixOut.Find(Asset);

@@ -4484,7 +4484,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sharp juke to the left, then run on",
+   "desc": "The carrier sinks and steps hard to his left between about 0.2 and 0.8 s, moving about 2.9 m sideways, then straightens and runs forward. The ball is not drawn at the chest, so his carrying hand is away from it.",
+   "verdict": "usable",
+   "use": "User juke left at moderate speed (PackJukesL).",
+   "notes": "Ends 2.9 m to his left, as named. The 'arm extended' at 0.93 s is the trailing arm swinging back, not a stiff arm. Same take as BC_JUKE_LEFT_SPRINTER (see that item); keep this one.",
+   "detector_wrong": [
+    "arm extended at 0.93 s (an arm swing, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Agile_Juke_Left_Sloppy_v01": {
   "category": "BallCarrier",
@@ -4759,7 +4770,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Soft drift-juke to the right",
+   "desc": "The carrier jogs, dips at about 0.2 s and drifts to his right over 0.3-1.0 s, about 1.3 m in all, then runs straight on with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke right at low speed, a loose 'sloppy' variant (PackJukesR).",
+   "notes": "Small and gradual: reads as a lean-and-drift more than a hard plant. Ends 1.3 m to his right, as named.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Agile_Spin_Left_Sloppy_v01": {
   "category": "BallCarrier",
@@ -4878,7 +4897,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise and exit to the left",
+   "desc": "The carrier spins a full turn clockwise, over his right shoulder, between about 0.2 and 1.2 s while moving forward. He comes out running forward about 2.5 m to the left of his line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left at moderate speed (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Agile_Spin_Right_Sloppy_v01": {
   "category": "BallCarrier",
@@ -8905,7 +8932,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hard cut 80 degrees to the left",
+   "desc": "The man crouches and plants at about 0.2 s, then turns and runs off to his left, his path bending about 80 degrees over 0.3-1.0 s. From about 1.1 s his pose barely changes; the ball first shows at his chest at 1.07 s.",
+   "verdict": "mislabelled",
+   "use": "A sharp left cut from a jog (e.g. a carrier turning upfield off a sweep, or a route break). Not a juke: he does not return upfield.",
+   "notes": "A test take loaded in PackJukesL; it is a near-90 degree cut, so a juke-left press would send him sideways. The last ~0.4 s (1.2-1.57 s) shows the same pose in every cell, so blend out by about 1.1 s. The role is a carrier-style cut; 'receiver' is only the detector's guess.",
+   "detector_wrong": [
+    "role: receiver (nothing on the sheet says receiver; a carrier/runner cut)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Demo_Aerial": {
   "category": "BallCarrier",
@@ -9241,7 +9279,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tired forward dive, lands on his front",
+   "desc": "The carrier lunges forward from a run, goes down low at about 0.4-0.6 s and lands flat on his front with the ball tucked under him. He lies there to the end of the clip.",
+   "verdict": "usable",
+   "use": "Carrier dive forward for the last yard when tired or wrapped up: end-of-run dive, line-to-gain lunge.",
+   "notes": "A low, flat lunge rather than a flying dive. No get-up in the clip; blend out after he is down (about 0.9 s) or hold the last frame.",
+   "detector_wrong": [
+    "juke P01 at 0.37 s (that is the lunge forward)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_High": {
   "category": "BallCarrier",
@@ -10572,7 +10621,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low dive forward, then push up to all fours",
+   "desc": "The carrier lunges low and lands flat on his front at about 0.6 s, the ball reaching out ahead of him. He lies until about 1.8 s, then pushes up onto his hands and knees by the end.",
+   "verdict": "usable",
+   "use": "Carrier dive forward for the last yard: goal-line or line-to-gain dive, end-of-run dive.",
+   "notes": "Real forward dive. The 'arm extended' at 0.23 s is his arms reaching ahead into the dive. Blend out after the landing (about 0.9 s) for gameplay, or play the push-up as a get-up start.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Low_v1": {
   "category": "BallCarrier",
@@ -12303,7 +12360,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Flying dive forward, then up to his knees",
+   "desc": "From a crouch the man leaps forward flat, both feet off the ground, at about 0.3-0.5 s and lands on his front at about 0.6 s with the ball reaching the turf ahead. He then pushes up to his hands and knees by about 1.5 s and stays there.",
+   "verdict": "usable",
+   "use": "Carrier dive forward for the last yard: goal-line dive, pylon reach, line-to-gain dive.",
+   "notes": "A real airborne forward dive. Played as a carrier dive; the 'player' role is only the detector's label. Blend out after the landing (about 0.8 s) or use the push-up as a get-up start.",
+   "detector_wrong": [
+    "ball secured: the ball is drawn on the turf at his hands while he lies down, not tucked (0.77 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Jog_T2_v1": {
   "category": "BallCarrier",
@@ -12600,7 +12668,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Dive forward-right, roll and get up",
+   "desc": "The carrier dives forward and to his right at about 0.5 s and lands on his front at about 0.7 s. He rolls and turns about 90 degrees to his left on the ground over 1.1-2.3 s, then gets up to a crouch by 3.4 s, about 3.6 m right of his line.",
+   "verdict": "usable",
+   "use": "Carrier dive that skids and rolls, with a full get-up (e.g. a dive for the pylon or the line, then rising).",
+   "notes": "Same take as BC_Dive_Tap_Run_T3_v1 (see there). The clip ends almost standing, not on his knees.",
+   "detector_wrong": [
+    "ends on knees (he is up in a crouch by 3.4 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -12925,7 +13004,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Flying dive forward, then up to his knees (copy)",
+   "desc": "From a crouch the man leaps forward flat, both feet off the ground, lands on his front at about 0.6 s with the ball at the turf ahead, and pushes up to hands and knees by about 1.5 s.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Dive_Tap_Jog_T1_v1.",
+   "notes": "Frame-for-frame the same as BC_Dive_Tap_Jog_T1_v1 (same poses, same pelvis curve, same air and turn measures; 4.85 vs 4.69 m). 'Run' and 'Jog' do not differ. Keep the Jog copy.",
+   "detector_wrong": [
+    "ball secured: the ball is drawn on the turf at his hands while he lies down, not tucked (0.80 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Run_T2_v1": {
   "category": "BallCarrier",
@@ -13078,7 +13168,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Flying dive forward, lands and stays down",
+   "desc": "From a crouch the carrier dives forward flat at about 0.4-0.6 s, both feet off the ground, and lands on his front at about 0.7 s with the ball held out ahead at the turf. He lies there to the end.",
+   "verdict": "usable",
+   "use": "Carrier dive forward for the last yard: goal-line dive, line-to-gain dive, end-of-run dive.",
+   "notes": "Real airborne dive. No get-up; blend out after the landing (about 0.9 s).",
+   "detector_wrong": [
+    "ball secured: the ball is drawn on the turf at his hands while he lies down, not tucked (0.93 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Run_T3_v1": {
   "category": "BallCarrier",
@@ -13219,7 +13320,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Dive forward-right, roll and get up (copy)",
+   "desc": "The carrier dives forward-right, lands on his front at about 0.7 s, rolls round on the ground and gets up to a crouch by 3.4 s, about 3.5 m right of his line.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Dive_Tap_Jog_T3_v1.",
+   "notes": "Frame-for-frame the same as BC_Dive_Tap_Jog_T3_v1 (same poses, pelvis curve, 246 deg hip turn; 5.95 vs 5.89 m). Keep the Jog copy.",
+   "detector_wrong": [
+    "ends on knees (he is up in a crouch by 3.4 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Run_T4_v1": {
   "category": "BallCarrier",
@@ -13572,7 +13684,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Dive forward from a stance, then push up",
+   "desc": "From a low crouch the carrier springs forward flat at about 0.4-0.6 s and lands on his front at about 0.8 s, pushing the ball out onto the turf ahead. He lies until about 1.9 s, then pushes up to his hands and knees.",
+   "verdict": "usable",
+   "use": "Short-yardage dive from a stand-still: QB sneak or goal-line leap forward, pylon reach.",
+   "notes": "Starts from a set crouch, so it suits a dive at or near the snap. 'Arm extended' at 0.37 s is both arms reaching into the dive.",
+   "detector_wrong": [
+    "ball secured: the ball is drawn on the turf at his hands while he lies down, not tucked (1.03 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -13926,7 +14049,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Dive forward from a stance, then get up",
+   "desc": "The carrier sets in a low crouch, then dives forward flat at about 0.7 s and lands on his front at about 0.9 s, the ball out ahead on the turf. He pushes up to his knees around 2.0-2.4 s and is rising into a crouch by 3.1 s.",
+   "verdict": "usable",
+   "use": "Short-yardage dive from a stand-still: QB sneak or goal-line dive, line-to-gain dive.",
+   "notes": "The first 0.6 s is the set crouch; trim it if the dive must start at once. 'Arm extended' at 0.03 s is just the stance.",
+   "detector_wrong": [
+    "ball secured: the ball is drawn on the turf at his hands while he lies down, not tucked (1.57 s)",
+    "arm extended at 0.03 s (stance, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Dive_Tap_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -18691,7 +18826,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick juke to the left at speed",
+   "desc": "Running at moderate speed, the carrier plants and steps to his left over about 0.2-0.8 s, about 2.3 m, then runs straight on with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left at speed (PackJukesL).",
+   "notes": "Ends 2.3 m left, as named. Ends crouched mid-stride with an end snap, so blend out before the last frame.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_JUKE_AGILE_RIGHT": {
   "category": "BallCarrier",
@@ -18984,7 +19127,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Heavy step to the right, then burst upfield",
+   "desc": "From near a standstill the carrier steps hard to his right at about 0.1-0.5 s, about 1.3 m, then accelerates straight ahead to about 8 m/s with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke right for a big back, or a carrier bouncing one gap right and hitting it (PackJukesR).",
+   "notes": "Ends 1.3 m right, as named. Small lateral move followed by a strong burst.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_JUKE_LEFT_SPRINTER": {
   "category": "BallCarrier",
@@ -19138,7 +19289,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sharp juke to the left (copy)",
+   "desc": "The carrier sinks and steps hard to his left between about 0.2 and 0.8 s, about 3 m sideways, then straightens and runs forward.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Agile_Juke_Left_Precision_v01.",
+   "notes": "Same take as BC_Agile_Juke_Left_Precision_v01: matching poses cell for cell (arm swing at 0.90/0.93 s), same 0.14 m foot height, -52/-51 deg hip turn, 57 deg path turn; 1.77 vs 1.80 s. 'Sprinter' is misleading: he is at about 4 m/s. Keep the Precision copy.",
+   "detector_wrong": [
+    "arm extended at 0.90 s (an arm swing, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_JUKE_LEFT_STANDING": {
   "category": "BallCarrier",
@@ -19260,7 +19422,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jab left, then back to his line",
+   "desc": "The carrier jab-steps about 0.6 m to his left in the first 0.2 s, then runs forward drifting back to the right, ending on his starting line.",
+   "verdict": "mislabelled",
+   "use": "A jab-step fake that keeps the line (fake left, go straight). Not a juke left.",
+   "notes": "In PackJukesL, but he ends 0.0 m to the side: a user pressing juke left gets a small fake and no lateral gain.",
+   "detector_wrong": [
+    "juke at 0.63 s (the jab is at 0.0-0.2 s; at 0.63 s he is drifting right)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_JUKE_OPTION_RIGHT": {
   "category": "BallCarrier",
@@ -19554,7 +19727,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jab right, then cut back left",
+   "desc": "The carrier steps about 0.8 m to his right in the first 0.4 s, then cuts back and runs off forward-left, turning about 45 degrees to his left, and ends on his starting line heading left.",
+   "verdict": "mislabelled",
+   "use": "A right fake with a cut back left (a 'dead leg' to the left). Not a juke right.",
+   "notes": "In PackJukesR, but he ends on his line facing 45 degrees left, so he would carry on to the left after the clip. Ends with an end snap.",
+   "detector_wrong": [
+    "juke at 1.17 s (late; that is the run after the cut-back)",
+    "arm extended at 0.33 s"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Back_Flick_Run_T3_v1": {
   "category": "BallCarrier",
@@ -21929,7 +22114,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog straight ahead, no juke",
+   "desc": "The carrier jogs forward about 9 m with the ball at his chest, weaving no more than 0.3 m either side. There is no sideways step.",
+   "verdict": "mislabelled",
+   "use": "Plain carrier jog with the ball; not a juke.",
+   "notes": "In PackJukesL, but he never moves left. Similar to BC_Juke_Left_Flick_Run_T4_v1 but not the same take.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Flick_Run_T1_v1": {
   "category": "BallCarrier",
@@ -22158,7 +22351,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run straight ahead, no juke",
+   "desc": "The carrier runs forward about 10 m at a steady pace, with a slight weave of about 0.3 m. There is no sideways step.",
+   "verdict": "mislabelled",
+   "use": "Plain carrier run; not a juke.",
+   "notes": "In PackJukesL, but he never moves left. The ball is not drawn at the chest.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Flick_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -22294,7 +22495,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick hop left from a standstill, then go",
+   "desc": "From a crouch the carrier hops to his left about 1.2 m in the first 0.3 s, then runs straight ahead, accelerating, with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left from a slow or stopped carrier, e.g. after the catch or at the line (PackJukesL).",
+   "notes": "Ends 1.3 m left, as named. The move is done by 0.3 s; the rest is the run-out.",
+   "detector_wrong": [
+    "cut at 0.53 s (the move is over by then)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Flick_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -22421,7 +22633,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick step left from a standstill, then go",
+   "desc": "From a crouch the carrier steps to his left about 1.2 m in the first 0.3 s, then runs forward, drifting a little further left.",
+   "verdict": "usable",
+   "use": "User juke left from a slow or stopped carrier (PackJukesL).",
+   "notes": "Ends 1.5 m left, as named. The sidestep is at 0.0-0.3 s; the 'juke' at 1.60 s is just the end of his stride.",
+   "detector_wrong": [
+    "juke at 1.60 s (the step left is at 0.0-0.3 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Flick_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -22554,7 +22777,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Short step left from a crouch, then run",
+   "desc": "From a crouch the carrier steps to his left about 1.3 m over the first 0.4 s, then runs forward with a slight drift left, ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left from a slow or stopped carrier (PackJukesL).",
+   "notes": "Ends 1.8 m left, as named. 'Arm extended' at 0.43 s is the free arm swinging.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Flick_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -22687,7 +22918,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Short step left from a crouch, then jog",
+   "desc": "From a crouch the carrier steps to his left about 1.2 m in the first 0.4 s, then jogs straight ahead with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left at low speed from a stopped carrier (PackJukesL).",
+   "notes": "Ends 1.4 m left, as named. Slow (peak about 4.6 m/s). The ball is not drawn from about 0.2-1.0 s, so his hand leaves the chest during the step.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -22832,7 +23071,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and juke to the left, then run on",
+   "desc": "After a small hop the carrier steps to his left over about 0.2-0.9 s, about 2.3 m, then jogs straight ahead; the ball shows at his chest from about 0.8 s.",
+   "verdict": "usable",
+   "use": "User juke left at jog speed (PackJukesL).",
+   "notes": "Ends 2.3 m left, as named. Same take as BC_Juke_Left_Hold_Run_T4_v1; keep this one.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Run_T1_v1": {
   "category": "BallCarrier",
@@ -22992,7 +23239,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Step left, then burst to full speed",
+   "desc": "After a hop the carrier steps to his left about 1.7 m over 0.2-0.7 s, then accelerates to about 8 m/s, drifting back right a little to end about 1.3 m left.",
+   "verdict": "usable",
+   "use": "User juke left when the carrier then bursts away (PackJukesL).",
+   "notes": "The lateral move is at 0.2-0.7 s; the 'juke' at 2.20 s is a late stride, not a juke.",
+   "detector_wrong": [
+    "juke at 2.20 s (the step left is at 0.2-0.7 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Run_T2_v1": {
   "category": "BallCarrier",
@@ -23140,7 +23398,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Step left, then run on at speed",
+   "desc": "After a hop the carrier steps to his left about 1.6 m over 0.2-0.8 s, then runs on at up to about 7.6 m/s, drifting back right to end about 1.2 m left.",
+   "verdict": "usable",
+   "use": "User juke left at speed (PackJukesL).",
+   "notes": "Ends 1.2 m left, as named. Similar to Hold_Run_T1 but a different take.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Run_T4_v1": {
   "category": "BallCarrier",
@@ -23285,7 +23551,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and juke to the left (copy)",
+   "desc": "After a small hop the carrier steps to his left over about 0.2-0.8 s, about 2.6 m, then jogs straight ahead.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Juke_Left_Hold_Jog_T4_v1.",
+   "notes": "Same take as BC_Juke_Left_Hold_Jog_T4_v1 shifted about 0.1 s earlier: same poses, same arm and ball events (0.63/0.67 vs 0.73/0.77 s), same 4.7 m/s peak and -47 deg hip turn. 'Run' and 'Jog' do not differ. Keep the Jog copy.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -23431,7 +23705,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Angled burst to the left from a stance",
+   "desc": "From a crouched stance the carrier pushes off at about 45 degrees to his left and runs out on a curve, straightening upfield by about 2 s. He ends about 4.5 m left of his start.",
+   "verdict": "usable",
+   "use": "User juke left from a standstill, or a carrier bouncing outside from a stopped start (PackJukesL).",
+   "notes": "Not a sharp sidestep: an angled start that curves back upfield. The 'juke' at 1.87 s is the end of the curve; 'arm extended' at 0.13 s is the stance.",
+   "detector_wrong": [
+    "juke at 1.87 s (the break left is at 0.3-1.0 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -23553,7 +23838,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Angled burst to the left from a crouch",
+   "desc": "From a crouch the carrier breaks out at about 45 degrees to his left and curves back upfield by about 1.5 s, ending about 3.7 m left with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left from a standstill, or bouncing outside from a stop (PackJukesL).",
+   "notes": "An angled start that curves upfield, not a sharp sidestep.",
+   "detector_wrong": [
+    "juke at 1.47 s (the break left is at 0.3-1.0 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Hold_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -23698,7 +23994,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sharp break left from a crouch, curving upfield",
+   "desc": "The carrier holds a crouch for about 0.5 s, then breaks almost straight to his left and curves round to run upfield, ending about 4.2 m left.",
+   "verdict": "usable",
+   "use": "User juke left from a standstill, or a carrier bouncing outside (PackJukesL).",
+   "notes": "The first 0.5 s is the set crouch; trim it for a quick response. The 'juke' at 1.73 s is the end of the curve.",
+   "detector_wrong": [
+    "juke at 1.73 s (the break left starts at about 0.6 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Jog_T2_v1": {
   "category": "BallCarrier",
@@ -23850,7 +24157,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and break 45 degrees left",
+   "desc": "From a crouch the man hops at about 0.4-0.6 s, lands and breaks off on a straight line about 45 degrees to his left, turning his body that way. He ends about 4.7 m left, still heading 45 degrees left.",
+   "verdict": "usable",
+   "use": "A jump-cut to the left from a slow start; also a carrier angling outside.",
+   "notes": "He does not come back upfield, so after the clip he keeps heading 45 degrees left; steer back with locomotion. The 'leap' is a small hop (lower foot 0.34 m), not a hurdle.",
+   "detector_wrong": [
+    "leap at 0.57 s (a small hop, not a hurdle)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -23959,7 +24277,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog veering 45 degrees left, no plant",
+   "desc": "The carrier jogs forward and gradually turns to run about 45 degrees to his left over 0.3-0.8 s, then jogs on that line. There is no plant or sidestep.",
+   "verdict": "mislabelled",
+   "use": "A gentle jogging veer to the left (path bend), not a juke.",
+   "notes": "In PackJukesL, but it is a smooth arc with no cut; it reads as steering. Same take as BC_Juke_Left_Modified_Run_T4_v1; keep this one if any.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Run_T4_v1": {
   "category": "BallCarrier",
@@ -24062,7 +24388,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog veering 45 degrees left (copy)",
+   "desc": "The carrier jogs forward and gradually turns to run about 45 degrees to his left, then jogs on that line, no plant.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Juke_Left_Modified_Jog_T4_v1.",
+   "notes": "Frame-for-frame the same as BC_Juke_Left_Modified_Jog_T4_v1 (same 4.2 m/s peak, 46/47 deg hip turn, same poses); 'Run' and 'Jog' do not differ. Neither is a juke.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -24189,7 +24523,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Break out 60 degrees left from a stance",
+   "desc": "From a crouch the carrier pushes off steeply to his left and curves round to run about 45 degrees left, accelerating to about 7 m/s. He ends about 5.3 m left, still heading 45 degrees left.",
+   "verdict": "usable",
+   "use": "Carrier bouncing outside from a stop, or a user juke left from a standstill (PackJukesL).",
+   "notes": "Big lateral gain but he finishes heading diagonally, so steer upfield after the clip. The 'juke' at 1.33 s is mid-run.",
+   "detector_wrong": [
+    "juke at 1.33 s (the break is at 0.2-0.6 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -24311,7 +24656,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Break out sharply left from a stance",
+   "desc": "From a crouch the carrier pushes off almost straight to his left, then curves to run about 45 degrees left, accelerating to about 6.7 m/s. He ends about 5.7 m left, heading diagonally left.",
+   "verdict": "usable",
+   "use": "Carrier bouncing outside from a stop, or a user juke left from a standstill (PackJukesL).",
+   "notes": "Finishes heading diagonally; steer upfield after the clip. The 'juke' at 1.97 s is the last frame.",
+   "detector_wrong": [
+    "juke at 1.97 s (the break is at 0.2-0.6 s)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -24421,7 +24777,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run off to the left at 60 degrees from a stance",
+   "desc": "From a crouch the carrier turns and runs off on a straight line about 60 degrees to his left for the whole clip, ending about 7.5 m left of his start.",
+   "verdict": "mislabelled",
+   "use": "A carrier starting a run wide to the left (stretch/bounce outside from a stop). Not a juke.",
+   "notes": "In PackJukesL, but he turns 66 degrees and runs away to the side; a juke press would send him toward the sideline.",
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Modified_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -24538,7 +24902,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog off diagonally to the left",
+   "desc": "From a standstill the carrier turns and jogs on a straight line about 45 degrees to his left at about 4 m/s, ball at his chest. There is no plant or sidestep.",
+   "verdict": "mislabelled",
+   "use": "A slow start jogging diagonally left; not a juke.",
+   "notes": "In PackJukesL, but it has no quick lateral step. 'Arm extended' at 0.23 s is an arm swing.",
+   "detector_wrong": [
+    "arm extended at 0.23 s"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_Sprinting": {
   "category": "BallCarrier",
@@ -24673,7 +25048,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lean-drift to the left at speed",
+   "desc": "Running at speed, the carrier leans and drifts to his left over about 0.2-0.9 s, about 1.9 m, then runs straight on with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke left at full speed where a subtle move suits (PackJukesL).",
+   "notes": "A soft drift, not a hard plant. The path shows a small kink near 1.1 s and the 12.3 m/s peak speed is not believable; it looks like a root pop there, so blend out before about 1.05 s.",
+   "detector_wrong": [
+    "cut at 1.13 s (a root pop, not a cut)",
+    "peak speed 12.3 m/s (root pop)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_from_Right_T1_v1": {
   "category": "BallCarrier",
@@ -24796,7 +25183,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sink and break 55 degrees left",
+   "desc": "The carrier sinks low at about 0.3 s, plants and breaks off diagonally to his left, turning about 55 degrees, and accelerates to about 7 m/s. He ends about 6.5 m left, heading diagonally left.",
+   "verdict": "usable",
+   "use": "User juke left / jump-cut left from a slow carrier, or bouncing outside (PackJukesL).",
+   "notes": "It is loaded in PackJukesR too, but he only ever moves left: take it out of PackJukesR. He ends heading 55 degrees left, so steer upfield after the clip.",
+   "detector_wrong": [
+    "load via PackJukesR (the move is to the left only)"
+   ],
+   "batch": "medium_BallCarrier_001"
+  }
  },
  "BC_Juke_Left_from_Right_T2_v1": {
   "category": "BallCarrier",
@@ -24919,7 +25317,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lean right, then cut back diagonally left",
+   "desc": "The carrier dips and drifts about 0.3 m to his right in the first 0.5 s, then plants and runs off about 25-35 degrees to his left, ending about 1.8 m left of his line.",
+   "verdict": "usable",
+   "use": "User juke left after a right fake (a 'dead leg' left), or a carrier setting up a cut back (PackJukesL).",
+   "notes": "Loaded in PackJukesR too, but the gain is to the left only: take it out of PackJukesR. He ends heading about 25 degrees left; steer upfield after the clip. The 'juke' at 1.13 s is mid-run; the cut is at about 0.5-0.7 s.",
+   "detector_wrong": [
+    "juke at 1.13 s (the cut back left is at 0.5-0.7 s)",
+    "load via PackJukesR (the move ends to the left)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Left_from_Right_T3_v1": {
   "category": "BallCarrier",
@@ -25024,7 +25434,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Dip right, then cut diagonally left",
+   "desc": "The carrier sinks and drifts slightly right in the first 0.4 s, then plants and runs off about 30 degrees to his left, ending about 2.7 m left of his line.",
+   "verdict": "usable",
+   "use": "User juke left after a right fake, or a carrier cutting back (PackJukesL).",
+   "notes": "Loaded in PackJukesR too; it should be left only. He ends heading about 30 degrees left; steer upfield after the clip.",
+   "detector_wrong": [
+    "auto title 'Sprint forward' (he cuts left, 2.7 m)",
+    "load via PackJukesR (the move ends to the left)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Flick_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -25133,7 +25555,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Small drift-step to the right at a jog",
+   "desc": "Jogging with the ball at his chest, the carrier leans and steps to his right at about 0.4-0.9 s, drifting about 0.8 m, then jogs straight on.",
+   "verdict": "usable",
+   "use": "Subtle user juke right at low speed, or a jog with a small sidestep (PackJukesR).",
+   "notes": "Small move (about 0.8 m). Reads as a shoulder flick and drift more than a hard juke.",
+   "detector_wrong": [
+    "auto title 'Run forward' (there is a 0.8 m step right)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Flick_Run_T4_v1": {
   "category": "BallCarrier",
@@ -25250,7 +25683,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run straight ahead, no juke",
+   "desc": "The carrier runs forward about 7 m with only a 0.3 m weave. There is no sideways step.",
+   "verdict": "mislabelled",
+   "use": "Plain carrier run; not a juke.",
+   "notes": "In PackJukesR, but he ends 0.2 m right of his line. 'Arm extended' at 0.37 s is a normal arm swing.",
+   "detector_wrong": [
+    "arm extended at 0.37 s (an arm swing)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Flick_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -25377,7 +25821,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick step right from a standstill, then go",
+   "desc": "From a crouch the carrier steps to his right about 0.8 m in the first 0.2 s, then runs forward drifting a little further right, ending about 1.5 m right.",
+   "verdict": "usable",
+   "use": "User juke right from a slow or stopped carrier (PackJukesR).",
+   "notes": "A mirror of BC_Juke_Left_Flick_Stand_T2_v1 (same measures with the side flipped), not a duplicate. The 'juke' at 1.60 s is the end of a stride.",
+   "detector_wrong": [
+    "juke at 1.60 s (the step right is at 0.0-0.3 s)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Flick_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -25480,7 +25935,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Step right from a crouch, then run",
+   "desc": "From a crouch the carrier steps to his right about 1.2 m over the first 0.4 s, then runs straight ahead, ending about 1.2 m right.",
+   "verdict": "usable",
+   "use": "User juke right from a slow or stopped carrier (PackJukesR).",
+   "notes": "The ball is not drawn at the chest after 0.43 s, so the carrying hand comes away during the run.",
+   "detector_wrong": [
+    "auto title 'Sprint forward' (there is a 1.2 m step right first)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Flick_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -25613,7 +26079,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Step right from a crouch, then jog",
+   "desc": "From a crouch the carrier steps to his right about 1.2 m in the first 0.4 s, then jogs straight ahead with the ball at his chest, ending about 1.7 m right.",
+   "verdict": "usable",
+   "use": "User juke right at low speed from a stopped carrier (PackJukesR).",
+   "notes": "Slow (peak about 4.6 m/s). 'Arm extended' at 0.90 s is an arm swing.",
+   "detector_wrong": [
+    "arm extended at 0.90 s (an arm swing)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Jog_T1_v1": {
   "category": "BallCarrier",
@@ -25761,7 +26238,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and big juke to the right",
+   "desc": "Jogging, the carrier hops at about 0.3 s, then steps hard to his right over about 0.4-0.9 s, hips turned that way, moving about 2.5 m. He straightens and runs on, ending about 3.2 m right.",
+   "verdict": "usable",
+   "use": "User juke right at jog-to-run speed (PackJukesR).",
+   "notes": "Ends 3.2 m right, as named. 'Arm extended' at 0.00 s is just the starting pose.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (start pose)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -25894,7 +26382,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Slow jog, drift right, jog on",
+   "desc": "The carrier jogs slowly, weaves about 0.3 m left in the first 0.4 s, then drifts about 2.2 m to his right over 0.9-1.8 s and jogs on with the ball at his chest to 3.9 s.",
+   "verdict": "usable",
+   "use": "User juke right at a slow jog (PackJukesR).",
+   "notes": "Long clip: the move is at about 0.9-1.8 s; trim the slow lead-in and the long jog-out (use about 0.8-2.0 s). Gradual, not a sharp plant. 'Arm extended' at 1.60 s is an arm swing.",
+   "detector_wrong": [
+    "arm extended at 1.60 s (an arm swing)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Run_T1_v1": {
   "category": "BallCarrier",
@@ -26042,7 +26541,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and jump-step to the right, then run",
+   "desc": "From a hop the carrier jumps to his right about 2 m at about 0.3-0.6 s, free arm swinging out, then runs straight on at up to about 7.6 m/s, ending about 2.2 m right.",
+   "verdict": "usable",
+   "use": "User juke right at speed (PackJukesR).",
+   "notes": "Crisp lateral jump. 'Arm extended' at 0.50 s is the free arm flung out for balance, not a stiff arm.",
+   "detector_wrong": [
+    "arm extended at 0.50 s (balance arm, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Run_T2_v1": {
   "category": "BallCarrier",
@@ -26170,7 +26680,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and juke to the right, then run",
+   "desc": "After a hop the carrier steps to his right over about 0.3-1.2 s, about 3 m, then runs on at up to about 7.3 m/s, ending about 3.2 m right.",
+   "verdict": "usable",
+   "use": "User juke right at speed (PackJukesR).",
+   "notes": "Ends 3.2 m right, as named.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Run_T3_v1": {
   "category": "BallCarrier",
@@ -26312,7 +26830,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hop and juke to the right, then run",
+   "desc": "After a hop the carrier steps to his right over about 0.3-1.1 s, hips turned that way, about 3 m, then runs straight on, ending about 3.3 m right.",
+   "verdict": "usable",
+   "use": "User juke right at speed (PackJukesR).",
+   "notes": "Ends 3.3 m right, as named.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Run_T4_v1": {
   "category": "BallCarrier",
@@ -26453,7 +26979,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Juke to the right at a jog",
+   "desc": "Jogging with the ball at his chest, the carrier steps to his right over about 0.3-0.9 s, about 1.8 m, then jogs straight on.",
+   "verdict": "usable",
+   "use": "User juke right at jog speed (PackJukesR).",
+   "notes": "Ends 1.9 m right, as named. Slow (peak about 4.8 m/s).",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -26587,7 +27121,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Angled burst to the right from a crouch",
+   "desc": "From a crouch the carrier breaks out at about 45 degrees to his right and curves back upfield by about 1.3 s, ending about 3.1 m right.",
+   "verdict": "usable",
+   "use": "User juke right from a standstill, or a carrier bouncing outside from a stop (PackJukesR).",
+   "notes": "An angled start that curves upfield, not a sharp sidestep. The 'juke' at 1.20 s is the end of the curve; the ball shows at the chest throughout, so 'secures the ball' at 1.33 s is nothing new.",
+   "detector_wrong": [
+    "juke at 1.20 s (the break right is at 0.2-0.8 s)",
+    "ball secured at 1.33 s (it was at his chest already)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -26721,7 +27267,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Angled burst to the right from a crouch",
+   "desc": "From a crouch the carrier turns his shoulders left for a moment, then breaks out at about 45 degrees to his right and curves upfield by about 2 s, ending about 3.6 m right.",
+   "verdict": "usable",
+   "use": "User juke right from a standstill, or a carrier bouncing outside (PackJukesR).",
+   "notes": "Angled start, not a sharp sidestep. The 'juke' at 1.93 s is the end of the curve; 'arm extended' at 0.70 s is an arm swing.",
+   "detector_wrong": [
+    "juke at 1.93 s (the break right is at 0.3-1.0 s)",
+    "arm extended at 0.70 s"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -26825,7 +27383,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sharp break right from a crouch, curving upfield",
+   "desc": "From a crouch the carrier breaks almost straight to his right, then curves round to run upfield by about 1.4 s, ending about 3.9 m right with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User juke right from a standstill, or a carrier bouncing outside (PackJukesR).",
+   "notes": "Big early lateral move, then upfield.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he breaks 3.9 m right)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Hold_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -26960,7 +27529,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Angled burst to the right from a stance",
+   "desc": "From a crouched stance the carrier breaks out at about 50 degrees to his right and curves slowly upfield, ending about 3.9 m right and still angled slightly right.",
+   "verdict": "usable",
+   "use": "User juke right from a standstill, or a carrier bouncing outside (PackJukesR).",
+   "notes": "A long, gradual curve (3 s); trim the end. 'Arm extended' at 0.07 s is the stance.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he breaks 3.9 m right)",
+    "arm extended at 0.07 s (stance)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Modified_Jog_T2_v1": {
   "category": "BallCarrier",
@@ -27108,7 +27689,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Plant and cut 60 degrees to the right",
+   "desc": "The carrier jogs forward about 2 m, sinks at about 0.6-0.8 s, plants and cuts sharply to his right, then runs off on a line about 60 degrees right, ending about 8 m right.",
+   "verdict": "mislabelled",
+   "use": "A hard cut to the right (e.g. bouncing a run outside, or a cut off a block). Not a juke: he never comes back upfield.",
+   "notes": "In PackJukesR, but a juke press would send him toward the sideline. The cut is at about 0.7-1.0 s. 'Arm extended' at 0.90 s is the free arm swinging through the cut.",
+   "detector_wrong": [
+    "juke at 1.97 s (the cut is at 0.7-1.0 s)",
+    "arm extended at 0.90 s"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Modified_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -27509,7 +28102,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Break out 55 degrees right from a stance",
+   "desc": "From a crouch the carrier pushes off and runs on a near-straight line about 55 degrees to his right, accelerating to about 8 m/s and ending about 7 m right.",
+   "verdict": "mislabelled",
+   "use": "A carrier starting a run wide to the right from a stop (stretch or bounce outside). Not a juke.",
+   "notes": "In PackJukesR, but he heads away at 55 degrees and never turns upfield. Compare BC_Juke_Left_Modified_Stand_T1_v1, which curves back toward 45 degrees.",
+   "detector_wrong": [
+    "juke at 1.27 s (mid-run)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Modified_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -27647,7 +28251,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run off to the right from a stance",
+   "desc": "From a crouch the carrier runs off almost straight to his right, then bends to about 60 degrees right, ending about 7.2 m right.",
+   "verdict": "mislabelled",
+   "use": "A carrier starting a run wide to the right from a stop. Not a juke.",
+   "notes": "In PackJukesR, but he runs toward the sideline. 'Arm extended' at 1.57 s is an arm swing.",
+   "detector_wrong": [
+    "juke at 1.63 s (mid-run)",
+    "arm extended at 1.57 s"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Modified_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -27769,7 +28385,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run off to the right at 70 degrees from a stance",
+   "desc": "From a crouch the carrier turns and runs off almost sideways to his right, about 70 degrees, for the whole clip, ending about 8 m right.",
+   "verdict": "mislabelled",
+   "use": "A carrier starting a run wide to the right from a stop. Not a juke.",
+   "notes": "In PackJukesR, but he turns 73 degrees and runs to the side.",
+   "detector_wrong": [
+    "juke at 1.50 s (mid-run)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Modified_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -27877,7 +28504,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog off diagonally to the right",
+   "desc": "From a standstill the carrier turns and jogs on a straight line about 60 degrees to his right at about 4.7 m/s. There is no plant or sidestep.",
+   "verdict": "mislabelled",
+   "use": "A slow start jogging diagonally right; not a juke.",
+   "notes": "Mirror-style partner of BC_Juke_Left_Modified_Stand_T4_v1 (also mislabelled).",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_Sprinting": {
   "category": "BallCarrier",
@@ -28004,7 +28639,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast run with a small weave, no juke",
+   "desc": "The carrier runs forward at speed with a tiny weave, about 0.3 m left then back right. He ends only 0.4 m right of his line.",
+   "verdict": "mislabelled",
+   "use": "Plain carrier run at speed; not a juke.",
+   "notes": "In PackJukesR, but there is no real lateral step. Ends with an end snap.",
+   "detector_wrong": [
+    "juke at 0.30 s (only a small weave)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_from_Left_T1_v1": {
   "category": "BallCarrier",
@@ -28127,7 +28773,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jab left, then cut diagonally right",
+   "desc": "The carrier jab-steps about 0.3 m to his left in the first 0.4 s, then plants and runs off about 45-50 degrees to his right, ending about 4.1 m right.",
+   "verdict": "usable",
+   "use": "User juke right after a left fake (a 'dead leg' right), or a carrier cutting back (PackJukesR).",
+   "notes": "Loaded in PackJukesL too, but the gain is to the right only: take it out of PackJukesL. He ends heading about 50 degrees right; steer upfield after the clip.",
+   "detector_wrong": [
+    "juke at 1.57 s (the cut is at about 0.4-0.7 s)",
+    "load via PackJukesL (the move ends to the right)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_from_Left_T2_v1": {
   "category": "BallCarrier",
@@ -28268,7 +28926,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set, then cut diagonally right",
+   "desc": "The carrier sinks and holds his line for about 0.3 s, then breaks off about 35 degrees to his right and runs on that diagonal, ending about 4.4 m right.",
+   "verdict": "usable",
+   "use": "User juke right / cut right from a slow carrier (PackJukesR).",
+   "notes": "Loaded in PackJukesL too; it should be right only. Ends heading about 35 degrees right. The ball is at his chest from 0.2 s, so 'secures the ball' at 0.33 s is nothing new.",
+   "detector_wrong": [
+    "load via PackJukesL (the move ends to the right)",
+    "ball secured at 0.33 s"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Juke_Right_from_Left_T3_v1": {
   "category": "BallCarrier",
@@ -28379,7 +29049,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set, then cut diagonally right",
+   "desc": "The carrier sinks and holds his line for about 0.5 s, then breaks off about 35 degrees to his right and runs on that diagonal, ending about 3.9 m right.",
+   "verdict": "usable",
+   "use": "User juke right / cut right from a slow carrier (PackJukesR).",
+   "notes": "Loaded in PackJukesL too; it should be right only. Similar to Right_from_Left_T2 but a different take. It goes right only: take it out of PackJukesL.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he cuts 3.9 m right)",
+    "load via PackJukesL (the move ends to the right)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Point_to_Def_D1": {
   "category": "BallCarrier",
@@ -28946,7 +29628,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick short juke to the left",
+   "desc": "Jogging, the carrier steps quickly to his left at about 0.1-0.5 s, about 0.9 m, then runs straight on with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Short, quick user juke left at low speed (PackJukesL).",
+   "notes": "Short clip (1.1 s) and a small move (0.9 m); good as a fast-response juke.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Quick_Juke_L_Bruiser_v1": {
   "category": "BallCarrier",
@@ -29081,7 +29771,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shimmy that keeps the line",
+   "desc": "The carrier dips right, steps about 0.5 m to his left around 0.3-0.6 s, then drifts back to his starting line and runs on.",
+   "verdict": "mislabelled",
+   "use": "A stutter/shimmy fake that keeps the line; not a juke left.",
+   "notes": "In PackJukesL, but he ends 0.0 m to the side: a juke-left press gains nothing.",
+   "detector_wrong": [
+    "juke at 0.53 s (no lateral gain)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Quick_Juke_R_Agile_v1": {
   "category": "BallCarrier",
@@ -29202,7 +29903,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick short juke to the right",
+   "desc": "Jogging, the carrier steps quickly to his right at about 0.1-0.6 s, about 0.8 m, then runs straight on.",
+   "verdict": "usable",
+   "use": "Short, quick user juke right at low speed (PackJukesR).",
+   "notes": "Short clip (1.1 s) and a small move (0.8 m). Mirror partner of BC_Quick_Juke_L_Agile_v1.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_RunStyle_Larry_Johnson": {
   "category": "BallCarrier",
@@ -32219,7 +32928,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise at a jog, exit left",
+   "desc": "Jogging, the carrier spins a full turn clockwise, over his right shoulder, at about 0.4-1.2 s with the ball held out from his body. He comes out jogging about 25 degrees left, ending about 4 m left.",
+   "verdict": "usable",
+   "use": "User spin left at jog speed (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Same take as BC_Spin_Left_Hold_Run_T4_v1; keep this one. 'Arm extended' at 1.10 s is the free arm after the spin.",
+   "detector_wrong": [
+    "arm extended at 1.10 s (arm swing after the spin)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Run_T1_v1": {
   "category": "BallCarrier",
@@ -32351,7 +33071,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a crouch, exit hard left",
+   "desc": "From a crouch the carrier spins clockwise at about 0.1-0.8 s, ball held out, and comes out running steeply to his left, about 60-70 degrees, ending about 8.6 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a slow or stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. He exits heading almost sideways to the left; steer upfield after the clip.",
+   "detector_wrong": [
+    "arm extended at 0.73 s (arm swing after the spin)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Run_T2_v1": {
   "category": "BallCarrier",
@@ -32470,7 +33201,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run, spin clockwise, exit left",
+   "desc": "The carrier runs forward about 1 s, spins clockwise at about 0.6-1.4 s, and comes out running about 45 degrees left, ending about 5.7 m left.",
+   "verdict": "usable",
+   "use": "User spin left at moderate speed (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Exits heading 45 degrees left; steer upfield after the clip.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Run_T3_v1": {
   "category": "BallCarrier",
@@ -32596,7 +33335,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise early, exit left",
+   "desc": "Starting slowly, the carrier spins clockwise at about 0.1-0.9 s with the ball held out, and comes out running about 45 degrees left, ending about 6.8 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a slow carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Exits heading 45 degrees left.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Run_T4_v1": {
   "category": "BallCarrier",
@@ -32727,7 +33474,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise at a jog, exit left (copy)",
+   "desc": "Jogging, the carrier spins a full turn clockwise at about 0.4-1.2 s and comes out jogging slightly left, ending about 3.8 m left.",
+   "verdict": "duplicate",
+   "use": "Same as BC_Spin_Left_Hold_Jog_T4_v1.",
+   "notes": "Same take as BC_Spin_Left_Hold_Jog_T4_v1: matching poses cell for cell, spin at 0.80 vs 0.77 s, arm swing at 1.20 vs 1.10 s, same 4.7 m/s peak and 360 deg hip turn. 'Run' and 'Jog' do not differ. Keep the Jog copy.",
+   "detector_wrong": [
+    "arm extended at 1.20 s (arm swing after the spin)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -32865,7 +33623,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a stance, exit left",
+   "desc": "From a crouched stance the carrier spins clockwise at about 0.1-0.8 s and comes out running about 45 degrees left, ending about 7 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Exits heading 45 degrees left.",
+   "detector_wrong": [
+    "arm extended at 0.87 s (arm swing after the spin)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -32997,7 +33766,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a stance, exit left",
+   "desc": "From a crouch the carrier spins clockwise at about 0.2-1.0 s and comes out running about 50 degrees left, ending about 6 m left with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left from a stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Exits heading 50 degrees left.",
+   "detector_wrong": [
+    "arm extended at 1.47 s (arm swing)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -33117,7 +33897,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a stance, exit left",
+   "desc": "From a crouch the carrier drifts slightly right, spins clockwise at about 0.2-1.0 s, and comes out running about 45 degrees left, ending about 4.4 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Hold_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -33236,7 +34024,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a stance, exit slightly left",
+   "desc": "From a crouch the carrier spins clockwise at about 0.1-0.9 s and comes out running about 30 degrees left, curving back upfield, ending about 2.8 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a slow or stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. The most upfield exit of the Stand takes.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Modified_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -33379,7 +34175,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise at a jog, exit straight ahead",
+   "desc": "Jogging, the carrier spins a full turn clockwise at about 0.4-1.3 s and comes out jogging straight on his original line, only about 0.5 m left of it, ball at his chest.",
+   "verdict": "usable",
+   "use": "A straight-line spin at a jog (spin with no lateral gain); acceptable as a weak spin left.",
+   "notes": "Turns the right way (clockwise) but exits on his line rather than to the left. 'Receiver' is only the detector's role guess; he is a carrier.",
+   "detector_wrong": [
+    "role: receiver (he is a ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Modified_Run_T1_v1": {
   "category": "BallCarrier",
@@ -33637,7 +34444,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise in place, run off left",
+   "desc": "From a stop the carrier spins clockwise almost in place at about 0.1-0.8 s, then runs off steeply about 65 degrees to his left, ending about 5.3 m left.",
+   "verdict": "usable",
+   "use": "User spin left from a stopped carrier (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and end to the left. Exits heading almost sideways; steer upfield after the clip.",
+   "batch": "medium_BallCarrier_002"
+  }
  },
  "BC_Spin_Left_Modified_Run_T3_v1": {
   "category": "BallCarrier",
@@ -33769,7 +34584,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise and exit to the left",
+   "desc": "From a run the carrier spins a full turn clockwise, over his right shoulder, between about 0.1 and 1.0 s. He comes out running on a diagonal about 45 deg to his left, ending 5 m left of his line with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left at speed (PackSpinsL).",
+   "notes": "Fits the pack pattern: 'Left' spins turn clockwise and exit left. Exit line is a steep diagonal, so the game should steer him back upfield after about 1.2 s. The 'arm extended' at 1.03 s is the ball arm swinging out of the spin, not a stiff arm.",
+   "detector_wrong": [
+    "arm extended P01 at 1.03 s (ball arm coming out of the spin, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Modified_Run_T4_v1": {
   "category": "BallCarrier",
@@ -33912,7 +34738,20 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise at a run, small drift left",
+   "desc": "The carrier runs forward, then spins a full turn clockwise between about 0.4 and 1.4 s and keeps running in nearly the same line. He ends only about 1.3 m left of where he was heading, ball tucked at the chest from about 1.9 s.",
+   "verdict": "usable",
+   "use": "User spin left when a small sidestep is enough, e.g. spinning off a man in a crowd without leaving the lane (PackSpinsL).",
+   "notes": "The exit to the left is small (1.3 m). The ball is not drawn at the chest before the spin, so the carrying hand is away from the body early; he is a ball carrier, not a receiver. 'ball secured' at 1.97 s is him re-tucking the ball, not a catch.",
+   "detector_wrong": [
+    "role: receiver (he is the ball carrier)",
+    "ball secured P01 at 1.97 s (re-tuck, not a catch)",
+    "arm extended P01 at 1.43 s (arm swing out of the spin)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Jog_T1_v2": {
   "category": "BallCarrier",
@@ -34171,7 +35010,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a jog, exit left",
+   "desc": "Jogging forward and drifting left, the carrier spins clockwise between about 0.2 and 1.1 s and carries on at a jog on a diagonal to his left. He ends about 6 m left of his start line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left at jog speed (PackSpinsL).",
+   "notes": "His path drifts left from the very start, before the spin, so most of the 6.3 m lateral comes from the diagonal run, not the spin. 'arm extended' at 1.10 s is the ball arm swinging out of the turn.",
+   "detector_wrong": [
+    "arm extended P01 at 1.10 s (arm swing, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Run_T1_v2": {
   "category": "BallCarrier",
@@ -34428,7 +35278,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise at a run, exit left",
+   "desc": "The carrier runs forward on a slight diagonal to his left and spins clockwise between about 0.3 and 1.4 s. He comes out running forward about 4.4 m to the left of his start line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left at speed (PackSpinsL).",
+   "notes": "Exit heading is close to his original line, a little left. Good general spin-left.",
+   "detector_wrong": [
+    "arm extended P01 at 1.40 s (arm swing out of the spin)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -34559,7 +35420,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick spin clockwise from a standstill, exit left",
+   "desc": "From a crouched stance the carrier pushes off and spins clockwise very quickly between about 0.1 and 0.8 s, then accelerates forward on a diagonal to his left. He ends running about 3.9 m left of his line.",
+   "verdict": "usable",
+   "use": "User spin left from a near stop or very low speed, e.g. right after a catch or when stood up at the line (PackSpinsL).",
+   "notes": "A fast spin, about 0.7 s. Ball is not drawn at the chest after about 0.8 s, so the carrying hand drifts from the body while he sprints.",
+   "detector_wrong": [
+    "arm extended P01 at 0.60 s (mid-spin arm swing)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -34678,7 +35550,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a standstill, ends back on his line",
+   "desc": "From a crouch the carrier steps up and to his left, spins clockwise between about 0.2 and 1.0 s, then runs forward drifting slightly back to his right. He ends only about 1 m left of his start line.",
+   "verdict": "usable",
+   "use": "User spin left from low speed where the exit side does not matter much (PackSpinsL).",
+   "notes": "Turns clockwise as the 'Left' spins do, but the exit to the left is weak (1.0 m) and his final heading is slightly to his right, so it does not take him clear to the left. Prefer the other Stand takes when the left exit matters.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -34809,7 +35689,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a standstill, exit left",
+   "desc": "From a crouch the carrier spins clockwise quickly between about 0.1 and 0.9 s, then runs forward and to his left, ending about 4 m left of his start line.",
+   "verdict": "usable",
+   "use": "User spin left from low speed (PackSpinsL).",
+   "notes": "He is the ball carrier (named carrier); the ball is not drawn at the chest during most of the clip, which made the detector call him 'player'. 'arm extended' at 0.70 s is mid-spin.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)",
+    "arm extended P01 at 0.70 s (mid-spin arm swing)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Left_Tap_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -34940,7 +35832,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin clockwise from a standstill, exit left",
+   "desc": "From a crouch the carrier starts forward and spins clockwise between about 0.2 and 1.2 s, then runs forward about 3 m to the left of his start line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin left from low speed (PackSpinsL).",
+   "notes": "Ends running nearly straight ahead on the new line. 'arm extended' at 1.13 s is the ball arm out of the turn.",
+   "detector_wrong": [
+    "arm extended P01 at 1.13 s (arm swing, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -35071,7 +35974,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a jog, exit right",
+   "desc": "Jogging forward, the carrier spins counter-clockwise, over his left shoulder, between about 0.2 and 1.4 s. He comes out jogging on a diagonal to his right, ending about 1.8 m right of his line with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right at jog speed (PackSpinsR).",
+   "notes": "Fits the pack pattern: 'Right' spins turn counter-clockwise and exit right. 'arm extended' at 0.07 s is the carry arm at the start, not a stiff arm.",
+   "detector_wrong": [
+    "arm extended P01 at 0.07 s"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Run_T1_v1": {
   "category": "BallCarrier",
@@ -35341,7 +36255,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick spin counter-clockwise at a run, sharp exit right",
+   "desc": "The carrier spins counter-clockwise quickly between about 0.1 and 0.8 s and comes out running hard on a diagonal about 45 deg to his right. He ends about 5.8 m right of his line, ball tucked.",
+   "verdict": "usable",
+   "use": "User spin right at speed when the run should bend away to the right (PackSpinsR).",
+   "notes": "The exit heading stays well to his right through the end of the clip, so the game must steer him back upfield.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Run_T3_v1": {
   "category": "BallCarrier",
@@ -35460,7 +36382,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick spin counter-clockwise, steep exit right",
+   "desc": "The carrier spins counter-clockwise between about 0.1 and 0.9 s and comes out running steeply to his right, about 55-60 deg off his original line. He ends about 5.2 m right of his line, ball tucked.",
+   "verdict": "usable",
+   "use": "User spin right that bends the run toward the sideline (PackSpinsR).",
+   "notes": "Body turn is only about 290 deg net, so he ends facing well to his right, not upfield. Use it where a strong bounce to the right is wanted, or blend the heading back after about 1.0 s.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Run_T4_v1": {
   "category": "BallCarrier",
@@ -35603,7 +36533,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise at a run, exit right",
+   "desc": "The carrier runs forward, spins counter-clockwise between about 0.4 and 1.3 s and comes out on a gentle diagonal to his right, ending about 2.8 m right of his line with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right at speed (PackSpinsR).",
+   "notes": "The ball is not drawn at the chest in the first 0.3 s, so 'ball secured' at 0.33 s is just the tuck, not a catch.",
+   "detector_wrong": [
+    "ball secured P01 at 0.33 s (tuck, not a catch)",
+    "arm extended P01 at 0.20 s"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -35723,7 +36665,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, steep exit right",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.2 and 1.0 s and comes out running hard on a diagonal about 45-50 deg to his right. He ends about 6 m right of his start line.",
+   "verdict": "usable",
+   "use": "User spin right from low speed where the run bends toward the right (PackSpinsR).",
+   "notes": "Ball is not drawn at the chest after about 0.8 s. Final heading is well to his right; steer back upfield after the exit.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -35842,7 +36792,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, steep exit right",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.2 and 1.0 s and runs out on a diagonal about 45 deg to his right, ending about 4.9 m right of his start line.",
+   "verdict": "usable",
+   "use": "User spin right from low speed (PackSpinsR).",
+   "notes": "Near twin of Hold_Stand_T1 with slightly less lateral. Ball not drawn at chest after about 0.7 s.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -35967,7 +36925,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, steep exit right",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.2 and 0.9 s and runs out on a diagonal about 45 deg to his right, ending about 5.3 m right of his start line.",
+   "verdict": "usable",
+   "use": "User spin right from low speed (PackSpinsR).",
+   "notes": "Same shape as the other Hold_Stand takes. Ball not drawn at chest after the spin.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Hold_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -36086,7 +37052,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, gentle exit right",
+   "desc": "From a crouch the carrier starts forward, spins counter-clockwise between about 0.5 and 1.4 s, then runs on a gentle diagonal to his right with the ball tucked, ending about 2.6 m right of his line.",
+   "verdict": "usable",
+   "use": "User spin right from low speed when the run should stay mostly upfield (PackSpinsR).",
+   "notes": "The flattest exit of the Hold_Stand takes.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Modified_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -36366,7 +37340,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick spin counter-clockwise at a run, exit right",
+   "desc": "The carrier drifts slightly left, then spins counter-clockwise quickly between about 0.1 and 0.7 s and comes out running on a diagonal about 45 deg to his right, ending about 2.6 m right of his line.",
+   "verdict": "usable",
+   "use": "User spin right at speed, the quickest of the takes (PackSpinsR).",
+   "notes": "He is the ball carrier; the ball is not drawn at the chest at the start and end, so the detector called him 'player'. The 'cut' at 0.43 s is the spin itself.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)",
+    "cut P01 at 0.43 s (part of the spin)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Modified_Run_T2_v1": {
   "category": "BallCarrier",
@@ -36492,7 +37478,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise at a run, exit right",
+   "desc": "The carrier spins counter-clockwise between about 0.3 and 1.0 s and comes out running on a diagonal about 35 deg to his right, ending about 4.5 m right of his line with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right at speed (PackSpinsR).",
+   "notes": "Clean general spin-right.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Modified_Run_T3_v1": {
   "category": "BallCarrier",
@@ -36611,7 +37605,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise at a run, exit right",
+   "desc": "The carrier drifts slightly left, then spins counter-clockwise between about 0.3 and 1.0 s and comes out on a diagonal about 40 deg to his right, ending about 3.3 m right of his line with the ball tucked.",
+   "verdict": "usable",
+   "use": "User spin right at speed (PackSpinsR).",
+   "notes": "Clean general spin-right.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Modified_Run_T4_v1": {
   "category": "BallCarrier",
@@ -36730,7 +37732,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise at a run, keeps his line",
+   "desc": "The carrier runs forward, spins a full turn counter-clockwise between about 0.5 and 1.6 s, dipping about half a metre to his right, then runs on in his original line. He ends almost exactly on his start line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin at speed where staying in the lane matters, e.g. spinning off a tackler head-on (PackSpinsR or a neutral spin).",
+   "notes": "Turns counter-clockwise like the other 'Right' spins, but there is no real exit to the right (0.3 m). Do not pick it when the game needs him to come out to the right.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -36849,7 +37859,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a jog, exit right",
+   "desc": "Jogging forward, the carrier spins counter-clockwise between about 0.3 and 1.2 s and comes out jogging forward a little to his right, ending about 2.5 m right of his line with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right at jog speed (PackSpinsR).",
+   "notes": "Exit heading is nearly straight upfield.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Run_T1_v2": {
   "category": "BallCarrier",
@@ -37094,7 +38112,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise at a run, small exit right",
+   "desc": "The carrier runs forward, spins counter-clockwise between about 0.4 and 1.3 s, and comes out running straight ahead about 1 m to the right of his line, ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right at speed when only a small sidestep is wanted (PackSpinsR).",
+   "notes": "Small exit (1.0 m). 'ball secured' at 0.70 s is mid-spin; there is no catch.",
+   "detector_wrong": [
+    "ball secured P01 at 0.70 s (mid-spin, not a catch)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Stand_T1_v1": {
   "category": "BallCarrier",
@@ -37213,7 +38242,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, ends on his line",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.1 and 0.9 s, dipping about 0.7 m to his right, then runs forward curving slightly back to his left. He ends on his start line.",
+   "verdict": "usable",
+   "use": "User spin from low speed where the exit side does not matter (PackSpinsR only if a no-exit spin is acceptable).",
+   "notes": "Turns counter-clockwise like the other 'Right' spins, but does not exit right: net lateral is about 0, and his final heading is a touch to his left. Prefer the other Stand takes when an exit to the right is needed.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -37332,7 +38369,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, exit right",
+   "desc": "From a crouch the carrier drops to his right, spins counter-clockwise between about 0.1 and 0.9 s, then runs a long way forward on a slight diagonal to his right, ending about 4.5 m right of his line.",
+   "verdict": "usable",
+   "use": "User spin right from low speed (PackSpinsR).",
+   "notes": "Most of the lateral comes in the first step of the spin. Long clip (13.8 m of travel) with a long clean run-out after the spin.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -37451,7 +38496,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, exit right",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.1 and 0.9 s, stepping about 2 m to his right, then runs straight forward with the ball at his chest.",
+   "verdict": "usable",
+   "use": "User spin right from low speed (PackSpinsR).",
+   "notes": "Clean: exits right and then runs straight upfield.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Spin_Right_Tap_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -37588,7 +38641,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spin counter-clockwise from a standstill, small exit right",
+   "desc": "From a crouch the carrier spins counter-clockwise between about 0.2 and 1.2 s, curving about 1.5 m to his right, then runs forward with his ball arm swinging.",
+   "verdict": "usable",
+   "use": "User spin right from low speed (PackSpinsR).",
+   "notes": "'arm extended' at 1.30 s is the arm swing after the spin, not a stiff arm. Ball not drawn at the chest after the spin.",
+   "detector_wrong": [
+    "arm extended P01 at 1.30 s (arm swing, not a stiff arm)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BC_Sprint_to_Stop_Slow": {
   "category": "BallCarrier",
@@ -40353,7 +41417,24 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun handoff to the back, QB fakes a bootleg left",
+   "desc": "P02, the QB in the shotgun, takes the snap at about 0.6 s, turns to his left and hands the ball to P01, the back, at about 1.1-1.3 s. P01 runs forward with the ball while P02 carries out a bootleg fake back and to his left.",
+   "verdict": "usable",
+   "use": "Shotgun inside run (dive or power) handoff with the back offset to the QB's left, QB boot-fake carry-out.",
+   "notes": "Not a contested catch: it is a handoff. Roles by name are right (P01 back, P02 QB); the detector called them receiver and defender. P02's motion ends at about 1.7 s, so the QB carry-out is short; P01 runs on alone to 2.47 s. Usable window about 0-2.4 s for P01.",
+   "detector_wrong": [
+    "auto title 'Contested catch'",
+    "role: P01 receiver (he is the back taking the handoff)",
+    "role: P02 defender (he is the QB)",
+    "ball secured P02 at 0.57 s (snap, not a catch)",
+    "juke P01 at 0.63 s (approach step to the mesh)",
+    "beats man P01 at 1.23 s",
+    "first contact at 1.03 s (handoff mesh, not a hit)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "BehindRight_SG_Dive_Power_RH0_BootRt_v1": {
   "category": "BallCarrier",
@@ -43205,7 +44286,24 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun handoff to the back beside the QB, QB fakes a bootleg left",
+   "desc": "P02, the QB in the shotgun, takes the snap at about 0.8 s and hands off to P01, the back lined up level on his left, at about 1.1-1.3 s. P01 runs forward about 10 m with the ball and slows to a jog at the end; P02 carries out a bootleg fake back and to his left.",
+   "verdict": "usable",
+   "use": "Shotgun inside run (dive or power) handoff with the back even with the QB on his left, QB boot-fake carry-out.",
+   "notes": "A handoff, not a contested catch. P02's motion ends at about 1.8 s. Usable window about 0-3.8 s for P01.",
+   "detector_wrong": [
+    "auto title 'Contested catch'",
+    "role: P01 receiver (he is the back taking the handoff)",
+    "role: P02 defender (he is the QB)",
+    "juke P01 at 0.47 s",
+    "beats man P01 at 1.07 s",
+    "first contact at 1.10 s (handoff mesh, not a hit)",
+    "ball secured P01 at 1.30 s (handoff, not a catch)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "EvenRight_SG_Dive_Power_RH0_BootRt_v1": {
   "category": "BallCarrier",
@@ -43456,7 +44554,24 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun handoff to the back beside the QB, QB fakes a bootleg right",
+   "desc": "P02, the QB in the shotgun, takes the snap at about 0.6 s and hands off to P01, the back lined up level on his right, at about 1.0-1.3 s. P01 runs forward about 10 m with the ball; P02 carries out a bootleg fake back and to his right.",
+   "verdict": "usable",
+   "use": "Shotgun inside run (dive or power) handoff with the back even with the QB on his right, QB boot-fake carry-out.",
+   "notes": "A handoff, not a contested catch. P02's motion ends at about 1.9 s. Usable window about 0-4.1 s for P01.",
+   "detector_wrong": [
+    "auto title 'Contested catch'",
+    "role: P01 receiver (he is the back taking the handoff)",
+    "role: P02 defender (he is the QB)",
+    "ball secured P02 at 0.63 s (snap, not a catch)",
+    "juke P01 at 0.53 s",
+    "beats man P01 at 0.77 s",
+    "ball secured P01 at 1.30 s (handoff, not a catch)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "FBJUN06_0092_2_1_BC_Fall": {
   "category": "BallCarrier",
@@ -45493,7 +46608,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center play-action fake to the back, QB keeps and sets up",
+   "desc": "P01 starts with the ball at his chest facing the line, turns back and drops toward the backfield; at about 1.1 s he fakes the handoff to P02, who runs forward past him on a dive to the right. P01 keeps the ball and sets up side-on to throw, while P02 carries the fake up the field.",
+   "verdict": "roles-swapped",
+   "use": "I-form play-action from under center: QB fake to the dive back, quick setup.",
+   "notes": "The name roles are swapped: P01 (named back) is the QB, who has the ball from the snap, fakes and keeps it; P02 (named QB) is the halfback running the fake dive. The ball dot shows on P02 at 1.30 s during the mesh but is back on P01 from 1.6 s, as a fake should be. P02's motion only appears from about 0.97 s.",
+   "detector_wrong": [
+    "auto title 'Contested catch'",
+    "role: P01 defender (he is the QB)",
+    "role: P02 receiver (he is the back carrying out the fake)",
+    "ball secured P02 at 1.30 s (fake mesh, he does not keep the ball)",
+    "first contact at 1.10 s (mesh, not a hit)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "InitMove_Op_SpinGive": {
   "category": "BallCarrier",
@@ -48611,7 +49741,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low jog forward and to the right, ball covered",
+   "desc": "The carrier jogs in a low crouch, shoulders square to the line, on a diagonal about 35 deg to his right for 5 m, ball held at his chest throughout.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier pressing the line behind the line of scrimmage, angling right while looking for a hole (PSD_TAG_BC_Run_Loops).",
+   "notes": "Body stays facing straight ahead while the path angles right. Ends crouched only because the whole clip is crouched. Near twin of Jog_D4.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Jog_D4": {
   "category": "BallCarrier",
@@ -48720,7 +49858,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low jog forward and to the right",
+   "desc": "The carrier jogs in a low crouch, shoulders square to the line, on a diagonal about 35 deg to his right for 5 m.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier pressing the line, angling right (PSD_TAG_BC_Run_Loops).",
+   "notes": "Path and poses are almost the same as Jog_D3 (5.0 m, 34 vs 35 deg); the ball is drawn at the chest only part of the time here, so the carry arm may differ. Can't tell from the sheet whether it is a true duplicate; check in the editor before dropping either.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Jog_D5_160": {
   "category": "BallCarrier",
@@ -49065,7 +50214,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low jog forward and to the left",
+   "desc": "The carrier jogs in a low crouch, shoulders square to the line, on a diagonal about 38 deg to his left for 5 m.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier pressing the line behind the line of scrimmage, angling left (PSD_TAG_BC_Run_Loops).",
+   "notes": "Mirror of Jog_D3. 'ball secured' at 0.53 s is just the ball dot appearing; there is no catch.",
+   "detector_wrong": [
+    "ball secured P01 at 0.53 s (not a catch)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Jog_D7": {
   "category": "BallCarrier",
@@ -49528,7 +50688,15 @@
    "near-duplicate of ['Step_Loco_Cycle_D2_Jog_BC_v1']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low run forward and slightly right",
+   "desc": "The carrier runs in a low forward lean, shoulders square, on a line about 20 deg to his right for 6.8 m, ball at his chest.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier pressing the line, slight angle right (PSD_TAG_BC_Run_Loops).",
+   "notes": "The near-duplicate flag against Step_Loco_Cycle_D2_Jog_BC_v1 can't be checked from this sheet alone.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D3": {
   "category": "BallCarrier",
@@ -49637,7 +50805,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low run forward and to the right",
+   "desc": "The carrier runs in a low forward lean, shoulders square, on a line about 27 deg to his right for 5.9 m, ball carried at the chest part of the time.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier pressing the line, angling right (PSD_TAG_BC_Run_Loops).",
+   "notes": "Auto title says 'forward' but the line is clearly angled to the right.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he angles about 27 deg right)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D4": {
   "category": "BallCarrier",
@@ -49745,7 +50924,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lateral run to the right, shoulders square",
+   "desc": "The carrier moves straight to his right for 4.8 m in about 1 s while his body keeps facing forward in a hunched crouch, ball at his chest.",
+   "verdict": "usable",
+   "use": "Carrier sliding along the line behind the line of scrimmage, shoulders square, looking for a hole (PSD_TAG_BC_Run_Loops).",
+   "notes": "Pure lateral travel at about 4.7 m/s with no body turn. The side view can't show whether the feet cross over or shuffle; check foot contact in the editor.",
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D5_160": {
   "category": "BallCarrier",
@@ -49869,7 +51056,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched carrier moving backward",
+   "desc": "The carrier stays facing forward in a hunched crouch with the ball at his chest while he travels straight backward about 5.8 m in 1.6 s.",
+   "verdict": "usable",
+   "use": "Carrier giving ground behind the line while facing it (PSD_TAG_BC_Run_Loops); rare.",
+   "notes": "No juke: the path is a straight line backward. The strides lean forward like a run; the sheet can't settle whether the feet really push backward (a backpedal) or slide. Check in the editor before relying on it. Mirror pair of D5_200.",
+   "detector_wrong": [
+    "juke P01 at 1.60 s (last frame, path is straight)",
+    "auto title 'Juke to his right'"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D5_200": {
   "category": "BallCarrier",
@@ -49976,7 +51175,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched carrier moving backward and slightly right",
+   "desc": "The carrier stays facing forward in a hunched crouch with the ball at his chest while he travels backward and slightly to his right about 5.8 m in 1.6 s.",
+   "verdict": "usable",
+   "use": "Carrier giving ground behind the line while facing it (PSD_TAG_BC_Run_Loops); rare.",
+   "notes": "Same timing and distance as D5_160, angled the other way. The strides lean forward like a run; the sheet can't settle whether the feet really push backward or slide. Check in the editor before relying on it.",
+   "detector_wrong": [
+    "auto title 'Sprint' (about 3.5 m/s average)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D6": {
   "category": "BallCarrier",
@@ -50079,7 +51289,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low run forward and to the left",
+   "desc": "The carrier runs in a low forward lean, shoulders square, on a line about 21 deg to his left for 9.6 m; the ball swings with his arm rather than staying at the chest.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier angling left behind the line (PSD_TAG_BC_Run_Loops).",
+   "notes": "Leg motion and path are the same as Run_D7 (9.57 m, 21 deg, same poses at each frame); the ball arm differs (here it swings back, in D7 it stays tucked). Keep one for a loose carry and one for a covered carry, or drop one.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he angles about 21 deg left)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D7": {
   "category": "BallCarrier",
@@ -50182,7 +51403,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low run forward and to the left, ball tucked",
+   "desc": "The carrier runs in a low forward lean, shoulders square, on a line about 21 deg to his left for 9.6 m, ball held at the chest.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier angling left behind the line (PSD_TAG_BC_Run_Loops).",
+   "notes": "Same legs and path as Run_D6 (identical distance, angle and poses), only the ball arm differs. Effectively a duplicate for locomotion.",
+   "detector_wrong": [
+    "auto title 'Run forward' (he angles about 21 deg left)"
+   ],
+   "batch": "medium_BallCarrier_003"
+  }
  },
  "MG_BC_BLOS_MC_Run_D8": {
   "category": "BallCarrier",
@@ -50307,7 +51539,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low run forward and to the left",
+   "desc": "The carrier runs in a forward lean, shoulders square, on a straight line about 25 deg to his left for 8 m. There is no cut.",
+   "verdict": "usable",
+   "use": "Locomotion loop for a carrier angling left behind the line (PSD_TAG_BC_Run_Loops).",
+   "notes": "The 'cut' at 1.40 s with a 179 deg path turn is the end snap: the last frame or two hook back. Trim the last ~0.1 s. The ball is drawn only at the very end, so the carry arm is away from the chest most of the clip.",
+   "detector_wrong": [
+    "cut P01 at 1.40 s (end snap, path is straight)",
+    "auto title 'Cut to his left ... path turns 179 deg'",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D1": {
   "category": "BallCarrier",
@@ -50425,7 +51670,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward, ball at chest",
+   "desc": "The carrier sprints almost straight ahead, a touch to his right, for 12.7 m with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Straight-ahead sprint loop for a ball carrier (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Played 290 times already. No bone pop is visible on the sheet.",
+   "detector_wrong": [
+    "quality: P01 bone pop (nothing visible on the sheet)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D1_s99": {
   "category": "BallCarrier",
@@ -50551,7 +51807,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast sprint forward, ball at chest",
+   "desc": "The carrier sprints almost straight ahead, a touch to his right, for 14.5 m in 1.5 s with the ball at his chest. There is no juke.",
+   "verdict": "usable",
+   "use": "Top-speed straight sprint loop for a fast carrier (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Same body motion as Sprint_D1, sped up (peak 11.1 m/s, above real NFL top speed); use only for the fastest carriers or scale down. The 'juke' at 1.00 s is a normal stride; the path is straight.",
+   "detector_wrong": [
+    "juke P01 at 1.00 s (normal stride, path is straight)",
+    "auto title 'Juke to his right'"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D2": {
   "category": "BallCarrier",
@@ -50667,7 +51935,20 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward and slightly right",
+   "desc": "The carrier sprints on a straight line about 19 deg to his right for 11.6 m.",
+   "verdict": "usable",
+   "use": "Sprint loop angling slightly right (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "The ball is drawn only on the last frame, so the carry arm is mostly away from the chest. Played 46 times. No bone pop is visible.",
+   "detector_wrong": [
+    "quality: P01 bone pop (nothing visible on the sheet)",
+    "role: player (he is the ball carrier)",
+    "auto title 'Sprint forward' (he angles about 19 deg right)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D2_s99": {
   "category": "BallCarrier",
@@ -50776,7 +52057,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast sprint forward and slightly right",
+   "desc": "The carrier sprints on a straight line about 19 deg to his right for 13.9 m in 1.5 s.",
+   "verdict": "usable",
+   "use": "Top-speed sprint loop angling slightly right (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Sped-up version of Sprint_D2 (peak 10.8 m/s). Ball drawn only now and then.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)",
+    "auto title 'Sprint forward' (he angles about 19 deg right)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D3": {
   "category": "BallCarrier",
@@ -50885,7 +52178,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward and to the right, ball at chest",
+   "desc": "The carrier sprints on a straight line about 38 deg to his right for 11.3 m, shoulders mostly square, ball at his chest.",
+   "verdict": "usable",
+   "use": "Sprint loop angling right, e.g. bouncing a run toward the sideline (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Legs and path are the same as Sprint_D4 (11.35 m, 38 deg, same poses); only the ball arm differs.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D3_s99": {
   "category": "BallCarrier",
@@ -50994,7 +52295,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast sprint forward and to the right",
+   "desc": "The carrier sprints on a straight line about 36 deg to his right for 12.7 m in 1.5 s, ball at his chest.",
+   "verdict": "usable",
+   "use": "Top-speed sprint loop angling right (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Sped-up version of the D3 sprint (peak 9.8 m/s).",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D4": {
   "category": "BallCarrier",
@@ -51117,7 +52426,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward and to the right, ball held high",
+   "desc": "The carrier sprints on a straight line about 38 deg to his right for 11.3 m; the ball shows up near his shoulder now and then rather than tucked at the chest.",
+   "verdict": "usable",
+   "use": "Sprint loop angling right (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Legs, path and timing match Sprint_D3 frame for frame; only the ball arm differs, so it is effectively a duplicate for locomotion. Nothing is caught: 'ball secured' at 1.03 s is the ball dot reappearing.",
+   "detector_wrong": [
+    "role: receiver (he is the ball carrier)",
+    "ball secured P01 at 1.03 s (no catch)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D5_160": {
   "category": "BallCarrier",
@@ -51446,7 +52767,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward and to the left",
+   "desc": "The carrier sprints on a straight line about 33 deg to his left for 10.7 m, shoulders square.",
+   "verdict": "usable",
+   "use": "Sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Same stride as Sprint_D7 but a steeper angle (33 vs 25 deg). The ball is drawn only at the start and end.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D7": {
   "category": "BallCarrier",
@@ -51561,7 +52890,19 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward and slightly left",
+   "desc": "The carrier sprints on a straight line about 25 deg to his left for 10.7 m.",
+   "verdict": "usable",
+   "use": "Sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Played twice. No bone pop is visible. Same strides as Sprint_D6 at a flatter angle.",
+   "detector_wrong": [
+    "quality: P01 bone pop (nothing visible on the sheet)",
+    "auto title 'Sprint forward' (he angles about 25 deg left)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D7_s99": {
   "category": "BallCarrier",
@@ -51664,7 +53005,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast sprint forward and slightly left",
+   "desc": "The carrier sprints on a straight line about 24 deg to his left for 13.1 m in 1.3 s.",
+   "verdict": "usable",
+   "use": "Top-speed sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Sped-up version of Sprint_D7 (peak 10.1 m/s).",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)",
+    "auto title 'Sprint forward' (he angles about 24 deg left)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D8": {
   "category": "BallCarrier",
@@ -51780,7 +53133,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint forward, slightly left",
+   "desc": "The carrier sprints on a straight line about 10 deg to his left for 11.8 m.",
+   "verdict": "usable",
+   "use": "Near-straight sprint loop with a slight left drift (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Played 26 times. No bone pop is visible. Ball drawn only in the first 0.4 s.",
+   "detector_wrong": [
+    "quality: P01 bone pop (nothing visible on the sheet)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Sprint_D8_s99": {
   "category": "BallCarrier",
@@ -51883,7 +53247,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast sprint forward, slightly left",
+   "desc": "The carrier sprints on a straight line about 10 deg to his left for 13.7 m in 1.3 s.",
+   "verdict": "usable",
+   "use": "Top-speed near-straight sprint loop (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Sped-up version of Sprint_D8 (peak 10.6 m/s).",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Walk_D1": {
   "category": "BallCarrier",
@@ -52324,7 +53696,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk forward and to the right",
+   "desc": "The carrier walks slowly in a low crouch, shoulders square, on a line about 45 deg to his right for 3.4 m, ball at his chest.",
+   "verdict": "usable",
+   "use": "Slow approach behind the line, e.g. a back waiting on blocks and drifting right (PSD_TAG_BC_Walk_Loops).",
+   "notes": "About 2 m/s, a walk, not a jog.",
+   "detector_wrong": [
+    "auto title 'Jog' (it is a walk, about 2 m/s)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Walk_D6": {
   "category": "BallCarrier",
@@ -52451,7 +53834,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk to the left",
+   "desc": "The carrier walks slowly in a low crouch, body facing forward, moving about 70 deg to his left for 3.1 m.",
+   "verdict": "usable",
+   "use": "Slow sideways drift behind the line to the left while facing it (PSD_TAG_BC_Walk_Loops).",
+   "notes": "The 'arm extended' at 0 s is the first frame's arm pose. The ball is drawn only at the start and end.",
+   "detector_wrong": [
+    "arm extended P01 at 0.00 s",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_BLOS_MC_Walk_D7": {
   "category": "BallCarrier",
@@ -52705,7 +54100,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk forward and to the left",
+   "desc": "The carrier walks slowly in a low crouch, shoulders square, on a line about 36 deg to his left for 3.2 m.",
+   "verdict": "usable",
+   "use": "Slow approach behind the line drifting left (PSD_TAG_BC_Walk_Loops).",
+   "notes": "'ball secured' at 0.60 s is the ball dot appearing; there is no catch.",
+   "detector_wrong": [
+    "ball secured P01 at 0.60 s (no catch)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Coverball_Idle": {
   "category": "BallCarrier",
@@ -52812,7 +54218,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing pose covering the ball with both arms",
+   "desc": "The carrier stands still in a slight crouch with both arms wrapped over the ball at his chest. Nothing moves for the whole 2.9 s.",
+   "verdict": "usable",
+   "use": "Upper-body ball-security pose layer (two hands over the ball) for traffic or contact, as keyed in Render/Athlete.cpp.",
+   "notes": "A held pose rather than a motion: the pelvis line is flat. Fine as a pose or additive source, not as a standalone animation.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Coverball_Jog_D1": {
   "category": "BallCarrier",
@@ -52914,7 +54328,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog stride covering the ball with both arms",
+   "desc": "One short jog stride cycle forward with both arms wrapped over the ball at the chest.",
+   "verdict": "usable",
+   "use": "Two-hand ball-cover upper-body layer at jog speed (Render/Athlete.cpp).",
+   "notes": "Only 0.57 s and 0.9 m of root travel, a loop cycle. He does move forward, so 'in place' is wrong.",
+   "detector_wrong": [
+    "auto title 'In place' (he jogs forward about 0.9 m)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Coverball_Run_D1_s50": {
   "category": "BallCarrier",
@@ -53016,7 +54441,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run stride covering the ball with both arms",
+   "desc": "One run stride cycle forward, 3 m in 0.53 s, with both arms wrapped over the ball at the chest.",
+   "verdict": "usable",
+   "use": "Two-hand ball-cover upper-body layer at run speed (Render/Athlete.cpp).",
+   "notes": "Loop cycle.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Coverball_Sprint_D1_s99": {
   "category": "BallCarrier",
@@ -53118,7 +54551,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride covering the ball with both arms",
+   "desc": "One sprint stride cycle forward, 3.6 m in 0.53 s, with both arms wrapped over the ball at the chest.",
+   "verdict": "usable",
+   "use": "Two-hand ball-cover upper-body layer at sprint speed (Render/Athlete.cpp).",
+   "notes": "Loop cycle; near twin of the Run_D1_s50 cycle at higher speed.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Coverball_Sprint_D2_s50": {
   "category": "BallCarrier",
@@ -54071,7 +55512,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Short jog step to the right, facing forward",
+   "desc": "One short cycle where the carrier, still facing forward, moves almost straight to his right about 1.8 m.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a carrier sliding right while facing upfield (PSD_TAG_BC_Run_Loops).",
+   "notes": "The angle in the name is not a bearing: '135' goes to his right (about 77 deg off forward). The ball is drawn only at the end.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Jog_180": {
   "category": "BallCarrier",
@@ -54297,7 +55749,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Short jog step to the left, facing forward",
+   "desc": "One short cycle where the carrier, still facing forward, moves to his left and a little forward about 1.8 m.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a carrier sliding left while facing upfield (PSD_TAG_BC_Run_Loops).",
+   "notes": "'225' goes to his left (about 65 deg off forward). It is a jog (about 3.5 m/s), not a run. 'arm extended' at 0 s is the first frame's arm pose.",
+   "detector_wrong": [
+    "arm extended P01 at 0.00 s",
+    "auto title 'Run' (it is a jog)",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Jog_270": {
   "category": "BallCarrier",
@@ -54400,7 +55865,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog forward and to the left",
+   "desc": "The carrier jogs on a line about 37 deg to his left for 2.7 m, body facing forward.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a carrier jogging at a left angle (PSD_TAG_BC_Run_Loops).",
+   "notes": "'270' is a forward-left diagonal here, not straight left. Ball drawn only at the end.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Jog_315": {
   "category": "BallCarrier",
@@ -54719,7 +56195,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog forward and to the right",
+   "desc": "The carrier jogs on a line about 34 deg to his right for 2.7 m, body facing forward, ball at his chest.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a carrier jogging at a right angle (PSD_TAG_BC_Run_Loops).",
+   "notes": "'90' is a forward-right diagonal here, not straight right. Mirror of Jog_270.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Jog_D1": {
   "category": "BallCarrier",
@@ -54952,7 +56436,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast slide to the right, facing forward",
+   "desc": "In under half a second the carrier, still facing forward and upright, moves to his right and slightly forward about 2.6 m.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a fast lateral move to the right (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "About 5.5 m/s sideways while facing forward, which is very fast for a lateral move; the sheet can't show whether the feet cross over or slide. Check foot contact in the editor. 'arm extended' at 0.13 s is an arm swing.",
+   "detector_wrong": [
+    "arm extended P01 at 0.13 s (arm swing)",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Sprint_180_s99": {
   "category": "BallCarrier",
@@ -55058,7 +56554,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast backward move, facing forward",
+   "desc": "The carrier, upright and facing forward, travels straight backward about 3.5 m in half a second.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for backward travel (PSD_TAG_BC_Sprint_Loops); rare in play.",
+   "notes": "About 6.7 m/s backward is faster than any real backpedal, and the strides look like forward running. The sheet can't settle whether the feet push backward or slide; check in the editor before relying on it.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Sprint_225_s99": {
   "category": "BallCarrier",
@@ -55172,7 +56679,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast slide to the left, facing forward",
+   "desc": "In under half a second the carrier, still facing forward and upright, moves to his left and forward about 2.6 m.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a fast lateral move to the left (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Mirror of Sprint_135_s99 (about 60 deg left of forward). Same caution about foot contact at this lateral speed.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Sprint_270_s70": {
   "category": "BallCarrier",
@@ -55418,7 +56936,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride forward, slight left drift",
+   "desc": "One sprint cycle almost straight ahead, 3.9 m in half a second, drifting about 8 deg to his left. There is no juke.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a near-straight sprint (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "Sprint_90_s99 has the same path and legs. The 'juke' at 0.23 s is a normal stride sway.",
+   "detector_wrong": [
+    "juke P01 at 0.23 s (stride sway, path is straight)",
+    "auto title 'Juke to his left'",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Sprint_315_s70": {
   "category": "BallCarrier",
@@ -56041,7 +57572,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride straight forward, small weave",
+   "desc": "One sprint cycle straight ahead, 3 m in half a second, with a small sway of the body to the right and back. He ends on his start line.",
+   "verdict": "usable",
+   "use": "Motion-matching sample for a straight sprint at moderate speed (PSD_TAG_BC_Sprint_Loops).",
+   "notes": "There is no juke: net sideways movement is 0 m. Unlike Jog_90 it goes straight ahead, not at a right angle.",
+   "detector_wrong": [
+    "juke P01 at 0.20 s (stride sway, no sideways step)",
+    "auto title 'Juke to his right'"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Sprint_90_s99": {
   "category": "BallCarrier",
@@ -56162,7 +57705,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride forward, slight left drift (copy of 270_s99)",
+   "desc": "One sprint cycle almost straight ahead, 3.9 m in half a second, drifting about 8 deg to his left, the same as Sprint_270_s99.",
+   "verdict": "duplicate",
+   "use": "Same as MG_BC_Sprint_270_s99.",
+   "notes": "Path, distance, speed and leg poses match Sprint_270_s99 frame for frame (only the arms differ slightly). A '90' take should mirror '270' and go right; this one goes left, so it adds nothing as a right-side sample.",
+   "detector_wrong": [
+    "juke P01 at 0.23 s (stride sway, path is straight)",
+    "auto title 'Juke to his left'",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_SquaredUp_D3_Jog": {
   "category": "BallCarrier",
@@ -57742,7 +59298,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk forward",
+   "desc": "The carrier walks straight ahead in a low crouch, 1.7 m in about 1 s, ball tucked.",
+   "verdict": "usable",
+   "use": "Slow forward walk for a carrier behind the line (PSD_TAG_BC_Walk_Loops).",
+   "notes": "A walk (about 1.7 m/s), not a jog. Ball drawn only on the first frame.",
+   "detector_wrong": [
+    "auto title 'Jog' (it is a walk)",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Walk_135": {
   "category": "BallCarrier",
@@ -57972,7 +59540,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk backward, facing forward",
+   "desc": "The carrier, facing forward in a low crouch, walks backward about 1.4 m in 1 s, curving slightly.",
+   "verdict": "usable",
+   "use": "Slow backward step for a carrier giving ground behind the line (PSD_TAG_BC_Walk_Loops).",
+   "notes": "Played 36 times. The foot-slide flag can't be confirmed or ruled out from the sheet; worth a look in the editor since backward walks slide easily.",
+   "detector_wrong": [
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Walk_225": {
   "category": "BallCarrier",
@@ -58185,7 +59764,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched walk to the left",
+   "desc": "The carrier, facing forward in a crouch, walks to his left and slightly forward about 1.7 m in 1 s.",
+   "verdict": "usable",
+   "use": "Slow sideways drift to the left behind the line (PSD_TAG_BC_Walk_Loops).",
+   "notes": "A walk, about 1.7 m/s. Ball drawn only in the first 0.1 s.",
+   "detector_wrong": [
+    "auto title 'Jog' (it is a walk)",
+    "role: player (he is the ball carrier)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "MG_BC_Walk_315": {
   "category": "BallCarrier",
@@ -58611,7 +60202,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Upright walk forward, ball carried low",
+   "desc": "The carrier walks forward and very slightly right, upright, 1.4 m in 1.1 s, with the ball held loosely at his hip.",
+   "verdict": "usable",
+   "use": "Casual walk with the ball, e.g. after the whistle or walking back to the huddle (PSD_TAG_BC_Walk_Loops).",
+   "notes": "Upright, unlike the crouched BLOS walks. A walk, not a jog.",
+   "detector_wrong": [
+    "auto title 'Jog' (it is a walk)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "Madnnov04_1195_1_BC_skies_over_Def_D2_flipped_onto_back": {
   "category": "BallCarrier",
@@ -60446,7 +62048,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick spin counter-clockwise, steep exit right",
+   "desc": "The carrier dips, spins counter-clockwise quickly between about 0.1 and 0.8 s and comes out running on a diagonal about 50 deg to his right, ending about 5 m right of his line with the ball tucked.",
+   "verdict": "usable",
+   "use": "User spin right for an elite-agility carrier (PackSpinsR).",
+   "notes": "Fastest of the right spins. Final heading stays well to his right; steer him back upfield after the exit.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "Spin_Left_Agile_Hold_v1": {
   "category": "BallCarrier",
@@ -62098,7 +63708,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver bends left then curls back to face the QB",
+   "desc": "With no ball, the receiver runs forward and bends left until he is running straight to his left, then plants at about 1.5 s and turns all the way round to face back toward where he started, settling there.",
+   "verdict": "usable",
+   "use": "Receiver route break: bend in, then curl back to the QB (curl or hook route, slower receiver).",
+   "notes": "A route-running clip, not a ball-carrier move. The ball dot at 2.77 s is spurious or the start of a catch; can't tell from the sheet. Plant and turn about 1.4-1.9 s.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "WR_Cut_45_L_Curl_135_Elite_v1": {
   "category": "BallCarrier",
@@ -62197,7 +63815,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver angles left then curls back to face the QB",
+   "desc": "With no ball, the receiver runs forward on a diagonal about 35 deg to his left, plants at about 1.1-1.4 s, turns left all the way round and settles facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver curl or hook route break for a quick receiver.",
+   "notes": "Sharper and quicker break than the Average take. The ball dot at 2.47 s may be a late catch pose; can't tell from the sheet.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "WR_Cut_45_L_Curl_135_Good_v1": {
   "category": "BallCarrier",
@@ -62296,7 +63922,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver angles left then curls back to face the QB",
+   "desc": "With no ball, the receiver runs forward on a diagonal to his left, plants at about 1.0-1.3 s, turns left all the way round and settles facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver curl or hook route break.",
+   "notes": "Between the Average and Elite takes in sharpness.",
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "WR_Cut_67_Agile_v01": {
   "category": "BallCarrier",
@@ -62634,7 +64268,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver cuts left, then whips round and runs back to the right",
+   "desc": "With no ball, the receiver runs forward, cuts hard to his left and runs about 4 m that way, then at about 1.0-1.5 s turns counter-clockwise all the way round and sprints back across to his right about 7 m.",
+   "verdict": "usable",
+   "use": "Receiver double-move route (in-and-out or whip): fake inside, break back outside.",
+   "notes": "The detector only caught the first cut (at 0.53 s); the big reversal comes at about 1.0-1.5 s.",
+   "detector_wrong": [
+    "auto title 'Cut to his left ... path turns 58 deg' (the main move is the reversal back to the right)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "WR_Cut_90_L_Comeback_R_Elite_v1": {
   "category": "BallCarrier",
@@ -62848,7 +64493,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver cuts left, then whips round and runs back to the right",
+   "desc": "With no ball, the receiver steps forward, cuts to his left about 2.5 m, then at about 0.9-1.4 s turns counter-clockwise all the way round and runs back straight to his right about 7 m.",
+   "verdict": "usable",
+   "use": "Receiver double-move route (whip or in-and-out).",
+   "notes": "Quicker version of the Average take. The ball dot at 0 s is spurious.",
+   "detector_wrong": [
+    "auto title 'Cut to his left ... path turns 48 deg' (the main move is the reversal back to the right)"
+   ],
+   "batch": "medium_BallCarrier_004"
+  }
  },
  "WR_Cut_90_L_Curl_90_Average_v1": {
   "category": "BallCarrier",
@@ -62961,7 +64617,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver breaks left across the field, then curls back to face the QB",
+   "desc": "With no ball, the receiver runs forward, bends hard to his left and runs across about 6 m, then plants at about 1.6-2.0 s and turns left all the way round to settle facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver crossing-curl or sit-down route: break inside, then turn back to the QB in a window.",
+   "notes": "A route-running clip, not a ball-carrier move. The 'arm extended' at 0.80 s is an arm swing in the break, not a stiff arm.",
+   "detector_wrong": [
+    "arm extended P01 at 0.80 s (arm swing in the cut)"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_90_L_Curl_90_Elite_v1": {
   "category": "BallCarrier",
@@ -63076,7 +64743,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver cuts sharply left, runs across, then curls back to the QB",
+   "desc": "With no ball, the receiver runs forward about 1.5 m, makes a sharp 90 deg cut to his left at about 0.4-0.6 s and runs across about 6 m, then plants at about 1.5-1.9 s and turns left to face back toward the QB with his hands up.",
+   "verdict": "usable",
+   "use": "Receiver in-cut then sit/curl route for a quick receiver.",
+   "notes": "The cut is a full 90 deg, sharper than the 46 deg the detector measured over its window. The ball dot at 2.43-2.73 s sits at his hands as if a catch is coming; there is no thrown ball on the sheet, so can't tell.",
+   "detector_wrong": [
+    "auto title 'Cut to his left ... path turns 46 deg' (the cut is about 90 deg, then a curl back)"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_90_L_Curl_90_Good_v1": {
   "category": "BallCarrier",
@@ -63203,7 +64881,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver cuts left, runs across, then curls back to the QB",
+   "desc": "With no ball, the receiver runs forward about 3 m, cuts 90 deg to his left at about 0.7-1.0 s and runs across about 5 m, then plants at about 1.9-2.1 s and turns left to face back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver in-cut then sit/curl route.",
+   "notes": "The 'arm extended' at 1.03 s is an arm swing after the cut.",
+   "detector_wrong": [
+    "auto title 'Cut to his left ... path turns 38 deg' (the cut is about 90 deg, then a curl back)",
+    "arm extended P01 at 1.03 s (arm swing)"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_90_L_Post_R_Average_v1": {
   "category": "BallCarrier",
@@ -63319,7 +65009,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver fakes left, then breaks on a diagonal to the right",
+   "desc": "With no ball, the receiver steps forward and cuts about 1.5 m to his left, then plants at about 0.9-1.3 s, turns clockwise and runs hard on a diagonal about 55 deg to his right for about 7 m.",
+   "verdict": "usable",
+   "use": "Receiver double move: inside fake, then a post or corner break to the right.",
+   "notes": "The detector caught only the first cut left; the real break is the plant and turn right at about 1.0 s.",
+   "detector_wrong": [
+    "auto title 'Cut to his left ... path turns 58 deg' (the main break goes right)"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_90_L_Post_R_Elite_v1": {
   "category": "BallCarrier",
@@ -63451,7 +65152,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver fakes left, then breaks on a diagonal to the right",
+   "desc": "With no ball, the receiver steps forward and cuts about 1.5 m to his left, then at about 0.7-1.0 s turns clockwise and runs on a diagonal about 45 deg to his right, ending back near his start line.",
+   "verdict": "usable",
+   "use": "Receiver double move: quick inside fake, then a post-style break to the right.",
+   "notes": "Shortest take (2.17 s). There is no juke at 1.97 s; he is just running the diagonal.",
+   "detector_wrong": [
+    "juke P01 at 1.97 s (normal stride on the diagonal)",
+    "auto title 'Juke to his right'"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_90_L_Post_R_Good_v1": {
   "category": "BallCarrier",
@@ -63589,7 +65302,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver fakes left, then breaks hard right",
+   "desc": "With no ball, the receiver steps forward and drifts about 1.5 m to his left, then plants at about 0.9-1.1 s, turns clockwise and runs almost straight to his right, about 80 deg off his original line, for about 6 m.",
+   "verdict": "usable",
+   "use": "Receiver double move breaking outside: inside fake, then an out-breaking cut to the right.",
+   "notes": "Breaks much flatter than a post (close to square to his right); for a true post angle prefer the Average or Elite take. There is no juke at 1.83 s.",
+   "detector_wrong": [
+    "juke P01 at 1.83 s (normal stride after the break)",
+    "auto title 'Juke to his right'"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Bubble_Screen_2011": {
   "category": "BallCarrier",
@@ -63824,7 +65549,19 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver runs upfield, then comes back toward the line on his left",
+   "desc": "With no ball, the receiver runs forward about 4 m, plants at about 0.8-1.2 s, turns left and runs back on a diagonal toward the line of scrimmage and to his left, then slows and settles facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver comeback route breaking to his left (toward a left sideline).",
+   "notes": "Ends about 3.6 m left of his start and level with it, facing the QB. There is no juke at 1.90 s; it is the settling step.",
+   "detector_wrong": [
+    "juke P01 at 1.90 s (settling step)",
+    "auto title 'Juke to his left'"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Comeback_L_from_D1_Elite_v1": {
   "category": "BallCarrier",
@@ -63923,7 +65660,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver runs upfield, then comes back toward the line on his left",
+   "desc": "With no ball, the receiver runs forward about 3.5 m, plants at about 0.6-0.9 s, turns left and runs back on a diagonal toward the line and to his left, then settles facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver comeback route breaking to his left, quick receiver.",
+   "notes": "Quickest of the three comeback takes.",
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Comeback_L_from_D1_Good_v1": {
   "category": "BallCarrier",
@@ -64022,7 +65767,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver runs upfield, then comes back toward the line on his left",
+   "desc": "With no ball, the receiver runs forward about 5 m, plants at about 0.8-1.1 s, turns left and runs back on a diagonal toward the line and to his left, then settles facing back toward the QB.",
+   "verdict": "usable",
+   "use": "Receiver comeback route breaking to his left.",
+   "notes": "Between the Average and Elite takes in sharpness.",
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Curl": {
   "category": "BallCarrier",
@@ -64929,7 +66682,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+   "desc": "With no ball, the receiver runs forward and a little right about 4 m, plants at about 0.9-1.3 s, turns counter-clockwise about 225 deg and runs back on a diagonal behind his start, ending about 4 m to his right.",
+   "verdict": "usable",
+   "use": "Receiver comeback breaking to his right after a stem upfield; also a whip back toward the QB.",
+   "notes": "He turns the long way, over his left shoulder, to head back and to the right. Ends behind his start line.",
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Right_from_D8_Elite_v1": {
   "category": "BallCarrier",
@@ -65029,7 +66790,15 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+   "desc": "With no ball, the receiver runs forward about 3 m, plants at about 0.6-0.9 s, turns counter-clockwise about 225 deg and runs hard on a diagonal back and to his right, ending about 7 m to his right.",
+   "verdict": "usable",
+   "use": "Receiver comeback/whip breaking back to his right, quick receiver.",
+   "notes": "Turns the long way, over his left shoulder. Ends well behind his start line.",
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Cut_Right_from_D8_Good_v1": {
   "category": "BallCarrier",
@@ -65143,7 +66912,18 @@
   "review": [
    "loaded, never played in the 14 CPU games (a user-move family: expected)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+   "desc": "With no ball, the receiver runs forward about 4 m, plants at about 0.9-1.3 s, turns counter-clockwise about 225 deg and runs on a diagonal back and to his right, ending about 5 m to his right.",
+   "verdict": "usable",
+   "use": "Receiver comeback/whip breaking back to his right.",
+   "notes": "The 'arm extended' at 1.20 s is an arm swing during the turn. The ball dot at 2.67 s is spurious.",
+   "detector_wrong": [
+    "arm extended P01 at 1.20 s (arm swing in the turn)"
+   ],
+   "batch": "medium_BallCarrier_005"
+  }
  },
  "WR_Elite_Cut_Fwd_to_Fwd_90": {
   "category": "BallCarrier",

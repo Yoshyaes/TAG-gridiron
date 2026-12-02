@@ -3,7 +3,7 @@
 // load cut short by memory - the editor's uncooked game runs this 32 GB machine down to its last few hundred MB - still
 // leaves the sim a deliberate spread to pick from (PlaySim::captureMask is what landed). Engine-free: SimTests measures
 // what a cut of this order costs the sim (the spot against the momentum's, the tackler's gap) with the same function.
-//   1. every sack, both whiffs and the gangs whose men's paths are clean (the few of their kinds: all of them, first)
+//   1. every sack, the whiffs and the gangs whose men's paths are clean (the few of their kinds: all of them, first)
 //   2. the tackles and broken tackles by bucket - kind, sub (dive; truck / stiff arm / spin / hurdle / juke), the
 //      tackler's approach bearing (45 deg bins) and the carrier's speed (3 m/s bands): the first of every bucket, then
 //      each bucket's in proportion to its size; within a bucket farthest-first over the spot's forward distance, bearing
@@ -54,7 +54,7 @@ inline bool capCommittable(const Cap& c) {
 /** Capture indices in load order for a draw (see the top of the file). */
 inline std::vector<int> loadOrder(int seed) {
   std::vector<int> out;
-  // the few: every sack, both whiffs, the clean gangs
+  // the few: every sack, the whiffs, the clean gangs
   for (int k : {static_cast<int>(Sack), static_cast<int>(Whiff), static_cast<int>(Gang)})
     for (int i = 0; i < kNumCaps; i++)
       if (kCaps[i].kind == k && capCommittable(kCaps[i]) && (k != Gang || capClean(kCaps[i]))) out.push_back(i);

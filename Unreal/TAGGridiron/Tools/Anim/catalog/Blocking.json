@@ -4448,7 +4448,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher sheds a pass block and peels off back-left",
+   "desc": "P01 (defender) is locked up with the pass blocker, then pulls off, turns about 115 deg to his left and runs away back and to his left for about 4.5 m, ending upright. P02 (blocker) stays in his crouched pass set.",
+   "verdict": "usable",
+   "use": "Defensive lineman disengaging from a block to chase a scrambler or a play going behind him (reverse, screen, bootleg to his left).",
+   "notes": "Whole clip usable (0-1.5 s). The blocker's data stops at about 1.0 s, so only the rusher should drive motion after that. Not a rush move: no rip, swim or long-arm, just a pull-off and turn.",
+   "detector_wrong": [
+    "backpedal (he turns and runs away facing his path, not a backpedal)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "Dline_PassBlock_HeadsUp_Base_Loop_v01": {
   "category": "Blocking",
@@ -10269,7 +10280,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wham block knocks a crashing defender off his feet",
+   "desc": "P02 (defender) charges in, P01 (blocker) hits him from the side at 0.2 s, and the defender spills past him and falls forward onto the turf by 0.9 s, lies there and gets up around 4.5 s. The blocker stays crouched in place for the rest of the clip.",
+   "verdict": "usable",
+   "use": "Trap or wham block on an over-pursuing defensive lineman: defender gets past the blocker's spot but is knocked to the ground.",
+   "notes": "Usable window 0-1.3 s (contact and fall). After that the blocker holds a frozen crouch for 4 s and the defender lies off-frame until he gets up; trim or cut to a get-up. 'DefWin' is doubtful: the defender gets past but ends on the ground, so it reads as a blocker win on a defender who over-ran the play.",
+   "detector_wrong": [
+    "beats man (he is knocked past and falls, he does not beat the block cleanly)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "ImpactBlock_Wham_D1_to_D3_UnderPursue_DefWin_v01": {
   "category": "Blocking",
@@ -14312,7 +14334,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lineman pulls left out of a three-point stance",
+   "desc": "P01 (blocker) rises out of a three-point stance, opens to his left and jogs about 2 m to his left, ending upright heading forward-left toward the hole.",
+   "verdict": "usable",
+   "use": "Guard pull on power or counter to his left (mirror for a right pull); the first steps before a kick-out or lead block.",
+   "notes": "Whole clip usable (0-1.4 s). The straight arm at 0.33 s is the back arm swinging out as he opens his hips. The end_snap flag is small on the sheet; trim the last frame to be safe.",
+   "detector_wrong": [
+    "arm extended (arm swing while opening, not a block)",
+    "role player (he is a blocker)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "InitMove_RunBlock_Pull_Skip_Backside_FBAUG12_2630": {
   "category": "Blocking",
@@ -24361,7 +24395,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Double team pancakes a defensive lineman",
+   "desc": "P03 is engaged with P02 (the defender) when P01 comes across and joins in; the two blockers drive P02 back and he falls onto his back by 1.0 s and lies there. P01 and P03 end standing.",
+   "verdict": "usable",
+   "use": "Pass-pro or run double team that flattens a defensive tackle: a real pancake.",
+   "notes": "Gap-filler: real pancake. Usable 0-1.2 s; the two blockers' data stops around 1.2 s while the defender lies on his back to 2.0 s. Roles: P01 and P03 are the blockers, P02 is the defender (pack gives no roles).",
+   "detector_wrong": [
+    "beats man P01 at 0.27 s (P01 is joining the double team, nobody is beaten)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "PassBlock_DbleTm_Impact_D2": {
   "category": "Blocking",
@@ -25360,7 +25405,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Double team drives a defender onto his back",
+   "desc": "P01 is engaged with P02 (the defender) when P03 comes up from the side and joins; together they drive P02 back and he goes over onto his back at 0.8 s and lies flat. P01 and P03 end standing.",
+   "verdict": "usable",
+   "use": "Double team that pancakes a defensive lineman, the second blocker arriving from the side.",
+   "notes": "Gap-filler: real pancake. Usable 0-1.2 s; the blockers' data stops around 1.2 s while the defender lies flat to 1.9 s. Roles: P01 and P03 are the blockers, P02 is the defender.",
+   "detector_wrong": [
+    "beats man P03 at 0.43 s (P03 is joining the double team)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "PassBlock_DoubleTeam_D1_to_D7_ImpactD5": {
   "category": "Blocking",
@@ -27819,7 +27875,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lineman rises from three-point stance into a double-team set",
+   "desc": "P01 (blocker) comes up out of a three-point stance with a short step forward and settles into a low blocking crouch, hands up, in place.",
+   "verdict": "usable",
+   "use": "Offensive lineman's first move off the snap into a double team or a short set before contact.",
+   "notes": "Whole clip usable (0-1.0 s); it ends in a held crouch that should blend into an engaged block.",
+   "detector_wrong": [
+    "role player (he is a blocker)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "PassBlock_OL_InitialMove_angled_2pt_D4": {
   "category": "Blocking",
@@ -72023,7 +72090,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Head-on block where both men go down",
+   "desc": "P01 and P02 meet head-on at 0.13 s and both go to the ground by 0.6 s, rolling and sprawling past each other; P02 gets up around 2.7 s and P01 around 3.6 s, both ending standing.",
+   "verdict": "usable",
+   "use": "Violent lead block or kick-out on a linebacker where both men are knocked off their feet, followed by get-ups.",
+   "notes": "Usable window 0-2.0 s for the collision and fall; 2.0-5.0 s is two get-ups. The brown dot on P02 is a false ball on a man on the ground; nobody carries a ball. The named roles (P01 defender, P02 blocker) cannot be checked from the sheet: the collision is symmetric.",
+   "detector_wrong": [
+    "role carrier for P02 (false ball dot)",
+    "role blocker for P01 (named defender)",
+    "beats man P02 at 0.57 s (both are knocked down)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "RunBlock_Impact_Force_D1_to_D6": {
   "category": "Blocking",
@@ -72350,7 +72430,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blocker hits a pursuing defender from the side, both go down",
+   "desc": "P02 (blocker) comes in from P01's left and hits P01 (defender) at 0.1 s; both drop to the ground by 0.3 s. P01 carries on forward on all fours and P02 rolls over and gets back up by about 3 s.",
+   "verdict": "usable",
+   "use": "Crack or side block that cuts a pursuing defender to the turf; both men end on the ground.",
+   "notes": "Usable 0-1.3 s. P01's data stops around 1.3 s on all fours (pale after that). The ball dot on P01 is false. Not a dive: both pelvises drop together at the hit.",
+   "detector_wrong": [
+    "dive (P01 is knocked down at contact, not diving)",
+    "beats man P01 at 0.2 s"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "RunBlock_Impact_Force_D1_to_D7": {
   "category": "Blocking",
@@ -73037,7 +73129,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blocker and defender collide and both hit the turf",
+   "desc": "P01 (defender) curves toward P02 (blocker), who comes down from P01's left; they collide at 0.1 s and both go to the ground by about 0.45 s. P01 gets up by 3.6 s and ends standing; P02 ends on hands and knees.",
+   "verdict": "usable",
+   "use": "Collision block in space (lead blocker meeting a scraping linebacker) where both are knocked down.",
+   "notes": "Usable 0-1.5 s for the collision; P01's get-up runs to the end, P02's data stops near 2.6 s. Both ball dots are false; there is no ball.",
+   "detector_wrong": [
+    "dive P01 at 0.03 s and P02 at 0.13 s (they are knocked down)",
+    "ball secured P01 at 0.97 s and P02 at 0.67 s (no ball)",
+    "cut P01 at 0.33 s (he twists as he falls)"
+   ],
+   "batch": "medium_Blocking_001"
+  }
  },
  "RunBlock_Impact_Force_D3_to_D1": {
   "category": "Blocking",
@@ -75308,7 +75413,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blocker seals an engaged defender along the line",
+   "desc": "P02 (blocker) is already engaged on P01's (defender's) side; he turns square to the defender and the two shuffle about 2.5-3 m together, chest to chest, with the blocker walling him off. Both stay on their feet.",
+   "verdict": "usable",
+   "use": "Run-block seal on an outside zone or sweep: blocker walls a flowing defender off from the play.",
+   "notes": "Whole clip usable (0-3.3 s); a sustained engaged block, good for a looping or blended hold.",
+   "batch": "medium_Blocking_001"
+  }
  },
  "Turn_PassBlock_Bkpd_to_Fwd_180R": {
   "category": "Blocking",

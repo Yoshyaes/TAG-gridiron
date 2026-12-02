@@ -651,7 +651,7 @@ static const FPackAssets& PackAssets(const TCHAR* Category)
 }
 
 void FAthleteAssets::PackFamily(const TCHAR* Category, std::initializer_list<const TCHAR*> Any, std::initializer_list<const TCHAR*> Any2,
-	std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, bool bLoop, FFamilySink Sink)
+	std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, bool bLoop, FFamilySink Sink, const TCHAR* FixName)
 {
 	const FPackAssets& Assets = PackAssets(Category);
 	TArray<FAssetData> Hits;
@@ -665,6 +665,8 @@ void FAthleteAssets::PackFamily(const TCHAR* Category, std::initializer_list<con
 		// matched every "NonBC_" capture and left the get-up families the keyed face-down clip and two face-up ones)
 		for (const TCHAR* T : None)
 			if (T[0] == TCHAR('|') ? N.StartsWith(T + 1, ESearchCase::CaseSensitive) || N.Contains(FString(TEXT("_")) + (T + 1), ESearchCase::CaseSensitive) : N.Contains(T)) { bOk = false; break; }
+		// (the visual review's: a copy of another capture, or one this family plays wrong - pack_fix.json)
+		if (bOk && PackFixedOut(N, FixName)) bOk = false;
 		if (bOk) Hits.Add(D);
 	}
 	Hits.Sort([](const FAssetData& L, const FAssetData& R) { return L.AssetName.LexicalLess(R.AssetName); });
@@ -725,6 +727,7 @@ void FAthleteAssets::LoadPackIndex()
 	PackFixOut.Reset();
 	PackFixIn.Reset();
 	PackFixClass.Reset();
+	PackFixWindow.Reset();
 	FString FixText;
 	TSharedPtr<FJsonObject> Fix;
 	if (FFileHelper::LoadFileToString(FixText, *PackJson(TEXT("pack_fix.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(FixText), Fix) && Fix.IsValid())
@@ -746,8 +749,16 @@ void FAthleteAssets::LoadPackIndex()
 			}
 		if (Fix->TryGetObjectField(TEXT("class"), O))
 			for (const auto& KV : (*O)->Values) PackFixClass.Add(FString(KV.Key), KV.Value->AsString());
+		if (Fix->TryGetObjectField(TEXT("window"), O))
+			for (const auto& KV : (*O)->Values)
+			{
+				const TArray<TSharedPtr<FJsonValue>>* W = nullptr;
+				if (KV.Value.IsValid() && KV.Value->TryGetArray(W) && W->Num() == 2)
+					PackFixWindow.Add(FString(KV.Key), FVector2f(static_cast<float>((*W)[0]->AsNumber()), static_cast<float>((*W)[1]->AsNumber())));
+			}
 	}
-	UE_LOG(LogTemp, Display, TEXT("TAG pack fix: %d assets left out of a family, %d added to one, %d catches re-classed (pack_fix.json)"), PackFixOut.Num(), PackFixIn.Num(), PackFixClass.Num());
+	UE_LOG(LogTemp, Display, TEXT("TAG pack fix: %d assets left out of a family, %d added to one, %d catches re-classed, %d usable windows (pack_fix.json)"),
+		PackFixOut.Num(), PackFixIn.Num(), PackFixClass.Num(), PackFixWindow.Num());
 }
 
 float FAthleteAssets::ReviewedRelease(const UAnimSequence* Seq) const
@@ -882,6 +893,8 @@ void FAthleteAssets::LoadPackDoubles()
 		{
 			const TSharedPtr<FJsonObject>* O = nullptr;
 			if (!V.IsValid() || !V->TryGetObject(O) || !O) continue;
+			// (a capture the visual review found a copy of another or no handoff at all: pack_fix.json)
+			if (PackFixedOut((*O)->GetStringField(TEXT("Q")), TEXT("handoffs")) || PackFixedOut((*O)->GetStringField(TEXT("B")), TEXT("handoffs"))) continue;
 			const FString Cat = (*O)->GetStringField(TEXT("Cat"));
 			auto LoadH = [&Cat](const FString& N)
 			{
@@ -939,6 +952,7 @@ void FAthleteAssets::LoadPackDoubles()
 		{
 			const TSharedPtr<FJsonObject>* O = nullptr;
 			if (!V.IsValid() || !V->TryGetObject(O) || !O) continue;
+			if (PackFixedOut((*O)->GetStringField(TEXT("Q")), TEXT("tosses")) || PackFixedOut((*O)->GetStringField(TEXT("B")), TEXT("tosses"))) continue;
 			const FString TsCat = (*O)->GetStringField(TEXT("Cat"));
 			auto LoadT = [&TsCat](const FString& N)
 			{
@@ -964,6 +978,7 @@ void FAthleteAssets::LoadPackDoubles()
 		{
 			const TSharedPtr<FJsonObject>* O = nullptr;
 			if (!V.IsValid() || !V->TryGetObject(O) || !O) continue;
+			if (PackFixedOut((*O)->GetStringField(TEXT("Q")), TEXT("pafakes")) || PackFixedOut((*O)->GetStringField(TEXT("B")), TEXT("pafakes"))) continue;
 			const FString Cat = (*O)->GetStringField(TEXT("Cat"));
 			auto LoadP = [&Cat](const FString& N)
 			{
@@ -1210,7 +1225,10 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		TEXT("Low_Crouch"), TEXT("Coach"), TEXT("Catch"), TEXT("Frustrated")}, 12, Seed + 2, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackPostPlayIdles; });
 	PackFamily(TEXT("GetUps"), {TEXT("Splat"), TEXT("Knees")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("HelpUp"), TEXT("|BC_")}, 8, Seed + 3, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceDown; });
 	PackFamily(TEXT("GetUps"), {TEXT("BackSplat"), TEXT("Backsplat"), TEXT("Back_Splat"), TEXT("Sitting"), TEXT("Sit_")}, {TEXT("InPlace"), TEXT("LowIntensity"), TEXT("Low_Intensity")}, {TEXT("TwoMan"), TEXT("2Man"), TEXT("Man_"), TEXT("PTM_"), TEXT("Idle"), TEXT("|BC_")}, 8, Seed + 4, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackGetUpsFaceUp; });
-	PackFamily(TEXT("Injuries"), {TEXT("FLD_PLYR_Injury")}, {}, {TEXT("2man"), TEXT("Reaction"), TEXT("Bench"), TEXT("Trainer"), TEXT("Cart")}, 6, Seed + 5, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackInjuries; });
+	// (the injury beat is followed by the slow face-down get-up: only the injuries lying on the front to the end - the review
+	// found the rest on their backs or on all fours, pack_fix.json)
+	PackFamily(TEXT("Injuries"), {TEXT("FLD_PLYR_Injury")}, {}, {TEXT("2man"), TEXT("Reaction"), TEXT("Bench"), TEXT("Trainer"), TEXT("Cart")}, 6, Seed + 5, false, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return PackInjuries; },
+		TEXT("PackInjuries"));
 	PackFamily(TEXT(""), {TEXT("Breakdown")}, {}, {TEXT("Whiff"), TEXT("Tackle"), TEXT("2man"), TEXT("Trans")}, 8, Seed + 6, true, [this]() -> TArray<TObjectPtr<UAnimationAsset>>& { return Breakdowns; });
 	struct FStanceRule { int32 Pos; std::initializer_list<const TCHAR*> Any; };
 	const std::initializer_list<const TCHAR*> StanceNone = {TEXT("Point"), TEXT("Audible"), TEXT("Signal"), TEXT("Trans"), TEXT("Dead_Ball"), TEXT("Walk"), TEXT("Jog"), TEXT("BreakHuddle"), TEXT("Huddle"), TEXT("Adjust_Gear"), TEXT("Check_Sideline"), TEXT("Pump_Up"), TEXT("Shift"), TEXT("Motion"), TEXT("Snap"), TEXT("Cadence"), TEXT("Ready_Stance"), TEXT("Get_Set")};
@@ -3435,6 +3453,15 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 {
 	if (!Clip || bRagdoll || bSimPin) return; // (a tackle's pinned capture is its planner's until it lets him go)
 	DropPlanScene();
+	// (the capture's usable stretch where the visual review found one, pack_fix.json "window": no earlier than its start, and
+	// over at its end - a track that stops early, a frozen or walking tail, a carrier who falls after his truck. An end that
+	// would leave under 0.3 s from where the family starts it is not taken: the family's moment is past it)
+	float WinEnd = -1.f;
+	if (const FVector2f* W = FAthleteAssets::Get().PackFixWindow.Find(Clip->GetName()))
+	{
+		if (W->X > Start && W->X < W->Y - 0.3f) Start = W->X;
+		if (W->Y > Start + 0.3f) WinEnd = W->Y;
+	}
 	OneShot = Clip;
 	bPreShot = false;
 	bOneShotCatch = false;
@@ -3447,7 +3474,7 @@ void AAthlete::PlayOneShotFrom(UAnimationAsset* Clip, float Start)
 	OneShotRate = 1.f + StyleJitter * 0.07f; // each player's own timing, within 7 %
 	// (two frames short of the end: several captures' last frame snaps back - the falls already stop a frame short -
 	// and a one-shot played to its very end showed it, a 65 cm jump of a rusher's feet on a win's last frame, p36)
-	OneShotLeft = FMath::Max(0.05f, Clip->GetPlayLength() - Start - 0.07f) / OneShotRate;
+	OneShotLeft = FMath::Max(0.05f, (WinEnd > 0.f ? FMath::Min(WinEnd, static_cast<float>(Clip->GetPlayLength()) - 0.07f) : Clip->GetPlayLength() - 0.07f) - Start) / OneShotRate;
 	UE_LOG(LogTemp, Verbose, TEXT("TAG one-shot %s #%d"), *Clip->GetName(), Player ? Player->number : -1);
 	// restart if the same clip is already playing - crossfaded: clearing CurrentClip to force the restart also skipped
 	// StartBodyAsset's blend (it eases out of a previous clip only), and a rusher whose shed fired twice snapped from

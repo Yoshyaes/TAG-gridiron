@@ -14,10 +14,12 @@ get up. Kinds:
              under 0.6 m (-1 held up). A third man (the blocker) is kept in `a`. A strip-sack the QB breaks (Breaks_Tackle,
              QB up) is filed as Broken.
   2 Whiff    the game's whiff list (PackTimed Whiff/Miss_Tackle/MissTackle/Missed); the moment = pack_index `hit`; solo,
-             the defender in `t`; sub by the D-code in the name
+             the defender in `t`; sub by the D-code in the name. With pack_fix.json's "in" PackWhiffs: the defenders the
+             review saw miss in two- and three-man captures, at their nearest to the carrier
   3 Broken   two-man captures where the carrier stays up (pelvis over 0.6 m after the contact): BrokenTackles pairs, the
              Tackles pairs named for a carrier move, BallCarrier pairs with a defender; contact by the pelvis rule;
-             sub 1 truck 2 stiff arm 3 spin 4 hurdle 5 juke 0 none
+             sub 1 truck 2 stiff arm 3 spin 4 hurdle 5 juke 0 none - by name, or pack_fix.json "tackle_sub" where the
+             review saw the move the name does not say (a stiff arm in a "Brkn_Juke" capture)
   4 Stumble  the game's stumble list (PackTimed BrokenTackles Stumble/Brkn/Broken __P01, with pack_fix.json's ball men in
              place of a __P01 the review found to be a tackler); the moment = pack_index `onset` (pack_fix's frame for
              those); solo, the man in `c`; sub by the D-code in the name
@@ -873,7 +875,8 @@ def main():
         if C.z[k:].min() <= BROKEN_Z:
             brk_rej["carrier goes down"] += 1
             continue
-        caps.append(pair_cap(3, move_sub(g[1]), C, T, k))
+        # (the carrier's move by name, or the review's where the name does not say it: pack_fix.json "tackle_sub")
+        caps.append(pair_cap(3, int(fix.get("tackle_sub", {}).get(g[1], move_sub(g[1]))), C, T, k))
         caps[-1]["src_cat"] = g[0]
 
     # 4 Stumble

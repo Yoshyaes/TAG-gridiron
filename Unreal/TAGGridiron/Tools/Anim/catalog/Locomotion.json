@@ -2856,7 +2856,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle, hands fidgeting at the sides",
+   "desc": "P01 stands upright in place for 2.1 s, feet still, while his hands and forearms fidget at his sides; no turn and no travel.",
+   "verdict": "usable",
+   "use": "Standing idle between plays, sideline/huddle-area standing, background player idle.",
+   "notes": "Loops reasonably: start and end poses and pelvis height match (flat 1.0 m), no drift; the hand fidget may pop slightly at the seam, which the sheet can't settle.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_RunIn_D1_v1": {
   "category": "Locomotion",
@@ -17275,7 +17283,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride at full speed, straight ahead",
+   "desc": "P01 is already running at speed from frame 0 and sprints straight forward 8.4 m in 1.0 s (peak 9.4 m/s), body leaned forward, ending still mid-stride.",
+   "verdict": "mislabelled",
+   "use": "Burst/boost sprint cycle for a carrier or pursuer at top speed; turbo boost layer.",
+   "notes": "Not a fast jog and no visible acceleration from a jog: speed is near-sprint throughout (avg ~8.2 m/s, peak 9.4). Start and end are both mid-stride at similar speed, so it may loop as a sprint cycle, but the 1.0 s window is short and the seam can't be confirmed from the sheet.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Accel_Boost_Jog_v1": {
   "category": "Locomotion",
@@ -17623,7 +17639,18 @@
    "quality: P01 bone pop",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast run forward, slight drift left",
+   "desc": "P01 is already moving at the start and runs forward 5.7 m in 0.93 s (peak 7.4 m/s), drifting slightly to his left, ending mid-stride.",
+   "verdict": "mislabelled",
+   "use": "Run/acceleration stride at 6-7 m/s for a route runner or pursuer.",
+   "notes": "Speed (avg ~6.1, peak 7.4 m/s) is a fast run, not a jog, and it starts already moving. Path drifts ~7 deg left. Bone pop / end snap flags are not visible on the sheet; check in the editor before using as a loop.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "BehindLeft_SG_OutsideZone_BootLt_v1": {
   "category": "Locomotion",
@@ -17869,7 +17896,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside zone handoff right, QB boots left",
+   "desc": "From shotgun, the QB (P02) catches the snap at ~0.6 s and hands to the back (P01, aligned behind and to his left) as the back crosses in front of him at ~1.1-1.3 s; P01 runs off to his right ~6 m with the ball, and P02 carries out a bootleg fake back and to his left.",
+   "verdict": "usable",
+   "use": "Shotgun outside zone run right with the back offset left and QB boot fake carry-out; mesh-point handoff reference.",
+   "notes": "P02's track ends around 2.0 s; P01 runs to the end (2.5 s). Both start in a crouched shotgun/back stance.",
+   "detector_wrong": [
+    "contested catch (it is a handoff, not a pass catch)",
+    "P02 role defender (he is the QB)",
+    "beats_man P01 (he runs past the QB to take the handoff)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "BehindRight_SG_Inside_Zone_Option_RH3_TR_RunEZ_v1": {
   "category": "Locomotion",
@@ -18374,7 +18414,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside zone handoff left, QB boots right",
+   "desc": "From shotgun, the QB (P02) takes the snap at ~0.6 s and hands to the back (P01, aligned behind and to his right) at ~1.3-1.4 s as he crosses; P01 runs forward and to his left ~4 m with the ball, and P02 carries out a bootleg fake back and to his right.",
+   "verdict": "usable",
+   "use": "Shotgun outside zone run left with the back offset right and QB boot fake carry-out; mirror of BehindLeft.",
+   "notes": "P02's 'arm extended' at 1.0 s is the handoff reach. P01 fades out at ~2.3 s.",
+   "detector_wrong": [
+    "beats_man P01 (he runs past the QB to take the handoff)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "BehindRight_SG_Outside_Zone_ReadOpt_RH7_TR_RunEZ_v1": {
   "category": "Locomotion",
@@ -19946,7 +19997,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside zone, back even on left takes handoff to the right, QB boots left",
+   "desc": "The back (P01) starts beside the QB on his left at the same depth; the QB (P02) catches the snap at ~0.7 s and hands off at ~1.4-1.6 s as P01 crosses in front, then P01 runs to his right ~5 m with the ball while P02 boots back to his left.",
+   "verdict": "usable",
+   "use": "Shotgun pistol/even alignment outside zone right with QB boot fake.",
+   "notes": "P01's track ends ~2.3 s (later frames are faded holds); P02 runs to ~2.3 s. Toe pop flag not visible.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "EvenRight_SG_Inside_Zone_Option_RH3_TR_RunEZ_v1": {
   "category": "Locomotion",
@@ -20416,7 +20475,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside zone, back even on right takes handoff to the left, QB boots right",
+   "desc": "The back (P01) starts beside the QB on his right; the QB (P02) catches the snap at ~0.7 s and hands off at ~1.5-1.7 s, then P01 runs to his left and bends upfield ~6.6 m with the ball while P02 boots back to his right.",
+   "verdict": "usable",
+   "use": "Shotgun even alignment outside zone left with QB boot fake; mirror of EvenLeft.",
+   "notes": "P02's track ends ~2.1 s and P01 holds still from ~2.8 s, so the usable window is 0-2.5 s.",
+   "detector_wrong": [
+    "juke P02 at 3.00 s (P02's capture has already ended; it is the held end)",
+    "P02 role receiver (he is the QB/handoff giver)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "EvenRight_SG_Outside_Zone_ReadOpt_RH7_TR_RunEZ_v1": {
   "category": "Locomotion",
@@ -23870,7 +23941,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle, arms relaxed",
+   "desc": "P01 stands upright in place for 7 s with arms hanging and small sways; no travel and essentially no turn.",
+   "verdict": "usable",
+   "use": "Long standing idle for players or staff between plays, sideline, after the whistle.",
+   "notes": "Loops cleanly: pose, facing and pelvis height (flat ~1.0 m) match start to end.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MADNAUG04_0003_1_1_Idle": {
   "category": "Locomotion",
@@ -23973,7 +24052,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle, slight forward lean",
+   "desc": "P01 stands in place for 3.3 s, upright with a slight forward lean of the upper body and arms hanging; small weight shifts only.",
+   "verdict": "usable",
+   "use": "Standing idle for players between plays or on the sideline.",
+   "notes": "Loops cleanly: start and end pose and pelvis height match, no drift.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MADNAUG04_0003_1_1_Smallsteps_Idle": {
   "category": "Locomotion",
@@ -24202,7 +24289,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle with hand fidget",
+   "desc": "P01 stands in place for 4.1 s; around 0.9-2.7 s he brings a forearm up in front of him (adjusting gloves/hands) and lowers it again, ending in the same relaxed stand.",
+   "verdict": "usable",
+   "use": "Standing idle variant with a glove/hand adjust between plays.",
+   "notes": "Loops: start and end poses and pelvis height match, no drift.",
+   "detector_wrong": [
+    "arm extended at 1.67 s (it is a hand fidget, the arm is not out straight)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MADNAUG04_0009_1_1_GrabFaceMask_Idle": {
   "category": "Locomotion",
@@ -24429,7 +24527,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle with a leg stretch and weight shifts",
+   "desc": "P01 stands in place for 6.8 s, mostly still with arms relaxed; around 4.3-4.7 s he lifts one knee/leg (a stretch or shake-out) and around 6.0 s shifts his feet, ending back in the same stand facing the same way.",
+   "verdict": "usable",
+   "use": "Long standing idle with a leg shake-out between plays or on the sideline.",
+   "notes": "Start and end poses match and there is no drift, so it can loop; the leg lift makes it a 'variation' idle rather than a base loop.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MADNAUG04_1022_1_WR_Shuffle_Stand": {
   "category": "Locomotion",
@@ -26532,7 +26638,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing idle, nearly still",
+   "desc": "P01 stands upright in place for 5.9 s with arms hanging; only tiny weight shifts and hand movement, no step.",
+   "verdict": "usable",
+   "use": "Base standing idle for players or staff.",
+   "notes": "Loops cleanly: pose and pelvis height (flat ~1.0 m) match start to end, no drift. 'Fidget' is very subtle on the sheet.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MAD_loco_speedTrans_decel_sprint_toWalk": {
   "category": "Locomotion",
@@ -28554,7 +28668,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Big man slow run cycle drifting backward",
+   "desc": "A big man in an upright running action with arms pumping travels 1.1 m backward (opposite his facing) over 0.6 s (avg ~1.8 m/s, peak 3.2), still facing forward.",
+   "verdict": "usable",
+   "use": "Big-man slow backward retreat/drop cycle (e.g. lineman dropping or backing off) in the locomotion set; already played 75 times.",
+   "notes": "Short 0.6 s cycle; pelvis ends with a small drop (end snap) so the loop seam may hitch. The leg action looks like a forward stride while the root moves backward, so the flagged foot slide is plausible; check in the editor. Whether 'D5' means a backward direction can't be settled from the sheet.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_BIGMAN_NonBC_RUN_D5_s99": {
   "category": "Locomotion",
@@ -29284,7 +29406,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "D-lineman fast jog, low forward lean, angled slightly right",
+   "desc": "A defensive lineman runs in a deep forward lean, travelling 12.9 m in 2.4 s (avg ~5.3 m/s) on a straight line ~19 deg to the right of his starting facing; no cut or turn.",
+   "verdict": "usable",
+   "use": "D-line pursuit / rush jog at medium-fast speed; lineman locomotion cycle.",
+   "notes": "Loops well: pelvis bob is regular (~0.85-0.9 m) and start/end strides look alike, no drift beyond the steady right angle. Peak 9.7 m/s is likely a one-frame spike; the path dots are evenly spaced.",
+   "detector_wrong": [
+    "cut at 2.20 s / path turns 180 deg (the path is a straight line)",
+    "ends crouched (it is his forward running lean)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_Dline_Jog_D3": {
   "category": "Locomotion",
@@ -29496,7 +29630,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Linebacker ready stance, bouncing in place",
+   "desc": "P01 holds a linebacker's two-point ready crouch (knees bent, hands up in front) and bobs rhythmically up and down in place for 2.3 s, feet planted, facing forward.",
+   "verdict": "usable",
+   "use": "LB/DB pre-snap ready-stance idle; defender waiting for the snap.",
+   "notes": "Loops cleanly: steady pelvis bob (~0.78-0.85 m), same pose and facing at start and end, no drift.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_LB_Jog_D3_Shuffle_MLB": {
   "category": "Locomotion",
@@ -29706,7 +29848,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Linebacker shuffle to his left in a crouch",
+   "desc": "P01 stays in a linebacker's crouch facing forward and shuffles sideways to his left 3.4 m in 0.93 s (avg ~3.7 m/s), shoulders square.",
+   "verdict": "usable",
+   "use": "MLB/LB lateral shuffle to flow with a run or mirror a back (leftward).",
+   "notes": "Loops: two even pelvis bobs and matching start/end pose; facing holds square, path straight to his left.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_LB_Med_Jog_D1": {
   "category": "Locomotion",
@@ -33639,7 +33789,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Heavy man jog forward with forward lean",
+   "desc": "P01 jogs straight forward 7.8 m in 2.3 s (avg ~3.3 m/s, peak 3.7) with a strong forward lean and short heavy strides.",
+   "verdict": "usable",
+   "use": "Lineman/heavy player jog cycle (to the huddle, to the line, pursuit at low speed).",
+   "notes": "Loops cleanly: very regular pelvis bob and matching start/end stride, slight leftward drift only. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_Loco_Heavy_Jog_LeanFwd_D2": {
   "category": "Locomotion",
@@ -35987,7 +36148,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_Agile_MC_Sprint_D2']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Agile player sprint, slight drift left",
+   "desc": "P01 sprints forward 12.1 m in 1.5 s (avg ~7.9 m/s, peak 8.6), upright with good arm drive, path bending ~9 deg to his left.",
+   "verdict": "usable",
+   "use": "Skill-player (WR/DB/RB without the ball) top-speed sprint cycle.",
+   "notes": "Sheet is frame-for-frame identical to MG_NonBC_Agile_MC_Sprint_D2 (the unloaded copy); keep this loaded one and treat the other as the duplicate. Start and end strides look alike so it loops, with a small steady left drift.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Agile_MC_Sprint_D3": {
   "category": "Locomotion",
@@ -37777,7 +37946,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Big man sprint forward",
+   "desc": "A big man runs forward 12.5 m in 2.0 s (avg ~6.2 m/s, peak 7.1), upright with arms pumping, path drifting slightly to his right.",
+   "verdict": "usable",
+   "use": "Lineman top-speed run cycle (pursuit, downfield block).",
+   "notes": "Loops well: flat pelvis bob and matching start/end strides; small steady right drift. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_BigGuy_MC_Sprint_D1_s99": {
   "category": "Locomotion",
@@ -38685,7 +38865,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Bruiser sprint forward, angled slightly right",
+   "desc": "P01 runs forward 10.6 m in 1.5 s (avg ~6.9 m/s, peak 7.7), upright, travelling ~12 deg right of his starting facing.",
+   "verdict": "usable",
+   "use": "Big skill / bruiser (TE, LB, FB) run cycle at 70% speed.",
+   "notes": "Loops: even pelvis bob and matching start/end stride. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Bruiser_MC_Sprint_D2_s99": {
   "category": "Locomotion",
@@ -38974,7 +39165,18 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Bruiser full sprint angled ~30 deg right",
+   "desc": "P01 sprints 18.3 m in 1.8 s (avg ~10 m/s, peak 11.9) on a straight line about 30 deg to the right of his starting facing; no kick, just running strides.",
+   "verdict": "usable",
+   "use": "Bruiser top-speed run cycle on a right-angled path (pursuit angle).",
+   "notes": "The travel line is ~30 deg right of where the facing arrows point, and ~10 m/s is very fast for a bruiser, so the root may be outrunning the feet (sideways slide); check in the editor. Otherwise even strides, loops.",
+   "detector_wrong": [
+    "kick (left foot) at 0.50 s (it is an ordinary running stride)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Bruiser_MC_Sprint_D5": {
   "category": "Locomotion",
@@ -39663,7 +39865,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low crouched run angled ~25 deg left",
+   "desc": "P01 runs in a low, bent-over crouch (pelvis ~0.82 m) at ~6.3 m/s avg (peak 7.0), covering 7.7 m in 1.2 s on a straight line about 25 deg to the left of where he faces.",
+   "verdict": "usable",
+   "use": "Low-pad run for a lineman/LB pursuing at a forward-left angle, or a blocker releasing low.",
+   "notes": "Loops: flat pelvis, even strides, start and end pose alike. Body faces straight ahead while travel is 25 deg left, so it is an angled (slightly crabbed) run; may slide if driven straight.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Crouch_MC_Run_D3_s99": {
   "category": "Locomotion",
@@ -39776,7 +39986,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low crouched run angled ~30 deg right",
+   "desc": "P01 runs in a low crouch at ~6 m/s avg (peak 6.7), covering 7.4 m in 1.2 s on a straight line about 30 deg to the right of his facing.",
+   "verdict": "usable",
+   "use": "Low-pad run at a forward-right angle (mirror of D2): lineman/LB pursuit angle.",
+   "notes": "Loops cleanly (flat pelvis ~0.85 m, even strides). 'Ends crouched' is just the run's low posture.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Crouch_MC_Run_D5": {
   "category": "Locomotion",
@@ -40002,7 +40220,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low sprint angled ~15 deg left",
+   "desc": "P01 sprints with a forward lean (pelvis ~0.88 m), 7.4 m in 0.9 s (avg ~8.2 m/s, peak 10.5), on a line about 15 deg left of his facing.",
+   "verdict": "usable",
+   "use": "Fast low-pad sprint at a slight left angle (pursuit, kick coverage).",
+   "notes": "Loops: flat pelvis and matching start/end strides. Peak 10.5 m/s is above the average; end snap flag not visible.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Crouch_MC_Sprint_D3_s99": {
   "category": "Locomotion",
@@ -40109,7 +40335,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low sprint angled ~30 deg right",
+   "desc": "P01 sprints with a forward lean, 9.4 m in 1.0 s (avg ~9 m/s, peak 10.0), on a straight line about 30 deg right of his facing.",
+   "verdict": "usable",
+   "use": "Fast low-pad sprint at a forward-right pursuit angle.",
+   "notes": "Loops: even strides, pelvis 0.85-0.92 m, start/end alike.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Crouch_MC_Sprint_D5": {
   "category": "Locomotion",
@@ -40227,7 +40461,18 @@
    "quality: P01 bone pop",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast crouched backpedal",
+   "desc": "P01 stays bent forward facing ahead and moves straight backward 8.6 m in 1.5 s (avg ~5.6 m/s, peak 6.6), legs cycling quickly under a low, steady pelvis (~0.88 m).",
+   "verdict": "usable",
+   "use": "DB/LB fast backpedal (bail into deep zone, retreat in coverage).",
+   "notes": "Loops: very flat pelvis and matching start/end pose, slight leftward drift. 5.6 m/s is fast for a true backpedal; whether the feet keep up with the root (possible slide) can't be settled from the sheet. Bone pop not visible.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Crouch_MC_Walk_D3": {
   "category": "Locomotion",
@@ -40673,7 +40918,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "0.4 s crouched slide to his right",
+   "desc": "P01 holds a crouched stance facing forward while his root moves 1.7 m to his right (slightly forward) in 0.4 s; the legs barely step, so there is no sprint visible.",
+   "verdict": "unusable",
+   "use": "None as a sprint; at most a short lateral push-off fragment if the feet turn out to step in the editor.",
+   "notes": "Only 0.4 s long; the travel (peak 7.5 m/s sideways) is far more than the leg motion shown, so it looks like a root slide / cut fragment. Verify in the editor before discarding.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Fatigued_MC_Jog_D1": {
   "category": "Locomotion",
@@ -42544,7 +42797,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched backpedal at jog speed",
+   "desc": "P01 faces forward in a bent-over posture and backpedals straight back 1.9 m in 0.83 s (avg ~2.3 m/s, peak 3.3).",
+   "verdict": "usable",
+   "use": "DB/LB slow backpedal cycle (read-step, zone drop at low speed).",
+   "notes": "Loops: two even pelvis bobs, start and end pose match, straight path. 'Ends crouched' is the backpedal posture.",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Run_D1": {
   "category": "Locomotion",
@@ -42985,7 +43246,18 @@
   "review": [
    "near-duplicate of ['DW__NonBC_Run_sp130']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint stride cycle, straight ahead (short root travel)",
+   "desc": "One full sprint stride pair straight forward in 0.57 s; the legs and arms show a long sprinting stride but the root only moves 2.1 m.",
+   "verdict": "usable",
+   "use": "Main non-carrier run/sprint cycle (already played 4126 times) where the game drives speed.",
+   "notes": "Sheet is frame-for-frame identical to DW__NonBC_Run_sp130 (unloaded); keep this loaded one. The path dots bunch up (root speed uneven, peak 11.5 m/s vs ~3.7 avg), so root motion is unreliable; use in-place/speed-warped. Pelvis ends with a small drop (end snap) - check the loop seam.",
+   "detector_wrong": [
+    "cut to his left / path turns 180 deg at 0.33 s (straight-line stride, no cut)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Shuffle_Slow_Walk_D3_135": {
   "category": "Locomotion",
@@ -43243,7 +43515,19 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long straight top-speed sprint",
+   "desc": "P01 sprints straight ahead 31 m in 3.1 s (avg ~10 m/s, peak 10.8), upright, with regular strides from start to end; no kick and no leap.",
+   "verdict": "usable",
+   "use": "Top-speed straight sprint for any non-carrier (breakaway pursuit, deep route, kick coverage); long source for sprint loops.",
+   "notes": "Starts already at speed. Very regular pelvis bob; pick any whole stride pair to loop. Facing turns ~16 deg right over the run while the path stays straight, so check for drift at the seam.",
+   "detector_wrong": [
+    "kick (left foot) at 0.07 s (ordinary sprint stride)",
+    "leap at 1.23 s (ordinary sprint stride)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_Upright_MC_Sprint_D4": {
   "category": "Locomotion",
@@ -43747,7 +44031,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouched slow drift back and to his right",
+   "desc": "P01 stays in a bent-knee crouch facing forward and drifts 1.2 m diagonally back and to his right in 0.7 s (avg ~1.7 m/s), small steps.",
+   "verdict": "usable",
+   "use": "Slow back-right drift for a DB/WR (bail step, retreat at an angle) at 50% speed.",
+   "notes": "Loops: flat pelvis ~0.83 m, start/end pose alike. The foot slide flag is plausible (small steps for the travel) - check in the editor. The ball dot at 0.00 s is a false dot (hands at chest).",
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_WR_Jog_D4_99": {
   "category": "Locomotion",
@@ -44517,7 +44809,19 @@
    "quality: P01 bone pop",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR max-speed sprint, path angled left",
+   "desc": "P01 sprints 12.4 m in 1.2 s (avg ~10 m/s, peak 11.3) on a line ~30 deg left of where his pelvis faces, upright with full arm drive.",
+   "verdict": "usable",
+   "use": "Receiver deep route at top speed looking back for the ball (go/post).",
+   "notes": "The look-back itself (head turn) can't be seen on the sheet; the angled path versus facing suggests the upper body is turned. Loops: even strides.",
+   "detector_wrong": [
+    "arm extended at 0.83 s (normal arm swing)",
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_NonBC_WR_Run_D4_MaxSpd": {
   "category": "Locomotion",
@@ -46154,7 +46458,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sideline tightrope run, leaning left",
+   "desc": "P01 runs forward 2.2 m in 0.47 s (avg ~4.7 m/s) with his upper body leaned to his left and arms up/out for balance, the tightrope-the-sideline posture.",
+   "verdict": "usable",
+   "use": "Carrier or receiver tightroping a sideline on his left; balance run near the boundary.",
+   "notes": "Short one-stride-pair cycle; pelvis flat so it can loop, path drifts ~17 deg left. Bone pop not visible.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_TIGHTROPE_RIGHT_s40": {
   "category": "Locomotion",
@@ -46417,7 +46732,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sideline tightrope run, leaning right",
+   "desc": "P01 runs forward 1.8 m in 0.4 s (avg ~4.5 m/s) with his upper body leaned to his right and an arm out for balance.",
+   "verdict": "usable",
+   "use": "Carrier or receiver tightroping a sideline on his right (mirror of LEFT).",
+   "notes": "Short cycle; pelvis flat, path straight. End snap / bone pop flags not visible; check the loop seam.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "MG_motionshuffle_jog_D3": {
   "category": "Locomotion",
@@ -48657,7 +48983,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center inside zone mesh: back runs left, QB boots right",
+   "desc": "The back (P01) sits in a two-point stance, steps off at ~0.6 s and runs forward and to his left; the QB (P02, starting under center ahead of him) retreats, meets him at ~1.4 s, and the ball is drawn with the back afterwards while P02 carries on back and curls ~3 m to his right.",
+   "verdict": "mislabelled",
+   "use": "Under-center inside zone / boot mesh with the run to the left and the QB booting right.",
+   "notes": "Name says BootLT (and TR) but the QB ends ~3 m to his right and the back goes left: directions look mirrored. Whether it is a real handoff or a play-action fake (back clutching an empty hand) can't be settled; the ball dot sits with the back after the mesh. P02 is outside the cell window before ~1.0 s. Back holds from ~2.0 s.",
+   "detector_wrong": [
+    "backpedal P02 (he has turned and runs back facing away)",
+    "P02 turns 300 deg (a reverse pivot then a curl, not a spin)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2": {
   "category": "Locomotion",
@@ -48886,7 +49224,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center inside zone mesh: back runs left, QB retreats straight back",
+   "desc": "The back (P01) steps off from a two-point stance and runs forward-left; the QB (P02) comes back from under center, meets him at ~1.3-1.5 s, and the ball is drawn with the back afterwards while P02 keeps retreating roughly straight back and settles in a crouch.",
+   "verdict": "mislabelled",
+   "use": "Under-center inside zone to the left with the QB carrying out a straight drop.",
+   "notes": "No real boot: the QB ends almost straight behind his start, and the back runs left despite 'TR'. Handoff vs play-action fake can't be settled. Usable window ~0-2.0 s.",
+   "detector_wrong": [
+    "contested catch (it is a handoff mesh)",
+    "P02 role defender (he is the QB)",
+    "backpedal P02 (he has turned and runs back)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v3": {
   "category": "Locomotion",
@@ -49109,7 +49460,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center inside zone mesh: back runs right, QB boots left",
+   "desc": "The back (P01) jab-steps at ~0.6 s then runs forward and slightly to his right; the QB (P02) retreats from under center, meets him at ~1.6-1.7 s, then bends hard to his left (~4 m) on the bootleg while the ball is drawn with the back.",
+   "verdict": "usable",
+   "use": "Under-center inside zone right with a QB boot left (play-action boot or handoff with boot carry-out).",
+   "notes": "Directions match the name (TR back, BootLT QB). Handoff vs fake can't be settled from the sheet. P02 is outside the cell window before ~1.2 s; back holds from ~2.2 s.",
+   "detector_wrong": [
+    "contested catch (it is a handoff mesh)",
+    "P02 role defender (he is the QB)",
+    "backpedal P02 (he runs back facing away after the pivot)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1": {
   "category": "Locomotion",
@@ -49319,7 +49683,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center inside zone mesh: back runs right, QB drifts left",
+   "desc": "The back (P01) steps off at ~0.5 s and runs forward-right; the QB (P02) comes back from under center, meets him at ~1.4 s, and the ball is drawn with the back while P02 keeps retreating and drifts ~1 m to his left.",
+   "verdict": "mislabelled",
+   "use": "Under-center inside zone to the right with a QB carry-out to the left.",
+   "notes": "Name says TL / BootRT but the back runs right and the QB ends to his left: mirrored. Handoff vs fake can't be settled. Back holds from ~1.9 s.",
+   "detector_wrong": [
+    "backpedal P02 (he has turned and runs back)",
+    "P02 turns 250 deg (pivot and curl, not a spin)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2": {
   "category": "Locomotion",
@@ -49569,7 +49945,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center inside zone mesh: back runs right, QB boots left",
+   "desc": "The back (P01) steps off and runs forward-right; the QB (P02) retreats from under center, meets him at ~1.4-1.5 s, then bends sharply to his left (~3.5 m) on the boot while the ball is drawn with the back.",
+   "verdict": "mislabelled",
+   "use": "Under-center inside zone right with a QB boot left (same layout as RH2or4 ... v3).",
+   "notes": "Name says TL / BootRT but the sheet shows the back going right and the QB booting left: mirrored. Handoff vs fake can't be settled. Back holds from ~2.1 s.",
+   "detector_wrong": [
+    "juke P02 at 1.50 s (it is the QB turning away after the mesh)",
+    "P02 ball secured at 2.07 s (P02 is not carrying the ball on the sheet)",
+    "P02 role receiver (he is the QB)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v3": {
   "category": "Locomotion",
@@ -55054,7 +55443,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint slows into a side-on jog",
+   "desc": "P01 sprints forward (~8.5 m/s at the start) on a line ~20 deg to his left, then between ~0.5 and 0.9 s drops his hips and turns his body ~75 deg to the right while still travelling the same way, finishing in a side-on jog with the path hooking right at the very end.",
+   "verdict": "usable",
+   "use": "Transition from a sprint into a sideways (crossover) jog: a defender or receiver throttling down and turning to face the play.",
+   "notes": "Transition, not a loop. Covers 9.2 m in 1.6 s. Pelvis drops from ~1.0 to ~0.88 m as he slows.",
+   "detector_wrong": [
+    "ends crouched (lower side-jog posture, not a crouch)"
+   ],
+   "batch": "medium_Locomotion_001"
+  }
  },
  "Step_Loco_Fwd_to_Back_180_H2H_v1": {
   "category": "Locomotion",
@@ -58327,7 +58727,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint with a slight swivel back to straight ahead",
+   "desc": "P01 sprints 15.4 m in 2.0 s (avg ~7.8 m/s, peak 8.6) on a near-straight line ~9 deg to his left; his facing eases ~10 deg to line up with the path early on, then he just sprints.",
+   "verdict": "usable",
+   "use": "Sprint where the runner squares his hips back to the run line (finishing an angled release into a straight sprint).",
+   "notes": "The swivel is small (~10 deg) and hard to see; most of the clip is a plain straight sprint, so 0.5 s onward loops as a sprint. Bone pop not visible.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_002"
+  }
  },
  "Step_Loco_Swivel_D2_to_Side_Jog_v1": {
   "category": "Locomotion",
@@ -58547,7 +58958,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint with a slight swivel of the hips to the right",
+   "desc": "P01 sprints 4.6 m in 0.7 s (avg ~6.6 m/s, peak 8.6) on a line ~9 deg left; over the last ~0.2 s his facing turns ~14 deg to the right while he keeps running the same line.",
+   "verdict": "usable",
+   "use": "Start of a hip swivel during a sprint (e.g. receiver or defender opening his hips to the right).",
+   "notes": "Only ~14 deg of swivel by the end, so it does not reach a side-on position on the sheet; treat as a short transition clip, not a loop.",
+   "batch": "medium_Locomotion_002"
+  }
  },
  "Step_Loco_Swivel_Fwd_to_Back_Sprint_v1": {
   "category": "Locomotion",
@@ -58868,7 +59287,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint, hips swivel ~20 deg right then hold",
+   "desc": "P01 sprints 11.7 m in 1.5 s (avg ~7.8 m/s, peak 9.2); in the first ~0.3 s his facing turns ~20-25 deg to the right and he keeps that angle while the path bends only ~6 deg right.",
+   "verdict": "usable",
+   "use": "Sprint where the runner opens his hips to the right of his run line (pursuit angle, receiver stemming).",
+   "notes": "After ~0.4 s it is a steady angled sprint and loops (even strides, flat pelvis).",
+   "batch": "medium_Locomotion_002"
+  }
  },
  "Step_Loco_Swivel_Fwd_to_Side_Jog_v1": {
   "category": "Locomotion",
@@ -59082,7 +59509,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Short sprint with hips swiveling ~25 deg right",
+   "desc": "P01 sprints 3.5 m in 0.57 s (avg ~6.1 m/s, peak 8.6); from ~0.2 s his facing turns ~25 deg right while the path goes only slightly right.",
+   "verdict": "usable",
+   "use": "Brief hip swivel to the right during a sprint (transition).",
+   "notes": "Swivel reaches ~25 deg, about the same as Fwd_to_D2, not a side-on position, so 'Side' overstates it on the sheet. Short transition, not a loop.",
+   "batch": "medium_Locomotion_002"
+  }
  },
  "Step_Loco_Swivel_Side_to_135_Jog_v1": {
   "category": "Locomotion",
@@ -59773,7 +60208,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sprint, hips swivel from turned-right back onto the run line",
+   "desc": "P01 starts sprinting with his facing ~20 deg right of his path, swivels left to line up with the path by ~0.4 s, then sprints straight on a line ~23 deg left of his start facing (13.4 m in 1.7 s, avg ~7.9 m/s).",
+   "verdict": "usable",
+   "use": "Runner squaring back up from an opened-hip sprint (mirror of Fwd_to_D2).",
+   "notes": "Swivel ~20-25 deg, not from a full side-on position. From ~0.5 s it is a straight sprint and loops. Bone pop not visible.",
+   "detector_wrong": [
+    "bone pop (not visible on the sheet)"
+   ],
+   "batch": "medium_Locomotion_002"
+  }
  },
  "Step_Loco_Swivel_Side_to_Side_180_Jog_v1": {
   "category": "Locomotion",

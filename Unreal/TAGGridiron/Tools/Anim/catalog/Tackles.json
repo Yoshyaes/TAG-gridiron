@@ -24214,7 +24214,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Two tacklers hit the carrier at once, all three go down",
+   "desc": "P02 and P03 converge on the carrier (P01, ball) from in front at ~0.1 s; all three go down in a pile by ~0.9 s. The tacklers roll off and are up by ~2.4 s and walk away; P01 lies on the ground (side/back, sheet can't settle which), sits up slowly and is standing at ~4.3 s.",
+   "verdict": "usable",
+   "use": "Gang tackle of a ball carrier met by two defenders at the same time; carrier ends lying then slow get-up.",
+   "notes": "The ball is drawn on P03 at chest from 2.3 s while he is walking away and also near P01; most likely a false read, but the sheet can't fully rule out P03 coming out with the ball. 'Beats man' on P02 at 0.9 s is him rolling over the pile.",
+   "detector_wrong": [
+    "beats_man (P02 rolls over the carrier in the pile)",
+    "secures_ball on P03 (likely false read; P01 keeps the ball)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "GangTackle_Concurrent_D1_and_D3_v1": {
   "category": "Tackles",
@@ -24652,7 +24664,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Front tackle with a second man arriving, carrier lies a long time",
+   "desc": "P02 meets the carrier (P01, ball) head on at ~0.2 s and takes him down by ~0.8 s, falling with him; P03 arrives from the side, brushes the pile and stays on his feet. P02 is up at ~2.2 s and walks off; P01 lies flat until ~3.8 s and is standing at ~5 s.",
+   "verdict": "usable",
+   "use": "Front tackle with a trailing assist man who stays up; carrier down then slow get-up.",
+   "notes": "Only one man (P02) actually brings P01 down; P03 is a late arriver who never goes down. 'Cut' on P02 at 0.3 s is the contact twist. Ball drawn on P02 from 2.6 s is likely a false read (P01 has it on the ground). Carrier's landing side (back/side) can't be settled from the sheet.",
+   "detector_wrong": [
+    "cut (P02 is twisting into the tackle)",
+    "beats_man (P02/P03 are rolling off / running past after the tackle)",
+    "secures_ball on P02 (likely false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "GangTackle_Concurrent_D1_and_D7_v1": {
   "category": "Tackles",
@@ -25049,7 +25074,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low front tackle, second man pulls up",
+   "desc": "P02 hits the carrier (P01, ball) low from in front at ~0.2 s and both go down by ~1 s; P03 closes in from the other side but pulls up and jogs past without touching the pile. P02 is up at ~2.3 s; P01 lies there, crawls round and gets up at ~6.2 s.",
+   "verdict": "usable",
+   "use": "Solo front tackle with a pursuer arriving late; long carrier lie and get-up.",
+   "notes": "Despite 'gang tackle' only P02 makes the tackle. Ball drawn on P02 at chest from ~3.9 s while P01 still shows a ball on the ground; likely a false read.",
+   "detector_wrong": [
+    "secures_ball on P02 (likely false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "GangTackle_Concurrent_D1_and_D8_v1": {
   "category": "Tackles",
@@ -26484,7 +26520,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Two tacklers from both sides pile the carrier",
+   "desc": "P02 from the carrier's left and P03 from his right hit P01 (ball) together at ~0.1-0.4 s; all three go down in a heap by ~1.1 s. P02 is up at ~2 s and walks away, P03 at ~3.5 s, P01 last at ~5.2 s.",
+   "verdict": "usable",
+   "use": "Gang tackle from two sides at once; everyone down, carrier slowest up.",
+   "notes": "P01's 'juke' at 0.37 s is him being twisted by the two hits. Ball drawn on P02 at 2.8-3.5 s while he walks away is likely a false read.",
+   "detector_wrong": [
+    "juke (P01 is twisted by the two hits)",
+    "beats_man (tacklers getting up off the pile)",
+    "secures_ball on P02 (likely false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "GangTackle_Concurrent_D2_and_D8_v1": {
   "category": "Tackles",
@@ -26928,7 +26977,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Two tacklers wrap the carrier together, pile-up",
+   "desc": "P03 from the front-left and P02 from the right hit the carrier (P01, ball) at ~0.1-0.3 s; all three go down in a pile at ~0.9-1.6 s. The tacklers are up by ~3.3 s; P01 lies on his side/back holding the ball and is up at ~5.1 s, still holding it.",
+   "verdict": "usable",
+   "use": "Gang tackle by two converging defenders; carrier keeps the ball and gets up slowly.",
+   "notes": "'Beats man' tags at 1.3-1.5 s are the tacklers rolling over in the pile.",
+   "detector_wrong": [
+    "beats_man (P02/P03 roll over the pile, nobody is beaten)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "GangTackle_Concurrent_D3_and_D7_v1": {
   "category": "Tackles",
@@ -35074,7 +35134,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier held up, second tackler drives him down, long lie",
+   "desc": "P03 is already wrapped on the carrier (P02, ball) at the start; P01 runs in at ~0.5 s and drives him over, P01 and P02 going down together at ~0.9 s and P03 falling off at ~1.7 s. P03 is up at ~3.9 s; P01 and P02 lie flat until ~6.5 s and are up at ~6.9-7.2 s, P02 still holding the ball.",
+   "verdict": "usable",
+   "use": "Gang tackle where a held-up carrier is finished off by a second man; long pile lie before get-up.",
+   "notes": "The detector calls P03 the tackler (first contact) and P01 the assist; the pack's naming (P01 = tackler who adds the decisive hit) fits what's on screen as well, so not a real swap. Carrier's landing side can't be settled; 'HeadLeft' likely refers to where his head ends.",
+   "detector_wrong": [
+    "secures_ball on P01 (ball is on P02 lying beneath him)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D1_add_D4_HeadLeft_v02": {
   "category": "Tackles",
@@ -38474,7 +38545,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier wrestled down by two men, flat on the ground",
+   "desc": "P03 has hold of the carrier (P02, ball) at the start and P01 joins from the side at ~0.6 s; the three wrestle and P02 is pulled flat to the ground at ~2 s with P01 going down on him at ~2.4 s. P03 stays on his feet (crouches), P01 is up at ~3.9 s; P02 lies flat until ~5 s and is standing at ~5.9 s.",
+   "verdict": "usable",
+   "use": "Slow wrestle-down gang tackle of a carrier who keeps his legs churning; carrier ends flat then gets up.",
+   "notes": "'Juke' on P02 at 0.63 s is him twisting inside the wrap. Ball drawn on P03 at 3.6-4.1 s; probably a false read, but could be a strip attempt - the sheet can't settle it. 'Beats man' on P01 at 4.63 s is him walking off.",
+   "detector_wrong": [
+    "juke (P02 twists in the wrap)",
+    "beats_man (P01 walking away after the tackle)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D2_Add_D5_v1": {
   "category": "Tackles",
@@ -38923,7 +39006,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Second man finishes a held-up carrier, carrier data stops early",
+   "desc": "P03 holds the carrier (P02, ball) from the start and P01 piles in at ~0.6 s; P02 is driven to his hands and knees at ~1 s while P03 falls face down and P01 drops briefly. P01 is up at ~2.3 s, P03 lies until ~4.9 s; P02 stays on all fours and his motion ends early.",
+   "verdict": "usable",
+   "use": "Gang tackle putting the carrier on all fours (forward fall) - first ~1.7 s only for the carrier.",
+   "notes": "P02's track stops at ~1.7 s (pelvis curve ends, drawn faded from 2.3 s), so the carrier's usable window is 0-~1.7 s. Ball drawn on P03 at 1.47 s while lying is a false read.",
+   "detector_wrong": [
+    "beats_man (P02/P01 are twisting in the pile)",
+    "secures_ball on P03 (false read, he is lying down)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D2_Add_D6_v1": {
   "category": "Tackles",
@@ -40189,7 +40284,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier sheds first tackler, second man drags him down",
+   "desc": "P03 is on the carrier (P02, ball) at the start but slides off and falls at ~1.8 s; P02 spins away from him and P01 catches him from the side, both going down at ~2.2 s with P02 face down. P03 is up at ~3 s, P02 bounces up at ~4 s and moves off with the ball, P01 lies until ~5 s and gets up at ~5.5 s.",
+   "verdict": "usable",
+   "use": "Broken first tackle (shed) followed by a second-man tackle; carrier goes down forward and pops up quickly.",
+   "notes": "Detector calls P03 the tackler, but P03 is shed; P01 (named tackler) makes the tackle. Ball drawn on P01 while lying at 2.4-4.7 s is a false read; P02 leaves view with it.",
+   "detector_wrong": [
+    "role P03=tackler (P03 is shed; P01 makes the tackle)",
+    "secures_ball on P01 (false read while lying)",
+    "juke (P02 is spinning out of P03's grasp then falling)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D2_add_D8_v1": {
   "category": "Tackles",
@@ -41484,7 +41592,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Held-up carrier knocked onto his back by an added hit",
+   "desc": "P03 is wrapped on the carrier (P02, ball) at the start; P01 runs in and hits the pile at ~0.4 s, then peels off and stays on his feet. P02 goes down on his back at ~0.8 s with P03 landing on him at ~1 s; both lie there to the end (3.1 s).",
+   "verdict": "usable",
+   "use": "Gang tackle that puts the carrier on his back; capture ends with both still down (blend to a lie/get-up).",
+   "notes": "Clip ends with carrier and P03 lying, no get-up. 'Beats man' on P01 is him peeling off after the hit.",
+   "detector_wrong": [
+    "beats_man (P01 peels off after adding the hit)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D3_Add_D1_v2": {
   "category": "Tackles",
@@ -42278,7 +42397,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Second man joins a held-up carrier, three-man pile",
+   "desc": "P03 holds the carrier (P02, ball) at the start and P01 joins from behind at ~0.9 s; all three go down in a heap at ~1.4-2.1 s. P03 rolls off and is up at ~5.7 s, P01 at ~6 s; P02 lies under P01, sits up and is standing with the ball at ~6.8 s.",
+   "verdict": "usable",
+   "use": "Gang tackle of a carrier held up then piled on; long pile, carrier last up.",
+   "notes": "'Juke' on P02 at 0.93 s is him twisting in the wrap. Ball drawn on P01 at 2.8-3.3 s while he lies on the carrier is a false read.",
+   "detector_wrong": [
+    "juke (P02 twists in the wrap)",
+    "secures_ball on P01 (false read on the pile)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D3_Add_D5_v1": {
   "category": "Tackles",
@@ -43101,7 +43232,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Held-up carrier spun down, adding tackler thrown off",
+   "desc": "P03 holds the carrier (P02, ball) from the start; P01 joins at ~0.7 s and the pile spins round. P02 and P03 go down together at ~1.8-1.9 s while P01 is flung off and lands on his own at ~2.1 s. P02 and P03 get up together at ~3.6-4.2 s; P01 lies until ~4.5 s and is up at ~5.3 s.",
+   "verdict": "usable",
+   "use": "Gang tackle where the pile spins and one tackler is thrown clear; carrier down on his side and up fairly quickly.",
+   "notes": "P02 and P03 leave the panels after ~3.9 s. 'Beats man' on P01 at 1.47 s is him being spun round the pile.",
+   "detector_wrong": [
+    "beats_man (P01 is spun off the pile, not beating anyone)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D3_Add_D6_v1": {
   "category": "Tackles",
@@ -43560,7 +43702,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Second tackler adds on, all three go down together",
+   "desc": "P02 has hold of the carrier (P03, ball) from in front at the start and P01 adds from the side at ~0.6 s; all three go down together at ~1.2-1.5 s and lie in a heap. Everyone gets up together at ~4.6-4.9 s, P03 still holding the ball.",
+   "verdict": "usable",
+   "use": "Gang tackle with three men down together; matching get-ups for all.",
+   "notes": "'Juke' on P03 at 0.83 s is him twisting in the wrap; 'beats man' at 3.7 s is the pile untangling. Ball drawn on P02 at 1.57 s is a false read.",
+   "detector_wrong": [
+    "juke (P03 twists in the wrap)",
+    "beats_man (pile untangling)",
+    "secures_ball on P02 (false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Gang_Tackle_D3_Add_D7_v1": {
   "category": "Tackles",
@@ -50985,7 +51140,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hit-stick blow-up, tackler runs on past",
+   "desc": "P02 hits the carrier (P01, ball) high from in front at ~0.1 s; P01 is spun round and dumped flat on the ground by ~0.4-0.8 s and slides, while P02 stays on his feet and runs on past. P01 lies until ~2.4 s, gets to his knees and is standing at ~4.1 s.",
+   "verdict": "usable",
+   "use": "Hit-stick big hit where the tackler stays up and over-runs the play; carrier laid out.",
+   "notes": "'Cut' on P01 at 0.2 s is the spin from the hit; 'beats man' on P02 is him running past after the hit. Carrier's landing side (back vs side) can't be settled from the sheet.",
+   "detector_wrong": [
+    "cut (P01 is spun by the hit)",
+    "beats_man (P02 runs past after the hit)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Hitstick_Tackle_OverPursue_D1_v2": {
   "category": "Tackles",
@@ -52504,7 +52671,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hit-stick knock-down, tackler stays up over him",
+   "desc": "P01 meets the carrier (P02, ball) at ~0.1 s and knocks him straight down; P02 lands sitting/on his back by ~0.6 s while P01 pops upright and stays standing over him. P02 rolls to his knees and is up at ~3.6 s; both end standing face to face.",
+   "verdict": "usable",
+   "use": "Hit-stick knock-down where the tackler stays on his feet; carrier ends sitting/on his back then gets up.",
+   "notes": "Auto title 'cut to his right' is wrong - this is a tackle; the detector failed to give roles (both 'player'). P01's 'leap' at 0.43 s is him rising out of the hit.",
+   "detector_wrong": [
+    "auto title 'Cut to his right' (it is a hit-stick tackle)",
+    "roles both 'player' (P01 tackles, P02 carries)",
+    "cut (P02 is knocked down)",
+    "lateral (P02 is knocked down)",
+    "leap (P01 rises after the hit)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Hitstick_Tackle_UnderPursue_D1_v2": {
   "category": "Tackles",
@@ -65863,7 +66045,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blindside sack, QB driven face down",
+   "desc": "P01 runs in from behind the QB (P02, ball, looking downfield) and hits him at ~0.3 s; both go down by ~0.75 s with P02 driven face down. P01 gets up to his knees and stands over him; P02 is pushing up on all fours when the capture ends at 3 s.",
+   "verdict": "usable",
+   "use": "Blindside sack from behind; QB ends on his front/all fours.",
+   "notes": "P01's motion ends at ~2.4 s (drawn faded after), so the tackler window is 0-~2.4 s; P02 has an end snap. The ball shows near the ground at 1.0 s and 2.3 s - possibly a loose-ball moment, but the sheet can't settle it (probably just the dot on a man lying down). 'Juke' on P02 at 0.47 s is the hit twisting him.",
+   "detector_wrong": [
+    "juke (P02 is twisted by the hit)",
+    "beats_man (P01 lands past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "MADNMAR05_0558_2_Big_Hit_sack_QB_set_n_def_hits_from_D3": {
   "category": "Tackles",
@@ -71924,7 +72118,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher beats the blocker and sacks the QB",
+   "desc": "P02 (rusher) is engaged with the blocker P03 at the start, slips past him and hits the QB (P01, ball) at ~0.8 s; P01 goes down at ~1.1 s and P02 lands on him, with P03 falling onto the pile at ~2.3 s. P03 is up at ~4.8 s, P01 at ~5.4 s, P02 at ~6.7 s.",
+   "verdict": "usable",
+   "use": "Sack where the pass rusher sheds a reach block; QB goes down, blocker ends on the ground too.",
+   "notes": "P03 is the beaten pass blocker, not a tackling assist. 'Beats man' tags at 1.4-1.7 s are the pile shifting. QB lands on his side/back (sheet can't settle which).",
+   "detector_wrong": [
+    "role P03=assist (P03 is the beaten pass blocker)",
+    "beats_man (pile shifting after the sack)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "PassBlock_Reach_Sack_from_90_D5_v2": {
   "category": "Tackles",
@@ -77345,7 +77551,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher drags blocker into the QB, all three down",
+   "desc": "P03 (rusher) is tangled with the blocker P01 at the start, drives through him and lunges into the QB (P02, ball) at ~1.1-1.4 s; all three go down, P03 on top of the QB and P01 falling off to the side. They lie until ~4-5 s and all get up at ~4.7-5.2 s.",
+   "verdict": "usable",
+   "use": "Sack through a reach block where the blocker is dragged down too; QB goes down.",
+   "notes": "The detector names P01 the tackler; on screen P03 makes the sack and P01 is the beaten blocker (the pack's naming P03=tackler is right). Ball drawn on P03 at 4.4-4.7 s is a false read.",
+   "detector_wrong": [
+    "role P01=tackler (P01 is the blocker; P03 sacks)",
+    "secures_ball on P03 (false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "PassBlock_Reach_Sack_from_HeadsUp_D6_v2": {
   "category": "Tackles",
@@ -84227,7 +84445,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Defender sheds a reach block and drags the runner down",
+   "desc": "P02 (defender) is engaged with the blocker P03 at the start, falls off the block and grabs the carrier (P01, ball) at ~0.8 s; P01 goes down at ~1.1 s with P03 falling onto the pile at ~1.4 s. P02 and P03 are up at ~3.4 s; P01 lies until ~5 s, gets up and hands the ball to P03.",
+   "verdict": "usable",
+   "use": "Run-block tackle where the defender comes off the block to make the stop; usable window 0-~5 s.",
+   "notes": "P01's pelvis spikes to ~1.25 m at ~5.3-5.7 s (the 'leap'), which looks like a pop or a jump after getting up; cut the clip before ~5.2 s. The 'stiff arm' at 5.33 s is him handing the ball to P03. P03 is the run blocker, not a tackling assist.",
+   "detector_wrong": [
+    "stiff_arm (P01 hands the ball over after the play)",
+    "leap (pelvis spike after the get-up)",
+    "juke (P01 is going down)",
+    "beats_man (pile tangling)",
+    "role P03=assist (P03 is the blocker)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_90_v3": {
   "category": "Tackles",
@@ -88395,7 +88628,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blocked defender dives and trips the runner",
+   "desc": "P03 is engaged with P02 at the start as the carrier (P01, ball) runs past; P03 dives off the block at ~1.4-1.6 s and trips P01, who stumbles down at ~1.8 s and pops back up at ~3.1 s and walks on with the ball. P03 lies on the ground until ~5 s; P02 stays up and moves off.",
+   "verdict": "roles-swapped",
+   "use": "Diving arm/ankle tackle from a defender who is being blocked; carrier tripped and back up fast.",
+   "notes": "The dive is by P03; P02 (named tackler) is the blocker who never touches the carrier, so the tackler/assist naming of P02/P03 is the wrong way round. Ball drawn on P03 at 2.1-2.6 s while lying is a false read. Roles-swapped here means the tackler/blocker naming of P02 and P03 (P01 the carrier is right): P03 is the tackler, P02 the blocker.",
+   "detector_wrong": [
+    "role P02=tackler (P02 is the blocker; P03 dives and trips the carrier)",
+    "secures_ball on P03 (false read)",
+    "cut (P01 is swerving round the block)",
+    "juke (P01 is being tripped)",
+    "beats_man (P02 moving away from the play)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_v4": {
   "category": "Tackles",
@@ -88790,7 +89038,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Blocked defender grabs the runner and takes him down",
+   "desc": "P03 is engaged with P02 at the start; the carrier (P01, ball) runs into them and P03 comes off the block, wraps him and both go down at ~1.6-1.8 s. P02 stays on his feet and steps away; P01 and P03 lie until ~4.3 s and get up together at ~4.5-4.6 s, P01 keeping the ball.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle where the defender sheds the blocker and wraps the runner; both down then up.",
+   "notes": "P02 (named tackler) behaves as the blocker and never goes down; P03 makes the tackle. 'Beats man' tags at 1.43/1.77 s are the pile tangling. Roles-swapped here means the tackler/blocker naming of P02 and P03 (P01 the carrier is right): P03 is the tackler, P02 the blocker.",
+   "detector_wrong": [
+    "role P02=tackler (P02 is the blocker; P03 makes the tackle)",
+    "beats_man (pile tangling)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_v5": {
   "category": "Tackles",
@@ -93230,7 +93490,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Runner into a block pile, dragged down forward",
+   "desc": "P02 and P03 are engaged at the start; the carrier (P01, ball) runs into them at ~1 s and P03 wraps him, all going down in a heap at ~1.5-2.1 s with P01 face down / on all fours. P02 is up at ~5.7 s, P03 at ~6.8 s; P01 is still on the ground on all fours when his motion ends.",
+   "verdict": "usable",
+   "use": "Run-block pile tackle with the runner going down forward; usable to ~5.5 s for the carrier.",
+   "notes": "P01's motion ends at ~5.5 s (drawn faded after), so the carrier window is 0-~5.5 s. 'Juke' on P01 at 1.03 s is him being twisted into the pile.",
+   "detector_wrong": [
+    "juke (P01 is twisted into the pile)",
+    "beats_man (P02 rolls over the pile)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v10": {
   "category": "Tackles",
@@ -94071,7 +94343,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Runner piled into a block, two men stop early",
+   "desc": "P02 and P03 are engaged at the start; the carrier (P01, ball) runs into them and is wrapped by P03, all three going down at ~1.5-2.1 s with P01 forward on all fours. P01 and P03's motion ends at ~3.5-4 s while still down; P02 lies beside them and gets up at ~6.3 s.",
+   "verdict": "usable",
+   "use": "Run-block pile tackle, carrier forward; only the first ~3.5 s are usable for P01/P03.",
+   "notes": "P01 and P03 stop at ~3.5-4 s (drawn faded after). From ~4 s a stray P02 piece is drawn floating ~1.3 m up beside his body - possibly a bone pop or detached part; check in engine before using P02 past ~4 s.",
+   "detector_wrong": [
+    "beats_man (pile tangling)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v3": {
   "category": "Tackles",
@@ -95668,7 +95951,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Two men take the runner down out of a block",
+   "desc": "P01 and P03 are engaged at the start; the carrier (P02, ball) runs in at ~0.2 s and P03 wraps him with P01 diving in from behind, all three down at ~1.7-2 s. P03 is up at ~5.1 s, P01 at ~5.5 s; P02 lies on the ground until ~6.5 s and is up with the ball at ~7.4 s.",
+   "verdict": "usable",
+   "use": "Two-man run-block tackle; carrier lies long then gets up.",
+   "notes": "Who is the blocker here is unclear; both P01 and P03 end up on the carrier. Ball drawn on P03 at 2.47 s is a false read. 'Beats man' on P02 at 0.23 s is him running into the block.",
+   "detector_wrong": [
+    "beats_man (P02 runs into the pile)",
+    "secures_ball on P03 (false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v7": {
   "category": "Tackles",
@@ -96116,7 +96411,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Defender off the block wraps runner, runner ends on his side",
+   "desc": "P02 and P03 are engaged at the start; the carrier (P01, ball) runs up and P03 comes off the block and wraps him, both going down at ~1.2-1.5 s. P02 falls over the pile at ~1.9 s, pops up at ~2.8 s and walks off; P03 is up at ~4.7 s and P01 ends lying on his side holding the ball.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle, runner ends on his side (no get-up).",
+   "notes": "P02 (named tackler) acts as the blocker; P03 makes the tackle. Ball drawn on P03 at 2.13 s is a false read. 'Juke' at 0.8 s is P01 being turned in the wrap. Roles-swapped here means the tackler/blocker naming of P02 and P03 (P01 the carrier is right): P03 is the tackler, P02 the blocker.",
+   "detector_wrong": [
+    "role P02=tackler (P02 is the blocker; P03 tackles)",
+    "juke (P01 is turned in the wrap)",
+    "beats_man (pile tangling)",
+    "secures_ball on P03 (false read)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v8": {
   "category": "Tackles",
@@ -98808,7 +99117,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Standing QB wrapped and taken onto his back",
+   "desc": "P01 wraps the standing QB (P02, ball) at the start and drives him over; P02 goes down on his back at ~0.5 s with his legs in the air, while P01 lands beside him and ends on all fours. Both are still down when the clip ends at 2.3 s.",
+   "verdict": "usable",
+   "use": "Sack of a QB standing in the pocket that puts him on his back.",
+   "notes": "Short clip, no get-ups. 'Beats man' on P01 is him rolling past after the takedown.",
+   "detector_wrong": [
+    "beats_man (P01 rolls past after the takedown)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Stand_D7_v4": {
   "category": "Tackles",
@@ -99093,7 +99413,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB driven straight back onto his back",
+   "desc": "P01 hits the standing QB (P02, ball) from in front at the start and drives him straight backwards; P02 lands flat on his back at ~0.5 s, P01 lands on him, then rolls off to his knees. P02 is still on his back when the clip ends; P01's motion ends at ~2 s.",
+   "verdict": "usable",
+   "use": "Sack that drives the QB onto his back.",
+   "notes": "P01 is drawn faded after ~2 s (motion ends). 'Beats man' on P01 at 1.2 s is him rolling off.",
+   "detector_wrong": [
+    "beats_man (P01 rolls off the QB)",
+    "lateral (P02 is driven back)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Stand_D8_v2": {
   "category": "Tackles",
@@ -99360,7 +99692,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB taken down onto his back, tackler to his knees",
+   "desc": "P01 hits the standing QB (P02, ball) at the start and takes him down; P02 lands on his back at ~0.6 s and P01 lands across him, then pushes up to his knees. Both are still down when the clip ends at 2.2 s.",
+   "verdict": "usable",
+   "use": "Sack that puts the QB on his back.",
+   "notes": "Very similar to Sack_Stand_D7_v4 but from a different angle; not a duplicate.",
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D1_Breaks_Tackle_v1": {
   "category": "Tackles",
@@ -99642,7 +99982,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB shrugs off a sack attempt and stays up",
+   "desc": "P02 runs in and hits the QB (P01) at ~0.2 s, but slides down his body and falls off at ~0.7 s; P01 stays on his feet, brings the ball back up to his chest at ~1.2 s and keeps it. P02 lies on the ground, then gets up at ~3.1 s.",
+   "verdict": "usable",
+   "use": "Broken sack: the QB breaks the tackle and keeps the ball (pass rusher whiffs/falls off).",
+   "notes": "P01's motion ends at ~2.5 s (drawn faded after). Not a catch - the auto 'contested catch' reading is wrong.",
+   "detector_wrong": [
+    "auto title 'Contested catch' (QB breaks a sack attempt)",
+    "roles receiver/defender (QB and pass rusher)",
+    "beats_man (P02 slides off the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D1_KeepsBall_v1": {
   "category": "Tackles",
@@ -100534,7 +100887,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher falls off the QB, QB stays up",
+   "desc": "P02 hits the QB (P01) high at ~0.2 s, slides off him and falls face down at ~0.7 s; P01 stays upright and has the ball at his chest from ~0.9 s. P02 is still on his front when the clip ends at 2.1 s.",
+   "verdict": "usable",
+   "use": "Broken sack: the QB breaks the tackle and keeps the ball; rusher ends face down.",
+   "notes": "Not a catch - the auto 'contested catch' reading is wrong. Short clip.",
+   "detector_wrong": [
+    "auto title 'Contested catch' (QB breaks a sack attempt)",
+    "roles receiver/defender (QB and pass rusher)",
+    "beats_man (P02 slides off the QB)",
+    "stumble (P02 is falling off the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D2_KeepsBall_v1": {
   "category": "Tackles",
@@ -101410,7 +101777,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher hits QB from the side and falls off, QB stays up",
+   "desc": "P02 runs in from the QB's side and hits him (P01) at ~0.1-0.4 s, then slides off and goes down at ~0.8 s, ending on his knees. P01 stays on his feet and has the ball at his chest from ~1 s.",
+   "verdict": "usable",
+   "use": "Broken sack: the QB breaks the tackle and keeps the ball; rusher ends on his knees.",
+   "notes": "Not a catch - the auto 'contested catch' reading is wrong.",
+   "detector_wrong": [
+    "auto title 'Contested catch' (QB breaks a sack attempt)",
+    "roles receiver/defender (QB and pass rusher)",
+    "beats_man (P02 slides off the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D3_KeepsBall_v1": {
   "category": "Tackles",
@@ -101713,7 +102093,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB sacked face down, keeps the ball",
+   "desc": "P02 runs in and hits the QB (P01) high at ~0.2 s; P01 is driven forward and lands face down at ~0.7 s holding the ball, P02 stumbling down over him. P02 is up at ~2 s; P01 pushes up to his knees with the ball by the end (3 s).",
+   "verdict": "usable",
+   "use": "Sack / strip attempt where the QB goes down on his front and keeps the ball.",
+   "notes": "P01 named carrier is the QB (detector calls him a receiver).",
+   "detector_wrong": [
+    "role P01=receiver (he is the QB being sacked)",
+    "beats_man (P02 falls over the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D3_LosesBall_v1": {
   "category": "Tackles",
@@ -101986,7 +102378,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Strip sack, QB and rusher both go down",
+   "desc": "P02 hits the QB (P01) at ~0.2 s and both go down at ~0.7-0.8 s, P01 forward onto his front with P02 across him; the ball shows loose between them at ~1.6-1.8 s. Both lie there until ~3.5 s and push up to their knees by the end (4.1 s).",
+   "verdict": "usable",
+   "use": "Strip sack: QB loses the ball as he is taken down (fumble).",
+   "notes": "The ball is drawn only at 1.6-1.8 s between the two men, which fits it coming loose; the sheet can't show where it goes after. Auto title 'jog' and roles 'player' are wrong.",
+   "detector_wrong": [
+    "auto title 'jog to his left' (it is a strip sack)",
+    "roles both 'player' (P01 QB, P02 stripper)",
+    "secures_ball on P02 (ball is loose between them)",
+    "beats_man (P02 lands past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D4_Breaks_Tackle_v1": {
   "category": "Tackles",
@@ -102264,7 +102670,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rusher bounces off the QB, QB stays up",
+   "desc": "P02 runs in and hits the QB (P01) at ~0.3 s, falls off him and goes down at ~0.8 s; P01 stays upright and has the ball at his chest from ~1.3 s. P02 is back up at ~2 s.",
+   "verdict": "usable",
+   "use": "Broken sack: the QB breaks the tackle and keeps the ball.",
+   "notes": "Not a catch - the auto 'contested catch' reading is wrong.",
+   "detector_wrong": [
+    "auto title 'Contested catch' (QB breaks a sack attempt)",
+    "roles receiver/defender (QB and pass rusher)",
+    "beats_man (P02 bounces off the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D4_KeepsBall_v1": {
   "category": "Tackles",
@@ -102556,7 +102975,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB sacked to his knees, keeps the ball",
+   "desc": "P02 hits the QB (P01) at ~0.2 s and both go down at ~0.7-0.8 s; P01 lands crumpled on his knees/front holding the ball, P02 sprawls past him. Both stay down; by the end (4.1 s) P01 is on his knees with the ball and P02 is getting up.",
+   "verdict": "usable",
+   "use": "Sack / strip attempt where the QB goes down forward and keeps the ball.",
+   "notes": "Ball drawn on P02 at ~3.2 s while he lies is a false read.",
+   "detector_wrong": [
+    "beats_man (P02 sprawls past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D4_LosesBall_v1": {
   "category": "Tackles",
@@ -102827,7 +103257,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Strip sack, QB driven forward to his knees",
+   "desc": "P02 hits the QB (P01) at ~0.3 s and both go down at ~0.9 s, P01 forward onto his front. P02 is up at ~2 s; P01 is on his knees when the clip ends (2.9 s).",
+   "verdict": "usable",
+   "use": "Strip sack (fumble) with the QB going down forward.",
+   "notes": "The ball is never drawn at a chest, so the sheet can't confirm the ball coming out; trust the name. Auto title 'jog' and roles 'player' are wrong.",
+   "detector_wrong": [
+    "auto title 'jog forward and left' (it is a strip sack)",
+    "roles both 'player' (P01 QB, P02 stripper)",
+    "beats_man (P02 lands past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D5_Breaks_Tackle_v1": {
   "category": "Tackles",
@@ -103105,7 +103548,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB shakes off a rusher from behind",
+   "desc": "P02 comes from behind the QB (P01, ball) and hits him at ~0.3 s, but falls off and goes down at ~0.9 s; P01 stays upright with the ball. P02 gets up at ~2.6 s.",
+   "verdict": "usable",
+   "use": "Broken sack from the blind side: the QB stays up and keeps the ball.",
+   "notes": "Not a catch - the auto 'contested catch' reading is wrong.",
+   "detector_wrong": [
+    "auto title 'Contested catch' (QB breaks a sack attempt)",
+    "roles receiver/defender (QB and pass rusher)",
+    "beats_man (P02 falls off the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D5_KeepsBall_v1": {
   "category": "Tackles",
@@ -103417,7 +103873,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB sacked, keeps the ball, both get up",
+   "desc": "P02 runs in from behind and hits the QB (P01, ball) at ~0.3 s; both go down at ~0.9 s with P02 on top. P02 is up at ~3.4 s; P01 keeps the ball, gets to his knees and is standing at ~4.5 s.",
+   "verdict": "usable",
+   "use": "Sack / strip attempt where the QB keeps the ball; includes both get-ups.",
+   "notes": "QB's landing side (back vs front) can't be settled from the sheet. Auto title 'stumble' and roles 'player' are wrong.",
+   "detector_wrong": [
+    "auto title 'Stumble' (it is a sack)",
+    "roles both 'player' (P01 QB, P02 stripper)",
+    "stumble (P02 is tackling)",
+    "beats_man (P02 lands past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Sack_Tackle_Strip_D5_LosesBall_v1": {
   "category": "Tackles",
@@ -103688,7 +104158,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Strip sack from behind, QB to his knees",
+   "desc": "P02 runs in from behind and hits the QB (P01) at ~0.3 s; both go down at ~0.8-0.9 s. P02 is up at ~2.4 s; P01 stays on his knees and his motion ends at ~2.5 s.",
+   "verdict": "usable",
+   "use": "Strip sack (fumble) from the blind side.",
+   "notes": "P01's motion ends at ~2.5 s (drawn faded after). The ball is never drawn, so the sheet can't confirm the ball coming out; trust the name. Auto title 'jog' and roles 'player' are wrong.",
+   "detector_wrong": [
+    "auto title 'jog forward' (it is a strip sack)",
+    "roles both 'player' (P01 QB, P02 stripper)",
+    "beats_man (P02 lands past the QB)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Spin_Left_Tackle_D1_v1": {
   "category": "Tackles",
@@ -113491,7 +113974,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving tackle sends the carrier sprawling face down",
+   "desc": "P02 dives at the carrier (P01, ball) from his side/behind at the start; P01 sprawls flat on his front at ~0.4 s and slides forward, and P02 lands on his legs then pushes up to his knees. P01 is still face down when the clip ends (2.8 s).",
+   "verdict": "usable",
+   "use": "Diving/shoestring tackle from behind that sends the carrier face down; carrier 'stumbles' forward into the turf.",
+   "notes": "P02's motion ends at ~1.9 s (drawn faded after). 'Beats man' on P02 is him sliding past the carrier's legs.",
+   "detector_wrong": [
+    "beats_man (P02 slides past after the dive)"
+   ],
+   "batch": "medium_Tackles_001"
+  }
  },
  "Tackle_BCstumble_D6": {
   "category": "Tackles",
@@ -114038,7 +114532,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier and tackler tangle and both fall, carrier ends on his back",
+   "desc": "Already in contact at the start, P02 (tackler) comes in from the carrier's left and the carrier (P01, ball) stumbles and falls at ~0.2 s, ending on his back with his knees up. P02 goes past and down too at ~0.5 s and ends lying flat a couple of metres away; neither gets up in the 1.5 s clip.",
+   "verdict": "usable",
+   "use": "Short ugly trip-up tackle where the carrier stumbles over contact and lands on his back; tackle-set 'on back' entry for a glancing tackle.",
+   "notes": "Very short (1.5 s) and both men are already overlapping at 0.0 s. P01 is drawn holding the ball the whole time; 'ball secured' at 0.5 s is just him tucking it on the ground.",
+   "detector_wrong": [
+    "receiver role (P01 is a ball carrier, not a receiver)",
+    "beats man (P02 is the tackler falling past the carrier, not beating him)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Backpedal_D1_Neu_FBOCT_0005_1": {
   "category": "Tackles",
@@ -127522,7 +128028,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackler meets carrier head-on, both go down, carrier sits then gets up",
+   "desc": "P02 (tackler) meets the carrier (P01, ball) from the front at ~0.2 s, wraps him and drives him back and down; both are on the ground by ~0.8 s. P02 gets up at ~2.0 s and walks off; P01 sits/kneels on the turf holding the ball until ~3.8 s and is standing by ~4.5 s.",
+   "verdict": "usable",
+   "use": "Head-on wrap tackle where the carrier is driven back onto his seat and gets up slowly; tackle-into-get-up sequences.",
+   "notes": "Carrier's resting pose is low sitting/kneeling (pelvis ~0.3-0.5 m), not flat on his back. The 'dive' at 0.10 s and 'cut' at 0.37 s are the tackler lunging into the wrap; the 'leap' at 2.13 s is him standing up.",
+   "detector_wrong": [
+    "dive (P02 lunges into a wrap tackle, no dive)",
+    "cut (P02 is driving the carrier back)",
+    "leap (P02 is standing up after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Breakdown_D8_Sep09_0190_2": {
   "category": "Tackles",
@@ -147548,7 +148067,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle from the left, carrier falls on his back",
+   "desc": "P02 (tackler) is wrapped on the carrier (P01, ball) from his left at the start and drags him sideways; both go down at ~1.0 s and the carrier lands on his back with his legs up. P02 rises to his knees by ~2.0 s next to him.",
+   "verdict": "usable",
+   "use": "Side wrap tackle where the carrier ends on his back; tackle-set 'on back' entries.",
+   "notes": "P01's track stops at ~2.0 s (drawn faded after), so the carrier's lying pose is held from there.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_D_Win_12_D7_HeadBehind_V2": {
   "category": "Tackles",
@@ -148415,7 +148942,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle, both sprawl, carrier pushes up to his knees",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left at the start; P02 goes down at ~0.5 s and pulls the carrier down at ~0.7 s, both sprawling flat. The carrier lies low until ~2.4 s and pushes himself up to his knees by ~3.1 s.",
+   "verdict": "usable",
+   "use": "Wrap tackle where the carrier ends low and starts to get up (on knees); good lead-in to a get-up from knees.",
+   "notes": "Whether the carrier is face-down or on his side while flat can't be settled from the sheet. P02's track stops at ~2.1 s.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_D_Win_12_D8_HeadBehind_V1": {
   "category": "Tackles",
@@ -150566,7 +151101,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hit from the right knocks carrier down flat, tackler gets up",
+   "desc": "P02 (tackler) hits the carrier (P01, ball) from his right at the start; the carrier spins down at ~0.4 s and lies sprawled flat, staying down. P02 falls with him at ~0.6 s and is back on his feet by ~2.2 s.",
+   "verdict": "usable",
+   "use": "Side hit where the carrier is spun and laid flat while the tackler gets up; tackle-set 'on back' entry.",
+   "notes": "The auto read is 'on back'; the sheet shows him flat with limbs spread, consistent with that but face direction is not certain. P01's track stops at ~2.0 s.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_D_Win_D5_FBOCT_0011_1": {
   "category": "Tackles",
@@ -150861,7 +151404,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, carrier falls forward onto hands and knees",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind; the carrier twists and both go down at ~0.3-0.5 s, the carrier landing forward on his front/hands. He stays down until ~2.6 s and pushes up to his knees by ~3.2 s.",
+   "verdict": "usable",
+   "use": "Tackle from behind with the carrier going down forward; carrier ends on all fours ready for a get-up.",
+   "notes": "P02's track stops at ~1.5 s (drawn faded after). The 'juke' at 0.27 s is the carrier twisting in the tackler's arms.",
+   "detector_wrong": [
+    "juke (P01 is twisting in the tackler's arms, not making a move)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_D_Win_D7_FBOCT_0012_1": {
   "category": "Tackles",
@@ -151157,7 +151711,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from the left drops carrier onto his side, tackler gets up",
+   "desc": "P02 (tackler) hits the carrier (P01, ball) from his left at the start; the carrier buckles and goes down at ~0.4 s onto his side/seat and stays down, ending propped up. P02 goes down past him at ~0.6 s and gets up by ~1.7 s.",
+   "verdict": "usable",
+   "use": "Side tackle where the carrier ends on his side; tackle-set 'on side' entry.",
+   "notes": "P02's track stops at ~1.9 s.",
+   "detector_wrong": [
+    "cut (P01's 0.20 s 'cut' is him buckling under the hit)",
+    "beats man (P02 is falling past after making the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Dive_Low_from_D1": {
   "category": "Tackles",
@@ -151758,7 +152324,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving low tackle trips the carrier, both get up",
+   "desc": "P01 (tackler) dives low into the carrier's (P02, ball) legs at the start; the carrier goes down at ~0.3 s and lies on the ground. P01 bounces up by ~1.2 s and walks away; the carrier gets up at ~2.3 s and stands holding the ball.",
+   "verdict": "usable",
+   "use": "Dive tackle at the legs (gap-filler: dive tackles); carrier down then up for the next play.",
+   "notes": "P01's track stops at ~1.9 s. How the carrier lies (front or back) can't be settled. The 'arm extended' at 2.40 s is the carrier standing up.",
+   "detector_wrong": [
+    "arm extended (P02 is just standing up after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Dive_Low_from_D4": {
   "category": "Tackles",
@@ -152074,7 +152651,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving tackle at the legs, carrier stumbles to the turf and gets up running",
+   "desc": "P01 (tackler) dives at the carrier's (P02, ball) legs at the start and lands on the ground. The carrier stumbles and goes down to a hand/knee at ~0.3-1.1 s, then gets up at ~1.6 s and keeps going with the ball; P01 gets up to his feet by ~1.5 s.",
+   "verdict": "usable",
+   "use": "Dive tackle where the carrier is tripped to the ground (down by contact) or a stumble-and-recover after a diving miss; gap-filler: dive tackle.",
+   "notes": "The carrier never lies flat: pelvis only drops to ~0.3 m, so it reads as a trip to a knee/hand. P01's track stops at ~2.0 s. The 'juke' at 1.53 s is the carrier getting up.",
+   "detector_wrong": [
+    "juke (P02 is getting up off the ground)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Dive_Low_from_D5": {
   "category": "Tackles",
@@ -153325,7 +153913,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier trips over a diving tackler already on the ground",
+   "desc": "P02 (tackler) is already down low at the start, having dived at the carrier's (P01, ball) feet; the carrier trips over him at ~0.3 s and falls forward, landing and rolling to lie on his back/side with the ball. P02 lies on the ground where he dived.",
+   "verdict": "usable",
+   "use": "Diving shoestring trip tackle (gap-filler: dive tackle); carrier ends down.",
+   "notes": "The clip starts after the dive (P02 already on the ground). The carrier's final orientation looks like on his side/back with knees up but is not certain.",
+   "detector_wrong": [
+    "contested catch (no catch: P01 is a ball carrier tripped by a diver)",
+    "receiver/defender roles (P01 is the carrier, P02 the tackler)",
+    "juke (P01 is falling)",
+    "dive (P01 is tripping, not diving)",
+    "beats man (P01 is tripped, not beating anyone)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Dive_Trip_Low_D7": {
   "category": "Tackles",
@@ -153615,7 +154218,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier trips over a diving tackler already on the ground (other angle)",
+   "desc": "P02 (tackler) is already down low at the start under the carrier's (P01, ball) feet; the carrier trips over him at ~0.3 s, falls forward and rolls to lie on his side/back with the ball. P02 lies where he dived, facing a different way than in the D3 version.",
+   "verdict": "usable",
+   "use": "Diving shoestring trip tackle from the other side (gap-filler: dive tackle); carrier ends down.",
+   "notes": "The carrier's (P01) motion is the same as Tackle_Dive_Trip_Low_D3; only the diver's placement/angle differs, so it is the same fall seen against a dive from another direction. The clip starts after the dive.",
+   "detector_wrong": [
+    "contested catch (no catch: P01 is a ball carrier tripped by a diver)",
+    "receiver/defender roles (P01 is the carrier, P02 the tackler)",
+    "juke (P01 is falling)",
+    "dive (P01 is tripping, not diving)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Dive_highPointHit_D1": {
   "category": "Tackles",
@@ -168327,7 +168944,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Head-on wrap, both twist and fall, carrier ends face-down",
+   "desc": "P02 (tackler) meets the carrier (P01, ball) head-on and they grapple, the carrier being turned and pushed back ~2 m; both twist to the ground at ~0.9-1.1 s. They end lying side by side, the carrier on his front holding the ball and P02 flat.",
+   "verdict": "usable",
+   "use": "Head-on wrap-and-twist tackle with the carrier ending face-down; tackle-set 'on front' entry.",
+   "notes": "Despite 'Hitstick' in the name there is no blow-up hit: it is a grapple and twist-down over ~1 s. P02's track stops at ~2.5 s.",
+   "detector_wrong": [
+    "beats man (P02 is falling with the carrier after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Hurdle_12_D2_V1": {
   "category": "Tackles",
@@ -170568,7 +171196,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long engaged tackle, carrier driven ~7 m then dragged down, gets up",
+   "desc": "Carrier (P01, ball) and tackler (P02) are locked together from the start; the carrier drives forward ~1.5 s with P02 backing up, then both go down at ~1.5 s with the carrier on his front. P02 gets to his knees by ~2.5 s; the carrier gets up at ~3.5 s and stands.",
+   "verdict": "usable",
+   "use": "Second-effort / 'fighting for yards' tackle where the carrier pushes the tackler back before going down face-first; good after a hit on a power back.",
+   "notes": "P02's track stops at ~3.5 s (kneeling). 'toe pop' flag on P01 not visible on the sheet.",
+   "detector_wrong": [
+    "backpedal (P02 is being driven back by the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_LongTackleEngaged_D3_FBOCT_0096_1": {
   "category": "Tackles",
@@ -170875,7 +171514,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long engaged tackle, carrier dragged down sideways and gets up",
+   "desc": "Carrier (P01, ball) and tackler (P02) are locked from the start and turn together while the carrier keeps driving; P02 swings him round and both go down at ~1.4-1.5 s, the carrier on his side. The carrier rolls, sits up and is standing by ~3.5 s; P02 stays on the ground.",
+   "verdict": "usable",
+   "use": "Second-effort tackle where the tackler swings the carrier down to his side; carrier gets up for the next play.",
+   "notes": "P02's track stops at ~2.6 s (lying flat). The second pelvis bump around 2.1 s is the carrier rolling before getting up.",
+   "detector_wrong": [
+    "juke (P01 is engaged with the tackler)",
+    "beats man (P02 is wrapped on the carrier, not beating him)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_LongTackleEngaged_D5_FBOCT_0097_4": {
   "category": "Tackles",
@@ -171504,7 +172155,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long engaged tackle from the left, carrier dragged to hands and knees",
+   "desc": "The tackler (P02) is wrapped on the carrier (P01, ball) from his left and is dragged ~6 m; P02 goes down at ~1.0 s and pulls the carrier down to his hands and knees at ~1.1 s. The carrier stays low and is rising to a crouch by ~2.4-2.7 s; P02 rises to his knees.",
+   "verdict": "usable",
+   "use": "Second-effort tackle where the carrier drags a tackler and is pulled down to his knees; lead-in to a get-up from knees.",
+   "notes": "P01's track stops at ~2.5 s.",
+   "detector_wrong": [
+    "beats man (P02 is going down with the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_LongTackleStumble_D1_FBOCT_0099_1": {
   "category": "Tackles",
@@ -172925,7 +173587,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle, carrier lands on his back, tackler kneels over him",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right; both go down at ~0.8 s and the carrier lands on his back with knees up, holding the ball. P02 rises to his hands and knees over him by ~1.5 s and stays there.",
+   "verdict": "usable",
+   "use": "Wrap tackle ending with the carrier on his back; tackle-set 'on back' entries.",
+   "notes": "P01's track stops at ~2.8 s.",
+   "detector_wrong": [
+    "beats man (P02 is getting up beside the carrier after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D1_HeadLeft_V2": {
   "category": "Tackles",
@@ -178002,7 +178675,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long wrestle, tackler twists carrier to the ground, both lie flat",
+   "desc": "Tackler (P02) and carrier (P01, ball) wrestle for ~1.5 s with the carrier being turned; P02 twists him down at ~1.5 s and falls on him. Both lie flat, the carrier on his back with the ball and P02 on his front beside him.",
+   "verdict": "usable",
+   "use": "Slow grind tackle where the tackler wrestles the carrier down; carrier ends on his back.",
+   "notes": "P01's track stops at ~2.9 s. No visible move by either man despite the 'beats man' tag.",
+   "detector_wrong": [
+    "beats man (P02 is falling with the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D2_HeadRight_V4": {
   "category": "Tackles",
@@ -179185,7 +179869,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap and twist-down, carrier ends sitting, tackler gets up",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right and twists him to the ground at ~0.8 s; the carrier ends on his seat/back propped up with the ball. P02 gets back up at ~2.5 s and walks away.",
+   "verdict": "usable",
+   "use": "Wrap tackle with the carrier ending sitting; tackle-set 'sitting' entry.",
+   "notes": "P01's track stops at ~2.6 s. 'toe pop' flag on P02 not visible.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D3_HeadFront_V2": {
   "category": "Tackles",
@@ -180368,7 +181060,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Long spinning wrestle, carrier dragged down on his side, tackler stands over him",
+   "desc": "Tackler (P02) and carrier (P01, ball) wrestle and spin together for ~1.2 s; both go down at ~1.1-1.3 s with the carrier on his side. P02 gets up at ~3.3 s and stands over the carrier, who lies propped on an elbow.",
+   "verdict": "usable",
+   "use": "Long wrestle-down tackle ending with the carrier on his side; tackler stands over him.",
+   "notes": "P01's track stops at ~3.3 s, propped up. The 'cut' and 'beats man' at ~0.2 s are the two spinning while locked together.",
+   "detector_wrong": [
+    "cut (P02 is wrestling with the carrier)",
+    "beats man (P02 is still wrapped on the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D3_HeadLeft_V5": {
   "category": "Tackles",
@@ -180693,7 +181397,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from the right, carrier goes down onto his knees curled up",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right and pulls him down at ~0.8 s; the carrier folds down onto his knees/front, curled over the ball. P02 kneels over him by ~1.6 s.",
+   "verdict": "usable",
+   "use": "Wrap tackle where the carrier ends on his knees/front protecting the ball.",
+   "notes": "P02's track stops at ~1.9 s. The carrier starts lifting at the very end (~2.4 s).",
+   "detector_wrong": [
+    "juke (P01 is being turned by the tackler)",
+    "cut (both 'cuts' are the two going down together)",
+    "beats man (P02 is still on the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D3_HeadLeft_V6": {
   "category": "Tackles",
@@ -181277,7 +181994,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackler wraps carrier low, both go down, carrier on his back",
+   "desc": "P01 (tackler) wraps the carrier (P02, ball) low from his right; P01 goes down at ~0.4 s and pulls the carrier down at ~0.7 s onto his back. Both stay down tangled, P01 on his front.",
+   "verdict": "usable",
+   "use": "Low wrap tackle with the carrier ending on his back.",
+   "notes": "P01's track stops at ~1.9 s.",
+   "detector_wrong": [
+    "beats man (P01 is wrapping the carrier, not beating him)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D4_HeadLeft_V2": {
   "category": "Tackles",
@@ -182436,7 +183164,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, carrier falls face-down then pushes up",
+   "desc": "P02 (tackler) comes from behind and takes the carrier's (P01, ball) legs; P02 goes down at ~0.6 s and the carrier falls forward onto his front at ~0.9 s. The carrier lies face-down and pushes up to hands and knees by ~3.0 s; P02 rises to his knees.",
+   "verdict": "usable",
+   "use": "Tackle from behind with the carrier falling face-first; tackle-set 'on front' entries.",
+   "notes": "P02's track stops at ~2.5 s.",
+   "detector_wrong": [
+    "juke (P01 is falling forward)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D5_HeadRight_V2": {
   "category": "Tackles",
@@ -184768,7 +185507,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low tackle from the left, carrier falls over and pops back up",
+   "desc": "P02 (tackler) goes low into the carrier (P01, ball) from his left at the start; P02 drops at ~0.3 s and the carrier falls over him at ~0.7 s. Both get up quickly: the carrier stands with the ball by ~2.3 s and P02 rises to a crouch.",
+   "verdict": "usable",
+   "use": "Low cut-down tackle where the carrier goes down and gets straight back up.",
+   "notes": "How the carrier lands (side/front) is unclear; he is only down ~1 s.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D7_HeadLeft_V3": {
   "category": "Tackles",
@@ -186230,7 +186977,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle, carrier falls face-down",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left; P02 goes down at ~0.6 s and the carrier falls on top/forward at ~0.8 s, ending lying flat face-down with the ball. P02 rises to his knees by ~1.8 s.",
+   "verdict": "usable",
+   "use": "Wrap tackle ending with the carrier on his front.",
+   "notes": "P02's track stops at ~2.2 s.",
+   "detector_wrong": [
+    "juke (P01 is going down)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D7_HeadRight_V4": {
   "category": "Tackles",
@@ -186511,7 +187269,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle, both fall, carrier on his back with the ball held out",
+   "desc": "P01 (tackler) wraps the carrier (P02, ball) and both fall at ~0.4 s. The carrier lands on his back with the ball held off to the side near his head; P01 lies on his back beside him with his knees up.",
+   "verdict": "usable",
+   "use": "Wrap tackle ending with the carrier on his back; tackle-set 'on back' entries.",
+   "notes": "Ball looks held out at arm's length after landing, not loose.",
+   "detector_wrong": [
+    "beats man (P01 is falling with the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D8_HeadLeft_V1": {
   "category": "Tackles",
@@ -187675,7 +188444,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle drops carrier to his knees, tackler stands over him",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left; both sink at ~0.6-0.7 s and the carrier ends kneeling, hunched over the ball. P02 gets up at ~2.5 s and stands beside him.",
+   "verdict": "usable",
+   "use": "Wrap tackle where the carrier is brought down to his knees; tackle-set 'on knees' entry.",
+   "notes": "The carrier stays kneeling (pelvis ~0.3-0.5 m) to the end, not flat.",
+   "detector_wrong": [
+    "beats man (P01 is wrapped up, not beating the tackler)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D8_HeadRight_V2": {
   "category": "Tackles",
@@ -187970,7 +188750,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low tackle upends the carrier onto his back",
+   "desc": "P02 (tackler) goes low into the carrier's (P01, ball) legs and is down by ~0.4 s; the carrier goes over the top and lands on his back at ~0.8-1.1 s with his legs up, ball held up in one hand. P02 rises to his knees by ~2.4 s.",
+   "verdict": "usable",
+   "use": "Low cut tackle that flips the carrier onto his back (gap-filler: carrier-on-back tackle).",
+   "notes": "P01's track stops at ~1.8 s.",
+   "detector_wrong": [
+    "beats man (P01 is being upended, P02 is making the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_12_D8_HeadRight_V3": {
   "category": "Tackles",
@@ -188856,7 +189647,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Stand-up battle, then tackler drags carrier down face-first",
+   "desc": "Carrier (P01, ball) and tackler (P02) battle upright and locked for ~1.5 s; P02 goes to the ground at ~1.6 s hanging on and the carrier is pulled down forward onto his front at ~2.0 s. The carrier lies face-down and pushes up to hands and knees by ~4.2 s; P02 lies flat.",
+   "verdict": "usable",
+   "use": "Long standing struggle ending with the carrier dragged down face-first; power-back second-effort tackles.",
+   "notes": "The 'arm extended' at 1.33 s and 'juke' at 2.17 s are the carrier fighting and then falling.",
+   "detector_wrong": [
+    "beats man (P01 is still held by the tackler)",
+    "arm extended (P01 is fighting in the tackle)",
+    "juke (P01 is falling)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_Battle_D4_v1": {
   "category": "Tackles",
@@ -189464,7 +190268,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from the right, carrier lands face-down and rises to his knees",
+   "desc": "P02 (tackler) hits the carrier (P01, ball) from his right and both go down at ~0.5-0.6 s, the carrier on his front. The carrier pushes up to his knees by ~2.0 s; P02 gets up at ~2.3 s and stands.",
+   "verdict": "usable",
+   "use": "Side tackle with the carrier on his front then kneeling; good into a get-up.",
+   "notes": "P01's track stops at ~2.6 s (kneeling). The ball drawn on the standing P02 at ~3.6 s is a false read of his hands.",
+   "detector_wrong": [
+    "beats man (P02 is getting up after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_D3_RollTkle_FBOCT_0018_1_M": {
   "category": "Tackles",
@@ -191557,7 +192372,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle from behind-right, both fall flat",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right/behind and both go down together at ~0.7 s, lying stretched out side by side. P02 rises to his knees by ~2.0 s.",
+   "verdict": "usable",
+   "use": "Wrap tackle from behind where the carrier is laid out flat.",
+   "notes": "P01's track stops at ~1.5 s. The auto read is 'on back'; the sheet can't confirm front or back while he lies flat.",
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_Def_D4_HeadFront_BC_v1": {
   "category": "Tackles",
@@ -191854,7 +192677,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, carrier falls forward and pushes up to hands and knees",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind/left and both fall forward at ~0.6-0.8 s, the carrier on his front. Both lie briefly, then the carrier pushes up to hands and knees by ~2.5 s and P02 rises to his knees.",
+   "verdict": "usable",
+   "use": "Tackle from behind with the carrier going down face-first and starting to get up.",
+   "notes": "Tackle_OverPursuit_D4_contact_D3 is the same take.",
+   "detector_wrong": [
+    "juke (P01 is falling forward)",
+    "beats man (P02 is getting up beside the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_Momen_Def_Bkpd_BC_Jog_D1_v01": {
   "category": "Tackles",
@@ -194758,7 +195593,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier runs into a backpedalling tackler and is driven down, gets up slowly",
+   "desc": "The tackler (P02), backpedalling, meets the running carrier (P01, ball) and both go down together at ~0.9 s, P02 on top. P02 gets up at ~2.7 s and walks away; the carrier lies until ~4 s and is standing by ~4.9 s.",
+   "verdict": "usable",
+   "use": "Head-on tackle by a backpedalling defender (e.g. safety meeting a runner) with a slow get-up.",
+   "notes": "The carrier's lying pose is low/flat; face up or down can't be settled. The 'arm extended' at 5.27 s is him standing.",
+   "detector_wrong": [
+    "arm extended (P01 is standing after getting up)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_Neu_Momen_Def_Stand_BC_Jog_D1_v01": {
   "category": "Tackles",
@@ -197597,7 +198443,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier runs into a standing tackler, both go down, carrier pops up first",
+   "desc": "The tackler (P02) stands and meets the running carrier (P01, ball) head-on; they drive together and both go flat at ~1.3-1.4 s. The carrier gets up at ~2.9 s and walks on ~4 m; P02 gets up at ~3.7 s.",
+   "verdict": "usable",
+   "use": "Head-on tackle by a stationary defender; both down then up, carrier first.",
+   "notes": "The large turn on P01 comes from him rolling and turning as he gets up.",
+   "detector_wrong": [
+    "beats man (P01 is going down with the tackler)",
+    "backpedal (P02 is being driven back)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_O_Win_12_D1_HeadLeft_V3": {
   "category": "Tackles",
@@ -199691,7 +200549,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Carrier falls forward through the tackle for extra yards",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left and goes down at ~0.5 s, but the carrier lunges forward and lands stretched out flat ~2 m on, holding the ball. P02 rises briefly and lies back down behind him.",
+   "verdict": "usable",
+   "use": "Carrier falling forward for extra yardage as he is tackled (offense wins the collision).",
+   "notes": "P02's track stops at ~1.6 s. The auto reads the carrier as on his back; on the sheet he lies stretched flat and the facing can't be settled.",
+   "detector_wrong": [
+    "beats man (P02 is falling after the tackle)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_O_Win_12_D7_HeadRight_V3": {
   "category": "Tackles",
@@ -199985,7 +200854,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving tackler trips the carrier, who falls forward for extra yards",
+   "desc": "P02 (tackler) dives at the carrier's (P01, ball) legs at the start and lands flat at ~0.5 s; the carrier is tripped and falls forward ~2 m, landing on his front at ~0.7 s with the ball under him, and stays down.",
+   "verdict": "usable",
+   "use": "Diving trip tackle where the carrier falls forward for extra yardage (gap-filler: dive tackle).",
+   "notes": "P02's track stops at ~1.8 s.",
+   "detector_wrong": [
+    "stumble (this is a tackle: P02 dives and trips the carrier)",
+    "player roles (P01 is the carrier with the ball, P02 the tackler)",
+    "beats man (P02 is diving at the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_O_Win_12_D8_HeadLeft_V2": {
   "category": "Tackles",
@@ -200266,7 +201148,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Head-on tackle, carrier falls forward over the tackler then rises to all fours",
+   "desc": "P02 (tackler) grabs the carrier (P01, ball) from the front and slides down at ~0.7 s; the carrier falls forward over him onto his front, gaining a little ground. Both lie briefly, then the carrier pushes up onto hands and knees by ~2.7 s and P02 gets up to a crouch.",
+   "verdict": "usable",
+   "use": "Head-on tackle where the carrier falls forward for extra yards; leads into a get-up.",
+   "notes": "P02's track stops at ~3.2 s.",
+   "detector_wrong": [
+    "beats man (P01 is wrapped by the tackler)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_OverPursuit_12_D3_contact_D2_v2": {
   "category": "Tackles",
@@ -200547,7 +201440,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Side tackle at the legs, both go down, carrier on his front",
+   "desc": "P01 (tackler) grabs the carrier (P02, ball) from the side and goes down first at ~0.3 s, hanging on; the carrier is dragged down at ~0.9 s and lands on his front/side holding the ball. Both lie side by side.",
+   "verdict": "usable",
+   "use": "Drag-down tackle from the side where the tackler goes low first.",
+   "notes": "No over-pursuit visible: the tackler makes contact at the start. P02's track stops at ~1.8 s.",
+   "detector_wrong": [
+    "beats man (P02 is being dragged down)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_OverPursuit_12_D3_contact_D2_v3": {
   "category": "Tackles",
@@ -201144,7 +202048,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackler goes low from the front, carrier falls over him",
+   "desc": "P02 (tackler) comes in from the front and goes low at the carrier's (P01, ball) legs, going down at ~0.7 s; the carrier falls over him at ~0.9 s and lies flat. P02 gets up to his knees over the carrier by ~1.7 s.",
+   "verdict": "usable",
+   "use": "Head-on low tackle where the carrier tumbles over the tackler.",
+   "notes": "P01's track stops at ~2.1 s. The 'stiff arm' at 0.43 s can't be confirmed (his arm is down on the side view). The ball isn't drawn until 1.33 s, likely carried low.",
+   "detector_wrong": [
+    "receiver role (P01 is the ball carrier)",
+    "beats man (P01 is tackled)",
+    "stiff arm (not visible on the sheet)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_OverPursuit_D1_contact_D8_v02": {
   "category": "Tackles",
@@ -203211,7 +204128,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap tackle, both go down, carrier ends kneeling over the ball",
+   "desc": "P01 (tackler) wraps the carrier (P02, ball) and both go down at ~0.6-0.8 s, ending a couple of metres apart. The carrier is up on his knees hunched over the ball by ~1.3 s and stays kneeling; P01 pushes up to hands and knees by ~2.5 s.",
+   "verdict": "usable",
+   "use": "Wrap tackle where the carrier ends kneeling; tackle-set 'on knees' entry.",
+   "notes": "No over-pursuit visible. P02's track stops at ~2.6 s.",
+   "detector_wrong": [
+    "cut (P02 is being wrapped, not cutting)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_OverPursuit_D3_contact_D2_v05": {
   "category": "Tackles",
@@ -203797,7 +204725,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Same take as Tackle_Neu_Def_D4_HeadFront_BC_v1",
+   "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind and both fall forward at ~0.6-0.8 s; the carrier pushes up to hands and knees by ~2.5 s. Every frame matches Tackle_Neu_Def_D4_HeadFront_BC_v1.",
+   "verdict": "duplicate",
+   "use": "Use Tackle_Neu_Def_D4_HeadFront_BC_v1 instead.",
+   "notes": "Same motion frame for frame as Tackle_Neu_Def_D4_HeadFront_BC_v1 (2.83 s vs 2.87 s). No over-pursuit happens.",
+   "detector_wrong": [
+    "juke (P01 is falling forward)",
+    "beats man (P02 is getting up beside the carrier)"
+   ],
+   "batch": "medium_Tackles_002"
+  }
  },
  "Tackle_OverPursuit_D4_contact_D3_v04": {
   "category": "Tackles",
@@ -204391,7 +205331,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Side-on drag-down, carrier curls up on all fours",
+   "desc": "P01 runs alongside the carrier (P02, ball) and grabs him from the side at the start; P02 sinks down at ~0.3 s and curls up on his knees/all fours over the ball while P01 rolls off onto his back. Both are still down at the end (2.6 s), P02 starting to push up.",
+   "verdict": "usable",
+   "use": "Pursuit tackle from the side where the carrier goes down onto his knees and covers the ball.",
+   "notes": "P01's motion ends at ~2.2 s (drawn faded after). Ball drawn on P02 throughout.",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_OverPursuit_D4_contact_D3_v3": {
   "category": "Tackles",
@@ -204673,7 +205621,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Side-on hit puts the carrier flat on his back",
+   "desc": "P01 dives into the carrier (P02, ball) from the side at the start and goes down at ~0.2 s; P02 is twisted round and lands flat on his back at ~0.5 s with the ball on his chest. Both lie there to the end (1.7 s).",
+   "verdict": "usable",
+   "use": "Pursuit tackle that puts the carrier on his back; short clip, no get-up.",
+   "notes": "'Juke' on P02 at 0.27 s is him being twisted by the hit.",
+   "detector_wrong": [
+    "juke (P02 is twisted by the hit)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_OverPursuit_D5_contact_D6_v01": {
   "category": "Tackles",
@@ -204954,7 +205913,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuit tackle from the side, carrier spun onto his back",
+   "desc": "P01 runs alongside the carrier (P02, ball) and grabs him from his left at the start; P02 is spun round and lands on his back at ~0.6 s with P01 falling across him. P01 pushes up to his hands and knees; P02 is still on his back when his motion ends.",
+   "verdict": "usable",
+   "use": "Pursuit tackle that spins the carrier onto his back.",
+   "notes": "P02's motion ends at ~2.2 s (drawn faded after). 'Juke' on P02 at 0.33 s is the spin from the grab.",
+   "detector_wrong": [
+    "juke (P02 is spun by the grab)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_OverPursuit_D6_contact_D7": {
   "category": "Tackles",
@@ -211595,7 +212565,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Head-on tackle drives the carrier onto his back",
+   "desc": "P01 meets the stationary carrier (P02, ball) head on at the start and drives him backwards; P02 lands on his back at ~0.5 s and P01 lands beside/over him at ~0.8 s and sprawls. Both lie on the ground to the end (3.3 s).",
+   "verdict": "usable",
+   "use": "Head-on stand-up tackle that puts the carrier on his back; no get-up.",
+   "notes": "P02 is drawn faded at the very end. 'Beats man' on P01 is him sprawling past after the hit.",
+   "detector_wrong": [
+    "beats_man (P01 sprawls past after the hit)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stand_D2_v02": {
   "category": "Tackles",
@@ -212443,7 +213424,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Head-on tackle, carrier down on his back, tackler rolls away",
+   "desc": "P02 meets the carrier (P01, ball) head on at the start and drives him back; P01 goes down at ~0.7 s and lies on his back holding the ball, while P02 rolls over him, goes down at ~1.4 s and is up at ~2.7 s and walks away.",
+   "verdict": "usable",
+   "use": "Head-on tackle with the carrier laid on his back and the tackler getting up.",
+   "notes": "P01's motion ends at ~2.6 s (drawn faded after). The toe_pop flag on P02 isn't visible on the sheet. 'Beats man' on P02 is him rolling over the carrier.",
+   "detector_wrong": [
+    "beats_man (P02 rolls over the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stand_D3_v01": {
   "category": "Tackles",
@@ -213869,7 +214861,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, both go down face first",
+   "desc": "P01 grabs the carrier (P02, ball) from behind at the start and both go face down by ~0.6 s, P01 lying across P02's legs. They lie there, then push up to hands and knees by the end (3.1 s).",
+   "verdict": "usable",
+   "use": "Tackle from behind that puts the carrier on his front.",
+   "notes": "P01's motion ends at ~2.7 s (drawn faded after). 'Juke' on P02 at 0.73 s is him falling forward.",
+   "detector_wrong": [
+    "juke (P02 is falling forward)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stand_D5_v03": {
   "category": "Tackles",
@@ -214134,7 +215137,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, carrier face down then to all fours",
+   "desc": "P01 grabs the carrier (P02, ball) from behind at the start and both go face down at ~0.5-0.6 s, P01 on the carrier's back. They lie there and push up to hands and knees by the end (3.7 s).",
+   "verdict": "usable",
+   "use": "Tackle from behind that puts the carrier on his front.",
+   "notes": "Very like Tackle_Stand_D5_v02 (another take, different approach angle); P01 drawn faded at the end.",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stand_D5_v04": {
   "category": "Tackles",
@@ -214462,7 +215473,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind, both down face first and get up",
+   "desc": "P02 grabs the carrier (P01, ball) from behind at the start and both go down face first at ~0.55 s. They lie together until ~2.7 s and both get up at ~3.6 s, P01 still holding the ball.",
+   "verdict": "usable",
+   "use": "Tackle from behind that puts the carrier on his front, with both get-ups.",
+   "notes": "Roles are the other way round from Tackle_Stand_D5_v02/v03 (here P01 carries). toe_pop flags aren't visible on the sheet. 'Juke' at 0.4 s is the carrier falling forward.",
+   "detector_wrong": [
+    "juke (P01 is falling forward)",
+    "beats_man (P02 rolls off the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stand_D5_v1": {
   "category": "Tackles",
@@ -216940,7 +217963,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap-up strip attempt, carrier wrestled down onto his back",
+   "desc": "P02 wraps the carrier (P01, ball) at the start and hangs on, sliding down his body to the ground at ~1.1 s while tugging at him; P01 is finally pulled down onto his back at ~2.3 s. Both lie there to the end (4 s), the ball still with P01 as far as the sheet shows.",
+   "verdict": "usable",
+   "use": "Strip attempt during a slow wrap-up tackle where the carrier keeps the ball and ends on his back.",
+   "notes": "The ball stays drawn near P01 throughout, so no visible strip; P01's motion ends at ~3.7 s. 'Beats man' on P01 at 0.33 s is them turning in the wrap.",
+   "detector_wrong": [
+    "beats_man (P01 turning inside the wrap)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_StripBall_D3_BC_Tackled_FBOCT_0026_1": {
   "category": "Tackles",
@@ -217180,7 +218214,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wrap and throw-down, carrier curls on the ball",
+   "desc": "P01 wraps the carrier (P02, ball) at the start and wrestles him; at ~1.5 s he swings P02 down, who lands on his knees/all fours curled over the ball at ~1.7 s. P01 stays on his feet and steps back.",
+   "verdict": "usable",
+   "use": "Strip-attempt wrap where the tackler stays up and throws the carrier to the ground; carrier keeps the ball.",
+   "notes": "No strip is visible - the ball stays with P02. 'Cut' on P02 at 1.47 s is him being swung down.",
+   "detector_wrong": [
+    "cut (P02 is swung to the ground)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_StripBall_D3_Def_Misses_Tkle_FBOCT_0030_2": {
   "category": "Tackles",
@@ -218168,7 +219213,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Strip attempt in a running wrap, both end up on the ground",
+   "desc": "P02 wraps the carrier (P01, ball) from the side as they run and tugs at him; they spin round, P02 lets go and falls face down at ~1.2 s, and P01 sinks to his knees/all fours at ~1.5 s holding the ball low. Both stay down to the end (3.5 s).",
+   "verdict": "usable",
+   "use": "Strip attempt where the stripper falls off and the carrier goes down to his knees.",
+   "notes": "The ball is drawn low on P01 to ~2.7 s, then not drawn - the sheet can't settle whether it comes loose at the end. P02's motion ends at ~3.2 s. 'Beats man' on P02 at 1.03 s is the spin in the wrap.",
+   "detector_wrong": [
+    "beats_man (P02 spinning in the wrap)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_StripBall_D4_v2": {
   "category": "Tackles",
@@ -218442,7 +219498,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Stripper swipes and falls, carrier stumbles to his knees",
+   "desc": "P02 grabs at the carrier (P01, ball) at the start; P01 pushes him off at ~0.5 s and P02 sprawls face down at ~1 s. P01 stumbles and drops onto his knees/all fours at ~1 s, still holding the ball.",
+   "verdict": "usable",
+   "use": "Strip attempt that fails: stripper ends face down, carrier knocked to his knees but keeps the ball.",
+   "notes": "The two men are apart when they fall (P01 goes down on his own after the contact). P01's motion ends at ~2.2 s. 'Arm extended' at 0.53 s is P01 fending P02 off.",
+   "detector_wrong": [
+    "beats_man (P02 falls past the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_StripBall_D5_BC_Tackled_FBOCT_0027_2": {
   "category": "Tackles",
@@ -219970,7 +221037,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Strip attempt from behind, both go down apart",
+   "desc": "P02 grabs the carrier (P01, ball) from behind/side at the start; P01 pulls away and drops onto his knees/all fours at ~0.7 s curled over the ball, while P02 falls face down at ~0.8 s about 2 m away. Both stay down to the end (2.1 s).",
+   "verdict": "usable",
+   "use": "Strip attempt where the carrier is knocked to his knees and the stripper ends face down.",
+   "notes": "The ball is also drawn under P02 at ~1.5-2 s while P01 still shows it; most likely a false read on a man lying down, but the sheet can't rule out the ball coming out. Auto title 'run forward' and P02 'receiver' are wrong.",
+   "detector_wrong": [
+    "auto title 'run forward 7.3 m' (it is a strip-attempt tackle)",
+    "role P02=receiver (he is the stripper)",
+    "secures_ball on P02 (likely false read while lying)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_StripBall_D6_v2": {
   "category": "Tackles",
@@ -223191,7 +224271,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Front strip attempt, carrier spins off to his knees",
+   "desc": "P02 wraps the carrier (P01, ball) from in front at the start and they twist together; at ~1 s P01 spins free and drops onto his knees holding the ball, while P02 falls flat on his front at ~1.2 s. Both stay down to the end (2.8 s).",
+   "verdict": "usable",
+   "use": "Strip attempt from the front that fails; carrier ends on his knees with the ball, stripper face down.",
+   "notes": "P02's motion ends at ~2.3 s (drawn faded after). 'Juke' at 0.17 s and 'beats man' at 0.43 s are the twisting inside the wrap.",
+   "detector_wrong": [
+    "juke (P01 twisting in the wrap)",
+    "beats_man (twisting in the wrap)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_Stripball_D1_Breaks_Tackle_v01": {
   "category": "Tackles",
@@ -225479,7 +226571,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Ball ripped out, stripper falls with it, carrier stays up",
+   "desc": "P02 comes in from the side and rips at the carrier (P01, ball) at ~0.1-0.5 s; the ball leaves P01, P02 falls to the ground at ~1.1 s and the ball is drawn at his chest at ~1.4 s. P01 stays on his feet, stumbles and turns away without the ball.",
+   "verdict": "usable",
+   "use": "Successful strip: the carrier loses the ball and stays up, the stripper goes down with it (fumble recovered by the stripper).",
+   "notes": "P01's motion ends at ~2.1 s. Auto title 'stumble' and roles 'player' are wrong.",
+   "detector_wrong": [
+    "auto title 'Stumble' (it is a strip)",
+    "roles both 'player' (P01 carrier, P02 stripper)",
+    "cut (P01 is being stripped)",
+    "stumble (P02 falls after the strip)",
+    "beats_man (P02 goes past after the strip)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_10_D3": {
   "category": "Tackles",
@@ -226362,7 +227469,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer hangs on and drags the carrier onto his back",
+   "desc": "P02 grabs the carrier (P01, ball) from the side at the start and hangs on as P01 tries to pull away; P02 sinks to his knees at ~0.8 s and P01 is pulled down onto his back at ~1 s. P02 kneels up beside him; P01 is still on his back when his motion ends.",
+   "verdict": "usable",
+   "use": "Pursuit drag-down that puts the carrier on his back.",
+   "notes": "P01's motion ends at ~2.2 s (drawn faded after). 'Cut' on P02 and 'arm extended' on P01 are the grab and the pull.",
+   "detector_wrong": [
+    "cut (P02 is grabbing)",
+    "arm_extended (P01 is being pulled down)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D1_contact_D2_v02": {
   "category": "Tackles",
@@ -226920,7 +228039,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Trailing grab, carrier stumbles away and falls forward",
+   "desc": "P01 grabs at the carrier (P02, ball) at the start but falls off and goes down at ~0.6 s, ending on his knees; P02 stumbles on several yards and falls forward at ~1.1 s, ending on his front.",
+   "verdict": "usable",
+   "use": "Trailing/ankle grab where the tackler goes down and the carrier stumbles on before falling forward.",
+   "notes": "P02 leaves the cell panels after ~0.8 s, so his fall is only seen on the pelvis plot; ball not drawn after contact. P01's motion ends at ~2.4 s. 'Beats man' on P02 is him stumbling away.",
+   "detector_wrong": [
+    "beats_man (P02 stumbles away from the grab)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D2_Contact_D3_v03": {
   "category": "Tackles",
@@ -227203,7 +228333,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving pursuer trips the carrier, who falls yards later",
+   "desc": "P01 lunges at the carrier (P02, ball) at the start and falls at ~0.6 s, ending on his knees; P02 runs on, stumbles and goes down to his knees at ~1.2 s several yards away.",
+   "verdict": "usable",
+   "use": "Diving trip / shoestring tackle where the carrier stumbles on before going down.",
+   "notes": "P02 is out of the cell panels after ~0.6 s; his fall is only on the pelvis plot. P01's motion ends at ~2.3 s. 'Juke' on P02 at 0.4 s is the trip.",
+   "detector_wrong": [
+    "juke (P02 is tripped)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D2_contact_D3": {
   "category": "Tackles",
@@ -227484,7 +228625,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer grabs and pulls the carrier onto his back",
+   "desc": "P02 grabs the carrier (P01, ball) from the side at the start, goes low and pulls; P01 goes down at ~0.6 s and lies on his back with the ball, P02 ending on his knees beside him.",
+   "verdict": "usable",
+   "use": "Pursuit tackle that puts the carrier on his back; short clip.",
+   "notes": "P01's motion ends at ~1.7 s. 'Cut' on P02 at 0.33 s is him going low for the legs.",
+   "detector_wrong": [
+    "cut (P02 goes low for the tackle)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D2_contact_D3_v2": {
   "category": "Tackles",
@@ -227751,7 +228903,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer wraps the carrier, both go down, carrier on his back",
+   "desc": "P02 wraps the carrier (P01, ball) from his right at the start; P01 sits down at ~0.5 s and lies back, P02 going down onto him at ~0.8 s. Both lie on the ground to the end (2.4 s).",
+   "verdict": "usable",
+   "use": "Pursuit wrap-up tackle that puts the carrier on his back.",
+   "notes": "P02's motion ends at ~2 s (drawn faded after).",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D3_Contact_D4_v01": {
   "category": "Tackles",
@@ -228018,7 +229178,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer grabs and falls, carrier stumbles down a step later",
+   "desc": "P01 grabs the carrier (P02, ball) from the side at the start, loses his grip and falls flat at ~0.5 s; P02 runs on a couple of steps, stumbles and goes down onto his knees/all fours at ~1.3 s with the ball. Both stay low, pushing up to hands and knees by the end (3.3 s).",
+   "verdict": "usable",
+   "use": "Trailing arm/ankle tackle: tackler falls, carrier tripped onto all fours a step later.",
+   "notes": "P02's motion ends at ~3.1 s (drawn faded after).",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D4_contact_D5": {
   "category": "Tackles",
@@ -228559,7 +229727,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving tackle from behind trips the carrier onto his back",
+   "desc": "P01 dives at the carrier (P02, ball) from behind at the start and falls at ~0.4 s; P02 is tripped, twists and lands on his back at ~0.8 s with the ball. P01 lies on his front and pushes up to his hands and knees; P02 stays down.",
+   "verdict": "usable",
+   "use": "Diving / shoestring tackle from behind that puts the carrier on his back.",
+   "notes": "P02's motion ends at ~2.2 s (drawn faded after).",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D5_contact_D4_v02": {
   "category": "Tackles",
@@ -228841,7 +230017,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Grab from behind fails, carrier stumbles down further on",
+   "desc": "P01 grabs the carrier (P02, ball) from behind at the start, slides off and falls to the ground at ~0.7 s; P02 runs on, stumbles and goes down forward at ~1.7 s, then starts pushing back up.",
+   "verdict": "usable",
+   "use": "Trailing tackle where the carrier stumbles and falls a few yards on; first ~1.7 s cleanest.",
+   "notes": "From ~1.9 s a second P02 piece is drawn floating ~0.5 m above his body in the side view (possible bone pop or detached part) - check in engine before using P02 past ~1.8 s. P02 is out of the top panels after ~1.7 s. 'Juke' at 1.43 s is the stumble.",
+   "detector_wrong": [
+    "juke (P02 is stumbling)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D5_contact_D6": {
   "category": "Tackles",
@@ -229144,7 +230331,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Tackle from behind drives carrier to his knees",
+   "desc": "P02 grabs the carrier (P01, ball) from behind at the start and both sink down at ~0.5-0.6 s; P01 is driven to his knees holding the ball while P02 slides off to his knees beside him. P01 is pushing back up when the clip ends (2.1 s).",
+   "verdict": "usable",
+   "use": "Tackle from behind that drops the carrier to his knees (not flat).",
+   "notes": "P02's motion ends at ~1.9 s; the toe_pop flag on P02 isn't visible on the sheet. 'Juke' at 0.57 s is P01 buckling; 'beats man' on P02 is him sliding off.",
+   "detector_wrong": [
+    "juke (P01 buckles under the tackle)",
+    "beats_man (P02 slides off the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D6_contact_D5": {
   "category": "Tackles",
@@ -229411,7 +230610,14 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Diving tackle from behind, carrier to all fours",
+   "desc": "P02 dives at the carrier (P01, ball) from behind at the start and lands flat at ~0.3 s; P01 is tripped, stumbles and drops onto his hands and knees at ~0.7 s still holding the ball. Both stay low to the end (2.4 s), P02 pushing up to his knees.",
+   "verdict": "usable",
+   "use": "Diving / shoestring tackle from behind; carrier ends on all fours.",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D6_contact_D5_v02": {
   "category": "Tackles",
@@ -229693,7 +230899,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Grab from behind, carrier stumbles down then rises and runs",
+   "desc": "P01 grabs the carrier (P02, ball) from behind at the start and falls onto his back at ~0.4 s; P02 staggers on, goes down to the ground at ~1.4 s, then gets back up and moves away to the end.",
+   "verdict": "usable",
+   "use": "Trailing tackle where the carrier stumbles and goes down; usable as a broken/half tackle if the carrier's rise is kept.",
+   "notes": "P02 is out of the top panels after ~1.9 s; his pelvis rises to ~0.6 m by 2.3 s so he is getting up, not lying (auto 'ends on all fours' is the moment his track stops). P01's motion ends at ~2.6 s.",
+   "detector_wrong": [
+    "juke (P02 is stumbling)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D6_contact_D5_v03": {
   "category": "Tackles",
@@ -229972,7 +231189,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Grab from behind, carrier stays up then falls forward",
+   "desc": "P01 grabs the carrier (P02, ball) from behind at the start, is dragged and falls face down at ~0.5 s; P02 runs on upright until ~1.5 s, then goes down forward suddenly at ~1.6 s and ends on all fours, still holding the ball.",
+   "verdict": "usable",
+   "use": "Trailing ankle tap / delayed trip from behind; carrier falls forward on his own a second later.",
+   "notes": "Ball drawn on P01 from 1.47 s while he lies is a false read (P02 still shows it). P02's motion ends at ~3 s.",
+   "detector_wrong": [
+    "secures_ball on P01 (false read while lying)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D7_contact_D6_v03": {
   "category": "Tackles",
@@ -230832,7 +232060,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer slides to the legs, carrier dragged onto his back",
+   "desc": "P02 grabs the carrier (P01, ball) from his left at the start and slides down to his legs, going to the ground at ~0.4 s; P01 is pulled down at ~1.1 s and lands on his back. P02 lies face down then pushes up to hands and knees; P01 stays down.",
+   "verdict": "usable",
+   "use": "Leg-wrap pursuit tackle that puts the carrier on his back.",
+   "notes": "The ball is not drawn after ~0.4 s (held low, not at the chest).",
+   "batch": "medium_Tackles_003"
+  }
  },
  "Tackle_UnderPursuit_D8_contact_D7_v02": {
   "category": "Tackles",
@@ -231113,7 +232349,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pursuer grabs and slides off, carrier stumbles to all fours",
+   "desc": "P01 grabs the carrier (P02, ball) at the start, slides off and falls face down at ~0.6 s; P02 takes a step, goes down forward at ~0.9 s and ends on all fours with the ball. Both push up to their hands and knees by the end (2.1 s).",
+   "verdict": "usable",
+   "use": "Pursuit tackle where both end on all fours; carrier forward.",
+   "notes": "P02's motion ends at ~2 s (drawn faded after). 'Beats man' on P01 at 0.27 s is him sliding past the carrier.",
+   "detector_wrong": [
+    "beats_man (P01 slides off the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "Thud_Tackle_D1_HeadLeft_v1": {
   "category": "Tackles",
@@ -248514,7 +249761,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Punch-at-the-ball tackle, carrier ends on his back",
+   "desc": "P02 comes in from the carrier's left and punches over his right arm at the ball (P01, ball) at ~0.2-0.6 s; both go down at ~0.8-0.9 s, P01 on his back and P02 sprawled beside him. Both lie there to the end (2.3 s).",
+   "verdict": "usable",
+   "use": "Punch-out strip attempt during a tackle that puts the carrier on his back.",
+   "notes": "From ~1.7 s the ball is drawn both at P01's legs and at P02's head; one is a false read and the sheet can't settle whether the ball came loose. 'Beats man' on P02 is him falling past.",
+   "detector_wrong": [
+    "beats_man (P02 falls past the carrier)"
+   ],
+   "batch": "medium_Tackles_003"
+  }
  },
  "WSBX7FD1_DefRunD7_LeadL_PunchOverR_StripBall": {
   "category": "Tackles",

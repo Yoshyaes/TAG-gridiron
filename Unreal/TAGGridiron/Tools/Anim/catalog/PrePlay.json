@@ -4674,7 +4674,18 @@
   "review": [
    "near-duplicate of ['Idle_Preplay_Master_LB']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Linebacker ready crouch, held still",
+   "desc": "P01 holds a linebacker two-point ready crouch (hands at knee height, knees bent) facing forward for the whole 2.9 s; nothing visibly moves and he ends in the same pose.",
+   "verdict": "usable",
+   "use": "LB pre-snap idle/hold before the snap.",
+   "notes": "Effectively a static pose: pelvis height is a flat line, so it loops trivially. Same as Idle_Preplay_Master_LB (identical sheet), but this is the loaded and played copy (792 plays), so keep this one; the Master copy is the duplicate.",
+   "detector_wrong": [
+    "ends crouched is fine, but it is a held stance, not an in-place move"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Idle_Preplay_Crouch_Stance_var3": {
   "category": "PrePlay",
@@ -6823,7 +6834,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Linebacker rises and signals an audible, resettles",
+   "desc": "P01 starts in a linebacker crouch, stands up at ~1 s, turns his upper body to his left and waves/points with both arms (~2.5-3.5 s), then turns back and sinks into his crouch again by ~4.5 s.",
+   "verdict": "usable",
+   "use": "Defensive pre-snap audible/check by the MIKE linebacker; ends back in the LB crouch so it can return to the idle.",
+   "notes": "In place (0.1 m). Start and end poses match the LB crouch.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNAUG04_0337_1_LB_Pre_Play_Stance_Showblitz__pump_up_crowd_1": {
   "category": "PrePlay",
@@ -7149,7 +7168,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Upright, look up, then sink into a two-point crouch",
+   "desc": "P01 starts standing nearly upright with a slight knee bend, looks about for ~1.5 s, then bends forward and sinks into a two-point crouch with hands to his knees by ~2.3 s; he stays in place.",
+   "verdict": "usable",
+   "use": "Settling into a two-point stance after a check/audible (LB or other two-point player); end of a pre-snap reset.",
+   "notes": "Only the settle half: it starts upright, not in the stance. 'Arm extended' at 1.13 s is his arms hanging as he starts to bend.",
+   "detector_wrong": [
+    "arm_extended at 1.13 s (arms hanging as he bends)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNAUG04_0342_1_LB_Pre_Play_2_Point_Stance_pump_up_crowd_3": {
   "category": "PrePlay",
@@ -7370,7 +7400,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback bursts out of a two-point stance, runs forward",
+   "desc": "P01 starts in a halfback two-point crouch, drives out with his right/left legs and accelerates straight ahead, forming a handoff pocket around ~1.5 s and running ~5.8 m forward (peak ~5.5 m/s); he ends running upright.",
+   "verdict": "usable",
+   "use": "HB stance start for a straight-ahead dive/inside run (stance into the mesh point).",
+   "notes": "The ball dot at ~1.5 s is his arms forming the pocket; no ball is drawn after. Ends mid-run at speed, so it needs a run cycle after it.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0338_1_2_HB_Stance_2_p_IJ": {
   "category": "PrePlay",
@@ -7490,7 +7528,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback out of stance at 45 deg to his right",
+   "desc": "P01 starts in a halfback two-point crouch, opens to his right and runs ~7 m on a 45-degree line forward-right, arms forming the handoff pocket around 1.5-2.2 s; he ends running.",
+   "verdict": "usable",
+   "use": "HB stance start for an off-tackle/outside run to the right (stance into a mesh on an angled path).",
+   "notes": "Ball dot at 1.5 s and 2.2 s is the handoff pocket. The end_snap / toe_pop flags are not visible on the sheet.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0339_2_2_HB_Stance_2_p_IJ": {
   "category": "PrePlay",
@@ -7605,7 +7651,18 @@
    "near-duplicate of ['MADNMAY04_0364_1_2_HB_Stance_2']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback step out of stance, then frozen pose",
+   "desc": "P01 starts in a halfback two-point crouch, steps forward and forms a pocket (~0.5-1.5 s) covering ~6 m, then from ~1.6 s to the end (5.1 s) the body holds one frozen half-squat pose in place.",
+   "verdict": "usable",
+   "use": "Only the first ~1.6 s: HB stance start forward into the mesh.",
+   "notes": "Motion ends at ~1.6 s; the remaining ~3.4 s are a held last frame (flat pelvis line, no movement). Trim to 0-1.6 s. Identical to MADNMAY04_0364_1_2_HB_Stance_2 (same frames, same freeze); this copy is kept and 0364 marked duplicate.",
+   "detector_wrong": [
+    "ends crouched (it is a frozen held frame, not a deliberate crouch)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0361_1_2_HB_Stance_2_p_IJ": {
   "category": "PrePlay",
@@ -7719,7 +7776,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback out of stance, runs wide to his right",
+   "desc": "P01 starts in a halfback two-point crouch, jab-steps and opens to his right, then runs ~7.7 m on a line about 60 deg right of his start facing, arms forming the pocket at the end (~2.8 s); he ends running.",
+   "verdict": "usable",
+   "use": "HB stance start for a stretch/sweep/toss to the right.",
+   "notes": "Ball dot at 2.77 s is the pocket/hands. Ends at speed.",
+   "detector_wrong": [
+    "lateral (he runs forward-right after turning, not a side shuffle)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0362_1_2_HB_Stance_2_p_IJ": {
   "category": "PrePlay",
@@ -7846,7 +7914,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback out of stance, runs flat to his right, takes the ball",
+   "desc": "P01 starts in a halfback two-point crouch, turns and runs almost flat to his right (~7.4 m), forms the pocket and secures the ball at ~2.0 s, then starts to turn upfield; he ends running with the ball.",
+   "verdict": "usable",
+   "use": "HB stance start for a toss/pitch or stretch handoff to the right, ball taken at ~2 s.",
+   "notes": "The ball at 2.0-3.0 s looks like the received handoff/pitch rather than a false read (he holds it tucked).",
+   "detector_wrong": [
+    "lateral (he turns and runs to his right, not a shuffle)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0364_1_2_HB_Stance_2": {
   "category": "PrePlay",
@@ -7961,7 +8040,15 @@
    "near-duplicate of ['MADNMAY04_0339_2_2_HB_Stance_2_p_IJ']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback step out of stance, then frozen pose",
+   "desc": "P01 starts in a halfback two-point crouch, steps forward into a pocket over ~1.6 s, then holds one frozen half-squat pose in place to the end (5.1 s).",
+   "verdict": "duplicate",
+   "use": "Same as MADNMAY04_0339_2_2_HB_Stance_2_p_IJ: only the first ~1.6 s, HB stance start.",
+   "notes": "Frame-for-frame the same as MADNMAY04_0339_2_2_HB_Stance_2_p_IJ, including the frozen last 3.4 s; keep 0339.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0942_1_QB_preplay_IJ": {
   "category": "PrePlay",
@@ -8523,7 +8610,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB under centre rises, points left, resettles",
+   "desc": "P01 starts in the under-centre crouch, rises up at ~0.5 s and points to his left with one arm (~0.5-1.5 s), then sinks back under centre by ~2 s and holds that crouch to the end.",
+   "verdict": "usable",
+   "use": "QB quick audible / line call from under centre before the snap.",
+   "notes": "Held still from ~2.2 s to 4.5 s (flat pelvis): a usable hold that can blend into the snap. The ball dot at 2.5 s is his hands under centre.",
+   "detector_wrong": [
+    "arm_extended at 0.27 s (start of the point, fine)",
+    "secures_ball at ~2.5 s (hands under centre)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0972_1_QB_Stance_Under_Center_Quick_Audible_Point_Backwards": {
   "category": "PrePlay",
@@ -8761,7 +8860,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB points to his left, back to hands-up",
+   "desc": "P01 stands in the shotgun stance with hands out, turns slightly and points with his arm to his left (~0.3-1.6 s), then brings his hands back up ready for the snap by ~2.3 s.",
+   "verdict": "usable",
+   "use": "Shotgun QB quick audible/point to a receiver or lineman before the snap.",
+   "notes": "In place. Start and end both in the hands-up shotgun pose.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0980_1_QB_Stance_Under_Center_Pat_Hip": {
   "category": "PrePlay",
@@ -9116,7 +9223,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB hand signal, back to hands-up",
+   "desc": "P01 stands in shotgun, turns ~15 deg right and brings his hands to his chest/face to signal (~0.3-1.6 s), then returns to the hands-out shotgun pose by ~2.3 s.",
+   "verdict": "usable",
+   "use": "Shotgun QB hand-signal / snap-count call before the snap.",
+   "notes": "The ball dot at 0.83 s is his hands at his chest; no ball. 'Arm extended' at 2.3 s is his hands going back out for the snap.",
+   "detector_wrong": [
+    "secures_ball at ~0.83 s (hands at chest)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_0988_1_QB_Stance_Under_Center_Foot_Tap___Look": {
   "category": "PrePlay",
@@ -11430,7 +11548,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Halfback two-point stance, looks around, resettles",
+   "desc": "P01 holds a halfback two-point crouch with hands on his knees, turns his head and shoulders to look left then right (~0.5-3.8 s) and settles back facing forward; he stays in place.",
+   "verdict": "usable",
+   "use": "HB pre-snap idle/fidget during an audible.",
+   "notes": "In place, starts and ends in the same crouch, so it can loop with the HB stance idle.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "MADNMAY04_1589_1_HB_Stance_2Point_Subtle_False_Start_variation1": {
   "category": "PrePlay",
@@ -22042,7 +22168,18 @@
   "review": [
    "near-duplicate of ['P_DL_4POINT_AINIM_LOOPING_STANCE', 'Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point defensive line stance, held still",
+   "desc": "P01 holds a four-point stance (both hands down, hips up) for the whole 2.5 s with no visible movement.",
+   "verdict": "usable",
+   "use": "DL four-point stance hold before the snap (base for the 4pt fidgets).",
+   "notes": "Completely static (flat pelvis line), so it loops trivially. Same pose as P_DL_4POINT_AINIM_LOOPING_STANCE (not loaded); not a duplicate of Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01, which really moves the back foot.",
+   "detector_wrong": [
+    "near-duplicate of Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01 (that one has a visible back-foot reset)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "PrePlay_HurryUp_QB_15_Running_D1_VeryUrgent": {
   "category": "PrePlay",
@@ -36883,7 +37020,18 @@
   "review": [
    "near-duplicate of ['Stance_Shotgun_EliManning', 'Stance_Shotgun_Flacco']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB stance hold (right foot back)",
+   "desc": "P01 holds a shotgun stance with hands out at waist height and a staggered stance, for 1 s with no visible movement.",
+   "verdict": "usable",
+   "use": "Shotgun QB pre-snap idle hold.",
+   "notes": "Static, loops trivially. Its foot stagger is the mirror of Stance_Shotgun_EliManning (the other foot is back), so it is not a duplicate of it.",
+   "detector_wrong": [
+    "near-duplicate of Stance_Shotgun_EliManning (the back foot is the other one)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_19_Idle_QBSG_CamNewton_v1": {
   "category": "PrePlay",
@@ -37316,7 +37464,15 @@
   "review": [
    "near-duplicate of ['Stance_Shotgun_CarsonPalmer', 'Stance_Shotgun_TomBrady']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB stance hold",
+   "desc": "P01 holds a shotgun stance, hands out at waist height and one foot dropped back, for 1 s with no visible movement.",
+   "verdict": "usable",
+   "use": "Shotgun QB pre-snap idle hold.",
+   "notes": "Static, loops trivially. Looks the same as Stance_Shotgun_CarsonPalmer (not loaded) to within a few cm; this is the loaded/played copy (105 plays), so keep this one.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_19_Idle_QBSG_RusselWilson_v1": {
   "category": "PrePlay",
@@ -37960,7 +38116,15 @@
   "review": [
    "near-duplicate of ['Preplay_19_Fidget_QBUC_DakPrescott_v2']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-centre QB stance hold",
+   "desc": "P01 holds the under-centre crouch, knees bent and hands low in front, for 2.7 s with no visible movement.",
+   "verdict": "usable",
+   "use": "Under-centre QB pre-snap idle hold.",
+   "notes": "Static. Close to Preplay_19_Fidget_QBUC_DakPrescott_v2 (not loaded), but that one settles his hands together under centre; this one is a frozen hold. Keep both as idle/fidget pair.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_19_Idle_QBUC_RusselWilson_v1": {
   "category": "PrePlay",
@@ -38180,7 +38344,18 @@
   "review": [
    "near-duplicate of ['Preplay_19_Fidget_QBUC_TomBrady_v1']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-centre QB stance hold, hands under centre",
+   "desc": "P01 holds the under-centre crouch with his hands together low in front (where the snap comes) for 2.7 s with no visible movement.",
+   "verdict": "usable",
+   "use": "Under-centre QB pre-snap idle hold.",
+   "notes": "Static. The ball dot is his hands under centre; he is not the carrier. Preplay_19_Fidget_QBUC_TomBrady_v1 (not loaded) is the same stance with small hand/head fidgets, so not a duplicate.",
+   "detector_wrong": [
+    "role carrier (hands under centre, no ball)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_19_Jog_D3_5_to_LB2pt_v1": {
   "category": "PrePlay",
@@ -61566,7 +61741,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance, small sink and settle",
+   "desc": "P01 holds a three-point stance (one hand down) and sinks his hips a couple of centimetres and back up around 0.4-0.9 s; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL three-point pre-snap fidget.",
+   "notes": "Very small movement. Start and end match, so it blends with the 3pt hold.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Adjust_Stance_03": {
   "category": "PrePlay",
@@ -61686,7 +61869,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_02']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance, held still",
+   "desc": "P01 holds the same three-point stance as Adjust_Stance_02 for 1.3 s with no visible movement at all.",
+   "verdict": "mislabelled",
+   "use": "DL three-point stance hold (static idle), not a fidget.",
+   "notes": "Named an 'adjust stance' fidget but nothing moves (flat pelvis, identical frames). Fine as the static base hold.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Adjust_Stance_04": {
   "category": "PrePlay",
@@ -61806,7 +61997,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_12']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance, back-leg shift",
+   "desc": "P01 holds a wide-stagger three-point stance and shifts his back leg/hips slightly around 0.3-0.6 s before settling back; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL three-point pre-snap fidget.",
+   "notes": "Not a duplicate of Adjust_Stance_12: this is the long-stagger stance (back leg far back, like 02/03), while 12 is the narrower stance shared with 13/15.",
+   "detector_wrong": [
+    "near-duplicate of Preplay_Fidgets_DL_3pt_Adjust_Stance_12 (different stance width)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Adjust_Stance_05": {
   "category": "PrePlay",
@@ -62709,7 +62911,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_04']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance (narrow), slight arm shift",
+   "desc": "P01 holds a narrower three-point stance and shifts his free arm and weight slightly around 0.3-0.7 s; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL three-point pre-snap fidget (narrow-stance set with 13 and 15).",
+   "notes": "Very small movement.",
+   "detector_wrong": [
+    "near-duplicate of Preplay_Fidgets_DL_3pt_Adjust_Stance_04 (different stance width)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Adjust_Stance_13": {
   "category": "PrePlay",
@@ -62829,7 +63042,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_15']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance (narrow), tiny shifts",
+   "desc": "P01 holds the narrow three-point stance for 2.6 s with only tiny arm and head shifts; he ends where he started.",
+   "verdict": "usable",
+   "use": "DL three-point pre-snap fidget/idle.",
+   "notes": "Movement is so small the sheet can barely separate it from Adjust_Stance_15; they look like separate takes of the same stance (different lengths and slightly different arm poses), not one clip twice.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Adjust_Stance_14": {
   "category": "PrePlay",
@@ -63061,7 +63282,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_3pt_Adjust_Stance_13']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Three-point DL stance (narrow), slight hip dip",
+   "desc": "P01 holds the narrow three-point stance and dips his hips slightly around 0.5-1.0 s, then settles; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL three-point pre-snap fidget.",
+   "notes": "Very small movement; near-identical to Adjust_Stance_13 but appears to be a separate take.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_3pt_Back_Foot_Reset_01": {
   "category": "PrePlay",
@@ -64247,7 +64476,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_4pt_Adjust_Stance_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point DL stance, small hip rock",
+   "desc": "P01 holds a four-point stance and rocks his hips slightly (two small rises at ~0.2 and ~0.6 s) with a small hand shift; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL four-point pre-snap fidget.",
+   "notes": "Short (1.1 s), small movement.",
+   "detector_wrong": [
+    "near-duplicate of Preplay_Fidgets_DL_4pt_Adjust_Stance_03 (03 does not move)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_4pt_Adjust_Stance_02": {
   "category": "PrePlay",
@@ -64479,7 +64719,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_4pt_Adjust_Stance_01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point DL stance, held still",
+   "desc": "P01 holds a four-point stance for 1.2 s with no visible movement.",
+   "verdict": "mislabelled",
+   "use": "DL four-point stance hold (static idle), not a fidget.",
+   "notes": "Named an 'adjust stance' fidget but nothing visibly moves (one tiny blip in the pelvis plot).",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_4pt_Adjust_Stance_04": {
   "category": "PrePlay",
@@ -64823,7 +65071,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_4pt_Back_Foot_Reset_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point DL stance, back foot lift",
+   "desc": "P01 holds a four-point stance, lifts his hips a little and shifts his back foot around 0.2-0.6 s, then settles back; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL four-point pre-snap fidget.",
+   "notes": "Similar to Back_Foot_Reset_03 (both shift the back foot) but a separate, smaller take.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_4pt_Adjust_Stance_07": {
   "category": "PrePlay",
@@ -65281,7 +65537,18 @@
   "review": [
    "near-duplicate of ['P_DL_4POINT_AINIM_LOOPING_STANCE', 'PrePlay_Def_4pt_cycle']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point DL stance, back foot reset",
+   "desc": "P01 holds a four-point stance and resets his back foot (lifts and replants it, ~0.6-1.3 s) with a slight hip rock; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL four-point pre-snap fidget.",
+   "notes": "Not a duplicate of PrePlay_Def_4pt_cycle or P_DL_4POINT_AINIM_LOOPING_STANCE, which are both frozen holds.",
+   "detector_wrong": [
+    "near-duplicate of PrePlay_Def_4pt_cycle / P_DL_4POINT_AINIM_LOOPING_STANCE (those are static)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_4pt_Back_Foot_Reset_02": {
   "category": "PrePlay",
@@ -65513,7 +65780,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DL_4pt_Adjust_Stance_06']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Four-point DL stance, back foot reset with hip rock",
+   "desc": "P01 holds a four-point stance and lifts his hips twice (~0.2 and ~0.6 s) while resetting his back foot, then settles; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "DL four-point pre-snap fidget.",
+   "notes": "The clearest of the 4pt foot resets.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_DL_4pt_Back_Foot_Reset_04": {
   "category": "PrePlay",
@@ -68512,7 +68787,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_Adjust_Stance_03', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_01', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Offensive lineman three-point stance, small weight shifts",
+   "desc": "P01 holds an offensive-line three-point stance (one hand down, the other resting on his thigh) with small weight shifts; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "OL three-point pre-snap fidget.",
+   "notes": "Very small movement. The ball dot at 0.77-1.0 s is his free hand resting on his knee; no ball.",
+   "detector_wrong": [
+    "secures_ball at 0.77 s (free hand on knee)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_Adjust_Stance_03": {
   "category": "PrePlay",
@@ -68635,7 +68921,15 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_Adjust_Stance_02', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_01', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Offensive lineman three-point stance, small weight shifts",
+   "desc": "P01 holds an offensive-line three-point stance with small hip dips (~0.5 s, ~2.3 s); he ends in the same stance.",
+   "verdict": "usable",
+   "use": "OL three-point pre-snap fidget.",
+   "notes": "Very small movement; same stance as the other OL 3pt fidgets but a different take.",
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_Adjust_Stance_04": {
   "category": "PrePlay",
@@ -68999,7 +69293,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_Adjust_Stance_02', 'Preplay_Fidgets_OL_3pt_Adjust_Stance_03', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Offensive lineman three-point stance, back foot resets",
+   "desc": "P01 holds an offensive-line three-point stance and resets his feet with two small hip bumps (~0.5 and ~0.9 s); he ends in the same stance.",
+   "verdict": "usable",
+   "use": "OL three-point pre-snap fidget.",
+   "notes": "The ball dot is his free hand on his knee; he is a lineman, not a carrier.",
+   "detector_wrong": [
+    "role carrier (free hand on knee read as the ball)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_Back_Foot_Reset_02": {
   "category": "PrePlay",
@@ -69251,7 +69556,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_Adjust_Stance_02', 'Preplay_Fidgets_OL_3pt_Adjust_Stance_03', 'Preplay_Fidgets_OL_3pt_Back_Foot_Reset_01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Offensive lineman three-point stance, back foot reset",
+   "desc": "P01 holds an offensive-line three-point stance, rises a little twice (~0.4 and ~0.9 s) while resetting his back foot, and settles back; he ends in the same stance.",
+   "verdict": "usable",
+   "use": "OL three-point pre-snap fidget (the most visible of the OL set).",
+   "notes": "Ball dot at 0.63-1.5 s is his free hand on his knee.",
+   "detector_wrong": [
+    "secures_ball at 0.63 s (free hand on knee)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Look_Back_01": {
   "category": "PrePlay",
@@ -69366,7 +69682,19 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Centre in stance turns to look back over his left shoulder",
+   "desc": "The centre (P01) in his three-point stance turns his shoulders ~40 deg to his left to look back (~0.4-2.2 s), then turns back and resettles over the ball; he ends in the starting stance.",
+   "verdict": "usable",
+   "use": "Centre pre-snap fidget: checking the QB/backfield before the snap.",
+   "notes": "Ends in the same stance as he starts. The ball dot is his hand by the ball/knee.",
+   "detector_wrong": [
+    "ambiguous end state (he ends in his three-point stance)",
+    "role carrier (hand by the ball)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Look_Front_01": {
   "category": "PrePlay",
@@ -69488,7 +69816,19 @@
    "ambiguous end state: P01",
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_C_Look_L_01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Centre in stance, small dip and look ahead",
+   "desc": "The centre (P01) holds his three-point stance, dips his hips slightly (~0.5-2.5 s) and lifts back up while looking ahead; he ends in the starting stance.",
+   "verdict": "usable",
+   "use": "Centre pre-snap fidget.",
+   "notes": "Head direction isn't drawn, so the 'look front' vs Look_L difference can't be confirmed on the sheet; the hip motion differs from Look_L (this one dips, Look_L barely moves), so they are not the same clip.",
+   "detector_wrong": [
+    "ambiguous end state (ends in his three-point stance)",
+    "role carrier (hand by the ball)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Look_L_01": {
   "category": "PrePlay",
@@ -69610,7 +69950,18 @@
    "ambiguous end state: P01",
    "near-duplicate of ['Preplay_Fidgets_OL_3pt_C_Look_Front_01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Centre in stance, slight turn left",
+   "desc": "The centre (P01) holds his three-point stance and turns his shoulders slightly to his left (~1.1-2.3 s), then back; he ends in the starting stance.",
+   "verdict": "usable",
+   "use": "Centre pre-snap fidget (looking down the line to his left).",
+   "notes": "Very small movement; the head turn itself isn't drawn.",
+   "detector_wrong": [
+    "ambiguous end state (ends in his three-point stance)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Look_R_01": {
   "category": "PrePlay",
@@ -69725,7 +70076,19 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Centre in stance, slight turn right",
+   "desc": "The centre (P01) holds his three-point stance, sinks slightly and turns his shoulders a little to his right (~1.2-2.9 s), then rises back; he ends in the starting stance.",
+   "verdict": "usable",
+   "use": "Centre pre-snap fidget (looking down the line to his right).",
+   "notes": "Small movement; head turn not drawn.",
+   "detector_wrong": [
+    "ambiguous end state (ends in his three-point stance)",
+    "role carrier (hand by the ball)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Point_D1_01": {
   "category": "PrePlay",
@@ -71621,7 +71984,20 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lineman in stance raises a fist/hand signal",
+   "desc": "P01 holds a three-point lineman stance, raises his free arm up to signal (open hand then fist, ~2.5-5 s) with a small hip pop at ~5.3 s, then settles back; he ends in the starting stance.",
+   "verdict": "usable",
+   "use": "OL/DL/centre pre-snap line call or signal; long (7.5 s) idle with a signal in it.",
+   "notes": "The ball dot is his free hand by his knee; he has no ball.",
+   "detector_wrong": [
+    "ambiguous end state (ends in his three-point stance)",
+    "role carrier (free hand read as ball)",
+    "arm_extended at 3.23 s is the signal (fair)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_OL_DL_3pt_Fist_By_Hip_01": {
   "category": "PrePlay",
@@ -73837,7 +74213,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Look_Around_02M', 'Preplay_Fidgets_WR_Look_Around_03M']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver two-point stance, barely moving",
+   "desc": "P01 stands in a receiver's two-point stance (one foot well back, slight forward lean) for 6.5 s; any arm swing is too small to see on the sheet and the body stays still.",
+   "verdict": "usable",
+   "use": "WR pre-snap idle/fidget at the line.",
+   "notes": "The arm swing the name promises can't be seen on the sheet (pelvis flat, arms near the body); check in-engine. The 02M version is the same stance mirrored (other foot back). Not clearly the same as the Look_Around clips; the sheet can't separate arm-swing from look-around.",
+   "detector_wrong": [
+    "arm_extended at 5.63 s (no visible arm extension)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_WR_Arm_Swinging_02M": {
   "category": "PrePlay",
@@ -73965,7 +74352,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Look_Around_02']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Receiver two-point stance (mirrored), barely moving",
+   "desc": "P01 stands in a receiver's two-point stance with the other foot back (mirror of Arm_Swinging_02) for 4.8 s; the body stays still and any arm swing is too small to see.",
+   "verdict": "usable",
+   "use": "WR pre-snap idle/fidget at the line, opposite foot back.",
+   "notes": "Arm swing not visible on the sheet; check in-engine. Mirror of Arm_Swinging_02.",
+   "detector_wrong": [
+    "arm_extended at 3.67 s (no visible arm extension)"
+   ],
+   "batch": "medium_PrePlay_001"
+  }
  },
  "Preplay_Fidgets_WR_Arm_Swinging_03": {
   "category": "PrePlay",
@@ -74093,7 +74491,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Look_Around_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance hold, left foot forward",
+   "desc": "P01 holds a receiver's two-point stance (left foot forward, right foot back, knees bent, hands hanging) for 6 s with almost no visible movement; no step or turn.",
+   "verdict": "usable",
+   "use": "WR/TE pre-snap set stance idle (left foot up).",
+   "notes": "The arm swing the name promises is too small to see on the sheet. It looks the same as Preplay_Fidgets_WR_Look_Around_03 but the lengths differ (6.03 vs 5.77 s), so it is not frame-identical; the difference (arms vs head) can't be settled here. Loops: pose and pelvis flat throughout.",
+   "detector_wrong": [
+    "arm extended at 4.77 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Preplay_Fidgets_WR_Arm_Swinging_03M": {
   "category": "PrePlay",
@@ -76021,7 +76430,19 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02M']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance hold, left foot forward",
+   "desc": "P01 holds a two-point receiver stance (left foot forward) for 4.6 s; only tiny head/arm movement, feet planted, facing fixed.",
+   "verdict": "usable",
+   "use": "WR/TE pre-snap set stance idle (left foot up).",
+   "notes": "The head look-around is not visible on the sheet (head direction isn't drawn). Same stance as the _03 versions; not frame-identical to its flagged pair Preplay_Fidgets_WR_Arm_Swinging_02M (that one is the mirrored, right-foot-forward set). Loops cleanly.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)",
+    "near-duplicate of Preplay_Fidgets_WR_Arm_Swinging_02M (02M versions are the mirrored right-foot-forward stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Preplay_Fidgets_WR_Look_Around_02M": {
   "category": "PrePlay",
@@ -76151,7 +76572,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02', 'Preplay_Fidgets_WR_Look_Around_03M']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance hold, right foot forward (mirror)",
+   "desc": "P01 holds a two-point receiver stance with the right foot forward and left back (the mirror of the non-M clips) for 6.5 s; feet planted, almost no visible movement.",
+   "verdict": "usable",
+   "use": "WR/TE pre-snap set stance idle (right foot up), e.g. receivers aligned on the other side.",
+   "notes": "Look-around not visible on the sheet. Looks the same as Preplay_Fidgets_WR_Look_Around_03M apart from length (6.5 vs 6.8 s); can't tell the head motion apart here. Loops cleanly.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Preplay_Fidgets_WR_Look_Around_03": {
   "category": "PrePlay",
@@ -76279,7 +76711,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance hold, left foot forward",
+   "desc": "P01 holds a two-point receiver stance (left foot forward) for 5.8 s; feet planted and facing fixed, only very small upper-body movement.",
+   "verdict": "usable",
+   "use": "WR/TE pre-snap set stance idle (left foot up).",
+   "notes": "Look-around not visible. Sheet looks like Preplay_Fidgets_WR_Arm_Swinging_03 but lengths differ, so not frame-identical. Loops cleanly.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Preplay_Fidgets_WR_Look_Around_03M": {
   "category": "PrePlay",
@@ -76409,7 +76852,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_WR_Arm_Swinging_02', 'Preplay_Fidgets_WR_Look_Around_02M']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance hold, right foot forward (mirror)",
+   "desc": "P01 holds a two-point receiver stance with the right foot forward for 6.8 s; feet planted, almost no visible movement.",
+   "verdict": "usable",
+   "use": "WR/TE pre-snap set stance idle (right foot up).",
+   "notes": "Look-around not visible on the sheet; looks the same as Look_Around_02M apart from length. Loops cleanly.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Preplay_Fidgets_WR_Look_At_Palms_01": {
   "category": "PrePlay",
@@ -80947,7 +81401,19 @@
   "review": [
    "near-duplicate of ['PrePlay_Def_3pt_BalkMove_version01']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "D-lineman down stance hold",
+   "desc": "P01 holds a defensive lineman's down stance (low hips ~0.75 m, hand on the ground, staggered feet) for 3.7 s with only a tiny sway; no movement.",
+   "verdict": "usable",
+   "use": "DL pre-snap stance idle (3-technique, 5-technique, nose).",
+   "notes": "Loops cleanly (flat pelvis, same pose throughout). Whether one or both hands are down is hard to tell from the sheet. It is NOT a duplicate of PrePlay_Def_3pt_BalkMove_version01: that clip has a balk (hips rise ~0.1-0.4 s), this one is a steady hold.",
+   "detector_wrong": [
+    "near-duplicate of PrePlay_Def_3pt_BalkMove_version01 (that one has a balk/hip rise at the start; this is a steady hold)",
+    "ends on all fours (it is the lineman's down stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "Stance_FB_3pt": {
   "category": "PrePlay",
@@ -88036,7 +88502,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, 45 deg to his right (average)",
+   "desc": "From a two-point stance (left foot forward) P01 dips at ~0.3 s, turns ~50 deg right and runs off forward-right, covering 4.0 m in 1.4 s (peak 6.3 m/s).",
+   "verdict": "usable",
+   "use": "WR/TE release off the line at a forward-right angle for a user-controlled receiver (average quickness).",
+   "notes": "Transition from stance into a run; not a loop. Ends mid-stride.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D2_Elite_LF": {
   "category": "PrePlay",
@@ -88140,7 +88617,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, 45 deg to his right (elite)",
+   "desc": "From a two-point stance (left foot forward) P01 sinks lower (hips ~0.68 m at ~0.3 s), turns ~46 deg right and explodes forward-right, 4.4 m in 1.3 s (peak 6.3 m/s).",
+   "verdict": "usable",
+   "use": "Elite WR release off the line at a forward-right angle for a user-controlled receiver.",
+   "notes": "Deeper, quicker dip than the Average/Good versions. Transition, not a loop.",
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D2_Good_LF": {
   "category": "PrePlay",
@@ -88258,7 +88743,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, forward then bending right (good)",
+   "desc": "From a two-point stance (left foot forward) P01 pushes off forward and bends ~40 deg to his right, 4.0 m in 1.2 s (peak 6.0 m/s).",
+   "verdict": "usable",
+   "use": "WR/TE release off the line at a forward-right angle (good quickness).",
+   "notes": "Path starts straight and curves right (travel ~31 deg, facing ~43 deg). Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D3_Average_LF": {
   "category": "PrePlay",
@@ -88375,7 +88871,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, straight to his right (average)",
+   "desc": "From a two-point stance (left foot forward) P01 dips, turns ~90 deg right and runs flat to his right 4.4 m in 1.4 s (peak 6.7 m/s), upright by the end.",
+   "verdict": "usable",
+   "use": "WR/slot release flat to his right (motion-style or flat route start) for a user-controlled receiver.",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D3_Elite_LF": {
   "category": "PrePlay",
@@ -88493,7 +89000,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, straight to his right (elite)",
+   "desc": "From a two-point stance (left foot forward) P01 drops his hips, turns ~87 deg right and runs to his right 4.0 m in 1.1 s (peak 6.3 m/s).",
+   "verdict": "usable",
+   "use": "Elite WR release flat to his right.",
+   "notes": "The 'arm extended' at 0.53 s is a normal running arm swing. Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.53 s (running arm swing)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D3_Good_LF": {
   "category": "PrePlay",
@@ -88611,7 +89129,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, straight to his right (good)",
+   "desc": "From a two-point stance (left foot forward) P01 dips (hips ~0.65 m at ~0.4 s), turns ~92 deg right and runs to his right 3.6 m in 1.1 s (peak 6.4 m/s).",
+   "verdict": "usable",
+   "use": "WR release flat to his right (good quickness).",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D7_Average_LF": {
   "category": "PrePlay",
@@ -88729,7 +89258,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, straight to his left (average)",
+   "desc": "From a two-point stance (left foot forward) P01 dips, turns ~90 deg left and runs to his left 4.5 m in 1.3 s (peak 6.5 m/s).",
+   "verdict": "usable",
+   "use": "WR/slot release flat to his left for a user-controlled receiver.",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D7_Elite_LF": {
   "category": "PrePlay",
@@ -88833,7 +89373,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, to his left and slightly back (elite)",
+   "desc": "From a two-point stance (left foot forward) P01 sinks, turns ~100 deg left and runs to his left, drifting slightly back, 3.0 m in 1.1 s (peak 6.0 m/s).",
+   "verdict": "usable",
+   "use": "Elite WR release flat to his left (e.g. jet/orbit motion start).",
+   "notes": "Turn slightly passes 90 deg so the path bends a little behind the line. Transition, not a loop.",
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D7_Good_LF": {
   "category": "PrePlay",
@@ -88951,7 +89499,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, straight to his left (good)",
+   "desc": "From a two-point stance (left foot forward) P01 dips, turns ~86 deg left and runs to his left 4.2 m in 1.2 s (peak 7.1 m/s).",
+   "verdict": "usable",
+   "use": "WR release flat to his left (good quickness).",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D8_Average_LF": {
   "category": "PrePlay",
@@ -89069,7 +89628,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, 45 deg to his left (average)",
+   "desc": "From a two-point stance (left foot forward) P01 dips at ~0.4 s, turns ~46 deg left and runs forward-left 3.2 m in 1.2 s (peak 6.1 m/s).",
+   "verdict": "usable",
+   "use": "WR/TE release off the line at a forward-left angle (average quickness).",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D8_Elite_LF": {
   "category": "PrePlay",
@@ -89187,7 +89757,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, 45 deg to his left (elite)",
+   "desc": "From a two-point stance (left foot forward) P01 dips, turns ~40 deg left and runs forward-left 4.2 m in 1.3 s (peak 6.1 m/s).",
+   "verdict": "usable",
+   "use": "Elite WR release at a forward-left angle.",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_to_User_D8_Good_LF": {
   "category": "PrePlay",
@@ -89305,7 +89886,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR release from stance, forward-left (good)",
+   "desc": "From a two-point stance (left foot forward) P01 dips at ~0.5 s, turns ~49 deg left and runs forward-left 4.3 m in 1.4 s (peak 6.9 m/s).",
+   "verdict": "usable",
+   "use": "WR/TE release off the line at a forward-left angle (good quickness).",
+   "notes": "Transition, not a loop.",
+   "detector_wrong": [
+    "arm extended at 0.00 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "WR_Stance_v1": {
   "category": "PrePlay",
@@ -89427,7 +90019,18 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "WR two-point stance pose, left foot forward",
+   "desc": "A 0.17 s single pose of a receiver's two-point stance: left foot forward, right foot back, knees bent, hands hanging.",
+   "verdict": "usable",
+   "use": "Static WR/TE set stance pose (blend target / hold frame).",
+   "notes": "Only a pose, not motion; same stance as the Preplay_Fidgets_WR (non-M) clips.",
+   "detector_wrong": [
+    "arm extended at 0.07 s (arms hang in the stance)"
+   ],
+   "batch": "medium_PrePlay_002"
+  }
  },
  "madnaug04_0116_1_1_Pre_Play_Dead_Ball_Trans_DL_4pt_TO_Obv_Offsides_TO_Stand_and_argue": {
   "category": "PrePlay",
@@ -89549,7 +90152,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "D-lineman jumps offside from a 4-point stance, then backs off arguing",
+   "desc": "P01 starts in a four-point stance, lunges forward ~1 m out of it (the obvious offside) at ~0.4-0.9 s, stands up by ~1.4 s, turns, and walks back ~3 m while arguing with an arm pointed out in front (~2.1-2.9 s), ending standing upright facing forward.",
+   "verdict": "usable",
+   "use": "Dead-ball neutral-zone infraction / encroachment reaction for a defensive lineman.",
+   "notes": "Net travel is 1.6 m backward because the forward lunge is followed by the walk back. Usable as one piece, 0-3.8 s.",
+   "batch": "medium_PrePlay_002"
+  }
  },
  "madnjun04_0169_1_OL_Flinch_from_3_pt_stance": {
   "category": "PrePlay",

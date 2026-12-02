@@ -118,7 +118,18 @@
    "near-duplicate of ['15_FLD_PLYR_Injury_Back_Hand_V1']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player lies on his back, hands at his middle, legs shifting",
+   "desc": "One man already lying face-up at the start, head to one side, hands held together at his chest/stomach (clutching the arm). He stays on his back the full 10 s, bending and straightening his knees; he never gets up.",
+   "verdict": "usable",
+   "use": "Injury lie-down loop on the back (arm injury) while the trainer comes out; whole 10 s is usable and loops.",
+   "notes": "Same capture frame for frame as 15_FLD_PLYR_Injury_Back_Hand_V1; keep this one. The 'ball' dot is his hands at his chest. Which arm he holds can't be told from the sheet.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands clutching his arm)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Arm_V2": {
   "category": "Injuries",
@@ -244,7 +255,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, knees up, hands clutching his middle",
+   "desc": "One man lies face-up with both knees bent up and his hands held at his stomach/forearm for the whole 10 s, shifting slightly. Near the very end he lifts one leg high; he never gets up.",
+   "verdict": "usable",
+   "use": "Injury lie-down on the back (arm injury) for the trainer presentation; 0-9.5 s loops well.",
+   "notes": "The leg kicked up straight at ~10 s is a poor loop/blend point; cut before ~9.5 s. 15_FLD_PLYR_Injury_Back_Hand_V2 has the same body motion with the hands placed slightly differently.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands at his midsection)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Arm_V3": {
   "category": "Injuries",
@@ -358,7 +381,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back curls up holding his arm, lies back down",
+   "desc": "One man lies face-up, then curls up into a half sit-up holding his arm against his chest at ~2-5.5 s, and lies back down from ~6.5 s with a knee up. He stays down for the whole 10 s.",
+   "verdict": "usable",
+   "use": "Injury on the back with a curl-up clutching the arm; trainer presentation.",
+   "notes": "Ends lying on his back, so a back get-up follows. 15_FLD_PLYR_Injury_Back_Hand_V3 has the same body motion.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands at his chest)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Back_V1": {
   "category": "Injuries",
@@ -484,7 +518,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player flat on his back, hands on his chest, legs stretching",
+   "desc": "One man lies face-up for the whole 10 s with his hands on his chest/stomach, alternately bending and straightening his legs; by the end both legs are stretched out flat. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lie-down while play stops and the trainer comes out; whole clip usable.",
+   "notes": "Hands stay at the chest/stomach; he never reaches under to his back that the sheet shows.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands on his chest)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Back_V2": {
   "category": "Injuries",
@@ -598,7 +644,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back with knees up, hands at his chest",
+   "desc": "One man lies face-up with both knees bent up and his hands at his chest/stomach for the whole 10 s, rocking slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lie-down loop for the trainer presentation.",
+   "notes": "Very little movement; loops easily.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Foot_V1": {
   "category": "Injuries",
@@ -712,7 +769,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player rocks between curled up and lying back, clutching his foot",
+   "desc": "One man starts curled up on the ground pulling a knee in to grab his foot, rolls back onto his back at ~2-3.5 s, curls up again at ~4.5-7 s, rolls back again and is curling once more at the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot/ankle injury writhing on the ground for the trainer presentation.",
+   "notes": "Pose at the end is curled on his back/side, so a get-up needs a blend from a curled pose. Hands at the foot are inferred from the pulled-in knee.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Foot_V2": {
   "category": "Injuries",
@@ -838,7 +903,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player lies back, then sits up reaching for his leg",
+   "desc": "One man lies face-up for ~2.5 s, then sits up at ~3 s and stays sitting with one leg out, leaning forward with his hands at his knee/shin to the end of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot/leg injury where the player sits up holding the leg while the trainer arrives; the sitting part (3-10 s) loops.",
+   "notes": "Ends sitting, so the follow-on get-up must start from sitting.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands at his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Foot_V3": {
   "category": "Injuries",
@@ -952,7 +1028,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player sits on the ground holding his leg",
+   "desc": "One man sits on the turf for the whole 10 s, propped on his hands or leaning forward over a bent knee, with the other leg out. He never lies down or gets up.",
+   "verdict": "usable",
+   "use": "Seated foot/ankle injury pose for the trainer presentation; whole clip loops.",
+   "notes": "He is sitting the whole time, not lying on his back despite the 'Back' family name.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Hand_V1": {
   "category": "Injuries",
@@ -1073,7 +1157,18 @@
    "near-duplicate of ['15_FLD_PLYR_Injury_Back_Arm_V1']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Same take as 15_FLD_PLYR_Injury_Back_Arm_V1",
+   "desc": "One man lies face-up with his hands together at his chest, shifting his knees, for the full 10 s; every frame matches 15_FLD_PLYR_Injury_Back_Arm_V1.",
+   "verdict": "duplicate",
+   "use": "Use 15_FLD_PLYR_Injury_Back_Arm_V1 instead.",
+   "notes": "Frame-for-frame identical to 15_FLD_PLYR_Injury_Back_Arm_V1 on the sheet, including the hand positions.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Hand_V2": {
   "category": "Injuries",
@@ -1199,7 +1294,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, knees up, holding his hand at his middle",
+   "desc": "One man lies face-up with knees bent and his hands at his stomach for the whole 10 s, lifting one leg high at the very end; he never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lie-down on the back for the trainer presentation; 0-9.5 s loops.",
+   "notes": "Body motion is the same as 15_FLD_PLYR_Injury_Back_Arm_V2; only the hand position differs slightly (a few cm), so it is close to a duplicate. Cut before the leg kick at ~10 s.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Hand_V3": {
   "category": "Injuries",
@@ -1320,7 +1427,18 @@
    "quality: P01 below ground",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back curls up holding his hand, lies back down",
+   "desc": "One man lies face-up, curls into a half sit-up clutching his hand to his chest at ~2-5.5 s, then lies back down with a knee up and stays down to 10 s.",
+   "verdict": "usable",
+   "use": "Hand injury on the back with a curl-up; trainer presentation.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Back_Arm_V3 with slightly different hand placement. The 'below ground' flag fits the far leg dipping just under the turf at ~8.9-10 s on the side view; minor.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Knee_V1": {
   "category": "Injuries",
@@ -1434,7 +1552,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, propping up on his elbows now and then",
+   "desc": "One man lies face-up, lifts his head and shoulders onto his elbows at ~1 s and again at ~7.5 s, pulls a knee up in places, and lies back flat with legs out by the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lie-down on the back for the trainer presentation.",
+   "notes": "Hands rarely show at the knee on the sheet; the knee is inferred from the leg movement.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Knee_V2": {
   "category": "Injuries",
@@ -1560,7 +1686,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back half sits up reaching for his knee",
+   "desc": "One man lies face-up, rises onto his elbows/half sits up reaching toward his leg at ~4.5-6.5 s, lies back down and ends with his hands at his chest at ~9.5-10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury on the back with a reach toward the knee; trainer presentation.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 9.5 s is his hands at his chest)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Knee_V3": {
   "category": "Injuries",
@@ -1674,7 +1811,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back with one leg held up, writhing",
+   "desc": "One man lies face-up holding one leg raised with the knee bent up in the air for most of the 10 s, twisting his upper body side to side. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury writhing on the back (leg held up) for the trainer presentation.",
+   "notes": "The 360-degree 'turn' is the upper body twisting while lying, not him spinning round.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Leg_V1": {
   "category": "Injuries",
@@ -1800,7 +1945,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player still on his back with one knee up",
+   "desc": "One man lies face-up with one knee bent up and his hands at his stomach/thigh for the whole 10 s, moving very little. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lie-down on the back; quiet loop for the trainer presentation.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Leg_V2": {
   "category": "Injuries",
@@ -1914,7 +2070,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back lifts his shoulders holding his leg",
+   "desc": "One man lies face-up and twice lifts his head and shoulders off the ground (~2-3.5 s and ~5.5-7 s) with his hands at his hip/thigh, lying back in between and at the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Shoulder_V1": {
   "category": "Injuries",
@@ -2028,7 +2194,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back holding his shoulder, legs kicking",
+   "desc": "One man lies face-up with a hand up at his shoulder/neck for the whole 10 s, rolling slightly and bending and kicking his legs. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury lie-down on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Shoulder_V2": {
   "category": "Injuries",
@@ -2142,7 +2318,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back clutching his shoulder",
+   "desc": "One man lies face-up with a hand at his shoulder for the whole 10 s, rolling a little and drawing one knee up at times. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury lie-down on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Back_Shoulder_V3": {
   "category": "Injuries",
@@ -2268,7 +2454,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back rolls partly to his side holding his shoulder",
+   "desc": "One man lies face-up holding his shoulder, rolls partly onto his side with the arm up by his head at ~6.5-9 s, and is back on his back/side at 10 s with a knee up. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury on the back with some rolling; trainer presentation.",
+   "notes": "Ends between back and side; the get-up should be one from the back or side.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Arm_V1": {
   "category": "Injuries",
@@ -2382,7 +2580,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees cradling his arm",
+   "desc": "One man is down on his knees, head low, with one arm tucked to his chest and the other hand on the turf, for the whole 10 s; he rises to kneel upright briefly at ~5.5 s and goes back down to all fours. He never gets up.",
+   "verdict": "usable",
+   "use": "Arm injury on hands and knees for the trainer presentation; get-up from all fours follows.",
+   "notes": "He is on his knees/all fours (pelvis ~0.45 m) the whole time, not lying on his front.",
+   "detector_wrong": [
+    "ends on front (he is on his hands and knees)",
+    "carrier role (no ball: the dot is his tucked arm)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Back_V1": {
   "category": "Injuries",
@@ -2494,7 +2704,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees with a hand on his lower back",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s; from ~1.9 s he reaches one hand back onto his lower back and keeps it there while rocking slightly. He never gets up or lies down.",
+   "verdict": "usable",
+   "use": "Back injury on all fours for the trainer presentation; get-up from all fours follows.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Fours_Shoulder_V1; only the free arm differs (hand on back here, hand at shoulder there).",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand on his back)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Foot_V1": {
   "category": "Injuries",
@@ -2608,7 +2830,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on all fours sinks down reaching for his foot, comes back up",
+   "desc": "One man is on his hands and knees; at ~0.7-1.5 s he sinks low onto his side/elbow reaching back toward his foot, then pushes back onto hands and knees by ~2 s and stays there, head down, to the end.",
+   "verdict": "usable",
+   "use": "Foot injury on all fours for the trainer presentation; 2-10 s is a steady all-fours loop.",
+   "notes": "The 'down' at 0.0 s is the dip at ~1 s; he is never standing.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Hand_V1": {
   "category": "Injuries",
@@ -2722,7 +2952,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player kneeling on all fours with his hand tucked in",
+   "desc": "One man kneels, starting fairly upright, then goes to hands and knees with one hand tucked under his chest, head down, for the rest of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury on knees/all fours for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his tucked hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Knee_V1": {
   "category": "Injuries",
@@ -2835,7 +3075,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees, one leg stretched back",
+   "desc": "One man stays on his hands and knees, head down, for the whole 10 s, now and then stretching one leg out behind him. He never lies down or gets up.",
+   "verdict": "usable",
+   "use": "Knee injury on all fours for the trainer presentation; get-up from all fours follows.",
+   "notes": "Pelvis stays ~0.45 m throughout; the 'down' at 9.8 s is a small dip.",
+   "detector_wrong": [
+    "down at 9.8 s (only a small dip; he is on all fours throughout)",
+    "ends on front (he ends on hands and knees)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Leg_V1": {
   "category": "Injuries",
@@ -2949,7 +3201,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on all fours reaching back to his leg",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s; from ~6.5 s one hand reaches back onto the back of his hip/thigh. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg (hamstring) injury on all fours for the trainer presentation.",
+   "detector_wrong": [
+    "ends on front (he is on hands and knees)",
+    "carrier role (no ball: the dot is his hand on his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Fours_Shoulder_V1": {
   "category": "Injuries",
@@ -3047,7 +3310,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees holding his shoulder",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s with one hand held up at his shoulder, rocking slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury on all fours for the trainer presentation.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Fours_Back_V1 with the free hand at the shoulder instead of the back.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Arm_V1": {
   "category": "Injuries",
@@ -3173,7 +3447,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down draws his knees up, curled over his arm",
+   "desc": "One man lies flat face-down at the start, then draws his knees up and curls over onto his side/knees with the arm tucked under his body from ~2 s, staying curled face-down to the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Arm injury face-down/curled for the trainer presentation.",
+   "notes": "End pose is curled face-down, partly on his side (auto 'on side'). The hand dot under the turf at 0.0 s is a slight below-ground hand on the first frame.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his tucked arm)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Arm_V2": {
   "category": "Injuries",
@@ -3416,7 +3702,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down pushes up to all fours holding his lower back",
+   "desc": "One man starts flat face-down, pushes up to hands and knees by ~1 s with a hand on his lower back, sags back down at ~2.5-3.5 s, then pushes up to all fours again by ~4 s and stays there to the end. He never stands.",
+   "verdict": "usable",
+   "use": "Back injury from face-down to all fours; trainer presentation, then a get-up from all fours.",
+   "notes": "Ends on hands and knees, not flat on his front.",
+   "detector_wrong": [
+    "ends on front (he ends on hands and knees)",
+    "ball secured (no ball: the dot is his hand on his back)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Back_V2": {
   "category": "Injuries",
@@ -3542,7 +3841,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player pushes up to his knees then sinks flat face-down holding his back",
+   "desc": "One man starts face-down, pushes up to his knees at ~1-3.5 s, then sinks back down flat on his front at ~4 s and stays there, reaching a hand onto his lower back from ~7.5 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lying face-down for the trainer presentation; 4.5-10 s loops face-down.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 7.6 s is his hand on his back)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Foot_V1": {
   "category": "Injuries",
@@ -3668,7 +3978,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, legs out, writhing",
+   "desc": "One man lies face-down propped on his forearms with his legs stretched out for the whole 10 s, hips rocking and one knee bending, reaching back toward his leg near the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot injury lying face-down for the trainer presentation.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 9.1 s is his hand reaching to his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Foot_V2": {
   "category": "Injuries",
@@ -3794,7 +4115,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down, chest up on his hands, then flat with a knee out",
+   "desc": "One man lies face-down with his chest pushed up on his hands for ~2 s, then lowers flat on his front from ~3 s with one knee bent out to the side, and stays there to 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot injury lying face-down for the trainer presentation; 3-10 s loops.",
+   "detector_wrong": [
+    "ball secured (the dot at 5.7 s is his hand by his head)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Hand_V1": {
   "category": "Injuries",
@@ -3920,7 +4251,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on an elbow, cradling his hand",
+   "desc": "One man lies face-down propped on one elbow with a knee bent out to the side and his hand held in by his face/chest for the whole 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down for the trainer presentation.",
+   "notes": "On the first frame the hand is drawn just under the turf; check for clipping if the clip starts at 0.0 s.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his cradled hand)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Hand_V2": {
   "category": "Injuries",
@@ -4034,7 +4377,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on an elbow, hand tucked under him",
+   "desc": "One man lies face-down propped on an elbow, one leg bent out, with his hand tucked under his chest for the whole 10 s, turning slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his tucked hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Hand_V3": {
   "category": "Injuries",
@@ -4148,7 +4501,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down holding his hand up by his face, starts to rise at the end",
+   "desc": "One man lies face-down/partly on his side holding his hand up by his face for ~9.5 s, then at the very end draws his knees under him and starts pushing up (pelvis rises to ~0.4 m).",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down; the last ~0.5 s can hand off into a get-up from all fours.",
+   "notes": "Steady lying window 0-9.5 s; the rise starts at ~9.5 s.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Knee_V1": {
   "category": "Injuries",
@@ -4262,7 +4626,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player flat face-down, lifts onto his elbows, knee drawn up",
+   "desc": "One man lies flat face-down, lifts onto his elbows with one knee drawn up at ~3-4.5 s, then lies flat face-down with his head down for the rest of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "notes": "A hand is drawn just under the turf at 0.0 s and 10.0 s (small clipping).",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Knee_V2": {
   "category": "Injuries",
@@ -4376,7 +4751,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, chest raised",
+   "desc": "One man lies face-down propped on his forearms with his chest raised for the whole 10 s, shifting a little. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "notes": "A hand dips just below the turf at times (e.g. ~1.1 s, ~3.3 s) on the side view; small clipping.",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Knee_V3": {
   "category": "Injuries",
@@ -4490,7 +4876,14 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, knee drawn up, hips rocking",
+   "desc": "One man lies face-down on his forearms with one knee drawn up to the side for the whole 10 s, hips rocking up and down. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Leg_V1": {
   "category": "Injuries",
@@ -4604,7 +4997,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down pushes up on his hands, lowers back down",
+   "desc": "One man lies face-down, pushes his chest up on straight arms at ~1-4.5 s, then lowers back down onto his forearms and stays face-down to 10 s, a hand reaching toward his leg. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lying face-down for the trainer presentation; 5.5-10 s loops.",
+   "notes": "Hand dot under the turf on the first frame (small clipping).",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Leg_V2": {
   "category": "Injuries",
@@ -4730,7 +5134,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down with one lower leg raised",
+   "desc": "One man lies face-down for the whole 10 s with one lower leg bent up off the ground and a hand under his body/at his hip, shifting slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lying face-down for the trainer presentation.",
+   "notes": "The hand is drawn slightly under the turf at ~0.6-4.4 s on the side view (small clipping).",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand under him)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "15_FLD_PLYR_Injury_Front_Shoulder_V1": {
   "category": "Injuries",
@@ -4985,7 +5401,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down holding his shoulder, rolls onto his side",
+   "desc": "One man lies face-down holding his shoulder for ~7 s, then rolls over onto his side/back at ~7.5-10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury face-down that rolls to the side; trainer presentation.",
+   "notes": "End pose is on his side, not his front; the get-up after must start from the side, or cut at ~7 s for a face-down hold.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand at his shoulder)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
  },
  "2013_FE_Injury_Bench_Var1": {
   "category": "Injuries",

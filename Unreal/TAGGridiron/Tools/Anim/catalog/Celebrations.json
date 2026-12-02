@@ -155,7 +155,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Bouncing dance forward, arm-up leap, wide turn, hands to chest",
+   "desc": "From a crouch he bounces and hops forward about 4 m for the first ~4 s with a big one-arm-up leap at ~1.8 s, does a wide-armed turn at ~6.9 s, then brings both hands to his chest (~8-9.6 s) and stands still to the end.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer (long, 12 s)",
+   "notes": "The hands-at-chest phase ~8-9.6 s is drawn as a ball but is likely the Superman shirt-rip gesture; the sheet cannot show the ball. Last ~2 s (10.3-12.3 s) is plain standing, so it can be cut there.",
+   "detector_wrong": [
+    "spin 6.90 s (a wide-armed dance turn, not a spin move)",
+    "ball secured 8.03 s (hands brought to the chest in the gesture, not a catch)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2010_MultiPlayerCelebration_Var6": {
   "category": "Celebrations",
@@ -1202,7 +1214,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Same as PostPlayFidget_NonBC_15_HipRest_v1 (stand, turn, walk off hand on hip)",
+   "desc": "Stands still, then at ~1.5 s turns about 170 degrees to his left and walks slowly away with a hand on his hip. Pose for pose the same take as PostPlayFidget_NonBC_15_HipRest_v1, 0.4 s shorter.",
+   "verdict": "duplicate",
+   "use": "same as PostPlayFidget_NonBC_15_HipRest_v1 (low-key post-play walk-off; not a celebration)",
+   "notes": "Identical turn measures (hips 212, shoulders 221 over 1.97 s), path and poses to PostPlayFidget_NonBC_15_HipRest_v1, which runs 0.43 s longer; keep the HipRest one. Nothing celebratory happens, so 'Celebration' in the name is misleading.",
+   "detector_wrong": [
+    "walk backward 3.1 m (he turns and walks forward the other way)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Celebration_Var1": {
   "category": "Celebrations",
@@ -1305,7 +1328,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: deep squat, arms bent in front",
+   "desc": "A single held pose (0.07 s): sitting back in a deep squat with knees bent forward and both arms bent in front of him.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: 3 identical frames. Use as a held pose.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Celebration_Var2": {
   "category": "Celebrations",
@@ -1408,7 +1439,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing, one arm raised by the head",
+   "desc": "A single held pose: standing with knees slightly bent, one arm raised beside the head and the other forward.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Celebration_Var3": {
   "category": "Celebrations",
@@ -1511,7 +1550,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing twisted, one arm up and back",
+   "desc": "A single held pose: standing with the upper body turned, one arm raised up and back over the shoulder, knees bent.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Celebration_Var4": {
   "category": "Celebrations",
@@ -1614,7 +1661,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing, both arms raised near head",
+   "desc": "A single held pose: standing upright with both arms raised, hands up near the helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Generic_Celebrate_Var1": {
   "category": "Celebrations",
@@ -1717,7 +1772,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: fist raised up and forward",
+   "desc": "A single held pose: knees bent, one fist thrust up and forward above the head, other arm down.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Celebrate_Happy_Var1": {
   "category": "Celebrations",
@@ -1820,7 +1883,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing tall, fist up by helmet",
+   "desc": "A single held pose: standing straight with one fist raised beside the helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Point_Celebrate_Var1": {
   "category": "Celebrations",
@@ -1923,7 +1994,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing straight, hand raised at head",
+   "desc": "A single held pose: standing very upright with one arm bent and raised to head height (pointing).",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Point_Celebrate_Var2": {
   "category": "Celebrations",
@@ -2026,7 +2105,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: pointing up-forward with ball in other hand",
+   "desc": "A single held pose: knees bent, one arm pointing up and forward, the other hand at the chest (drawn as holding the ball).",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Point_Celebrate_Var3": {
   "category": "Celebrations",
@@ -2129,7 +2216,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: squat with both arms straight up",
+   "desc": "A single held pose: deep half-squat with both arms raised straight above his head.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Point_Celebrate_Var4": {
   "category": "Celebrations",
@@ -2232,7 +2327,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: crouched, both arms pointing forward",
+   "desc": "A single held pose: crouched low with both arms stretched forward at shoulder height, pointing.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_Point_Celebrate_Var5": {
   "category": "Celebrations",
@@ -2335,7 +2438,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: standing, both hands in front at the waist",
+   "desc": "A single held pose: standing with knees bent and both hands together in front at the belly (drawn as holding the ball); no point is visible.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (ball-in-hands stance)",
+   "notes": "Front-end pose, 3 identical frames. Name says point; the pose shows none.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_FE_Player_TD_Celebrate_Var1": {
   "category": "Celebrations",
@@ -2438,7 +2549,15 @@
    "quality: P01 very short",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Static pose: leaning back, both arms straight up",
+   "desc": "A single held pose: leaning back with both arms raised straight up (touchdown signal).",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only",
+   "notes": "Front-end pose, 3 identical frames.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_MultiPlayerCelebration_Var7": {
   "category": "Celebrations",
@@ -2656,7 +2775,21 @@
   "review": [
    "quality: P03 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Teammate jogs over and walks off with the scorer",
+   "desc": "P02 (the scorer) jogs about 8 m on a diagonal toward P03, a teammate jogging the same way; they meet at ~2.0 s, touch hands/arms, and walk off side by side with P03's arm on P02.",
+   "verdict": "usable",
+   "use": "post-touchdown: a teammate joins the scorer and they walk off together",
+   "notes": "Track names are P02/P03 (no P01). P03 is a teammate, not a defender. The ball drawn at P02 from 2.67 s is his hands at the chest; the sheet cannot show a real ball. P03 bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "contested catch (two teammates celebrating; no catch)",
+    "role: P03 defender (a teammate)",
+    "ball secured 2.67 s",
+    "first contact 2.00 s is the meet-up, not a hit"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2013_PostPlay_TeammateCeleb_Var1": {
   "category": "Celebrations",
@@ -4387,7 +4520,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Runs past a man getting up, jumps, then points to his helmet",
+   "desc": "P04 starts down on the ground and gets up; P01 runs up to him, they brush at ~1.0 s, P01 jumps high (~1.1-1.5 s), lands, runs off in a curve to his right and stands with an arm up at his helmet (~3.8 s). P04 walks away the other way.",
+   "verdict": "usable",
+   "use": "post-play celebration after a big play / pass breakup (P01 celebrating, P04 the man on the ground getting up)",
+   "notes": "The sheet cannot tell whether P04 is a teammate (chest bump) or the beaten opponent; their contact is brief. 'PI' meaning unknown.",
+   "detector_wrong": [
+    "spin 1.17 s and 'spin move beats player' (it is a celebration jump with a turn)",
+    "beats man 0.67 s"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2014_PI_Celebration_Rush_for_TD_Var1": {
   "category": "Celebrations",
@@ -4805,7 +4950,18 @@
   "review": [
    "quality: P04 truncated"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Teammates rush to the scorer and mob him",
+   "desc": "P01 (the scorer) bends over and then stands around his spot; P02, P03 and P04 come running from various spots (P03/P04 jump at ~0.7 s) and converge on him by ~3.3-4.2 s.",
+   "verdict": "usable",
+   "use": "touchdown team celebration: teammates running in to mob the scorer",
+   "notes": "P04 is drawn in the cells only at the very end (~4.2 s) and is flagged truncated; P02-P04 are out of frame early because the cells follow P01. The 'first contact P03,P04 0.57 s' happens away from P01.",
+   "detector_wrong": [
+    "beats man 1.20 s (no opponent)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "2014_PI_Celebration_Touchdown_Var1": {
   "category": "Celebrations",
@@ -9762,7 +9918,18 @@
    "quality: P01 bone pop",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Arms spread wide, turn around and walk back",
+   "desc": "Comes in from a run with the ball, slows, stands with both arms stretched out sideways (~1.7-2.3 s), then turns about 165 degrees to his right and walks back with sweeping arm gestures.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer",
+   "notes": "Ball drawn at the chest only at 0.00 s; after that his hands are away from the chest (the sheet cannot say where the ball goes). Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "turns in place (he slows from a run, travels forward and back)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Cam_Newton_TD_60s_Dance": {
   "category": "Celebrations",
@@ -10567,7 +10734,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Wavy bouncing dance forward, then off to the right",
+   "desc": "Bounces forward about 3.5 m dancing with his arms raised and waving, then turns about 90-120 degrees to his right and dances off that way.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer",
+   "notes": "The track is labelled P03 although it is the only man. No ball is drawn at any point.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_18_BC_TD_MGoodwin_shuffle": {
   "category": "Celebrations",
@@ -10819,7 +10994,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run in, arms raised to the sky, walk off",
+   "desc": "Runs in with the ball, slows, throws both arms up toward the sky (~1.1-2.3 s), then walks forward and turns off to his right with a flexing crouch at ~3.4 s.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer",
+   "notes": "Ball drawn at the chest only up to ~0.6 s.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_18_BC_TD_MSanu_Dance": {
   "category": "Celebrations",
@@ -10948,7 +11131,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run in, hold ball up, dance and turn right",
+   "desc": "Runs in with the ball, slows by ~1.6 s, holds the ball up beside his helmet (~1.9 s) and in front of him, then dances with swinging arms while turning to his right.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer",
+   "notes": "The 'ball secured' at 1.9 s is him lifting the ball to head height, not a catch. Ball no longer drawn after ~3.2 s.",
+   "detector_wrong": [
+    "ball secured 1.90 s (holding the ball up, not a catch)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_18_BC_TD_RTurbin_Saunter": {
   "category": "Celebrations",
@@ -11473,7 +11667,19 @@
    "quality: P04 foot slide",
    "quality: P04 release off"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spike the ball, shake and dance, kick to finish",
+   "desc": "Comes in with the ball, turns to his right and spikes it with the right hand at ~2.1 s, then shakes and dances with arms wide (~6.8 s) while walking back to his left, finishing with a leg kick at ~11.8 s.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer (long, 11.9 s)",
+   "notes": "The 'throw' at 2.17 s is the spike. Track labelled P04/QB but it is a single ball carrier. Foot slide not visible on the sheet.",
+   "detector_wrong": [
+    "throw on the move (it is a spike)",
+    "role: QB (single ball carrier)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_18_BC_TD_TRiddick_Dance": {
   "category": "Celebrations",
@@ -12715,7 +12921,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Bouncing high-step jog in a loop, arm raised",
+   "desc": "Bounces forward about 7 m with high prancing steps, loops round to his right and jogs back past his start, raising one arm overhead at ~4.4 s.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer",
+   "notes": "Ball only drawn at ~3.2 s (hand at chest). Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "turns 172 deg right in place (he travels a 7 m loop)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_BC_TD_DonovanMcNabb_ThrillerDance": {
   "category": "Celebrations",
@@ -13211,7 +13428,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, 'lights out' arm gesture, turn and walk back",
+   "desc": "Jogs in and stops, holds both arms out in front (~1.7 s) in the lights-out gesture, shuffles, then turns about 190 degrees to his left and walks back.",
+   "verdict": "usable",
+   "use": "sack or touchdown celebration (Merriman-style 'lights out')",
+   "notes": "Foot slide not visible on the sheet.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_BC_TD_StevenJackson_RollBallThenPunch": {
   "category": "Celebrations",
@@ -13712,7 +13937,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Airplane: arms out wide, banking U-turn",
+   "desc": "Jogs forward, spreads both arms out like wings (~2-3.4 s) and banks round in a wide U-turn to his left, jogging back the way he came.",
+   "verdict": "usable",
+   "use": "touchdown / big-play celebration (airplane)",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Celeb_NonBC_BigHit_15_Walk_Shakesfist_From_BackSplat": {
   "category": "Celebrations",
@@ -15928,7 +16161,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "High-stepping strut with ball held high (loop)",
+   "desc": "High-steps straight ahead at a run (about 24 m over 6.3 s), kicking his legs out, holding the ball up beside his helmet in one hand with the other arm swinging.",
+   "verdict": "usable",
+   "use": "showboat high-step into the end zone on a breakaway (looping cycle)",
+   "notes": "Straight path, built as a cycle. The 'juke' at 3.73 s and 'leap' at 0.93 s are high kick steps of the strut.",
+   "detector_wrong": [
+    "juke 3.73 s (a high-step kick, no cut)",
+    "leap 0.93 s",
+    "ball secured 0.33 s (ball lifted to head height, not a catch)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Cycle_BCCeleb_FBAPR13_0634_2_4": {
   "category": "Celebrations",
@@ -16372,7 +16618,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Corkscrew leap: twisting dive, ends on his back",
+   "desc": "Runs, leaps high (airborne ~0.4-0.85 s) twisting a full turn in the air, lands on his back/side at ~1.2 s and lies there holding the ball at his chest to the end.",
+   "verdict": "usable",
+   "use": "end-zone dive celebration; needs a get-up clip after (ends lying on his back)",
+   "notes": "The twist is the corkscrew in the name, so 'spin' is correct here. No get-up in the capture.",
+   "detector_wrong": [
+    "ball secured 1.60 s (he already has the ball; it is just drawn once he lands)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "DIVE_CELEBRATION_DeadFish": {
   "category": "Celebrations",
@@ -16540,7 +16797,19 @@
   "review": [
    "name vs motion: named a dive; his fall: 2.4 m/s, head 0.56 m from the pelvis across the ground and 0.07 m above it"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Belly dive and flop on the turf, then up and jog off",
+   "desc": "Runs with the ball and dives forward onto his belly at ~1.0-1.2 s, lies flat flopping like a fish until ~4.3 s, then pushes up (~5.2 s) and jogs off, turning right.",
+   "verdict": "usable",
+   "use": "touchdown dive celebration with built-in get-up",
+   "notes": "A real dive onto the front.",
+   "detector_wrong": [
+    "named a dive (it is a real dive)",
+    "juke 5.77 s (turning while jogging off)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "DIVE_CELEBRATION_SPIN": {
   "category": "Celebrations",
@@ -16712,7 +16981,20 @@
    "name vs motion: named a dive; his fall: 2.9 m/s, head 0.55 m from the pelvis across the ground and 0.04 m above it",
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spinning leap onto his belly, quick get-up",
+   "desc": "Runs, jumps and spins in the air (~0.1-0.6 s), lands face down at ~0.95 s, then pushes up and is standing by ~2.3 s.",
+   "verdict": "usable",
+   "use": "touchdown dive celebration with built-in get-up",
+   "notes": "Deliberate airborne spin and dive, not a trip.",
+   "detector_wrong": [
+    "stumble 0.97 s (deliberate dive)",
+    "named a spin (the hips do turn ~264 deg in the air)",
+    "named a dive (it is a real dive)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "DIVE_CELEBRATION_SPREADEAGLE": {
   "category": "Celebrations",
@@ -16890,7 +17172,20 @@
   "review": [
    "name vs motion: named a dive; his fall: 2.4 m/s, head 0.58 m from the pelvis across the ground and 0.16 m above it"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Leap and land spread-eagle, then get up",
+   "desc": "Runs, leaps (airborne ~0.2-0.8 s) and lands on his front with arms and legs spread at ~1.1 s, then pushes up and is standing by ~2.7 s.",
+   "verdict": "usable",
+   "use": "touchdown dive celebration with built-in get-up",
+   "notes": "Deliberate dive. The ball is drawn on the ground at ~1.2-1.5 s only.",
+   "detector_wrong": [
+    "stumble 1.17 s (deliberate dive)",
+    "named a dive (it is a real dive)",
+    "ball secured 1.20 s"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "DIVE_CELEBRATION_TAKEAPICTURE": {
   "category": "Celebrations",
@@ -17064,7 +17359,20 @@
    "name vs motion: named a dive; his fall: 4.4 m/s, head 0.43 m from the pelvis across the ground and -0.01 m above it",
    "quality: P01 release off"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Leap with ball overhead, land on back, 'take a picture' pose",
+   "desc": "Runs, leaps with the ball held up overhead (~0.2-0.7 s), lands on his back at ~1.0 s, rolls a little and lies on his back holding his hands up in front of his face as if taking a picture, to the end.",
+   "verdict": "usable",
+   "use": "end-zone dive celebration; needs a get-up clip after (ends lying on his back)",
+   "notes": "The 'throw' at 2.27 s is his arms going up into the camera pose. No get-up in the capture.",
+   "detector_wrong": [
+    "throw 2.27 s (camera pose while lying down)",
+    "named a dive (it is a real dive)",
+    "ball secured 1.23 s"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "Ebron_TD_Dance": {
   "category": "Celebrations",
@@ -19458,7 +19766,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in with ball, rolling-arms gesture, turn left",
+   "desc": "Jogs forward holding the ball out in front, lifts it to head height at ~1.6 s, then rolls his arms in front of him while turning about 110 degrees to his left and walking off.",
+   "verdict": "usable",
+   "use": "touchdown celebration for the scorer (QB or carrier)",
+   "notes": "Ball not drawn after ~1.6 s.",
+   "detector_wrong": [
+    "ball secured 0.47 s (he already has the ball)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "MADNMAR05_0481_1_DhaniJones_airGuitar_celebration": {
   "category": "Celebrations",
@@ -19808,7 +20127,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Up from all fours, jog in, shadow-box, walk back",
+   "desc": "Starts on all fours on the ground, gets up and jogs forward with the ball held up (~2.1 s), then shadow-boxes with fists up (~4-5.3 s), turns about 175 degrees to his right and walks back.",
+   "verdict": "usable",
+   "use": "touchdown celebration after the scorer goes to ground in the end zone (boxing the goal post)",
+   "notes": "There is no goal post in the capture; for the gag to read he should be placed at the post. Ball not drawn after ~3.2 s.",
+   "detector_wrong": [
+    "role: kicker (named)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "MADNMAY04_0275_2_QB_UnderCenter_FakeSpike_5stepdrop": {
   "category": "Celebrations",
@@ -22699,7 +23029,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, then stand rubbing fingers ('money')",
+   "desc": "Jogs in and slows, then stands with small shuffles holding one hand up in front of his chest rubbing his fingers in the money sign for the rest of the 9.8 s.",
+   "verdict": "usable",
+   "use": "touchdown celebration for a teammate (non-carrier) or the scorer",
+   "notes": "A different take from PostPlay_NonBC_16_Celeb_JonnyManziel_Money (this one starts with a jog-in and has no turn at the end). The ball drawn at ~6.5 s is just his hand pose.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03": {
   "category": "Celebrations",
@@ -22829,7 +23167,15 @@
   "review": [
    "near-duplicate of ['PostPlay_NonBC_16_Celeb_JonnyManziel_Money']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Same as PostPlay_NonBC_16_Celeb_JonnyManziel_Money",
+   "desc": "Frame-for-frame the same as PostPlay_NonBC_16_Celeb_JonnyManziel_Money: shuffles slowly forward rubbing his fingers in front of his chest for ~10 s, then turns about 200 degrees right and walks off.",
+   "verdict": "duplicate",
+   "use": "same as PostPlay_NonBC_16_Celeb_JonnyManziel_Money",
+   "notes": "Sheets identical (same length 12.30 s, path, poses at every frame). Keep PostPlay_NonBC_16_Celeb_JonnyManziel_Money.",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_BC_TD_Reaction_on_Ground_v02": {
   "category": "Celebrations",
@@ -25643,7 +25989,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 21 deg in 1.3 s (shoulders 25, path turns 0)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, bend to spin the ball, stand",
+   "desc": "Jogs in and stops, bends forward with the arms low at ~1.0-1.3 s, then stands with his hands at his chest and an arm sweep at ~3.9 s.",
+   "verdict": "usable",
+   "use": "post-play celebration for a ball carrier (spinning the ball)",
+   "notes": "'Spin' in the name is the football being spun, not the body, so the body hardly turns. The sheet cannot show the ball, so it cannot confirm the spin on the turf.",
+   "detector_wrong": [
+    "name vs motion: named a spin (it is the ball that spins, not the player)",
+    "ball secured 2.97 s"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_Celeb_Ball_Spin_to_Dance_D1_V1": {
   "category": "Celebrations",
@@ -25761,7 +26119,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 56 deg in 1.3 s (shoulders 23, path turns 0)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Bend to spin the ball, then dance",
+   "desc": "Walks in, bends forward with arms low at ~1 s (spinning the ball), dips down at ~4 s, then dances with leg kicks (~6 s) and walks off forward-right.",
+   "verdict": "usable",
+   "use": "post-play celebration for a ball carrier (ball spin then dance)",
+   "notes": "As with Ball_Spin_D1_V1, the spin is the ball's; the sheet cannot show the ball.",
+   "detector_wrong": [
+    "name vs motion: named a spin (it is the ball that spins, not the player)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_Celeb_Dance_D1_V1": {
   "category": "Celebrations",
@@ -26270,7 +26639,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Walk a U-turn with hand cupped to ear",
+   "desc": "Walks forward and curves round to his right in a U-turn back the way he came, holding one hand up at his helmet (ear) for most of it (~0.7-5 s), then lowers it and walks on.",
+   "verdict": "usable",
+   "use": "post-play taunt to the crowd ('can't hear you'), road games",
+   "notes": "The 'ball' drawn at head height is the hand at the ear; the sheet cannot say if he carries the ball.",
+   "detector_wrong": [
+    "ball secured 0.70 s (hand raised to the ear)"
+   ],
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_Celeb_High_Knees_D1_V1": {
   "category": "Celebrations",
@@ -26498,7 +26878,14 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "High-knees jog forward, then stop",
+   "desc": "Jogs forward about 8 m with exaggerated high-knee kicks (~0.4-2.1 s), then slows and stops with his arms in front of his chest.",
+   "verdict": "usable",
+   "use": "short post-play celebration after a big gain",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_Celeb_Jumping_Fist_Pump_D1_V1": {
   "category": "Celebrations",
@@ -27126,7 +27513,14 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Mimes pouring overhead, then a throw, walking forward",
+   "desc": "Walks forward, gives a small hop and raises one arm high over his head as if pouring (~1.3-3.6 s), then swings the arm forward (throw) around ~4.3 s and walks on.",
+   "verdict": "usable",
+   "use": "post-play celebration (pour-and-toss mime)",
+   "batch": "medium_Celebrations_001"
+  }
  },
  "PostPlay_16_OTF_Celeb_Run_Up_to_Bow_D1_V1": {
   "category": "Celebrations",
@@ -28177,7 +28571,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in and wave one arm overhead",
+   "desc": "Jogs in, slows, and walks slowly forward waving one arm overhead from ~1.1 s to ~4.6 s.",
+   "verdict": "usable",
+   "use": "post-play wave to the crowd",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_16_OTF_QB_Pos_Reaction_to_TD_v01": {
   "category": "Celebrations",
@@ -29883,7 +30285,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hops and chest pounds, then turn and walk back",
+   "desc": "Hops forward several times in the first ~2 s pounding his chest with one fist and swinging the other arm out, then turns round and walks back the way he came.",
+   "verdict": "usable",
+   "use": "post-play celebration for a ball carrier after a big gain",
+   "detector_wrong": [
+    "spin 2.27 s (turning round to walk back)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_15_Celeb_DropBall_FistPump_v1": {
   "category": "Celebrations",
@@ -30001,7 +30413,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Crouch to drop the ball, arms-out fist pumps",
+   "desc": "Crouches at ~0.3-1.0 s (setting/dropping the ball), stands, then fist-pumps and flexes with arms out wide while stepping forward, and turns back to his left and walks back.",
+   "verdict": "usable",
+   "use": "post-play celebration for a ball carrier",
+   "notes": "The ball is never drawn, so the drop itself cannot be confirmed on the sheet.",
+   "detector_wrong": [
+    "run back and left 1.7 m (he walks forward then loops back)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_15_Celeb_FistPump_v1": {
   "category": "Celebrations",
@@ -30523,7 +30946,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "High-step run holding the ball up high",
+   "desc": "Runs forward about 12 m with high steps, holding one arm (the ball) raised above his head the whole way.",
+   "verdict": "usable",
+   "use": "defender after a fumble recovery (or INT) showing the ball",
+   "notes": "The ball is not drawn (held above the head, not at the chest). Bone pop not visible on the sheet.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBallTwoHands_Var7": {
   "category": "Celebrations",
@@ -30656,7 +31087,17 @@
    "tag the name does not mention: spin",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Ball held up in both hands, turning, then jog off",
+   "desc": "Holds the ball up above his head in both hands while hopping and turning about 270 degrees to show it around (~0-2 s), then lowers it and jogs forward (about 17 m in all).",
+   "verdict": "usable",
+   "use": "defender after a fumble recovery showing the ball",
+   "detector_wrong": [
+    "spin 1.03 s (a slow turn showing the ball off, not a spin move)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_15_Celeb_FumbleRecovery_HoldUpBall_Var9": {
   "category": "Celebrations",
@@ -31405,7 +31846,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Spike the ball, arms out, turn and walk back",
+   "desc": "Holds the ball at his chest, spikes it hard to the ground at ~1.0 s, throws his arms out (~2.1 s), then turns round and walks back the way he came.",
+   "verdict": "usable",
+   "use": "post-play ball spike for a carrier (first down / touchdown)",
+   "notes": "The ball drawn at ~9.4 s is a hand pose. Foot slide not visible on the sheet.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_15_Celeb_SpikeBall_Var14": {
   "category": "Celebrations",
@@ -38967,7 +39416,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Walk with ball, brushing off his chest",
+   "desc": "Walks forward with the ball tucked at his chest, brushing off his chest/shoulder with the other hand (~3-6 s), then stops and stands turned to his right holding the ball.",
+   "verdict": "usable",
+   "use": "interception celebration for the defender with the ball",
+   "notes": "Two 'balls' are drawn early because both hands are at the chest. Bone pop not visible on the sheet.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_INT_Celeb_Ravens_Knee_Up_Double_Point": {
   "category": "Celebrations",
@@ -39353,7 +39810,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Soulja Boy dance in place, then walk off",
+   "desc": "Dances in place with bouncing steps and cranking arms for ~5.5 s, including a jumping turn at ~5.3-5.6 s, then walks away about 6 m to his left.",
+   "verdict": "usable",
+   "use": "touchdown dance celebration for the scorer",
+   "notes": "Dance part ~0-6 s; the rest is a walk-off.",
+   "detector_wrong": [
+    "spin 5.33 s (dance jump-turn, not a spin move)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_BC_TD_Wrap_Fist_Circle_1": {
   "category": "Celebrations",
@@ -65596,7 +66064,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Walk forward arms out wide, loop back",
+   "desc": "Walks forward, holds both arms out wide to the sides (~1.6-3.3 s) while curving round to his left, and walks back toward his start.",
+   "verdict": "usable",
+   "use": "post-play celebration for a non-carrier",
+   "notes": "Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "turns 192 deg left in place (he walks a ~4 m loop)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_Celeb_DoubleFistPump_V8": {
   "category": "Celebrations",
@@ -65856,7 +66335,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jump double fist pump, bounce and loop back",
+   "desc": "Jogs in, jumps and pulls both fists down hard (~0.4-0.8 s), bounces with more fist pumps, and walks a small loop back toward his start.",
+   "verdict": "usable",
+   "use": "post-play celebration for a non-carrier (sack, stop, big block)",
+   "detector_wrong": [
+    "spin 0.83 s (turning during the fist pump)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_Celeb_FistPump_V10": {
   "category": "Celebrations",
@@ -66000,7 +66489,18 @@
    "tag the name does not mention: spin",
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, fist pump, loop back",
+   "desc": "Jogs in, turns to his left, pumps one fist (~3.3 s) and walks a loop back toward his start.",
+   "verdict": "usable",
+   "use": "post-play celebration for a non-carrier",
+   "notes": "The ball drawn at ~3.3 s is his fist. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "spin 4.67 s (turning on the walk back)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_Celeb_FistPump_V11": {
   "category": "Celebrations",
@@ -66615,7 +67115,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Slow walk around with small fist pumps",
+   "desc": "Walks slowly forward-right then curves round to his left (about 330 degrees in all) with occasional small fist pumps over 9.7 s.",
+   "verdict": "usable",
+   "use": "low-key post-play celebration / walk back to the huddle",
+   "notes": "Foot slide not visible on the sheet.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_Celeb_FumbleRecovery_Pointing_V2": {
   "category": "Celebrations",
@@ -67366,7 +67874,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, arm swipe, U-turn back",
+   "desc": "Jogs in, swipes both arms up and across at ~0.5 s, then turns round to his right and walks back the other way.",
+   "verdict": "usable",
+   "use": "short post-play celebration for a non-carrier",
+   "detector_wrong": [
+    "spin 1.87 s (turning round to walk back)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_Celeb_VaporJetHands_V19": {
   "category": "Celebrations",
@@ -67494,7 +68012,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Hands up at face, U-turn with hops",
+   "desc": "Jogs in, holds both hands up in front of his face (~1.4-2.8 s), then turns round to his left and walks back with a few hops.",
+   "verdict": "usable",
+   "use": "post-play celebration for a non-carrier",
+   "notes": "The 'ball' drawn at head height is his hands. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "ball secured 1.40 s (hands raised to the face)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_15_FirstDown_Celeb_Signal_v2": {
   "category": "Celebrations",
@@ -68662,7 +69191,17 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, draw-the-bow arm pose",
+   "desc": "Jogs in and stops, then holds one arm extended up and forward with the other drawn back by his face, like drawing a bow, from ~0.7 to ~3.1 s.",
+   "verdict": "usable",
+   "use": "sack / defensive stop celebration for a non-carrier",
+   "detector_wrong": [
+    "ball secured 1.03 s (hand at the face in the bow pose)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_16_Celeb_Generic_Point_to_Crowd_v01": {
   "category": "Celebrations",
@@ -68798,7 +69337,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Jog in, quick turn, walk pointing to the crowd",
+   "desc": "Jogs in with a quick turn round at ~1.4 s, then walks slowly forward pointing one arm out at shoulder height to the crowd for most of the 12.5 s, turning left at the end.",
+   "verdict": "usable",
+   "use": "generic post-play point to the crowd for a non-carrier",
+   "detector_wrong": [
+    "spin 1.37 s (a quick turn while jogging in, not a spin move)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_16_Celeb_JonnyManziel_Money": {
   "category": "Celebrations",
@@ -68929,7 +69478,15 @@
   "review": [
    "near-duplicate of ['PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03']"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shuffle forward rubbing fingers ('money'), turn off",
+   "desc": "Shuffles slowly forward holding one hand up in front of his chest rubbing his fingers in the money sign for ~10 s, then turns about 200 degrees right and walks off.",
+   "verdict": "usable",
+   "use": "touchdown / big-play celebration (money sign)",
+   "notes": "PostPlay_16_NonBC_TD_Celeb_Jonny_Manziel_v03 is an identical copy; keep this one.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_16_Celeb_JonnyManziel_Point_Up_v01": {
   "category": "Celebrations",
@@ -71305,7 +71862,15 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 202 deg in 2.0 s (shoulders 197, path turns 29)"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Run a wide arc with arms out",
+   "desc": "Jogs about 9 m in a wide curve to his right with both arms held out like wings, his body turning slowly through the arc (~200 degrees over 2 s), ending heading back the other way.",
+   "verdict": "usable",
+   "use": "interception celebration (also any big defensive play)",
+   "notes": "There is no quick spin: the 'spin' is the slow turn along the arc.",
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_INT_Celeb_Falcons_Run_with_arms_out": {
   "category": "Celebrations",
@@ -72149,7 +72714,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Up from the turf after a sack, flex and point",
+   "desc": "Starts lying on the ground, gets up by ~2.1 s, then stands flexing and punching/pointing with one arm (~4-5.3 s) and walks off.",
+   "verdict": "usable",
+   "use": "sacker getting up and celebrating",
+   "notes": "The ball drawn at 0.00 s is his hands at the chest while lying down; a non-carrier.",
+   "detector_wrong": [
+    "role: carrier (he is the sacker, no ball)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_Sack_Celeb_Bucs_Point_Uppercut": {
   "category": "Celebrations",
@@ -72725,7 +73301,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Up from the turf after a sack, hops and hand wiggle",
+   "desc": "Starts lying on the ground, gets up by ~2.1-2.7 s, hops a few times wiggling his hands in front of his chest and walks off in a curve.",
+   "verdict": "usable",
+   "use": "sacker getting up and celebrating",
+   "notes": "The 'ball' drawn at the chest is his hands.",
+   "detector_wrong": [
+    "role: carrier (he is the sacker, no ball)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_Sack_Celeb_Cheifs_Open_Close_Hand_55": {
   "category": "Celebrations",
@@ -74365,7 +74952,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Up from the turf, mimes fishing and a drink",
+   "desc": "Starts on the ground, springs up at ~2-2.8 s, mimes casting a fishing rod (~4.6 s) and reeling in (~6.8-8.2 s), mimes a drink at ~9.5 s, then walks off to his left.",
+   "verdict": "usable",
+   "use": "sacker getting up and celebrating",
+   "notes": "The 'throw' at 4.63 s is the cast; the 'ball' at the chest is his hands on the imaginary rod.",
+   "detector_wrong": [
+    "throw 4.63 s (mimed fishing cast)",
+    "role: QB (he is the sacker)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_Sack_Celeb_Packers_Arm_Flex_and_Shake_Fired_Up": {
   "category": "Celebrations",
@@ -76440,7 +77039,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Up from the turf, break over the knee, flex",
+   "desc": "Starts on the ground, gets up by ~1.9 s, mimes snapping something over his knee with his arms raised (~2.6-5.3 s), flexes both arms (~6.1 s) and walks off.",
+   "verdict": "usable",
+   "use": "sacker getting up and celebrating",
+   "notes": "The 'ball' drawn at head height is his hands in the snapping gesture.",
+   "detector_wrong": [
+    "role: carrier (he is the sacker, no ball)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "PostPlay_NonBC_Sack_Celeb_Texans_Arm_Wave_and_Flex": {
   "category": "Celebrations",
@@ -77137,7 +77747,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shmoney dance in place, then turn and go back",
+   "desc": "Jogs in, stops and does the Shmoney dance in place with arm swings and bounces (~1-7 s), then turns about 175 degrees right and walks back the way he came.",
+   "verdict": "usable",
+   "use": "touchdown dance celebration",
+   "notes": "The 'ball' drawn at the chest is his hand pose.",
+   "detector_wrong": [
+    "run backward 5.1 m (he turns and walks back facing forward)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_12_3352_Madn_Happy_AllFours_SpikeBall": {
   "category": "Celebrations",
@@ -79314,7 +79935,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Deep-knee-bend dance, then turn and jog back",
+   "desc": "Jogs in and stops, dances with deep knee bends and leans (~2.5-3 s and ~5.8-6.7 s) and hops, then turns about 170 degrees right and jogs back the way he came.",
+   "verdict": "usable",
+   "use": "touchdown dance celebration (long, 13.6 s)",
+   "notes": "Foot slide not visible on the sheet.",
+   "detector_wrong": [
+    "jog backward 7.0 m (he turns and jogs back facing forward)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_16_OTF_Celeb_Chest_Pound_To_Selfie_D1_V1": {
   "category": "Celebrations",
@@ -93643,7 +94275,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Backpedalling player bumps a standing man, turns away",
+   "desc": "P01 backpedals into P02 standing just behind him; they bump at ~0.4-0.9 s, P01 turns about 180 degrees and walks off past him, and P02 steps aside and stops.",
+   "verdict": "usable",
+   "use": "post-play traffic: players brushing past each other on the way back to the huddle",
+   "notes": "P02's track fades after ~2.1 s (he stands still from then).",
+   "detector_wrong": [
+    "first contact 0.00 s (they start close; the bump is ~0.4-0.9 s)",
+    "walk backward 2.6 m (only the first ~0.8 s is backwards)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_Avoidance_Bump_BkpdVsStand_D3": {
   "category": "Celebrations",
@@ -93833,7 +94477,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Backpedal into a standing man, bump, separate",
+   "desc": "P01 backpedals into P02 standing just behind him; they bump and hold each other at ~0.4-1.5 s, then P01 turns about 160 degrees and walks off while P02 walks away to the side.",
+   "verdict": "usable",
+   "use": "post-play traffic between players after the whistle",
+   "notes": "Different take from BkpdVsStand_D2_v2 (P02 moves further, contact longer). P02's track fades after ~2.9 s.",
+   "detector_wrong": [
+    "first contact 0.00 s (the bump is ~0.4-1.5 s)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_Avoidance_Bump_BkpdVsStand_D4": {
   "category": "Celebrations",
@@ -96687,7 +97342,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Walk into a standing man, hand-off bump, step past",
+   "desc": "P01 walks forward into P02 standing in his way; they put hands on each other at ~0.3-1.6 s, then P01 steps past on the right and walks on while P02 turns and walks off the other way.",
+   "verdict": "usable",
+   "use": "post-play traffic between players after the whistle",
+   "detector_wrong": [
+    "beats man 2.07 s (stepping past after the bump, not a move)",
+    "first contact 0.00 s (contact ~0.3-1.6 s)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_Avoidance_Bump_WalkVsStand_D3_v1": {
   "category": "Celebrations",
@@ -97311,7 +97977,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Walk into a standing man, bump, continue past",
+   "desc": "P01 walks into P02 standing just ahead; they bump and push hands at ~0.3-1.6 s, then P01 carries on forward past him while P02 turns and walks back the other way.",
+   "verdict": "usable",
+   "use": "post-play traffic between players after the whistle",
+   "notes": "Different take from WalkVsStand_D2 (P02 turns ~150 degrees and walks off behind).",
+   "detector_wrong": [
+    "beats man 1.80 s",
+    "first contact 0.00 s (contact ~0.3-1.6 s)"
+   ],
+   "batch": "medium_Celebrations_002"
+  }
  },
  "Postplay_Avoidance_Bump_WalkVsStand_D5": {
   "category": "Celebrations",

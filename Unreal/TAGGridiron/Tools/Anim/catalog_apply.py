@@ -15,8 +15,16 @@ the catalog and are made again by re-running this:
                                         NameCost, BestCatchFit, the contact's height hint)
       blocks   capture -> {def, kind, pick}   block_table.py: the defender's man, the scene kind, pick 0 (never picked)
       carrier  capture -> "P0n"         the man with the ball where the review settled it (pack_role_check.py keeps it)
-      release  asset -> s               the reviewed throws' release (also written into pack_index.json)
+      release  asset -> s               the reviewed throws' release (also written into pack_index.json); pumps' peaks
+      window   asset -> [t0, t1]        the usable stretch: a one-shot of it starts no earlier than t0 and ends at t1
+                                        (AAthlete::PlayOneShotFrom; the pinned tackle / block scenes do not read it)
+      tackle_sub capture -> sub         tackle_table.py: a broken tackle's move where the name does not say it (2 stiff arm)
       why      key -> the review's reason
+  "out" also names "handoffs" / "tosses" / "pafakes" (the whole row), "PackInjuries" (SelectPack's injury draw) and
+  "PackWhiffs" in "in" (tackle_table.py's whiff list: the defender who misses, at his nearest to the carrier).
+  Batch 2 (CURATED2) also re-measures pack_handoffs / pack_pafakes rows whose quarterback is the other man and pack_pairs
+  rows whose tackler is the third man, from the catalog's joint cache (%LOCALAPPDATA%/TAGCatalog/cache), and files dive
+  tackles as Dive.
   Content/TAG/AnimH/Pack/pack_index.json   release / release_ms of the reviewed throws (and "release_rev": 1, which has
                                           the game's own hand measure look for the release within 0.15 s of it)
   Content/TAG/AnimH/Pack/pack_pairs.json   a pair the review found the other way round: swapped as pack_role_check.py
@@ -92,6 +100,188 @@ CURATED = {
     "release_keep": ["QB_Pass_1427_6_Rollout_HeadRight_Throw_Long_D7_v01"],
 }
 
+# ---- batch 2 (2026-12-02): the medium review's mislabelled captures, the usable windows, the gap fillers. Each entry is
+# checked against its record's words below (need2), so a re-review that changes them stops the tool.
+CURATED2 = {
+    # family -> captures it plays wrong (every man of the capture): jukes / spins that send him nowhere or sideways, a
+    # stiff arm that is a tackle, a pull filed as a truck, a catch that falls to the turf, a drop that may not drop, an
+    # "INT" nobody catches, a fair-catch wave and three misses filed as catches, the static stiff-arm poses
+    "family_out": {
+        "PackJukesL": ["BC_Cut_Test_D1_to_D7", "BC_JUKE_LEFT_STANDING", "BC_Juke_Left_Flick_Jog_T4_v1", "BC_Juke_Left_Flick_Run_T4_v1",
+                       "BC_Juke_Left_Modified_Jog_T4_v1", "BC_Juke_Left_Modified_Stand_T3_v1", "BC_Juke_Left_Modified_Stand_T4_v1",
+                       "BC_Quick_Juke_L_Bruiser_v1"],
+        "PackJukesR": ["BC_JUKE_RIGHT_STANDING", "BC_Juke_Right_Flick_Run_T4_v1", "BC_Juke_Right_Modified_Jog_T2_v1", "BC_Juke_Right_Modified_Stand_T1_v1",
+                       "BC_Juke_Right_Modified_Stand_T2_v1", "BC_Juke_Right_Modified_Stand_T3_v1", "BC_Juke_Right_Modified_Stand_T4_v1",
+                       "BC_Juke_Right_Sprinting"],
+        "PackStiffArms": ["MadnJun04_92_1_StiffArm"],
+        "PackTrucks": ["InitMove_RunBlock_Pull_Truck_Backside_FBAUG12_2632"],
+        "catches": ["Catch_Run_135_Chest_FingerTip"],  # (every catch family: he lunges and goes to the turf)
+        "PackCatchDrops": ["Drop_Run_AboveHead_v3"],
+        "turnovers": ["2man_INT_FaceLOS_DefD5_Jump_LearnWhenToJump_v1"],
+        "PackCatchStand": ["RFSTNBK4_Run_WR_Fair_Catch_Stand_Looping__Floco_"],
+    },
+    # misses filed as catches: out of the catch families, into the misses at their reach
+    "to_miss": ["EffortCatch_AboveHead_Overthrow", "EffortCatch_AboveHead_Stand_ReachLF", "EffortCatch_Jump_Stand_LeapLF"],
+    # a jump swat at the line filed with the backpedal swats: the line's bat (PackDLBat) too
+    "to_bat": ["Swat_Stand_0_Jump_High_v01"],
+    # catches whose hands meet the ball at another height than the name says (the pickers read the class)
+    "class": {
+        "Catch_Run_135_Chest_InFront_Exit45_v1": "Catch_Run_135_Helmet_InFront_Exit45_v1",  # hands ~1.35-1.45 m, chin of his lean
+        "Catch_Run_Chest_135_TurnUp_FaceUp_BehindOneHand": "Catch_Run_Waist_135_TurnUp_FaceUp_BehindOneHand",  # the Waist take's catch
+    },
+    # the handoff / play-action rows whose quarterback is the other man (the review's words): re-measured with him as Q
+    "handoff_qb": {"BehindRight_SG_HB_Draw_RH0or2_TR_Dropback_v2": "P02", "EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v2": "P02",
+                   "Pistol_HB_Counter_RH3or5_TR_Dropback_v1": "P02"},
+    "pafake_qb": {"I_Form_HB_Dive_Rt_PA_Setup_Quick": "P01"},
+    # the quarterback's boot where the name has it the wrong way (+1 left, -1 right, 0 none: he only drops)
+    "handoff_fake": {"Shotgun_Normal_Rt_Outside_Zone_Rt_Eagles_Boot_Lt": -1, "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v1": -1,
+                     "Normal_UC_HB_Inside_Zone_RH2or4_TR_BootLT_v2": 0, "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v1": 0,
+                     "Normal_UC_HB_Inside_Zone_RH3or5_TL_BootRT_v2": 1},
+    # the three reach tackles whose tackler is P03 (P02 the blocker on him): the pair re-measured with P03
+    "pair_tackler": {"RunBlock_Reach_Tackle_Left_from_HeadsUp_v3": "P03", "RunBlock_Reach_Tackle_Left_from_HeadsUp_v4": "P03",
+                     "RunBlock_Reach_Tackle_Right_from_HeadsUp_v7": "P03"},
+    # dive tackles the pair table files by bearing: the sim's dive commit (Tackle sub 5) picks from these
+    "pair_dive": ["Tackle_O_Win_12_D7_HeadRight_V3", "Tackle_UnderPursuit_D7_contact_D6_v03", "Tackle_OverPursuit_D4_contact_D3_v04",
+                  "Tackle_Neu_12_D8_HeadRight_V2", "Tackle_Dive_Low_from_D4"],
+    # the two reach takedowns batch 1 swapped: no ball in either - a lineman driving a lineman down - so no tackle
+    "no_tackle": ["RunBlock_Reach_Tackle_Base90_OffWin_Reach_Left_v1", "RunBlock_Reach_Tackle_Base90_OffWin_Reach_Left_Moving_Left_v1"],
+    # a broken tackle with no review record: the ball man (the name filter put his tackler in the stumbles)
+    "ball_man": {"BrknTackle_Quick_D1_FBOCT_0103_3": "P02"},
+    # pump fakes (the pump's peak, the bearing QBPump reads) and three throws whose index release the review moved
+    "release_set": {
+        "QB_PumpFake_Set_Quick_D1_v1": 0.40, "QB_PumpFake_Scramble_Quick_D2": 0.50, "QB_PumpFake_Scramble_Quick_D3": 0.50,
+        "QB_PumpFake_Scramble_Quick_D4": 0.67, "QB_PumpFake_Scramble_Quick_D5": 0.60, "QB_PumpFake_Scramble_Quick_D7": 0.27,
+        "QB_PumpFake_Scramble_Quick_D8": 0.30, "MADNMAY04_0300_1_PumpFake_RollOut_Forward_1hand_D1": 0.50,
+        "Pass_Set_Tebow_Bullet_D2": 0.47, "MADNMAY04_0125_1_QB_rollout_shortPass_L_D3_standard": 0.83,
+        # the shovels, settled on the joints (the throwing hand's push forward of the hips ends at the flip; see the report)
+        "Pass_Shovel_Set_D2_RightHand": 0.27, "Pass_Shovel_Set_Right_D3_RightHand": 0.40, "Pass_Shovel_Rollout_Left_D2_RightHand": 0.53,
+        "Pass_Shovel_Scramble_Left_D3_RightHand": 0.47, "Pass_Shovel_Scramble_Right_D2_RightHand": 0.17, "Pass_Shovel_Scramble_Right_D8_RightHand": 0.60,
+    },
+    # the pistol toss's pitch (the review: ~0.9 s; the index 0.63 s is the snap's arrival)
+    "toss_release": {"Handoff_Pistol_Toss_Right_QB_Setup_Quick": 0.90},
+    # field injuries the slow face-down get-up follows (AAthlete's injury beat comes on a face-down landing): only the ones
+    # that lie on the front to the end
+    "injury_keep": ["15_FLD_PLYR_Injury_Front_Back_V2", "15_FLD_PLYR_Injury_Front_Foot_V1", "15_FLD_PLYR_Injury_Front_Foot_V2",
+                    "15_FLD_PLYR_Injury_Front_Hand_V1", "15_FLD_PLYR_Injury_Front_Hand_V2", "15_FLD_PLYR_Injury_Front_Knee_V1",
+                    "15_FLD_PLYR_Injury_Front_Knee_V2", "15_FLD_PLYR_Injury_Front_Knee_V3", "15_FLD_PLYR_Injury_Front_Leg_V1",
+                    "15_FLD_PLYR_Injury_Front_Leg_V2"],
+    # whiffs (the sim's never-touched miss, TackleCaps Whiff: the defender's capture alone): the man who misses, free of a
+    # block and landing on nothing; his moment is his pelvis's nearest to the carrier's (the catalog's joints)
+    "whiff": {"2man_RAC_EZ_Broken_Out_Under_PlayersMakePlays_v1": ("P02", "P01"), "Brkn_Gang_Tackle_D2_Add_D3_v1": ("P01", "P02"),
+              "Brkn_Gang_Tackle_D4_Add_D3_v1": ("P01", "P02"), "Brkn_Gang_Tackle_D4_Add_D6_v1": ("P01", "P02"),
+              "Brkn_Tackle_OverPursuit_D1_contact_D8_v01": ("P01", "P02"), "Brkn_Tackle_OverPursuit_D8_contact_D1_v01": ("P01", "P02"),
+              "Brkn_Tackle_UnderPursuit_D5_contact_D4_v01": ("P01", "P02"), "Brkn_Tkle_Gang_D3_add_D7_SEP10_1292_1": ("P03", "P01"),
+              "Broken_GangTackle_Concurrent_D2_and_D7_v1": ("P03", "P01"), "MADNMAR05_0521_1_QB_broken_sack_QB_stationary_quick_broken_from_D8_behind": ("P01", "P02"),
+              "Sack_Broken_16_Moving_Backstep_D1_Agile_v1": ("P02", "P01"), "Tackle_BrknTkle_Breakdown_D3_Sep09_0199_1": ("P02", "P01"),
+              "Tackle_BrknTkle_Breakdown_D4_Sep09_0201_1": ("P02", "P01")},
+    # carrier one-shots whose capture puts the carrier down after the move (the window ends before he goes): s
+    "window": {
+        "Tackle_Truck_D1_HeadLeft_v02": {"P01": (0.0, 0.9)}, "Tackle_Truck_D1_HeadLeft_v03": {"P01": (0.0, 1.2)},
+        "Tackle_Truck_D1_HeadLeft_v04": {"P01": (0.0, 0.9)}, "Tackle_Truck_D1_HeadLeft_v05": {"P01": (0.0, 0.7)},
+        "Tackle_Truck_D2_v04": {"P01": (0.0, 0.9)}, "Tackle_Truck_D8_v01": {"P01": (0.0, 0.75)}, "Tackle_Truck_D8_v02": {"P01": (0.0, 1.0)},
+        "Tackle_Truck_D8_v04": {"P01": (0.0, 1.5)},
+        # (the batch-1 list: a track that ends early, a frozen or walking tail, an end snap)
+        "BC_JUKE_AGILE_RIGHT": {"P01": (0.0, 1.37)}, "R5HOPPC1_hurdle_dive_and_roll_1": {"P01": (0.0, 1.7)},
+        "Brkn_Gang_Tackle_D2_Add_D7_v2": {"P02": (0.0, 2.3)}, "Brkn_Gang_Tackle_D3_Add_D6_v1": {"P02": (0.0, 2.6)},
+        "Brkn_Gang_Tackle_D7_Add_D8_v1": {"P02": (0.0, 2.0)}, "Brkn_Spin_Right_Tackle_D3_v1": {"P01": (0.0, 1.2)},
+        "Brkn_Tackle_BlindSide_on_Ground_D5_v01": {"P02": (0.0, 1.5)}, "Brkn_Tackle_Neu_12_D7_HeadRight_V2": {"P01": (0.0, 1.3)},
+        "Broken_GangTackle_Concurrent_D1_and_D7_v1": {"P01": (0.0, 1.5)}, "PassBlock_Reach_Brkn_Sack_from_90_D8_v2": {"P01": (0.0, 2.2), "P02": (0.0, 2.2), "P03": (0.0, 2.2)},
+        "Sack_Broken_16_Moving_Backpedal_D8_Agile_v1": {"P01": (0.0, 2.2)}, "Catch_NonCatch_Run_0_HighJump_FBOCT_0236_3_9": {"P01": (0.0, 2.5)},
+        "Catch_NonCatch_Run_180_OverThrow_MadnNov_0515_2": {"P01": (0.0, 1.8)}, "Catch_Run_Helmet_90_InStride_INT_v1": {"P01": (0.3, 1.6)},
+        "Swat_Run_180_Helmet_Over_Shoulder_v01": {"P01": (0.0, 1.36)}, "Tackle_Hurdle_D8_v01": {"P02": (0.0, 2.2)},
+        "W5SBD3Y3_defFromD3_stripBall_withRHand": {"P01": (0.0, 1.33)}, "Tackle_StripBall_D6_v2": {"P02": (0.0, 1.9)},
+        "BC_Dive_Tap_Stand_T4_v1": {"P01": (0.0, 2.4)},
+    },
+}
+# the gap-filler words in a review (use / notes / desc): "GAP: stiff arm", "Gap-filler: pitch", ...
+GAP_RX = re.compile(r"(?:GAP|[Gg]ap[- ]filler)s?[:\s]*([^.;]*)")
+# a review's usable window over a single man: "Usable window 0-1.4 s", "Use 0-1.0 s", "use only the first 1.3 s",
+# "Only the first ~2.5 s is useful", "trim after about 1.0 s"
+WIN_RX = (re.compile(r"[Uu]s(?:able window|e)\s+(?:about\s+)?~?(\d+(?:\.\d+)?)\s*-\s*~?(\d+(?:\.\d+)?)\s*s\b"),
+          re.compile(r"(?:[Uu]se only the first|[Oo]nly the first)\s+~?(\d+(?:\.\d+)?)\s*s"),
+          re.compile(r"[Tt]rim (?:after|at) (?:about |~)?(\d+(?:\.\d+)?)\s*s"))
+STIFF_T_RX = re.compile(r"\b(?:arm|shoves?|push(?:es)?|punch(?:es)?|fends?|hand)\b[^,.;]{0,40}? (?:at|from) (?:about |~)?(\d+\.\d+)(?:\s*-\s*\d+\.\d+)? s")
+CARRIER_RX = re.compile(r"\b(P0\d) \((?:the )?carrier\)|\b(P0\d) has the ball|carrier \((P0\d)")
+CATCH_FAMS = ("PackCatchStride", "PackCatchHigh", "PackCatchLow", "PackCatchOverShoulder", "PackCatchSideline", "PackCatchStand",
+              "PackCatchComeback", "PackCatchSpectacular")
+JUKE_SIDE = {"PackJukesL": 1, "PackJukesR": -1, "PackSpinsL": 1, "PackSpinsR": -1}
+CJ = ["AITrajectory", "Hips", "Spine1", "Spine3", "Neck", "Head", "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand",
+      "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase", "LeftFootball", "RightFootball"]
+CACHE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "TAGCatalog", "cache")
+
+
+def cache_man(asset):
+    """The catalog's joints of a man (Tools/Anim/catalog.py's cache): P (n, joint, xyz m, ground), heading deg (atan2)."""
+    z = np.load(os.path.join(CACHE, asset + ".npz"))
+    P, F = z["P"].astype(float), z["F"].astype(float)
+    return P, np.degrees(np.arctan2(F[:, 1], F[:, 0]))
+
+
+def rel_h(p_from, h_deg, p_to):
+    """p_to in the frame of a man at p_from heading h_deg (world angle): x left, y back (the pack tables' frame)."""
+    h = math.radians(h_deg)
+    fw, lf = (math.cos(h), math.sin(h)), (-math.sin(h), math.cos(h))
+    dx, dy = p_to[0] - p_from[0], p_to[1] - p_from[1]
+    return dx * lf[0] + dy * lf[1], -(dx * fw[0] + dy * fw[1])
+
+
+def w180(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def handoff_geom(q, b):
+    """A handoff row's measures with q the quarterback (Tools/Art/pack_handoffs.py's, read off the catalog's joints:
+    the table's own rows come back within ~3 cm / 0.2 m/s)."""
+    Q, qy = cache_man(q)
+    B, byw = cache_man(b)
+    n = min(len(Q), len(B))
+    LH, RH, CH = CJ.index("LeftHand"), CJ.index("RightHand"), CJ.index("Spine3")
+    hq = (Q[:, LH] + Q[:, RH]) / 2
+    d = [float(np.linalg.norm(hq[i, :2] - B[i, CH, :2])) for i in range(n)]
+    i0 = int(np.argmin(d))
+    best = (9.0, i0)
+    for k in range(max(0, i0 - 15), min(n, i0 + 16)):
+        bh = (B[k, LH] + B[k, RH]) / 2
+        ql, qr, ch = Q[k, LH], Q[k, RH], B[k, CH]
+        ball = ql if np.linalg.norm(ql[:2] - ch[:2]) < np.linalg.norm(qr[:2] - ch[:2]) else qr
+        dc = float(np.linalg.norm(bh - ball))
+        if dc < best[0]:
+            best = (dc, k)
+    dc, i = best
+    minsep = min(float(np.linalg.norm(Q[k, 0, :2] - B[k, 0, :2])) for k in range(max(0, i - 12), min(n, i + 13)))
+    bx, by = rel_h(Q[i, 0], qy[i], B[i, 0])
+    j = max(0, i - 6)
+    span = max(1, i - j) / HZ
+    sx, sy = rel_h(Q[0, 0], qy[0], B[0, 0])
+    bx0, by0 = rel_h(Q[i0, 0], qy[i0], B[i0, 0])
+    return {"_pafake": {"T": round(i0 / HZ, 2), "D": round(d[i0], 2), "Bx": round(bx0, 2), "By": round(by0, 2), "BYaw": round(w180(byw[i0] - qy[i0]), 1)},
+            "T": round(i / HZ, 2), "D": round(d[i0], 2), "Bx": round(bx, 2), "By": round(by, 2), "BYaw": round(w180(byw[i] - qy[i]), 1),
+            "Vq": round(float(np.linalg.norm(Q[i, 0, :2] - Q[j, 0, :2])) / span, 2), "Vb": round(float(np.linalg.norm(B[i, 0, :2] - B[j, 0, :2])) / span, 2),
+            "Sx": round(sx, 2), "Sy": round(sy, 2), "T0": round(i0 / HZ, 2), "Dc": round(dc, 3), "MinSep": round(minsep, 2)}
+
+
+def pair_geom(c, t):
+    """A tackle pair's relation with t the tackler (Tools/Art/pack_pairs.py's frame: the tackler's root, x left, y back):
+    the contact (pelvises first within 0.9 m), Ox / Oy / Yaw of the carrier there, the carrier's travel to his end."""
+    C, cy = cache_man(c)
+    T, ty = cache_man(t)
+    n = min(len(C), len(T))
+    HP = CJ.index("Hips")
+    k = next((i for i in range(n) if np.linalg.norm(C[i, HP, :2] - T[i, HP, :2]) < 0.9), None)
+    if k is None:
+        return None
+    ox, oy = rel_h(T[k, 0], ty[k], C[k, 0])
+    ex, ey = rel_h(C[k, 0], cy[k], C[-1, HP])
+    tx, tyy = rel_h(T[k, 0], ty[k], T[-1, HP])
+    # the kind by the tackler's bearing from the carrier (pack_pairs.py's: front Drive / Over - Over when the carrier is
+    # carried on past him - behind, his right Side, his left SideL)
+    bx, by = rel_h(C[k, 0], cy[k], T[k, 0])
+    b = math.degrees(math.atan2(bx, -by))
+    kind = ("Over" if ey < -0.3 else "Drive") if abs(b) <= 45 else "Behind" if abs(b) >= 135 else "SideL" if b > 0 else "Side"
+    return {"Kind": kind, "Start": round(k / HZ, 2), "Ox": round(ox, 2), "Oy": round(oy, 2), "Yaw": round(w180(cy[k] - ty[k]), 1), "EndX": round(ex, 2), "EndY": round(ey, 2),
+            "TravelC": [round(ex, 2), round(ey, 2)], "TravelT": [round(tx, 2), round(tyy, 2)], "LenT": round((len(T) - 1) / HZ, 2), "LenC": round((len(C) - 1) / HZ, 2),
+            "Sep": round(float(np.linalg.norm(C[k, HP, :2] - T[k, HP, :2])), 2)}
+
 
 def load_catalog():
     caps = {}
@@ -154,11 +344,13 @@ def main():
     # ---- 1. duplicates: every man out of every family and table (the keeper is named in the notes)
     for cap, r in reviewed.items():
         rr = r["review_result"]
-        if rr["verdict"] != "duplicate":
+        if rr["verdict"] not in ("duplicate", "unusable"):
             continue
+        # (and the unusable: out of every family and table - a motion-matching database that holds one is edited apart,
+        # MG_NonBC_Crouch_Sprint_158 from PSD_TAG_Crouch_Loops on 2026-12-02)
         for m in r["men"]:
-            out(asset_of(r, m), "*", "duplicate: " + rr["notes"][:160], "duplicate men")
-        counts["duplicate captures"] = counts.get("duplicate captures", 0) + 1
+            out(asset_of(r, m), "*", "%s: %s" % (rr["verdict"], rr["notes"][:160]), rr["verdict"] + " men")
+        counts[rr["verdict"] + " captures"] = counts.get(rr["verdict"] + " captures", 0) + 1
 
     # ---- 2. the carrier families on the man with the ball
     first_ev = {}
@@ -293,17 +485,219 @@ def main():
                 fix["release"][asset] = round(e["release"] / HZ, 3)
                 note("release " + asset, "kept %.2f s: %s" % (old, rr["notes"][:100]), "throw releases confirmed")
 
+    batch2(fix, caps, reviewed, member, index, note, out, carrier_frame, counts)
+
     # ---- write
     print("catalog_apply: %d reviewed captures" % len(reviewed))
     for k, v in sorted(counts.items()):
         print("  %-52s %d" % (k, v))
-    print("  pack_fix.json: out %d assets, in %d, class %d, blocks %d, carrier %d, release %d" % (
-        len(fix["out"]), len(fix["in"]), len(fix["class"]), len(fix["blocks"]), len(fix["carrier"]), len(fix["release"])))
+    print("  pack_fix.json: out %d assets, in %d, class %d, blocks %d, carrier %d, release %d, window %d, tackle_sub %d" % (
+        len(fix["out"]), len(fix["in"]), len(fix["class"]), len(fix["blocks"]), len(fix["carrier"]), len(fix["release"]), len(fix["window"]), len(fix["tackle_sub"])))
     for cap, m, old, new in rel_fixed:
         print("    release %-62s %s %5.2f -> %.2f s" % (cap[:62], m, (old or -1) / HZ, new / HZ))
     if a.dry:
         return
     write_tables(fix, index)
+
+
+def need2(caps, cap, test, what):
+    r = caps.get(cap)
+    rr = (r or {}).get("review_result") or {}
+    if r is None or not test(rr):
+        sys.exit("catalog_apply: %s - the catalog no longer says %s; check CURATED2" % (cap, what))
+    return r, rr
+
+
+def batch2(fix, caps, reviewed, member, index, note, out, carrier_frame, counts):
+    """Corrections batch 2: the medium review's mislabelled captures, the usable windows, the gap fillers wired where the
+    sim already commits their event (whiffs, stiff arms, dive tackles, misses, a bat at the line)."""
+    fix.setdefault("window", {})
+    fix.setdefault("tackle_sub", {})
+    by_asset = {}
+    for cap, r in caps.items():
+        for m, man in r["men"].items():
+            by_asset[man["asset"]] = (cap, m)
+    timed = set(TIMED)
+
+    def fam_out(asset, fam, why, tally):
+        # (a timed family only where he is in it - by name or added; a table / drawn family always)
+        if fam in timed and fam not in member.get(asset, set()) and fam not in fix["in"].get(asset, {}):
+            return
+        out(asset, fam, why, tally)
+
+    def add_in(asset, fam, frame, why, tally):
+        if fam in fix["out"].get(asset, []) or "*" in fix["out"].get(asset, []):
+            return
+        fix["in"].setdefault(asset, {})[fam] = int(frame)
+        note(asset + " +" + fam, why, tally)
+
+    # 1. captures in a family their motion contradicts
+    for fam, L_ in CURATED2["family_out"].items():
+        for cap in L_:
+            r, rr = need2(caps, cap, lambda x: x.get("verdict") in ("mislabelled", "usable"), "a reviewed record")
+            for m, man in r["men"].items():
+                for f in (CATCH_FAMS if fam == "catches" else (fam,)):
+                    fam_out(man["asset"], f, "%s: %s" % (rr["verdict"], (rr.get("notes") or rr.get("use", ""))[:160]), "b2: out of a family its motion contradicts")
+    # the pancaked defender of a double team sat in the blocker's finish (PackPancakes plays on the blocker)
+    for cap in ("PassBlock_DbleTm_Impact_D1", "PassBlock_DbleTm_Impact_D3_v2"):
+        r, rr = need2(caps, cap, lambda x: "P02 (the defender)" in x.get("desc", ""), "P02 the defender")
+        fam_out(r["men"]["P02"]["asset"], "PackPancakes", "the pancaked defender, not the blocker who finishes: " + rr["desc"][:120], "b2: out of a family its motion contradicts")
+    # the static stiff-arm poses (one held frame for 8 s): no one-shot
+    for cap, r in reviewed.items():
+        rr = r["review_result"]
+        if any("static pose" in g for g in GAP_RX.findall(" ".join(str(rr.get(k, "")) for k in ("use", "notes", "desc")))):
+            for m, man in r["men"].items():
+                for f in CARRIER_FAMS:
+                    fam_out(man["asset"], f, "a held pose, not a move: " + rr["desc"][:100], "b2: static stiff-arm pose out")
+
+    # 2. jukes and spins: a juke / spin family sends him to its side - out when he ends on his line or the other side
+    # (under 0.3 m), not ahead of his start, or turned past 100 deg (the WR route cuts that end facing back)
+    cand = {}
+    for asset, fams in member.items():
+        for f in fams & set(JUKE_SIDE):
+            cand.setdefault(asset, set()).add(f)
+    for asset, fams in fix["in"].items():
+        for f in set(fams) & set(JUKE_SIDE):
+            cand.setdefault(asset, set()).add(f)
+    for asset, fams in sorted(cand.items()):
+        if asset not in by_asset:
+            continue
+        cap, m = by_asset[asset]
+        e = caps[cap]["men"][m].get("end")
+        if not e:
+            continue
+        for f in sorted(fams):
+            side = JUKE_SIDE[f]
+            if e[1] * side < 0.3 or e[0] < 0.5 or abs(e[2]) > 100:
+                out(asset, f, "ends %.1f m ahead, %.1f m %s, turned %+.0f deg: not this side's move" % (e[0], abs(e[1]), "left" if e[1] > 0 else "right", e[2]),
+                    "b2: juke / spin out (its end is not the family's side)")
+
+    # 3. misses filed as catches, the bat at the line
+    for cap in CURATED2["to_miss"]:
+        r, rr = need2(caps, cap, lambda x: "miss" in (x.get("use", "") + x.get("notes", "")).lower(), "a miss")
+        a = r["men"]["P01"]["asset"]
+        for f in CATCH_FAMS:
+            fam_out(a, f, "a miss, not a catch: " + rr["use"][:120], "b2: miss out of the catches")
+        if index.get(a, {}).get("release") is not None:
+            add_in(a, "PackCatchMiss", index[a]["release"], "the miss at its reach: " + rr["use"][:100], "b2: miss into PackCatchMiss")
+    for cap in CURATED2["to_bat"]:
+        r, rr = need2(caps, cap, lambda x: "bat" in x.get("use", ""), "a bat")
+        a = r["men"]["P01"]["asset"]
+        add_in(a, "PackDLBat", index[a]["release"], "a jump at the line: " + rr["use"][:100], "b2: bat into PackDLBat")
+
+    # 4. catch classes
+    for cap, as_name in CURATED2["class"].items():
+        r, rr = need2(caps, cap, lambda x: x.get("verdict") == "mislabelled", "mislabelled")
+        fix["class"][r["men"]["P01"]["asset"]] = "A_TAG_Pack_" + as_name + "__P01"
+        note(r["men"]["P01"]["asset"] + " class", rr["notes"][:200], "b2: catch re-classed")
+
+    # 5. no tackle in the reach takedowns; the ball man of an unreviewed broken tackle
+    for cap in CURATED2["no_tackle"]:
+        r, rr = need2(caps, cap, lambda x: "No ball is visible" in x.get("notes", ""), "no ball")
+        for m, man in r["men"].items():
+            out(man["asset"], "tackle_set", "no ball: two linemen, a reach block ending in a pancake (" + rr["notes"][:100] + ")", "b2: not a tackle")
+    for cap, bm in CURATED2["ball_man"].items():
+        r = caps[cap]
+        for fam in CARRIER_FAMS:
+            moved = False
+            for m, man in r["men"].items():
+                if m != bm and fam in member.get(man["asset"], set()):
+                    out(man["asset"], fam, "the tackler (%s has the ball)" % bm, "b2: carrier families: wrong man out")
+                    moved = True
+            ba = r["men"][bm]["asset"]
+            if moved and fam not in member.get(ba, set()):
+                f = carrier_frame(r, bm, fam)
+                if f is not None:
+                    add_in(ba, fam, f, "the ball man", "b2: carrier families: ball man in")
+
+    # 6. releases: pumps (the bearing QBPump reads), three throws, the shovels
+    for cap, s in CURATED2["release_set"].items():
+        r = caps[cap]
+        a = r["men"]["P01"]["asset"]
+        fix["release"][a] = round(s, 3)
+        rr = r.get("review_result") or {}
+        note("release " + a, "%.2f s (%s)" % (s, (rr.get("notes") or "joints")[:100]), "b2: releases set")
+    CURATED["toss_release"].update(CURATED2["toss_release"])
+
+    # 7. injuries the slow get-up follows: the face-down ones only
+    for a in index:
+        if a.endswith("_MIR") or not L.match(a, ["FLD_PLYR_Injury"], [], ["2man", "Reaction", "Bench", "Trainer", "Cart"], bar=True):
+            continue
+        if re.sub(r"^A_TAG_Pack_|__P0\d.*$", "", a) not in CURATED2["injury_keep"]:
+            out(a, "PackInjuries", "not lying on his front to the end: the slow face-down get-up follows the injury", "b2: injury out (not face down at the end)")
+
+    # 8. whiffs: the defender's capture alone, at his nearest to the carrier
+    HP = CJ.index("Hips")
+    for cap, (dm, cm) in CURATED2["whiff"].items():
+        r, rr = need2(caps, cap, lambda x: re.search(r"whiff|miss", " ".join(str(x.get(k, "")) for k in ("use", "notes", "desc")), re.I), "a whiff")
+        D, _ = cache_man(r["men"][dm]["asset"])
+        Cm, _ = cache_man(r["men"][cm]["asset"])
+        n = min(len(D), len(Cm))
+        d = np.linalg.norm(D[:n, HP, :2] - Cm[:n, HP, :2], axis=1)
+        k = int(np.argmin(d))
+        a = r["men"][dm]["asset"]
+        if len(D) - k < 0.8 * HZ or d[k] > 1.2:
+            fix["why"][a + " +PackWhiffs"] = "not added: %s" % ("under 0.8 s after his miss" if d[k] <= 1.2 else "never within 1.2 m of the carrier (%.2f m)" % d[k])
+            continue
+        add_in(a, "PackWhiffs", k, "%s misses %s at %.2f s (%.2f m): %s" % (dm, cm, k / HZ, d[k], rr["desc"][:100]), "b2: whiff into TackleCaps")
+
+    # 9. the stiff arms the review found: the broken tackle's move (TackleCaps Broken sub 2), the ball man in PackStiffArms
+    for cap, r in sorted(reviewed.items()):
+        rr = r["review_result"]
+        txt = " ".join(str(rr.get(k, "")) for k in ("use", "notes", "desc"))
+        gaps = [g.lower() for g in GAP_RX.findall(txt)]
+        if len(r["men"]) < 2 or not any(g.startswith("stiff arm") and "static" not in g and "possible" not in g for g in gaps):
+            continue
+        if rr["verdict"] in ("duplicate", "unusable", "mislabelled") or "stuffed" in rr.get("use", ""):
+            continue
+        fix["tackle_sub"][cap] = 2
+        note("tackle_sub " + cap, "stiff arm: " + rr["use"][:120], "b2: broken tackle's move = stiff arm")
+        bm = ball_man(rr)
+        if bm is None:
+            mm = CARRIER_RX.search(rr.get("desc", ""))
+            bm = next((g for g in (mm.groups() if mm else ()) if g), None)
+        if bm is None or bm not in r["men"] or len(r["men"]) != 2:
+            continue
+        ba = r["men"][bm]["asset"]
+        if "PackStiffArms" in member.get(ba, set()) or "PackStiffArms" in fix["in"].get(ba, {}) or "PackStiffArms" in fix["out"].get(ba, []):
+            continue
+        mt = STIFF_T_RX.search(rr.get("desc", ""))
+        f = int(round(float(mt.group(1)) * HZ)) if mt else None
+        e = index.get(ba, {})
+        ln = e.get("len", r["men"][bm]["len"])
+        if f is None or ln - max(0.0, (f - 6) / HZ) < 0.6:
+            f = carrier_frame(r, bm, "PackStiffArms")
+        if f is not None:
+            add_in(ba, "PackStiffArms", f, "the review's stiff arm at %.2f s: %s" % (f / HZ, rr["desc"][:100]), "b2: stiff arm ball man into PackStiffArms")
+
+    # 10. usable windows: the clip's end (and start) a one-shot honours (AAthlete::PlayOneShotFrom)
+    for cap, men in CURATED2["window"].items():
+        r, rr = need2(caps, cap, lambda x: True, "a reviewed record")
+        for m, (t0, t1) in men.items():
+            fix["window"][r["men"][m]["asset"]] = [round(t0, 2), round(t1, 2)]
+            note("window " + r["men"][m]["asset"], (rr.get("notes") or rr.get("desc", ""))[:160], "b2: usable window (curated)")
+    for cap, r in sorted(reviewed.items()):
+        if len(r["men"]) != 1:
+            continue
+        rr = r["review_result"]
+        mk = next(iter(r["men"]))
+        a = r["men"][mk]["asset"]
+        if a in fix["window"] or rr["verdict"] in ("duplicate", "unusable"):
+            continue
+        txt = (rr.get("use", "") + " " + rr.get("notes", ""))
+        win = None
+        m1 = WIN_RX[0].search(txt)
+        if m1:
+            win = (float(m1.group(1)), float(m1.group(2)))
+        else:
+            m2 = WIN_RX[1].search(txt) or WIN_RX[2].search(txt)
+            if m2:
+                win = (0.0, float(m2.group(1)))
+        ln = r["men"][mk]["len"]
+        if not win or win[1] <= win[0] + 0.3 or (win[0] < 0.05 and win[1] > ln - 0.1):
+            continue
+        fix["window"][a] = [round(win[0], 2), round(min(win[1], ln), 2)]
+        note("window " + a, txt[:160], "b2: usable window (the review's words)")
 
 
 def write_tables(fix, index):
@@ -344,20 +738,65 @@ def write_tables(fix, index):
         if want and not row["C"].endswith("__" + want) and row["T"].endswith("__" + want):
             pairs[i] = R.swap_pair(row)
             n += 1
+    # (batch 2) the reach tackles whose tackler is P03, re-measured with him; the dive tackles filed by bearing
+    n2 = 0
+    for i, row in enumerate(pairs):
+        cap = re.sub(r"^A_TAG_Pack_|__P0\d.*$", "", row["C"])
+        tm = CURATED2["pair_tackler"].get(cap)
+        if tm and not row["T"].endswith("__" + tm):
+            g = pair_geom(row["C"], re.sub(r"__P0\d$", "__" + tm, row["T"]))
+            if g:
+                q = dict(row)
+                q.update(g)
+                q["T"] = re.sub(r"__P0\d$", "__" + tm, row["T"])
+                q["TLie"], q["CLie"] = (0.70, 0.90) if q["Kind"] == "Dive" else (1.05, 0.45) if q["Kind"] == "Over" else (0.45, 1.05)
+                import pack_role_check as R
+                z = R.cminz(q["C"])
+                if z is not None:
+                    q["CMinZ"] = z
+                q["Roles"] = "reviewed"
+                pairs[i] = q
+                n2 += 1
+        if cap in CURATED2["pair_dive"] and pairs[i]["Kind"] != "Dive":
+            pairs[i] = dict(pairs[i], Kind="Dive", TLie=0.70, CLie=0.90)
+            n2 += 1
+    n += n2
     if n:
         json.dump(pairs, open(os.path.join(PACK, "pack_pairs.json"), "w"), indent=0)
-        changed.append("pack_pairs.json (%d swapped)" % n)
-    # pack_handoffs.json: the bootleg's side
+        changed.append("pack_pairs.json (%d swapped / re-measured)" % n)
+    # pack_handoffs.json: the bootleg's side; the rows whose quarterback is the other man, re-measured with him
     rows = json.load(open(os.path.join(PACK, "pack_handoffs.json")))
     n = 0
+    fake = dict(CURATED["handoff_fake"], **CURATED2["handoff_fake"])
     for row in rows:
-        f = CURATED["handoff_fake"].get(row["Name"])
+        f = fake.get(row["Name"])
         if f is not None and row.get("Fake") != f:
             row["Fake"] = f
+            n += 1
+        qm = CURATED2["handoff_qb"].get(row["Name"])
+        if qm and not row["Q"].endswith("__" + qm):
+            row["Q"], row["B"] = row["B"], row["Q"]
+            g = handoff_geom(row["Q"], row["B"])
+            g.pop("_pafake")
+            row.update(g)
+            row["Roles"] = "reviewed"
             n += 1
     if n:
         json.dump(rows, open(os.path.join(PACK, "pack_handoffs.json"), "w"), indent=0)
         changed.append("pack_handoffs.json (%d)" % n)
+    rows = json.load(open(os.path.join(PACK, "pack_pafakes.json")))
+    n = 0
+    for row in rows:
+        qm = CURATED2["pafake_qb"].get(row["Name"])
+        if qm and not row["Q"].endswith("__" + qm):
+            row["Q"], row["B"] = row["B"], row["Q"]
+            # (pack_pafakes.py's moment: the hands nearest the other man's chest, not the handoff's refined contact)
+            row.update(handoff_geom(row["Q"], row["B"])["_pafake"])
+            row["Roles"] = "reviewed"
+            n += 1
+    if n:
+        json.dump(rows, open(os.path.join(PACK, "pack_pafakes.json"), "w"), indent=0)
+        changed.append("pack_pafakes.json (%d)" % n)
     # pack_tosses.json: the pitch's moment, and the back from the quarterback there (the catalog's joint cache, the
     # roots in the shared capture world - the same reading reproduces the table's own Bx / By within 3 cm)
     rows = json.load(open(os.path.join(PACK, "pack_tosses.json")))

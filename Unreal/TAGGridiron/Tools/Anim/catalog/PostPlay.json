@@ -30003,7 +30003,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Slow walk forward adjusting wrist tape",
+   "desc": "Walks slowly straight ahead about 3.4 m at a steady pace while working on one wrist with the other hand in front of his chest, then lets the arms hang.",
+   "verdict": "usable",
+   "use": "post-play fidget for a non-carrier walking back to the huddle or between plays",
+   "notes": "No ball in this capture: the 'ball' drawn at his chest at 0.67, 1.70 and 2.03 s is just his hands together adjusting the wrist. 'SequenceLayer' suggests it was built to be layered on the upper body; the legs are a plain slow walk.",
+   "detector_wrong": [
+    "role: carrier (he has no ball; the chest ball is his hands fiddling with the wrist)"
+   ],
+   "batch": "medium_PostPlay_001"
+  }
  },
  "PostPlayFidget_NonBC_15_HandClap_v2": {
   "category": "PostPlay",
@@ -30218,7 +30229,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Stand, turn away left and walk off with hand on hip",
+   "desc": "Stands still for about 1.5 s, then turns about 170 degrees to his left and walks slowly away (about 3.7 m) with one hand resting on his hip.",
+   "verdict": "usable",
+   "use": "post-play idle for a non-carrier: tired/disappointed turn back to the huddle",
+   "notes": "The path is a walk away after the turn, not a backpedal: he faces the way he walks from ~2.2 s on. 2012_NCAA_Celebration_MidTensity_V9 (Celebrations) is the same take 0.43 s shorter; keep this one.",
+   "detector_wrong": [
+    "backpedal 3.69 m (he turns and walks forward the other way)"
+   ],
+   "batch": "medium_PostPlay_001"
+  }
  },
  "PostPlayFidget_NonBC_15_HomeRun_v1": {
   "category": "PostPlay",

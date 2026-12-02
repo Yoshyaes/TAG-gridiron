@@ -6366,7 +6366,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up roll to the right and stand, walk off right",
+   "desc": "P01 starts flat on his back, rolls over his right side onto a knee and stands by ~3.7 s, turned about 110 deg right; he then walks slowly ~4 m off in that new direction and ends standing.",
+   "verdict": "duplicate",
+   "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's right.",
+   "notes": "Same take as Getup_NonBC_15_BackSplat_D3_LowIntensity: identical start pose, identical poses through the roll, 'up' at exactly 3.73 s in both, same path; this one is just 0.8 s shorter. Keep the unversioned (longer) one, or this one if the shorter tail is preferred.",
+   "batch": "medium_GetUps_001"
+  }
  },
  "GetUp_NonBC_15_BackSplat_D3_LowIntensity_V3": {
   "category": "GetUps",
@@ -6507,7 +6515,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up sit-up and slow rise, walk off left",
+   "desc": "P01 starts flat on his back, sits up, twists to his left onto hands and a knee and rises in stages (pelvis halfway at ~2.4-3.2 s), standing by ~4.5 s turned ~70 deg left; he then walks about 4 m off to his left and ends standing.",
+   "verdict": "usable",
+   "use": "Non-carrier get-up from flat on the back after a pile or tackle, slow/tired, leaving to the man's left.",
+   "notes": "'Arm extended' at 6.37 s is a normal walking arm swing.",
+   "detector_wrong": [
+    "arm_extended at 6.37 s (walking arm swing)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "GetUp_NonBC_15_BackSplat_D7_LowIntensity_V1": {
   "category": "GetUps",
@@ -6648,7 +6667,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up sit-up, turn left and stand, walk off",
+   "desc": "P01 starts flat on his back, sits up, swings his legs round to his left and gets up off one knee by ~3.9 s, now facing ~80 deg left of his start; he walks ~3.8 m off in that direction and ends standing.",
+   "verdict": "usable",
+   "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's left.",
+   "notes": "'Arm extended' at 4.67 s is a walking arm swing.",
+   "detector_wrong": [
+    "arm_extended at 4.67 s (walking arm swing)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "GetUp_NonBC_15_BackSplat_D7_LowIntensity_V2": {
   "category": "GetUps",
@@ -6951,7 +6981,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up to a knee, rests, then stands",
+   "desc": "P01 starts on his back, sits up and turns left onto one knee by ~1.5 s, then stays kneeling with his hands at his chest until ~4.7 s before standing at ~5.2 s; he ends standing in place, turned ~100 deg left, having moved only ~1.6 m.",
+   "verdict": "usable",
+   "use": "Non-carrier get-up from the back with a pause on one knee (shaken up, catching breath); slower post-play recovery.",
+   "notes": "The ball dot drawn at his chest from 2.7-5.2 s is his hands resting there while kneeling; this is a non-carrier clip with no ball. Knee rest is ~1.5-4.7 s.",
+   "detector_wrong": [
+    "secures_ball at 2.70 s (hands at chest while kneeling, no ball)",
+    "arm_extended at 6.33 s (standing arm hang)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "GetUp_NonBC_15_Knees_D1_HighIntensity_V1": {
   "category": "GetUps",
@@ -19792,7 +19834,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick in-place get-up from lying on the side",
+   "desc": "P01 starts lying down with his knees up, rolls onto his hip and gets his feet under him, standing by ~2.2 s in the same spot and facing roughly his start direction; he ends standing still.",
+   "verdict": "usable",
+   "use": "Quick in-place get-up for a man left lying on his side/back after a tackle or block; short (4 s) so it suits fast post-whistle resets.",
+   "notes": "The sheet doesn't clearly show which side he lies on at 0.00 s (it reads as half on his back with a knee bent); the name says side-splat left. Travel is ~0.1 m, truly in place. 'Arm extended' at 2.67 s is his arm hanging after standing.",
+   "detector_wrong": [
+    "arm_extended at 2.67 s (arm hanging after standing)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_InPlace_SidesplatL_FBSEP15_7638_1_6": {
   "category": "GetUps",
@@ -23923,7 +23976,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up roll to the right and stand, walk off right",
+   "desc": "P01 starts flat on his back, rolls over his right side onto a knee and stands by ~3.7 s, turned about 100 deg right; he walks slowly ~4 m off in the new direction and ends standing, stretching his arms out at the very end.",
+   "verdict": "usable",
+   "use": "Non-carrier get-up from flat on the back, low intensity, leaving to the man's right.",
+   "notes": "GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2 is the same take trimmed 0.8 s shorter (marked duplicate). The arms-out at 6.8-7.3 s is a stretch at the end, not a stiff arm; trim after ~6.6 s if unwanted.",
+   "detector_wrong": [
+    "arm_extended at 6.80 s (end-of-clip stretch)",
+    "near-duplicate check missed GetUp_NonBC_15_BackSplat_D3_LowIntensity_V2"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_15_BackSplat_D3_LowIntensity_Var1": {
   "category": "GetUps",
@@ -24064,7 +24129,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fast face-up roll left and spring up, walk off",
+   "desc": "P01 starts on his back, rolls to his left and pops up quickly, standing by ~1.9 s with a small bounce; he turns ~85 deg left and walks ~4 m away, ending standing.",
+   "verdict": "usable",
+   "use": "Quicker non-carrier get-up from the back, leaving to the man's left; good for players hustling back to the huddle.",
+   "notes": "The pelvis briefly overshoots to ~1.15 m at ~2.0 s as he springs up. 'Arm extended' at 3.33 s is a walking arm swing.",
+   "detector_wrong": [
+    "arm_extended at 3.33 s (walking arm swing)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_15_BackSplat_D5_Dejected": {
   "category": "GetUps",
@@ -24523,7 +24599,19 @@
    "near-duplicate of ['MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly']",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-up, roll onto hands and knees, stand facing back",
+   "desc": "P01 starts on his back with his knees up, rolls over to his left onto hands and knees by ~1.3 s, stays there until ~3.5 s, then stands at ~4.3 s facing about the way his head pointed (turned ~170 deg); he ends standing in place.",
+   "verdict": "usable",
+   "use": "Non-carrier get-up from the back that ends facing the opposite way (towards where his head lay); in-place post-play recovery.",
+   "notes": "Frame-for-frame the same as MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly (same times, same poses), as the detector says; this copy is the loaded one, so keep this and treat the MADNMAR copy as the duplicate. The ball dot at 3.3-4.0 s is his hand under his chest while on all fours; no ball.",
+   "detector_wrong": [
+    "secures_ball at 3.33 s (hand at chest on all fours, no ball)",
+    "arm_extended at 4.60 s (arms hanging as he stands)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_15_BackSplat_D7_Dejected": {
   "category": "GetUps",
@@ -33599,7 +33687,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lies down on his back, rests, then gets up and walks off",
+   "desc": "P01 starts standing, sits down and lies back by ~1.8 s, lies flat on his back (hands on his chest at times) until ~10.5 s, then sits up and stands at ~11.4 s and turns round to walk ~2 m away; he ends standing.",
+   "verdict": "usable",
+   "use": "Post-play get-up from flat on the back (use the ~9.5-12.5 s part); the full clip suits a player lying winded after a play then rising.",
+   "notes": "The clip starts STANDING and lies down first, so blend into it after ~3 s (already lying face-up) rather than from frame 0. Get-up window ~10.5-12.5 s. The ball dot at 4.1-7.3 s is his hands on his chest while lying; no ball.",
+   "detector_wrong": [
+    "secures_ball at 4.13 s (hands on chest while lying, no ball)",
+    "arm_extended at 12.50 s (arm hanging after standing)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_Backsplat_to_Stand_InPlace_Postplay_v2": {
   "category": "GetUps",
@@ -33736,7 +33836,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Lies down on his back, rests, then squats up and walks on",
+   "desc": "P01 starts standing, squats and lies back by ~1.8 s, lies flat on his back until ~10.9 s, then sits up into a squat and stands at ~11.2 s; he walks ~2 m forward in his original facing and ends standing.",
+   "verdict": "usable",
+   "use": "Post-play get-up from flat on the back (use ~10.5-12.9 s); full clip for a man lying winded then getting up.",
+   "notes": "Starts STANDING and lies down first; enter after ~2 s when he is already face-up. Get-up window ~10.5-12.9 s, he ends facing the same way he lay (head behind him).",
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_DuringPlay_AllFours_D1": {
   "category": "GetUps",
@@ -34262,7 +34370,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Face-down push-up to a knee and stand, walk off left",
+   "desc": "P01 starts lying face down, pushes up onto one knee by ~1.5-2.4 s and stands at ~3.2 s facing his start direction; he stands a moment, then turns left and walks ~3 m away, ending standing.",
+   "verdict": "usable",
+   "use": "Get-up for a man lying face down (front splat) after a tackle, dive or pile; in place for the first ~6 s.",
+   "notes": "Truly face-down at the start. The walk-off after ~7 s turns ~130 deg left; trim at ~6.5 s for a pure in-place get-up. 'Arm extended' at 3.37 s is his arm swinging as he stands.",
+   "detector_wrong": [
+    "arm_extended at 3.37 s (arm swing while rising)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_Frontsplat_to_Stand_InPlace_Postplay_v2": {
   "category": "GetUps",
@@ -36390,7 +36509,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sitting to standing, then walk back off",
+   "desc": "P01 starts sitting on the turf with his legs out, gets his feet under him and stands by ~1.5 s; he stands a few seconds, then turns round to his left and walks ~3 m back the way he faced away from.",
+   "verdict": "usable",
+   "use": "Get-up for a man left sitting after a play (sat-down tackle, slide); the first ~4 s are in place.",
+   "notes": "The walk away after ~5 s turns ~150 deg. The ball dot at ~4.2 s is his hands at his chest; no ball. The 'backpedal' tag is the walk away after turning, not a backpedal.",
+   "detector_wrong": [
+    "arm_extended at 1.40 s (arms forward to balance while rising)",
+    "secures_ball at ~4.2 s (hands at chest, no ball)",
+    "backpedal (he turns and walks off)"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_Sitting_to_Stand_InPlace_Postplay_v2": {
   "category": "GetUps",
@@ -36519,7 +36651,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Sitting to standing, then walk forward",
+   "desc": "P01 starts sitting with his legs out, rocks forward onto his feet and stands by ~1.7 s, then walks slowly ~4.8 m straight ahead in his start facing; he ends standing.",
+   "verdict": "usable",
+   "use": "Get-up for a man sitting on the turf who then jogs/walks on in the direction he faces (back to the huddle).",
+   "notes": "Not really in place: he walks ~4.8 m forward after rising; trim at ~2.5 s for the in-place get-up.",
+   "detector_wrong": [
+    "name vs motion: 'InPlace' but he walks ~4.8 m forward after rising"
+   ],
+   "batch": "medium_GetUps_001"
+  }
  },
  "Getup_NonBC_Splat_Neu_Generic_v02": {
   "category": "GetUps",

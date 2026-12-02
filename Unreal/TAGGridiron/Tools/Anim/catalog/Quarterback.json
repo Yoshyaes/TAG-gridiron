@@ -1834,7 +1834,20 @@
    "quality: P01 bone pop",
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Low breakdown shuffle, then breaks 90 deg to his left",
+   "desc": "P01 shuffles forward in a low, wide breakdown crouch for about 1 s (a small jab to his right near 0.9 s), then turns 90 deg to his left and comes up into a run at about 1.1-1.4 s; he ends upright facing his left.",
+   "verdict": "usable",
+   "use": "Defender (LB/DB) breaking down then breaking to his left; QB spy mirroring a scrambler. Nothing QB-specific despite the category.",
+   "notes": "Usable window 0-1.4 s; trim the snapped last frame. The bone pop isn't visible at this scale. The only real turn is the 89 deg to his LEFT at the end; the 0.37 s 'cut' is a shuffle step and the 0.47 s 'arm extended' is a hand out in the breakdown.",
+   "detector_wrong": [
+    "cut to his right at 0.37 s",
+    "arm extended at 0.47 s",
+    "index release 1.33 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Def_Fakeout_D1_Recover_D5_v4": {
   "category": "Quarterback",
@@ -16695,7 +16708,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Reverse exchange: runner gives the ball to a man coming the other way",
+   "desc": "P01 (named QB) runs forward with the ball at his chest; P02 (named back) comes across from his front-left, takes the ball at the mesh about 0.57-0.70 s and runs away back to P01's left, while P01 carries on forward empty-handed.",
+   "verdict": "usable",
+   "use": "Reverse / end-around exchange; misdirection handoff on the move.",
+   "notes": "Starts mid-run (P01 already at speed, peak 6.9 m/s) and is only 1.1 s long, so it fits a reverse better than a QB handoff. Exchange ~0.6-0.7 s. P02's 'cut' at 0.57 s is his bend round P01 at the mesh; the index release for P02 at 0.23 s means nothing.",
+   "detector_wrong": [
+    "cut P02 at 0.57 s (the mesh)",
+    "index release P02 0.23 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Handoff_Op_SpinGive": {
   "category": "Quarterback",
@@ -18284,7 +18309,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol QB pitches to the back sweeping right, then sets up",
+   "desc": "P01 (QB) takes the ball, drops back turning, and pitches it at about 0.85-1.0 s to P02 (the back), who has it by 1.23 s and sweeps off to P01's right; P01 then settles facing the pitch.",
+   "verdict": "usable",
+   "use": "Pistol toss sweep right.",
+   "notes": "The pitch leaves between 0.80 s (ball still at his chest) and 1.07 s (in the air), so ~0.9 s; the index 0.63 s is a bit early. The ball drawn at P01's chest after the pitch (1.5 s on) is his hands held together, not the ball. The 1.23 s 'juke' is P01's turn after the pitch. P02's cluttered side view after 1.5 s is distance, not a fall.",
+   "detector_wrong": [
+    "juke P01 at 1.23 s",
+    "index release P01 0.63 s (pitch ~0.9 s)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Handoff_Shotgun_Counter_Away_HB_on_Right_v1": {
   "category": "Quarterback",
@@ -18523,7 +18560,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun counter handoff, back crosses the QB's face to the left",
+   "desc": "P01 (back, set to the QB's right) jab-steps right, then cuts back across; P02 (QB) hands him the ball at about 1.43-1.53 s and P01 runs off forward-left 8 m, while P02 carries on away to the right empty-handed.",
+   "verdict": "usable",
+   "use": "Shotgun counter run away from the back's side.",
+   "notes": "Roles as named (P01 back, P02 QB). Mesh ~1.45-1.5 s; 'ball secured P01 1.50 s' is right. 'Beats man' and 'first contact' are the mesh. The ball drawn at P02's chest after the handoff (2.3-2.6 s) is his hands held together, not the ball.",
+   "detector_wrong": [
+    "beats man P01 at 1.43 s",
+    "first contact P01/P02 (the mesh)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Handoff_Shotgun_Counter_FBSEP07_0048": {
   "category": "Quarterback",
@@ -19156,7 +19205,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB pitches to the back sweeping left, then sets up",
+   "desc": "P01 (QB) takes the snap at about 0.5 s and pitches it at about 0.75-1.0 s to P02 (the back, set to his left), who has it by 1.23 s and sweeps away forward-left; P01 turns round and settles facing his right.",
+   "verdict": "usable",
+   "use": "Shotgun toss sweep left.",
+   "notes": "Snap arrives ~0.53 s; pitch ~0.75-1.0 s (index 0.73 s fits). The ball drawn at P01's chest after the pitch (2.1 s on) is his hands held together, not the ball. The 0.83 s 'juke' is the back's first step into the sweep.",
+   "detector_wrong": [
+    "juke P02 at 0.83 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Handoff_Shotgun_Normal_Rt_Toss_Right_QB_Setup_Quick": {
   "category": "Quarterback",
@@ -19915,7 +19975,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun QB pitches to the offset back sweeping right",
+   "desc": "P01 (QB) takes the snap at about 0.4 s and pitches it at about 0.6-0.9 s to P02 (the back, offset to his right), who has it by 1.0 s and sweeps off to P01's right 6 m; P01 turns to face the play and settles.",
+   "verdict": "usable",
+   "use": "Shotgun offset toss sweep right.",
+   "notes": "Pitch ~0.6-0.9 s (index 0.63 s fits). 'Ball secured P01 1.33 s' is his hands after the pitch, not the ball. Auto role 'receiver' for P01 is wrong: he is the QB as named. The 0.73 s 'juke' is the back's start into the sweep.",
+   "detector_wrong": [
+    "ball secured P01 at 1.33 s",
+    "role: P01 receiver",
+    "juke P02 at 0.73 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Handoff_Shotgun_OptionVeer_HB_Right_QB_Goes_Left_v1": {
   "category": "Quarterback",
@@ -23639,7 +23712,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB opens to his right and throws a medium pass",
+   "desc": "P01 (QB) holds the ball at his chest, opens his body about 50 deg to his right, cocks at about 0.73 s and has the arm through by 0.90 s, then walks a couple of steps down that line and settles.",
+   "verdict": "usable",
+   "use": "Medium pass from the pocket to the QB's right (out, comeback, dig to the right side).",
+   "notes": "Release: the sheet supports ~0.75-0.85 s; the index 0.73 s is about right. Not a throw 'on the move': he only steps into it; the 1.7 m of travel is mostly the walk after. Usable window 0-1.6 s.",
+   "detector_wrong": [
+    "throw on the move"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0028_1_QB_setDeepPass_D8_standard": {
   "category": "Quarterback",
@@ -23777,7 +23861,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB wheels to his left and throws deep",
+   "desc": "P01 (QB) with the ball at his chest turns his body to his left, steps up with a big stride and throws deep at about 0.57-0.7 s, then follows through and ends facing almost back where he started (about 160 deg to his left).",
+   "verdict": "usable",
+   "use": "Deep throw from a set stance well round to the QB's left (deep pass across the field).",
+   "notes": "Release: the sheet supports ~0.6-0.7 s (arm high at 0.57 s, through by 0.83 s); the index 0.57 s is fine. Not 'on the move backward': the 1.5 m of travel is the stride and follow-through. 'Arm extended' at 1.87 s is a hand left out afterwards. Settled from ~1.2 s.",
+   "detector_wrong": [
+    "throw on the move backward",
+    "arm extended at 1.87 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0041_2_QB_backFootShortPass_D1_standard": {
   "category": "Quarterback",
@@ -24048,7 +24144,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fade-away throw off the back foot",
+   "desc": "P01 (QB) turns to face his left, hops and releases at about 0.4 s with the arm straight up while drifting backward, then keeps drifting about 3 m and settles.",
+   "verdict": "usable",
+   "use": "Throw while retreating from pressure (back-foot / fade-away throw).",
+   "notes": "Release ~0.4 s; the index agrees. The hop is real (pelvis up to ~1.25 m at 0.27 s). He travels toward his right at the start facing, which is behind him once he has turned to throw. 'Arm extended' at 0.17 s is the wind-up.",
+   "detector_wrong": [
+    "arm extended at 0.17 s (the wind-up)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0054_1_QB_backFootMedLongPass_D8_standard": {
   "category": "Quarterback",
@@ -24199,7 +24306,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Fade-away throw off the back foot, bigger turn",
+   "desc": "P01 (QB) turns about 110 deg to his left, hops and releases at about 0.4 s with the arm high while drifting backward about 3.5 m, then settles.",
+   "verdict": "usable",
+   "use": "Throw while retreating from pressure (back-foot / fade-away throw).",
+   "notes": "Release ~0.4 s; the index agrees. The 'leap' at 0.53 s is the small hop on the throw (real, about 0.1 s off the ground). Twin of the 0049 take with a bigger turn.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0080_1_QB_backStep_L_deepPass_D8_standard": {
   "category": "Quarterback",
@@ -24482,7 +24597,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout right, throws back across to his left",
+   "desc": "P01 (QB) runs forward-right, opens his shoulders to his left and releases at about 0.6 s; the follow-through keeps turning him so he ends facing back up-left while still drifting along his run line about 9 m.",
+   "verdict": "usable",
+   "use": "Rollout right, short throw back across the field to the left.",
+   "notes": "Release ~0.6 s; the index agrees. From about 1.0 s he travels the opposite way to his facing (drifting down the rollout line facing back), which looks like sliding; use 0-1.0 s. 'Arm extended' at 2.37 s is a loose arm in the drift.",
+   "detector_wrong": [
+    "arm extended at 2.37 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0100_6_QB_rollout_R_mediumPass_D6_standard": {
   "category": "Quarterback",
@@ -24890,7 +25016,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout throw: opens to his right and jump-throws",
+   "desc": "P01 (QB) runs forward, turns his body 90 deg to his right, jumps and releases at about 0.45-0.55 s, then the follow-through swings him round to face back while he keeps drifting along the run line.",
+   "verdict": "usable",
+   "use": "Short throw on the run to the QB's right.",
+   "notes": "Release: the sheet supports ~0.5 s (cocked at 0.40 s, through by 0.53 s); the index 0.53 s is fine. No throw tag was made but the throw is clear. Real hop (pelvis ~1.15 m at ~0.45 s). After 0.9 s he drifts facing back; use 0-0.9 s. The ball dot at 2.03 s is his hands.",
+   "detector_wrong": [
+    "no throw detected (auto title just 'run forward')"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0125_1_QB_rollout_shortPass_L_D3_standard": {
   "category": "Quarterback",
@@ -25015,7 +25152,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout left, jump-throws back to his right",
+   "desc": "P01 (QB) runs forward-left, turns his body about 130 deg to his right, jumps and releases at about 0.8-0.9 s, then keeps drifting along the run line facing back.",
+   "verdict": "usable",
+   "use": "Rollout left, short throw back across to the right/behind.",
+   "notes": "Release: the sheet supports ~0.8-0.9 s (arm high and pelvis peak at 0.80 s, follow-through by 1.07 s); the pack index 2.40 s is wrong (clip end). No throw tag was made. Use 0-1.3 s; after that he drifts facing backward.",
+   "detector_wrong": [
+    "index release 2.40 s (clip end)",
+    "no throw detected"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0244_1_QB_Under_Center_Quick_Overhand_Pitch_R": {
   "category": "Quarterback",
@@ -25518,7 +25667,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "One-hand pump fake on the run",
+   "desc": "P01 (QB) runs forward-left with the ball, pumps it forward one-handed at about 0.4-0.6 s without letting go, and has it back at his chest by 0.77 s, still running.",
+   "verdict": "usable",
+   "use": "Pump fake while rolling out or scrambling.",
+   "notes": "Pump ~0.4-0.6 s; 'ball secured' at 0.77 s is the ball coming back to the chest, fine. The index release 1.07 s means nothing (no throw). Auto role 'carrier' is fine; he is the QB.",
+   "detector_wrong": [
+    "index release 1.07 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0327_1_2_receive_pitch": {
   "category": "Quarterback",
@@ -25884,7 +26044,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Moving handoff: QB gives left-handed to a back crossing his face",
+   "desc": "P01 (QB) moves forward while P02 (back) runs in from his front-right and across; they mesh at about 0.4-0.5 s and P02 runs off forward-left 10 m with the ball, while P01 turns left and stands still.",
+   "verdict": "usable",
+   "use": "Moving handoff (zone-read give, jet/sweep give).",
+   "notes": "Not a stiff arm: the 0.47 s 'stiff arm' and 'beats man' are the mesh. Auto roles 'receiver' are wrong; P01 is the QB and P02 the back, as named. The ball drawn at P01's chest after the handoff (1.1 s on) is his hands held together, not the ball. P01 stands nearly still from ~1.2 s to the end (3.17 s) and fades out; P02's track ends ~2.7 s. Use 0-1.3 s.",
+   "detector_wrong": [
+    "stiff arm P01 at 0.47 s",
+    "beats man P02 at 0.47 s",
+    "ball secured P01 at 1.13 s",
+    "role: both receivers"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0377_2_1_QB_Move_To_Handoff_D5_RB_M0ving_D1_Handoff_RH_3_Step": {
   "category": "Quarterback",
@@ -26262,7 +26436,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB steps to the mesh and hands off to a back running past",
+   "desc": "P01 (QB) steps forward-right while P02 (back) runs in from his front-right and past him; they mesh at about 0.4-0.5 s and P02 carries the ball away forward-left, while P01 turns left and settles.",
+   "verdict": "usable",
+   "use": "Moving handoff; QB three-step to the mesh.",
+   "notes": "Not a juke or a beaten man: the 0.40-0.43 s 'juke P01' and 'beats man P02' are the mesh. 'Ball secured P02 0.63 s' is right; 'ball secured P01 1.00 s' is his hands after the handoff. Auto roles 'receiver' are wrong. Use 0-1.2 s.",
+   "detector_wrong": [
+    "juke P01 at 0.40 s",
+    "beats man P02 at 0.43 s",
+    "ball secured P01 at 1.00 s",
+    "role: both receivers"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "MADNMAY04_0393_2_RB_Moving_D8_Handoff_RH": {
   "category": "Quarterback",
@@ -36665,7 +36853,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout: opens to his right and jump-throws long",
+   "desc": "P01 (QB) runs forward 8 m, turns his body to his right, hops and releases long at about 0.87-0.93 s, then the follow-through spins him on round to face back while he keeps drifting forward.",
+   "verdict": "usable",
+   "use": "Long throw on the run to the QB's right.",
+   "notes": "Release ~0.87-0.93 s; the index 0.87 s is fine. The hop is real but small (~0.07 s off the ground). Most of the 241 deg turn is follow-through. Use 0-1.4 s.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Rollout_R_Long_D1_Oct11_v1": {
   "category": "Quarterback",
@@ -36828,7 +37024,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout: jump-throws long on the run",
+   "desc": "P01 (QB) runs forward, turns his shoulders about 45 deg to his left, jumps and releases long at about 0.4-0.45 s with the arm straight up, lands, squares up again and keeps running forward-right.",
+   "verdict": "usable",
+   "use": "Long throw on the run, slightly to the QB's left.",
+   "notes": "Release ~0.43 s; the index agrees. The jump is real (pelvis to ~1.15 m, ~0.13 s off the ground). The 1.57 s 'juke' is a running step; 'arm extended' at 0.90 s is the follow-through. Near-identical to the v2 take.",
+   "detector_wrong": [
+    "juke at 1.57 s",
+    "arm extended at 0.90 s (follow-through)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Rollout_R_Long_D1_Oct11_v2": {
   "category": "Quarterback",
@@ -36981,7 +37189,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Rollout: jump-throws long on the run (take 2)",
+   "desc": "P01 (QB) runs forward, turns his shoulders about 45 deg to his left, jumps and releases long at about 0.43 s, lands, squares up again and keeps running forward-right.",
+   "verdict": "usable",
+   "use": "Long throw on the run, slightly to the QB's left.",
+   "notes": "Release ~0.43 s; the index agrees. Real jump (~0.1 s off the ground). Near-identical to v1; keep as a variation.",
+   "detector_wrong": [
+    "arm extended at 0.70 s (follow-through)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Rollout_R_Med_Long_D8_Oct_v1": {
   "category": "Quarterback",
@@ -38048,7 +38267,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running left, throws back across to his right",
+   "desc": "P01 (QB) runs forward-left, turns his shoulders to his right, hops and releases at about 0.47-0.5 s, then slows, keeps drifting the way he was running and turns back to face it.",
+   "verdict": "usable",
+   "use": "Medium throw on the run, back across the body to the right.",
+   "notes": "Release ~0.5 s; the index agrees. Small real hop on the throw (~0.1 s off the ground). 'Arm extended' at 0.20 s is the wind-up.",
+   "detector_wrong": [
+    "arm extended at 0.20 s (wind-up)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Run_Med_D4_FBDEC09_0803": {
   "category": "Quarterback",
@@ -38193,7 +38423,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running left, turns and throws back behind his run",
+   "desc": "P01 (QB) moves to his left, turns his body about 100 deg to his right so he faces against his run, hops and releases at about 0.57 s, then drifts on backward along his run line and settles.",
+   "verdict": "usable",
+   "use": "Throw on the run back against the run line (throwback).",
+   "notes": "Release ~0.57 s; the index agrees. After the throw he drifts about 3 m backward facing the throw, which can look like sliding; use 0-1.1 s. 'Arm extended' at 0.23 s is the wind-up.",
+   "detector_wrong": [
+    "arm extended at 0.23 s (wind-up)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Run_Med_D7_FBDEC09_0801": {
   "category": "Quarterback",
@@ -38509,7 +38750,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running left, short throw back across to his right",
+   "desc": "P01 (QB) runs forward-left, turns his shoulders to his right, hops and releases a short throw at about 0.43 s, then stops and turns further right, ending nearly in place.",
+   "verdict": "usable",
+   "use": "Short throw on the run, back across the body to the right.",
+   "notes": "Release ~0.43 s; the index agrees. Small real hop (pelvis ~1.25 m at ~0.37 s). Short-pass twin of the Med_D3 take.",
+   "detector_wrong": [
+    "arm extended at 0.13 s (wind-up)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Run_Short_D6_FBDEC09_0794": {
   "category": "Quarterback",
@@ -38661,7 +38913,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running, jumps and throws back over his left shoulder",
+   "desc": "P01 (QB) runs forward, jumps and twists to his left, releasing at about 0.5 s with the arm high, and lands facing back-left; he jogs a few steps and settles facing back.",
+   "verdict": "usable",
+   "use": "Throw on the run back across to the left/behind (throwback screen).",
+   "notes": "Release ~0.5 s; the index agrees. The leap is real: about 0.27 s off the ground, pelvis above 1.2 m. Ends turned ~200 deg. The throw goes back-left, not forward.",
+   "detector_wrong": [
+    "throw on the move forward (the throw goes back-left)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Aikman_Bullet_D1": {
   "category": "Quarterback",
@@ -38929,7 +39192,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB fires a bullet, then freezes",
+   "desc": "P01 (QB) chops his feet with the ball at his chest, steps forward and fires at about 0.93-1.0 s toward about 45 deg to his left; from about 1.5 s he stands frozen in one pose until 8.8 s.",
+   "verdict": "usable",
+   "use": "Quick bullet from the pocket.",
+   "notes": "Release ~0.95 s (the ball is still by his ear at 0.93 s); the index is fine. Usable window 0-1.5 s: the last 7 s is a frozen hold (pelvis dead flat). The ball drawn at his chest during the hold is his hands.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Brees_Bullet_footup_D1": {
   "category": "Quarterback",
@@ -39344,7 +39615,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB turns left and fires a bullet",
+   "desc": "P01 (QB) turns about 80 deg to his left, lifts his front foot, strides and releases at about 0.7 s, then follows through and settles facing his left.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket to the QB's left.",
+   "notes": "Release ~0.7 s; the index agrees. 'Ball secured' at 3.0 s is his hands, not the ball. Settled from ~3.6 s.",
+   "detector_wrong": [
+    "ball secured at 3.00 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Eli_Bullet_footup_D1": {
   "category": "Quarterback",
@@ -39476,7 +39758,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket bounce, then turns left and fires",
+   "desc": "P01 (QB) bounces in the pocket with the ball at his chest for about 1.1 s, turns to his left and releases at about 1.43-1.47 s, then follows through and settles facing up-left.",
+   "verdict": "usable",
+   "use": "Pocket hold then a quick pass to the QB's left.",
+   "notes": "Release ~1.45 s; the index agrees. The ball dot away from his body at 2.37 s is not the ball.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Elway_Bullet_D1_footup": {
   "category": "Quarterback",
@@ -39871,7 +40161,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB turns left and fires a bullet",
+   "desc": "P01 (QB) turns to his left, steps and releases at about 0.5 s, follows through with a long stride and settles.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket to the QB's left.",
+   "notes": "Release ~0.5 s; the index 0.53 s is fine. The ball is never drawn at his chest (held lower), so the sheet can't show it.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Hasselbeck_Bullet_D2": {
   "category": "Quarterback",
@@ -40004,7 +40302,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB fires a bullet slightly left",
+   "desc": "P01 (QB) loads his hips to the right, then steps and releases at about 0.5 s toward about 30-45 deg to his left, follows through and settles.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket, slightly left.",
+   "notes": "Release: cocked at 0.47 s, arm through at 0.57 s, so ~0.5 s; the index fits. 'Arm extended' at 1.43 s is a loose arm afterwards.",
+   "detector_wrong": [
+    "arm extended at 1.43 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_McNabb_Bullet_D2": {
   "category": "Quarterback",
@@ -40292,7 +40601,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket bounce, then turns left and fires",
+   "desc": "P01 (QB) bounces in the pocket with the ball for about 1.2 s, turns to his left, lifts his front foot and releases at about 1.43 s, then follows through and settles.",
+   "verdict": "usable",
+   "use": "Pocket hold then a quick pass to the QB's left.",
+   "notes": "Release ~1.43 s; the index agrees.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_PManning_Bullet_D1_footup": {
   "category": "Quarterback",
@@ -41094,7 +41411,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB fires a quick bullet left",
+   "desc": "P01 (QB) turns to his left, cocks with the ball behind his head at 0.4 s and releases just after, then follows through and settles facing up-left.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket to the QB's left.",
+   "notes": "Release: the sheet shows the ball still behind his head at 0.40 s, so ~0.45-0.55 s; the index 0.33 s looks early. 'Arm extended' at 1.27 s is a loose arm afterwards.",
+   "detector_wrong": [
+    "index release 0.33 s (ball still in hand at 0.40 s)",
+    "arm extended at 1.27 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_VYoung_Bullet_D2": {
   "category": "Quarterback",
@@ -41227,7 +41556,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB fires a bullet slightly left",
+   "desc": "P01 (QB) steps forward-left and releases at about 0.47-0.5 s toward about 45 deg to his left, follows through and settles.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket, slightly left.",
+   "notes": "Release ~0.5 s; the index agrees.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Set_Warner_Bullet_footup_D1": {
   "category": "Quarterback",
@@ -41359,7 +41696,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB turns left and fires a bullet",
+   "desc": "P01 (QB) turns about 80 deg to his left, lifts the front foot, strides and releases at about 0.63-0.7 s, then follows through and settles.",
+   "verdict": "usable",
+   "use": "Quick pass from the pocket to the QB's left.",
+   "notes": "Release ~0.7 s; the index agrees. 'Arm extended' at 1.63 s is a loose arm afterwards.",
+   "detector_wrong": [
+    "arm extended at 1.63 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_D7_LeftHand": {
   "category": "Quarterback",
@@ -41599,7 +41947,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB, low arm swing (shovel flip unclear)",
+   "desc": "P01 (QB) runs forward-left 3.4 m; around 0.23-0.5 s his right arm swings out and back low, which looks like the shovel wind-up, then he keeps running.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.4-0.6 s as the arm comes back through; the index 1.07 s is at the clip end (1.13 s) and is likely wrong.",
+   "detector_wrong": [
+    "index release 1.07 s (clip end)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_Left_D8_LeftHand": {
   "category": "Quarterback",
@@ -41725,7 +42084,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB flips forward with the left hand (unclear)",
+   "desc": "P01 (QB) runs forward-left 4 m; his far arm reaches forward at chest height at about 0.17-0.27 s, the likely left-hand flip, then he keeps running.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run, left-handed.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. The arm push at ~0.2 s is the best guess; the index 1.07 s near the clip end (1.23 s) is doubtful.",
+   "detector_wrong": [
+    "index release 1.07 s (near clip end)"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_Right_D1_LeftHand": {
   "category": "Quarterback",
@@ -41838,7 +42208,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB, shovel flip not visible",
+   "desc": "P01 (QB) runs forward-right 4.5 m with his hands near his chest; no clear flip shows.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. The index 0.80 s is mid-run and possible. He does end to his right, as named.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_Right_D2_LeftHand": {
   "category": "Quarterback",
@@ -41964,7 +42342,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB pushes the ball out forward (shovel)",
+   "desc": "P01 (QB) runs forward slightly right 4.2 m; his arms push forward at chest height at about 0.17-0.33 s, the likely flip, then he keeps running.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.2-0.3 s; nothing visible supports the index 0.80 s.",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_Right_D3_RightHand": {
   "category": "Quarterback",
@@ -42082,7 +42468,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB pushes the ball out forward (shovel)",
+   "desc": "P01 (QB) runs straight forward 4.4 m; his right arm pushes forward at chest height at about 0.13-0.33 s, the likely flip, then he keeps running.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. The index 0.13 s fits the arm push. Named 'Rollout_Right' but he runs straight ahead (ends 0.2 m right).",
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Rollout_Right_D8_LeftHand": {
   "category": "Quarterback",
@@ -42203,7 +42597,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Running QB, shovel flip unclear; ends to his LEFT",
+   "desc": "P01 (QB) runs forward-left 6.8 m with his shoulders turned slightly right for the first half; his far arm reaches forward low at about 0.57 s and again at about 1.1 s.",
+   "verdict": "mislabelled",
+   "use": "Shovel pass on the run (re-label the side).",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. The index 1.60 s is at the clip end (1.70 s) and doubtful; ~0.6 s is the better guess. Named 'Rollout_Right' but he ends 3 m to his left.",
+   "detector_wrong": [
+    "index release 1.60 s (clip end)",
+    "name vs motion: 'Right' but he ends to his left"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Scramble_Left_D1_RightHand": {
   "category": "Quarterback",
@@ -42321,7 +42727,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Scrambling QB runs forward-right, swings the arm through (shovel)",
+   "desc": "P01 (QB) runs forward-right 7 m, shoulders open a little to his right; around 0.13-0.43 s his right arm swings back and through, the likely flip, and he keeps running.",
+   "verdict": "mislabelled",
+   "use": "Shovel pass while scrambling to the right (re-label the side).",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.2-0.4 s; the index 0.23 s is plausible. Named 'Scramble_Left' but he ends 4.4 m to his RIGHT.",
+   "detector_wrong": [
+    "name vs motion: 'Left' but he ends to his right"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Scramble_Left_D2_RightHand": {
   "category": "Quarterback",
@@ -42439,7 +42856,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Scrambling QB flips, then drifts on turning to face back",
+   "desc": "P01 (QB) runs forward-right 9 m; at about 0.27 s his body turns 45 deg to his left (the likely flip) and over the next 1.5 s he keeps turning left until he faces back up-left while still drifting down his run line.",
+   "verdict": "mislabelled",
+   "use": "Shovel pass while scrambling to the right (re-label the side); use only the first 1.3 s.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.3 s (index 0.27 s). Named 'Scramble_Left' but he ends 5 m to his RIGHT. After 1.3 s he travels backward relative to his facing (looks like sliding). 'Arm extended' at 2.07 s is a loose arm.",
+   "detector_wrong": [
+    "name vs motion: 'Left' but he ends to his right",
+    "arm extended at 2.07 s"
+   ],
+   "batch": "medium_Quarterback_001"
+  }
  },
  "Pass_Shovel_Scramble_Left_D3_RightHand": {
   "category": "Quarterback",
@@ -42848,7 +43277,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Scrambling QB runs forward-right, shovel flip not visible",
+   "desc": "P01 (QB) runs forward-right 4.2 m from a low start with a high first stride; no clear flip shows.",
+   "verdict": "usable",
+   "use": "Shovel pass while scrambling right.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. The index 0.80 s is possible. The 0.20 s 'leap' is a running stride out of a low start (~0.07 s off the ground), not a jump. 'Arm extended' at 0.03 s is the start pose.",
+   "detector_wrong": [
+    "leap at 0.20 s (running stride)",
+    "arm extended at 0.03 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pass_Shovel_Scramble_Right_D2_RightHand": {
   "category": "Quarterback",
@@ -42972,7 +43413,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Scrambling QB pushes the ball out forward (shovel)",
+   "desc": "P01 (QB) runs straight forward 4.5 m; both arms push out forward at chest height at about 0.17-0.20 s, the likely flip, then he keeps running.",
+   "verdict": "usable",
+   "use": "Shovel pass on the run.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.2 s; nothing visible supports the index 0.80 s. Named 'Right' but he runs straight ahead (ends 0.1 m right).",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pass_Shovel_Scramble_Right_D8_RightHand": {
   "category": "Quarterback",
@@ -43103,7 +43552,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Scrambling QB bounds and flips the ball (shovel)",
+   "desc": "P01 (QB) runs forward-right 3 m with one long floating stride (pelvis to ~1.15 m around 0.3-0.4 s); his arm reaches forward at about 0.37 s, the likely flip.",
+   "verdict": "usable",
+   "use": "Shovel pass while scrambling right.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.37 s; the index 0.80 s is at the clip end (0.90 s) and doubtful. The 'leap' is a long bounding stride (~0.17 s airborne), not a hurdle.",
+   "detector_wrong": [
+    "index release 0.80 s (clip end)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pass_Shovel_Set_D1_LeftHand": {
   "category": "Quarterback",
@@ -43347,7 +43807,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB pushes the ball out forward, then shuffles back",
+   "desc": "P01 (QB) in a low crouch pushes both hands out forward at about 0.2 s (the likely shovel), then shuffles back and to his right about 2 m and straightens up.",
+   "verdict": "usable",
+   "use": "Shovel pass from a set position.",
+   "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn. Best guess ~0.2 s; the index 1.87 s is at the clip end and wrong.",
+   "detector_wrong": [
+    "index release 1.87 s (clip end)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pass_Shovel_Set_D6_LeftHand": {
   "category": "Quarterback",
@@ -43693,7 +44164,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Set QB flips the ball underhand to his right-front",
+   "desc": "P01 (QB), crouched, turns slightly right and pushes his right arm forward at chest height at about 0.27-0.53 s (the flip), then steps forward-right and back and brings his hands to his chest.",
+   "verdict": "usable",
+   "use": "Shovel pass from a set position to the right.",
+   "notes": "Best guess release ~0.3-0.5 s; the index 1.07 s is at the clip end and wrong. The ball drawn at his chest at 1.07-1.17 s is his hands.",
+   "detector_wrong": [
+    "index release 1.07 s (clip end)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_Dive_TripleOption_Lt_v1": {
   "category": "Quarterback",
@@ -44446,7 +44928,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol counter handoff, QB boots right",
+   "desc": "P02 (QB) takes the snap at about 0.6 s and turns to meet P01 (back), who counter-steps back-left then comes forward; the handoff is at about 1.3-1.4 s and P01 runs forward-left with the ball while P02 boots away behind and to the right.",
+   "verdict": "usable",
+   "use": "Pistol counter run with QB bootleg fake.",
+   "notes": "Not a catch: roles as named (P01 back, P02 QB); the auto receiver/defender roles and 'contested catch' are wrong. 'Ball secured P01 1.40 s' is right. The bootleg goes right, as named. The ball drawn at P02's chest after the handoff (2.0 s on) is his hands held together, not the ball. P01's track ends ~2.1 s.",
+   "detector_wrong": [
+    "contested catch",
+    "role: P01 receiver / P02 defender"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_HB_Counter_RH4or6_TL_BootLT_v1": {
   "category": "Quarterback",
@@ -44952,7 +45446,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol dive handoff, QB boots left",
+   "desc": "P02 (QB) takes the snap at about 0.57 s and turns to P01 (back), who runs straight ahead; the handoff is at about 1.2-1.43 s and P01 dives forward with it while P02 boots away behind and to the left.",
+   "verdict": "usable",
+   "use": "Pistol dive with QB bootleg fake.",
+   "notes": "Not a catch: roles as named (P01 back, P02 QB); the auto receiver/defender roles and 'contested catch' are wrong. 'Ball secured P02 0.57 s' (snap) and 'P01 1.43 s' are right. The bootleg goes left, as named. P02 is jogging, not crouched, at the end. P01's track ends ~2.0 s in a low lunge.",
+   "detector_wrong": [
+    "contested catch",
+    "role: P01 receiver / P02 defender",
+    "P02 ends crouched"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_HB_Dive_RH1_TR_BootRT_v1": {
   "category": "Quarterback",
@@ -45227,7 +45734,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol dive handoff, QB boots right",
+   "desc": "P02 (QB) takes the snap and turns to P01 (back); the handoff is at about 1.33-1.47 s and P01 runs straight ahead with the ball while P02 turns away and boots behind and to the right.",
+   "verdict": "usable",
+   "use": "Pistol dive with QB bootleg fake.",
+   "notes": "Roles as named (P01 back, P02 QB); auto 'receiver' roles are wrong. 'Ball secured P01 1.47 s' is right; 'ball secured P02 1.60 s' is his hands after the handoff. The jukes are the back's run start (1.73 s) and the QB's turn into the boot (1.57 s). The bootleg goes right, as named. P01's track ends ~2.2 s.",
+   "detector_wrong": [
+    "juke P01 at 1.73 s",
+    "juke P02 at 1.57 s",
+    "ball secured P02 at 1.60 s",
+    "role: both receivers"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_HB_Power_RH3_TR_BootRt_v1": {
   "category": "Quarterback",
@@ -45740,7 +46261,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol power handoff, QB boots left",
+   "desc": "P02 (QB) takes the snap at about 0.6 s and turns to P01 (back), who sinks then comes forward; the handoff is at about 1.13-1.23 s and P01 runs forward with the ball while P02 boots away behind and to the left.",
+   "verdict": "usable",
+   "use": "Pistol power run with QB bootleg fake.",
+   "notes": "Not a catch: roles as named (P01 back, P02 QB); the auto receiver/defender roles and 'contested catch' are wrong. 'Ball secured P01 1.23 s' is right. The bootleg goes left, as named. P01's track ends ~1.9 s.",
+   "detector_wrong": [
+    "contested catch",
+    "role: P01 receiver / P02 defender"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_InsideZone_RH2or4_Boot_Lt": {
   "category": "Quarterback",
@@ -46190,7 +46723,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol inside-zone handoff, QB boots right",
+   "desc": "P02 (QB) takes the snap at about 0.6 s and meets P01 (back); the handoff is at about 1.07-1.33 s and P01 runs forward-left 5.5 m while P02 curls away behind and to the right on the bootleg.",
+   "verdict": "usable",
+   "use": "Pistol inside zone with QB bootleg fake.",
+   "notes": "Not a catch: roles as named (P01 back, P02 QB); the auto receiver/defender roles and 'contested catch' are wrong. 'Beats man' at 1.30 s is the mesh; 'ball secured P01 1.33 s' is right. The bootleg goes right, as named. P01's track ends ~1.9 s.",
+   "detector_wrong": [
+    "contested catch",
+    "beats man P01 at 1.30 s",
+    "role: P01 receiver / P02 defender"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_Outside_Zone_RH9_TL_BootRt_v1": {
   "category": "Quarterback",
@@ -46730,7 +47276,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol outside-zone handoff left, QB loops back and boots right",
+   "desc": "P02 (QB) takes the snap and opens to the left with P01 (back); the handoff is at about 1.3-1.4 s and P01 runs forward-left, while P02 loops round behind and heads off to the right on the bootleg.",
+   "verdict": "usable",
+   "use": "Pistol outside zone left with QB bootleg fake right.",
+   "notes": "Not a catch: roles as named (P01 back, P02 QB); the auto receiver/defender roles and 'contested catch' are wrong. 'Beats man' at 1.37 s is the mesh; 'ball secured P01 1.40 s' is right; 'ball secured P02 1.83 s' is his hands. The bootleg ends right, as named, though it finishes almost straight behind his start. P01's track ends ~2.1 s.",
+   "detector_wrong": [
+    "contested catch",
+    "beats man P01 at 1.37 s",
+    "ball secured P02 at 1.83 s",
+    "role: P01 receiver / P02 defender"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_PA_WR_ScreenLt_v1": {
   "category": "Quarterback",
@@ -46982,7 +47542,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pistol play-action fake (QB's track ends early)",
+   "desc": "P02 (QB) takes the snap at about 0.5 s and extends the ball to P01 (back) at the mesh about 1.4-1.6 s; P01 carries out forward-left about 7 m with his arms folded as if carrying, then stands; P02's track ends at about 2.2 s.",
+   "verdict": "usable",
+   "use": "Play-action fake mesh only (pistol).",
+   "notes": "The sheet can't settle who has the ball after the mesh: it is drawn at P01's chest, never at P02's; I'd trust the name (PA fake, QB keeps), as for the ScreenRt take. The WR-screen throw isn't in it: the QB's data stops ~2.2 s. P01 stands nearly still from ~2.8 s to 5.1 s. The 1.23 s 'juke' is his step into the mesh.",
+   "detector_wrong": [
+    "juke P01 at 1.23 s",
+    "role: P01 receiver"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "Pistol_PA_WR_ScreenRt_v1": {
   "category": "Quarterback",
@@ -49550,7 +50122,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB slides right, then climbs forward",
+   "desc": "P01 (QB), square to the line, shuffles about 1 m to his right, then turns his path up and runs forward 3 m, still facing forward.",
+   "verdict": "usable",
+   "use": "Pocket escape: slide right around pressure and step up / start a scramble.",
+   "notes": "The 'cut' at ~0.6 s is the real turn from the slide into the climb. A crossover (karaoke) step isn't clear at this scale. Ball not drawn (hands near the chest). Index release 0.53 s means nothing. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_CA_PrepStep_v1": {
   "category": "Quarterback",
@@ -49660,7 +50240,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB gathers and takes off running",
+   "desc": "P01 (QB) sinks from a set stance (lowest at ~0.4 s), then pushes off and runs straight forward 5.6 m.",
+   "verdict": "usable",
+   "use": "QB tucking and taking off up the middle; start of a scramble.",
+   "notes": "Arms pump; ball not drawn. Index release 0.70 s means nothing. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Contact_Avoid_Move_D6_v1": {
   "category": "Quarterback",
@@ -50269,7 +50857,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB standing in the pocket, ball at chest",
+   "desc": "P01 (QB) stands tall with the ball at his chest, nearly still, with small shifts of the shoulders and feet; a slight dip at about 2.15 s.",
+   "verdict": "usable",
+   "use": "Pocket idle while reading the field.",
+   "notes": "Loops except for the small dip near the end; trim to ~2.0 s. Index release 1.87 s means nothing (no throw).",
+   "detector_wrong": [
+    "index release 1.87 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_InPocket_Prep4Hit": {
   "category": "Quarterback",
@@ -50379,7 +50978,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB braces for a hit, ball tucked",
+   "desc": "P01 (QB) stands hunched with the ball tucked at his chest and bobs gently in place, bracing for contact.",
+   "verdict": "usable",
+   "use": "QB about to be sacked / bracing for a hit.",
+   "notes": "Loops cleanly (steady bob, no drift). Index release 1.43 s means nothing.",
+   "detector_wrong": [
+    "index release 1.43 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1212_5_Pocket_Cut_D3_to_D5_v02": {
   "category": "Quarterback",
@@ -51199,7 +51809,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket step-up forward to a set (left foot)",
+   "desc": "P01 (QB) jogs forward about 1.3 m with the ball at his chest and settles into a standing set by ~0.7 s.",
+   "verdict": "usable",
+   "use": "Climbing the pocket then setting to throw.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. 'Ball secured' at 0.60 s is meaningless: he holds it all along. Left-foot twin of the Rfoot take.",
+   "detector_wrong": [
+    "ball secured at 0.60 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1226_5_Pocket_Jog_D1_Rfoot_to_Stand_V01": {
   "category": "Quarterback",
@@ -51309,7 +51930,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket step-up forward to a set (right foot)",
+   "desc": "P01 (QB) jogs forward about 1.3 m with the ball at his chest and settles into a standing set by ~0.7 s.",
+   "verdict": "usable",
+   "use": "Climbing the pocket then setting to throw.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. Right-foot twin of the Lfoot take.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1226_5_Pocket_Jog_D1_V01": {
   "category": "Quarterback",
@@ -51531,7 +52160,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket set into a forward jog",
+   "desc": "P01 (QB) from a standing set with the ball at his chest starts a jog straight forward 2.5 m.",
+   "verdict": "usable",
+   "use": "Climbing the pocket.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1227_5_Pocket_Jog_D2_to_Stand_V01": {
   "category": "Quarterback",
@@ -51641,7 +52278,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift forward-right to a set",
+   "desc": "P01 (QB) drifts about 1 m forward-right, facing forward, and settles into a set by ~0.5 s.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift forward-right then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "detector_wrong": [
+    "in place (moves ~1 m forward-right)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1227_5_Pocket_Jog_Shuffle_D2_V01": {
   "category": "Quarterback",
@@ -51874,7 +52522,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide forward-right",
+   "desc": "From a set, P01 (QB) shuffles about 1.5 m forward-right, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide forward-right.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. The 0.40 s 'juke' is the shuffle itself.",
+   "detector_wrong": [
+    "juke at 0.40 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1228_5_Pocket_Jog_D3_to_Stand_V01": {
   "category": "Quarterback",
@@ -51984,7 +52643,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide right to a set",
+   "desc": "P01 (QB) slides about 0.8 m to his right, facing forward, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide right then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "detector_wrong": [
+    "in place (slides ~0.8 m right)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1228_5_Pocket_Jog_Shuffle_D3_V01": {
   "category": "Quarterback",
@@ -52228,7 +52898,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide right",
+   "desc": "From a set, P01 (QB) shuffles about 1.1 m to his right, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide right.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. The 0.37 s 'juke' is the shuffle itself.",
+   "detector_wrong": [
+    "juke at 0.37 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1229_5_Pocket_Jog_D4_to_Stand_V01": {
   "category": "Quarterback",
@@ -52338,7 +53019,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift back-right to a set",
+   "desc": "P01 (QB) drifts about 1 m back and to his right, nearly square, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift back-right then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. Small pelvis hitch at ~0.8 s.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1229_5_Pocket_Jog_Shuffle_D4_V01": {
   "category": "Quarterback",
@@ -52554,7 +53243,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift back-right",
+   "desc": "From a set, P01 (QB) shuffles about 1 m back and to his right, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift back-right.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1230_5_Pocket_Jog_D5_V01": {
   "category": "Quarterback",
@@ -52774,7 +53471,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket backpedal to a set",
+   "desc": "P01 (QB) shuffles straight back about 1 m, facing forward, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: drop/drift back then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1230_5_Pocket_Stand_to_Jog_Shuffle_D5_V01": {
   "category": "Quarterback",
@@ -52884,7 +53589,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket backpedal",
+   "desc": "From a set, P01 (QB) shuffles straight back 1.6 m, facing forward with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift back.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1231_5_Pocket_Jog_D6_to_Stand_V01": {
   "category": "Quarterback",
@@ -52994,7 +53707,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift back-left to a set",
+   "desc": "P01 (QB) drifts about 1 m back and to his left, facing forward, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift back-left then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1231_5_Pocket_Jog_Shuffle_D6_V01": {
   "category": "Quarterback",
@@ -53214,7 +53935,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift back-left",
+   "desc": "From a set, P01 (QB) shuffles about 1 m back and to his left, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift back-left.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "detector_wrong": [
+    "in place (moves ~1 m back-left)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1232_5_Pocket_Jog_D7_to_Stand_V01": {
   "category": "Quarterback",
@@ -53324,7 +54056,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide left to a set",
+   "desc": "P01 (QB) slides about 0.6 m to his left, facing forward, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide left then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "detector_wrong": [
+    "in place (slides ~0.6 m left)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1232_5_Pocket_Jog_Shuffle_D7_V01": {
   "category": "Quarterback",
@@ -53563,7 +54306,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide left",
+   "desc": "From a set, P01 (QB) shuffles about 0.6 m to his left, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide left.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. The 0.23 s 'juke' is the shuffle itself.",
+   "detector_wrong": [
+    "juke at 0.23 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1233_5_Pocket_Jog_D8_to_Stand_V01": {
   "category": "Quarterback",
@@ -53673,7 +54427,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket drift forward-left to a set",
+   "desc": "P01 (QB) drifts about 0.5 m forward-left, facing forward, and settles into a set.",
+   "verdict": "usable",
+   "use": "Pocket movement: drift forward-left then set.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1233_5_Pocket_Jog_Shuffle_D8_V01": {
   "category": "Quarterback",
@@ -53912,7 +54674,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket slide forward-left",
+   "desc": "From a set, P01 (QB) shuffles about 1 m forward-left, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide forward-left.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here. The 0.37 s 'juke' is the shuffle itself.",
+   "detector_wrong": [
+    "juke at 0.37 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1249_6_Scramble_Sprint_D1_v2": {
   "category": "Quarterback",
@@ -55173,7 +55946,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB breaks from the pocket forward-right",
+   "desc": "P01 (QB) from a set turns about 45 deg to his right and runs forward-right 2.6 m.",
+   "verdict": "usable",
+   "use": "Scramble start out of the pocket, forward-right.",
+   "notes": "Ball not drawn once he runs (arms pump). Index release means nothing here. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1254_6_Scramble_Stand_to_D3": {
   "category": "Quarterback",
@@ -55290,7 +56071,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB breaks from the pocket to his right",
+   "desc": "P01 (QB) from a set with the ball at his chest turns about 75-90 deg to his right and runs to his right 2.4 m.",
+   "verdict": "usable",
+   "use": "Scramble start to the right / escape outside.",
+   "notes": "Ball not drawn once he runs (arms pump). Index release means nothing here. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1255_6_Scramble_Stand_to_D4": {
   "category": "Quarterback",
@@ -55401,7 +56190,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB breaks from the pocket back-right",
+   "desc": "P01 (QB) from a set with the ball at his chest sinks, turns about 100 deg to his right and runs back-right 1.6 m.",
+   "verdict": "usable",
+   "use": "Escape from inside pressure, retreating to the right.",
+   "notes": "Ball not drawn once he runs (arms pump). Index release means nothing here. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1256_3_Scramble_Stand_to_D5": {
   "category": "Quarterback",
@@ -55511,7 +56308,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB turns and runs straight back",
+   "desc": "P01 (QB) from a set with the ball at his chest turns about 160 deg to his right and runs straight back 1.8 m.",
+   "verdict": "usable",
+   "use": "Escape: turning and retreating from a free rusher.",
+   "notes": "Ball not drawn once he runs (arms pump). Index release means nothing here. Gap-filler: QB pocket escape.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1257_3_Scramble_Stand_to_D6": {
   "category": "Quarterback",
@@ -55758,7 +56563,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB breaks from the pocket to his left",
+   "desc": "P01 (QB) from a set with the ball at his chest sinks, turns about 90 deg to his left and runs to his left 4.4 m.",
+   "verdict": "usable",
+   "use": "Scramble start to the left / escape outside.",
+   "notes": "Ball not drawn once he runs (arms pump). Index release means nothing here. The 1.33 s 'juke' is a running step; the ball dot off his body at 1.77 s isn't the ball. Gap-filler: QB pocket escape.",
+   "detector_wrong": [
+    "juke at 1.33 s"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1259_6_Scramble_Stand_to_D8": {
   "category": "Quarterback",
@@ -57054,7 +57870,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB swivels right into a rollout",
+   "desc": "P01 (QB) with the ball at his chest swivels his hips about 80 deg to his right and takes his first steps right, 1.1 m.",
+   "verdict": "usable",
+   "use": "Transition from the pocket into a rollout right.",
+   "notes": "Short (0.57 s). The last frame snaps (pelvis jump; the 7.8 m/s 'sprint' peak is that snap): trim it or blend out before ~0.5 s.",
+   "detector_wrong": [
+    "sprint (the 7.8 m/s peak is the end snap)"
+   ],
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_1272_5_Pocket_Swivel_D7_to_Rollout_v01": {
   "category": "Quarterback",
@@ -59863,7 +60690,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Pocket shuffle left",
+   "desc": "P01 (QB) shuffles about 1.6 m to his left and slightly forward, staying square with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Pocket movement: slide left.",
+   "notes": "Ball at the chest throughout; stays square to the line. Index release means nothing here.",
+   "batch": "medium_Quarterback_002"
+  }
  },
  "QB_Loco_3222_2_Pocket_Walk_Shuffle_D1_V01": {
   "category": "Quarterback",
@@ -60103,7 +60938,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB slides to his right in the pocket",
+   "desc": "P01 (QB) holds the ball at his chest, eyes downfield, and shuffles steadily about 1.6 m to his right and slightly forward, ending set.",
+   "verdict": "usable",
+   "use": "Pocket slide to the right to avoid pressure while keeping the eyes downfield.",
+   "notes": "Whole clip usable (0-1.8 s). There is no throw; the 1.73 s index release is meaningless here. Steady shuffle with no plant.",
+   "detector_wrong": [
+    "juke (steady shuffle, no plant or sidestep)",
+    "index release 1.73 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Loco_3224_8_Pocket_Walk_Shuffle_D3_V01": {
   "category": "Quarterback",
@@ -60439,7 +61286,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB slides to his left in the pocket",
+   "desc": "P01 (QB) holds the ball at his chest facing downfield and shuffles about 1.4 m to his left, slightly back, ending set.",
+   "verdict": "usable",
+   "use": "Pocket slide to the left to avoid pressure.",
+   "notes": "Whole clip usable (0-1.7 s). No throw; the 1.6 s index release is meaningless here.",
+   "detector_wrong": [
+    "index release 1.60 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Loco_6627_3_Rollout_Fwd_to_Pocket_D1_v01": {
   "category": "Quarterback",
@@ -60773,7 +61631,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB steps up in the pocket",
+   "desc": "P01 (QB) walks forward about 3 m with the ball at his chest, eyes downfield, ending upright.",
+   "verdict": "usable",
+   "use": "Climbing the pocket (step up) against edge pressure before a throw.",
+   "notes": "Whole clip usable (0-2.2 s); it loops cleanly as a walking climb. No throw; index release 2.13 s is meaningless. The man is named P01__P01 in the asset.",
+   "detector_wrong": [
+    "index release 2.13 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Loco_6643_3_Pocket_Walk_D5_V01": {
   "category": "Quarterback",
@@ -61228,7 +62097,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB rolls out and bends round to his left",
+   "desc": "P01 (QB) runs forward-left and curves smoothly through about 90 deg until he is running straight to his left, ending facing that way with the ball coming to his chest.",
+   "verdict": "usable",
+   "use": "Rollout or scramble bending toward the left sideline.",
+   "notes": "Whole clip usable (0-1.5 s). It is a smooth curve, not a sharp 45 deg cut. The ball is only drawn from about 1.3 s; before that his arms swing as he runs. The sheet cannot settle what 'HeadRight' means; he does not roll to his right. No throw; index release 1.47 s is meaningless.",
+   "detector_wrong": [
+    "role player (named QB)",
+    "index release 1.47 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Loco_7222_3_Rollout_HeadRight_45Cuts_V02": {
   "category": "Quarterback",
@@ -61475,7 +62356,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB steps forward then breaks 90 deg to his left",
+   "desc": "P01 (QB) takes a step forward with the ball at his chest, plants at about 0.45 s and turns square to his left, then runs straight to his left carrying the ball.",
+   "verdict": "usable",
+   "use": "Breaking out of the pocket to roll out or scramble to the left.",
+   "notes": "Whole clip usable (0-1.5 s). The cut is real. No throw; index release 1.47 s is meaningless.",
+   "detector_wrong": [
+    "index release 1.47 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Loco_7224_3_Rollout_HeadLeft_D1_to_D1__90_V01": {
   "category": "Quarterback",
@@ -63428,7 +64320,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run throws long straight ahead",
+   "desc": "P01 (QB) runs forward drifting left, cocks the ball at about 0.27 s and releases with the arm straight up and a small hop at about 0.47-0.50 s, then follows through and keeps running.",
+   "verdict": "usable",
+   "use": "Long throw on the move, roughly straight ahead.",
+   "notes": "Release: the sheet supports 0.47-0.50 s, matching the index 0.50 s. Whole clip usable (0-1.27 s).",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1410_5_Rollout_HeadLeft_Throw_Long_D2_v01": {
   "category": "Quarterback",
@@ -64016,7 +64916,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB running left throws short across to his right",
+   "desc": "P01 (QB) runs forward-left, turns his shoulders to his right and releases high at about 0.60 s, then turns back and keeps running forward-left.",
+   "verdict": "usable",
+   "use": "Short throw back across the body to the right while rolling left.",
+   "notes": "Release: the sheet supports about 0.60 s, matching the index 0.63 s. Whole clip usable (0-2.1 s).",
+   "detector_wrong": [
+    "arm extended at 0.80 s (follow-through)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1412_6_Rollout_HeadLeft_Throw_Long_D4_v01": {
   "category": "Quarterback",
@@ -64293,7 +65204,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB running left throws short back to his right",
+   "desc": "P01 (QB) runs forward-left, turns to face back over his right side and releases at about 0.60 s, then keeps travelling forward-left while still facing backward.",
+   "verdict": "usable",
+   "use": "Short throw back to the right (behind the line or to a checkdown) while rolling left.",
+   "notes": "Release: the sheet supports about 0.60 s, matching the index 0.63 s. Use 0-0.9 s: after the throw he keeps moving along the run line while facing backward, which may look like sliding; check the feet in the editor.",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1413_6_Rollout_HeadLeft_Throw_Long_D5_v01": {
   "category": "Quarterback",
@@ -64901,7 +65820,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run turns and throws back to his left",
+   "desc": "P01 (QB) runs forward, turns about 150 deg to face back over his left side and releases at about 0.47-0.50 s, then keeps drifting forward while facing backward.",
+   "verdict": "usable",
+   "use": "Short throw back to the left (throwback screen or a back on a swing) while on the move.",
+   "notes": "Release: the sheet supports 0.47-0.50 s, matching the index 0.50 s. Use 0-0.8 s: after the throw he keeps travelling forward while facing backward; check for foot slide.",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1423_6_Rollout_HeadRight_Throw_Long_D3_v01": {
   "category": "Quarterback",
@@ -65040,7 +65967,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run throws long to his right",
+   "desc": "P01 (QB) runs straight ahead, turns his shoulders to his right and releases high at about 0.80 s, then squares back up and keeps running forward.",
+   "verdict": "usable",
+   "use": "Long throw to the right while running forward.",
+   "notes": "Release: the sheet supports about 0.80 s, matching the index 0.83 s. Whole clip usable (0-2.1 s).",
+   "detector_wrong": [
+    "arm extended at 1.00 s (follow-through)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1424_6_Rollout_HeadRight_Throw_Long_D4_v01": {
   "category": "Quarterback",
@@ -65173,7 +66111,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB running left throws long back to his right",
+   "desc": "P01 (QB) runs forward-left, turns to face back over his right side and releases at about 0.70 s, then keeps travelling forward-left facing backward to the end.",
+   "verdict": "usable",
+   "use": "Long throw back to the right while on the move.",
+   "notes": "Release: the sheet supports about 0.70 s, matching the index. Use 0-1.0 s: from 1.0 s to the 2.3 s end he keeps moving along the run line while facing backward (likely foot slide). Nearly the same body motion as the Short_D4 take.",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1424_6_Rollout_HeadRight_Throw_Short_D4_v01": {
   "category": "Quarterback",
@@ -65306,7 +66252,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run throws short back to his right",
+   "desc": "P01 (QB) runs forward, turns to face back over his right side and releases at about 0.77-0.80 s, then keeps travelling forward while facing backward.",
+   "verdict": "usable",
+   "use": "Short throw back to the right while on the move.",
+   "notes": "Release: the sheet supports 0.77-0.80 s, matching the index 0.80 s. Use 0-1.0 s: after that he moves forward while facing backward (likely foot slide).",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1425_6_Rollout_HeadRight_Throw_Short_D5_v01": {
   "category": "Quarterback",
@@ -65595,7 +66549,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run spins round and throws long back to his left",
+   "desc": "P01 (QB) runs straight ahead, turns about 180 deg through his right to face back over his left side and releases at about 1.07-1.10 s, then keeps drifting forward while facing backward.",
+   "verdict": "usable",
+   "use": "Long throw back across the field (throwback) while on the move.",
+   "notes": "Release: the sheet supports 1.07-1.10 s, matching the index 1.10 s. Use 0-1.3 s: after that he keeps travelling forward at running pace while facing backward (likely foot slide). Nearly the same body motion as the Short_D6 take.",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1426_6_Rollout_HeadRight_Throw_Short_D6_v01": {
   "category": "Quarterback",
@@ -65728,7 +66690,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run spins round and throws short back to his left",
+   "desc": "P01 (QB) runs straight ahead, turns about 170 deg through his right to face back over his left side and releases at about 1.07-1.10 s, then keeps drifting forward while facing backward.",
+   "verdict": "usable",
+   "use": "Short throwback to the left while on the move.",
+   "notes": "Release: the sheet supports 1.07-1.10 s, matching the index 1.10 s. Use 0-1.3 s; after that he travels forward facing backward (likely foot slide). Body motion is almost the same as the Long_D6 take.",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pass_1427_6_Rollout_HeadRight_Throw_Long_D7_v01": {
   "category": "Quarterback",
@@ -66805,7 +67775,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB on the run throws short slightly right",
+   "desc": "P01 (QB) runs forward, opens his shoulders slightly to the right and releases with the arm high and a small hop at about 0.70 s, then follows through and keeps running.",
+   "verdict": "usable",
+   "use": "Short throw on the run slightly to the right.",
+   "notes": "Release: the sheet supports about 0.70 s, matching the index. Whole clip usable (0-1.73 s).",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Pistol_PA_SpinRight": {
   "category": "Quarterback",
@@ -67036,7 +68014,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB pump-fakes to his right on the run",
+   "desc": "P01 (QB) runs forward drifting right, turns his shoulders right and pumps the arm up at about 0.45-0.55 s without throwing, then squares back up and keeps running.",
+   "verdict": "usable",
+   "use": "Pump fake on a scramble toward the right side, then keep running or set up a later throw.",
+   "notes": "The pump is at about 0.5 s; the index release of 1.07 s is wrong (there is no release). Whole clip usable (0-1.23 s). The ball is not drawn because it is never at the chest.",
+   "detector_wrong": [
+    "index release 1.07 s (pump at about 0.5 s, no release)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D3": {
   "category": "Quarterback",
@@ -67152,7 +68142,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB pump-fakes to his right on the run",
+   "desc": "P01 (QB) runs forward, turns his shoulders to the right and pumps the arm high at about 0.40-0.55 s, then turns back and runs on.",
+   "verdict": "usable",
+   "use": "Pump fake to the right on a scramble.",
+   "notes": "The pump is at about 0.45-0.55 s; the index release 1.07 s is wrong (no release). Whole clip usable (0-1.23 s).",
+   "detector_wrong": [
+    "index release 1.07 s (pump at about 0.5 s)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D4": {
   "category": "Quarterback",
@@ -67262,7 +68264,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB pump-fakes hard to his right on the run",
+   "desc": "P01 (QB) runs forward-right, turns his body square to his right and pumps the arm up at about 0.57-0.75 s, then turns back and keeps running.",
+   "verdict": "usable",
+   "use": "Pump fake toward the right sideline on a scramble.",
+   "notes": "The pump is at about 0.6-0.75 s; the index release 0.87 s is late and there is no release. Whole clip usable (0-1.33 s).",
+   "detector_wrong": [
+    "index release 0.87 s (pump at about 0.65 s)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D5": {
   "category": "Quarterback",
@@ -67372,7 +68386,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB pump-fakes to his left on the run",
+   "desc": "P01 (QB) runs forward, turns his shoulders to his left and pumps the arm up at about 0.6 s, then keeps running forward with his body still turned left, hooking left at the end.",
+   "verdict": "usable",
+   "use": "Pump fake to the left on a scramble.",
+   "notes": "The pump is at about 0.6 s; the index release 1.33 s is wrong (no release). Use 0-1.1 s: after the pump he keeps travelling forward while his body faces left, so check for foot slide.",
+   "detector_wrong": [
+    "index release 1.33 s (pump at about 0.6 s)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D6": {
   "category": "Quarterback",
@@ -67496,7 +68522,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB pump-fakes upfield while running right",
+   "desc": "P01 (QB) runs forward-right, turns his shoulders upfield-left and pumps the arm up with a small hop at about 0.33-0.40 s, then keeps running forward-right.",
+   "verdict": "usable",
+   "use": "Quick pump fake upfield while scrambling toward the right.",
+   "notes": "The pump is at about 0.35 s, matching the index 0.33 s (no real release). Whole clip usable (0-1.03 s).",
+   "detector_wrong": [
+    "leap at 0.37 s (small hop with the pump)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D7": {
   "category": "Quarterback",
@@ -67620,7 +68658,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick pump fake upfield while running right",
+   "desc": "P01 (QB) runs forward-right and pumps the arm up with a small hop at about 0.27-0.30 s, then keeps running forward-right.",
+   "verdict": "usable",
+   "use": "Very quick pump fake on the run toward the right.",
+   "notes": "The pump is at about 0.28 s; the index release 0.80 s is wrong (no release). Whole clip usable (0-0.9 s).",
+   "detector_wrong": [
+    "index release 0.80 s (pump at about 0.28 s)",
+    "leap at 0.27 s (small hop with the pump)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D8": {
   "category": "Quarterback",
@@ -67750,7 +68801,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick pump fake straight ahead on the run",
+   "desc": "P01 (QB) runs forward and pumps the arm up with a small hop at about 0.30-0.33 s, then keeps running forward.",
+   "verdict": "usable",
+   "use": "Quick pump fake straight upfield while scrambling.",
+   "notes": "The pump is at about 0.30 s; the index release 0.80 s is wrong (no release). Whole clip usable (0-1.0 s).",
+   "detector_wrong": [
+    "index release 0.80 s (pump at about 0.30 s)",
+    "leap at 0.30 s (small hop with the pump)",
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Set_Quick_D1_v1": {
   "category": "Quarterback",
@@ -67860,7 +68924,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick pump fake from a set stance",
+   "desc": "P01 (QB) stands set with the ball at his chest, opens his shoulders and pumps the arm up at about 0.30-0.45 s, then brings the ball back to his chest facing downfield.",
+   "verdict": "usable",
+   "use": "Pump fake from the pocket.",
+   "notes": "The pump peaks at about 0.4 s; the index 0.80 s is the ball returning to the chest. Whole clip usable (0-0.9 s).",
+   "detector_wrong": [
+    "index release 0.80 s (pump at about 0.4 s)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Set_Quick_D2_v1": {
   "category": "Quarterback",
@@ -67983,7 +69058,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick pump fake from a set stance, shoulders turned left",
+   "desc": "P01 (QB) stands set, turns his shoulders to the left and pumps the arm up at about 0.37 s, then brings the ball back to his chest facing downfield.",
+   "verdict": "usable",
+   "use": "Pump fake from the pocket toward the left side.",
+   "notes": "The pump peaks at about 0.37 s, matching the index. The 'ball secured' at 0.60 s is the ball coming back to the chest after the pump, which is correct. Whole clip usable (0-1.13 s).",
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_PumpFake_Set_Quick_D8_v1": {
   "category": "Quarterback",
@@ -68093,7 +69176,18 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Quick pump fake from a set stance",
+   "desc": "P01 (QB) stands set, dips slightly, opens his shoulders and pumps the arm up at about 0.47-0.55 s, then brings the ball back to his chest facing downfield.",
+   "verdict": "usable",
+   "use": "Pump fake from the pocket.",
+   "notes": "The pump is at about 0.5 s, matching the index 0.47 s. Whole clip usable (0-1.13 s). The ball is only drawn at the end when it returns to the chest.",
+   "detector_wrong": [
+    "role player (named QB)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Scramble_D1_Run": {
   "category": "Quarterback",
@@ -69981,7 +71075,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun inverted-veer fake, QB drops back to throw",
+   "desc": "P01 (back) starts low beside the QB and runs across his face; P02 (QB) meshes with him at 0.4-0.5 s, pulls the ball and drops about 2.5 m back, then sets with the ball up to throw. The back carries out the fake, ending bent over.",
+   "verdict": "usable",
+   "use": "Play-action off an inverted veer or sweep look from shotgun, back sweeping to the QB's left.",
+   "notes": "Usable 0-2.2 s. The back's data stops around 0.9 s. The sheet cannot show who has the ball: the dot on the back from 0.8 s is his arms folded for the fake, and the ball is drawn on the QB only once he raises it at about 2.0 s; I trusted the name (QB keeps it). No throw in the clip; the index releases at 0.8 s and 1.23 s are not throws.",
+   "detector_wrong": [
+    "beats man P01 at 0.53 s (handoff mesh)",
+    "roles player/player (back and QB)",
+    "index release P01 0.80 s and P02 1.23 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Shotgun_Handoff_Inverted_Veer_PA_Right": {
   "category": "Quarterback",
@@ -70226,7 +71333,23 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun inverted-veer fake to the right, QB drops to throw",
+   "desc": "P01 (back) starts low and runs across to the QB's right; P02 (QB) meshes with him at 0.5-0.8 s, pulls the ball and drops about 3 m back and right, then sets with the ball at his chest ready to throw. The back carries out the fake bent over.",
+   "verdict": "usable",
+   "use": "Play-action off an inverted veer or sweep look from shotgun, back sweeping to the QB's right.",
+   "notes": "Usable 0-2.17 s. The back's data stops around 0.9 s. No throw in the clip; the index releases are not throws. The QB keeps the ball throughout (ball at his chest from 1.57 s).",
+   "detector_wrong": [
+    "contested catch (it is a play-action fake)",
+    "role defender for P01 (he is the back)",
+    "role receiver for P02 (he is the QB)",
+    "juke P02 at 1.27 s (drop footwork)",
+    "ball secured P02 at 1.57 s (the QB had the ball all along)",
+    "first contact (handoff mesh)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Shotgun_Handoff_Jet_Sweep_Inverted_Veer": {
   "category": "Quarterback",
@@ -70631,7 +71754,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB feet-first slide, then gets up",
+   "desc": "P01 (QB) runs forward and at about 0.3 s drops into a feet-first slide, leaning back until he lies flat on his back with the feet forward by 0.8 s; he sits up, rises by about 2.5 s and turns to walk off to his right.",
+   "verdict": "usable",
+   "use": "QB giving himself up with a slide at the end of a scramble.",
+   "notes": "Usable 0-1.3 s for the slide; 1.3-3.7 s is a get-up and walk-off. The slide goes all the way down to lying flat rather than the usual sitting slide. Ball is not drawn during the slide (his hands are not at the chest); it reappears at 2.9 s.",
+   "detector_wrong": [
+    "role receiver (named QB)",
+    "arm extended at 0.30 s (arms go back as he leans into the slide)",
+    "ball secured at 2.93 s (the ball just reappears at his chest)",
+    "index release 0.47 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "QB_Sneak_NoGain_Test": {
   "category": "Quarterback",
@@ -73387,7 +74524,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside-zone fake left, QB boots right",
+   "desc": "P01 (QB) meshes with P02 (back) on his left at about 0.6-1.1 s; the back runs off to the left and bends upfield while the QB keeps the ball, turns and boots out to his right with the ball at his chest.",
+   "verdict": "usable",
+   "use": "Bootleg off outside-zone action: QB fakes left and rolls right.",
+   "notes": "Whole clip usable (0-3.37 s). Directions match the name. There is no throw; the index releases at 3.33 s are the clip end. The back's data leaves the frame after about 1.5 s, so the juke at 2.93 s cannot be checked on the sheet.",
+   "detector_wrong": [
+    "role receiver for P01 (he is the QB)",
+    "ball secured P02 at 0.63 s (fake mesh; the QB keeps the ball)",
+    "ball secured P01 at 1.90 s (he had it all along)",
+    "index release 3.33 s (clip end, no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "Shotgun_Normal_Rt_Outside_Zone_Rt_Eagles_Boot_Lt": {
   "category": "Quarterback",
@@ -73607,7 +74758,20 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun outside-zone fake LEFT, QB boots RIGHT (name says the opposite)",
+   "desc": "P01 (back) starts on the QB's left, comes to the mesh at about 0.7-1.2 s, then runs off to the left and bends upfield. P02 (QB) keeps the ball and boots out to his right, ending with the ball at his chest.",
+   "verdict": "mislabelled",
+   "use": "Bootleg right off outside-zone-left action (same directions as the Normal_Lt take); mirror it for the real zone-right/boot-left play.",
+   "notes": "This is the wrong-way bootleg: the name says zone right, boot left, but the back starts on the QB's left and runs left, and the QB boots right (both men face right at the start; the back ends 6 m to his left, the QB 4.3 m to his right). Usable 0-3.3 s once mirrored. No throw; index releases at 1.70 s and 2.40 s are not throws.",
+   "detector_wrong": [
+    "role receiver for P02 (he is the QB)",
+    "role player for P01 (he is the back)",
+    "ball secured P02 at 1.20 s (end of the mesh, not a catch)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "Shotgun_Offset_Lt_Outside_Zone_Lt_Eagles_Boot_Rt": {
   "category": "Quarterback",
@@ -73852,7 +75016,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Offset shotgun outside-zone fake left, QB boots right",
+   "desc": "P01 (QB) takes the snap, steps back to the back P02 offset on his left for the mesh at about 0.7-1.1 s; the back runs off to the left upfield while the QB keeps the ball, spins away and boots out back and to his right.",
+   "verdict": "usable",
+   "use": "Bootleg off outside-zone action from an offset gun: QB fakes left and rolls right.",
+   "notes": "Whole clip usable (0-2.5 s). Directions match the name. No throw; index releases at 1.87 s and 2.40 s are not throws.",
+   "detector_wrong": [
+    "role carrier for P01 (he is the QB)",
+    "role receiver for P02 (he is the back)",
+    "arm extended at 0.73 s (handoff reach for the fake)",
+    "ball secured P02 at 1.10 s (fake mesh; the QB keeps the ball)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "Shotgun_Offset_Rt_Outside_Zone_Rt_Eagles_Boot_Lt": {
   "category": "Quarterback",
@@ -75821,7 +76999,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB drifts in the pocket, then turns and scrambles left",
+   "desc": "P01 (QB) drifts back and to his right about 0.8 m in the pocket, then turns about 100 deg to his left and runs off to his left.",
+   "verdict": "usable",
+   "use": "Escaping the pocket to the left after a short drift: QB scramble start.",
+   "notes": "Gap-filler: QB escape. Whole clip usable (0-1.67 s); the end_snap flag is not visible on the sheet. No throw; index release 1.60 s is meaningless.",
+   "detector_wrong": [
+    "role player (named QB)",
+    "index release 1.60 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "Turn_QB_Inpocket_to_Scramble_D1": {
   "category": "Quarterback",
@@ -75931,7 +77121,19 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "QB turns out of the pocket and runs left",
+   "desc": "P01 (QB) stands set with the ball, turns 85-90 deg to his left within 0.3 s and runs about 3 m straight to his left.",
+   "verdict": "usable",
+   "use": "Quick escape from the pocket to the left: scramble start.",
+   "notes": "Gap-filler: QB escape. Whole clip usable (0-0.77 s). No throw; index release 0.53 s is meaningless.",
+   "detector_wrong": [
+    "role player (named QB)",
+    "index release 0.53 s (no throw)"
+   ],
+   "batch": "medium_Quarterback_003"
+  }
  },
  "Turn_QB_Scramble_Crouch_to_Fwd_180L": {
   "category": "Quarterback",

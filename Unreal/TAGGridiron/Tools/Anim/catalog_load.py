@@ -15,7 +15,8 @@ Sources, each named in the result as the way the asset is loaded:
   keyed:<file>      a whole asset name (or a printf pattern of one) written in the C++ (the quarterback's library, ...)
   mm:<database>     a motion-matching database (Content/TAG/AnimH/MM/*.uasset) that names the asset
 The visual review's overrides (pack_fix.json, Tools/Anim/catalog_apply.py) are applied as FAthleteAssets applies them:
-"out" leaves an asset out of a timed family or a json table, "in" adds one to a timed family at its own event frame.
+"out" leaves an asset out of a timed family, a drawn family ("*", or the injuries' own name) or a json table (the whole
+row where either man is out), "in" adds one to a timed family at its own event frame.
 Not loaded by the game (the foresight lab's only): pack_pairs.json, pack_gangs.json, the whiffs family; pack_dbl.json.
 PackScale 8 (the cooked game's, and every -TagFast run's).
 """
@@ -100,6 +101,7 @@ STANCES = [("WR", ["Stance_WR", "WR_Stance", "Fidgets_WR", "WR_Idle"]), ("TE", [
            ("RB", ["STANCE_P_HB", "Stance_HB", "HB_Stance", "Fidgets_HB", "Fidgets_RB"]), ("LB", ["Idle_PrePlay_LB", "LB_Idle", "Fidgets_DEF_LB", "Fidgets_LB"]),
            ("CB", ["Pre_Play_DB", "DB_Idle", "Fidgets_DB", "Fidgets_DEF_LB_DB"]), ("S", ["Pre_Play_DB", "DB_Idle", "Fidgets_DB", "Fidgets_DEF_LB_DB"]),
            ("QB", ["Idle_QBUC", "QB_Idle", "Idle_QB", "QBIdle"]), ("K", ["Kicker_FG", "Kicker_Idle"]), ("P", ["Punter", "Kicker_Idle"])]
+FAMILY_FIX_NAME = {"PackInjuries": "PackInjuries"}  # (the PackFamily draws SelectPack passes a pack_fix name to; the rest "*")
 FAMILIES2 = [
     ("PackCelebFumbleBC", "Celebrations", ["FumbleRecovery"], ["PostPlay_BC_"], [], 6, 7, False),
     ("PackCelebFumblePoint", "Celebrations", ["FumbleRecovery"], ["NonBC"], [], 6, 8, False),
@@ -314,20 +316,26 @@ def json_tables(index, fix=None):
             return
         out.setdefault(asset, set()).add(src)
         roles.setdefault(asset, []).append({"table": src, "role": role, "row": row})
+    # (a row either man of which is out is left out whole, as LoadPackDoubles does)
+    row_out = lambda src, r: fixed_out(fix, r["Q"], src) or fixed_out(fix, r["B"], src)
     for r in J("pack_handoffs.json"):
-        add("handoffs", r["Q"], "QB", r["Name"]); add("handoffs", r["B"], "back", r["Name"])
+        if not row_out("handoffs", r):
+            add("handoffs", r["Q"], "QB", r["Name"]); add("handoffs", r["B"], "back", r["Name"])
     for r in J("pack_tosses.json"):
-        if r["Tc"] > r["Tr"]:
+        if r["Tc"] > r["Tr"] and not row_out("tosses", r):
             add("tosses", r["Q"], "QB", r["Name"]); add("tosses", r["B"], "back", r["Name"])
     for r in J("pack_pafakes.json"):
-        add("pafakes", r["Q"], "QB", r["Name"]); add("pafakes", r["B"], "back", r["Name"])
+        if not row_out("pafakes", r):
+            add("pafakes", r["Q"], "QB", r["Name"]); add("pafakes", r["B"], "back", r["Name"])
     T = J("pack_turnovers.json")
     for r in T.get("strips", []):
-        if r.get("Outcome") in ("loses", "tackled") and r.get("Out", 0) - r.get("Start", 0) <= 1.1 and "RoleBad" not in r:
+        if r.get("Outcome") in ("loses", "tackled") and r.get("Out", 0) - r.get("Start", 0) <= 1.1 and "RoleBad" not in r and \
+                not (fixed_out(fix, r["T"], "turnovers") or fixed_out(fix, r["C"], "turnovers")):
             add("turnovers", r["T"], "stripper", r["Name"]); add("turnovers", r["C"], "carrier", r["Name"])
     for r in T.get("ints", []):
         ix = index.get(r["D"], {})
-        if "Drop" in r["Name"] or r.get("T", 0) > 3 or r.get("Gap", 0) > 0.4 or "RoleBad" in r or ix.get("pzmin", 1.0) < 0.45:
+        if "Drop" in r["Name"] or r.get("T", 0) > 3 or r.get("Gap", 0) > 0.4 or "RoleBad" in r or ix.get("pzmin", 1.0) < 0.45 or \
+                fixed_out(fix, r["D"], "turnovers") or fixed_out(fix, r["R"], "turnovers"):
             continue
         add("turnovers", r["D"], "interceptor", r["Name"]); add("turnovers", r["R"], "receiver", r["Name"])
     for r in T.get("dives", []):
@@ -438,8 +446,11 @@ def load_sets(index, seeds=(), runs_glob=None):
     fams.append(("PackStances_DL", "PrePlay", ["DL_4pt", "DL_3pt", "Def_4pt"], [], STANCE_NONE, 6, 41, True))
     fams += FAMILIES2
     drawn = {}
+    fix = load_fix()
     for sink, cat, any1, any2, none, mx, off, loop in fams:
-        hits = [a for a in pool(cat) if match(a, any1, any2, none, bar=True)]
+        # (pack_fix.json's "out" as FAthleteAssets::PackFamily reads it: "*" for every family, the family's own name only
+        # where SelectPack passes one - the injuries)
+        hits = [a for a in pool(cat) if match(a, any1, any2, none, bar=True) and not fixed_out(fix, a, FAMILY_FIX_NAME.get(sink, "*"))]
         want = mx * SCALE * 3 if loop else mx * SCALE + 2
         fam_info[sink] = {"pool": len(hits), "draw": min(want, len(hits))}
         for a in hits:
@@ -447,7 +458,6 @@ def load_sets(index, seeds=(), runs_glob=None):
         for s in seeds:
             for a in shuffled(hits, s + off)[:want]:
                 drawn[a] = drawn.get(a, 0) + 1
-    fix = load_fix()
     for sink, members in timed_members(index, fix).items():
         for a in members:
             put(a, "timed:" + sink)

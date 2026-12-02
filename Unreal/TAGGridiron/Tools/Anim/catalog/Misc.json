@@ -23081,7 +23081,22 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun HB counter handoff, QB carries out bootleg fake",
+   "desc": "P02 (QB) takes the shotgun snap ~0.67 s and turns; P01 (back, starting behind-left of him) jab-steps right at ~0.8 s, takes the handoff at about 1.3-1.5 s and runs forward, bending back to the left. The QB then keeps turning and runs a bootleg fake away from the back.",
+   "verdict": "usable",
+   "use": "shotgun HB counter (run to the left) with a QB bootleg carry-out",
+   "notes": "Handoff ~1.3-1.5 s (ball at P01 from 1.53 s). Named roles are right (P01 back, P02 QB). The QB leaves the frame after ~1.8 s; P01's track fades after ~2.5 s. The jab step at 0.8 s is the counter step.",
+   "detector_wrong": [
+    "role: P01 receiver (the back taking the handoff)",
+    "role: P02 defender (the QB)",
+    "contested catch (it is a handoff)",
+    "ball secured P02 0.67 s is the snap",
+    "beats man 1.33 s (that is the mesh)"
+   ],
+   "batch": "medium_Misc_001"
+  }
  },
  "BehindRight_SG_HB_Counter_RH8_TR_BootLT_v1": {
   "category": "Misc",
@@ -29910,7 +29925,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Press DB jams receiver and loses him to the outside",
+   "desc": "P01 (DB) sits in a press stance facing P02 (receiver). P02 comes off the line, they meet at ~1.2-1.6 s with P01's hands on him, P02 slips past and runs on (8.5 m) while P01 turns and trails behind him.",
+   "verdict": "usable",
+   "use": "press-man coverage where the receiver beats the jam with an outside release; DB trailing",
+   "notes": "Roles not named in the pack: P01 is the defender, P02 the receiver. Hand fight ~1.2-1.6 s. Which side counts as 'outside' depends on the sideline: P02 passes on his own left (P01's right as P01 faced at the start). P01 has already turned by the contact, so the 'beats man left' side is not settled by the sheet.",
+   "batch": "medium_Misc_001"
+  }
  },
  "DB_Jam_Loss_Outside_v2": {
   "category": "Misc",
@@ -31007,7 +31030,23 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Shotgun HB counter from even alignment, QB bootleg fake",
+   "desc": "P02 (QB) takes the snap ~0.6 s; P01 (back, lined up level with him on his left) jab-steps, takes the handoff at ~1.3-1.5 s, cuts left at ~1.7 s and runs. The QB carries out a bootleg fake, running back and away to the other side.",
+   "verdict": "usable",
+   "use": "shotgun HB counter left with QB bootleg carry-out (even back alignment)",
+   "notes": "Handoff ~1.3-1.5 s. Named roles right. P01's track fades after ~2.4 s. 'Arm extended P02 0.97 s' is the QB extending the ball to the mesh. Sister take of BehindLeft_SG_HB_Counter_RH9_TL_BootLT_v1 (back starts level instead of behind), not a copy.",
+   "detector_wrong": [
+    "role: P01 receiver (the back)",
+    "role: P02 carrier (the QB, who hands off)",
+    "ball secured P02 0.60 s is the snap",
+    "beats man 1.27 s (the mesh)",
+    "juke P02 3.03 s (QB cutting on the bootleg fake)",
+    "juke P01 0.57 s (counter jab step)"
+   ],
+   "batch": "medium_Misc_001"
+  }
  },
  "EvenRight_SG_HB_Counter_RH8_TR_BootLT_v1": {
   "category": "Misc",
@@ -105609,7 +105648,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center HB power handoff right, QB bootleg fake",
+   "desc": "P01 (back) starts in his stance behind the QB, runs forward at ~0.9 s and takes the handoff from P02 (QB, who has reversed out from centre) at ~1.5-1.67 s, then runs low straight ahead slightly right. The QB keeps going back and away for the bootleg fake.",
+   "verdict": "usable",
+   "use": "I-form / single-back HB power to the right with QB bootleg carry-out",
+   "notes": "Handoff ~1.5-1.67 s. The QB only enters the cells at ~1.2 s because the frames follow the back. P01's track fades after ~2.2 s. Named roles right.",
+   "detector_wrong": [
+    "role: P01 receiver (the back)",
+    "role: P02 carrier (the QB)",
+    "juke P02 1.60 s (QB turning after the handoff)",
+    "first contact 1.50 s (the mesh)"
+   ],
+   "batch": "medium_Misc_001"
+  }
  },
  "Normal_UC_HB_Power_RH3_TR_BootRT_v1": {
   "category": "Misc",
@@ -106044,7 +106097,15 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Under-center HB stretch left, QB bootleg fake",
+   "desc": "P01 (back) runs forward-left on a diagonal; P02 (QB) comes back off the centre, hands him the ball at ~1.3-1.5 s where their paths cross, then continues back to the other side on a bootleg fake. The back carries on toward the left sideline.",
+   "verdict": "usable",
+   "use": "outside zone / stretch to the left with QB bootleg carry-out",
+   "notes": "Handoff ~1.3-1.5 s (ball at P01 from 1.53 s). Short (2.0 s): ends while the back is still accelerating. The QB enters the cells only at ~0.87 s because the frames follow the back. Named roles right.",
+   "batch": "medium_Misc_001"
+  }
  },
  "Normal_UC_HB_Stretch_RH8_TR_BootLT_v1": {
   "category": "Misc",
@@ -114325,7 +114386,21 @@
   "review": [
    "loaded, never played in the 14 CPU games"
   ],
-  "priority": "medium"
+  "priority": "medium",
+  "review_result": {
+   "title": "Split-backs HB counter handoff, QB bootleg fake",
+   "desc": "P02 (QB, ball at his chest from the start) drops back from centre; P01 (back, in a 3-point stance behind-left) counter-steps, takes the handoff at ~1.33-1.47 s and runs forward to his right. The QB then turns and runs a bootleg fake to the left.",
+   "verdict": "usable",
+   "use": "split-back HB counter with QB bootleg carry-out",
+   "notes": "Handoff ~1.33-1.47 s. P01's track fades from ~2.0 s, so the back's usable window is ~0-2.0 s. Named roles right.",
+   "detector_wrong": [
+    "role: P01 receiver (the back)",
+    "role: P02 defender (the QB)",
+    "contested catch (it is a handoff)",
+    "first contact 1.33 s (the mesh)"
+   ],
+   "batch": "medium_Misc_001"
+  }
  },
  "SplitBacks_UC_HB_Sweep_RH6_TL_BootLT_v1": {
   "category": "Misc",
