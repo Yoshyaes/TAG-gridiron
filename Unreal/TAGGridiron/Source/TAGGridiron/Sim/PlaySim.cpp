@@ -4,10 +4,12 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include "DiveCaps.h"
 #include "Roster.h"
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <cstdlib>
 
@@ -6421,10 +6423,15 @@ void PlaySim::impulse(Ent* e, const V2& dv, double dur) {
 }
 
 void PlaySim::move(Ent* e, double dt) {
-  if (stepCapture(e, dt)) return;  // a man in a tackle's capture, or down: its root path, or where it left him
+  if (stepCapture(e, dt)) {  // a man in a tackle's capture, or down: its root path, or where it left him
+    // (a tackle's capture that takes a man in the air for a loose ball is his now: the dive is over)
+    if (e->diveCap >= 0) e->diveCap = -1, e->looseDiveT = -1;
+    return;
+  }
   if (e->engaged) return;  // engaged pairs are moved by updateEngagements
+  if (stepDive(e, dt)) return;  // a loose-ball dive: its capture's root path, in the air and on the turf after
   if (e->looseDiveT >= 0) {
-    // in the air after a loose ball: he flies along the dive to the spot he left his feet for (no steering in the air)
+    // in the air on a kick block's layout: he flies along the dive to the spot he left his feet for (no steering in the air)
     // (at the speed he left his feet with: a body in the way holds him short, he does not make it up in the air)
     const V2 to = sub(e->looseDiveAt, e->pos);
     const V2 step = scale(e->looseDiveV, dt);
@@ -6875,12 +6882,13 @@ void PlaySim::collide() {
   for (size_t i = 0; i < es.size(); i++) {
     Ent* a = es[i];
     if (flat(a)) continue;
-    const bool ga = a->capIdx >= 0 || bkDriven(a);
+    // (and a loose-ball diver on his dive's capture path - Ent::diveCap: the drawn man's own, nobody moves him off it)
+    const bool ga = a->capIdx >= 0 || bkDriven(a) || a->diveCap >= 0;
     const TackleCommit* ka = tkOpen(a);
     for (size_t j = i + 1; j < es.size(); j++) {
       Ent* b = es[j];
       if (flat(b)) continue;
-      const bool gb = b->capIdx >= 0 || bkDriven(b);
+      const bool gb = b->capIdx >= 0 || bkDriven(b) || b->diveCap >= 0;
       if (ga && gb) continue;
       if (a->engaged == b || b->engaged == a) continue;
       if (ka && ka == tkOpen(b)) continue;
@@ -7042,10 +7050,11 @@ void PlaySim::updateBall(double dt) {
         // (a man already in the air for it still lands: on the turf like a miss, the dive's capture and a get-up. Cut
         // off and freed at once, a lineman lying on the turf was run on by the sim and, when the ball came out again
         // half a second later, launched from flat on his back into a second dive - to14 c032)
+        // (and a diver on his capture's path lands on with it: its slide and crawl are the sim's too - Ent::diveCap)
         for (Ent* o : ents) {
           if (o != e && o->looseDiveT >= 0) {
-            o->stun = (std::max)(o->stun, 2.2);
-            o->vel = scale(o->vel, 0.25);
+            o->stun = (std::max)(o->stun, (std::max)(2.2, diveLeft(o)));
+            if (o->diveCap < 0) o->vel = scale(o->vel, 0.25);
           }
           o->looseDiveT = -1;
         }
@@ -7063,16 +7072,17 @@ void PlaySim::updateBall(double dt) {
         e->looseDiveT -= dt;
         if (e->looseDiveT > 0) continue;
         e->looseDiveT = -1;
-        const double gap = dist(e->pos, bp);
+        // (his hands where his capture brings them down: Ent::looseDiveAt)
+        const double gap = dist(e->diveCap >= 0 ? e->looseDiveAt : e->pos, bp);
         const bool there = gap < 0.9 && up < 0.6;
         if (there && secure(e, jsHypot(b.vel.x, b.vel.y), gap)) {
           recover(e, "dive");
           return;
         }
-        // on the turf: up and after it again in a couple of seconds (the dive's capture and a get-up)
-        e->stun = (std::max)(e->stun, 2.2);
-        e->vel = scale(e->vel, 0.25);
-        if (there) squirt(e, e->speed() > 0.3 ? norm(e->vel) : norm(sub(bp, e->pos)));
+        // on the turf: his capture's slide and crawl, then up and after it again (the capture and a get-up)
+        e->stun = (std::max)(e->stun, (std::max)(2.2, diveLeft(e)));
+        if (e->diveCap < 0) e->vel = scale(e->vel, 0.25);
+        if (there) squirt(e, len(e->looseDiveV) > 0.3 ? norm(e->looseDiveV) : norm(sub(bp, e->pos)));
         else ev("divemiss", e);
       }
       // new goes at it: the man of each side nearest the ball, two in the air at most (the rest run at it: a fumble is
@@ -7122,31 +7132,146 @@ void PlaySim::updateBall(double dt) {
           for (const Ent* o : off)
             if (o->free() && dist(o->pos, bp) < 4.0) contested = true;  // (nflverse 2023: about 1 blocked kick in 25 run back for a score)
         }
-        if (contested && diving < 2 && inFront && (e == nearest[0] || e == nearest[1]) && (gap < 0.9 || (gap < 1.9 && (closing < 3.0 || gap < 1.2 + 0.1 * closing)))) {
-          looseTry_[e] = t;
-          const double T = clamp(0.18 + gap / 5.0, 0.3, 0.6);
+        // (nor a man a committed tackle has: its capture is about to take him)
+        if (contested && diving < 2 && inFront && e->capIdx < 0 && !tkOpen(e) && (e == nearest[0] || e == nearest[1]) &&
+            (gap < 0.9 || (gap < 1.9 && (closing < 3.0 || gap < 1.2 + 0.1 * closing)))) {
+          const double T0 = clamp(0.18 + gap / 5.0, 0.3, 0.6);
           // (where it will be when his hands get there: the ball itself flown ahead - a copy of the rigid body stepped
           // T on. Guessed from its roll, 44 % of dives landed where it no longer was)
           BallBody ahead = b.body;
-          ahead.step(T, G);
+          ahead.step(T0, G);
           V2 at{ahead.pos.x, ahead.pos.y};
-          // a dive carries the speed he had into it (a standing man's lunge ~4.5 yd/s): a ball rolling away faster
-          // than that is not caught up with in the air - he lands short of it. (Flown at the distance over the time
-          // left, a ball squirting off at 6 yd/s and bodies holding him back made the air speed climb to 11 yd/s,
-          // the game's top speed of 23 mph: to6 c075.)
-          const V2 to = sub(at, e->pos);
-          const double reach = clamp((std::max)(e->speed() + 1.0, 4.5), 0.0, e->vmax) * T;
-          if (len(to) > reach) at = add(e->pos, scale(to, reach / len(to)));
-          e->looseDiveT = T;
-          e->looseDiveAt = at;
-          e->looseDiveV = scale(sub(at, e->pos), 1.0 / T);
-          e->stun = (std::max)(e->stun, T + 0.05);
-          ev("dive", e);  // (the presentation reads looseDiveT / looseDiveAt off him)
+          // the dive is a capture (Sim/DiveCaps.h): the one whose hands come down nearest the spot from where he is,
+          // its run-in nearest his speed, turning him least, sliding him least past it after; he goes where its root
+          // goes - the flight, the landing's slide, the crawl - as the drawn man does (stepDive; AAthlete::PlayLooseDive).
+          // A ball rolling away faster than the dive carries him is not caught up with: his hands land short of it.
+          DivePick dp = pickDive(e, at, T0);
+          if (dp.cap < 0) continue;
+          if (dp.T < T0 - 1e-6) {
+            // (a capture whose touch comes sooner than the time asked: aimed at where the ball is then)
+            BallBody a2 = b.body;
+            a2.step(dp.T, G);
+            at = V2{a2.pos.x, a2.pos.y};
+            aimDive(e, dp.cap, dp.T, at, dp);
+          }
+          looseTry_[e] = t;
+          e->looseDiveT = dp.T;
+          e->looseDiveAt = dp.hands;
+          e->looseDiveV = scale(sub(dp.hands, e->pos), 1.0 / dp.T);
+          e->diveCap = dp.cap;
+          e->diveFrom = dp.from;
+          e->diveT0 = t;
+          e->diveH = dp.H;
+          e->diveO = e->pos;
+          e->stun = (std::max)(e->stun, dp.T + 0.05);
+          ev("dive", e);  // (the presentation reads diveCap / diveFrom / diveH off him)
           break;
         }
       }
     }
   }
+}
+
+namespace {
+// ---- the loose-ball dives' captures (Sim/DiveCaps.h): the root on its 30 Hz path (m, deg) at asset s
+void dvAt(const dvcap::Cap& c, double s, double& x, double& y, double& f) {
+  const dvcap::PathPt* P = dvcap::kPath + c.path0;
+  const int n = c.pathN;
+  const double u = clamp(s * 30.0, 0.0, n - 1.0);
+  const int i = static_cast<int>(u);
+  if (i >= n - 1) {
+    x = P[n - 1].x, y = P[n - 1].y, f = P[n - 1].face;
+    return;
+  }
+  const double k = u - i;
+  x = P[i].x + (P[i + 1].x - P[i].x) * k;
+  y = P[i].y + (P[i + 1].y - P[i].y) * k;
+  f = P[i].face + (P[i + 1].face - P[i].face) * k;
+}
+V2 dvRot(const V2& v, double h) {
+  const double c = std::cos(h), s = std::sin(h);
+  return V2{v.x * c - v.y * s, v.x * s + v.y * c};
+}
+// the root at asset s from the root at asset `from`, in its frame there (m), and the turn since (rad)
+void dvRel(const dvcap::Cap& c, double from, double s, V2& p, double& f) {
+  double x0, y0, f0, x, y, f1;
+  dvAt(c, from, x0, y0, f0);
+  dvAt(c, s, x, y, f1);
+  p = dvRot(V2{x - x0, y - y0}, -f0 * kPi / 180);
+  f = (f1 - f0) * kPi / 180;
+}
+constexpr double kDvM2Yd = 1.0 / 0.9144;
+}  // namespace
+
+bool PlaySim::aimDive(const Ent* e, int k, double T, const V2& at, DivePick& out) const {
+  const dvcap::Cap& c = dvcap::kCaps[k];
+  // started so his hands reach the turf T s on (a capture whose touch comes sooner from its first frame: from there)
+  const double from = (std::max)(0.0, c.touch - T);
+  double x0, y0, f0;
+  dvAt(c, from, x0, y0, f0);
+  const V2 hr = dvRot(V2{c.handX - x0, c.handY - y0}, -f0 * kPi / 180);  // his hands at the touch, from his root at `from` (m)
+  const V2 to = sub(at, e->pos);
+  if (len(hr) < 0.05) return false;
+  // facing so the hands come down on the spot; his run-in there against his speed now; how far it turns him at once;
+  // how far its landing slides and crawls him on past the ball (the drawn man's travel on the turf, Tools/Realism/ground_glide.py)
+  const double H = angleOf(to) - angleOf(hr);
+  double x1, y1, f1;
+  dvAt(c, (std::min)(from + 0.1, static_cast<double>(c.len)), x1, y1, f1);
+  const double v0 = jsHypot(x1 - x0, y1 - y0) / 0.1;
+  double turn = std::fabs(std::remainder(H - e->face, 2 * kPi)) * 180 / kPi;
+  if (e->speed() < 0.3) turn = 0;  // (a man standing over the ball turns into it: the capture's own first steps)
+  out.cap = k;
+  out.from = from;
+  out.T = c.touch - from;
+  out.H = H;
+  out.hands = add(e->pos, scale(dvRot(hr, H), kDvM2Yd));
+  out.cost = std::fabs(len(hr) - len(to) * 0.9144) + 0.4 * std::fabs(v0 - e->speed() * 0.9144) + 0.01 * (std::max)(0.0, turn - 20) + 0.3 * c.slide;
+  return true;
+}
+
+PlaySim::DivePick PlaySim::pickDive(const Ent* e, const V2& at, double T) {
+  DivePick best;
+  // (a capture-free jitter, up to 0.15 m, so men at like distances do not all take the one capture: the order of the
+  // dives this play and the capture, hashed - no draw from the play's random stream)
+  const uint32_t seq = static_cast<uint32_t>(diveSeq_++);
+  for (int k = 0; k < dvcap::kNumCaps; k++) {
+    DivePick p;
+    if (!aimDive(e, k, T, at, p)) continue;
+    uint32_t h = (seq + 1) * 2654435761u ^ static_cast<uint32_t>(k + 1) * 40503u;
+    h ^= h >> 13;
+    h *= 0x5bd1e995u;
+    p.cost += ((h >> 8) & 1023) / 1023.0 * 0.15;
+    // (and not the capture a man already dived with on this ball: two men in one pile on one capture read as a copy)
+    for (const Ent* o : ents)
+      if (o != e && o->diveCap == k) p.cost += 0.4;
+    if (p.cost < best.cost) best = p;
+  }
+  return best;
+}
+
+double PlaySim::diveLeft(const Ent* e) const {
+  if (e->diveCap < 0) return 0;
+  return (std::max)(0.0, dvcap::kCaps[e->diveCap].len - (e->diveFrom + (t - e->diveT0)));
+}
+
+bool PlaySim::stepDive(Ent* e, double dt) {
+  if (e->diveCap < 0) return false;
+  const dvcap::Cap& c = dvcap::kCaps[e->diveCap];
+  const double s = e->diveFrom + (t - e->diveT0);
+  if (s >= c.len && e->looseDiveT < 0 && e->stun <= 0) {
+    // the capture played out and he is up: back in the play from where it left him
+    e->diveCap = -1;
+    e->vel = V2{0, 0};
+    return false;
+  }
+  V2 p;
+  double f;
+  dvRel(c, e->diveFrom, (std::min)(s, static_cast<double>(c.len)), p, f);
+  const V2 np = add(e->diveO, scale(dvRot(p, e->diveH), kDvM2Yd));
+  e->vel = s >= c.len || dt <= 0 ? V2{0, 0} : scale(sub(np, e->pos), 1.0 / dt);
+  e->pos = np;
+  e->face = e->diveH + f;
+  return true;
 }
 
 void PlaySim::stepBody(double dt) {

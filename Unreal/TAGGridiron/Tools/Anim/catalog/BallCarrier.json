@@ -213,7 +213,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pose: forward lean, ball tucked",
+   "desc": "Single-frame pose: P01 leans forward in a running stride with the ball tucked high and the free arm swung back.",
+   "verdict": "usable",
+   "use": "Front-end/menu or replay still of a ball carrier; not a gameplay motion.",
+   "notes": "Two-frame static pose by design.",
+   "batch": "low_all_001"
+  }
  },
  "2013_FE_BallCarrier_Pose_Var1": {
   "category": "BallCarrier",
@@ -317,7 +325,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pose: driving stride, ball tucked",
+   "desc": "Single-frame pose: P01 in a forward-leaning driving stride with the ball tucked and the free arm back.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose of a ball carrier.",
+   "notes": "Two-frame static pose by design.",
+   "batch": "low_all_001"
+  }
  },
  "2013_FE_BallCarrier_Pose_Var2": {
   "category": "BallCarrier",
@@ -421,7 +437,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pose: knee up, ball tucked",
+   "desc": "Single-frame pose: P01 upright mid-stride with the front knee lifted and the ball tucked to the chest.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose of a ball carrier.",
+   "notes": "Two-frame static pose by design.",
+   "batch": "low_all_001"
+  }
  },
  "2013_FE_Dive_Var1": {
   "category": "BallCarrier",
@@ -536,7 +560,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dive pose: low launch crouch",
+   "desc": "Single-frame pose: P01 crouched low with knees bent and arms reaching forward, the take-off of a dive (not actually on all fours).",
+   "verdict": "usable",
+   "use": "Front-end/menu pose of a diving player.",
+   "notes": "Two-frame static pose by design; 'on all fours' is the low crouch read as down.",
+   "detector_wrong": [
+    "goes_down"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "2013_FE_Dive_Var2": {
   "category": "BallCarrier",
@@ -636,7 +671,15 @@
    "quality: P01 very short",
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dive pose: body horizontal in the air",
+   "desc": "Single-frame pose: P01 stretched out horizontally about 0.45 m off the turf, arms reaching forward, mid-dive.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose of a flying dive.",
+   "notes": "Two-frame static pose by design; the 'unclear' end state is because he is airborne.",
+   "batch": "low_all_001"
+  }
  },
  "2014_PC_Daniels_SpinWheel": {
   "category": "BallCarrier",
@@ -766,7 +809,18 @@
    "name vs motion: named a spin, the most his hips turn is 177 deg in 1.7 s (shoulders 173, path turns 0)",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Celebration: 'spin wheel' hops",
+   "desc": "P01 dances: two big jumps (around 0.6 s and 4.0 s) with turns in between, arms swinging, drifting about 3 m and ending facing back the way he came.",
+   "verdict": "usable",
+   "use": "Touchdown/big-play celebration.",
+   "notes": "A celebration routine, not a ball-carrier spin move; ball appears only at the end.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 177 deg in 1.7 s (shoulders 173, path turns 0)"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "2014_PC_Generic_BigMan_HighSteps": {
   "category": "BallCarrier",
@@ -3713,7 +3767,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier avoid: diagonal run with hip turn",
+   "desc": "P01 starts from a near standstill, turns his hips and runs diagonally about 10 m, ball tucked, with a small shoulder dip around 0.5 s.",
+   "verdict": "usable",
+   "use": "Carrier evading a defender from a stop, angled run toward the end zone.",
+   "batch": "low_all_001"
+  }
  },
  "BC_Agile_D8_Avoid_Stationary_TM_D7_Right_Facing_Endzone_v1": {
   "category": "BallCarrier",
@@ -4088,7 +4149,15 @@
   "review": [
    "name vs motion: named a juke, but his sideways speed peaks at 0.7 m/s and he ends 0.2 m off his line"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier juke-back (sloppy): stutter hesitation",
+   "desc": "P01 jogs forward with the ball, sinks and pops up in a stutter around 0.4-0.8 s, then re-accelerates; almost no sideways movement.",
+   "verdict": "usable",
+   "use": "Carrier hesitation/stutter step in traffic.",
+   "notes": "Reads as a hesitation rather than a lateral juke; fine for a 'juke back' (stop-start) move.",
+   "batch": "low_all_001"
+  }
  },
  "BC_Agile_Juke_Bwd_v01": {
   "category": "BallCarrier",
@@ -6661,7 +6730,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier big spin right",
+   "desc": "P01 runs with the ball and makes a full counter-clockwise spin around 0.3-0.8 s, coming out about 1.3 m to his right and continuing forward.",
+   "verdict": "usable",
+   "use": "Carrier spin move to the right (evading a tackler).",
+   "batch": "low_all_001"
+  }
  },
  "BC_Big_Sprint": {
   "category": "BallCarrier",
@@ -7401,7 +7477,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier avoid left: karaoke shuffle then upfield",
+   "desc": "P01 shuffles sideways to his left with crossover steps for about a yard, then turns upfield and runs, ball tucked.",
+   "verdict": "usable",
+   "use": "Carrier lateral avoid/bounce-outside before turning upfield.",
+   "batch": "low_all_001"
+  }
  },
  "BC_CA_Avoid_Left_Small_Stand_v01": {
   "category": "BallCarrier",
@@ -7915,7 +7998,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier avoid right: big duck-and-dip",
+   "desc": "P01 sidesteps to his right and folds down very low (torso near horizontal) around 0.4-0.8 s as if ducking under a tackler, then rises and drives on.",
+   "verdict": "usable",
+   "use": "Carrier ducking under a high tackle / dip-and-rip avoid.",
+   "notes": "Ball dot drops off after about 0.3 s; attach the ball to the carrier's hand in game.",
+   "batch": "low_all_001"
+  }
  },
  "BC_CA_Avoid_Right_Karaoke_v1": {
   "category": "BallCarrier",
@@ -9122,7 +9213,19 @@
    "tag the name does not mention: spin",
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Aerial flip (showboat)",
+   "desc": "P01 launches into a no-hands aerial flip around 0.5-0.8 s (head below hips), lands, and jogs off about 8 m to his left with the ball.",
+   "verdict": "usable",
+   "use": "Celebration/showboat flip; possibly a flip over a pile.",
+   "notes": "Gymnastic flip, not a juke spin; the 'spin' is the body rotating through the flip.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Dive_Forward_Fatigued_v01": {
   "category": "BallCarrier",
@@ -9464,7 +9567,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier high dive (airborne, lands on front)",
+   "desc": "P01 runs, leaps high and flies horizontally around 0.6-1.1 s, lands chest-first at 1.27 s with the ball, then pushes up to his knees.",
+   "verdict": "usable",
+   "use": "Carrier diving over the pile / goal-line leap; ends on the ground.",
+   "notes": "The 'juke' at 2.80 s is him getting up.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Dive_Hold_Jog_T1_v1": {
   "category": "BallCarrier",
@@ -12207,7 +12321,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 2.3 m/s, head 0.59 m from the pelvis across the ground and 0.22 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB sneak dive",
+   "desc": "P01 surges low from a crouch and lunges forward onto his front at about 1.2 s, reaching the ball out ahead of him.",
+   "verdict": "usable",
+   "use": "QB sneak / short-yardage lunge for the line to gain.",
+   "notes": "A low lunge-dive as a sneak should be; matches the name.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 2.3 m/s, head 0.59 m from the pelvis across the ground and 0.22 m above it"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Dive_Tap_Jog_T1_v1": {
   "category": "BallCarrier",
@@ -15709,7 +15834,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier hurdle from a stand",
+   "desc": "P01 crouches, leaps high with knees tucked (in the air about 0.4-0.85 s), lands and accelerates away with the ball.",
+   "verdict": "usable",
+   "use": "Hurdle over a low tackler / player on the ground.",
+   "notes": "The 'juke' at 1.50 s is just his running stride.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Hurdle_Hold_Stand_T2_v1": {
   "category": "BallCarrier",
@@ -17554,7 +17690,18 @@
   "review": [
    "name vs motion: named a hurdle, his lower foot gets at most 0.29 m off the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier jog-to-run (no hurdle)",
+   "desc": "P01 jogs forward with the ball and speeds up; a small bounce near 0.2 s but his feet never leave the turf in a hurdle.",
+   "verdict": "mislabelled",
+   "use": "Plain carrier run/acceleration only.",
+   "notes": "Named a hurdle but there is no leap.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Hurdle_Tap_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -18452,7 +18599,18 @@
   "review": [
    "name vs motion: named a hurdle, his lower foot gets at most 0.19 m off the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (no hurdle)",
+   "desc": "P01 crouches briefly then accelerates straight ahead with the ball; no jump at all.",
+   "verdict": "mislabelled",
+   "use": "Carrier start/accelerate from a stop.",
+   "notes": "Named a hurdle but there is no leap.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_Hurdle_Tap_Stand_T3_v1": {
   "category": "BallCarrier",
@@ -18584,7 +18742,15 @@
   "review": [
    "name vs motion: named a hurdle, his lower foot gets at most 0.24 m off the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (no hurdle)",
+   "desc": "P01 dips and accelerates forward about 8 m with the ball; feet stay low throughout.",
+   "verdict": "mislabelled",
+   "use": "Carrier start/accelerate from a stop.",
+   "notes": "Named a hurdle but there is no leap.",
+   "batch": "low_all_001"
+  }
  },
  "BC_Hurdle_Tap_Stand_T4_v1": {
   "category": "BallCarrier",
@@ -18698,7 +18864,15 @@
   "review": [
    "name vs motion: named a hurdle, his lower foot gets at most 0.17 m off the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (no hurdle)",
+   "desc": "P01 steps off from standing and runs about 6.7 m straight with the ball; no jump.",
+   "verdict": "mislabelled",
+   "use": "Carrier start/accelerate from a stop.",
+   "notes": "Named a hurdle but there is no leap.",
+   "batch": "low_all_001"
+  }
  },
  "BC_JUKE_AGILE_LEFT": {
   "category": "BallCarrier",
@@ -20388,7 +20562,15 @@
    "name vs motion: named a juke, but his sideways speed peaks at 0.8 m/s and he ends 0.0 m off his line",
    "near-duplicate of ['BC_Juke_Back_Hold_Stand_T4_v1', 'BC_Juke_Back_Modified_Stand_T4_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (no juke)",
+   "desc": "P01 rises from a slight crouch and runs straight forward about 5.4 m with the ball; no juke or step-back.",
+   "verdict": "mislabelled",
+   "use": "Carrier start/accelerate from a stop.",
+   "notes": "Named a juke-back but the motion is a straight start. Hold and Modified T4 variants are identical copies.",
+   "batch": "low_all_001"
+  }
  },
  "BC_Juke_Back_Hold_Run_T3_v1": {
   "category": "BallCarrier",
@@ -21055,7 +21237,15 @@
    "name vs motion: named a juke, but his sideways speed peaks at 0.8 m/s and he ends 0.0 m off his line",
    "near-duplicate of ['BC_Juke_Back_Flick_Stand_T4_v1', 'BC_Juke_Back_Modified_Stand_T4_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (copy)",
+   "desc": "Identical to BC_Juke_Back_Flick_Stand_T4_v1: P01 runs straight forward about 5.4 m with the ball, no juke.",
+   "verdict": "duplicate",
+   "use": "Carrier start/accelerate from a stop (use the Flick copy).",
+   "notes": "Duplicate of BC_Juke_Back_Flick_Stand_T4_v1 (also has no juke).",
+   "batch": "low_all_001"
+  }
  },
  "BC_Juke_Back_Modified_Run_T1_v1": {
   "category": "BallCarrier",
@@ -22011,7 +22201,15 @@
    "name vs motion: named a juke, but his sideways speed peaks at 0.8 m/s and he ends 0.0 m off his line",
    "near-duplicate of ['BC_Juke_Back_Flick_Stand_T4_v1', 'BC_Juke_Back_Hold_Stand_T4_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier start from stand (copy)",
+   "desc": "Identical to BC_Juke_Back_Flick_Stand_T4_v1: P01 runs straight forward about 5.4 m with the ball, no juke.",
+   "verdict": "duplicate",
+   "use": "Carrier start/accelerate from a stop (use the Flick copy).",
+   "notes": "Duplicate of BC_Juke_Back_Flick_Stand_T4_v1 (also has no juke).",
+   "batch": "low_all_001"
+  }
  },
  "BC_Juke_Left_Flick_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -30119,7 +30317,18 @@
    "quality: P01 bone pop",
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Run style sprint cycle (MJD)",
+   "desc": "A short 0.43 s sprint cycle: P01 runs forward with a low, compact stride and both arms pumping.",
+   "verdict": "usable",
+   "use": "Looping sprint style for a compact running back.",
+   "notes": "A loop cycle, so its short length is expected; no ball is held, so the carry arm needs a ball-hold layer.",
+   "detector_wrong": [
+    "quality: P01 truncated"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "BC_RunStyle_Tiki_full_sprint_final": {
   "category": "BallCarrier",
@@ -34879,7 +35088,15 @@
   "review": [
    "name vs motion: named left, he ends 0.8 m to his right"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spin left from a jog",
+   "desc": "P01 jogs with the ball and makes a full clockwise spin around 0.2-0.7 s, then carries on forward.",
+   "verdict": "usable",
+   "use": "Carrier spin move (left) at jogging speed.",
+   "notes": "Turns clockwise as a Left spin should, but drifts about 0.8 m to his right rather than left; small.",
+   "batch": "low_all_001"
+  }
  },
  "BC_Spin_Left_Tap_Jog_T4_v1": {
   "category": "BallCarrier",
@@ -42836,7 +43053,17 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.5 m/s, head 0.49 m from the pelvis across the ground and 0.36 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR pitched forward low, gets up with the ball",
+   "desc": "P01 runs on a diagonal and pitches forward low to the turf at about 0.5 s, ends up on his knees with the ball, turns and gets up by 2.9 s.",
+   "verdict": "usable",
+   "use": "Receiver tripped by a defender diving at his legs (or a low diving catch), then rising.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 5.5 m/s, head 0.49 m from the pelvis across the ground and 0.36 m above it"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Defender_Dive_at_Low_WR_D2_Quick_Speed_Dive_Low": {
   "category": "BallCarrier",
@@ -43497,7 +43724,17 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR dives low, ends on knees",
+   "desc": "P01 runs on a curving diagonal, dives low at about 0.6 s with the ball in his hands, lands and finishes on knees and hands.",
+   "verdict": "usable",
+   "use": "Receiver low diving catch / tripped by a diving defender; ends on the ground.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Defender_Dive_at_Low_WR_D3_Normal_Speed_Dive_Mid_v1": {
   "category": "BallCarrier",
@@ -43696,7 +43933,19 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.6 m/s, head 0.59 m from the pelvis across the ground and 0.05 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR full-length dive, gets up",
+   "desc": "P01 runs, launches into a horizontal dive around 0.8 s, lands on his front holding the ball at 1.2 s, rolls up and stands by 3.0 s.",
+   "verdict": "usable",
+   "use": "Receiver diving catch of a mid-height ball (or tripped going down), then getting up.",
+   "detector_wrong": [
+    "stumble",
+    "juke",
+    "name vs motion: named a dive; his fall: 4.6 m/s, head 0.59 m from the pelvis across the ground and 0.05 m above it"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Defender_Dive_at_Low_WR_D3_Normal_Speed_Dive_Mid_v2": {
   "category": "BallCarrier",
@@ -43855,7 +44104,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.7 m/s, head 0.59 m from the pelvis across the ground and 0.09 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR cut and dive, gets up",
+   "desc": "P01 runs, cuts left, dives head-first at about 1.1-1.3 s, lands on his front at 1.7 s, then gets up and jogs off by 3.2 s.",
+   "verdict": "usable",
+   "use": "Receiver diving for a ball (no catch drawn) / diving incompletion, then getting up.",
+   "notes": "No ball is drawn at any point.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 4.7 m/s, head 0.59 m from the pelvis across the ground and 0.09 m above it"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Defender_Dive_at_Low_WR_D3_Quick_Speed_Dive_High": {
   "category": "BallCarrier",
@@ -45173,7 +45433,20 @@
    "name vs motion: named a dive, but nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play action: FB dive fake, QB boot",
+   "desc": "P01 (FB) comes out of a stance and runs the dive path, taking the mesh at about 1.3 s; P02 (QB) comes back, reverse-pivots past him and rolls away on the bootleg.",
+   "verdict": "usable",
+   "use": "Play-action FB dive fake with QB bootleg (pair).",
+   "notes": "'Dive' is the play name, nobody falls. The 'spin' is the QB's reverse pivot. P02 starts off the first panels and leaves the frame after 1.6 s.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "tag the name does not mention: spin",
+    "spin"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "FB_Normal_Weak_FB_Dive_RH1_TR_BootLT_v1": {
   "category": "BallCarrier",
@@ -45411,7 +45684,20 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play action: FB dive fake, QB boot (weak side)",
+   "desc": "P02 (QB, with the ball) comes back to meet P01 (FB) out of his stance at about 1.0 s; the ball dot passes to P01 at the mesh and P02 turns away on the bootleg.",
+   "verdict": "usable",
+   "use": "Play-action FB dive fake with QB bootleg the other way (pair).",
+   "notes": "'Dive' is the play name, nobody falls. On the sheet the ball ends with P01; for a fake the QB must keep it.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "FOOTBALLNOV05_0920_2__BC": {
   "category": "BallCarrier",
@@ -46745,7 +47031,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 228 deg in 0.8 s (shoulders 202, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Option reverse-pivot give",
+   "desc": "P01 rises from a crouch, reverse-pivots about 220 deg to his right and extends the ball out to the side for the handoff by 0.6 s.",
+   "verdict": "usable",
+   "use": "QB reverse-pivot (spin) handoff on option/run plays.",
+   "notes": "'Spin' is the reverse pivot, as named.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 228 deg in 0.8 s (shoulders 202, path turns 0)"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Jones_TD_Tip_Toe_Spin": {
   "category": "BallCarrier",
@@ -49181,7 +49478,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 34 deg in 0.6 s (shoulders 11, path turns 1)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Celebration: walk and spin the ball",
+   "desc": "P01 walks forward about 4.7 m and reaches one arm down and out around 0.8 s, as if spinning the ball on the turf, then keeps walking.",
+   "verdict": "usable",
+   "use": "Post-play celebration after a big gain.",
+   "notes": "The spin is the ball, not the man; no ball is drawn, so it needs a ball prop to read.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 34 deg in 0.6 s (shoulders 11, path turns 1)"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "MADNMAR05_0533_3_helicopter_D3_bighit_BC_runDi": {
   "category": "BallCarrier",
@@ -55082,7 +55390,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier high-step run",
+   "desc": "P01 runs straight ahead about 10 m with exaggerated high knees, arms pumping.",
+   "verdict": "usable",
+   "use": "Showboat high-step into the end zone / open-field strut.",
+   "notes": "Possibly a loop segment; no lateral move.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "MG_BC_Idle_Stand": {
   "category": "BallCarrier",
@@ -55193,7 +55512,18 @@
   "review": [
    "near-duplicate of ['MG_BC_Idle_Stand_mirror']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier idle stand (ball right arm)",
+   "desc": "P01 stands in place in a slight crouch, ball tucked, small breathing motion.",
+   "verdict": "usable",
+   "use": "Carrier idle after the whistle / waiting.",
+   "notes": "MG_BC_Idle_Stand_mirror is the mirror (ball in the other arm), not a copy.",
+   "detector_wrong": [
+    "near-duplicate of ['MG_BC_Idle_Stand_mirror']"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "MG_BC_Idle_Stand_mirror": {
   "category": "BallCarrier",
@@ -55304,7 +55634,18 @@
   "review": [
    "near-duplicate of ['MG_BC_Idle_Stand']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier idle stand (ball left arm)",
+   "desc": "Mirror of MG_BC_Idle_Stand: P01 stands in place in a slight crouch with the ball tucked in the other arm.",
+   "verdict": "usable",
+   "use": "Carrier idle with the ball on the left side.",
+   "notes": "Mirror of MG_BC_Idle_Stand, not a duplicate.",
+   "detector_wrong": [
+    "near-duplicate of ['MG_BC_Idle_Stand']"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "MG_BC_Jog_0": {
   "category": "BallCarrier",
@@ -58152,7 +58493,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier squared-up back-shuffle",
+   "desc": "P01 stays squared up facing forward, ball tucked, and shuffles about 1.2 m back and to his right.",
+   "verdict": "usable",
+   "use": "Carrier squared up, giving ground diagonally before a move.",
+   "batch": "low_all_001"
+  }
  },
  "MG_BC_SquaredUp_D4_Run": {
   "category": "BallCarrier",
@@ -60461,7 +60809,15 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier leaps a defender, flipped onto his back",
+   "desc": "P01 (carrier) is already in the air over P02 at the start, his legs flip up over P02's back and he crashes onto his back at about 0.8 s; P02 runs on out the top of the frame.",
+   "verdict": "usable",
+   "use": "Hurdle that goes wrong / carrier upended going over a low defender; ends on back.",
+   "notes": "Starts mid-leap. P02 is the defender being jumped, not really a tackler.",
+   "batch": "low_all_001"
+  }
  },
  "NonBC_BigGuy_Dive_v01": {
   "category": "BallCarrier",
@@ -60794,7 +61150,20 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.5 m/s, head 0.46 m from the pelvis across the ground and 0.42 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dive-lunge from a stand, lands on front",
+   "desc": "P01 (no ball) lunges and dives forward-right from a standing start, lands on his front at about 0.7-1.0 s and lies still to the end.",
+   "verdict": "usable",
+   "use": "Dive tackle attempt / whiff that ends face-down; diving at a carrier's legs.",
+   "notes": "Lies motionless from about 1.3 s to the end.",
+   "detector_wrong": [
+    "stumble",
+    "juke",
+    "name vs motion: named a dive; his fall: 4.5 m/s, head 0.46 m from the pelvis across the ground and 0.42 m above it"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "NonBC_DiveLunge_Stand_D4_V1": {
   "category": "BallCarrier",
@@ -60932,7 +61301,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 3.3 m/s, head 0.42 m from the pelvis across the ground and 0.47 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing dive lunge to his right",
+   "desc": "P01 starts standing, swings round to his right and lunges out flat with arms reaching, landing on his front about 2.5 m away and staying down.",
+   "verdict": "usable",
+   "use": "Dive tackle / desperation lunge at a carrier from a standing start; diving at a loose ball; whiff when the target is gone.",
+   "notes": "A real dive from a stand: the low head height is the lunge, not a fault.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 3.3 m/s, head 0.42 m from the pelvis across the ground and 0.47 m above it"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "NonBC_Dive_Med_Running_D2_V1": {
   "category": "BallCarrier",
@@ -61105,7 +61485,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running dive, lands flat then gets to knees",
+   "desc": "P01 runs forward-right, launches into a flat dive at about 0.8 s, lands on his front and lies there, then pushes up to his knees at the end.",
+   "verdict": "usable",
+   "use": "Dive tackle on the run / missed diving tackle (whiff), diving at a loose ball.",
+   "notes": "Ends kneeling, not standing; the 'truncated' flag is the get-up being cut short.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "NonBC_Dive_Med_Running_D3_V1": {
   "category": "BallCarrier",
@@ -61226,7 +61617,15 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dive launch only (no dive)",
+   "desc": "P01 runs forward 2.3 m, leans and reaches out with both arms as if to take off, but the clip ends at 0.63 s with him still on his feet.",
+   "verdict": "mislabelled",
+   "use": "At most the take-off lean into a separate dive/fall clip.",
+   "notes": "Only the first 0.6 s of a dive: nobody leaves the ground or lands.",
+   "batch": "low_all_002"
+  }
  },
  "R5HOPPC1_hurdle_dive_and_roll_1": {
   "category": "BallCarrier",
@@ -61795,7 +62194,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 162 deg in 1.6 s (shoulders 158, path turns 44)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "TD celebration: ball spin",
+   "desc": "P01 carries the ball, drifts back and turns round slowly with the ball at his hip, then lowers it to spin it on the turf near the end; he never spins his body fast.",
+   "verdict": "usable",
+   "use": "Touchdown celebration in the end zone.",
+   "notes": "'Spin' is the ball being spun on the ground, not a spin move.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 162 deg in 1.6 s (shoulders 158, path turns 44)",
+    "backpedal"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "SPIN_LEFT_ELITE": {
   "category": "BallCarrier",
@@ -62416,7 +62827,15 @@
   "review": [
    "near-duplicate of ['MG_BC_BLOS_MC_Run_D2']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier run cycle, straight",
+   "desc": "P01 runs straight forward 6.8 m in a steady stride.",
+   "verdict": "duplicate",
+   "use": "Straight carrier run cycle (use the loaded copy).",
+   "notes": "Same motion frame for frame as MG_BC_BLOS_MC_Run_D2 (which is loaded); this copy has no ball dot.",
+   "batch": "low_all_002"
+  }
  },
  "Step_Loco_Cycle_Side_Jog_BC_v1": {
   "category": "BallCarrier",
@@ -63235,7 +63654,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier decelerates into a stop",
+   "desc": "P01 runs forward with the ball tucked, sinks his hips and brakes to almost a stop over 0.8 s; he never actually moves backward.",
+   "verdict": "usable",
+   "use": "Carrier braking / plant before reversing or backpedalling; blend into a backpedal clip.",
+   "notes": "usable window: 0-0.8 s",
+   "batch": "low_all_002"
+  }
  },
  "W5BG15B1_Big_Hit_BC_running_dir_1_gets_upended_by_hit_in_upper_body_defender_running_fro_7515db6": {
   "category": "BallCarrier",
@@ -63475,7 +63902,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver run with a soft cut left",
+   "desc": "P01 runs forward, dips at about 0.2 s and bends his path about 45 deg to his left, running upright at the end.",
+   "verdict": "usable",
+   "use": "Route stem with a soft angle cut left (corner/post release), carrier soft cut.",
+   "batch": "low_all_002"
+  }
  },
  "WR_Cut_45": {
   "category": "BallCarrier",
@@ -63609,7 +64043,19 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver 45-degree cut right",
+   "desc": "P01 runs forward, plants at about 0.4-0.5 s and cuts 45 deg to his right, accelerating out of it.",
+   "verdict": "usable",
+   "use": "Route break 45 deg right (slant/post), carrier sharp cut right.",
+   "notes": "No kick: the 0.17 s 'kick' is a normal stride.",
+   "detector_wrong": [
+    "kick",
+    "juke"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "WR_Cut_45_L_Curl_135_Average_v1": {
   "category": "BallCarrier",
@@ -65993,7 +66439,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver hitch-and-go",
+   "desc": "P01 runs forward, stops and turns back toward the passer at about 0.6-0.8 s (hitch), then turns on round and accelerates away upfield.",
+   "verdict": "usable",
+   "use": "Hitch-and-go / stop-and-go route; receiver selling a hitch.",
+   "notes": "The full turn is the hitch turn back and away, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "WR_Cut_Moves_12_3451_Out_and_Up": {
   "category": "BallCarrier",
@@ -67134,7 +67591,15 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier plant, start of a right turn (cut off)",
+   "desc": "P01 sprints forward, brakes and starts turning to his right, but the clip ends at 0.77 s about 100 deg into the turn, crouched, before any run back.",
+   "verdict": "mislabelled",
+   "use": "Only the braking plant before a reverse; not a full 180 turn-and-run.",
+   "notes": "Named a 180 turn and run, gets ~104 deg and no run.",
+   "batch": "low_all_002"
+  }
  },
  "madnnov04_0204_2_BC_sprintsD1_DefHitsAtWaist_fromD2": {
   "category": "BallCarrier",

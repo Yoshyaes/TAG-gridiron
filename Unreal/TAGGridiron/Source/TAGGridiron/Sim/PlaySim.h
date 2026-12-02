@@ -728,8 +728,15 @@ class Ent {
    *  he left his feet for. While diving he is not free (stun) and flies along the dive; at the end the ball is his or it
    *  squirts on and he is on the turf. */
   double looseDiveT = -1;
-  V2 looseDiveAt{0, 0};
-  V2 looseDiveV{0, 0};  // the dive's speed, fixed when he leaves his feet
+  V2 looseDiveAt{0, 0};  // where his hands reach the turf
+  V2 looseDiveV{0, 0};   // from where he left his feet to there, over the time to the touch
+  /** The capture of his dive (Sim/DiveCaps.h kCaps; -1 none - a kick block's layout flies on looseDiveV): the sim moves
+   *  him on its root path from diveFrom (asset s) at diveT0 (sim s), its frame at diveFrom placed at diveO facing diveH
+   *  (rad) - the flight to the touch, the landing's slide and the crawl after it, as the drawn man plays them
+   *  (AAthlete::PlayLooseDive starts the same capture at diveFrom). */
+  int diveCap = -1;
+  double diveFrom = 0, diveT0 = 0, diveH = 0;
+  V2 diveO{0, 0};
   const Ratings& r() const { return rr; }
   double speed() const { return len(vel); }
   bool free() const { return !engaged && stun <= 0 && state != EntState::Down; }
@@ -1696,6 +1703,18 @@ class PlaySim {
   bool reversed_ = false;
   const Formation* form_ = nullptr;
   std::unordered_map<const Ent*, double> looseTry_;  // when each man last went for the loose ball
+  /** A loose-ball dive's capture (Sim/DiveCaps.h) aimed at a spot: started at `from` (asset s) so his hands reach the
+   *  turf T s on, at `hands` (yd), his first frame facing H (rad); cost what picked it. */
+  struct DivePick {
+    int cap = -1;
+    double from = 0, T = 0, H = 0, cost = 1e9;
+    V2 hands{0, 0};
+  };
+  bool aimDive(const Ent* e, int cap, double T, const V2& at, DivePick& out) const;
+  DivePick pickDive(const Ent* e, const V2& at, double T);
+  bool stepDive(Ent* e, double dt);  // a man on his dive's capture path (Ent::diveCap)
+  double diveLeft(const Ent* e) const;  // s of his dive's capture still to play
+  int diveSeq_ = 0;
   void stepBody(double dt);                          // the rigid ball, keeping pos / vel in step with it
   void startTumble(double spinScale);                // a pass knocked off its spiral
   void startGround();                                // a flight meets the turf: the rigid body takes it from here

@@ -101,7 +101,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: carrier going down",
+   "desc": "Single front-end pose: P01 bent far forward and low, one hand toward the turf with the ball tucked, as if being dragged down.",
+   "verdict": "usable",
+   "use": "menu / front-end still pose only",
+   "notes": "Two-frame static pose by design (front-end), not motion.",
+   "batch": "low_all_025"
+  }
  },
  "2013_FE_Tackle_RB_Var2": {
   "category": "Tackles",
@@ -205,7 +213,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: carrier bracing for contact",
+   "desc": "Single front-end pose: P01 crouched in a forward-leaning stride with the ball tucked high, bracing for a hit.",
+   "verdict": "usable",
+   "use": "menu / front-end still pose only",
+   "notes": "Two-frame static pose by design (front-end), not motion.",
+   "batch": "low_all_025"
+  }
  },
  "2014_PC_Generic_JumpUpAfterTackle": {
   "category": "Tackles",
@@ -1822,7 +1838,15 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch, defender throws the receiver down",
+   "desc": "P01 and P02 run side by side and both leap at about 1.1-1.4 s for the ball; on landing P01 wraps P02 and throws him to the ground at about 2.0 s. P02 rolls over and is getting up at the end, P01 stays on his feet.",
+   "verdict": "usable",
+   "use": "tackle of a receiver straight after a contested jump catch (P02 receiver, P01 tackler)",
+   "notes": "No ball is drawn; P02 is read as the receiver because he is the one taken down. The 'pancake' is a tackle knockdown, not a block.",
+   "batch": "low_all_025"
+  }
  },
  "2man_Catch_Jump_Def_In_Under_JumpCatchTackle_v5": {
   "category": "Tackles",
@@ -3355,7 +3379,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Both leap, defender knocks the receiver down",
+   "desc": "P01 and P02 run together and both leap at about 1.1 s; P01 crashes into P02 in the air and both come down, P02 onto his back at 2.07 s and P01 on top of him at 2.53 s.",
+   "verdict": "usable",
+   "use": "contested jump ball where the defender knocks the receiver to the ground (pass broken up / big hit on a high ball)",
+   "notes": "P02's data ends about 3.4 s (drawn faded); the last 0.5 s is P01 alone on the ground.",
+   "detector_wrong": [
+    "pancake (P01: he falls onto P02, he is not driven back)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "2man_Drop_Def_In_Over_JumpKnockoutTackle_v2": {
   "category": "Tackles",
@@ -3614,7 +3649,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Both leap, receiver knocked flat, defender tumbles over",
+   "desc": "P01 and P02 leap together at about 1.1 s; P02 is knocked down onto his back at 1.57 s and P01 tumbles over him and lands at 1.87 s. Both lie on the ground, P01 starting to get up at the end.",
+   "verdict": "usable",
+   "use": "contested jump ball where the defender knocks the receiver to the ground",
+   "notes": "P02's data ends about 2.9 s (drawn faded). Variant of JumpKnockoutTackle_v1.",
+   "detector_wrong": [
+    "pancake (P01: he tumbles over P02)",
+    "beats_man (P01 rolls over P02, does not get past him)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "2man_Drop_Def_In_Over_KnockoutTackle_v3": {
   "category": "Tackles",
@@ -6530,7 +6577,18 @@
    "tag the name does not mention: whiff",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins off the pile and releases left",
+   "desc": "P01 (ball) runs into the back of the locked P02-P03 block, spins clockwise off it at about 0.8 s and bounces out to his left, running on alone. P02 and P03 stay locked together.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); spin off traffic",
+   "notes": "P02 and P03 are a blocker and a defender locked in a block; their tracks end about 1.4 s.",
+   "detector_wrong": [
+    "whiff (P02 is in a block, he does not try to tackle P01)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D3_ShadeRight_from_HU_Release_Right_v1": {
   "category": "Tackles",
@@ -7462,7 +7520,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pushes the pile and releases right",
+   "desc": "P01 (ball) gets behind the locked P02-P03 block with a hand on P03's back, pushes with it for about a second, then slides out to his right at about 2.0 s and runs on.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "notes": "The 'stiff arm' is P01's hand on his blocker's back, not a stiff arm on a tackler.",
+   "detector_wrong": [
+    "stiff_arm (hand on his blocker's back)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D4_ShadeLeft_from_HU_Release_Right_v1": {
   "category": "Tackles",
@@ -7803,7 +7872,21 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pushes the pile and releases right",
+   "desc": "P01 (ball) pushes into the back of the locked P02-P03 block with a hand on it; the pile drifts to his left and he releases to his right at about 1.9 s and runs on.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "notes": "P03 is a blocker, not a receiver; P02/P03 tracks end about 2.3 s.",
+   "detector_wrong": [
+    "receiver (P03 is a blocker)",
+    "secures_ball (P03)",
+    "stiff_arm (P03 is blocking P02)",
+    "stiff_arm (P01: hand on his blocker's back)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D4_ShadeRight_from_HU_Release_Right_v1": {
   "category": "Tackles",
@@ -9979,7 +10062,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pushes the pile and releases right",
+   "desc": "P01 (ball) runs into the back of the locked P02-P03 block, rides it briefly and slides out to his right at about 1.1 s, running on alone.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "notes": "P02/P03 tracks end about 1.7 s.",
+   "detector_wrong": [
+    "whiff (P02 is in a block)",
+    "secures_ball (P03)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D5_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -11856,7 +11951,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins off the pile and releases right",
+   "desc": "P01 (ball) runs into the locked P02-P03 block, spins counter-clockwise off it at about 1.1 s and comes out on his right, then straightens and runs on.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); spin off traffic",
+   "notes": "P02/P03 tracks end about 2 s.",
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D6_ShadeRight_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -12567,7 +12670,22 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier bounces off the pile and releases right",
+   "desc": "P01 (ball) runs into the back of the locked P02-P03 block, gets pushed off it and slides out to his right at about 0.6-0.9 s, running on alone.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "notes": "P03 is a blocker, not a receiver; the 'leap' on P01 is a small hop off the pile.",
+   "detector_wrong": [
+    "receiver (P03 is a blocker)",
+    "stiff_arm (P03)",
+    "juke (P03)",
+    "secures_ball (P03)",
+    "leap (P01)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D6_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -13223,7 +13341,17 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier bounces off the pile and releases right",
+   "desc": "P01 (ball) runs into the back of the locked P02-P03 block and slides out to his right at about 1.0 s, then runs on.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "detector_wrong": [
+    "whiff (P02 is in a block)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D6_from_HU_Release_Right_v2": {
   "category": "Tackles",
@@ -13530,7 +13658,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier bounces off the pile and releases right",
+   "desc": "P01 (ball) runs into the locked P02-P03 block and slides out to his right at about 0.9 s, running on alone; P02 and P03 rotate together in their block.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "detector_wrong": [
+    "spin (P03 is turning inside his block, not a spin move)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D7_ShadeLeft_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -14140,7 +14278,18 @@
    "tag the name does not mention: spin",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins off the pile and releases right",
+   "desc": "P01 (ball) runs into the locked P02-P03 block, spins counter-clockwise off it at about 0.9 s and comes out on the right of the pile, running on.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); spin off traffic",
+   "notes": "The 'stiff arm' at 0.2 s is P01's hand into the pile.",
+   "detector_wrong": [
+    "stiff_arm (hand into the pile)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Agile_Push_Pile_Blockers_D7_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -15778,7 +15927,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Bruiser carrier spins off the pile and releases left",
+   "desc": "P01 (ball) runs into the locked P02-P03 block, spins clockwise off it at about 1.0 s and comes out on his left, running on. P03 then drives P02 to the ground at about 2.3 s.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); spin off traffic; blocker pancakes the defender",
+   "notes": "P03 is a blocker, not a receiver. P02/P03 tracks end about 2.5 s.",
+   "detector_wrong": [
+    "receiver (P03 is a blocker)",
+    "secures_ball (P03)",
+    "stiff_arm (P03 is blocking P02)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Bruiser_Push_Pile_Blockers_D4_from_HU_Release_Left_Tackled_v1": {
   "category": "Tackles",
@@ -16251,7 +16413,14 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier releases left, defender chases from behind",
+   "desc": "P01 (ball) pushes into the locked P02-P03 block and releases to his left at about 1.2 s, running on. P02 then sheds P03 and chases P01, closing behind him and reaching at about 2.9 s without catching him.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); defender sheds a block and pursues from behind (reach that falls short)",
+   "batch": "low_all_025"
+  }
  },
  "BC_Bruiser_Push_Pile_Blockers_D4_from_HU_Release_Left_v2": {
   "category": "Tackles",
@@ -16554,7 +16723,17 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pushes the pile and releases left",
+   "desc": "P01 (ball) rides the back of the locked P02-P03 block, releases to his left at about 1.4 s and runs on alone.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "detector_wrong": [
+    "whiff (P02 is in a block)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Bruiser_Push_Pile_Blockers_D5_from_HU_Release_Left_v1": {
   "category": "Tackles",
@@ -17187,7 +17366,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier releases right, defender turns and chases",
+   "desc": "P01 (ball) pushes into the locked P02-P03 block and slides out to his right at about 1.3 s, running on. P02 comes off the block, turns round and chases him from behind, trailing to the end.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage); defender sheds a block and pursues",
+   "detector_wrong": [
+    "spin (P02 turning round to chase, not a spin move)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Bruiser_Push_Pile_Blockers_D6_from_HU_Release_Right_Tackled_v1": {
   "category": "Tackles",
@@ -18089,7 +18278,17 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pushes the pile and releases right",
+   "desc": "P01 (ball) runs into the locked P02-P03 block, rides it and slides out to his right at about 0.8-1.0 s, running on alone.",
+   "verdict": "usable",
+   "use": "carrier pushing a pile of his own blocker and a defender, then bouncing out and running on (inside runs, short yardage)",
+   "detector_wrong": [
+    "whiff (P02 is in a block)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Push_Pile_Blockers_D3_from_HU_Release_Left_Tackled_v1": {
   "category": "Tackles",
@@ -19580,7 +19779,19 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier hits the pile and is wrestled down",
+   "desc": "P01 (ball) runs into the P02-P03 block; P03 is knocked off and falls at about 1.0 s, while P02 wraps P01 and wrestles him down to a sitting position at about 1.8 s. P02 then gets up and walks off; P01 lies back and sits up at the end.",
+   "verdict": "usable",
+   "use": "carrier stopped at the line by the defender who sheds the block (short-yardage stuff)",
+   "notes": "P02 makes the tackle; P03 is the shed blocker who falls. Long tail (3.5-7.6 s) of P01 lying and sitting up.",
+   "detector_wrong": [
+    "tackler P03 / assist P02 (P02 makes the tackle, P03 is the blocker)",
+    "secures_ball (P02, P03)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "BC_Push_Pile_Blockers_D7_from_HU_Release_Right_Tackled_v1": {
   "category": "Tackles",
@@ -23354,7 +23565,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Press jam, defender turns and runs with the receiver",
+   "desc": "P02 (defender) meets P01 (receiver) at the line, jams him at about 0.6 s, then turns and runs with him stride for stride; neither wins.",
+   "verdict": "usable",
+   "use": "press man coverage: jam and turn-and-run (not a tackle)",
+   "notes": "Category is Tackles but this is a press-coverage release.",
+   "batch": "low_all_025"
+  }
  },
  "ChuckWrap_Man_WR_Win_FBJUN_0592_1": {
   "category": "Tackles",
@@ -23558,7 +23777,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver beats the press jam to the outside",
+   "desc": "P02 (defender) jams P01 (receiver) at 0.27 s; P01 swims past him to his right at about 0.6 s and runs on, P02 turns late and trails.",
+   "verdict": "usable",
+   "use": "press man coverage: receiver wins the release",
+   "notes": "Category is Tackles but this is a press-coverage release. P01's data ends about 1.2 s (drawn faded).",
+   "batch": "low_all_025"
+  }
  },
  "ChuckWrap_Zone_WR_Win_MadnNov_0712_2": {
   "category": "Tackles",
@@ -28199,7 +28426,18 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: P03 takes the carrier (P02) down",
+   "desc": "P02 (ball) is held by P03 at the start; P01 runs in to the pile at about 0.5 s, and P03 takes P02 down at 0.8-0.9 s. P01 stays on his feet and backs off; P02 gets up with the ball at 3.4 s and P03 at 4.5 s.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle (first contact takes him down, second man arrives)",
+   "notes": "The game's tables name P01 the carrier and P02 the assist, but P02 has the ball and is tackled; P01 is the arriving defender.",
+   "detector_wrong": [
+    "juke (P02 twisting in the wrap)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D2_HeadLeft_v2": {
   "category": "Tackles",
@@ -28543,7 +28781,15 @@
   "review": [
    "role swap: P02 is named tackler but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) wrestled down",
+   "desc": "P01 is wrapped on P02 (ball) at the start and P03 joins from the side at about 0.8 s; the three wrestle and P02 and P03 go down together at 2.6-2.9 s while P01 lets go and walks away. P02 gets up with the ball at about 6.2 s.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle, long wrestle before the carrier goes down",
+   "notes": "The game's tables name P01 the carrier and P02 the tackler; P02 has the ball and is tackled, P01 is a defender.",
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D2_HeadLeft_v3": {
   "category": "Tackles",
@@ -28949,7 +29195,19 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: long wrestle, carrier (P02) dragged down",
+   "desc": "P03 holds P02 (ball) at the start and P01 runs in at about 0.9 s; the three wrestle on their feet until P01 takes P02 down at 3.6-4.1 s, P03 letting go and staying up. P02 gets up with the ball at about 7.5 s.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle, carrier fights for extra yards before going down",
+   "notes": "The game's tables name P01 the carrier and P02 the assist; P02 has the ball, P01 is the second tackler. The ball drawn on P01/P03 is a false read.",
+   "detector_wrong": [
+    "secures_ball (P01, P03)",
+    "juke (P02 twisting in the wrap)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D2_HeadRight_v1": {
   "category": "Tackles",
@@ -29770,7 +30028,19 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) dragged down",
+   "desc": "P03 holds P02 (ball) at the start and P01 joins at about 0.9 s; the pile turns round and P01 and P02 go down together at 3.3-3.5 s, P03 falling off at 4.5 s. P02 gets up with the ball at about 6.8 s.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle, carrier fights before going down",
+   "notes": "The game's tables name P01 the carrier and P02 the assist; P02 has the ball, P01 is the second tackler. Ball drawn on P01 at 3.67 s is a false read.",
+   "detector_wrong": [
+    "secures_ball (P01)",
+    "cut (P01)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D2_HeadRight_v3": {
   "category": "Tackles",
@@ -31107,7 +31377,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two defenders dive and miss; carrier stumbles down and gets up",
+   "desc": "P01 grabs at P02 (ball) from behind at the start; P01 and P03 dive and land in a heap on the ground about 1.5 m short of P02, who stumbles down to the turf at about 1.2 s, gets back up and runs off with the ball.",
+   "verdict": "mislabelled",
+   "use": "whiffs: two diving defenders miss the carrier (defenders' part, 0-1.5 s)",
+   "notes": "Not a gang tackle: neither defender wraps P02 and he is never taken down by them. usable window: 0.00-1.50 s",
+   "detector_wrong": [
+    "dive (P02: he stumbles to the turf, he does not dive)",
+    "secures_ball (P01)",
+    "juke (P02)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D3_HeadRight_v02": {
   "category": "Tackles",
@@ -32684,7 +32967,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: P03 drives the carrier (P02) down",
+   "desc": "P01 is on P02 (ball) at the start and P03 runs in from the front-right at about 0.4 s; P03 takes P02 down at 1.2 s and falls with him, while P01 peels off and stays up. P02 lies on the ground and is getting up with the ball at about 4.3 s.",
+   "verdict": "usable",
+   "use": "gang tackle (second man adds and finishes it)",
+   "notes": "The 'hurdle' on P03 is him running into the pile; there is no hurdle.",
+   "detector_wrong": [
+    "hurdle (P03 runs into the pile)",
+    "tackler P01 / assist P03 (P03 takes him down)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D4_HeadRight_v01": {
   "category": "Tackles",
@@ -33886,7 +34181,19 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) taken down from behind",
+   "desc": "P01 is wrapped on P02 (ball) at the start and P03 runs in from behind at about 0.8 s; P02 and P03 go down at 2.5 s and P01 rolls over the top and off. P01 is up at 5 s and walks away, P03 at 6.6 s; P02 stays on the ground (on all fours) to the end.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle from behind",
+   "notes": "The game's tables name P01 the carrier and P03 the tackler; P02 has the ball, P01 is a defender. Ball drawn on P01/P03 is a false read.",
+   "detector_wrong": [
+    "secures_ball (P01, P03)",
+    "beats_man (P01 rolling over the pile)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D8_HeadLeft_v2": {
   "category": "Tackles",
@@ -34286,7 +34593,15 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Tackle: P01 takes the carrier (P02) down, P03 arrives late",
+   "desc": "P01 is wrapped on P02 (ball) at the start and takes him down at 1.4-1.7 s, both falling; P03 arrives late from behind and steps over the men on the ground at about 2.3 s without joining. P01 is up at 4.8 s, P02 with the ball at 5.8 s.",
+   "verdict": "roles-swapped",
+   "use": "tackle with a late pursuer stepping over the pile",
+   "notes": "The game's tables name P01 the carrier and P03 the tackler; P02 has the ball, P01 makes the tackle. P03's 'leap' is a step over the fallen men (a partial hurdle).",
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_Add_D8_HeadRight_v1": {
   "category": "Tackles",
@@ -34691,7 +35006,19 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) taken down from behind",
+   "desc": "P01 is wrapped on P02 (ball) at the start and P03 joins from behind at about 0.6 s; P02 and P03 go down together at 1.8 s while P01 drops to his knees. P03 is up at 3.2 s, P02 gets up with the ball at 4.6 s.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle from behind",
+   "notes": "The game's tables name P01 the carrier and P03 the tackler; P02 has the ball. P02's 'stiff arm' is his arm out inside the wrap.",
+   "detector_wrong": [
+    "stiff_arm (P02: arm out inside the wrap)",
+    "secures_ball (P01)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D1_add_D3_HeadLeft_v1": {
   "category": "Tackles",
@@ -35500,7 +35827,19 @@
   "review": [
    "quality: P03 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Tackle: P03 takes the carrier (P02) down",
+   "desc": "P03 is wrapped on P02 (ball) at the start and takes him down at about 1.0 s, both on the ground; P01 comes up to the pile and stays on his feet. P03 is up at 3 s, P02 gets up with the ball at about 4.3 s.",
+   "verdict": "usable",
+   "use": "tackle with a second defender arriving (he never joins in)",
+   "notes": "P01 barely takes part. The 'throw' at 1.27 s is P03's arm on the ground.",
+   "detector_wrong": [
+    "throw (P03)",
+    "quality: P03 release off"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D1_v01": {
   "category": "Tackles",
@@ -35898,7 +36237,15 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) piled on",
+   "desc": "P03 is wrapped on P02 (ball) at the start and P01 runs in from behind-left at about 0.7 s; all three go down at 1.1-1.4 s. P01 is up at 3.9 s, P03 and P02 at 5.5-5.9 s, P02 still holding the ball.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle, everyone goes down",
+   "notes": "The game's tables name P01 the carrier and P02 the assist; P02 has the ball, P01 is the second tackler.",
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D1_v2": {
   "category": "Tackles",
@@ -36303,7 +36650,18 @@
   "review": [
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) piled on",
+   "desc": "P01 is wrapped on P02 (ball) at the start and P03 runs in from behind-left at about 0.7 s; all three go down in a heap at 2.2-2.5 s. They get up at 4.6-5.6 s, P02 with the ball.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle, everyone goes down",
+   "notes": "The game's tables name P01 the carrier and P03 the tackler; P02 has the ball. Ball drawn at P01 while he lies is a false read.",
+   "detector_wrong": [
+    "juke (P02 twisting as he goes down)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D1_v3": {
   "category": "Tackles",
@@ -37124,7 +37482,18 @@
    "role swap: P01 is named carrier but never holds the ball; P02,P03 does",
    "role swap: P02 is named assist but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: carrier (P02) spills out of the pile",
+   "desc": "P03 is wrapped on P02 (ball) at the start and P01 runs in from behind at about 0.6 s; P03 and P01 go down at 1.1 s and P02 is pulled down to his knees at 1.4 s, rolling a step away from the pile. P02 gets up with the ball at 3.4 s; P03 stays down.",
+   "verdict": "roles-swapped",
+   "use": "gang tackle where the carrier ends on his knees",
+   "notes": "The game's tables name P01 the carrier and P02 the assist; P02 has the ball. Ball drawn on P03 at 1.5 s is a false read.",
+   "detector_wrong": [
+    "secures_ball (P03)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D3_v2": {
   "category": "Tackles",
@@ -37637,7 +38006,20 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: P01 takes the carrier (P02) down",
+   "desc": "P03 is wrapped on P02 (ball) at the start and P01 joins from behind at about 0.6 s; the three fight across the ground until P02 goes down at 2.6 s with P01 on him, P03 falling at 3.1 s. P02 gets up with the ball at about 6.9 s.",
+   "verdict": "usable",
+   "use": "gang tackle, carrier fights for extra yards",
+   "notes": "P01 (named tackler) is the man who takes him down; P03 (named assist) is the first contact, as in the other gang tackles. 'Below ground' on P02 is not visible on the sheet.",
+   "detector_wrong": [
+    "tackler P03 / assist P01 (P01 finishes the tackle)",
+    "secures_ball (P03)",
+    "juke (P02 twisting in the wrap)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D3_v3": {
   "category": "Tackles",
@@ -38105,7 +38487,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: P03 takes the carrier (P02) down",
+   "desc": "P01 is wrapped on P02 (ball) at the start and P03 joins at about 0.7 s; the pile turns round, P01 is thrown off and lands alone at 2.6 s, and P02 and P03 go down together at 3.1-3.5 s. All three are up by 5.3 s, P02 with the ball.",
+   "verdict": "usable",
+   "use": "gang tackle, first man thrown off, second finishes",
+   "detector_wrong": [
+    "spin (P02 turned round inside the wrap)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_Add_D4_v1": {
   "category": "Tackles",
@@ -40775,7 +41167,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: P01 takes the carrier (P02) down",
+   "desc": "P03 is wrapped on P02 (ball) at the start and P01 joins at about 1.0 s; the pile turns, P03 falls off at 2.6 s and P01 takes P02 down at 3.6-3.9 s. P03 is up at 7.1 s, P01 at 7.3 s, P02 with the ball at 7.9 s.",
+   "verdict": "usable",
+   "use": "gang tackle, carrier fights before going down",
+   "notes": "P01 (named tackler) finishes the tackle; P03 (named assist) is the first contact.",
+   "detector_wrong": [
+    "spin (P01, P02: the pile turning)",
+    "stiff_arm (P02: arm out inside the wrap)",
+    "tackler P03 / assist P01 (P01 finishes the tackle)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "Gang_Tackle_D2_add_D8_v2": {
   "category": "Tackles",
@@ -47855,7 +48260,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit stick launch fragment (hitter only)",
+   "desc": "Only P02 is in the capture: 0.4 s of him driving forward low into a launch, arms coming up; the hit and the carrier are not there.",
+   "verdict": "unusable",
+   "use": "at most a 0.4 s launch lead-in for a hit stick",
+   "notes": "Fragment: the partner and the contact are missing.",
+   "batch": "low_all_025"
+  }
  },
  "Hitstick_Tackle_D1_v1": {
   "category": "Tackles",
@@ -65351,7 +65764,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.7 m/s, head 0.31 m from the pelvis across the ground and 0.51 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier taken down by a diving tackle (carrier only)",
+   "desc": "Only the carrier is in the capture: P01 runs, is hit and twisted round, and falls onto his back at about 0.4 s, lying there to the end.",
+   "verdict": "usable",
+   "use": "carrier's half of a dive tackle from the side (the diving defender is not in this capture; pair it with a defender dive)",
+   "notes": "The 'dive' in the name is the defender's; this file is the carrier going down.",
+   "detector_wrong": [
+    "name vs motion: named a dive (the dive is the missing defender's, P01 is the carrier)"
+   ],
+   "batch": "low_all_025"
+  }
  },
  "MADNJUN04_0253_1_1_BC_Running_D1_Defender_Dives_Low_Tackles_From_D5": {
   "category": "Tackles",
@@ -69898,7 +70322,20 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.8 m/s, head 0.51 m from the pelvis across the ground and -0.24 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender launches over a pile and rolls",
+   "desc": "P01 sprints, takes off and flies over an (absent) pile with his pelvis ~1.2 m up and both feet off from ~0.1 to ~0.45 s, lands at ~0.8 s and rolls over onto his side, staying down to the end.",
+   "verdict": "usable",
+   "use": "Late hit / pile jump: a defender diving over a pile; a flying dive at a carrier who is already down.",
+   "notes": "One man, no pile or carrier in the capture. Ends lying on the ground (no get-up).",
+   "detector_wrong": [
+    "juke (the twist is his body turning in the air)",
+    "arm_extended (arms reaching forward in the dive)",
+    "name vs motion: named a dive (he does leap and dive over the pile)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "NonBC_HitStick_Action_v01": {
   "category": "Tackles",
@@ -70762,7 +71199,18 @@
   "review": [
    "name vs motion: named a miss, nobody misses or lunges"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running strip swipe that misses",
+   "desc": "P01 runs forward ~5.8 m, raises one arm high at ~0.3 s and chops it down across his body at ~0.45-0.6 s without breaking stride, then keeps running upright.",
+   "verdict": "usable",
+   "use": "Pursuing defender's failed strip attempt (whiff) as he runs past or behind a carrier; missed tomahawk chop.",
+   "notes": "One-man capture: there is no carrier in it, so the miss is implied by him running on after the chop.",
+   "detector_wrong": [
+    "name vs motion: named a miss, nobody misses or lunges (single man; the strip chop is there and he runs on)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "PassBlock_Reach_Sack_from_90_D1_v1": {
   "category": "Tackles",
@@ -80057,7 +80505,18 @@
   "review": [
    "role swap: block roles read the other way round (named defender P01; checks [False])"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender works across a reach block",
+   "desc": "P01 and P02 are locked up from the first frame and drift ~1.5 m sideways; P02 works round P01's front and is turning past him by ~1.6-2.0 s. Both stay on their feet; there is no ball and no tackle.",
+   "verdict": "usable",
+   "use": "Run-block engagement where the defender (P02) beats a reach block; short 2 s loop.",
+   "notes": "Despite 'Tackle' in the pack name nobody is tackled. P01 behaves as the offensive blocker and P02 as the defender, which fits 'DefWin'.",
+   "detector_wrong": [
+    "role swap: block roles read the other way round (P01 acts as the blocker and P02 the defender, as DefWin implies)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base90_DefWin_Reach_Left_v1": {
   "category": "Tackles",
@@ -81591,7 +82050,18 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Blocker throws the defender to the turf",
+   "desc": "Locked up from the first frame, P01 turns P02 and throws him down; P02 lands backward at ~1.2 s, lies until ~3.5 s and is up at ~3.8 s. P01 stays on his feet throughout.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pancake (P01 blocker, P02 defender); as a tackle, P02 is the man taken down and P01 the tackler.",
+   "notes": "The pack names P01 carrier and P02 tackler, but P02 is the one put on the ground and P01 never goes down. No ball is visible before contact. 'OffWin' fits P01 being the offensive man who wins.",
+   "detector_wrong": [
+    "role swap: P02 holds the ball (weak read; no ball visible before contact)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base90_OffWin_Reach_Right_v1": {
   "category": "Tackles",
@@ -81846,7 +82316,18 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Blocker drives the defender onto his back",
+   "desc": "Locked up from the first frame, P01 drives P02 down onto his back at ~1.4 s and drops to his knees over him; P01 is up by ~2.4 s, P02 lies until ~3.6 s and is up at ~4 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pancake (P01 blocker, P02 defender); as a tackle P02 is the man brought down.",
+   "notes": "The pack names P01 carrier and P02 tackler, but P02 is the one driven down. The ball is drawn on P02 only while he is on the ground (2.4-3.6 s), a weak read. Long get-up tail.",
+   "detector_wrong": [
+    "role swap: P02 holds the ball (drawn only while he lies on the turf)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base_DefWin_Reach_Left_Moving_Left_v1": {
   "category": "Tackles",
@@ -82432,7 +82913,18 @@
   "review": [
    "role swap: block roles read the other way round (named defender P01; checks [False])"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Short block engagement, defender turns the blocker",
+   "desc": "P01 and P02 are locked up for the whole 1.4 s clip, both turning ~100-120 deg as P02 gets his body across; nobody goes down and there is no ball.",
+   "verdict": "usable",
+   "use": "Short run-block engagement / shed loop where the defender (P02) wins position.",
+   "notes": "No tackle despite the pack name. Very short.",
+   "detector_wrong": [
+    "role swap: block roles read the other way round (P01 acts as the blocker and P02 the defender, as DefWin implies)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base_Reach_Left_Moving_Left_v1": {
   "category": "Tackles",
@@ -82737,7 +83229,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Drive-back takedown, tackler lands on top",
+   "desc": "Locked up from the start, P02 drives P01 back and down onto his back at ~0.7 s and falls forward on top of him at ~1.4 s; P01 is up at ~4.3 s and P02 at ~5.1 s.",
+   "verdict": "usable",
+   "use": "Pancake / drive-back takedown; as a tackle P02 takes P01 down (fits the pack's carrier/tackler naming).",
+   "notes": "No ball is visible. Long get-up tail.",
+   "detector_wrong": [
+    "stumble on P02 (his follow-through falling on top of P01)",
+    "beats_man on P02 (untangling from the pile)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base_Reach_Left_v1": {
   "category": "Tackles",
@@ -82998,7 +83502,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Drive-back: man pushed back and sat down",
+   "desc": "Locked up from the start, P02 drives P01 back ~2 m and P01 sits down onto his back at ~1.7 s while P02 stays on his feet and walks away; P01 lies until ~4.5 s and is fully up at ~6.3 s.",
+   "verdict": "usable",
+   "use": "Pancake / drive-back where the winner stays up; as a tackle P02 puts P01 (named carrier) down.",
+   "notes": "No ball is visible. Long slow get-up tail for P01.",
+   "detector_wrong": [
+    "beats_man on P02 (walking away after P01 is down)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Base_Reach_Left_v2": {
   "category": "Tackles",
@@ -83525,7 +84040,15 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Drive-back takedown, both end on the ground",
+   "desc": "Locked up from the start, P02 drives P01 back and onto his back at ~1.4 s, then falls over beside him at ~2.2 s; P01 is up at ~3.9 s, P02 at ~5.8 s.",
+   "verdict": "usable",
+   "use": "Pancake / drive-back takedown; as a tackle P02 puts P01 (named carrier) down and goes down with him.",
+   "notes": "No ball is visible.",
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_90_v1": {
   "category": "Tackles",
@@ -85687,7 +86210,20 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender off the block swings the runner down",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs into them, P01 comes off the block, wraps P03 and swings him round, and P03 goes down briefly at ~2.6-2.9 s before popping up and jogging off with the ball. P02 releases and walks away at ~1.9 s; P01 stays on his feet.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle where the defender sheds the block and swings the runner down; the runner is down only ~0.5 s.",
+   "notes": "The pack names P02 carrier, but P03 carries; P02 is the blocker and P01 the tackler.",
+   "detector_wrong": [
+    "spin on P01 (swinging the carrier round in the wrap)",
+    "beats_man on P02 (walking away from the block)",
+    "beats_man on P03 (running into the block)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_Moving_Left_v2": {
   "category": "Tackles",
@@ -86031,7 +86567,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender sheds the block and wraps the runner",
+   "desc": "P02 and P03 are engaged at the start; the carrier P01 (ball) runs up, P02 peels off the block and P03 comes off it to wrap P01, both going down at ~1.7-2.2 s. P03 is up at ~3.3 s; P01 lies until ~6.4 s and gets up with the ball.",
+   "verdict": "usable",
+   "use": "Run-block tackle where the defender (P03) sheds the blocker (P02) and takes the runner down; long lie.",
+   "notes": "There is no missed tackle: P02 is the blocker letting go of P03.",
+   "detector_wrong": [
+    "whiff on P02 (he is the blocker peeling off, not a missed tackle)",
+    "juke on P01 (turned in the wrap)",
+    "beats_man on P01 (running past the block)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_Moving_Left_v3": {
   "category": "Tackles",
@@ -86439,7 +86988,19 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P02,P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle out of a run block",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs in, P01 meets him at ~0.6 s and wrestles him, P02 joins, and all three go down in a pile at ~2.2-2.8 s. P01 and P02 are up at ~5.2 s, P03 at ~6.1 s.",
+   "verdict": "roles-swapped",
+   "use": "Two-man gang tackle out of a run block; pile with long lie.",
+   "notes": "The pack names P01 carrier and P02 tackler, but P03 carries; P01 makes the tackle and P02 piles on. The ball drawn on P02 at 2.2-3.2 s is a false read. P01 and P03 are drawn faded at the end: usable to ~6.5 s.",
+   "detector_wrong": [
+    "juke on P03 (cutting into the block)",
+    "beats_man on P03 (pile tangling)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_Moving_Right_v1": {
   "category": "Tackles",
@@ -86836,7 +87397,20 @@
    "role swap: P01 is named carrier but never holds the ball; P03 does",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender off the block trips the runner",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs past and P02 comes off the block, grabs him and trips him down at ~2.3 s while staying on his feet. P03 pops up at ~3.7 s and runs off with the ball. P01 falls backward on his own at ~3.2 s and lies until ~7.5 s.",
+   "verdict": "roles-swapped",
+   "use": "Arm/trip tackle by a defender shedding a block; runner straight back up.",
+   "notes": "The pack names P01 carrier, but P03 carries; P01 is the blocker. P01's fall at ~3.2 s has nobody touching him and looks unmotivated; use P01 only to ~3 s.",
+   "detector_wrong": [
+    "juke on P03 at 3.23 s (he is getting up)",
+    "arm_extended on P03 (carrying the ball)",
+    "beats_man on P03 (running past the block)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_Moving_Right_v2": {
   "category": "Tackles",
@@ -89451,7 +90025,21 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Blocked defender wraps the runner and takes him down",
+   "desc": "P02 and P03 are engaged at the start; the carrier P01 (ball) runs into them, P03 comes off the block, wraps him and both go down at ~2.1-2.6 s. P02 stays up and moves away; P03 is up at ~5.7 s and P01 at ~6.6 s with the ball.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle where the defender sheds the blocker and wraps the runner.",
+   "notes": "P02 (named tackler) behaves as the blocker and never goes down; P03 makes the tackle. Roles-swapped here means the tackler/blocker naming of P02 and P03 (P01 the carrier is right).",
+   "detector_wrong": [
+    "role P02=tackler (P02 is the blocker; P03 makes the tackle)",
+    "secures_ball on P02 (false read)",
+    "spin on P02 (turning away from the play)",
+    "arm_extended on P01 (carrying the ball after the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Left_from_HeadsUp_v6": {
   "category": "Tackles",
@@ -90305,7 +90893,19 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner wrapped out of a block, third man piles on",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs in at ~0.8 s, P01 wraps him and they go down together at ~1.3-1.8 s, and P02 falls on top at ~2.2 s. P01 is up at ~5.1 s, P02 at ~5.2 s, P03 at ~6.2 s with the ball.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pile tackle with a third man landing on top.",
+   "notes": "The pack names P01 carrier, but P03 carries; P01 is the tackler and P02 the blocker who falls onto the pile.",
+   "detector_wrong": [
+    "juke on P03 (turned in the wrap)",
+    "beats_man on P02/P03 (pile tangling)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Left_v1": {
   "category": "Tackles",
@@ -91042,7 +91642,20 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender off the block wraps the runner",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs in at ~0.7 s, P01 comes off the block and wraps him, both going down at ~1.9-2.1 s, while P02 peels off and walks away. P01 is up at ~4.7 s, P03 at ~5.3 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle where the defender sheds the block and wraps the runner.",
+   "notes": "The pack names P01 carrier and P02 tackler, but P03 carries, P01 makes the tackle and P02 is the blocker who never touches the carrier.",
+   "detector_wrong": [
+    "role P02=tackler (P02 is the blocker)",
+    "juke/cut on P03 (twisted in the wrap)",
+    "beats_man on P03 (running into the block)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Left_v3": {
   "category": "Tackles",
@@ -91447,7 +92060,18 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Three-man pile, quick get-up",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs into them and all three go down in a heap at ~1.4-1.7 s. All are up by ~3.7-4.0 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pile tackle with a fast get-up.",
+   "notes": "The pack names P01 carrier, but P03 carries; P01 and P02 both end up on him.",
+   "detector_wrong": [
+    "beats_man on P02/P03 (pile tangling)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Left_v4": {
   "category": "Tackles",
@@ -91841,7 +92465,18 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner wrapped out of a block, blocker falls on the pile",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs in, P01 wraps him and both go down at ~1.1-1.3 s, and P02 falls onto the pile at ~1.6 s and is up at ~3.1 s. P01 and P03 lie until ~5.7 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle with the blocker falling over the pile; long lie.",
+   "notes": "The pack names P01 carrier, but P03 carries; P01 is the tackler.",
+   "detector_wrong": [
+    "juke on P03 (cutting into the wrap)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Right_v1": {
   "category": "Tackles",
@@ -92275,7 +92910,20 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Three-man pile out of a run block",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs into them and all three go down at ~1.5-2.1 s. P03 is up at ~4.7 s with the ball, P02 at ~5.3 s, P01 at ~6.3 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pile tackle.",
+   "notes": "The pack names P01 carrier, but P03 carries.",
+   "detector_wrong": [
+    "juke on P03 (going down in the pile)",
+    "arm_extended on P03 (carrying the ball at the get-up)",
+    "beats_man (pile tangling)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Right_v2": {
   "category": "Tackles",
@@ -92670,7 +93318,23 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender sheds the block and wraps the runner",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs past, P02 comes off the block, wraps him and both go down at ~1.3 s. P01 stays on his feet and moves off; P02 is up at ~4.3 s, P03 at ~5.2 s.",
+   "verdict": "usable",
+   "use": "Run-block tackle where the defender sheds the blocker and takes the runner down.",
+   "notes": "The detector has the tackler and assist the wrong way round: P02 makes the tackle, P01 is the blocker.",
+   "detector_wrong": [
+    "role P01=tackler (P01 is the blocker who stays up)",
+    "role P02=assist (P02 makes the tackle)",
+    "cut on P02 (coming off the block)",
+    "juke on P03 (twisted in the wrap)",
+    "beats_man on P03",
+    "arm_extended on P03 (carrying the ball at the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_Moving_Right_v3": {
   "category": "Tackles",
@@ -93078,7 +93742,18 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Three-man pile, runner lies long",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs into them and all three go down in a pile at ~1.4-1.5 s. P01 is up at ~4.2 s, P02 at ~4.6 s; P03 lies until ~6.6 s.",
+   "verdict": "roles-swapped",
+   "use": "Run-block pile tackle; runner lies long.",
+   "notes": "The pack names P01 carrier, but P03 carries.",
+   "detector_wrong": [
+    "juke on P03 (going down in the pile)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v1": {
   "category": "Tackles",
@@ -94725,7 +95400,20 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P03 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender off the block drives the runner down",
+   "desc": "P01 and P02 are engaged at the start; the carrier P03 (ball) runs up, P02 comes off the block, meets him and both go down at ~0.9-1.3 s, carried ~1.5 m. P01 stays standing in place the whole clip. P02 is up at ~3.6 s, P03 at ~5.6 s with the ball.",
+   "verdict": "roles-swapped",
+   "use": "Run-block tackle by the defender shedding the block; the blocker is left standing.",
+   "notes": "The pack names P01 carrier, but P03 carries and P01 is the blocker; P02 (named tackler) does make the tackle.",
+   "detector_wrong": [
+    "role P01=tackler (P01 is the blocker and stands still)",
+    "role P02=assist (P02 makes the tackle)",
+    "arm_extended on P03 (carrying the ball after the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "RunBlock_Reach_Tackle_Right_from_HeadsUp_v4": {
   "category": "Tackles",
@@ -104404,7 +105092,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 470 deg in 2.0 s (shoulders 444, path turns 23)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Glancing hit spins the runner to the ground",
+   "desc": "P01 hits the carrier P02 (ball) at the start and runs on; P02 is spun round and pitched to the ground at ~0.8-1.2 s, staying down until ~4.4 s. P01 keeps running away.",
+   "verdict": "usable",
+   "use": "Hit that spins the runner down with the tackler running through (glancing / shoulder hit).",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "cut on P02 (being spun by the hit)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D2_v1": {
   "category": "Tackles",
@@ -104711,7 +105410,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 378 deg in 2.0 s (shoulders 59, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner spins in the wrap and both go down",
+   "desc": "P02 meets the carrier P01 (ball) from the front at ~0.1-0.6 s; P01 spins in his grip and both go down together at ~1.0-1.3 s. Both get up at ~4.8-5.0 s, P01 keeping the ball.",
+   "verdict": "usable",
+   "use": "Head-on wrap tackle where the runner spins as he is taken down.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "secures_ball on P02 (false read)",
+    "cut/beats_man (spinning in the wrap)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D3_v1": {
   "category": "Tackles",
@@ -104972,7 +105683,21 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 457 deg in 2.0 s (shoulders 476, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit spins the runner down, tackler runs on",
+   "desc": "P01 hits the carrier P02 (ball) at the start; P02 is spun round and goes to the ground by ~1.0 s while P01 runs on. P02 lies until ~6.4 s.",
+   "verdict": "usable",
+   "use": "Glancing hit that spins the runner to the ground; long lie.",
+   "notes": "Long lie on the ground.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "juke on P02 at 1.33 s (he is lying on the ground)",
+    "beats_man on P02",
+    "arm_extended on P02 (carrying the ball after the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D4_v1": {
   "category": "Tackles",
@@ -105251,7 +105976,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 826 deg in 2.0 s (shoulders 798, path turns 4)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low dive trips the runner, who spins and rolls",
+   "desc": "P02 dives low at P01's legs at the start and is on the ground by ~0.7 s; the carrier P01 (ball) spins over him, goes down at ~1.3 s, rolls and is back up with the ball at ~3.4 s. P02 is up at ~4.5 s.",
+   "verdict": "usable",
+   "use": "Dive / cut tackle at the legs that spins the runner down; runner gets straight back up.",
+   "notes": "The ball drawn near P02 at 0.6-0.8 s is a false read.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "beats_man on P01 (rolling over the tackler)",
+    "arm_extended on P01 (balance at the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D4_v2": {
   "category": "Tackles",
@@ -105517,7 +106255,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 489 deg in 2.0 s (shoulders 526, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving tackle trips the runner, he rolls straight up",
+   "desc": "P02 lunges low at the carrier P01 (ball) at ~1.0-1.2 s and lands on his front; P01 spins over him, drops to the ground at ~1.9 s, rolls and is back up at ~2.5 s, running on with the ball. P02 lies until ~4.3 s.",
+   "verdict": "usable",
+   "use": "Diving tackle that only trips the runner (near-miss): he goes down for ~0.5 s and keeps the ball.",
+   "detector_wrong": [
+    "stumble on P02 (it is a diving tackle attempt)",
+    "auto title 'Stumble' (P02 dives at the runner)",
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "roles player/player (P01 is the carrier, P02 the tackler)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D5_v1": {
   "category": "Tackles",
@@ -105769,7 +106520,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 401 deg in 2.0 s (shoulders 395, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dive from behind spins the runner down",
+   "desc": "P01 dives at the carrier P02 (ball) from behind at ~0.3-0.6 s; P02 spins and goes down at ~0.8 s, rolls and is back up at ~2.6 s, carrying on with the ball. P01 lies until ~4.0 s.",
+   "verdict": "usable",
+   "use": "Diving shoestring tackle from behind; runner spun down and back up fast.",
+   "notes": "The ball drawn on P01 at ~1.9 s is a false read.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D5_v2": {
   "category": "Tackles",
@@ -106053,7 +106815,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 215 deg in 1.1 s (shoulders 249, path turns 5)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving defender trips the runner to his knees",
+   "desc": "P01 dives across the carrier's path at ~0.33 s and is on the ground by ~0.5 s; P02 (ball) runs into him, spins over and goes down to his hands and knees at ~1.2 s, getting up at ~4.3 s. P01 is up at ~3.0 s.",
+   "verdict": "usable",
+   "use": "Diving trip tackle; the runner ends on his knees rather than flat.",
+   "notes": "P01's dive lands ~0.7 s before the carrier reaches him, so the carrier trips over a man already on the ground.",
+   "detector_wrong": [
+    "name vs motion: named a spin (P02 does spin ~215 deg as he trips)",
+    "beats_man on P02",
+    "arm_extended on P02 (carrying the ball)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D6_v1": {
   "category": "Tackles",
@@ -106318,7 +107093,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 647 deg in 2.0 s (shoulders 612, path turns 115)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low hit from the side spins the runner down",
+   "desc": "P02 hits the carrier P01 (ball) low from the side at the start; P01 spins over him and goes down at ~0.8 s, rolls, and is up with the ball at ~3.8 s. P02 is up at ~4.7 s.",
+   "verdict": "usable",
+   "use": "Low side tackle that spins the runner down.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "arm_extended on P01 (carrying the ball after the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D6_v2": {
   "category": "Tackles",
@@ -106641,7 +107427,21 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 388 deg in 2.0 s (shoulders 729, path turns 73)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low tackle, runner spins over and rolls up",
+   "desc": "P02 goes low into the carrier P01's legs at ~0.3 s; P01 spins over him, goes down at ~0.9 s and is back up with the ball at ~2.7 s. P02 is up at ~3.9 s.",
+   "verdict": "usable",
+   "use": "Low tackle at the legs that spins the runner down; quick get-up.",
+   "notes": "The ball drawn on the ground by P02 at ~0.9 s is a false read.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "juke/cut on P01 (spinning over the tackler)",
+    "beats_man (tangling on the ground)",
+    "arm_extended on P01 (carrying the ball)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D7_v1": {
   "category": "Tackles",
@@ -106922,7 +107722,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 421 deg in 1.6 s (shoulders 424, path turns 5)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low hit, runner spins down and rolls up",
+   "desc": "P02 hits the carrier P01 (ball) low at the start and goes down at ~0.5 s; P01 spins over him, goes down at ~1.1 s, and is up with the ball at ~2.8 s. P02 is up at ~3.0 s.",
+   "verdict": "usable",
+   "use": "Low tackle that spins the runner down; quick get-up.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "arm_extended on P01 (a hand out as he goes over)",
+    "juke on P01 at 1.57 s (on the ground)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Left_Tackle_D8_v1": {
   "category": "Tackles",
@@ -107206,7 +108018,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 617 deg in 2.0 s (shoulders 531, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low tackle spins the runner down",
+   "desc": "P02 comes in low at ~0.4-0.7 s and goes down; the carrier P01 (ball) spins over him, goes down at ~1.4 s and is up with the ball at ~5.0 s. P02 is up at ~4.6 s.",
+   "verdict": "usable",
+   "use": "Low tackle that spins the runner to the ground; long lie.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "auto title 'Cut to his right' (P02 comes in low to tackle)",
+    "cut on P02",
+    "arm_extended on P01 (carrying the ball after the get-up)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D2_v1": {
   "category": "Tackles",
@@ -107497,7 +108322,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 380 deg in 2.0 s (shoulders 386, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner spins in the wrap, both go down",
+   "desc": "P02 meets the carrier P01 (ball) head-on at ~0.3 s; P01 spins in the grip as P02 goes low, and both go down at ~1.2-1.6 s. P02 is up at ~4.1 s, P01 at ~4.4 s with the ball.",
+   "verdict": "usable",
+   "use": "Head-on wrap tackle where the runner spins as he is taken down.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "secures_ball on P02 (false read)",
+    "arm_extended on P01 (carrying the ball)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D3_v1": {
   "category": "Tackles",
@@ -107782,7 +108619,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 372 deg in 2.0 s (shoulders 382, path turns 33)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner spins out of a low tackle and falls forward",
+   "desc": "P02 tackles low from the front at ~0.3 s and goes to the ground by ~1.1 s; the carrier P01 (ball) spins in his grip, stumbles on ~1.5 m and falls forward at ~2.1 s. P02 is up at ~3.6 s, P01 at ~3.9 s.",
+   "verdict": "usable",
+   "use": "Low tackle where the runner spins and is dragged down falling forward.",
+   "notes": "The ball drawn on P02 at 2.9-3.6 s is a false read.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "secures_ball on P02 (false read)",
+    "beats_man on P01 (spinning in the grip)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D3_v2": {
   "category": "Tackles",
@@ -108049,7 +108899,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 795 deg in 1.9 s (shoulders 799, path turns 36)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low tackle, runner spins over and pops up",
+   "desc": "P01 goes low at the start and is down by ~0.4 s; the carrier P02 (ball) spins over him, goes down at ~1.0 s, and is back up at ~2.5 s and running off. P01 lies until ~4.6 s.",
+   "verdict": "usable",
+   "use": "Low tackle that spins the runner down; very quick get-up.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "beats_man on P02 (rolling over the tackler)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D3_v3": {
   "category": "Tackles",
@@ -108358,7 +109219,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 317 deg in 1.2 s (shoulders 301, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runner trips over a diving defender",
+   "desc": "P01 dives at ~0.1 s and is on the ground by ~0.4 s, well before the carrier P02 (ball) arrives; P02 runs into him at ~1.7 s, spins over and goes down at ~1.9 s. P01 is up at ~3.8 s, P02 at ~4.9 s.",
+   "verdict": "usable",
+   "use": "Diving / cut tackle at the ankles; runner tripped over a man on the ground.",
+   "notes": "P01's dive lands ~1.3 s before contact, so in game it reads as the carrier tripping over a fallen defender rather than a timed dive tackle.",
+   "detector_wrong": [
+    "dive on P02 (he is tripping over P01, not diving)",
+    "cut on P02",
+    "name vs motion: named a spin (the carrier does spin as he goes down)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D4_v1": {
   "category": "Tackles",
@@ -108623,7 +109497,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 288 deg in 2.0 s (shoulders 284, path turns 55)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low hit, runner rolls over and pops up",
+   "desc": "P01 hits the carrier P02 (ball) low at the start; both go down at ~0.7-1.0 s, P02 spins over and is back up by ~2.1 s and runs off with the ball. P01 is up at ~3.6 s.",
+   "verdict": "usable",
+   "use": "Low tackle from behind/side that briefly spins the runner down; quick get-up.",
+   "notes": "Carrier is down only ~1 s.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "arm_extended on P02 (carrying the ball)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D5_v1": {
   "category": "Tackles",
@@ -108874,7 +109760,17 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 410 deg in 2.0 s (shoulders 398, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low head-on hit spins the runner onto his back",
+   "desc": "P01 hits the carrier P02 (ball) low from the front at the start; P02 spins and lands on his back ~2 m on at ~1.2 s. P01 is up at ~3.3 s, P02 at ~4.6 s with the ball.",
+   "verdict": "usable",
+   "use": "Low head-on tackle that spins the runner onto his back.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D6_v1": {
   "category": "Tackles",
@@ -109153,7 +110049,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 343 deg in 2.0 s (shoulders 371, path turns 113)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low hit spins the runner down, quick get-up",
+   "desc": "P02 hits the carrier P01 (ball) low from the side at the start; P01 spins over him and goes down at ~0.7 s, and is back up by ~2.5 s with the ball. P02 is up at ~3.8 s.",
+   "verdict": "usable",
+   "use": "Low side tackle that briefly spins the runner down; quick get-up.",
+   "notes": "Carrier is down only ~1 s.",
+   "detector_wrong": [
+    "name vs motion: named a spin (the carrier does spin as he goes down)",
+    "beats_man on P02 (going under the carrier)",
+    "arm_extended on P01 (carrying the ball)"
+   ],
+   "batch": "low_all_026"
+  }
  },
  "Spin_Right_Tackle_D6_v2": {
   "category": "Tackles",
@@ -109438,7 +110347,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 462 deg in 2.0 s (shoulders 814, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spun down by a wrap-up tackle",
+   "desc": "P02 wraps P01 (carrier) head-on and both twist round more than a full turn as they go to the ground at about 1 s. P01 rolls clear, gets up at 3.2 s and jogs off; P02 stays down on all fours.",
+   "verdict": "usable",
+   "use": "Open-field wrap tackle where the tackler swings the carrier round as he takes him down; carrier get-up after the play.",
+   "notes": "The spin is the pair rotating in the wrap, not a move by the carrier.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 462 deg in 2.0 s (shoulders 814, path turns 0)",
+    "juke"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Spin_Right_Tackle_D7_v1": {
   "category": "Tackles",
@@ -109733,7 +110654,15 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 197 deg in 0.8 s (shoulders 203, path turns 29)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Head-on wrap, both go down, carrier crawls out and runs",
+   "desc": "P01 (tackler) meets P02 (carrier, ball) head-on and both drop at 0.5 s; P02 lands on his side, crawls/rolls clear and gets up and runs off left at 3.0 s, P01 gets up at 2.6 s.",
+   "verdict": "usable",
+   "use": "Head-on tackle where both men go down; carrier get-up and jog away.",
+   "notes": "Only about a half turn (197 deg) of twist, so the 'spin' in the name is weak here. Carrier leaves the frame after 2 s.",
+   "batch": "low_all_027"
+  }
  },
  "Spin_Right_Tackle_D7_v2": {
   "category": "Tackles",
@@ -110012,7 +110941,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 497 deg in 2.0 s (shoulders 472, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier twisted down to his knees",
+   "desc": "P01 (tackler) hits P02 (carrier) from the front, both go low at 0.5 s; P01 falls to his back and gets up at 2.4 s while P02 is twisted down onto hands and knees and rises late (3.8 s).",
+   "verdict": "usable",
+   "use": "Head-on tackle where the carrier is spun down onto all fours; both men get up.",
+   "notes": "Ball dot jumps to P01 at 2.3 s; P02 is the carrier.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 497 deg in 2.0 s (shoulders 472, path turns 0)",
+    "secures_ball"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Spin_Right_Tackle_D7_v3": {
   "category": "Tackles",
@@ -110258,7 +111199,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 405 deg in 1.9 s (shoulders 417, path turns 68)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins out of a tackle, defender knocked down",
+   "desc": "P01 (defender) meets P02 (carrier) head-on; P02 dips, spins through the contact (over 400 deg) and keeps his feet, running off, while P01 is knocked onto his back and gets up at 2.9 s.",
+   "verdict": "usable",
+   "use": "Broken tackle / spin-away: carrier spins out of contact and the tackler ends on the ground (missed tackle, defender knocked down).",
+   "notes": "Named as a tackle but the carrier stays up; only use where the carrier breaks free.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 405 deg in 1.9 s (shoulders 417, path turns 68)"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Spin_Right_Tackle_D8_v1": {
   "category": "Tackles",
@@ -110565,7 +111517,17 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 470 deg in 1.6 s (shoulders 467, path turns 60)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins in the grasp, dragged down",
+   "desc": "P02 grabs P01 (carrier) head-on; P01 spins in his arms, P02 hangs on and drags him down, both on the ground by 1.7 s. P01 gets up at 4.4 s, P02 at 5.0 s.",
+   "verdict": "usable",
+   "use": "Tackle where the carrier tries to spin out but is dragged down; both get up.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 470 deg in 1.6 s (shoulders 467, path turns 60)"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Spin_Right_Tackle_D8_v2": {
   "category": "Tackles",
@@ -110896,7 +111858,21 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 512 deg in 2.0 s (shoulders 506, path turns 14)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins, tackler drags him down by the legs",
+   "desc": "P02 (carrier) spins away from P01; P01 dives low, lands at 1.3 s holding P02's legs, and P02 is pulled down at 2.3 s. Both get up (4.2 s, 4.7 s).",
+   "verdict": "usable",
+   "use": "Spin move answered by a diving ankle/leg tackle; shoestring tackle that trips the carrier.",
+   "notes": "P01 is the tackler, not a receiver; no stiff arm by him.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 512 deg in 2.0 s (shoulders 506, path turns 14)",
+    "stiff_arm",
+    "secures_ball",
+    "receiver role"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Swat_WrapSwat_Run_D1_FBOCT_0321_1": {
   "category": "Tackles",
@@ -118763,7 +119739,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Blindside tackle, carrier stays down",
+   "desc": "P02 closes on P01 (carrier) from his side while P01 is turned the other way, wraps him at about 1.5 s and takes him down onto his back at 2.0 s; P01 stays on the ground and P02 gets up at 4.4 s.",
+   "verdict": "usable",
+   "use": "Blindside/backside tackle where the carrier doesn't see the hit; carrier stays down (injury-style or end-of-play).",
+   "notes": "The 'spin' is P01 turning his body before contact, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_BlindSide_on_Ground_D6_v03": {
   "category": "Tackles",
@@ -128983,7 +129970,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver tackled at the catch on a fade",
+   "desc": "P02 (receiver) comes down from a high catch as P01 hits him; both go to the ground at 0.8 s, P02 ends on his back and P01 gets up at 4.0 s.",
+   "verdict": "usable",
+   "use": "Tackle at the catch point on a fade / jump ball; receiver taken straight down.",
+   "notes": "P02 flagged for a bone pop (legs look crumpled at 1.7 s) and his data stops about 2.3 s, lying on his back; hold his last pose.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Fade_D6_v01": {
   "category": "Tackles",
@@ -130567,7 +131565,14 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Big hit on a fade catch, receiver knocked onto his back",
+   "desc": "P01 drives into P02 (receiver) at the catch; P01 goes down at 0.8 s and P02 is knocked onto his back at 1.3 s. Both get up by 3.3 s.",
+   "verdict": "usable",
+   "use": "Hit stick / big hit on a receiver at the catch, knockout (receiver blown onto his back); possible ball-out moment.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Fade_Knockout_D8_v01": {
   "category": "Tackles",
@@ -131126,7 +132131,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit stick on a standing receiver",
+   "desc": "P02 hits P01 (receiver standing high) and P01 is blown back onto his back at 0.5 s; P02 goes down too, rolls and is up at 1.6 s and walks off, P01 lies there and gets up at 3.5 s.",
+   "verdict": "usable",
+   "use": "Hit stick / big hit on a receiver making a high catch; pancake-style knockdown.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Hitstick_StandingHigh_D1_v2": {
   "category": "Tackles",
@@ -134275,7 +135290,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver hit in the air and flipped onto his back",
+   "desc": "P02 (receiver) is in the air when P01 hits him; P02 is flipped onto his back at 0.5 s and P01 lands on top on all fours. Clip ends with both down (1.8 s).",
+   "verdict": "usable",
+   "use": "Hit on an airborne receiver at the catch point; big hit that upends the receiver; ball may come loose (dot pops up at the end).",
+   "notes": "Short clip, no get-up.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Jump_D2": {
   "category": "Tackles",
@@ -139688,7 +140714,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Knockout hit on a high-standing receiver",
+   "desc": "P01 hits P02 (receiver standing high) and both go to the ground at 1.0 s with P02 on his back; P01 gets up at 4.1 s, P02 stays down and rises slowly at 6.2 s.",
+   "verdict": "usable",
+   "use": "Big hit on a receiver at the catch, receiver slow to get up; ball-out / incompletion by hit.",
+   "notes": "Ball dot near P01 at 1.5 s may be the ball knocked loose.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_StandHigh_Knockout_D5_v01": {
   "category": "Tackles",
@@ -140421,7 +141458,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball, receiver wins and turns upfield",
+   "desc": "P01 (defender) leaps over P02 (receiver) for the ball; P02 secures it at 0.5 s, turns away and runs off while P01 lands and stays on his feet.",
+   "verdict": "usable",
+   "use": "Contested jump-ball catch where the defender fails to make the play; receiver turns upfield.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Stand_Jump_Steal_D2": {
   "category": "Tackles",
@@ -140690,7 +141734,19 @@
    "tag the name does not mention: spin",
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball, defender comes down with it",
+   "desc": "P01 leaps high above P02 and comes down with the ball, turning upfield; P02 is pushed off and falls to his knees about 1.2 s and drifts out of frame.",
+   "verdict": "usable",
+   "use": "Jump-ball steal / interception at the catch point by the leaping defender (the ball dot sits mostly on P01).",
+   "notes": "Ball dot flickers between the two; judged from the leap and P02 falling away. P02 flagged truncated and leaves the drawn frame after about 1.4 s.",
+   "detector_wrong": [
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Stand_Jump_Steal_D3": {
   "category": "Tackles",
@@ -140950,7 +142006,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender leaps from behind, receiver catches and spins away",
+   "desc": "P01 (defender) jumps over P02's back for the ball; P02 secures it at 1.3 s, spins away and runs off right while P01 lands and stays up.",
+   "verdict": "usable",
+   "use": "Contested catch with the defender climbing the receiver's back; receiver wins and spins away.",
+   "detector_wrong": [
+    "stiff_arm"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_Stand_Jump_Steal_D7": {
   "category": "Tackles",
@@ -141868,7 +142934,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jumping receiver knocked back, ball knocked out",
+   "desc": "P01 (receiver) goes up for the ball and P02 hits him; P01 is driven back several yards, stumbles, turns round and recovers standing while P02 slides off to the side.",
+   "verdict": "usable",
+   "use": "Pass breakup / ball knocked out at the catch point (swat); receiver stays up.",
+   "notes": "The 'spin' is P01 turning around as he recovers, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_WR_Standing_Jump_Knock_Out_Ball_D3": {
   "category": "Tackles",
@@ -142313,7 +143390,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jumping receiver knocked to his knees, ball knocked out",
+   "desc": "P01 (receiver) jumps and P02 hits him; P01 falls to his knees by 1.3 s while P02 stays up, turns and runs off.",
+   "verdict": "usable",
+   "use": "Pass breakup / ball knocked out at the catch point with the receiver knocked down (swat).",
+   "notes": "usable window: 0-2.0 s",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Catch_WR_Standing_Jump_Knock_Out_Ball_D5": {
   "category": "Tackles",
@@ -154804,7 +155893,19 @@
   "review": [
    "name vs motion: named a dive; his fall: 3.0 m/s, head 0.54 m from the pelvis across the ground and -0.19 m above it, after contact"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving high-point hit, both laid out",
+   "desc": "Both men are airborne at the start: P02 dives into P01 at the high point and both land flat on the ground at about 0.5 s; P01 starts to get up at the end.",
+   "verdict": "usable",
+   "use": "Dive tackle / high-point hit on a leaping receiver; both bodies laid out horizontally.",
+   "notes": "Both men leave the ground and are horizontal at 0.2-0.3 s, so the dive is real.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 3.0 m/s, head 0.54 m from the pelvis across the ground and -0.19 m above it, after contact",
+    "cut"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Dive_highPointHit_D3": {
   "category": "Tackles",
@@ -163677,7 +164778,19 @@
    "quality: P01 bone pop",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle, two defenders take the carrier down",
+   "desc": "P02 grabs P01 (carrier) from behind and P03 hits him from the side; all three go down by 0.9 s with P01 on his side. P03 gets up at the end.",
+   "verdict": "usable",
+   "use": "Gang tackle (two tacklers, defense wins, carrier driven down short).",
+   "notes": "P01/P02 bone pop flags; legs look odd around 2.0 s. P01 and P02 data fade after about 2.5 s. usable window: 0-2.5 s",
+   "detector_wrong": [
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Gang_1270_D5_add_D3_Defwin": {
   "category": "Tackles",
@@ -164812,7 +165925,22 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle, carrier falls forward",
+   "desc": "P01 wraps P03 (carrier, ball) from the side and P02 meets him head-on; P03 keeps driving and the three fall forward in a pile, everyone flat by 2.0 s.",
+   "verdict": "usable",
+   "use": "Gang tackle where the carrier falls forward for extra yards (ball-carrier wins).",
+   "notes": "P02 is a second tackler, not a receiver; no stiff arm and P01 does not miss.",
+   "detector_wrong": [
+    "whiff",
+    "stiff_arm",
+    "secures_ball",
+    "receiver role",
+    "tag the name does not mention: whiff"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Gang_1278_D4_add_D2_BCwin": {
   "category": "Tackles",
@@ -167800,7 +168928,15 @@
   "review": [
    "quality: P03 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle, head-on plus side hit",
+   "desc": "P02 hits P01 (carrier) from the front and P03 comes in from the side; all three go down around 1.0-1.6 s, P02 rolling over the top.",
+   "verdict": "usable",
+   "use": "Gang tackle with two tacklers; pile at the end of a run.",
+   "notes": "P03 flagged truncated; he starts getting up at the very end.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Gang_12_D6_add_D2": {
   "category": "Tackles",
@@ -172658,7 +173794,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Solo diving tackle lunge",
+   "desc": "One man (tackler) runs, twists and lunges, diving flat onto his front at 1.5 s, then pushes up to his knees.",
+   "verdict": "usable",
+   "use": "Solo dive tackle / diving lunge, also a whiff (missed diving tackle) when no carrier is there.",
+   "notes": "Single man; the ball dot is drawn on him but he is the tackler. The big turn is a stumbling twist, not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "carrier role"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_LongTackleStumble_D5_FBOCT_0101_2": {
   "category": "Tackles",
@@ -175074,7 +176222,19 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Long drag-down: carrier carries the tackler",
+   "desc": "P01 wraps P02 (carrier) low and hangs on while P02 keeps driving forward for about 4 s; P01 is dragged on the ground from 2.4 s and P02 finally goes down onto all fours at 4.6 s.",
+   "verdict": "usable",
+   "use": "Drag tackle where the carrier fights for extra yards with a tackler hanging on his legs.",
+   "notes": "P02 below-ground flag at the end on all fours; check hands/knees. Ball stays with P02 (dot on P01 at 2.5 s is wrong).",
+   "detector_wrong": [
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Neu_12_D1_HeadRight_V1": {
   "category": "Tackles",
@@ -208997,7 +210157,15 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving low tackle on the pitch man",
+   "desc": "P01 dives low into P02's legs; P01 hits the ground at 0.4 s and P02 is upended over him onto his back at 0.6 s. Both stay down.",
+   "verdict": "usable",
+   "use": "Dive tackle at the legs of a QB/pitch man after the pitch; low cut-down hit.",
+   "notes": "P01 below-ground flag; check his hips while lying down.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Pitch_D3_Hit_D1_v01": {
   "category": "Tackles",
@@ -209257,7 +210425,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit on the pitch man, knocked onto his back",
+   "desc": "P01 hits P02 head-on and P02 is knocked back to the ground at 0.4 s; both roll and get to their knees/feet by 3 s.",
+   "verdict": "usable",
+   "use": "Late hit / knockdown on the QB after a pitch (QB brought down).",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Pitch_D3_Hit_D2_v01": {
   "category": "Tackles",
@@ -210016,7 +211194,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit on the pitch man, both go down",
+   "desc": "P01 drives into P02 and both go down at 0.4-0.5 s, rolling over; both get back up at the end.",
+   "verdict": "usable",
+   "use": "Knockdown on the QB after a pitch (QB brought down).",
+   "notes": "P01 bone pop flag; not visible on the sheet.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Pitch_D3_Hit_D6_v01": {
   "category": "Tackles",
@@ -210529,7 +211715,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hit on the pitch man from the side",
+   "desc": "P01 hits P02 low from the side, P02 falls back at 0.7 s and P01 goes down with him; both get to their knees by 3 s.",
+   "verdict": "usable",
+   "use": "Knockdown on the QB after a pitch (QB brought down).",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Pitch_D3_Hit_D8_v01": {
   "category": "Tackles",
@@ -217438,7 +218634,15 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named stripper but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Strip attempt, carrier tackled to his knees",
+   "desc": "P01 wraps P02 (carrier, ball) and swings him down to his knees at 1.2 s; P01 falls too and gets up at 2.9 s. The ball stays with P02.",
+   "verdict": "roles-swapped",
+   "use": "Wrap tackle with a strip attempt that fails; carrier ends on his knees.",
+   "notes": "Named roles say P01 carrier / P02 stripper; on the sheet P02 carries and P01 tackles.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D1_Def_Misses_Tkle_FBOCT_0029_1": {
   "category": "Tackles",
@@ -217709,7 +218913,15 @@
    "role swap: P02 is named stripper but holds the ball from the start",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender misses, carrier spins away",
+   "desc": "P01 reaches for P02 (carrier, ball), misses and falls onto his front at 0.9 s while P02 spins away and runs off.",
+   "verdict": "roles-swapped",
+   "use": "Whiff / missed tackle with a spin-away by the carrier.",
+   "notes": "Named roles say P01 carrier; P02 has the ball and P01 is the defender.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D2_v1": {
   "category": "Tackles",
@@ -218488,7 +219700,15 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named stripper but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender lunges and misses",
+   "desc": "P01 lunges at P02 (carrier, ball), P02 sidesteps with an arm out and runs on while P01 falls onto his front at 1.0 s.",
+   "verdict": "roles-swapped",
+   "use": "Whiff / missed tackle, defender ends on the ground; carrier may give a light stiff arm.",
+   "notes": "Named roles say P01 carrier; P02 has the ball.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D3_v1": {
   "category": "Tackles",
@@ -218950,7 +220170,18 @@
    "name vs motion: a tackle where nobody goes down",
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Strip from behind, both turn back for the ball",
+   "desc": "P02 closes on P01 from behind and swipes at him; P01 runs on, then both slow, turn back and crouch toward the same spot as if going for a loose ball. Nobody goes down.",
+   "verdict": "usable",
+   "use": "Strip from behind / fumble with both men turning back to chase the loose ball.",
+   "notes": "No ball drawn; read from the motion. P02's data ends about 2.3 s. usable window: 0-2.3 s",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D4_v1": {
   "category": "Tackles",
@@ -219801,7 +221032,18 @@
    "role swap: P02 is named stripper but holds the ball from the start",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Strip attempt from behind, carrier pulled down",
+   "desc": "P01 chases P02 (carrier, ball), grabs him from behind, punches at the ball and pulls him down to his knees at 2.1 s; P01 gets up at 3.6 s.",
+   "verdict": "roles-swapped",
+   "use": "Tackle from behind with a strip punch that doesn't come out; carrier ends on his knees.",
+   "notes": "Named roles say P01 carrier; P02 has the ball. The 'throw' is P01's punch at the ball. P02's data fades after about 3.3 s.",
+   "detector_wrong": [
+    "throw"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D5_Def_Misses_Tkle_FBOCT_0031_2": {
   "category": "Tackles",
@@ -222893,7 +224135,15 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named stripper but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low tackle, carrier rolls over and gets up",
+   "desc": "P01 tackles P02 (carrier, ball) low; P01 goes down at 0.6 s, P02 falls over him at 0.9 s, rolls clear and gets up at 3.2 s.",
+   "verdict": "roles-swapped",
+   "use": "Low tackle where both fall; carrier gets up with the ball.",
+   "notes": "Named roles say P01 carrier; P02 has the ball. P01's data fades after about 3.2 s.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D8_Breaks_Tackle_v01": {
   "category": "Tackles",
@@ -223702,7 +224952,15 @@
    "role swap: P01 is named carrier but never holds the ball; P02 does",
    "role swap: P02 is named stripper but holds the ball from the start"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier sheds a strip attempt with a stiff arm",
+   "desc": "P01 grabs at P02 (carrier, ball); P02 fights him off and shoves him to the ground at about 1.5-1.8 s and carries on.",
+   "verdict": "roles-swapped",
+   "use": "Stiff arm / shed of a would-be tackler who goes down; possible fumble (ball dot disappears after 1 s).",
+   "notes": "Named roles say P01 carrier; P02 starts with the ball.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D8_Loses_Ball_v02": {
   "category": "Tackles",
@@ -223991,7 +225249,19 @@
   "review": [
    "role swap: P01 is named carrier but never holds the ball; P02 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wrap tackle from the side, both fall",
+   "desc": "P01 wraps P02 (carrier, ball) from the side and both go down together at 1.3 s; P02 ends on his front.",
+   "verdict": "roles-swapped",
+   "use": "Side wrap tackle with a strip attempt; both go down.",
+   "notes": "Named roles say P01 carrier; P02 has the ball.",
+   "detector_wrong": [
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Tackle_StripBall_D8_v1": {
   "category": "Tackles",
@@ -224522,7 +225792,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spins out of a strip attempt",
+   "desc": "P02 grabs at P01 (carrier, ball); P01 spins out of his grasp at 0.6-0.8 s and runs on while P02 is spun round and left behind.",
+   "verdict": "usable",
+   "use": "Broken tackle with a spin-away; defender missing the strip.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Stripball_D1_Keeps_Ball_v01": {
   "category": "Tackles",
@@ -225311,7 +226588,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier breaks a strip attempt",
+   "desc": "P02 grabs at P01 (carrier, ball); P01 bursts through and runs on while P02 is spun round and stays standing.",
+   "verdict": "usable",
+   "use": "Broken tackle / missed tackle; carrier shrugs off the grab.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Stripball_D2_Keeps_Ball_v01": {
   "category": "Tackles",
@@ -226049,7 +227333,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier bounces off a strip attempt",
+   "desc": "P02 meets P01 (carrier, ball) and grabs at the ball; P01 dips through contact and runs on while P02 is spun away.",
+   "verdict": "usable",
+   "use": "Broken tackle; carrier runs through a strip attempt.",
+   "batch": "low_all_027"
+  }
  },
  "Tackle_Stripball_D3_Keeps_Ball_v01": {
   "category": "Tackles",
@@ -232598,7 +233889,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud wrap-up, both stay up",
+   "desc": "P02 wraps P01 (carrier, ball) and they hold together for about 2 s without going to the ground, then separate and P01 jogs off.",
+   "verdict": "usable",
+   "use": "Thud / stand-up wrap tackle where forward progress is stopped; practice tempo contact.",
+   "notes": "'Thud' means no takedown, so nobody going down is correct.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Thud_Tackle_D1_HeadLeft_v2": {
   "category": "Tackles",
@@ -232824,7 +234128,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud wrap-up, carrier runs on",
+   "desc": "P02 wraps P01 (carrier, ball) and holds him for about 1.5 s, both standing, then lets go and P01 runs off right.",
+   "verdict": "usable",
+   "use": "Thud / stand-up wrap where forward progress is stopped; carrier released.",
+   "notes": "'Thud' means no takedown, so nobody going down is correct.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_027"
+  }
  },
  "Thud_Tackle_D1_HeadLeft_v3": {
   "category": "Tackles",
@@ -233078,7 +234395,21 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on, held up then released",
+   "desc": "P02 meets P01 head-on and wraps him, the pair stay upright and drift together for about 1.3 s, then P02 lets go and walks off while P01 jogs away carrying the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man",
+    "arm_extended"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D1_HeadRight_v1": {
   "category": "Tackles",
@@ -233302,7 +234633,21 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on, pair rotate in the wrap",
+   "desc": "P02 wraps P01 head-on and the two turn together while P01 is held up; P02 releases around 2.3 s and P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P01's 'spin' is the pair rotating inside the wrap, not an evasive spin move.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D1_HeadRight_v2": {
   "category": "Tackles",
@@ -233510,7 +234855,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on, short hold",
+   "desc": "P02 closes from the front, wraps P01 at 0.4 s and holds him up for about 1.5 s, then breaks off; P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: held up, released; nobody goes down. Has a short approach (0-0.4 s).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "arm_extended"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D2_HeadLeft_v1": {
   "category": "Tackles",
@@ -233777,7 +235134,24 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-right, held up",
+   "desc": "P02 wraps P01 from his front-right and holds him upright for about 2 s, then releases and walks away; P01 jogs off with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is him turning to walk back after the release.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball",
+    "juke",
+    "beats_man",
+    "arm_extended"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D2_HeadLeft_v2": {
   "category": "Tackles",
@@ -234004,7 +235378,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-right, quick wrap",
+   "desc": "P02 comes in from P01's right-front, wraps him for about 1 s, then lets go; P01 runs on with the ball while P02 stops.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: held up, released; nobody goes down. Short approach (0-0.13 s).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D2_HeadRight_v1": {
   "category": "Tackles",
@@ -234257,7 +235644,21 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-right, long hold",
+   "desc": "P02 wraps P01 and drives him upright for about 2 s, then P02 releases and jogs back; P01 runs off with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man",
+    "arm_extended"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D2_HeadRight_v2": {
   "category": "Tackles",
@@ -234510,7 +235911,22 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-right, wrap and release",
+   "desc": "P02 meets P01 from the right-front at 0.3 s, wraps and holds him up until about 1.9 s, brushes him once more as he runs off, and P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: held up, released; nobody goes down. P02 is the tackler (labelled 'receiver'); his 'stiff arm' is the wrap.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "stiff_arm",
+    "secures_ball",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D3_HeadLeft_v1": {
   "category": "Tackles",
@@ -234763,7 +236179,21 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from the side, held up",
+   "desc": "P02 comes from P01's right side, wraps him and rides him upright for about 2 s, then releases and walks back; P01 turns away and jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). The 'spin' tags are the men turning away after the release.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D3_HeadLeft_v2": {
   "category": "Tackles",
@@ -235032,7 +236462,22 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from the side, short ride",
+   "desc": "P02 hits P01 from his right side and rides him upright for about 1.2 s, then releases; P01 runs on with the ball while P02 turns back.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is his turn after the release.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "spin",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D3_HeadRight_v1": {
   "category": "Tackles",
@@ -235270,7 +236715,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from the side, held up",
+   "desc": "P02 comes in from P01's right-front, wraps him and holds him up for about 2 s, then lets go; P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D3_HeadRight_v2": {
   "category": "Tackles",
@@ -235495,7 +236952,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from the side, held up",
+   "desc": "P02 meets P01 from his right, wraps and holds him upright until about 1.8 s, then releases and walks back; P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D3_OverPursuit_v1": {
   "category": "Tackles",
@@ -235706,7 +237175,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pursuit ride-along, defender on the carrier's hip",
+   "desc": "P02 catches P01 from his right and the two run together shoulder to shoulder for about 12 m, P02 holding onto him, then they ease up and curve apart.",
+   "verdict": "usable",
+   "use": "pursuit angle where the defender catches the carrier and rides him toward the sideline; escort/thud chase; carrier forced out of bounds",
+   "notes": "Thud tempo, nobody goes down. Contact from the first frame. Not a classic over-pursuit cutback: the men stay together.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D4_v1": {
   "category": "Tackles",
@@ -235969,7 +237450,22 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from behind-side, carrier twists free",
+   "desc": "P02 catches P01 from behind on his right and wraps him for about 1.5 s; P01 twists around to face P02, then breaks away and runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; carrier shrugging off an arm tackle from behind",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). The 'leap' and late 'arm extended' are ordinary strides/arm swing.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "secures_ball",
+    "leap",
+    "arm_extended"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D4_v2": {
   "category": "Tackles",
@@ -236219,7 +237715,21 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from behind-side, ride and release",
+   "desc": "P02 runs P01 down from behind on his right, wraps him while both keep running for about 1.5 s, then peels off; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; chase-down from behind",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame. 'Leap' tags are ordinary strides.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "leap",
+    "secures_ball"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D4_v3": {
   "category": "Tackles",
@@ -236470,7 +237980,20 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from behind-side, carrier twists in the wrap",
+   "desc": "P02 grabs P01 from behind on his right, P01 turns a full circle inside the wrap and slips free around 1.2 s, then runs on with the ball; P02 walks back.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; carrier twisting out of an arm tackle from behind",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P01's turn is real but slow and held-up, not a clean spin move. P02's 'spin' is his turn away.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "arm_extended",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D5_v1": {
   "category": "Tackles",
@@ -236705,7 +238228,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from directly behind",
+   "desc": "P02 chases P01 down from directly behind, wraps him round the waist and rides him for about 1.5 s, then lets go and turns back; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; chase-down from behind",
+   "notes": "Thud tempo, nobody goes down. Has a short approach (0-0.33 s). Not a contested catch.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "juke"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D5_v2": {
   "category": "Tackles",
@@ -236930,7 +238466,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Release after a thud from behind (no tackle shown)",
+   "desc": "The clip opens with P02 already on P01's back; P02 lets go within half a second and runs off diagonally while P01 jogs straight on with the ball.",
+   "verdict": "mislabelled",
+   "use": "post-whistle release / peel-off only",
+   "notes": "Only the release is captured: there is no approach or wrap, so it would not read as a tackle in the game.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D6_OverPursuit_v1": {
   "category": "Tackles",
@@ -237157,7 +238706,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-side, defender runs past",
+   "desc": "P02 comes in from P01's front-left, wraps and rides him for about 1.8 s, then releases and carries on past; P01 curves away and later walks back toward P02.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; angle tackle held up",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D6_v1": {
   "category": "Tackles",
@@ -237407,7 +238968,21 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from behind-side, ride and release",
+   "desc": "P02 grabs P01 from behind on his left, the two run together for about 2 s with P02 wrapped on him, then P02 lets go and P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; chase-down from behind",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame. 'Leap' tags are ordinary strides.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "leap",
+    "secures_ball"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D6_v2": {
   "category": "Tackles",
@@ -237633,7 +239208,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from behind-side, short ride",
+   "desc": "P02 catches P01 from behind on his left, rides him for about 1.3 s, then peels off while P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; chase-down from behind",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D6_v3": {
   "category": "Tackles",
@@ -237840,7 +239428,19 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pursuit ride-along from behind-side",
+   "desc": "P02 runs alongside P01 on his left with hands on him for the whole clip, never bringing him down; they drift apart slightly at the end.",
+   "verdict": "usable",
+   "use": "pursuit/chase where the defender reaches the carrier but cannot bring him down; escort toward the sideline",
+   "notes": "Thud tempo, nobody goes down; short (2.9 s), contact from the first frame.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_HeadLeft_v1": {
   "category": "Tackles",
@@ -238081,7 +239681,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, driven ride",
+   "desc": "P02 meets P01 from his front-left, wraps him and the two move together for about 1.7 s, then P02 lets go and P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_HeadLeft_v2": {
   "category": "Tackles",
@@ -238334,7 +239947,22 @@
    "name vs motion: a tackle where nobody goes down",
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, held up",
+   "desc": "P02 meets P01 from his front-left, wraps and holds him up for about 1.8 s, then releases; P01 turns away and jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). The 'spin' tags are the men turning away after the release; 'leap' is a stride.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "tag the name does not mention: spin",
+    "spin",
+    "leap",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_HeadRight_v1": {
   "category": "Tackles",
@@ -238587,7 +240215,21 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, quick wrap",
+   "desc": "P02 comes in from P01's front-left, wraps him briefly and slides off behind him around 1.2 s; P01 turns and jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame. Short hold.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man",
+    "leap"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_HeadRight_v2": {
   "category": "Tackles",
@@ -238823,7 +240465,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, quick wrap",
+   "desc": "P02 meets P01 from his front-left, wraps him for about 1.3 s while P01 keeps moving, then drops off; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame. Short hold.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_OverPursuit_v1": {
   "category": "Tackles",
@@ -239059,7 +240714,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, short ride",
+   "desc": "P02 meets P01 from his front-left, rides him for about 1.4 s, then lets go and stops; P01 jogs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "usable window: 0.0-3.6 s",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D7_OverPursuit_v2": {
   "category": "Tackles",
@@ -239281,7 +240949,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle from front-left, long ride then split",
+   "desc": "P02 meets P01 from his front-left and rides alongside him wrapped on for about 2.5 s; then they separate, P02 running on downfield while P01 slows and curves away.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; pursuit angle held up",
+   "notes": "Thud tempo, nobody goes down; contact from the first frame. Ball dot is drawn on P02 at times; P01 carries.",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D8_HeadLeft_v1": {
   "category": "Tackles",
@@ -239519,7 +241200,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on from the left, held up",
+   "desc": "P02 meets P01 almost head-on from his left-front, wraps and holds him upright for about 2 s, then releases; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D8_HeadLeft_v2": {
   "category": "Tackles",
@@ -239745,7 +241439,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on from the left, short hold",
+   "desc": "P02 meets P01 from his front-left, wraps and holds him for about 1.2 s, then lets go; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo, nobody goes down. Short approach (0-0.17 s).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_D8_HeadRight_v1": {
   "category": "Tackles",
@@ -240249,7 +241956,20 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Thud tackle head-on from the left, short hold",
+   "desc": "P02 closes from P01's front-left, wraps him at 0.3 s and holds him up for about 1.2 s, then lets go; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play",
+   "notes": "Thud tempo, nobody goes down. Short approach (0-0.3 s).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D1_HeadLeft_v1": {
   "category": "Tackles",
@@ -240972,7 +242692,21 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud from the side, carrier driven sideways",
+   "desc": "P02 hits P01 from his right, stands him up and drives him about 3 m sideways for about 2 s, then releases; P01 runs off with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; defender stoning the carrier and driving him off his line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02 (labelled 'receiver') is the tackler; his 'spin' is his turn after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D2_HeadRight_v1": {
   "category": "Tackles",
@@ -241210,7 +242944,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud from the side, carrier driven sideways",
+   "desc": "P02 hits P01 from his right, stands him up and drives him about 3 m sideways, releasing around 2.3 s; P01 runs off with the ball while P02 walks back.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; defender stoning the carrier and driving him off his line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is his turn after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D3_HeadLeft_v1": {
   "category": "Tackles",
@@ -241480,7 +243227,23 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud from the side, carrier driven sideways",
+   "desc": "P02 meets P01 from his right, stands him up and drives him sideways about 3 m for about 2 s, then releases; P01 turns and runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; defender stoning the carrier and driving him off his line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is his turn after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball",
+    "juke",
+    "arm_extended",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D3_HeadRight_v1": {
   "category": "Tackles",
@@ -241721,7 +243484,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud from the side, carrier driven sideways",
+   "desc": "P02 hits P01 from his right, stands him up and drives him sideways about 3 m for about 2 s, then releases; P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; defender stoning the carrier and driving him off his line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is his turn after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "juke"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D4_HeadLeft_v1": {
   "category": "Tackles",
@@ -242574,7 +244350,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud from behind",
+   "desc": "P02 catches P01 from behind, wraps him and the two swing round together for about 1.5 s; P02 lets go and walks back while P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; chase-down from behind held up",
+   "notes": "Thud tempo, nobody goes down. Short approach (0-0.13 s). P02's 'spin' is the swing in the wrap and his turn away.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D6_HeadLeft_v1": {
   "category": "Tackles",
@@ -243222,7 +245011,21 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud head-on, carrier driven back",
+   "desc": "P02 meets P01 from his front-left, stands him up and drives him back about 2 m, then releases around 1.2 s; P01 turns and runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; carrier stoned and driven back at the line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P01's 'spin' is his turn to run on after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D8_HeadLeft_v1": {
   "category": "Tackles",
@@ -243486,7 +245289,21 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand-up thud head-on, short hold",
+   "desc": "P02 meets P01 from his front, stands him up for about 1 s and backs off; P01 loops round and runs on with the ball.",
+   "verdict": "usable",
+   "use": "thud/stood-up contact: forward progress stopped and the whistle blows, wrap-and-hold before a pile or gang tackle joins, practice/drill scenes; the release + jog-off tail suits post-whistle play; carrier stoned at the line",
+   "notes": "Thud tempo: the tackler wraps and holds the carrier up, then lets go; nobody is meant to go to the ground. Starts already in contact (no approach run). P02's 'spin' is his turn away after the release.",
+   "detector_wrong": [
+    "tag the name does not mention: spin",
+    "spin",
+    "arm_extended",
+    "beats_man"
+   ],
+   "batch": "low_all_028"
+  }
  },
  "Thud_Tackle_Stand_D8_HeadRight_v1": {
   "category": "Tackles",
@@ -244517,7 +246334,15 @@
   "review": [
    "quality: P03 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gang tackle: front hit plus side helper",
+   "desc": "P02 meets P01 head-on and P03 arrives from P01's right-rear; the three go down in a pile between 0.9 and 1.2 s and lie there to the end.",
+   "verdict": "usable",
+   "use": "gang tackle with a second tackler joining; short-yardage stop; pile-up finish",
+   "notes": "Short (2.4 s), starts at contact. P03 bone pop not obvious on the sheet; check his arms in-engine. 'BC_Win' falls are small: P01 gains little ground.",
+   "batch": "low_all_028"
+  }
  },
  "Tkle_Gang_D1_add_D5_FBSEP10_1250_1": {
   "category": "Tackles",
@@ -251002,6 +252827,17 @@
   "review": [
    "name vs motion: a tackle where nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates bump to celebrate a tackle",
+   "desc": "P01 jogs forward and P02 comes over to meet him; they bump at about 0.8 s and drift apart, both staying up.",
+   "verdict": "usable",
+   "use": "post-tackle celebration between defenders",
+   "notes": "A celebration, not a tackle; nobody is meant to go down. Carrier/tackler roles do not apply (P01 = the man who made the tackle, P02 = teammate).",
+   "detector_wrong": [
+    "name vs motion: a tackle where nobody goes down"
+   ],
+   "batch": "low_all_028"
+  }
  }
 }

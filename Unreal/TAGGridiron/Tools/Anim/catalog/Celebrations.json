@@ -3432,7 +3432,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dance then spike",
+   "desc": "P01 walks forward, dances in place with a few dips and turns, spikes the ball at about 2.9 s and walks off backward.",
+   "verdict": "usable",
+   "use": "TD celebration (single player)",
+   "notes": "Foot slide flagged; not obvious on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "2014_PC_Generic_SpikeBall": {
   "category": "Celebrations",
@@ -4052,7 +4060,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Swag dance with deep squats",
+   "desc": "P01 drops into deep squats three times (0.8, 1.9, 3.3 s) in a dance, bouncing back up, then stands and gestures.",
+   "verdict": "usable",
+   "use": "TD celebration dance (single player)",
+   "notes": "The 'down/up' tags are the squats; he never falls.",
+   "detector_wrong": [
+    "goes_down"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "2014_PC_Stevie_SwagDance": {
   "category": "Celebrations",
@@ -4168,7 +4187,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Swag dance in place",
+   "desc": "P01 holds the ball up at about 1.7 s and dances in place, small steps and shoulder moves, turning slowly to his left.",
+   "verdict": "usable",
+   "use": "TD celebration dance (single player)",
+   "batch": "low_all_009"
+  }
  },
  "2014_PC_VonMiller_SwagDance": {
   "category": "Celebrations",
@@ -7206,7 +7232,15 @@
    "tag the name does not mention: spin",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Celebration run into the end zone with a spin and hop",
+   "desc": "P01 runs forward with the ball high-stepping, kicks a leg out, spins round at about 3.1 s with a hop and carries on.",
+   "verdict": "usable",
+   "use": "showboat run into the end zone",
+   "notes": "The spin is a real celebratory spin.",
+   "batch": "low_all_009"
+  }
  },
  "BC_Celeb_Loco_v03": {
   "category": "Celebrations",
@@ -7446,7 +7480,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Skipping celebration run",
+   "desc": "P01 runs forward with bounding skips and a raised arm at about 2.4 s, covering about 18 m.",
+   "verdict": "usable",
+   "use": "showboat run into the end zone",
+   "notes": "The 'hurdle' is a skip, not a hurdle.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "BC_Celeb_Loco_v05": {
   "category": "Celebrations",
@@ -7931,7 +7977,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Prancing high-knee celebration run",
+   "desc": "P01 runs forward with big bounding high-knee strides, about 21 m, ball tucked.",
+   "verdict": "usable",
+   "use": "showboat run into the end zone",
+   "notes": "The 'hurdle' is a bound. Pelvis plot clipped at the top on each bound.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "BC_Celeb_Loco_v09": {
   "category": "Celebrations",
@@ -8159,7 +8217,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Strutting celebration walk with turns",
+   "desc": "P01 struts forward holding the ball out, turning round several times as he goes, about 25 m.",
+   "verdict": "usable",
+   "use": "showboat strut into the end zone",
+   "notes": "The spins are celebratory turns.",
+   "batch": "low_all_009"
+  }
  },
  "BC_Celeb_Loco_v11": {
   "category": "Celebrations",
@@ -8952,7 +9018,21 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High-stepping celebration run",
+   "desc": "P01 runs forward with long high-stepping strides, ball out to the side, about 23 m.",
+   "verdict": "usable",
+   "use": "showboat run into the end zone",
+   "notes": "The 'hurdle' is a high step.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle",
+    "P01 role receiver",
+    "secures_ball"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "BC_Celeb_TravisKelce_Loco_v1": {
   "category": "Celebrations",
@@ -12536,7 +12616,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slides to a sit at the goal post, gets up and bounces",
+   "desc": "P01 slides down to sit on the ground at about 0.6 s (legs out, as against the post), stays seated until about 3.6 s, springs up, raises an arm and turns.",
+   "verdict": "usable",
+   "use": "TD celebration at the goal post (needs the post)",
+   "notes": "The pelvis bounces up and down after 4 s (jumping in place).",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "Celeb_BC_Mascot_Interaction_Pose_Photos_2": {
   "category": "Celebrations",
@@ -12667,7 +12759,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Poses for photos with the mascot",
+   "desc": "P01 walks back holding the ball, stands and strikes several poses, turning round near the end and pointing.",
+   "verdict": "usable",
+   "use": "TD celebration with a mascot (needs a mascot partner)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "Celeb_BC_Opp_Mascot_Interaction_Pump_Up_Crowd_1": {
   "category": "Celebrations",
@@ -12790,7 +12893,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walks over and pumps up the crowd",
+   "desc": "P01 walks back, turns, and waves his arms up and down to the crowd, then walks round in a loop.",
+   "verdict": "usable",
+   "use": "post-TD crowd taunt near the opposing mascot",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "Celeb_BC_TD_AdrianPeterson_2011": {
   "category": "Celebrations",
@@ -14701,7 +14812,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Kneels and 'bandages' the ball, then gets up",
+   "desc": "P01 walks forward with the ball, drops to one knee at about 1.9 s and works on the ball on the ground until about 5.6 s, then stands and walks off.",
+   "verdict": "usable",
+   "use": "TD celebration (kneeling skit)",
+   "notes": "He kneels, he does not fall.",
+   "detector_wrong": [
+    "goes_down"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "Celeb_TD_BC_Jubilation_Celebration_1Man0_v1": {
   "category": "Celebrations",
@@ -15505,7 +15627,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low hand spike, then walks off",
+   "desc": "P01 crouches and slams the ball down at about 1.3-1.6 s, then turns and walks away.",
+   "verdict": "usable",
+   "use": "TD spike (single player)",
+   "batch": "low_all_009"
+  }
  },
  "Chad_Johnson_Ocho_Cinco_Dance": {
   "category": "Celebrations",
@@ -19541,7 +19670,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hard overhead spike, then jersey pull walk",
+   "desc": "P01 slams the ball down hard from overhead at about 1.3-1.7 s, then walks a curving path tugging at his jersey.",
+   "verdict": "usable",
+   "use": "TD spike celebration",
+   "batch": "low_all_009"
+  }
  },
  "MADNMAR05_0443_1_Putt_Tiger_Woods_celebration": {
   "category": "Celebrations",
@@ -20461,7 +20597,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 211 deg in 1.3 s (shoulders 201, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spins the ball, then dances",
+   "desc": "P01 bends to spin the ball on the ground at about 2 s, then dances in place with small steps and arm moves.",
+   "verdict": "usable",
+   "use": "TD celebration (ball spin + dance)",
+   "notes": "'Spin' in the name is the ball spinning, not the body.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 211 deg in 1.3 s (shoulders 201, path turns 0)"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "Multi_man_TD_celebration_var_3": {
   "category": "Celebrations",
@@ -23612,7 +23759,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lies on his back after the TD, then gets up",
+   "desc": "P01 starts lying on his back, props up on his elbows and stays down until about 4.5 s, gets up at about 5.3 s and walks off with the ball.",
+   "verdict": "usable",
+   "use": "TD reaction of a carrier who scored on the ground",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_16_OTF_BC_TD_Reaction_on_Ground_v05": {
   "category": "Celebrations",
@@ -33618,7 +33776,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Scorer joined by two teammates, group celebration",
+   "desc": "P01 (scorer) walks with the ball; P02 and P03 run in and join him at about 3-4 s, they celebrate together with bumps and turns, then drift apart.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_and_D4_v3": {
   "category": "Celebrations",
@@ -34240,7 +34409,23 @@
    "quality: P01 release at end",
    "quality: P03 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Scorer joined by two teammates, flips the ball away",
+   "desc": "P01 (scorer) walks with the ball; P02 reaches him at about 3 s and P03 shortly after, P01 tosses the ball aside around 4.9 s and the three celebrate together, then separate.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration",
+   "notes": "Nobody is a QB or defender; the 'throw' is the ball toss.",
+   "detector_wrong": [
+    "throw",
+    "P01 role QB",
+    "P02 role defender",
+    "P03 role defender",
+    "quality: P01 release off",
+    "quality: P01 release at end"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_and_D4_v5": {
   "category": "Celebrations",
@@ -34573,7 +34758,20 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Long 3-man TD celebration, walk back together",
+   "desc": "P01 (scorer) stands with the ball; P02 and P03 join at about 4.8 s and celebrate, then all three walk back, passing the ball around near the end.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration and walk back",
+   "notes": "Long (14 s). Not a contested catch.",
+   "detector_wrong": [
+    "juke",
+    "P01 role defender",
+    "secures_ball"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_and_D6_v1": {
   "category": "Celebrations",
@@ -36026,7 +36224,20 @@
    "tag the name does not mention: spin",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-man TD celebration with a leaping bump",
+   "desc": "P01 (scorer) walks with the ball; P02 arrives and takes the ball at about 2 s, P03 comes in and leaps into P01 at about 4.1 s, then the group celebrates and spreads out.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration with a jump bump",
+   "notes": "The 'throw' is a ball toss.",
+   "detector_wrong": [
+    "throw",
+    "P03 role defender",
+    "P01 role carrier"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_v1": {
   "category": "Celebrations",
@@ -37206,7 +37417,21 @@
    "quality: P02 release off",
    "quality: P02 release at end"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-man TD celebration, ball flipped away",
+   "desc": "P01 (scorer) stands, P02 and P03 run in at about 3.3-3.7 s and celebrate with him; P02 flips the ball at about 4.9 s and the men walk away.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration",
+   "detector_wrong": [
+    "throw",
+    "juke",
+    "P01 role defender",
+    "quality: P02 release off",
+    "quality: P02 release at end"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_v5": {
   "category": "Celebrations",
@@ -37753,7 +37978,14 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-man TD celebration, teammates come in and go",
+   "desc": "P01 (scorer) stands with the ball; P02 and P03 arrive at about 3.8 s, celebrate with him, then the three walk off together.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration",
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_3Man0_18_TD_Celeb_Add_D5_v7": {
   "category": "Celebrations",
@@ -38426,7 +38658,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-man TD celebration with a jumping chest bump",
+   "desc": "P01 (scorer) stands; P02 runs in and they jump into a chest bump at about 5 s, P03 joins, and the group passes the ball around before walking off.",
+   "verdict": "usable",
+   "use": "3-man TD group celebration with a jump bump",
+   "notes": "Not a contested catch and no missed tackle.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P01 role defender"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_Celeb_TD_Flex_Muscles_1": {
   "category": "Celebrations",
@@ -38672,7 +38917,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Moonwalk celebration",
+   "desc": "P01 walks forward, then moonwalks backward across about 3 m with arms out, and turns away.",
+   "verdict": "usable",
+   "use": "TD celebration (single player)",
+   "notes": "The foot slide flag is the moonwalk itself.",
+   "detector_wrong": [
+    "quality: P01 foot slide"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_EmoReaction_TD_From_Backsplat_2": {
   "category": "Celebrations",
@@ -39062,7 +39318,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Joyful jumping run after the TD",
+   "desc": "P01 jumps repeatedly with arms up, turns round with a leap at about 3.3-3.6 s, then jogs and walks back.",
+   "verdict": "usable",
+   "use": "emotional TD reaction (single player)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_EmoReaction_TD_Joy_Stand_1": {
   "category": "Celebrations",
@@ -40637,7 +40904,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two players jump and chest-bump",
+   "desc": "P01 and P02 run to each other, jump together and bump at about 0.8 s, land and walk away in opposite directions.",
+   "verdict": "usable",
+   "use": "2-man TD celebration (jump bump)",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "PostPlay_BC_TD_Wrap_Jump_and_Bump_3": {
   "category": "Celebrations",
@@ -42690,7 +42965,23 @@
    "tag the name does not mention: spin",
    "quality: P08 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: baseball, scorer slides into base",
+   "desc": "P01 (scorer) and eight teammates act out a baseball play; P01 runs and slides to the ground at about 4.9 s, gets up at 6.1 s, P09 also drops at about 8.8 s, then the group celebrates and breaks up.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (baseball skit)",
+   "notes": "Long (18.4 s). The 'tackle' is the slide; nobody is tackled.",
+   "detector_wrong": [
+    "tackle by P09",
+    "P09 role tackler",
+    "P01 role carrier",
+    "P06 role defender",
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Bengals_Dalton_B_La_Fell_Dance_1man0": {
   "category": "Celebrations",
@@ -43873,7 +44164,20 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: bobsled",
+   "desc": "P01 (scorer) and eight teammates gather, line up crouched one behind another as a bobsled team, rock and lean together, then jump up and break apart around 15-16 s.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (bobsled skit)",
+   "notes": "Long (21.2 s). Not a contested catch.",
+   "detector_wrong": [
+    "juke",
+    "P03 role defender",
+    "P07 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Cardinals_Pull_on_Mask_2man4": {
   "category": "Celebrations",
@@ -45978,7 +46282,15 @@
   "review": [
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: curling",
+   "desc": "P01 (scorer) crouches and slides the ball along the ground like a curling stone while teammates gather and sweep in front of it; P01 stays low, then stands and the group drifts away.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (curling skit)",
+   "notes": "Long (15.3 s).",
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_DanceChallengeRobot_1man0": {
   "category": "Celebrations",
@@ -47570,7 +47882,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: duck duck grey duck",
+   "desc": "Five players sit down in a circle at about 1.7-2.7 s while P01 walks round them tapping heads; one jumps up and chases P01 round the circle, then the group gets up at about 10-12 s.",
+   "verdict": "usable",
+   "use": "6-man team TD celebration (duck-duck-goose skit)",
+   "notes": "The 'missed tackle' is the chase.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P04 role carrier"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Eagles_Point_and_Dance_1man1": {
   "category": "Celebrations",
@@ -49968,7 +50293,20 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD celebration, seven players",
+   "desc": "P01 (scorer) stands with the ball; six teammates run in from behind at about 2-3 s, jump and slap hands around him, then walk off in a group.",
+   "verdict": "usable",
+   "use": "7-man team TD celebration",
+   "notes": "Not a contested catch.",
+   "detector_wrong": [
+    "P01 role defender",
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Generic_7Man0_v2": {
   "category": "Celebrations",
@@ -50744,7 +51082,20 @@
   "review": [
    "quality: P06 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD celebration, eight players (v2)",
+   "desc": "P01 (scorer) stands with the ball; teammates run in at about 1-2 s, mob him with jumps and back slaps, then the group walks off and P01 is left at the end.",
+   "verdict": "usable",
+   "use": "8-man team TD celebration",
+   "notes": "Not a contested catch and no stiff arm.",
+   "detector_wrong": [
+    "stiff arm P04",
+    "juke",
+    "P06 role defender"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Ice_Cream_Scoops_Packers_1Man8": {
   "category": "Celebrations",
@@ -51558,7 +51909,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: ice cream scoops",
+   "desc": "P01 (scorer) stands while teammates arrive at about 2-3 s and line up, acting out scooping and handing over ice cream, then the group loops away.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (ice cream skit)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_JoeStaley_Spin_and_Worm_Pepsi_1Man5": {
   "category": "Celebrations",
@@ -52097,7 +52459,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 303 deg in 2.0 s (shoulders 293, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: spin and the worm",
+   "desc": "P01 (scorer) spins, then drops to the turf at about 2.5 s and does the worm along the ground with P04 also down beside him; teammates watch, P04 gets up at 8.1 s and P01 at 8.9 s.",
+   "verdict": "usable",
+   "use": "5-man team TD celebration (worm on the ground)",
+   "notes": "The going down is the worm, not a stumble.",
+   "detector_wrong": [
+    "stumble",
+    "name vs motion: named a spin, the most his hips turn is 303 deg in 2.0 s (shoulders 293, path turns 0)"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_JuJuSmithShuster_Steelers_Goku_2Man7": {
   "category": "Celebrations",
@@ -53093,7 +53467,19 @@
    "tag the name does not mention: spin",
    "quality: P09 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: Goku power-up",
+   "desc": "P01 (scorer) stands while teammates crouch around him; several drop to the ground at about 7.3-8 s as if blown back, get up at 8.6-11.3 s, and P01 and P02 jump at about 11.9 s.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (power-up skit)",
+   "notes": "Long (15.6 s).",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Kelce_Dance_Club_1Man3": {
   "category": "Celebrations",
@@ -55174,7 +55560,21 @@
    "tag the name does not mention: spin",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD dance with teammates",
+   "desc": "P01 (scorer) walks up, teammates arrive at about 3-4 s and the group dances together around him, then drifts off.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (dance)",
+   "notes": "Not a contested catch.",
+   "detector_wrong": [
+    "juke",
+    "P08 role defender",
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Making_Tacos_1Man6": {
   "category": "Celebrations",
@@ -55828,7 +56228,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: making tacos",
+   "desc": "P01 (scorer) holds the ball up; six teammates gather round him at about 3 s and act out a taco-making line, passing the ball, then walk away.",
+   "verdict": "usable",
+   "use": "7-man team TD celebration (taco skit)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Nap_On_Ball_Chiefs_1Man8": {
   "category": "Celebrations",
@@ -57870,7 +58281,18 @@
    "quality: P04 bone pop",
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: playing Madden",
+   "desc": "P01 and P02 sit down side by side at about 2 s as if holding controllers while teammates gather behind and react; P02 dives at about 6.2 s, then the seated men get up at about 7.8-9.6 s and the group jumps.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (video game skit)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Prom_Dance_Steelers_1Man3": {
   "category": "Celebrations",
@@ -58282,7 +58704,22 @@
    "tag the name does not mention: hurdle",
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: prom dance in pairs",
+   "desc": "Four players pair off (P01 with P03, P02 with P04) and slow-dance together from about 3 to 7.5 s, then break apart.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (prom dance)",
+   "notes": "Flagged truncated: the men are still moving at the last frame.",
+   "detector_wrong": [
+    "stiff arm",
+    "hurdle",
+    "tag the name does not mention: hurdle",
+    "P02 role carrier",
+    "P04 role defender"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Purdy_Dance_1man0_V1": {
   "category": "Celebrations",
@@ -60587,7 +61024,20 @@
    "tag the name does not mention: whiff",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: rob the bank",
+   "desc": "P01 (scorer) and teammates crowd together at about 2.4-3.6 s acting out a bank robbery, one man down at about 3.2 s, then the group scatters and P01 walks off with the ball.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (bank robbery skit)",
+   "notes": "The 'missed tackle' is the group scattering.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P04 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Row_Sham_Bow_2Man1": {
   "category": "Celebrations",
@@ -62347,7 +62797,20 @@
    "tag the name does not mention: spin",
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: free throw",
+   "desc": "Teammates form a wide ring around P01 (scorer) at about 4 s, P01 shoots the ball like a free throw at about 9 s and the group reacts with jumps, then disperses.",
+   "verdict": "usable",
+   "use": "9-man team TD celebration (basketball skit)",
+   "notes": "Long (18 s).",
+   "detector_wrong": [
+    "P07 role defender",
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Steelers_A_Brown_Dance_1man0_v1": {
   "category": "Celebrations",
@@ -63311,7 +63774,20 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: hide and seek",
+   "desc": "P01 (scorer) covers his eyes while teammates run off and hide behind one another; he then walks round and finds them, and the group celebrates together.",
+   "verdict": "usable",
+   "use": "6-man team TD celebration (hide and seek skit)",
+   "notes": "Long (17.2 s).",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P02 role defender"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Sumo_Jump_Spike_1Man3": {
   "category": "Celebrations",
@@ -63708,7 +64184,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: sumo jump and spike",
+   "desc": "P01 (scorer) and P03 face off in a sumo crouch, jump and bump at about 4.7-4.9 s, then the group comes together and the ball is spiked at the end.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (sumo skit)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_Group_TD_Celeb_Texans_D_Watson_Dance_2man4": {
   "category": "Celebrations",
@@ -65936,7 +66423,18 @@
    "quality: P02 below ground",
    "quality: P04 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group TD skit: driving the car",
+   "desc": "Teammates sit down on the turf in rows at about 1.4-3.7 s like car seats while P01 'drives', bounce together, then get up at about 7.6-8 s.",
+   "verdict": "usable",
+   "use": "6-man team TD celebration (car skit, seated)",
+   "notes": "P02 below-ground flag is the seated pose; not visible as an error.",
+   "detector_wrong": [
+    "quality: P02 below ground"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_NonBC_15_Celeb_ArmsOut_V12": {
   "category": "Celebrations",
@@ -68507,7 +69005,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two players jump-bump, then walk apart",
+   "desc": "P01 and P02 meet, jump together and bump at about 0.45 s, land and walk away in different directions.",
+   "verdict": "usable",
+   "use": "2-man celebration (jump bump) for players other than the scorer",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_NonBC_15_TwoMan_Celeb_Run_Push_v2": {
   "category": "Celebrations",
@@ -68718,7 +69227,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate runs up and gives a playful push",
+   "desc": "P04 runs in to P02 and shoves him playfully at about 0.3-0.7 s, the two turn together and then separate.",
+   "verdict": "usable",
+   "use": "2-man celebration (playful shove)",
+   "notes": "The sheet labels the men P02 and P04.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "PostPlay_NonBC_15_TwoMan_TD_Celeb_Jump_Bump_v2": {
   "category": "Celebrations",
@@ -81119,7 +81640,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Scorer chest-bumps two teammates",
+   "desc": "P01 (scorer) runs in to P02 and P03; they jump and chest-bump at about 0.9-1.1 s, then walk away in different directions.",
+   "verdict": "usable",
+   "use": "3-man TD celebration (chest bump)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_BC_Celeb_IGotTheBall_Var1": {
   "category": "Celebrations",
@@ -81400,7 +81932,15 @@
   "review": [
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates converge on the scorer for the ball",
+   "desc": "P02 jogs in while P03 and P04 meet at about 1.2 s; the three come together and celebrate around the ball.",
+   "verdict": "usable",
+   "use": "3-man TD celebration",
+   "notes": "The sheet labels the men P02-P04.",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_BC_Celeb_IGotTheBall_Var10": {
   "category": "Celebrations",
@@ -81680,7 +82220,15 @@
   "review": [
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates run to the scorer, one leaps",
+   "desc": "P02, P03 and P04 run up and meet at about 2.5 s; P03 jumps at about 2.7 s and the three celebrate, then move off.",
+   "verdict": "usable",
+   "use": "3-man TD celebration",
+   "notes": "The sheet labels the men P02-P04.",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_BC_Celeb_IGotTheBall_Var11": {
   "category": "Celebrations",
@@ -82474,7 +83022,14 @@
   "review": [
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Four players gather around the scorer",
+   "desc": "P01-P04 walk in from different sides and meet at about 2.3 s, celebrating in a tight group.",
+   "verdict": "usable",
+   "use": "4-man TD celebration",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_BC_Celeb_IGotTheBall_Var15": {
   "category": "Celebrations",
@@ -83042,7 +83597,15 @@
   "review": [
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two players meet and celebrate with the ball",
+   "desc": "P04 walks round to P03 and they meet at about 0.7 s, celebrating together and turning round each other.",
+   "verdict": "usable",
+   "use": "2-man TD celebration",
+   "notes": "The sheet labels the men P03 and P04.",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_BC_Celeb_IGotTheBall_Var21": {
   "category": "Celebrations",
@@ -86622,7 +87185,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates bow to the scorer",
+   "desc": "P02, P03 and P04 walk up in front of P01 and bow to him around 4-6 s, then turn away.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (bowing)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_Bowing_Var2": {
   "category": "Celebrations",
@@ -87707,7 +88281,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Four-man dance party",
+   "desc": "P01-P04 gather around 2-3 s and dance together, then spread out and walk away.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (dance)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin",
+    "P02 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_DanceParty_Var2": {
   "category": "Celebrations",
@@ -88116,7 +88702,22 @@
   "review": [
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Four-man dance party (var 2)",
+   "desc": "P01-P04 come together at about 3 s, dance and jump (P04 leaps at 3.3 s), then break up and walk off.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (dance)",
+   "notes": "Not a contested catch.",
+   "detector_wrong": [
+    "stiff arm P02",
+    "P03 role defender",
+    "P04 role defender",
+    "P01 role receiver",
+    "P02 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_DanceParty_Var3": {
   "category": "Celebrations",
@@ -88480,7 +89081,18 @@
    "tag the name does not mention: spin",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Four-man dance party (var 3)",
+   "desc": "P01-P04 gather at about 4.5 s and dance together, then spread out.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (dance)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_DogPile_Var1": {
   "category": "Celebrations",
@@ -89437,7 +90049,18 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dog pile on the scorer",
+   "desc": "P01 (scorer) goes down and P03 and P04 pile on top of him at about 2.5 s, P02 joins; they stay down until about 7.9-9.7 s and then get up.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (dog pile)",
+   "notes": "The falls are a deliberate pile, not a stumble.",
+   "detector_wrong": [
+    "stumble"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_ElbowLocks_Var1": {
   "category": "Celebrations",
@@ -89833,7 +90456,19 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Elbow-lock spin with teammates",
+   "desc": "P01-P04 come together at about 3.4 s, lock elbows and swing round in pairs, then drift apart.",
+   "verdict": "usable",
+   "use": "4-man TD celebration (elbow-lock dance)",
+   "notes": "Not a contested catch.",
+   "detector_wrong": [
+    "P03 role defender",
+    "P04 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_Fiving_Var1": {
   "category": "Celebrations",
@@ -90207,7 +90842,14 @@
    "quality: P01 foot slide",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High fives round the group",
+   "desc": "P01-P04 come together at about 3.3 s and exchange high fives in turn, then spread out.",
+   "verdict": "usable",
+   "use": "4-man celebration (high fives)",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_Fiving_Var3": {
   "category": "Celebrations",
@@ -91317,7 +91959,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group hug",
+   "desc": "P01 and P04 meet at about 2.1 s, P02 and P03 join for a group hug around 3.8 s, then the group breaks up with P04 hopping.",
+   "verdict": "usable",
+   "use": "4-man celebration (group hug)",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_HandShakes_Var1": {
   "category": "Celebrations",
@@ -91732,7 +92381,19 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Handshakes among teammates",
+   "desc": "P01 stands while P02-P04 come together at about 3.2 s and shake hands with each other, then walk off.",
+   "verdict": "usable",
+   "use": "4-man celebration (handshakes)",
+   "notes": "The 'stiff arm' is a handshake.",
+   "detector_wrong": [
+    "stiff arm P02",
+    "P02 role receiver"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_KingOfTheHill_Var1": {
   "category": "Celebrations",
@@ -92497,7 +93158,18 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group points to the sky",
+   "desc": "P01-P04 gather at about 1.9 s, point up to the sky together around 4-5 s, then walk away.",
+   "verdict": "usable",
+   "use": "4-man celebration (point to sky)",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_PointToTheSky_Var2": {
   "category": "Celebrations",
@@ -92871,7 +93543,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group points to the sky (var 2)",
+   "desc": "P01-P04 come together at about 2 s, point skyward, then walk away in different directions.",
+   "verdict": "usable",
+   "use": "4-man celebration (point to sky)",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_PointToTheSky_Var3": {
   "category": "Celebrations",
@@ -93270,7 +93949,23 @@
    "quality: P01 foot slide",
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Group points to the sky (var 3)",
+   "desc": "P01-P04 converge at about 1.5-2.9 s, point skyward together, then separate.",
+   "verdict": "usable",
+   "use": "4-man celebration (point to sky)",
+   "notes": "Not a contested catch; nobody is a defender.",
+   "detector_wrong": [
+    "P01 role defender",
+    "P02 role carrier",
+    "P03 role defender",
+    "P04 role defender",
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Postplay_17_Nman_NonBC_Celeb_PushOver_Var1": {
   "category": "Celebrations",
@@ -93694,7 +94389,14 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Push-over prank: teammate tipped over a kneeling man",
+   "desc": "P02 crouches behind P03's legs at about 2 s and P01 pushes him over; P03 goes down onto the turf and gets up at about 5.5 s, and the group laughs and walks off.",
+   "verdict": "usable",
+   "use": "4-man celebration prank (push-over)",
+   "batch": "low_all_010"
+  }
  },
  "Postplay_Avoidance_Bump_BkpdVsStand_D1": {
   "category": "Celebrations",

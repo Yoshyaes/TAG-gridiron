@@ -513,7 +513,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Idle pacing walk with gestures",
+   "desc": "P01 walks slowly in a loop for 6.8 s, turning back on himself and gesturing with his arms, ending with a left arm reach at 6.2 s.",
+   "verdict": "usable",
+   "use": "Sideline or between-play idle walking and milling about.",
+   "notes": "Foot slide flagged; check feet if used close to camera.",
+   "batch": "low_all_015"
+  }
  },
  "17dd952942e4439f": {
   "category": "Misc",
@@ -1052,7 +1060,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Sitting on the ground, leaning back",
+   "desc": "P01 sits on the turf with legs stretched out and leans back on his hands.",
+   "verdict": "usable",
+   "use": "Static pose: dejected player sitting on the field after a big loss.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. No ball; the carrier role and ball dot are wrong.",
+   "detector_wrong": [
+    "role: carrier"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_BigLoss_Player_Sit_Var2": {
   "category": "Misc",
@@ -1151,7 +1170,19 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Seated, head down",
+   "desc": "P01 sits with thighs level and head bowed toward his hands, as if on a bench.",
+   "verdict": "usable",
+   "use": "Static pose: dejected player seated on the bench (needs a bench under him).",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. No ball; the carrier role and ball dot are wrong.",
+   "detector_wrong": [
+    "role: carrier",
+    "Single pose: crouched"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_BigWin_Coach_Var1_FP__MG01": {
   "category": "Misc",
@@ -1259,7 +1290,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2', '2013_FE_Player_Stand_Neutral_Var4_FP']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing coach, arm out",
+   "desc": "P01 stands upright with one arm held out to his left side.",
+   "verdict": "usable",
+   "use": "Static sideline coach pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Same pose as 2013_FE_Coach_Walk_Neutral_Var1_FP__MG01 and 2013_FE_Injury_Bench_Var1__X01_2 (kept this one).",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_BigWin_Player_Var1": {
   "category": "Misc",
@@ -1358,7 +1397,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, arm raised",
+   "desc": "P01 stands upright with one arm raised above his head.",
+   "verdict": "usable",
+   "use": "Static celebration pose (front end / win screen).",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_ClassicPose_RB_Var1": {
   "category": "Misc",
@@ -1462,7 +1509,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB running pose, ball tucked",
+   "desc": "P01 is caught mid-stride with the ball tucked high and the free arm swung back.",
+   "verdict": "usable",
+   "use": "Static RB action pose for menus/loading screens.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_ClassicPose_RB_Var2": {
   "category": "Misc",
@@ -1566,7 +1621,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB stiff-arm pose",
+   "desc": "P01 is low in a running stride with the ball tucked on one side and the other arm thrust straight out in front, a stiff-arm pose.",
+   "verdict": "usable",
+   "use": "Static stiff-arm pose for menus/loading screens; could serve as a key pose reference for a stiff arm.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Coach_Walk_Neutral_Var1_FP__MG01": {
   "category": "Misc",
@@ -1674,7 +1737,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2', '2013_FE_Player_Stand_Neutral_Var4_FP']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing coach, arm out (copy)",
+   "desc": "P01 stands upright with one arm held out to his left side; no walking stride.",
+   "verdict": "duplicate",
+   "use": "Static sideline coach pose.",
+   "notes": "Duplicate of 2013_FE_BigWin_Coach_Var1_FP__MG01 (identical pose). Also no stride, so it is not a walk.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Defeat_Player_HandsHips_Var1": {
   "category": "Misc",
@@ -1780,7 +1851,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Defeat_Player_HandsHips_Var2']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, hands on hips",
+   "desc": "P01 stands upright with hands on his hips, elbows out.",
+   "verdict": "usable",
+   "use": "Static dejection pose (defeat screen, sideline after a loss).",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Very close to Var2; small arm and leg differences, so kept as a variant.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Defeat_Player_HandsHips_Var2": {
   "category": "Misc",
@@ -1886,7 +1965,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Defeat_Player_HandsHips_Var1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, hands on hips (variant)",
+   "desc": "P01 stands upright with hands on his hips, weight shifted slightly differently from Var1.",
+   "verdict": "usable",
+   "use": "Static dejection pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Very close to Var1; small differences, kept as a variant.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Defense_CloseUp_Var1": {
   "category": "Misc",
@@ -1985,7 +2072,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender bent-over ready crouch",
+   "desc": "P01 is bent over with torso near horizontal and arms hanging toward the ground, a defender's ready crouch.",
+   "verdict": "usable",
+   "use": "Static defender stance pose for close-ups.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Hands do not reach the turf.",
+   "detector_wrong": [
+    "Single pose: on all fours"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Defense_Var1": {
   "category": "Misc",
@@ -2084,7 +2182,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender athletic stance",
+   "desc": "P01 stands in an athletic stance with knees bent and hands at hip height.",
+   "verdict": "usable",
+   "use": "Static defender ready pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Generic_Dejection_Var1": {
   "category": "Misc",
@@ -2183,7 +2289,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slumped standing",
+   "desc": "P01 stands slumped with arms hanging and knees slightly bent.",
+   "verdict": "usable",
+   "use": "Static dejection pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Generic_Dejection_Var2": {
   "category": "Misc",
@@ -2282,7 +2396,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dejected walk stride",
+   "desc": "P01 is caught mid-stride with his head down and hands low, walking off.",
+   "verdict": "usable",
+   "use": "Static dejection pose (walking off after a loss).",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Generic_Positive_Var1": {
   "category": "Misc",
@@ -2381,7 +2503,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, arm forward",
+   "desc": "P01 stands upright with one forearm raised in front of him and the other arm out to the side.",
+   "verdict": "usable",
+   "use": "Static positive/celebration pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Generic_Talking_Var1": {
   "category": "Misc",
@@ -2480,7 +2610,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, talking gesture",
+   "desc": "P01 stands with both forearms out in front, mid-gesture as if talking.",
+   "verdict": "usable",
+   "use": "Static conversation pose (sideline, huddle filler).",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Injury_Bench_Var1__X01_2": {
   "category": "Misc",
@@ -2588,7 +2726,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Player_Stand_Neutral_Var4_FP']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, arm out (copy)",
+   "desc": "P01 stands upright with one arm held out to his left side; he is not seated.",
+   "verdict": "duplicate",
+   "use": "Static standing pose.",
+   "notes": "Duplicate of 2013_FE_BigWin_Coach_Var1_FP__MG01 (identical pose). Not a bench/injury pose despite the name.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LB_Action_Var1": {
   "category": "Misc",
@@ -2701,7 +2847,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB pursuit stride pose",
+   "desc": "P01 is caught mid-stride running, leaning forward with arms pumping.",
+   "verdict": "usable",
+   "use": "Static LB action pose for menus.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LB_Action_Var2": {
   "category": "Misc",
@@ -2800,7 +2954,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB lunging stride pose",
+   "desc": "P01 is in a long forward stride, low, with one arm reaching forward and down as if closing on a tackle.",
+   "verdict": "usable",
+   "use": "Static LB action/tackle-approach pose for menus.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LinemanPose_Var1": {
   "category": "Misc",
@@ -2899,7 +3061,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman bent-over crouch",
+   "desc": "P01 is bent over in a low crouch with one hand reaching toward the turf.",
+   "verdict": "usable",
+   "use": "Static lineman stance pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LinemanPose_Var2": {
   "category": "Misc",
@@ -2998,7 +3168,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman two-point crouch",
+   "desc": "P01 is in a two-point crouch with knees bent and hands near his thighs.",
+   "verdict": "usable",
+   "use": "Static lineman two-point stance pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LinemanPose_Var3": {
   "category": "Misc",
@@ -3098,7 +3276,18 @@
    "quality: P01 very short",
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman low stance, hand down",
+   "desc": "P01 is in a low lineman stance with torso forward and one hand reaching down in front.",
+   "verdict": "usable",
+   "use": "Static lineman stance pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LinemanPose_Var4": {
   "category": "Misc",
@@ -3197,7 +3386,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman firing out, arms punching",
+   "desc": "P01 is in a long forward drive stride with both arms out in front, firing off the ball.",
+   "verdict": "usable",
+   "use": "Static lineman get-off / drive-block pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "detector_wrong": [
+    "Single pose: standing"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_LinemanPose_Var5": {
   "category": "Misc",
@@ -3296,7 +3496,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman three-point stance",
+   "desc": "P01 is in a three-point stance with one hand on the turf and his back flat.",
+   "verdict": "usable",
+   "use": "Static three-point stance pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Misc_Lineman_Var1": {
   "category": "Misc",
@@ -3395,7 +3603,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman squat, hands up",
+   "desc": "P01 squats in a pass-set crouch with his hands up in front of his chest.",
+   "verdict": "usable",
+   "use": "Static lineman pass-set pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Misc_Lineman_Var2": {
   "category": "Misc",
@@ -3508,7 +3724,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman lunging stride",
+   "desc": "P01 is in a forward lunging stride with one arm raised in front of his face and the other swung back.",
+   "verdict": "usable",
+   "use": "Static lineman action pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Player_Angry_Var1": {
   "category": "Misc",
@@ -3607,7 +3831,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, angry arms",
+   "desc": "P01 stands with forearms raised in front of his chest and one arm out to the side, an angry gesture.",
+   "verdict": "usable",
+   "use": "Static angry/frustrated pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Player_Angry_Var2": {
   "category": "Misc",
@@ -3706,7 +3938,15 @@
   "review": [
    "quality: P02 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, angry arms low",
+   "desc": "P02 (the only man) stands upright with forearms held out in front at waist height.",
+   "verdict": "usable",
+   "use": "Static angry/frustrated pose.",
+   "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. The only man is labelled P02.",
+   "batch": "low_all_015"
+  }
  },
  "2013_FE_Player_BentOver_Pain_Var1": {
   "category": "Misc",
@@ -3805,7 +4045,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Kneeling bent over in pain (pose)",
+   "desc": "P01 is down on one knee, bent far forward with a hand toward the ground, as if hurt. Single held frame.",
+   "verdict": "usable",
+   "use": "Injury / pain pose for menus or a hurt-player cutaway; could be a hold frame after a hard hit.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "detector_wrong": [
+    "auto title: on all fours (he is on one knee, bent over)"
+   ],
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Clap_Neutral_Var1": {
   "category": "Misc",
@@ -3904,7 +4155,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing clap (pose)",
+   "desc": "P01 stands upright with both hands together in front of his chest, mid-clap. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose; sideline or huddle clap hold frame.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Fall_Var1": {
   "category": "Misc",
@@ -4004,7 +4263,15 @@
    "quality: P01 very short",
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-fall pose with ball",
+   "desc": "P01 is frozen mid-fall, leaning far forward with a leg kicked back and the ball tucked at his chest. Single held frame.",
+   "verdict": "usable",
+   "use": "Menu/loading-screen action pose (ball carrier going down). Not a fall animation.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. The name suggests a fall but it is only one frame of one.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_GetReady_Var1": {
   "category": "Misc",
@@ -4103,7 +4370,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lunge / getting-ready pose",
+   "desc": "P01 is in a deep forward lunge, back knee near the ground, arms bent in front. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose (pre-game ready, stretching).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Hat_Var1": {
   "category": "Misc",
@@ -4202,7 +4477,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, hand at cap (pose)",
+   "desc": "P01 stands upright with one hand raised to his head as if touching a cap. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose (sideline, cap tip).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Neutral_Var1": {
   "category": "Misc",
@@ -4301,7 +4584,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Taking a knee (pose)",
+   "desc": "P01 is down on one knee, upright torso, forearm resting on the front knee. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose; sideline take-a-knee hold frame (injury timeout, prayer).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Neutral_Var2": {
   "category": "Misc",
@@ -4400,7 +4691,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing neutral, arm out (pose)",
+   "desc": "P01 stands with feet apart, one arm hanging and the other slightly out to the side. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu idle pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Neutral_Var3": {
   "category": "Misc",
@@ -4499,7 +4798,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing neutral (pose)",
+   "desc": "P01 stands relaxed, feet staggered, arms loosely at his sides. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu idle pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Neutral_Var4": {
   "category": "Misc",
@@ -4598,7 +4905,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing with ball at chest (pose)",
+   "desc": "P01 stands relaxed holding the ball in front of his chest with both hands. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose (player card with ball).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Point_Neutral_Var1": {
   "category": "Misc",
@@ -4697,7 +5012,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing point forward (pose)",
+   "desc": "P01 stands with one arm stretched straight forward, pointing. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pose; pointing hold frame (first-down point, calling out).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Point_Neutral_Var2": {
   "category": "Misc",
@@ -4796,7 +5119,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing point, arm raised (pose)",
+   "desc": "P01 stands with one forearm raised forward and up, pointing ahead/up. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pointing pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Point_Neutral_Var3": {
   "category": "Misc",
@@ -4895,7 +5226,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing point, bent arm (pose)",
+   "desc": "P01 stands in a staggered stance with one hand raised near his face, pointing forward. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu pointing pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_ShakeHand_Var1": {
   "category": "Misc",
@@ -4994,7 +5333,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Handshake reach (pose)",
+   "desc": "P01 stands upright with one hand held out in front at waist height, as in a handshake. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu handshake pose; postgame handshake hold frame (needs a partner).",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_ShakeHand_Var2": {
   "category": "Misc",
@@ -5093,7 +5440,15 @@
   "review": [
    "quality: P02 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Handshake reach, stepping (pose)",
+   "desc": "The man (labelled P02) stands in a stride with one arm reaching forward for a handshake. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu handshake pose; postgame handshake hold frame.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. The only man is labelled P02 (no P01 in the capture).",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Signal_Frustrated_Var1": {
   "category": "Misc",
@@ -5192,7 +5547,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Frustrated, arms out (pose)",
+   "desc": "P01 stands in a stride, leaning back slightly with both hands out in front, palms up, as if complaining. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu frustration pose; complaint to the ref hold frame.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Stand_Neutral_Var4_FP": {
   "category": "Misc",
@@ -5300,7 +5663,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing at attention (pose)",
+   "desc": "P01 stands straight with arms hanging at his sides. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu idle stand; T-pose-like neutral hold.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. Flagged near-duplicate of coach/bench stills only because all are plain one-frame stands; a separate capture, not a copy.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Player_Talk_Var1": {
   "category": "Misc",
@@ -5399,7 +5770,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing talking, hands up (pose)",
+   "desc": "P01 stands upright with both forearms raised in front of his chest, gesturing as if talking. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu talk pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var1": {
   "category": "Misc",
@@ -5498,7 +5877,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB athletic stance (pose)",
+   "desc": "P01 is in an athletic crouch, knees bent, both hands together at chest height as if holding the ball. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose; QB ready/set hold frame.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var2": {
   "category": "Misc",
@@ -5597,7 +5984,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB stance, ball at chest (pose)",
+   "desc": "P01 crouches slightly, knees bent, holding the ball at his chest with both hands. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var3": {
   "category": "Misc",
@@ -5696,7 +6091,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB crouch, ball held high (pose)",
+   "desc": "P01 is in a knees-bent stance holding the ball up near his chest/shoulder. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var4": {
   "category": "Misc",
@@ -5795,7 +6198,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB standing, hands up (pose)",
+   "desc": "P01 stands upright with both hands raised in front of his face, as if about to throw or catch. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var5": {
   "category": "Misc",
@@ -5894,7 +6305,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB crouch, arms forward (pose)",
+   "desc": "P01 is in a knees-bent crouch with both arms reaching forward. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var6": {
   "category": "Misc",
@@ -5993,7 +6412,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB throwing stride, arm cocked (pose)",
+   "desc": "P01 strides forward in a long lunge with the throwing arm drawn far back. Single held frame of a throw.",
+   "verdict": "usable",
+   "use": "Front-end/menu QB throwing pose; loading-screen action shot.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_QBPose_Var7": {
   "category": "Misc",
@@ -6092,7 +6519,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB ready crouch (pose)",
+   "desc": "P01 is in a knees-bent ready stance with one hand raised. Practically a single frame (0.10 s).",
+   "verdict": "usable",
+   "use": "Front-end/menu QB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_RBPose_Var1": {
   "category": "Misc",
@@ -6191,7 +6626,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB running stride with ball (pose)",
+   "desc": "P01 is in a long forward running stride, back leg extended, ball tucked at his chest. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu RB action pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_RBPose_Var2": {
   "category": "Misc",
@@ -6290,7 +6733,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB driving forward lean (pose)",
+   "desc": "P01 leans hard forward in a driving stride, back leg stretched far behind and arms bent in front. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu RB action pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_RBPose_Var3": {
   "category": "Misc",
@@ -6389,7 +6840,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB low crouch (pose)",
+   "desc": "P01 is in a deep crouch with knees bent and head forward over his feet, arms tucked in. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu RB pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_RB_Move_Var1": {
   "category": "Misc",
@@ -6493,7 +6952,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB cutting stride (pose)",
+   "desc": "P01 leans forward in a running stride, one arm swung back high, legs mid-cut. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu RB action pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_RB_Move_Var2": {
   "category": "Misc",
@@ -6597,7 +7064,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB stride with ball (pose)",
+   "desc": "P01 is in a slight crouch mid-stride with the ball held at his chest and the free arm out to the side. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu RB action pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Retirement_Var1": {
   "category": "Misc",
@@ -6696,7 +7171,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Retirement wave (pose)",
+   "desc": "P01 stands in a stride with one hand raised near his head, as if waving goodbye. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu retirement screen pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Victory_LB_Var1": {
   "category": "Misc",
@@ -6795,7 +7278,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB victory stance (pose)",
+   "desc": "P01 stands with knees slightly bent and arms forward at his sides. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu victory pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_FE_Victory_RB_Var1": {
   "category": "Misc",
@@ -6899,7 +7390,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB victory stride (pose)",
+   "desc": "P01 stands in a stride with one knee lifted and an arm raised, a celebratory step. Single held frame.",
+   "verdict": "usable",
+   "use": "Front-end/menu victory pose.",
+   "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+   "batch": "low_all_016"
+  }
  },
  "2013_MultiPlayerDejection_Var4": {
   "category": "Misc",
@@ -7122,7 +7621,15 @@
   "review": [
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Disappointed walk-around",
+   "desc": "The man (P03) steps forward, stops and wanders a few steps in place with hands near his hips, head down, over about 5 s.",
+   "verdict": "usable",
+   "use": "Post-play dejection for a player who gave up a big play or missed; idle after a failed down.",
+   "notes": "Only man is labelled P03. Small foot slide flagged; not visible on the sheet.",
+   "batch": "low_all_016"
+  }
  },
  "2014_PC_Abraham_EyesOnYou": {
   "category": "Misc",
@@ -8597,7 +9104,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk, chest thump, point to sky",
+   "desc": "P01 walks forward about 5 m, thumps his chest, brings a hand to his mouth and then raises an arm to point at the sky.",
+   "verdict": "usable",
+   "use": "Post-touchdown or big-play celebration while walking back; pre-game intro.",
+   "notes": "Walking pace (about 1.6 m/s), not a jog.",
+   "detector_wrong": [
+    "auto title: Jog forward (it is a walk)"
+   ],
+   "batch": "low_all_016"
+  }
  },
  "2014_PC_Generic_DirtOffShoulders": {
   "category": "Misc",
@@ -9202,7 +9720,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Bend to the ball, then cross arms",
+   "desc": "P01 bends down at about 0.6-0.8 s at the ball, stands, and holds his arms folded at his chest for a few seconds before turning and walking off.",
+   "verdict": "usable",
+   "use": "Post-touchdown/score celebration (set the ball down, arms crossed pose); player card.",
+   "notes": "The ball dot from 2.0 s sits on the folded arms; read the hands, not the dot.",
+   "batch": "low_all_016"
+  }
  },
  "2014_PC_Generic_PointToFans": {
   "category": "Misc",
@@ -11325,7 +11851,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two pairs meet and lock elbows",
+   "desc": "P01 and P02 jog toward each other, hook elbows at about 2.1 s and swing round together before letting go; P03 and P04 do the same at about 2.4-2.8 s.",
+   "verdict": "usable",
+   "use": "Pre-game intro / warm-up teammate greeting; celebration between teammates.",
+   "notes": "P02's 'spin' is the elbow-lock swing, not a move past anyone.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin",
+    "auto title: Spin move by the player, does not get past"
+   ],
+   "batch": "low_all_016"
+  }
  },
  "2014_Showgloves_to_Crowd_BearClaws": {
   "category": "Misc",
@@ -11444,7 +11983,15 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd - bear claws",
+   "desc": "P01 stands still with both hands raised in front of his chest/face, showing the backs of his gloves to the crowd, for 2.4 s.",
+   "verdict": "usable",
+   "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+   "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies.",
+   "batch": "low_all_016"
+  }
  },
  "2014_Showgloves_to_Crowd_BearClaws_Headshake": {
   "category": "Misc",
@@ -11563,7 +12110,15 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd - bear claws, head shake",
+   "desc": "P01 stands still with both hands raised in front of his chest, showing his gloves, with a slight head shake.",
+   "verdict": "usable",
+   "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+   "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. The head shake is very small on the sheet.",
+   "batch": "low_all_016"
+  }
  },
  "2014_Showgloves_to_Crowd_ClosedTriangle": {
   "category": "Misc",
@@ -11683,7 +12238,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd - closed triangle",
+   "desc": "P01 stands still with both hands held out in front of his chest, fingertips together in a triangle, for 2.4 s.",
+   "verdict": "usable",
+   "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+   "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. Ball dot at the hands is wrong; no ball.",
+   "detector_wrong": [
+    "role: carrier (no ball; the dot sits on the joined hands)"
+   ],
+   "batch": "low_all_016"
+  }
  },
  "2014_Showgloves_to_Crowd_ClosedTriangle_Headshake": {
   "category": "Misc",
@@ -11803,7 +12369,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd - closed triangle, head shake",
+   "desc": "P01 stands still with both hands held out in front of his chest in a triangle, with a slight head shake.",
+   "verdict": "usable",
+   "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+   "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. Ball dot at the hands is wrong; no ball.",
+   "detector_wrong": [
+    "role: carrier (no ball; the dot sits on the joined hands)"
+   ],
+   "batch": "low_all_016"
+  }
  },
  "2014_Showgloves_to_Crowd_FullSpread": {
   "category": "Misc",
@@ -11923,7 +12500,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: full spread",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'full spread' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_FullSpread_HeadShake": {
   "category": "Misc",
@@ -12043,7 +12631,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: full spread (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'full spread' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_FullSpread on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_LargeDiamondOverlap": {
   "category": "Misc",
@@ -12163,7 +12762,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: large diamond, overlapping",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'large diamond, overlapping' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake": {
   "category": "Misc",
@@ -12283,7 +12893,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: large diamond, overlapping (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'large diamond, overlapping' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_LargeDiamondOverlap on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_LargeDiamondTouching": {
   "category": "Misc",
@@ -12403,7 +13024,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: large diamond, touching",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'large diamond, touching' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake": {
   "category": "Misc",
@@ -12523,7 +13155,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: large diamond, touching (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'large diamond, touching' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_LargeDiamondTouching on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_SmallDiamond": {
   "category": "Misc",
@@ -12643,7 +13286,19 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: small diamond",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'small diamond' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses",
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_SmallDiamond_Headshake": {
   "category": "Misc",
@@ -12763,7 +13418,19 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: small diamond (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'small diamond' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_SmallDiamond on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses",
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_SmallTriangle": {
   "category": "Misc",
@@ -12883,7 +13550,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: small triangle",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'small triangle' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_SmallTriangle_Headshake": {
   "category": "Misc",
@@ -13003,7 +13681,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: small triangle (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'small triangle' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_SmallTriangle on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_StraightUpDown": {
   "category": "Misc",
@@ -13123,7 +13812,19 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: straight up and down",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'straight up and down' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses",
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_StraightUpDown_HeadShake": {
   "category": "Misc",
@@ -13243,7 +13944,19 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: straight up and down (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'straight up and down' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_StraightUpDown on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses",
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_The_U": {
   "category": "Misc",
@@ -13362,7 +14075,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: the U",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'the U' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows. Arm pose looks the same as WarEagle on the sheet (same arm measures); they may differ only in the fingers.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_The_U_Headshake": {
   "category": "Misc",
@@ -13481,7 +14205,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: the U (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'the U' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_The_U on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_The_W": {
   "category": "Misc",
@@ -13582,7 +14317,15 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_The_W_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: the W",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'the W' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows.",
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_The_W_Headshake": {
   "category": "Misc",
@@ -13683,7 +14426,15 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_The_W']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: the W (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'the W' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_The_W on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_WarEagle": {
   "category": "Misc",
@@ -13802,7 +14553,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: War Eagle",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'War Eagle' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows. Arm pose looks the same as The_U on the sheet (same arm measures); they may differ only in the fingers.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_WarEagle_Headshake": {
   "category": "Misc",
@@ -13921,7 +14683,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: War Eagle (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'War Eagle' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_WarEagle on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game.",
+   "detector_wrong": [
+    "near-duplicate of the other Showgloves poses"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_WristCross": {
   "category": "Misc",
@@ -14022,7 +14795,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_WristCross_Headshake']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: wrist cross",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'wrist cross' glove shape for the whole clip.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Static held pose, 2.4 s, no travel; the glove shapes differ mainly in hand/finger placement, which the sheet only partly shows. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2014_Showgloves_to_Crowd_WristCross_Headshake": {
   "category": "Misc",
@@ -14123,7 +14907,18 @@
   "review": [
    "near-duplicate of ['2014_Showgloves_to_Crowd_WristCross']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Show gloves to crowd: wrist cross (head shake)",
+   "desc": "P01 stands still and holds his hands up in front of his face in the 'wrist cross' glove shape for the whole clip; the head shake is not visible on the sheet.",
+   "verdict": "usable",
+   "use": "post-play celebration toward the crowd (end zone / big play), sideline showboat; pair with others in the Showgloves family for variety",
+   "notes": "Body and arms match 2014_Showgloves_to_Crowd_WristCross on the sheet and in the measures; the difference is the head shake, which the sheet cannot show. Keep both unless the head shake proves missing in game. The ball dot drawn at his hands is spurious.",
+   "detector_wrong": [
+    "role: carrier (no ball in a glove-showing celebration)"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "266fb8e06a739420": {
   "category": "Misc",
@@ -14590,7 +15385,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Comeback route, chest catch (no knock-away)",
+   "desc": "P01 and P02 run side by side bumping for the first second, then P02 keeps running away to the right while P01 slows, turns back to the ball and secures it at his chest around 3.1 s, then turns upfield. P02 is 6+ m away at the catch and never knocks the ball away.",
+   "verdict": "mislabelled",
+   "use": "P01 alone: receiver comeback route with a chest catch and turn upfield; P02 as a defender trailing in coverage early.",
+   "notes": "Name says the ball is knocked away, but nobody reaches P01 at the catch. P01's part is a clean comeback catch.",
+   "detector_wrong": [
+    "spin",
+    "stiff_arm"
+   ],
+   "batch": "low_all_017"
+  }
  },
  "2man_ComebacktoBall_Chest_KnockedAway_v2": {
   "category": "Misc",
@@ -18911,7 +19718,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slow walk forward with arm gestures",
+   "desc": "P01 walks forward about 8 m at a slow pace, drifting slightly right, with loose arm swings and occasional arm-out gestures.",
+   "verdict": "usable",
+   "use": "Between-play walk: walking back to the huddle or to the line, sideline milling.",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_017"
+  }
  },
  "64dffe2d1680ccdd": {
   "category": "Misc",
@@ -20145,7 +20960,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jog back carrying the ball",
+   "desc": "P01 jogs forward and to his left about 15 m over 12 s with the ball held up near his shoulder, briefly swinging an arm out around 5.3 s, and ends standing facing his left.",
+   "verdict": "usable",
+   "use": "Post-play: ball carrier jogging back toward the huddle/official with the ball; long ambient jog.",
+   "notes": "Slow, long clip; trim to taste.",
+   "batch": "low_all_017"
+  }
  },
  "884f85e0803692ea": {
   "category": "Misc",
@@ -20261,7 +21084,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jog forward with arms swinging out",
+   "desc": "P01 jogs straight forward about 11 m, swinging his arms wide (one arm thrown out to the side at times) as he goes.",
+   "verdict": "usable",
+   "use": "Post-play jog / celebration jog back to the sideline or huddle.",
+   "batch": "low_all_017"
+  }
  },
  "89ff5f00346530fa": {
   "category": "Misc",
@@ -20827,7 +21657,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Long walk forward, bending left at the end",
+   "desc": "P01 walks forward about 16 m over 11 s with a relaxed gait and curls to his left over the last 2 s.",
+   "verdict": "usable",
+   "use": "Ambient walk: returning to the huddle, walking to the sideline.",
+   "batch": "low_all_017"
+  }
  },
  "97ed77bd1b182343": {
   "category": "Misc",
@@ -22032,7 +22869,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hop and turn round from a crouch",
+   "desc": "P01 starts crouched facing forward, hops up turning to his left with the arms thrown up overhead, keeps turning all the way round and steps off to his right.",
+   "verdict": "usable",
+   "use": "Hard to place; possibly a rough reaction/celebration hop. Low value.",
+   "notes": "Purpose unclear from the name and the sheet; the ball dot at 0 s is spurious after the first frame.",
+   "batch": "low_all_017"
+  }
  },
  "Backfoot_Short_D7_Dec09_0789_1": {
   "category": "Misc",
@@ -22161,7 +23006,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hop and turn round from a crouch (variant)",
+   "desc": "P01 starts crouched, rises turning to his left with an arm thrown up overhead, turns about three-quarters round and moves off to his right in a loose stance.",
+   "verdict": "usable",
+   "use": "Hard to place; possibly a rough reaction/celebration turn. Low value.",
+   "notes": "Same move as Backfoot_Short_D6_Dec09_0790_2 with a shorter turn; not a copy.",
+   "batch": "low_all_017"
+  }
  },
  "Backfoot_Short_D8_Dec09_0788_1": {
   "category": "Misc",
@@ -23794,7 +24647,15 @@
   "review": [
    "name vs motion: named a miss, nobody misses or lunges"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Breakdown approach with late reach",
+   "desc": "P01 runs forward low in a breakdown crouch for about 3 m, chopping his feet, and lifts his arms forward to reach at the very end.",
+   "verdict": "usable",
+   "use": "Tackler breaking down before contact; lead-in to a whiff (missed tackle) when paired with a carrier's juke.",
+   "notes": "The 'whiff' is only a light arm reach at about 1.0 s; there is no lunge or fall past the carrier.",
+   "batch": "low_all_017"
+  }
  },
  "Brown_TD_FrontFlip": {
   "category": "Misc",
@@ -25510,7 +26371,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spin move",
+   "desc": "P01 carries the ball forward and to his right, makes a full counter-clockwise spin around 0.4-0.7 s while keeping the ball tucked, and comes out still running in the same direction.",
+   "verdict": "usable",
+   "use": "Ball carrier spin move in the open field / out of a tackle attempt.",
+   "notes": "Short (1.2 s) clean spin.",
+   "batch": "low_all_017"
+  }
  },
  "CSKZ2225": {
   "category": "Misc",
@@ -25718,7 +26587,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fire out of a crouched stance",
+   "desc": "P01 starts in a low crouched stance, rises a little and drives forward with one leg kicking back and both arms reaching forward, ending low.",
+   "verdict": "usable",
+   "use": "Lineman first step / fire-off at the snap.",
+   "notes": "Very short (0.9 s); ball dot at the end is spurious.",
+   "batch": "low_all_017"
+  }
  },
  "CSWZ2222": {
   "category": "Misc",
@@ -26952,7 +27829,15 @@
    "quality: P01 truncated",
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low dive (cut) tackle, carrier flipped",
+   "desc": "P01 carries the ball forward; P02 comes head-on and dives low at his legs at 0.13-0.27 s, sliding under him, and P01 goes over the top and lands on his front at 0.7 s. P02 ends lying behind P01 and starts to rise before his track stops.",
+   "verdict": "usable",
+   "use": "Dive tackle / cut tackle at the legs, head-on in the open field.",
+   "notes": "usable window: 0.00-1.50 s",
+   "batch": "low_all_017"
+  }
  },
  "Cutstick_D2_v1": {
   "category": "Misc",
@@ -28922,7 +29807,15 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk away with frustrated gestures (no get-up)",
+   "desc": "P01 is on his feet from the first frame and walks/jogs about 14 m away to his right and back, turning and gesturing with his arms (hand to helmet, arms out).",
+   "verdict": "mislabelled",
+   "use": "Post-play walk back after a play, frustration/reaction walk.",
+   "notes": "Named a get-up from the back but nobody is on the turf; the get-up part is missing.",
+   "batch": "low_all_017"
+  }
  },
  "DB_2pt_Default_Lowered": {
   "category": "Misc",
@@ -32848,7 +33741,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stance, turn left and go",
+   "desc": "P01 starts crouched in a stance, rises and turns 90 degrees to his left, and runs a couple of steps that way.",
+   "verdict": "usable",
+   "use": "Linebacker/defensive back opening to his left out of a stance; zone drop start; lineman pull start.",
+   "notes": "Short (1 s).",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0092_2_1": {
   "category": "Misc",
@@ -33989,7 +34890,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stance, drop back to the right with a punch",
+   "desc": "P01 starts crouched, rises and drops back diagonally to his right about 4 m, turning to face that way, with one arm punched out around 0.8 s.",
+   "verdict": "usable",
+   "use": "Pass-set kick slide / drop step from a stance; defender dropping into coverage.",
+   "notes": "end_snap flag: last frames may jump; bone pop not visible.",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0145_2_5": {
   "category": "Misc",
@@ -36116,7 +37025,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives and misses, carrier spins away",
+   "desc": "P02 comes at P01 and dives low at him around 0.5 s; P01 spins counter-clockwise out of it as P02 falls to the ground behind him, and P01 carries on with the ball. P02 gets back up near 2.9 s.",
+   "verdict": "usable",
+   "use": "Whiff (missed diving tackle) plus carrier spin move; open-field broken tackle.",
+   "notes": "Good whiff capture: the tackler really goes to the ground and misses.",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0413_2": {
   "category": "Misc",
@@ -36359,7 +37276,15 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hurdle, then walk round",
+   "desc": "P01 jumps high in a hurdle (lead knee up, trail leg back) right at the start, lands by 0.6 s, slows down, then walks a loop turning right and back to face where he came from.",
+   "verdict": "usable",
+   "use": "Ball carrier hurdle (pair with a run-in); the rest is idle walking.",
+   "notes": "usable window: 0.00-1.30 s",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0423_1": {
   "category": "Misc",
@@ -36596,7 +37521,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Celebration loop with arms-up twirl",
+   "desc": "P01 jogs out forward-right with arms waving, loops back toward where he started, throws both arms up overhead around 4.2 s and does a spinning twirl at 4.8 s before walking on.",
+   "verdict": "usable",
+   "use": "Post-play/touchdown celebration with arms raised and a twirl.",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0425_1_USC_V": {
   "category": "Misc",
@@ -36726,7 +37658,15 @@
    "tag the name does not mention: spin",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Celebration loop with arms-up twirl (copy)",
+   "desc": "Same as FBJUN06_0425_1: P01 jogs out, loops back, raises both arms around 4.2 s and twirls at 4.8 s.",
+   "verdict": "duplicate",
+   "use": "Same as FBJUN06_0425_1.",
+   "notes": "Duplicate of FBJUN06_0425_1 (same path, same moments, 0.3 s shorter; extra bone pop flag).",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0426_1": {
   "category": "Misc",
@@ -37216,7 +38156,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jumping celebration with spin",
+   "desc": "P01 bounces up and down in several jumps, walks and turns around with arms out, does a jump-turn around 4.5 s and finishes with arms spread.",
+   "verdict": "usable",
+   "use": "Touchdown / big-play celebration.",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0447_1_inciting_crowd": {
   "category": "Misc",
@@ -41369,7 +42316,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving catch and pop up",
+   "desc": "P01 runs forward-right, reaches up and out at 0.3 s, dives forward securing the ball at 0.73 s, lands on his front at 0.93 s, then rolls and gets up by 2.0 s.",
+   "verdict": "usable",
+   "use": "Diving catch on a low/out-in-front ball, or carrier diving forward for extra yards, with the get-up.",
+   "notes": "Truncated flag: clip ends on his feet, so nothing is lost on the sheet.",
+   "batch": "low_all_017"
+  }
  },
  "FBJUN06_0699_1_2": {
   "category": "Misc",
@@ -41802,7 +42757,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch high, lands crouched",
+   "desc": "P01 crouches, leaps straight up reaching both arms overhead, secures the ball at the top and lands in a deep crouch holding it at the chest.",
+   "verdict": "usable",
+   "use": "high-point catch in traffic / jump ball / contested catch landing",
+   "notes": "ends crouched at the landing (truncated), needs a get-up or run-out after",
+   "batch": "low_all_018"
+  }
  },
  "FBJUN06_0743_1_11": {
   "category": "Misc",
@@ -42713,7 +43676,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stumble, roll to the ground and pop back up",
+   "desc": "P01 runs forward, cuts hard to his right and goes down into a shoulder roll, then gets back to his feet facing his new direction at about 1.4 s.",
+   "verdict": "usable",
+   "use": "stumble and recover / slip and get up while running, loose-ball scramble",
+   "batch": "low_all_018"
+  }
  },
  "FBJUN06_0852_1_2": {
   "category": "Misc",
@@ -43275,7 +44245,15 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB dives to the ground, gets up and throws",
+   "desc": "P01 (QB) holding the ball dives forward onto his front, rolls on the ground, gets back up around 2.3 s and makes a throwing motion at 2.7 s.",
+   "verdict": "usable",
+   "use": "loose-ball dive / QB on the ground getting up; the get-up-and-throw part can serve a QB escape from a sack attempt",
+   "notes": "two separate pieces: dive and roll 0-2.3 s, get up and throw 2.3-4.1 s",
+   "batch": "low_all_018"
+  }
  },
  "FBJUN06_0924_1": {
   "category": "Misc",
@@ -43426,7 +44404,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full-length dive, ball secured, rolls onto back",
+   "desc": "P01 runs and dives full length forward, secures the ball at the ground at 0.8 s, then rolls onto his back and lies still until the end.",
+   "verdict": "usable",
+   "use": "diving catch or dive on a loose ball (fumble recovery)",
+   "notes": "usable window: 0.0-3.0 s",
+   "batch": "low_all_018"
+  }
  },
  "FBJUN06_0924_3_8": {
   "category": "Misc",
@@ -45271,7 +46257,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Double team, one blocker peels off",
+   "desc": "P01 and P03 double-team P02 at the snap; after about 0.4 s P01 slides off the block to his right while P03 keeps P02 engaged.",
+   "verdict": "usable",
+   "use": "OL combo block (double team, one man climbs to the second level)",
+   "notes": "the ball dot on P01 after 0.6 s is wrong; nobody carries",
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_0983_1": {
   "category": "Misc",
@@ -45556,7 +46550,17 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Double team, one blocker releases and turns",
+   "desc": "P01 and P03 start on P02; P01 releases off the block, turns about 90 deg right and moves away while P03 stays engaged with P02.",
+   "verdict": "usable",
+   "use": "OL combo block release / blocker climbing to a linebacker",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_0998_2_3": {
   "category": "Misc",
@@ -45663,7 +46667,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crouched pass-set retreat backward",
+   "desc": "P01 in a low crouch with hands up in front kick-steps straight back about 3 m, staying square.",
+   "verdict": "usable",
+   "use": "OL pass set / vertical set retreat; also a low defensive retreat",
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_1003_2": {
   "category": "Misc",
@@ -45887,7 +46898,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Burst out of stance, run diagonal left",
+   "desc": "P01 explodes out of a crouched stance, turns about 45 deg to his left and runs about 6 m on that angle.",
+   "verdict": "usable",
+   "use": "release off the line into a route or pursuit angle, pulling lineman",
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_1007_3": {
   "category": "Misc",
@@ -49942,7 +50960,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk out, dip, gesture and walk back",
+   "desc": "P01 walks forward slowly, dips at the knees around 3-4 s, extends an arm to gesture at 5.6 s, then turns around and walks back to where he started.",
+   "verdict": "usable",
+   "use": "post-play walk / dead-ball idle, walking back to the huddle with a point",
+   "notes": "ball dot only at the very start; he carries nothing visible after",
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_1523_2_10": {
   "category": "Misc",
@@ -50176,7 +51202,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk with the ball held up, turn and walk back",
+   "desc": "P01 walks forward, brings the ball up to head height at 1.2 s and holds it there, then turns 180 deg and walks back with it.",
+   "verdict": "usable",
+   "use": "post-play: carrying the ball back / showing the ball to the official after a recovery or score",
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_1528_1_9": {
   "category": "Misc",
@@ -52196,7 +53229,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leap, kneel, then jumping celebration",
+   "desc": "P01 leaps up, drops to one knee with the ball around 2.3-3.5 s, gets up, walks, then hops repeatedly and turns around near the end.",
+   "verdict": "usable",
+   "use": "touchdown or big-play celebration (kneel, jumps)",
+   "notes": "the late 'spin' is a turn while hopping, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_018"
+  }
  },
  "FBOCT06_1553_1": {
   "category": "Misc",
@@ -55077,7 +56121,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, forward-left",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0115_1_5": {
   "category": "Misc",
@@ -55178,7 +56230,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, forward-left",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0116_2_4": {
   "category": "Misc",
@@ -55373,7 +56433,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, straight forward",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0117_1_5": {
   "category": "Misc",
@@ -55474,7 +56542,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, forward-right",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0118_1_5": {
   "category": "Misc",
@@ -55575,7 +56651,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, to his right on a diagonal",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right on a diagonal, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right on a diagonal; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0119_1_4": {
   "category": "Misc",
@@ -55878,7 +56962,15 @@
    "quality: P01 bone pop",
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, straight forward",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0121_2_5": {
   "category": "Misc",
@@ -56072,7 +57164,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, forward-right",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0123_1_5": {
   "category": "Misc",
@@ -56173,7 +57273,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, to his right",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0124_1_4": {
   "category": "Misc",
@@ -56288,7 +57396,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, forward-left",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0125_1_5": {
   "category": "Misc",
@@ -56389,7 +57505,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, forward-left",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0126_1_5": {
   "category": "Misc",
@@ -56490,7 +57614,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, straight forward",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0127_2_5": {
   "category": "Misc",
@@ -56591,7 +57723,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, forward-right",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0128_1_4": {
   "category": "Misc",
@@ -56706,7 +57846,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, to his right",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0129_1_4": {
   "category": "Misc",
@@ -56901,7 +58049,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 3-point stance, to his right",
+   "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0131_2_5": {
   "category": "Misc",
@@ -57388,7 +58544,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, to his left",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his left, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his left; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0136_1_5": {
   "category": "Misc",
@@ -57489,7 +58653,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Open-hip drop step left out of 2-point stance",
+   "desc": "P01 in a 2-point stance opens his hips about 50 deg to the left and drop-steps back and left.",
+   "verdict": "usable",
+   "use": "linebacker/DB zone drop start, open step to the left",
+   "notes": "very short (0.43 s) transition clip",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0137_1_5": {
   "category": "Misc",
@@ -57590,7 +58762,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, to his right",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0138_1_5": {
   "category": "Misc",
@@ -57691,7 +58871,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First step out of a 2-point stance, to his right",
+   "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump. He turns about 50 deg right as he goes.",
+   "verdict": "usable",
+   "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+   "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0139_1_5": {
   "category": "Misc",
@@ -58178,7 +59366,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rise out of 3-point stance into a set",
+   "desc": "P01 in a 3-point stance rises up in place, bringing his hands up in front; he barely moves his feet.",
+   "verdict": "usable",
+   "use": "OL pass-set start out of a 3-point stance",
+   "notes": "very short (0.43 s) transition clip",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0144_2_5": {
   "category": "Misc",
@@ -59993,7 +61189,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier full spin counter-clockwise",
+   "desc": "P01 runs with the ball, plants and spins a full turn counter-clockwise, then keeps running forward and slightly right.",
+   "verdict": "usable",
+   "use": "ball-carrier spin move (open field)",
+   "notes": "the ball dot drops off after 0.9 s; judge from his arms, he keeps running as the carrier",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0261_2": {
   "category": "Misc",
@@ -60123,7 +61327,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier spin clockwise out of a crouch",
+   "desc": "P01 starts low with the ball, spins clockwise almost a full turn and accelerates away to his left on a diagonal.",
+   "verdict": "usable",
+   "use": "ball-carrier spin move, spin out of a pile or after a handoff",
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0262_2_3": {
   "category": "Misc",
@@ -60233,7 +61444,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Take the ball low and burst forward",
+   "desc": "P01 crouches as he secures the ball at his belly around 0.4 s and drives forward low for about 2.6 m.",
+   "verdict": "usable",
+   "use": "RB taking a handoff into the line / short-yardage burst",
+   "notes": "he ends running forward, low",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_018"
+  }
  },
  "FBSEP07_0263_1": {
   "category": "Misc",
@@ -60863,7 +62085,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Counter step out of 2-point, then go left",
+   "desc": "P01 in a 2-point stance jab-steps to his right, then plants and goes forward-left.",
+   "verdict": "usable",
+   "use": "RB/LB counter step, misdirection start going left",
+   "batch": "low_all_018"
+  }
  },
  "FB_InitialMove_3pt_Counter_Left_v01": {
   "category": "Misc",
@@ -62952,7 +64181,19 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low dive tackle at the legs",
+   "desc": "P02 dives low at P01's legs at the start and lands on the ground; P01 (carrier) stumbles over him, staggers and falls onto his back at about 1.3 s.",
+   "verdict": "usable",
+   "use": "dive tackle / ankle tackle that trips the carrier",
+   "notes": "P01's 'juke' is the stagger as he trips; P02 does not beat anyone",
+   "detector_wrong": [
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLAUG05_0444_1": {
   "category": "Misc",
@@ -66002,7 +67243,15 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Man knocked onto his back, other runs over him",
+   "desc": "P01 and P02 meet; P01 is driven back onto his back at about 0.5 s and P02 leaps over him and runs on; P01 lies there and gets up at about 3.2 s.",
+   "verdict": "usable",
+   "use": "pancake / truck: a blocker leveling a defender, or a rusher running over a blocker",
+   "notes": "usable window: 0.0-4.3 s",
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLNOV05_0787_4_1": {
   "category": "Misc",
@@ -70578,7 +71827,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Tackler swings carrier down, stays up",
+   "desc": "P02 meets P01 (carrier) head on, wraps him and spins round with him, slinging P01 down onto his front at about 1.5 s; P02 stays on his feet and walks off while P01 stays on hands and knees with the ball.",
+   "verdict": "usable",
+   "use": "sling / swing-down tackle with the tackler staying up",
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLNOV05_1009_1": {
   "category": "Misc",
@@ -70694,7 +71950,15 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk, turn and gesture",
+   "desc": "The one man (labelled P02) walks a few steps, turns about 140 deg right, gestures with an arm and walks back.",
+   "verdict": "usable",
+   "use": "post-play idle walk / dead-ball",
+   "notes": "the man is labelled P02 although he is alone",
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLNOV05_1015_1": {
   "category": "Misc",
@@ -70915,7 +72179,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Tackler swings carrier down, stays up",
+   "desc": "P02 meets P01 (carrier) from the front, wraps and turns him, and P01 is thrown down onto his hands and knees at about 1.5 s; P02 stays up and steps away.",
+   "verdict": "usable",
+   "use": "sling / swing-down tackle with the tackler staying up",
+   "notes": "the ball dot jumps to P02 at the end; P01 keeps the ball",
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLNOV05_1024": {
   "category": "Misc",
@@ -72302,7 +73574,17 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Missed tackle, defender falls, carrier runs off",
+   "desc": "P02 tries to tackle P01 (carrier), slips off and falls onto his front; P01 stays up, turns away to his left and runs off.",
+   "verdict": "usable",
+   "use": "whiff / missed tackle: defender falls, carrier escapes and reverses field",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_018"
+  }
  },
  "FOOTBALLNOV05_1102_1": {
   "category": "Misc",
@@ -72771,7 +74053,18 @@
   "review": [
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crossing route bump, receiver runs through",
+   "desc": "P01 runs across to the right while P02 runs upfield across his path; they bump at about 0.37 s and P02 carries on upfield while P01 slows and stands.",
+   "verdict": "usable",
+   "use": "WR/DB crossing contact, rub/pick route collision",
+   "notes": "usable window: 0.0-0.9 s",
+   "detector_wrong": [
+    "contested catch title (no real catch fight; brief bump only)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1116_2": {
   "category": "Misc",
@@ -73200,7 +74493,19 @@
   "review": [
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier brushes past a crossing man",
+   "desc": "P01 runs right holding the ball; P02 crosses up-left in front of him and they glance off each other at about 0.35 s. P02 runs on and P01 keeps the ball and slows to a stand.",
+   "verdict": "usable",
+   "use": "Carrier glancing contact, defender bounced off (soft whiff)",
+   "notes": "usable window: 0.0-0.9 s",
+   "detector_wrong": [
+    "stiff_arm (a brush, no straight-arm hold)",
+    "secures_ball on P02 (P01 has the ball)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1118_1": {
   "category": "Misc",
@@ -73618,7 +74923,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier runs past a defender's grab",
+   "desc": "P02 runs low across toward P01 and slips past his right side at about 0.9-1.1 s with the ball while P01 reaches and misses, then P01 stands and turns.",
+   "verdict": "usable",
+   "use": "Whiff: defender reaches and misses an open-field carrier; carrier slips past",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1122_1": {
   "category": "Misc",
@@ -74393,7 +75705,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Idle turn with arm gestures",
+   "desc": "P01 stands, shuffles and turns about 55 deg left while gesturing with his arms.",
+   "verdict": "usable",
+   "use": "Between-play idle, pre-snap fidget, sideline filler",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1181_1_8": {
   "category": "Misc",
@@ -74521,7 +75840,17 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk around with arm reach and lean",
+   "desc": "P01 steps back and around, reaches up with his right arm and leans, then stands turned about 117 deg left.",
+   "verdict": "usable",
+   "use": "Post-play idle, walking back to the huddle",
+   "detector_wrong": [
+    "secures_ball (no ball handled)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1188_1_8": {
   "category": "Misc",
@@ -74748,7 +76077,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shuffle walk to the right, gesturing",
+   "desc": "P01 walks about 3.5 m to his right with loose arm swings and gestures, then stands.",
+   "verdict": "usable",
+   "use": "Post-play walk, idle filler",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1191_1_8": {
   "category": "Misc",
@@ -75401,7 +76737,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jog forward with arms swinging wide",
+   "desc": "P01 jogs forward about 7 m with exaggerated arm swings.",
+   "verdict": "usable",
+   "use": "Jog back to huddle / celebration jog",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1332_3_8": {
   "category": "Misc",
@@ -77486,7 +78829,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jog, slow and turn back",
+   "desc": "P01 jogs forward, slows to a walk, loops around and walks back the way he came.",
+   "verdict": "usable",
+   "use": "Return to huddle after a play",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1348_1_8": {
   "category": "Misc",
@@ -81218,7 +82568,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Cartwheel celebration and jog back",
+   "desc": "P01 runs forward, throws a cartwheel/handspring at about 1.2-1.9 s (head near the ground, legs over), lands and jogs back in a loop.",
+   "verdict": "usable",
+   "use": "Touchdown celebration",
+   "detector_wrong": [
+    "spin (it is a cartwheel, not a spin move)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1507_1_7": {
   "category": "Misc",
@@ -82063,7 +83423,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rise from crouch, walk and turn back",
+   "desc": "P01 rises from a crouch holding the ball, walks forward, then turns about 180 deg right and walks back.",
+   "verdict": "usable",
+   "use": "Post-play walk back, get-up after a play",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1526_1": {
   "category": "Misc",
@@ -82178,7 +83545,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Run, stop and walk back",
+   "desc": "P01 runs forward, pulls up to a stand, then turns about 166 deg left and walks back.",
+   "verdict": "usable",
+   "use": "Post-play pull-up and walk back to the huddle",
+   "batch": "low_all_019"
+  }
  },
  "FOOTBALLNOV05_1530_1": {
   "category": "Misc",
@@ -85858,7 +87232,14 @@
   "review": [
    "near-duplicate of ['Gameplay_WR_DB_HandFighting_Near_L_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR run with left-arm hand fight loop",
+   "desc": "P01 runs forward with his left arm reaching out and fighting off an unseen defender throughout the 0.8 s loop.",
+   "verdict": "usable",
+   "use": "WR release vs press, hand fighting while running a route",
+   "batch": "low_all_019"
+  }
  },
  "Gameplay_WR_DB_HandFighting_Near_D3": {
   "category": "Misc",
@@ -86165,7 +87546,15 @@
   "review": [
    "near-duplicate of ['Gameplay_WR_DB_HandFighting_Far_L_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR run with left-arm hand fight loop",
+   "desc": "Same motion as the Far version: P01 runs forward fighting with his left arm.",
+   "verdict": "duplicate",
+   "use": "WR hand fighting on a route",
+   "notes": "duplicate of Gameplay_WR_DB_HandFighting_Far_L_D1 (frames identical)",
+   "batch": "low_all_019"
+  }
  },
  "GetSet_Brady": {
   "category": "Misc",
@@ -88012,7 +89401,14 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-point start, stunt cut right",
+   "desc": "P01 fires out of a 3-point stance, takes two steps forward and cuts about 70 deg to his right, ending upright.",
+   "verdict": "usable",
+   "use": "DL stunt/twist first move off the snap",
+   "batch": "low_all_019"
+  }
  },
  "IntialMove_3pt_Stunt_D7": {
   "category": "Misc",
@@ -88113,7 +89509,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-point start, stunt loop left",
+   "desc": "P01 fires out of a 3-point stance and loops about 90 deg to his left, standing up.",
+   "verdict": "usable",
+   "use": "DL stunt/twist first move off the snap",
+   "batch": "low_all_019"
+  }
  },
  "JJWatt_TD_Salute": {
   "category": "Misc",
@@ -88959,7 +90362,17 @@
   "review": [
    "near-duplicate of ['MADNAUG04_0049_1_reversed']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-point stance hold",
+   "desc": "P01 holds a 3-point stance in place with small weight shifts.",
+   "verdict": "usable",
+   "use": "Lineman pre-snap stance idle",
+   "detector_wrong": [
+    "end state on all fours (it is a 3-point stance)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNAUG04_0049_1_reversed": {
   "category": "Misc",
@@ -89060,7 +90473,18 @@
   "review": [
    "near-duplicate of ['MADNAUG04_0049_1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-point stance hold (reversed)",
+   "desc": "P01 holds a 3-point stance in place; looks the same as the forward version.",
+   "verdict": "duplicate",
+   "use": "Lineman pre-snap stance idle",
+   "notes": "duplicate of MADNAUG04_0049_1 (time-reversed copy of a near-static hold)",
+   "detector_wrong": [
+    "end state on all fours (it is a 3-point stance)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNAUG04_0127_1": {
   "category": "Misc",
@@ -89161,7 +90585,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "3-point stance get-off",
+   "desc": "P01 bursts forward out of a 3-point stance, taking his first step about 1 m.",
+   "verdict": "usable",
+   "use": "DL/OL first step off the snap",
+   "batch": "low_all_019"
+  }
  },
  "MADNAUG04_0325_1_6_LB_PointBack_At_Secondary_Directing": {
   "category": "Misc",
@@ -90759,7 +92190,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Heart-hands and punch celebration dance",
+   "desc": "P01 walks forward, makes a heart with his hands, throws punches and dances with a turn around 6.7 s, then walks off.",
+   "verdict": "usable",
+   "use": "Touchdown/big-play celebration",
+   "detector_wrong": [
+    "spin (a dance turn, not a spin move)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNMAR05_0461_1_JoeyGalloway_oneArmFlex": {
   "category": "Misc",
@@ -92213,7 +93654,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low turnaround, gathers ball and rises",
+   "desc": "P01 starts low, turns around reaching to the ground at about 0.6-0.9 s, then rises at about 1.5 s holding the ball and stands.",
+   "verdict": "usable",
+   "use": "Loose-ball scoop and stand / pick up the ball after a play",
+   "notes": "unclear whether the reach is a scoop or a low catch; ball only appears at 1.7 s",
+   "detector_wrong": [
+    "spin (a turn to reach the ball, not a spin move)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNMAY04_61_1": {
   "category": "Misc",
@@ -92666,7 +94118,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spike / hard throw down, turn away",
+   "desc": "P01 holds the ball, rears back and slams it down/forward at about 0.4-0.6 s, his body whipping around, then walks off.",
+   "verdict": "usable",
+   "use": "Ball spike celebration; possible throw-away look",
+   "detector_wrong": [
+    "spin (follow-through rotation of the throw)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNMAY04_72_2": {
   "category": "Misc",
@@ -93100,7 +94562,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR spin release mid-route",
+   "desc": "P01 runs forward, spins a full turn clockwise at about 0.4-1.0 s while keeping momentum, and runs on.",
+   "verdict": "usable",
+   "use": "WR spin to beat a jam/press, route release move",
+   "batch": "low_all_019"
+  }
  },
  "MADNNOV04_0411_2_IJ": {
   "category": "Misc",
@@ -93768,7 +95237,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "In-stride catch on the run",
+   "desc": "P01 runs forward and the ball arrives into his hands at about 0.7 s; he tucks it and keeps running.",
+   "verdict": "usable",
+   "use": "Receiver catch on a crossing/slant route without breaking stride",
+   "batch": "low_all_019"
+  }
  },
  "MADNNOV04_0463_1_5": {
   "category": "Misc",
@@ -94253,7 +95729,17 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dive and forward roll, pop up",
+   "desc": "P01 launches forward in a dive at about 0.2 s, lands on his hands and rolls over his shoulder (about 0.9-1.3 s), then comes up on his feet by 2.0 s.",
+   "verdict": "usable",
+   "use": "Diving miss with roll-out recovery (missed dive tackle, diving catch attempt)",
+   "detector_wrong": [
+    "hurdle (it is a dive and roll)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MADNOCT04_0584_Fall_D1hit_on_legs_fromD1_high_impact": {
   "category": "Misc",
@@ -95584,7 +97070,19 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Head-on tackle, both go to the ground",
+   "desc": "P02 stands with the ball; P01 drives into him at about 0.4 s and both go down by 1.0 s, P02 on his back with P01 on top. P01 then pushes up to his hands and knees.",
+   "verdict": "usable",
+   "use": "Open-field head-on tackle with the tackler landing on top",
+   "notes": "ball dot drifts to P01 on the ground (likely wrong); P02 is the carrier",
+   "detector_wrong": [
+    "stumble on P01 (he is the tackler)",
+    "secures_ball on P01"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MadnnoV04_0230_2_D1_hitRightShoulder_fromD2": {
   "category": "Misc",
@@ -96812,7 +98310,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Press jam, DB turns and trails",
+   "desc": "P02 faces P01 in press and jams him at about 0.2-0.4 s, then turns and runs alongside as P01 releases and both run forward.",
+   "verdict": "usable",
+   "use": "Press coverage jam and trail, WR release",
+   "batch": "low_all_019"
+  }
  },
  "Madnnov04_0735_2_DB_WR_Jam": {
   "category": "Misc",
@@ -98702,7 +100207,17 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, receiver upended onto back",
+   "desc": "P01 and P02 leap together; P02 hits P01 in the air, both fall at about 0.9 s, P01 lands on his back with the ball and P02 rolls off and stands by 1.9 s.",
+   "verdict": "usable",
+   "use": "Jump-ball collision, hit on a leaping receiver who holds on",
+   "detector_wrong": [
+    "tackle from behind (it is an in-air collision)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "MidAir_Collision_10_D7": {
   "category": "Misc",
@@ -98973,7 +100488,18 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, receiver spun down",
+   "desc": "P01 and P02 go up together; they collide and fall by 0.7-1.1 s, P01 lands on his side holding the ball and P02 gets up at 2.1 s and walks away.",
+   "verdict": "usable",
+   "use": "Jump-ball collision, receiver holds the catch while going down",
+   "detector_wrong": [
+    "tackle from his left (it is an in-air collision)",
+    "beats_man"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D1_Facing_D2": {
   "category": "Misc",
@@ -99246,7 +100772,19 @@
    "tag the name does not mention: pancake",
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both crash down",
+   "desc": "P01 and P02 jump and collide at the start; both land flat by 1.2 s. P01 gets to a sit/kneel while P02 lies down until about 5.5 s, then stands.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both down; slow get-up",
+   "notes": "usable window: 0.0-4.1 s",
+   "detector_wrong": [
+    "pancake (both are knocked down in the air)",
+    "beats_man"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D4_Facing_D7": {
   "category": "Misc",
@@ -100529,7 +102067,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both tangled on the ground",
+   "desc": "P01 and P02 collide in the air and land together in a tangle at about 0.5 s, lie there, then both get up around 3.0-3.3 s.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both fall, get-ups",
+   "detector_wrong": [
+    "pancake (both fall together)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D6_Facing_D4_v2": {
   "category": "Misc",
@@ -100783,7 +102331,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, receiver flipped",
+   "desc": "P01 leaps and is hit in the air by P02; P01 is flipped onto his back/head at about 1.1 s and P02 falls on him. They lie, then both get up by 4.2 s.",
+   "verdict": "usable",
+   "use": "Big hit on a leaping receiver, receiver upended",
+   "notes": "usable window: 0.0-4.4 s",
+   "detector_wrong": [
+    "pancake (P02 falls in the collision, not driven back by a block)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D6_Facing_D7": {
   "category": "Misc",
@@ -101051,7 +102610,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both down, P01 gets up",
+   "desc": "P01 and P02 collide in the air and both fall by 0.7 s; P01 rolls off and stands by about 3 s while P02 stays down.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both down",
+   "notes": "usable window: 0.0-2.6 s",
+   "detector_wrong": [
+    "pancake (both fall in the collision)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D6_Facing_D8": {
   "category": "Misc",
@@ -101329,7 +102899,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both down and up",
+   "desc": "P01 and P02 collide in the air and both land on the ground in a tangle at 0.6-0.7 s, then P02 gets up at 3.4 s and P01 at 4.3 s.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both down, get-ups",
+   "detector_wrong": [
+    "pancake (both fall in the collision)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D6_Facing_D8_v2": {
   "category": "Misc",
@@ -101607,7 +103187,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both down and up (v2)",
+   "desc": "P01 and P02 collide in the air, P02 tumbling over P01, both down by 0.8 s; P02 stands at 3.5 s and P01 at 4.8 s.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both down, get-ups",
+   "detector_wrong": [
+    "pancake (both fall in the collision)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D6_Facing_D8_v3": {
   "category": "Misc",
@@ -102130,7 +103720,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision, both laid out",
+   "desc": "P01 and P02 collide in the air, P02 driving through P01; both land flat by 1.0 s and get up about 3 s.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver, both laid out",
+   "detector_wrong": [
+    "pancake (both fall in the collision)",
+    "beats_man"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Mid_Air_Collision_Def_hit_D7_Facing_D2_Moving_Sideways": {
   "category": "Misc",
@@ -102393,7 +103994,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Mid-air collision moving sideways, both down",
+   "desc": "P01 and P02 jump while moving sideways and collide; both fall by about 1.2 s, P02 rolling over, then they roll apart and get up at 4.3-4.6 s.",
+   "verdict": "usable",
+   "use": "Defender hits a leaping receiver on a sideline-direction play",
+   "detector_wrong": [
+    "pancake (both fall in the collision)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Miller_TD_Kiss": {
   "category": "Misc",
@@ -102967,7 +104578,14 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leap over a pile, then turn back",
+   "desc": "P01 jumps high over an obstacle at about 0.1-0.6 s, lands, then turns around and walks back.",
+   "verdict": "usable",
+   "use": "Hurdle/leap over a fallen player (non-carrier), avoid-over the pile",
+   "batch": "low_all_019"
+  }
  },
  "Misc_NonBC_Avoid_Right_1_m0_D1": {
   "category": "Misc",
@@ -104139,7 +105757,19 @@
   "review": [
    "near-duplicate of ['NonBC_SideSplat_Right_PhysicPose_Loop']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lying face-down pose loop (left)",
+   "desc": "P01 lies still face-down on the ground for the whole loop.",
+   "verdict": "usable",
+   "use": "Downed player lying on the ground after a hit; ragdoll-settle pose",
+   "notes": "mirror of NonBC_SideSplat_Right_PhysicPose_Loop, not a copy; ball dot is wrong (non-carrier)",
+   "detector_wrong": [
+    "near-duplicate (it is the mirrored pose)",
+    "carrier role (NonBC = no ball)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "NonBC_SideSplat_Left_to_AllFours_v1": {
   "category": "Misc",
@@ -104494,7 +106124,19 @@
   "review": [
    "near-duplicate of ['NonBC_SideSplat_Left_PhysicPose_Loop']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lying face-down pose loop (right)",
+   "desc": "P01 lies still face-down on the ground for the whole loop, legs placed the mirror way of the Left version.",
+   "verdict": "usable",
+   "use": "Downed player lying on the ground after a hit; ragdoll-settle pose",
+   "notes": "mirror of NonBC_SideSplat_Left_PhysicPose_Loop, not a copy; ball dot is wrong (non-carrier)",
+   "detector_wrong": [
+    "near-duplicate (it is the mirrored pose)",
+    "carrier role (NonBC = no ball)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "NonBC_Sit_Physics_PoseLoop": {
   "category": "Misc",
@@ -105178,7 +106820,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "HB power handoff, QB boots left",
+   "desc": "P01 (HB) comes out of his stance and runs right; P02 (QB) meets him and hands off at about 1.4 s, then bootlegs away to the left while P01 runs on with the ball.",
+   "verdict": "usable",
+   "use": "Handoff mesh on HB power with QB bootleg fake",
+   "notes": "usable window: 0.0-1.9 s",
+   "detector_wrong": [
+    "whiff (it is the handoff mesh)",
+    "P01 receiver role (he is the HB)"
+   ],
+   "batch": "low_all_019"
+  }
  },
  "Normal_UC_HB_Power_RH2_TL_BootRT_v1": {
   "category": "Misc",
@@ -108236,7 +109890,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch on the run away from two defenders",
+   "desc": "P01 runs forward-right and secures a ball at about 0.3 s, then settles into a carry stance; P02 and P02_3 (P02_2 is drawn on top of P02_3, same track) shuffle back-left away from him and never touch him.",
+   "verdict": "usable",
+   "use": "receiver catch on the move with defenders drifting off (open catch), coverage men backpedalling/turning in zone",
+   "notes": "P02_2 and P02_3 have identical tracks (doubled man). No contest and no tackle attempt: the defenders move away from the catcher.",
+   "detector_wrong": [
+    "whiff",
+    "auto: contested catch"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "QPHR8AF5_Update_File_For_Next_Gen": {
   "category": "Misc",
@@ -108529,7 +110195,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low man rises and spins off a contact",
+   "desc": "P01_3 starts crouched in contact with P01_2, comes up and spins counter-clockwise off him at about 0.9 s, then drives away to his left; P01_2 drifts back to the left. P01 is hidden on top of P01_2 (same track).",
+   "verdict": "usable",
+   "use": "lineman/rusher spin off a block, carrier spinning out of a hold",
+   "notes": "Generic name, purpose unclear; P01 and P01_2 are the same track. Short (1.9 s) and ends on an end_snap for P01_3.",
+   "batch": "low_all_020"
+  }
  },
  "QPHRCAF3_Update_File_For_Next_Gen": {
   "category": "Misc",
@@ -109060,7 +110734,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crouched turn while securing the ball",
+   "desc": "P01 stands crouched and turns about 60 degrees to his left in place while bringing the ball in to his chest around 0.5 s.",
+   "verdict": "usable",
+   "use": "short catch-and-turn or ball tuck in place, receiver turning upfield after a low catch",
+   "notes": "Very short (0.97 s) and generic name; low value.",
+   "batch": "low_all_020"
+  }
  },
  "R5S1JBS2_jump_tip_ball_D1_SCHUNG": {
   "category": "Misc",
@@ -110599,7 +112281,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB first step from a 3-point stance to the outside right",
+   "desc": "P01 rises out of a three-point stance and runs forward, bending his path to his right (outside) over 2.7 m.",
+   "verdict": "usable",
+   "use": "halfback first step on an outside run to the right (toss/stretch), I-formation start",
+   "batch": "low_all_020"
+  }
  },
  "RB_3pt_InitialMove_RightToMiddle": {
   "category": "Misc",
@@ -111608,7 +113297,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Touchdown bow celebration",
+   "desc": "P01 walks forward, takes the ball in both hands and bows deeply at about 2.2 s, straightens up, then turns and walks back the way he came.",
+   "verdict": "usable",
+   "use": "touchdown celebration (bow), end-zone cut-scene",
+   "notes": "Bow is at about 2.0-3.0 s; the rest is walk-in / walk-off.",
+   "batch": "low_all_020"
+  }
  },
  "Set_Med_D1_Dec09_1162_1": {
   "category": "Misc",
@@ -113526,7 +115223,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Positive walk with fist pumps",
+   "desc": "P01 walks forward 7 m with a bouncy step, pumping his arms and gesturing upward as he goes.",
+   "verdict": "usable",
+   "use": "post-play positive reaction walk, celebration walk back to the huddle",
+   "batch": "low_all_020"
+  }
  },
  "Small_Moments_15_Positive_Var23": {
   "category": "Misc",
@@ -114879,7 +116583,21 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Under-centre sweep handoff, QB reverse-out and boot",
+   "desc": "P02 (the QB) reverse-pivots away from the line and meets P01 (the halfback), who runs across to his right and takes the handoff at about 1.0-1.2 s; P02 keeps turning and carries out the bootleg fake while P01 runs on.",
+   "verdict": "usable",
+   "use": "HB sweep handoff from under centre with a QB boot fake; handoff mesh reference",
+   "notes": "P02 is the QB, not a defender; the contact at 1.0 s is the handoff mesh, not a contested catch. P01's 'juke' is the sweep path bend.",
+   "detector_wrong": [
+    "spin",
+    "juke",
+    "auto: contested catch",
+    "role: P02 defender (he is the QB)"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Stewart_TD_Frontsplay": {
   "category": "Misc",
@@ -118315,7 +120033,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR change-up stutter then go",
+   "desc": "P01 comes off the line, sinks his hips in a stutter (change of pace) at about 0.7-1.0 s, then accelerates away forward-right.",
+   "verdict": "usable",
+   "use": "receiver release with a stutter/change-of-pace before a go route",
+   "batch": "low_all_020"
+  }
  },
  "WR_ChangeUp_ToD2_ToGo_Good_v1": {
   "category": "Misc",
@@ -118780,7 +120505,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR comeback break then cut back left",
+   "desc": "P01 runs forward, plants and turns back to his right on a comeback at about 1.0 s, then whips round and runs off to his left.",
+   "verdict": "usable",
+   "use": "receiver double move: comeback then break outside/upfield",
+   "notes": "The 270-degree turn is a route break (comeback plus re-cut), not a ball-carrier spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "WR_CutMove_ComebackRightToCutLeft_10sp_Good_v1": {
   "category": "Misc",
@@ -118904,7 +120640,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR comeback break then cut back left (good grade)",
+   "desc": "P01 runs forward, plants and turns back to his right at about 1.1-1.4 s, then turns again and runs off to his left.",
+   "verdict": "usable",
+   "use": "receiver double move: comeback then break; lower-rated receiver version",
+   "notes": "Slower variant of the _Elite_v1 clip. The turn is a route break, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "WR_CutMove_CornerAndUp_11sp_Elite_v1": {
   "category": "Misc",
@@ -120862,7 +122609,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR slant left then break to the corner",
+   "desc": "P01 releases on a slant to his left, then rounds his path over to his right and heads away toward the corner.",
+   "verdict": "usable",
+   "use": "receiver slant-corner double move",
+   "batch": "low_all_020"
+  }
  },
  "WR_CutMove_SlantLeftToCorner_08sp_Good_v1": {
   "category": "Misc",
@@ -121568,7 +123322,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR slant left, curl, then up",
+   "desc": "P01 runs a slant forward-left, turns back on a curl at about 1.2-1.8 s, then turns upfield again and keeps running.",
+   "verdict": "usable",
+   "use": "receiver slant-curl-and-go double move",
+   "batch": "low_all_020"
+  }
  },
  "WR_CutMoves_12_3447_ComeBackNormal": {
   "category": "Misc",
@@ -122398,7 +124159,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR slips on a 90-degree cut and recovers",
+   "desc": "P01 runs forward, plants for a 90-degree cut to his right and slips, dropping to a hand near the ground at about 0.6-1.0 s, then gets up and runs off to his right.",
+   "verdict": "usable",
+   "use": "receiver slipping on a route break (route jumped / incompletion), stumble and recover",
+   "batch": "low_all_020"
+  }
  },
  "WR_CutSmash_180deg_FBOCT_0224_2": {
   "category": "Misc",
@@ -123010,7 +124778,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet sweep handoff, jet man",
+   "desc": "P01 (jet man from the right slot) runs across and takes the ball from P02 (the wildcat back) at the mesh around 1.2-1.3 s, then keeps running; P02 turns away after the exchange.",
+   "verdict": "usable",
+   "use": "wildcat jet sweep exchange, jet motion handoff",
+   "notes": "This is a handoff mesh, not a missed tackle. Ball dots show on both men after the mesh; judge by the run, P01 carries on at speed.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "WR_RightSlot_SG_JetSweep_RH9_Wildcat_Opposite_v1": {
   "category": "Misc",
@@ -123452,7 +125231,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet motion with power fake",
+   "desc": "P01 starts beside P02, runs a long jet motion across to his left and meets P02 at the mesh at about 3.6 s; P02 crouches and runs off the other way low (the power run) while P01 carries on as the decoy.",
+   "verdict": "usable",
+   "use": "wildcat jet fake with a power keep; jet motion pre-snap",
+   "notes": "Mesh at 3.6 s, not a missed tackle; about 3 s of pre-snap motion before it. Who keeps the ball is not certain from the sheet (dots on both).",
+   "detector_wrong": [
+    "whiff",
+    "juke"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "White_TD_Wobble": {
   "category": "Misc",
@@ -123811,7 +125602,20 @@
   "review": [
    "near-duplicate of ['Wildcat_Jet_Sweep_HB_on_Rt_at_10y']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet sweep, HB on left, 10 y",
+   "desc": "P01 (wildcat back) takes the snap and meets P02 crossing to P01's right at about 0.5 s, handing him the ball; P01 then carries out his fake forward-left.",
+   "verdict": "usable",
+   "use": "wildcat jet sweep mesh (back's side), handoff to a jet man",
+   "notes": "Mirror of Wildcat_Jet_Sweep_HB_on_Rt_at_10y, not a duplicate.",
+   "detector_wrong": [
+    "near-duplicate of ['Wildcat_Jet_Sweep_HB_on_Rt_at_10y']",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Wildcat_Jet_Sweep_HB_on_Lt_at_10y_PA": {
   "category": "Misc",
@@ -124273,7 +126077,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet sweep, HB on left, 13 y",
+   "desc": "P01 (wildcat back) takes the snap and hands to P02, who crosses to P01's right, at about 1.0 s; P01 then carries out the fake forward-left.",
+   "verdict": "usable",
+   "use": "wildcat jet sweep mesh with a deeper back",
+   "notes": "Handoff, not a missed tackle.",
+   "detector_wrong": [
+    "whiff",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Wildcat_Jet_Sweep_HB_on_Lt_at_13y_PA": {
   "category": "Misc",
@@ -124492,7 +126309,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet fake play-action, HB on left",
+   "desc": "P01 (wildcat back) fakes the jet sweep to P02 at about 1.0 s, keeps the ball and settles into a passing stance with the ball at his chest while P02 runs on across.",
+   "verdict": "usable",
+   "use": "wildcat play-action off jet motion, back keeping to pass",
+   "notes": "Fake handoff, not a missed tackle; P01 ends set to throw.",
+   "detector_wrong": [
+    "whiff",
+    "juke"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Wildcat_Jet_Sweep_HB_on_Rt_at_10y": {
   "category": "Misc",
@@ -124746,7 +126575,21 @@
    "tag the name does not mention: whiff",
    "near-duplicate of ['Wildcat_Jet_Sweep_HB_on_Lt_at_10y']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet sweep, HB on right, 10 y",
+   "desc": "P01 (wildcat back) takes the snap and meets P02 crossing to P01's left at about 0.5 s, handing him the ball; P01 then carries out his fake forward-right.",
+   "verdict": "usable",
+   "use": "wildcat jet sweep mesh (back's side), handoff to a jet man",
+   "notes": "Mirror of Wildcat_Jet_Sweep_HB_on_Lt_at_10y, not a duplicate.",
+   "detector_wrong": [
+    "whiff",
+    "near-duplicate of ['Wildcat_Jet_Sweep_HB_on_Lt_at_10y']",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Wildcat_Jet_Sweep_HB_on_Rt_at_13y": {
   "category": "Misc",
@@ -124979,7 +126822,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat jet sweep, HB on right, 13 y",
+   "desc": "P01 (wildcat back) takes the snap and hands to P02, who crosses to P01's left, at about 1.0 s; P01 then carries out the fake forward-right.",
+   "verdict": "usable",
+   "use": "wildcat jet sweep mesh with a deeper back",
+   "notes": "Handoff, not a missed tackle.",
+   "detector_wrong": [
+    "whiff",
+    "juke",
+    "beats_man"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "Wildcat_Jet_Sweep_HB_on_Rt_at_13y_PA": {
   "category": "Misc",
@@ -126486,7 +128342,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing idle holding the ball",
+   "desc": "P01 walks a couple of steps, takes the ball to his chest and stands holding it, shuffling and turning slowly to look around for the rest of the clip.",
+   "verdict": "usable",
+   "use": "player or official standing with the ball between plays, ball spot idle",
+   "notes": "Long (10.8 s) mostly idle; foot slide flag is from the slow shuffles.",
+   "batch": "low_all_020"
+  }
  },
  "b1179ffc8fb31639": {
   "category": "Misc",
@@ -127355,7 +129219,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk forward with a look and gesture to the left",
+   "desc": "P01 walks forward about 14.5 m, turning his upper body to his left and raising an arm at about 3.5-4.9 s, then carries on walking.",
+   "verdict": "usable",
+   "use": "walk back to the huddle / between-play walk with a signal or look",
+   "batch": "low_all_020"
+  }
  },
  "c5ed12c2a1a68419": {
   "category": "Misc",
@@ -128284,7 +130155,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Walk with a slow look-around turn",
+   "desc": "P01 walks forward-left about 15 m, turning a full circle to look behind him at about 3.9-5.2 s, and ends with arms out.",
+   "verdict": "usable",
+   "use": "between-play walk, player looking around on the way to the huddle",
+   "notes": "The turn is a slow walking look-around (1.6 m/s), not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "d78ff829fb1f4956": {
   "category": "Misc",

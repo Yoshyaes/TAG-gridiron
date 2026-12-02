@@ -41,6 +41,7 @@
 #include "Render/Coords.h"
 #include "Sim/Types.h"
 #include "Sim/PlaySim.h"
+#include "Sim/DiveCaps.h"
 #include "Sim/Abilities.h"
 #include "Game/TagContact.h"
 #include "Game/TacklePlan.h"
@@ -1130,18 +1131,23 @@ void FAthleteAssets::LoadPackTurnovers()
 			All.Add(R.RP);
 			Ints->Add(MoveTemp(R));
 		}
-	if (Root->TryGetArrayField(TEXT("dives"), L))
-		for (const TSharedPtr<FJsonValue>& V : *L)
-		{
-			const TSharedPtr<FJsonObject>* O = nullptr;
-			if (!V.IsValid() || !V->TryGetObject(O) || !O) continue;
-			FDiveRow R;
-			R.P = Path((*O)->GetStringField(TEXT("Cat")), (*O)->GetStringField(TEXT("Name")));
-			R.D.Name = (*O)->GetStringField(TEXT("Name"));
-			R.D.Touch = F(*O, TEXT("Touch")); R.D.Reach = F(*O, TEXT("Reach")); R.D.V0 = F(*O, TEXT("V0"));
-			All.Add(R.P);
-			Dives->Add(MoveTemp(R));
-		}
+	// the dives the sim commits a man to (Sim/DiveCaps.h, Tools/Anim/dive_table.py - pack_fix.json's "out" already
+	// applied there; checked again here)
+	for (int32 k = 0; k < tag::dvcap::kNumCaps; ++k)
+	{
+		const FString N = UTF8_TO_TCHAR(tag::dvcap::kCaps[k].key);
+		if (PackFixedOut(N, TEXT("PackDives"))) continue;
+		FString Cat;
+		const TSharedPtr<FJsonObject>* E = PackIndex.Find(N);
+		if (!(E && E->IsValid() && (*E)->TryGetStringField(TEXT("cat"), Cat))) continue;
+		FDiveRow R;
+		R.P = Path(Cat, N);
+		R.D.Name = N;
+		R.D.Touch = tag::dvcap::kCaps[k].touch;
+		R.D.Cap = k;
+		All.Add(R.P);
+		Dives->Add(MoveTemp(R));
+	}
 	if (!All.Num()) return;
 	const double T0 = FPlatformTime::Seconds();
 	TurnoverHandle = TurnoverStreamer.RequestAsyncLoad(All, FStreamableDelegate::CreateLambda([this, Strips, Ints, Dives, T0]
@@ -4968,49 +4974,58 @@ void AAthlete::PlaySlide()
 	PlayDiveAttempt();  // (no slide capture in this pack: the layout at least takes him to the turf)
 }
 
-bool AAthlete::PlayLooseDive(float TouchIn, const FVector& AtW)
+bool AAthlete::PlayLooseDive(int32 Cap, float From, float YawW)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
 	if (!A.PackDives.Num() || bRagdoll || bFalling || bGettingUp) return false;
 	// (nor a man still on the turf from the last one: a running dive played from there sprang him off his back, hips 15 ->
 	// 111 cm in five frames - to14 c032)
 	if (PelvisZ() < 45.f) return false;
-	// the capture whose travel from where it would start to its touch is what is left between him and the ball, and whose
-	// run-in speed is nearest his (a man standing over the ball does not go down off a sprinter's dive)
-	FVector To = AtW - GetActorLocation();
-	To.Z = 0.f;
-	const float Gap = static_cast<float>(To.Size());
-	const float Sp = static_cast<float>(LastVelW.Size2D()) / 100.f;
-	const float Lead = FMath::Clamp(TouchIn, 0.1f, 0.6f);
-	const FAthleteAssets::FPackDive* Best = nullptr;
-	float BestCost = 1e9f, BestFrom = 0.f;
-	static int32 GDiveSeq = 0;
-	const int32 Seq = GDiveSeq++;
-	for (int32 k = 0; k < A.PackDives.Num(); ++k)
+	// the sim's capture (it moves him on its root path from From: Ent::diveCap); one not loaded: the loaded dive whose
+	// touch comes nearest the same time on (a stand-in - the sim's path and the drawn one then part)
+	const FAthleteAssets::FPackDive* D = A.PackDives.FindByPredicate([Cap](const FAthleteAssets::FPackDive& X) { return X.Cap == Cap; });
+	float At = From;
+	bool bStandIn = false;
+	if (!D && Cap >= 0 && Cap < tag::dvcap::kNumCaps)
 	{
-		const FAthleteAssets::FPackDive& D = A.PackDives[(k + Seq) % A.PackDives.Num()];
-		const float From = FMath::Max(0.f, D.Touch - Lead);
-		const FVector Tr = D.Anim->ExtractRootMotionFromRange(From, D.Touch, FAnimExtractContext(0.0, true)).GetTranslation();
-		// (the capture's hands are ahead of its root at the touch: a dive reaches about a body length past where the root is)
-		const float Left = static_cast<float>(Tr.Size2D()) + 90.f;
-		const float Cost = FMath::Abs(Left - Gap) + 40.f * FMath::Abs(D.V0 - Sp) + (k ? 1.f : 0.f);
-		if (Cost < BestCost) { BestCost = Cost; Best = &D; BestFrom = From; }
+		const float In = tag::dvcap::kCaps[Cap].touch - From;
+		float Best = 1e9f;
+		for (const FAthleteAssets::FPackDive& X : A.PackDives)
+			if (X.Anim && FMath::Abs(X.Touch - In) < Best) { Best = FMath::Abs(X.Touch - In); D = &X; }
+		if (D) At = FMath::Max(0.f, D->Touch - In);
+		bStandIn = true;
+	}
+	if (!D || !D->Anim) return false;
+	// face the dive: the capture goes where he faces. A little of the turn now, the rest at the man's turn rate in Drive (the
+	// sim faces him down the capture's root): put on in one frame, a man 120-190 deg off it swung his whole body round,
+	// head and feet 50-90 cm (to13 c002, c026)
+	SmoothedYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(SmoothedYaw, YawW), -25.f, 25.f);
+	SetActorRotation(FRotator(0, SmoothedYaw, 0));
+	PlayOneShotFrom(D->Anim, At);
+	OneShotRate = 1.f;
+	OneShotLeft = FMath::Max(0.05f, D->Anim->GetPlayLength() - At - 0.07f);
+	UE_LOG(LogTemp, Display, TEXT("TAG loose ball dive #%d: %s from %.2f s (touch in %.2f s)%s"), Player ? Player->number : -1, *D->Name, At, D->Touch - At,
+		bStandIn ? TEXT(" stand-in") : TEXT(""));
+	return true;
+}
+
+bool AAthlete::PlayLooseDiveAt(const FVector& AtW)
+{
+	// a man the ball came to without a dive, going down on it where he is: the dive whose hands come down nearest its own
+	// first frame (Sim/DiveCaps.h), facing the ball
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	const FAthleteAssets::FPackDive* Best = nullptr;
+	float BestReach = 1e9f;
+	for (const FAthleteAssets::FPackDive& X : A.PackDives)
+	{
+		const tag::dvcap::Cap& C = tag::dvcap::kCaps[X.Cap];
+		const float R = FMath::Sqrt(C.handX * C.handX + C.handY * C.handY);
+		if (X.Anim && R < BestReach) { BestReach = R; Best = &X; }
 	}
 	if (!Best) return false;
-	// face the ball: the dive goes where he faces. A little of the turn now, the rest at the man's turn rate in Drive (the
-	// sim faces him down the dive): put on the ball's heading in one frame, a man 120-190 deg off it swung his whole body
-	// round, head and feet 50-90 cm (to13 c002, c026)
-	if (Gap > 30.f)
-	{
-		SmoothedYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(SmoothedYaw, To.Rotation().Yaw), -25.f, 25.f);
-		SetActorRotation(FRotator(0, SmoothedYaw, 0));
-	}
-	PlayOneShotFrom(Best->Anim, BestFrom);
-	OneShotRate = 1.f;
-	OneShotLeft = FMath::Max(0.05f, Best->Anim->GetPlayLength() - BestFrom - 0.07f);
-	UE_LOG(LogTemp, Display, TEXT("TAG loose ball dive #%d: %s from %.2f s (touch in %.2f s, %.0f cm to the ball, cost %.0f)"), Player ? Player->number : -1,
-		*Best->Name, BestFrom, Lead, Gap, BestCost);
-	return true;
+	FVector To = AtW - GetActorLocation();
+	To.Z = 0.f;
+	return PlayLooseDive(Best->Cap, 0.f, To.SizeSquared2D() > 900.f ? static_cast<float>(To.Rotation().Yaw) : SmoothedYaw);
 }
 
 bool AAthlete::PlayScoop()

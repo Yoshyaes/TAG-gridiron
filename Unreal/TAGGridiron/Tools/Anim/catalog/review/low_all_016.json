@@ -1,0 +1,3185 @@
+{
+ "batch": "low_all_016",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_016.json",
+ "items": [
+  {
+   "capture": "2013_FE_Player_BentOver_Pain_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_BentOver_Pain_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_BentOver_Pain_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.52
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Kneeling bent over in pain (pose)",
+    "desc": "P01 is down on one knee, bent far forward with a hand toward the ground, as if hurt. Single held frame.",
+    "verdict": "usable",
+    "use": "Injury / pain pose for menus or a hurt-player cutaway; could be a hold frame after a hard hit.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": [
+     "auto title: on all fours (he is on one knee, bent over)"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Clap_Neutral_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Clap_Neutral_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Clap_Neutral_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.679,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing clap (pose)",
+    "desc": "P01 stands upright with both hands together in front of his chest, mid-clap. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose; sideline or huddle clap hold frame.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Fall_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Fall_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Fall_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.725,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Mid-fall pose with ball",
+    "desc": "P01 is frozen mid-fall, leaning far forward with a leg kicked back and the ball tucked at his chest. Single held frame.",
+    "verdict": "usable",
+    "use": "Menu/loading-screen action pose (ball carrier going down). Not a fall animation.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. The name suggests a fall but it is only one frame of one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_GetReady_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_GetReady_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: on knees",
+   "auto_desc": "P01 (player): ends on knees.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_GetReady_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.53
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lunge / getting-ready pose",
+    "desc": "P01 is in a deep forward lunge, back knee near the ground, arms bent in front. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose (pre-game ready, stretching).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Hat_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Hat_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Hat_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.829,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, hand at cap (pose)",
+    "desc": "P01 stands upright with one hand raised to his head as if touching a cap. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose (sideline, cap tip).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Neutral_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Neutral_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: on knees",
+   "auto_desc": "P01 (player): ends on knees.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Neutral_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.51
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Taking a knee (pose)",
+    "desc": "P01 is down on one knee, upright torso, forearm resting on the front knee. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose; sideline take-a-knee hold frame (injury timeout, prayer).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Neutral_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Neutral_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Neutral_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.852,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing neutral, arm out (pose)",
+    "desc": "P01 stands with feet apart, one arm hanging and the other slightly out to the side. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu idle pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Neutral_Var3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Neutral_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Neutral_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.868,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing neutral (pose)",
+    "desc": "P01 stands relaxed, feet staggered, arms loosely at his sides. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu idle pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Neutral_Var4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Neutral_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Neutral_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.786,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing with ball at chest (pose)",
+    "desc": "P01 stands relaxed holding the ball in front of his chest with both hands. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose (player card with ball).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Point_Neutral_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Point_Neutral_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Point_Neutral_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing point forward (pose)",
+    "desc": "P01 stands with one arm stretched straight forward, pointing. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pose; pointing hold frame (first-down point, calling out).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Point_Neutral_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Point_Neutral_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Point_Neutral_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.882,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing point, arm raised (pose)",
+    "desc": "P01 stands with one forearm raised forward and up, pointing ahead/up. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pointing pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Point_Neutral_Var3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Point_Neutral_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Point_Neutral_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing point, bent arm (pose)",
+    "desc": "P01 stands in a staggered stance with one hand raised near his face, pointing forward. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu pointing pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_ShakeHand_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_ShakeHand_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_ShakeHand_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Handshake reach (pose)",
+    "desc": "P01 stands upright with one hand held out in front at waist height, as in a handshake. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu handshake pose; postgame handshake hold frame (needs a partner).",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_ShakeHand_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_ShakeHand_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P02 (player): ends standing.",
+   "review_reasons": [
+    "quality: P02 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_ShakeHand_Var2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Handshake reach, stepping (pose)",
+    "desc": "The man (labelled P02) stands in a stride with one arm reaching forward for a handshake. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu handshake pose; postgame handshake hold frame.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. The only man is labelled P02 (no P01 in the capture).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Signal_Frustrated_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Signal_Frustrated_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Signal_Frustrated_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.92,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Frustrated, arms out (pose)",
+    "desc": "P01 stands in a stride, leaning back slightly with both hands out in front, palms up, as if complaining. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu frustration pose; complaint to the ref hold frame.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Neutral_Var4_FP",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Stand_Neutral_Var4_FP.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_BigWin_Coach_Var1_FP__MG01",
+    "2013_FE_Coach_Walk_Neutral_Var1_FP__MG01",
+    "2013_FE_Injury_Bench_Var1__X01_2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Neutral_Var4_FP__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing at attention (pose)",
+    "desc": "P01 stands straight with arms hanging at his sides. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu idle stand; T-pose-like neutral hold.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion. Flagged near-duplicate of coach/bench stills only because all are plain one-frame stands; a separate capture, not a copy.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Talk_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Talk_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Talk_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.946,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing talking, hands up (pose)",
+    "desc": "P01 stands upright with both forearms raised in front of his chest, gesturing as if talking. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu talk pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.812,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB athletic stance (pose)",
+    "desc": "P01 is in an athletic crouch, knees bent, both hands together at chest height as if holding the ball. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose; QB ready/set hold frame.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.578,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB stance, ball at chest (pose)",
+    "desc": "P01 crouches slightly, knees bent, holding the ball at his chest with both hands. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.568,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB crouch, ball held high (pose)",
+    "desc": "P01 is in a knees-bent stance holding the ball up near his chest/shoulder. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.05
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.915,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB standing, hands up (pose)",
+    "desc": "P01 stands upright with both hands raised in front of his face, as if about to throw or catch. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.736,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB crouch, arms forward (pose)",
+    "desc": "P01 is in a knees-bent crouch with both arms reaching forward. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var6",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var6.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var6__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB throwing stride, arm cocked (pose)",
+    "desc": "P01 strides forward in a long lunge with the throwing arm drawn far back. Single held frame of a throw.",
+    "verdict": "usable",
+    "use": "Front-end/menu QB throwing pose; loading-screen action shot.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QBPose_Var7",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_QBPose_Var7.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_QBPose_Var7__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.69,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB ready crouch (pose)",
+    "desc": "P01 is in a knees-bent ready stance with one hand raised. Practically a single frame (0.10 s).",
+    "verdict": "usable",
+    "use": "Front-end/menu QB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_RBPose_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_RBPose_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_RBPose_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.724,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB running stride with ball (pose)",
+    "desc": "P01 is in a long forward running stride, back leg extended, ball tucked at his chest. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu RB action pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_RBPose_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_RBPose_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_RBPose_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.904,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB driving forward lean (pose)",
+    "desc": "P01 leans hard forward in a driving stride, back leg stretched far behind and arms bent in front. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu RB action pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_RBPose_Var3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_RBPose_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_RBPose_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.857,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB low crouch (pose)",
+    "desc": "P01 is in a deep crouch with knees bent and head forward over his feet, arms tucked in. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu RB pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_RB_Move_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_RB_Move_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_2013_FE_RB_Move_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.937,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB cutting stride (pose)",
+    "desc": "P01 leans forward in a running stride, one arm swung back high, legs mid-cut. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu RB action pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_RB_Move_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_RB_Move_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_2013_FE_RB_Move_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB stride with ball (pose)",
+    "desc": "P01 is in a slight crouch mid-stride with the ball held at his chest and the free arm out to the side. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu RB action pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Retirement_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Retirement_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Retirement_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.655,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Retirement wave (pose)",
+    "desc": "P01 stands in a stride with one hand raised near his head, as if waving goodbye. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu retirement screen pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Victory_LB_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Victory_LB_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Victory_LB_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.919,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "LB victory stance (pose)",
+    "desc": "P01 stands with knees slightly bent and arms forward at his sides. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu victory pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Victory_RB_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Victory_RB_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_2013_FE_Victory_RB_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.937,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB victory stride (pose)",
+    "desc": "P01 stands in a stride with one knee lifted and an arm raised, a celebratory step. Single held frame.",
+    "verdict": "usable",
+    "use": "Front-end/menu victory pose.",
+    "notes": "Front-end still (one frame, 0.07 s): a menu/roster pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_Chal_PlayerDisappointed_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_Chal_PlayerDisappointed_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.17,
+   "n_men": 1,
+   "auto_title": "Walk forward 2.5 m",
+   "auto_desc": "P03 (player): moves 2.5 m forward, holds an arm out straight at 2.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P03 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.43,
+     "what": "arm extended",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Chal_PlayerDisappointed_Var1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.48,
+     "travel_dir_deg": 8.0,
+     "turn_deg": 19.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.43,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.35,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": 50.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.9,
+       "net_m": 0.35
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Disappointed walk-around",
+    "desc": "The man (P03) steps forward, stops and wanders a few steps in place with hands near his hips, head down, over about 5 s.",
+    "verdict": "usable",
+    "use": "Post-play dejection for a player who gave up a big play or missed; idle after a failed down.",
+    "notes": "Only man is labelled P03. Small foot slide flagged; not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_PC_Generic_ChestMouthSky",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_PC_Generic_ChestMouthSky.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 1,
+   "auto_title": "Jog forward 5.5 m",
+   "auto_desc": "P01 (player): moves 5.5 m forward, holds an arm out straight at 2.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PC_Generic_ChestMouthSky__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.47,
+     "travel_dir_deg": -3.0,
+     "turn_deg": -1.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.2,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.29,
+      "spin": {
+       "hips_turn": 18.0,
+       "shoulders_turn": 3.0,
+       "over_s": 1.93,
+       "path_turn": 3.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.6,
+       "net_m": -0.29
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk, chest thump, point to sky",
+    "desc": "P01 walks forward about 5 m, thumps his chest, brings a hand to his mouth and then raises an arm to point at the sky.",
+    "verdict": "usable",
+    "use": "Post-touchdown or big-play celebration while walking back; pre-game intro.",
+    "notes": "Walking pace (about 1.6 m/s), not a jog.",
+    "detector_wrong": [
+     "auto title: Jog forward (it is a walk)"
+    ]
+   }
+  },
+  {
+   "capture": "2014_PC_Generic_PlaceBall_CrossArms",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_PC_Generic_PlaceBall_CrossArms.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.13,
+   "n_men": 1,
+   "auto_title": "Jog back and right 1.3 m, turns 226 deg left",
+   "auto_desc": "P01 (carrier): moves 1.3 m back and right, turns 226 deg left, holds an arm out straight at 0.63 s, secures the ball at 2.03 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PC_Generic_PlaceBall_CrossArms__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.32,
+     "travel_dir_deg": -138.0,
+     "turn_deg": 226.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.03,
+       "hands_together_t": 2.03,
+       "hands_gap": 0.13
+      },
+      "arm_extended": {
+       "t": 0.63,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.88,
+      "spin": {
+       "hips_turn": 240.0,
+       "shoulders_turn": 235.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 0.2,
+       "net_m": -0.88
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Bend to the ball, then cross arms",
+    "desc": "P01 bends down at about 0.6-0.8 s at the ball, stands, and holds his arms folded at his chest for a few seconds before turning and walking off.",
+    "verdict": "usable",
+    "use": "Post-touchdown/score celebration (set the ball down, arms crossed pose); player card.",
+    "notes": "The ball dot from 2.0 s sits on the folded arms; read the hands, not the dot.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_PI_Player_Lock_elbows_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_PI_Player_Lock_elbows_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.3,
+   "n_men": 4,
+   "auto_title": "Spin move by the player, does not get past",
+   "auto_desc": "First contact at 2.13 s. P01 (player): moves 2.9 m forward, ends standing. P02 (player): moves 4.1 m forward, turns 317 deg right, spin at 3.23 s, ends standing. P03 (player): moves 3.4 m forward, ends standing. P04 (player): moves 4.1 m forward, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 2.13,
+   "key_moments": [
+    {
+     "t": 2.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 3.23,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PI_Player_Lock_elbows_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.86,
+     "travel_dir_deg": 7.0,
+     "turn_deg": -2.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.33,
+      "spin": {
+       "hips_turn": 98.0,
+       "shoulders_turn": 121.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.0,
+       "net_m": 0.33
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PI_Player_Lock_elbows_Var2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.08,
+     "travel_dir_deg": 25.0,
+     "turn_deg": -317.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 3.23,
+       "turn": -334.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 1.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.73,
+      "spin": {
+       "hips_turn": -334.0,
+       "shoulders_turn": -302.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.6,
+       "net_m": 1.73
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PI_Player_Lock_elbows_Var2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.39,
+     "travel_dir_deg": 8.0,
+     "turn_deg": 3.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.46,
+      "spin": {
+       "hips_turn": 36.0,
+       "shoulders_turn": -2.0,
+       "over_s": 0.77,
+       "path_turn": 32.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.3,
+       "net_m": 0.46
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P04": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_PI_Player_Lock_elbows_Var2__P04",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.09,
+     "travel_dir_deg": 21.0,
+     "turn_deg": 14.0,
+     "peak_speed": 1.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.49,
+      "spin": {
+       "hips_turn": -65.0,
+       "shoulders_turn": -76.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.6,
+       "net_m": 1.49
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Two pairs meet and lock elbows",
+    "desc": "P01 and P02 jog toward each other, hook elbows at about 2.1 s and swing round together before letting go; P03 and P04 do the same at about 2.4-2.8 s.",
+    "verdict": "usable",
+    "use": "Pre-game intro / warm-up teammate greeting; celebration between teammates.",
+    "notes": "P02's 'spin' is the elbow-lock swing, not a move past anyone.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin",
+     "auto title: Spin move by the player, does not get past"
+    ]
+   }
+  },
+  {
+   "capture": "2014_Showgloves_to_Crowd_BearClaws",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_Showgloves_to_Crowd_BearClaws.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.4,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2014_Showgloves_to_Crowd_BearClaws_Headshake",
+    "2014_Showgloves_to_Crowd_ClosedTriangle",
+    "2014_Showgloves_to_Crowd_ClosedTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_FullSpread",
+    "2014_Showgloves_to_Crowd_FullSpread_HeadShake",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake",
+    "2014_Showgloves_to_Crowd_SmallDiamond",
+    "2014_Showgloves_to_Crowd_SmallDiamond_Headshake",
+    "2014_Showgloves_to_Crowd_SmallTriangle",
+    "2014_Showgloves_to_Crowd_SmallTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_StraightUpDown",
+    "2014_Showgloves_to_Crowd_StraightUpDown_HeadShake",
+    "2014_Showgloves_to_Crowd_The_U",
+    "2014_Showgloves_to_Crowd_The_U_Headshake",
+    "2014_Showgloves_to_Crowd_WarEagle",
+    "2014_Showgloves_to_Crowd_WarEagle_Headshake"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Showgloves_to_Crowd_BearClaws__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.622,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Show gloves to crowd - bear claws",
+    "desc": "P01 stands still with both hands raised in front of his chest/face, showing the backs of his gloves to the crowd, for 2.4 s.",
+    "verdict": "usable",
+    "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+    "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_Showgloves_to_Crowd_BearClaws_Headshake",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_Showgloves_to_Crowd_BearClaws_Headshake.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.4,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2014_Showgloves_to_Crowd_BearClaws",
+    "2014_Showgloves_to_Crowd_ClosedTriangle",
+    "2014_Showgloves_to_Crowd_ClosedTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_FullSpread",
+    "2014_Showgloves_to_Crowd_FullSpread_HeadShake",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake",
+    "2014_Showgloves_to_Crowd_SmallDiamond",
+    "2014_Showgloves_to_Crowd_SmallDiamond_Headshake",
+    "2014_Showgloves_to_Crowd_SmallTriangle",
+    "2014_Showgloves_to_Crowd_SmallTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_StraightUpDown",
+    "2014_Showgloves_to_Crowd_StraightUpDown_HeadShake",
+    "2014_Showgloves_to_Crowd_The_U",
+    "2014_Showgloves_to_Crowd_The_U_Headshake",
+    "2014_Showgloves_to_Crowd_WarEagle",
+    "2014_Showgloves_to_Crowd_WarEagle_Headshake"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Showgloves_to_Crowd_BearClaws_Headshake__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.3,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.622,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Show gloves to crowd - bear claws, head shake",
+    "desc": "P01 stands still with both hands raised in front of his chest, showing his gloves, with a slight head shake.",
+    "verdict": "usable",
+    "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+    "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. The head shake is very small on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_Showgloves_to_Crowd_ClosedTriangle",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_Showgloves_to_Crowd_ClosedTriangle.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.4,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle_Headshake', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2014_Showgloves_to_Crowd_BearClaws",
+    "2014_Showgloves_to_Crowd_BearClaws_Headshake",
+    "2014_Showgloves_to_Crowd_ClosedTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_FullSpread",
+    "2014_Showgloves_to_Crowd_FullSpread_HeadShake",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake",
+    "2014_Showgloves_to_Crowd_SmallDiamond",
+    "2014_Showgloves_to_Crowd_SmallDiamond_Headshake",
+    "2014_Showgloves_to_Crowd_SmallTriangle",
+    "2014_Showgloves_to_Crowd_SmallTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_StraightUpDown",
+    "2014_Showgloves_to_Crowd_StraightUpDown_HeadShake",
+    "2014_Showgloves_to_Crowd_The_U",
+    "2014_Showgloves_to_Crowd_The_U_Headshake",
+    "2014_Showgloves_to_Crowd_WarEagle",
+    "2014_Showgloves_to_Crowd_WarEagle_Headshake"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Showgloves_to_Crowd_ClosedTriangle__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.3,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.683,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Show gloves to crowd - closed triangle",
+    "desc": "P01 stands still with both hands held out in front of his chest, fingertips together in a triangle, for 2.4 s.",
+    "verdict": "usable",
+    "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+    "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. Ball dot at the hands is wrong; no ball.",
+    "detector_wrong": [
+     "role: carrier (no ball; the dot sits on the joined hands)"
+    ]
+   }
+  },
+  {
+   "capture": "2014_Showgloves_to_Crowd_ClosedTriangle_Headshake",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2014_Showgloves_to_Crowd_ClosedTriangle_Headshake.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.4,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['2014_Showgloves_to_Crowd_BearClaws', '2014_Showgloves_to_Crowd_BearClaws_Headshake', '2014_Showgloves_to_Crowd_ClosedTriangle', '2014_Showgloves_to_Crowd_FullSpread', '2014_Showgloves_to_Crowd_FullSpread_HeadShake', '2014_Showgloves_to_Crowd_LargeDiamondOverlap', '2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake', '2014_Showgloves_to_Crowd_LargeDiamondTouching', '2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake', '2014_Showgloves_to_Crowd_SmallDiamond', '2014_Showgloves_to_Crowd_SmallDiamond_Headshake', '2014_Showgloves_to_Crowd_SmallTriangle', '2014_Showgloves_to_Crowd_SmallTriangle_Headshake', '2014_Showgloves_to_Crowd_StraightUpDown', '2014_Showgloves_to_Crowd_StraightUpDown_HeadShake', '2014_Showgloves_to_Crowd_The_U', '2014_Showgloves_to_Crowd_The_U_Headshake', '2014_Showgloves_to_Crowd_WarEagle', '2014_Showgloves_to_Crowd_WarEagle_Headshake']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2014_Showgloves_to_Crowd_BearClaws",
+    "2014_Showgloves_to_Crowd_BearClaws_Headshake",
+    "2014_Showgloves_to_Crowd_ClosedTriangle",
+    "2014_Showgloves_to_Crowd_FullSpread",
+    "2014_Showgloves_to_Crowd_FullSpread_HeadShake",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap",
+    "2014_Showgloves_to_Crowd_LargeDiamondOverlap_Headshake",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching",
+    "2014_Showgloves_to_Crowd_LargeDiamondTouching_HeadShake",
+    "2014_Showgloves_to_Crowd_SmallDiamond",
+    "2014_Showgloves_to_Crowd_SmallDiamond_Headshake",
+    "2014_Showgloves_to_Crowd_SmallTriangle",
+    "2014_Showgloves_to_Crowd_SmallTriangle_Headshake",
+    "2014_Showgloves_to_Crowd_StraightUpDown",
+    "2014_Showgloves_to_Crowd_StraightUpDown_HeadShake",
+    "2014_Showgloves_to_Crowd_The_U",
+    "2014_Showgloves_to_Crowd_The_U_Headshake",
+    "2014_Showgloves_to_Crowd_WarEagle",
+    "2014_Showgloves_to_Crowd_WarEagle_Headshake"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Showgloves_to_Crowd_ClosedTriangle_Headshake__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.3,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.683,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Show gloves to crowd - closed triangle, head shake",
+    "desc": "P01 stands still with both hands held out in front of his chest in a triangle, with a slight head shake.",
+    "verdict": "usable",
+    "use": "Pre-game intro / post-touchdown 'show the gloves' to the crowd; stand-still celebration.",
+    "notes": "Flagged near-duplicate of the other Showgloves captures: they share the same body pose (hands up in front of the chest) and differ mainly in hand/finger shape and head motion, which the sheet barely shows. Separate captures, not copies. Ball dot at the hands is wrong; no ball.",
+    "detector_wrong": [
+     "role: carrier (no ball; the dot sits on the joined hands)"
+    ]
+   }
+  }
+ ]
+}

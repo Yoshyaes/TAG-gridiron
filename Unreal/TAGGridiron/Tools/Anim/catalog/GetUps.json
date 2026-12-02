@@ -128,7 +128,18 @@
    "name vs motion: a get-up where nobody rises from the turf",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low catch at the ankles, slides down and comes up to a crouch",
+   "desc": "P01 (receiver) reaches down for an ankle-high ball, slides down onto his hip at about 0.3-0.6 s, then rolls forward and comes up to a crouch by 1.7 s.",
+   "verdict": "usable",
+   "use": "low sliding catch with the start of a get-up",
+   "notes": "Ends crouched (pelvis back to ~0.8 m), so he does rise. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField": {
   "category": "GetUps",
@@ -316,7 +327,19 @@
   "review": [
    "near-duplicate of ['Catch_Run_Waist_90_SecureBall_Fall_Getup_TurnUpField']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch, fall, get up and turn up-field",
+   "desc": "P01 (receiver) catches a chest-high ball, goes down to the turf at about 0.5-0.7 s, gets up by about 2.5-3.0 s and turns up-field to run.",
+   "verdict": "usable",
+   "use": "catch that ends on the ground untouched, then get up and run",
+   "notes": "Catch_Run_Waist_90_SecureBall_Fall_Getup_TurnUpField (low_all_011) is the same take and is marked duplicate of this one. The juke/cut is the turn up-field.",
+   "detector_wrong": [
+    "juke",
+    "cut"
+   ],
+   "batch": "low_all_010"
+  }
  },
  "Catch_Run_Helmet_90_SecureBall_Fall_Getup_TurnUpField": {
   "category": "GetUps",
@@ -491,7 +514,21 @@
    "quality: P01 release off",
    "quality: P01 release at end"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High catch, falls, gets up and turns up-field",
+   "desc": "P01 (receiver) reaches up for a helmet-high ball, goes down with it at about 0.87 s, gets up at about 1.6 s and turns up-field to run.",
+   "verdict": "usable",
+   "use": "high catch that ends on the ground untouched, then get up and run",
+   "notes": "The 'throw' is the arm swinging as he rises.",
+   "detector_wrong": [
+    "throw",
+    "juke",
+    "quality: P01 release off",
+    "quality: P01 release at end"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Catch_Run_Waist_90_SecureBall_Fall_Getup_Stand": {
   "category": "GetUps",
@@ -823,7 +860,19 @@
   "review": [
    "near-duplicate of ['Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch, fall, get up and turn up-field (same take as the chest version)",
+   "desc": "P01 (receiver) takes the ball low, goes down at about 0.5 s, gets up by about 3.0 s and turns up-field.",
+   "verdict": "duplicate",
+   "use": "catch that ends on the ground untouched, then get up and run",
+   "notes": "Duplicate of Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField: every frame and the pelvis curve match; only the 'ball secured' moment differs (0.63 vs 0.70 s).",
+   "detector_wrong": [
+    "juke",
+    "cut"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "EndPlay_BC_Getup_From_All_Fours_1": {
   "category": "GetUps",
@@ -1718,7 +1767,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick get-up from all fours, walks off",
+   "desc": "P01 (carrier) pushes up from all fours at about 0.8 s, stands by 1.4 s and walks away, turning round.",
+   "verdict": "usable",
+   "use": "carrier get-up after a tackle, energetic",
+   "notes": "The 'spin' is turning to walk away.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "GetUp_BC_15_AllFours_D5_LowIntensity_V2": {
   "category": "GetUps",
@@ -2716,7 +2777,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick get-up from flat on the back, walks off",
+   "desc": "P01 (carrier) lies flat on his back with the ball, sits up and gets to his feet by about 2 s, then walks away.",
+   "verdict": "usable",
+   "use": "carrier get-up from his back after a tackle",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "GetUp_BC_15_BackSplat_D1_HighIntensity_V2": {
   "category": "GetUps",
@@ -4084,7 +4156,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick get-up from face down, long walk away",
+   "desc": "P01 (carrier) lies face down, pushes up and is on his feet by about 1 s, then walks a long curving path back.",
+   "verdict": "usable",
+   "use": "carrier get-up from his front after a tackle",
+   "notes": "The 'spin' is the walk turning.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "GetUp_BC_15_Splat_D7_LowIntensity_V1": {
   "category": "GetUps",
@@ -5593,7 +5677,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Non-carrier quick get-up from all fours, jogs off",
+   "desc": "P01 springs up from all fours at about 0.8 s and jogs away.",
+   "verdict": "usable",
+   "use": "non-carrier get-up after a pile, energetic",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "GetUp_NonBC_15_AllFours_D7_LowIntensity_V1": {
   "category": "GetUps",
@@ -8655,7 +8750,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Get-up from sitting, walks off",
+   "desc": "P01 sits on the turf, rolls forward and stands at about 1.0 s, then walks away.",
+   "verdict": "usable",
+   "use": "non-carrier get-up from a seated position",
+   "notes": "Flagged truncated: the clip ends mid-walk.",
+   "batch": "low_all_011"
+  }
  },
  "GetUp_NonBC_15_Splat_D3_LowIntensity_V1": {
   "category": "GetUps",
@@ -8981,7 +9084,15 @@
   "review": [
    "quality: P03 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate helps a kneeling player up",
+   "desc": "P03 is on his knees; P01 comes over, grabs him at about 0.3 s and pulls him up by about 1.9 s, then both jog off together.",
+   "verdict": "usable",
+   "use": "help-up of a teammate after a play",
+   "notes": "The sheet labels the men P01 and P03. Bone pop not visible.",
+   "batch": "low_all_011"
+  }
  },
  "GetUp_NonBC_15_TwoMan_Knees_D1_HighIntensity_V2": {
   "category": "GetUps",
@@ -10172,7 +10283,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate helps a kneeling player up (D7)",
+   "desc": "P01 is on his knees; P02 grabs him at about 0.2 s and pulls him up by about 1.2 s, then both walk away.",
+   "verdict": "usable",
+   "use": "help-up of a teammate after a play",
+   "batch": "low_all_011"
+  }
  },
  "GetUp_NonBC_15_TwoMan_Knees_D7_HighIntensity_V2": {
   "category": "GetUps",
@@ -11383,7 +11501,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Helper's half of a help-up: reaches down, pulls, walks off",
+   "desc": "Only P02 is in the take: standing, he reaches forward with his arms as if pulling a seated man up (0.4-1.7 s), then walks away.",
+   "verdict": "usable",
+   "use": "the helper's side of a help-up, paired with a seated get-up",
+   "notes": "The seated man is not in the capture.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "GetUp_NonBC_BackSplat_15_Celeb_PassBreakUp_ArmsCrossed_V3": {
   "category": "GetUps",
@@ -12469,7 +12598,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier quick get-up from all fours, jogs off",
+   "desc": "P01 (carrier) pushes up from all fours, is standing by about 1.5 s and jogs away to his right.",
+   "verdict": "usable",
+   "use": "carrier get-up after a tackle, energetic",
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_15_Allfours_D3_HighIntensitiy_Var2": {
   "category": "GetUps",
@@ -12961,7 +13097,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dejected slow get-up from all fours",
+   "desc": "P01 stays on all fours, slowly comes up to his knees, stands at about 1.9 s and walks off slowly.",
+   "verdict": "usable",
+   "use": "slow, dejected get-up after a loss or a big hit",
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_15_BackSplat_D1_Dejected": {
   "category": "GetUps",
@@ -13257,7 +13400,19 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dejected get-up from the back",
+   "desc": "P01 lies on his back, slowly sits up and gets to his feet at about 2.8 s, then walks away slowly.",
+   "verdict": "usable",
+   "use": "slow get-up from the back after a big hit",
+   "notes": "The 'throw' is the arm swing as he sits up.",
+   "detector_wrong": [
+    "throw",
+    "quality: P01 release off"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_15_BackSplat_D3_LowIntensity_SitUpDejected_Var1": {
   "category": "GetUps",
@@ -15935,7 +16090,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 45 deg in 0.7 s (shoulders 27, path turns 30)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spins the ball on the ground, then gets up",
+   "desc": "P01 kneels and spins the ball on the turf (about 0.5-2.2 s), then gets up at about 3.2 s and walks off.",
+   "verdict": "usable",
+   "use": "carrier get-up with a ball spin (showboat)",
+   "notes": "'Spin' is the ball, not the body.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 45 deg in 0.7 s (shoulders 27, path turns 30)"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_AllFours_TossBallOverShldr": {
   "category": "GetUps",
@@ -17463,7 +17629,15 @@
   "review": [
    "near-duplicate of ['Getup_NonBC_HelpUp_Back_Initial_m0_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lying on the back, reaches up to be helped up",
+   "desc": "P01 lies on his back, props up and waits reaching up a hand, is pulled up at about 4.9 s and walks forward.",
+   "verdict": "usable",
+   "use": "the downed man's side of a help-up from the back",
+   "notes": "The helper is not in the capture. Getup_NonBC_HelpUp_Back_Initial_m0_D1 is the same motion.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_HelpUp_Front_Initial_m0_D1": {
   "category": "GetUps",
@@ -17594,7 +17768,15 @@
   "review": [
    "near-duplicate of ['Getup_NonBC_HelpUp_Front_Initial_m0_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Kneeling, waits to be helped up",
+   "desc": "P01 comes up from his front to kneel, waits on his knees and is pulled up at about 5.1 s, then walks forward.",
+   "verdict": "usable",
+   "use": "the downed man's side of a help-up from the front",
+   "notes": "The helper is not in the capture. Getup_NonBC_HelpUp_Front_Initial_m0_D1 is the same motion.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_BC_Sidesplat_Left_to_Stand_InPlace_Postplay_v1": {
   "category": "GetUps",
@@ -20239,7 +20421,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gets up from all fours into a dance",
+   "desc": "P01 gets up from all fours by about 1 s, then dances (squats and arm smacks) and turns round at about 7.7 s.",
+   "verdict": "usable",
+   "use": "defender get-up with a celebration after a stop",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_AllFours_D1_Celeb_DoubleFistPump_v2": {
   "category": "GetUps",
@@ -20495,7 +20688,15 @@
   "review": [
    "near-duplicate of ['Postplay_12_3223_Madn_GetUp_Excited_v2']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gets up from all fours, jogs off pumping a fist",
+   "desc": "P01 gets up from all fours at about 0.5-1 s, jogs forward and pumps his fist.",
+   "verdict": "usable",
+   "use": "defender get-up with a celebration after a stop",
+   "notes": "Postplay_12_3223_Madn_GetUp_Excited_v2 (low_all_012) is the same take and is marked duplicate of this one.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_AllFours_D1_Celeb_HeadShake_v1": {
   "category": "GetUps",
@@ -21444,7 +21645,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gets up from all fours, raises arms and jumps",
+   "desc": "P01 gets up from all fours by about 1.5 s, raises both arms, jumps at about 5.6 s and turns away.",
+   "verdict": "usable",
+   "use": "defender get-up with a celebration after a stop",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_Allfours_D1_Dejected": {
   "category": "GetUps",
@@ -22704,7 +22916,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Gets up from the back, then celebrates",
+   "desc": "P01 lies on his back, sits up and stands at about 4.2 s, then walks round celebrating with arm gestures and a crouch.",
+   "verdict": "usable",
+   "use": "defender get-up from the back with a celebration",
+   "notes": "No backflip is visible on the sheet. Flagged truncated: ends mid-move.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_BackSplat_D1_Celeb_HandsToEars_V15": {
   "category": "GetUps",
@@ -25331,7 +25551,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate helps a kneeling, dejected player up",
+   "desc": "P02 is on his knees; P01 walks over, reaches him at about 3.9 s and pulls him up at about 5.2 s, then the two walk off together.",
+   "verdict": "usable",
+   "use": "help-up of a dejected teammate",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_HelpUp_Knees_D5_Dejected_Var3": {
   "category": "GetUps",
@@ -27469,7 +27697,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Get-up from the knees, neutral",
+   "desc": "P01 kneels, then rises to his feet at about 2.0 s and stands.",
+   "verdict": "usable",
+   "use": "neutral get-up from the knees",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_Knees_D5_Neutral": {
   "category": "GetUps",
@@ -30969,7 +31204,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fast pop-up from face down into a run",
+   "desc": "P01 lies face down, pushes up and comes up into a running crouch by about 1.5 s.",
+   "verdict": "usable",
+   "use": "fast get-up from the front back into the play",
+   "notes": "Short (1.5 s); he does rise (pelvis ~0.8 m at the end).",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_15_Splat_D7_Dejected_Var1": {
   "category": "GetUps",
@@ -35097,7 +35343,15 @@
   "review": [
    "near-duplicate of ['Getup_BC_HelpUp_Back_Initial_m0_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lying on the back, reaches up to be helped up (copy)",
+   "desc": "P01 lies on his back, props up reaching up a hand, is pulled up at about 4.9 s and walks forward.",
+   "verdict": "duplicate",
+   "use": "the downed man's side of a help-up from the back",
+   "notes": "Duplicate of Getup_BC_HelpUp_Back_Initial_m0_D1: identical frames and pelvis curve.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_HelpUp_Front_D1_m0_D1": {
   "category": "GetUps",
@@ -35211,7 +35465,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Helper's half of a help-up: bends, pulls a man up, walks off",
+   "desc": "Only P02 is in the take: he walks up, bends and reaches down with a hand at about 1.5-2.3 s as if pulling a man up from the front, straightens and walks away.",
+   "verdict": "usable",
+   "use": "the helper's side of a help-up (pairs with Getup_BC_HelpUp_Front_Initial_m0_D1)",
+   "notes": "The downed man is not in the capture.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_HelpUp_Front_D5_m0_D1": {
   "category": "GetUps",
@@ -35764,7 +36029,15 @@
   "review": [
    "near-duplicate of ['Getup_BC_HelpUp_Front_Initial_m0_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Kneeling, waits to be helped up (copy)",
+   "desc": "P01 comes up to kneel, waits on his knees and is pulled up at about 5.1 s, then walks forward.",
+   "verdict": "duplicate",
+   "use": "the downed man's side of a help-up from the front",
+   "notes": "Duplicate of Getup_BC_HelpUp_Front_Initial_m0_D1: identical frames and pelvis curve.",
+   "batch": "low_all_011"
+  }
  },
  "Getup_NonBC_Sidesplat_Left_to_Stand_InPlace_Postplay_v1": {
   "category": "GetUps",
@@ -37456,7 +37729,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fast get-up from the back into a run",
+   "desc": "P01 lies on his back, rolls over and up, and is moving off in a running crouch by about 1.1-1.7 s.",
+   "verdict": "usable",
+   "use": "fast get-up from the back back into the play",
+   "notes": "Short (1.7 s). Bone pop not visible.",
+   "batch": "low_all_011"
+  }
  },
  "JD_G5BQR7G1_Getup_FromBack_Run_D7_1": {
   "category": "GetUps",
@@ -38213,7 +38494,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fast get-up from the front into a run",
+   "desc": "P01 lies face down, pushes up and is moving off in a running crouch by about 1.3 s.",
+   "verdict": "usable",
+   "use": "fast get-up from the front back into the play",
+   "notes": "Short (1.7 s). Bone pop not visible.",
+   "batch": "low_all_011"
+  }
  },
  "JD_G5SQR6G1_Getup_FromFront_Run_D6_1": {
   "category": "GetUps",
@@ -38945,7 +39234,15 @@
   "review": [
    "near-duplicate of ['Getup_NonBC_15_BackSplat_D5_LowIntensity']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slow get-up from the back",
+   "desc": "P01 lies on his back, sits up, rolls to a knee and stands at about 4.3 s.",
+   "verdict": "usable",
+   "use": "slow, neutral get-up from the back",
+   "notes": "Flagged near-duplicate of Getup_NonBC_15_BackSplat_D5_LowIntensity, which is not in this batch to compare.",
+   "batch": "low_all_011"
+  }
  },
  "NonBC_Getup_DuringPlay_AllFours_D3": {
   "category": "GetUps",
@@ -42591,7 +42888,19 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier (ball left hand) falls forward, gets up to jog",
+   "desc": "P01 (carrier) moves slowly forward with the ball in his left arm, falls forward to the turf at about 2.3-2.5 s, lies briefly and comes up into a jog by about 5 s.",
+   "verdict": "usable",
+   "use": "carrier stumbles to the ground untouched and gets back up",
+   "notes": "The approach is slow, almost in place. It is a fall, not a dive. He is rising at the end.",
+   "detector_wrong": [
+    "dive",
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_BC_LH_Running_D1_Fall_D5_to_Jog_D3": {
   "category": "GetUps",
@@ -43301,7 +43610,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier (ball left hand) falls, gets up to jog (D7)",
+   "desc": "P01 (carrier) moves forward slowly, falls to the turf at about 2.1 s, lies, and gets up at about 4.4 s to jog.",
+   "verdict": "usable",
+   "use": "carrier falls untouched and gets back up",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_BC_LH_Running_D1_Fall_D7_to_Jog_D3": {
   "category": "GetUps",
@@ -47236,7 +47553,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier (ball right hand) falls, gets up to run",
+   "desc": "P01 (carrier) moves forward slowly, goes down at about 3.5 s, and gets up at about 5.8 s into a run.",
+   "verdict": "usable",
+   "use": "carrier falls untouched and gets back up",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_BC_RH_Running_D1_Fall_D5_to_Run_D3": {
   "category": "GetUps",
@@ -55105,7 +55430,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running fall onto the front, quick get-up into a run",
+   "desc": "P01 falls forward onto his front at about 0.67 s, pushes up at about 1.9 s and runs off to the side.",
+   "verdict": "usable",
+   "use": "untouched fall and quick recovery",
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Running_D1_Fall_D7_to_Stand_v1": {
   "category": "GetUps",
@@ -55822,7 +56154,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Falls back, rolls, gets up and runs off",
+   "desc": "P01 falls back onto his seat at about 0.6 s, rolls over, gets up at about 2.6 s and runs off to his right.",
+   "verdict": "usable",
+   "use": "untouched fall backward and recovery",
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Running_D5_Fall_D5_to_Stand_v1": {
   "category": "GetUps",
@@ -56496,7 +56835,18 @@
    "quality: P01 bone pop",
    "quality: P01_extraTagging bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing man falls forward, gets up and jogs",
+   "desc": "P01 falls forward to the turf at about 1.4 s, gets up at about 2.8 s and jogs off.",
+   "verdict": "usable",
+   "use": "fall from standing and get-up into a jog",
+   "notes": "'P01_extraTagging' is a second copy of the same skeleton drawn over P01, not a second man.",
+   "detector_wrong": [
+    "stumble"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Standing_Fall_D1_to_Jog_D5_v1": {
   "category": "GetUps",
@@ -57579,7 +57929,15 @@
    "quality: P01 bone pop",
    "quality: P01_extraTagging bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing man falls sideways, gets up and jogs",
+   "desc": "P01 falls to the turf at about 1.1 s, gets up at about 3.2 s and jogs forward.",
+   "verdict": "usable",
+   "use": "fall from standing and get-up into a jog",
+   "notes": "'P01_extraTagging' is a copy of P01's skeleton, not a second man.",
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Standing_Fall_D3_to_Jog_D3_v1": {
   "category": "GetUps",
@@ -58145,7 +58503,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing man sits back to the turf, gets up and jogs back",
+   "desc": "P01 drops back onto the turf at about 0.7 s, rolls, gets up at about 2.9 s and jogs off behind him.",
+   "verdict": "usable",
+   "use": "fall from standing and get-up into a jog",
+   "notes": "'P01_extraTagging' is a copy of P01's skeleton. Nobody drives him down.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Standing_Fall_D3_to_Jog_D7_v1": {
   "category": "GetUps",
@@ -58430,7 +58800,18 @@
    "quality: P01 bone pop",
    "quality: P01_extraTagging bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing man falls, gets up and jogs left",
+   "desc": "P01 goes down at about 0.6 s, lies on his side, gets up at about 2.9 s and jogs away.",
+   "verdict": "usable",
+   "use": "fall from standing and get-up into a jog",
+   "notes": "'P01_extraTagging' is a copy of P01's skeleton.",
+   "detector_wrong": [
+    "secures_ball"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Standing_Fall_D3_to_Stand_v1": {
   "category": "GetUps",
@@ -58986,7 +59367,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing man sits back, gets up and jogs forward",
+   "desc": "P01 sits back to the turf at about 0.6 s, gets up at about 3.0 s and jogs forward.",
+   "verdict": "usable",
+   "use": "fall from standing and get-up into a jog",
+   "notes": "'P01_extraTagging' is a copy of P01's skeleton. Nobody drives him down.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PTM_Getup_Standing_Fall_D5_to_Jog_D3_v1": {
   "category": "GetUps",
@@ -62155,7 +62548,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Frustrated player on his knees flops back, teammate walks off",
+   "desc": "P01 kneels next to P02, falls back onto his back in frustration at about 2.3 s, lies there and gets up at about 5.9 s; P02 stands by, then walks away.",
+   "verdict": "usable",
+   "use": "negative post-play reaction from the knees",
+   "notes": "Nobody pushes him; it is a flop.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_011"
+  }
  },
  "PostPlay_16_2Man_Getup_Negative_from_2_Sit_D1_v01": {
   "category": "GetUps",
@@ -67063,7 +67468,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate pulls a seated player up, both walk off happy",
+   "desc": "P01 sits on the turf; P02 walks over, grabs him at about 0.5 s and pulls him up by about 1.6 s, and the two walk off side by side.",
+   "verdict": "usable",
+   "use": "positive help-up of a teammate after a play",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_012"
+  }
  },
  "PostPlay_16_2Man_Getup_Positive_from_sit_D7_v01": {
   "category": "GetUps",
@@ -67499,7 +67912,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammate pulls a seated player up (v2)",
+   "desc": "P02 sits on the turf; P01 comes over, takes his hand at about 1.3 s and pulls him up at about 3.2 s, then they walk apart.",
+   "verdict": "usable",
+   "use": "positive help-up of a teammate after a play",
+   "batch": "low_all_012"
+  }
  },
  "PostPlay_16_OTF_Getup_2Knees_Idle_v01": {
   "category": "GetUps",
@@ -70114,7 +70534,15 @@
   "review": [
    "near-duplicate of ['Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Excited get-up from all fours (copy of the fist-pump get-up)",
+   "desc": "P01 gets up from all fours at about 0.5-1 s, jogs forward and pumps his fist.",
+   "verdict": "duplicate",
+   "use": "defender get-up with a celebration after a stop",
+   "notes": "Duplicate of Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3: identical frames and pelvis curve.",
+   "batch": "low_all_012"
+  }
  },
  "Postplay_12_3230_Madn_GetUp_RaiseHands": {
   "category": "GetUps",
@@ -70409,7 +70837,15 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing celebration only (no dive, no get-up)",
+   "desc": "The only track (P01_DeleteME) stands and walks slowly about 1.4 m with small arm gestures; there is no diving swat and no get-up.",
+   "verdict": "mislabelled",
+   "use": "at most a mild standing celebration after a pass breakup",
+   "notes": "The skeleton is named 'DeleteME', so this looks like a leftover track; the dive and get-up the name promises are not in the clip.",
+   "batch": "low_all_012"
+  }
  },
  "Postplay_12_3283_Madn_HandsOnHead_GetUp": {
   "category": "GetUps",
@@ -71243,7 +71679,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: lying on the back with the ball",
+   "desc": "P02 lies flat on his back holding the ball, breathing and shifting slightly; the second track P02_REVPLAY is the same body played in reverse.",
+   "verdict": "usable",
+   "use": "idle loop for a downed carrier on his back before the get-up",
+   "notes": "'_REVPLAY' is a reversed copy of the same man, not a second player.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_Frontsplat_v1": {
   "category": "GetUps",
@@ -71455,7 +71902,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up: lying face down, then pushes up to the knees",
+   "desc": "P01 lies face down until about 6 s, then pushes up onto his knees by the end.",
+   "verdict": "usable",
+   "use": "idle loop for a man face down before the get-up",
+   "notes": "'P01_REVPLAY' is a reversed copy of the same man.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_Frontsplat_v2": {
   "category": "GetUps",
@@ -71912,7 +72370,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: carrier face down",
+   "desc": "P01 lies face down with the ball, lifting his head and shoulders slightly around 2.5 s and settling again.",
+   "verdict": "usable",
+   "use": "idle loop for a downed carrier on his front",
+   "notes": "'P01_REVPLAY' is a reversed copy of the same man.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_SideSplatR": {
   "category": "GetUps",
@@ -72369,7 +72838,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: carrier on his right side",
+   "desc": "P02 lies on his side holding the ball, propping up on an elbow at times over 10 s.",
+   "verdict": "usable",
+   "use": "idle loop for a downed carrier on his side",
+   "notes": "'P02_REVPLAY' is a reversed copy of the same man.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_SidesplatL": {
   "category": "GetUps",
@@ -72802,7 +73282,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: carrier on his left side",
+   "desc": "P01 lies on his side with the ball, shifting slightly.",
+   "verdict": "usable",
+   "use": "idle loop for a downed carrier on his side",
+   "notes": "'P01_REVPLAY' is a reversed copy of the same man. Short (2.4 s).",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_Sit": {
   "category": "GetUps",
@@ -73270,7 +73761,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: carrier sitting",
+   "desc": "P02 sits on the turf with the ball in his lap, legs out, small movements.",
+   "verdict": "usable",
+   "use": "idle loop for a carrier sitting after the play",
+   "notes": "'P02_REVPLAY' is a reversed copy of the same man.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Postplay_WaitForGetup_TwoKnees": {
   "category": "GetUps",
@@ -73619,7 +74121,18 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up loop: carrier on both knees",
+   "desc": "P01 kneels upright on both knees holding the ball, small movements.",
+   "verdict": "usable",
+   "use": "idle loop for a kneeling carrier",
+   "notes": "Short (2.9 s).",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "SEQ_Postplay_WaitForGetup_TwoKnees_BC_exportedfromMB": {
   "category": "GetUps",
@@ -73735,6 +74248,17 @@
   "review": [
    "name vs motion: a get-up where nobody rises from the turf"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wait-for-get-up: carrier on both knees (long sequence)",
+   "desc": "P01 kneels on both knees with the ball for 8.7 s, shifting and looking around.",
+   "verdict": "usable",
+   "use": "idle loop for a kneeling carrier",
+   "notes": "Longer export of the same idea as Postplay_WaitForGetup_TwoKnees_BC; not a frame-for-frame copy.",
+   "detector_wrong": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "batch": "low_all_012"
+  }
  }
 }

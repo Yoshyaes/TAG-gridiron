@@ -600,7 +600,18 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass-pro double team holds a rusher",
+   "desc": "P01 and P03 pass set and double-team P02, who rushes in from the front; for 7 s they absorb and hold him, P02 never getting through.",
+   "verdict": "usable",
+   "use": "Long pass-protection double team, rusher stalemated.",
+   "notes": "P01 and P03 are the blockers, P02 the rusher.",
+   "detector_wrong": [
+    "arm_over"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "Block_Disengage_Passive_90": {
   "category": "Blocking",
@@ -1138,7 +1149,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Open-field block on the move",
+   "desc": "P01 and P02 run side by side curving to the left; P01 gets into P02 and rides him for about 3 s as both keep running.",
+   "verdict": "usable",
+   "use": "Lead/escort block downfield on a pursuing defender; screen or sweep blocking in space.",
+   "notes": "P01 fades at the very end (data ends ~3.3 s).",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "Block_Impact_D1_Stand_Loss_Big_SEP09_0036": {
   "category": "Blocking",
@@ -5362,7 +5384,19 @@
   "review": [
    "table vs motion: BlockCaps files it as PassPancake (pick 0) but nobody is driven onto his back - a man stumbles forward 1.2 m instead"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher thrown down face-first by the blocker",
+   "desc": "P01 (rusher) engages P02, gets turned and thrown past to the blocker's side, falls flat on his front at about 1.2 s and starts to get up; P02 stays standing.",
+   "verdict": "usable",
+   "use": "Pass-pro win where the lineman throws the rusher to the ground (face-down pancake / knockdown).",
+   "notes": "Face-down, not onto his back. P02's data ends about 2 s. No ball here.",
+   "detector_wrong": [
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "Dline_PassBlock_Stationary_to_Left_Win_Aggressive_v01": {
   "category": "Blocking",
@@ -8031,7 +8065,18 @@
    "tag the name does not mention: arm over",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Long pass-pro double team on a head-up rusher",
+   "desc": "P02 and P03 double-team P01 for about 7.5 s, holding him in place; then they separate and P01 peels away.",
+   "verdict": "usable",
+   "use": "Pass-protection double team, rusher held.",
+   "notes": "usable window: 0-7.9 s",
+   "detector_wrong": [
+    "arm_over"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "FGBlock_Left_2ndEdge_Block_v1": {
   "category": "Blocking",
@@ -15833,7 +15878,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass-pro kick-step backward",
+   "desc": "P01 in a pass set shuffles straight back about 1.4 m, hands up, staying square.",
+   "verdict": "usable",
+   "use": "Pass-block set / retreat step (in use in games).",
+   "batch": "low_all_002"
+  }
  },
  "MG_PASSBLOCK_WALK_90": {
   "category": "Blocking",
@@ -18336,7 +18388,18 @@
    "tag the name does not mention: arm over",
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher sheds a double team inside",
+   "desc": "P01 is double-teamed by P02 and P03, rips through between them at about 0.6-1.0 s and runs free into the backfield.",
+   "verdict": "usable",
+   "use": "Pass rush beating a double team (pressure/sack set-up).",
+   "notes": "The arm-over at 1.00 s is credited to P03, a blocker.",
+   "detector_wrong": [
+    "arm_over"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_Def_Shed_Inside_Move_v2": {
   "category": "Blocking",
@@ -18658,7 +18721,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher splits a double team",
+   "desc": "P01 engages P02 and P03, slips between them at about 1.1 s and runs on 6 m into the backfield while they turn after him.",
+   "verdict": "usable",
+   "use": "Pass rush beating a double team (pressure/sack set-up).",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v1": {
   "category": "Blocking",
@@ -19278,7 +19348,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher spins outside a double team",
+   "desc": "P01 engages P02 and P03, spins out at about 0.9 s and escapes to his right past P02, running free.",
+   "verdict": "usable",
+   "use": "Pass-rush spin move off a double team.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_Def_Shed_Outside_Move_D3_v1": {
   "category": "Blocking",
@@ -19838,7 +19915,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Second blocker peels off a double team",
+   "desc": "P01 lets go of the double team and slides away to his right; P03 stays on P02 alone.",
+   "verdict": "usable",
+   "use": "Double team splitting off one blocker to pick up a late rusher / climb.",
+   "notes": "Short (1 s).",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_DisEng_Off_D4": {
   "category": "Blocking",
@@ -22177,7 +22262,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Back adds to a pass block",
+   "desc": "P03 rushes into P01, who gives ground; P02 comes across from the side and joins to double-team P03 for the rest of the clip.",
+   "verdict": "usable",
+   "use": "Pass protection with a back or guard adding to a block (chip/help).",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_GetEng_Add_RB_D3_v2": {
   "category": "Blocking",
@@ -23292,7 +23384,14 @@
    "tag the name does not mention: arm over",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wing TE loops in to a double team",
+   "desc": "P01 engages P02; P03 loops round from the wing and joins in, and they hold P02 for over 5 s.",
+   "verdict": "usable",
+   "use": "Pass-pro double team with a tight end helping.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_GetEng_Stacked": {
   "category": "Blocking",
@@ -23560,7 +23659,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stacked blockers form a double team",
+   "desc": "P01 and P02, one behind the other, close onto P03 as he comes in and lock him up together.",
+   "verdict": "usable",
+   "use": "Getting into a pass-pro double team.",
+   "notes": "Short (1.3 s).",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DbleTm_GetEng_WingTE": {
   "category": "Blocking",
@@ -26022,7 +26129,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass-pro double team, second man adds",
+   "desc": "P02 takes P03's rush, then P01 swings round and adds; they hold P03 for the rest of the 7 s clip.",
+   "verdict": "usable",
+   "use": "Pass-protection double team, rusher held.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DoubleTeam_DefWin_Spits": {
   "category": "Blocking",
@@ -26309,7 +26423,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher splits a pass-pro double team",
+   "desc": "P03 rushes into P01 and P02, splits between them at about 1 s and runs on past; P01 is knocked away to his right and P02 turns after him.",
+   "verdict": "usable",
+   "use": "Pass rush beating a double team.",
+   "notes": "'Spits' = splits.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DoubleTeam_Def_DisEngage_D6": {
   "category": "Blocking",
@@ -27218,7 +27340,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman out of stance into a pass set (solo)",
+   "desc": "P01 rises from a three-point stance, steps up, then retreats into a pass set with hands out. Only one man is in the capture.",
+   "verdict": "usable",
+   "use": "Solo offensive-line get-off into pass protection.",
+   "notes": "Partner and rusher of the double team are not in this capture.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DoubleTeam_Impact_90_D1_High": {
   "category": "Blocking",
@@ -27339,7 +27469,15 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lineman rises and punches (solo)",
+   "desc": "P02 rises from a crouch, turns slightly and settles into a high pass set, punching out with his hands around 2.7 s. Only one man is in the capture.",
+   "verdict": "usable",
+   "use": "Solo pass-pro set and punch; filler for a blocker absorbing contact.",
+   "notes": "No partner or rusher captured.",
+   "batch": "low_all_002"
+  }
  },
  "PassBlock_DoubleTeam_Impact_90_D5_High": {
   "category": "Blocking",
@@ -31955,7 +32093,14 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher splits a double team",
+   "desc": "P03 rushes at P01 and P02, swims between them at about 1 s and runs through; the blockers stand up behind him.",
+   "verdict": "usable",
+   "use": "Pass rush beating a double team (pressure/sack set-up).",
+   "batch": "low_all_002"
+  }
  },
  "Passblock_3man_RBMediumChip_v01": {
   "category": "Blocking",
@@ -38510,7 +38655,14 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Run-block double team drives the defender back",
+   "desc": "P02 engages P03 and P01 adds; together they drive P03 about 5 m back on an angle.",
+   "verdict": "usable",
+   "use": "Run-blocking double team winning at the point of attack.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_DefWin_Split_v1": {
   "category": "Blocking",
@@ -38832,7 +38984,15 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender splits a run-block double team",
+   "desc": "P02 and P03 fire into P01, who swims and splits between them; the blockers carry on past and P01 comes out the other side.",
+   "verdict": "usable",
+   "use": "Defensive lineman beating a run-block double team.",
+   "notes": "usable window: 0-2.2 s",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_DefWin_Stalemate": {
   "category": "Blocking",
@@ -39461,7 +39621,15 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender sheds a run double team outside",
+   "desc": "P01 engages P02 and P03, sheds to his right at about 1 s and runs along the line with P03 chasing; P02 drops out.",
+   "verdict": "usable",
+   "use": "Defensive lineman shedding a double team to flow to the ball.",
+   "notes": "usable window: 0-1.8 s",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_Def_Shed_Outside_Move_D3_v1": {
   "category": "Blocking",
@@ -43210,7 +43378,14 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender splits a gap double team",
+   "desc": "P02 and P03 double P01, who swims through between them at about 1.2 s and comes out free while the blockers go past.",
+   "verdict": "usable",
+   "use": "Defensive lineman beating a run-block double team.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_GapRT_D1_to_D1_AddD1_to_D2": {
   "category": "Blocking",
@@ -47401,7 +47576,14 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender splits a gap double team",
+   "desc": "P02 and P03 double P01, who arm-overs through at about 0.8-0.9 s and gets free while they go past.",
+   "verdict": "usable",
+   "use": "Defensive lineman beating a run-block double team.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_GapRT_D8_to_D1_AddD1_to_D2": {
   "category": "Blocking",
@@ -50037,7 +50219,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Lateral double team, one blocker climbs",
+   "desc": "P01 and P03 double P02 while sliding to their right; at about 3.6 s P01 comes off to climb to the next level and P03 keeps P02.",
+   "verdict": "usable",
+   "use": "Zone/combo double team with a climb to the linebacker.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_Takeover": {
   "category": "Blocking",
@@ -51841,7 +52030,14 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender splits a lateral double team",
+   "desc": "P01 and P03 try to double P02, who splits between them at about 0.6 s; the blockers come apart and run off in different directions.",
+   "verdict": "usable",
+   "use": "Defensive lineman beating a run-block double team.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_OffWin_v1": {
   "category": "Blocking",
@@ -53064,7 +53260,18 @@
    "tag the name does not mention: arm over",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Double team: shove and exit to the second level",
+   "desc": "P01 and P03 double P02; P03 gives a shove and leaves upfield at about 0.7 s while P01 stays on P02 and they slide together the rest of the clip.",
+   "verdict": "usable",
+   "use": "Combo block: help-and-climb to a linebacker.",
+   "notes": "P02 never gets past anyone; the event at 0.70 s is P03 leaving.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit_v2": {
   "category": "Blocking",
@@ -58053,7 +58260,14 @@
   "review": [
    "tag the name does not mention: arm over"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender splits a zone double team",
+   "desc": "P02 and P03 fire into P01, who works between them at about 0.6-0.8 s; the blockers go on past and P01 comes out the other side.",
+   "verdict": "usable",
+   "use": "Defensive lineman beating a zone double team.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_Dbletm_AddD2_Zone_Fwd": {
   "category": "Blocking",
@@ -60667,7 +60881,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Zone double team sliding left",
+   "desc": "P01 and P02 step laterally about 5.5 m to their left together and double P03 the whole way, holding him.",
+   "verdict": "usable",
+   "use": "Outside-zone run blocking double team.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_DoubleTeam_OutZone_DefWin_v01": {
   "category": "Blocking",
@@ -66037,7 +66258,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender submarines under the run block",
+   "desc": "P01 drops low under P02's block at about 0.5 s; P02 lunges over him and falls flat. P01 gets back up first and P02 rises at about 3.4 s.",
+   "verdict": "usable",
+   "use": "Defensive lineman going low/submarine to beat a run block; blocker whiffs and ends on the ground.",
+   "notes": "usable window: 0-2.2 s",
+   "detector_wrong": [
+    "stumble"
+   ],
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_GetEng_Force_D1_to_D7_OffWin_v1": {
   "category": "Blocking",
@@ -66337,7 +66569,15 @@
   "review": [
    "table vs motion: BlockCaps files it as RunPancake (pick 0) but nobody is driven onto his back - a man stumbles forward 1.5 m instead"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Blocker knocks the defender to all fours",
+   "desc": "P02 stands up into P01 and drives him down; P01 goes to his hands and knees at about 1 s, then gets up and carries on to his right.",
+   "verdict": "usable",
+   "use": "Run-block win, defender knocked down (not onto his back).",
+   "notes": "A knockdown, not a pancake onto the back.",
+   "batch": "low_all_002"
+  }
  },
  "RunBlock_GetEng_Force_D1_to_D8_OffWin": {
   "category": "Blocking",
@@ -75527,7 +75767,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass blocker turns around to his right",
+   "desc": "P01 in a pass set turns about 160-180 deg to his right while drifting back, ending in a blocking stance facing the other way.",
+   "verdict": "usable",
+   "use": "Blocker reversing direction to pick up a rusher behind him / turnaround in a pass set.",
+   "batch": "low_all_002"
+  }
  },
  "Turn_PassBlock_Bkpd_to_SSR_90R": {
   "category": "Blocking",
@@ -75847,7 +76094,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass-set shuffle back",
+   "desc": "P01 sits in a crouched pass-block stance, hands up, and shuffles about 0.7 m straight back with short steps.",
+   "verdict": "usable",
+   "use": "OL pass-set kick/shuffle step backward; a short loop between pass-pro set and engage",
+   "notes": "Hips stay low the whole clip; small foot slide on the back foot.",
+   "batch": "low_all_003"
+  }
  },
  "Turn_PassBlock_Fwd_to_Fwd_135_walk": {
   "category": "Blocking",

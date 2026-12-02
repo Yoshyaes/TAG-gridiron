@@ -6,7 +6,8 @@ these captures, and moves both men on its root paths; the renderer plays the cap
 
   python -I block_table.py [--data <TAGGridiron project>] [--bvh D:/MaddenRef/MocapPack/BVH] [--out <header>] [--jobs 3]
 
-Inputs: Content/TAG/AnimH/Pack/pack_blocks.json (the two-man block rows: A = __P01, B = __P02), the PackHero sidecars
+Inputs: Content/TAG/AnimH/Pack/pack_blocks.json (the two-man block rows: A = __P01, B = __P02; and pack_fix.json's
+"blocks_add" - block captures filed under Tackles), the PackHero sidecars
 (source BVH, frames out), the BVH (ground world: x, -z, y up; both men of a capture share one world), and pack_fix.json
 (Tools/Anim/catalog_apply.py: the visual review's blocker / defender, kind and never-picked captures, over the checks below).
 
@@ -114,20 +115,26 @@ def main():
                     help="SimTests' fixture: the pass captures and a mirrored entry for every pass win, whatever the list holds ('' none)")
     a = ap.parse_args()
     pack = os.path.join(a.data, "Content", "TAG", "AnimH", "Pack")
-    raw = os.path.join(a.data, "RawArt", "Anim", "PackHero", "Blocking")
     rows = json.load(open(os.path.join(pack, "pack_blocks.json"), encoding="utf-8"))
-    # the catalog's reviewed overrides (Tools/Anim/catalog_apply.py): the blocker / defender, the kind, never picked
+    # the catalog's reviewed overrides (Tools/Anim/catalog_apply.py): the blocker / defender, the kind, never picked; and
+    # the block captures filed under another category ("blocks_add": the reach "tackles" with no ball - a lineman put
+    # down by a lineman - in Tackles)
     fx = os.path.join(pack, "pack_fix.json")
     fix = json.load(open(fx, encoding="utf-8")) if os.path.exists(fx) else {}
     review, fix_out = fix.get("blocks", {}), fix.get("out", {})
-    side = {f[:-5]: os.path.join(raw, f) for f in os.listdir(raw) if f.startswith("A_TAG_Pack_") and f.endswith(".json")}
+    have = {r["Name"] for r in rows}
+    rows = rows + [{"Name": n, "A": d["A"], "B": d["B"]} for n, d in sorted(fix.get("blocks_add", {}).items()) if n not in have]
+    side = {}
+    for cat in ("Blocking", "Tackles"):
+        raw = os.path.join(a.data, "RawArt", "Anim", "PackHero", cat)
+        side.update({f[:-5]: (cat, os.path.join(raw, f)) for f in os.listdir(raw) if f.startswith("A_TAG_Pack_") and f.endswith(".json")})
     todo, meta, skipped = [], {}, []
     for r in rows:
         for x in (r["A"], r["B"]):
             if x in meta or x not in side: continue
-            j = json.load(open(side[x]))
+            j = json.load(open(side[x][1]))
             s = j["source"]
-            p = os.path.join(a.bvh, "Blocking", s["src"] + ".bvh")
+            p = os.path.join(a.bvh, side[x][0], s["src"] + ".bvh")
             if not os.path.exists(p) or s.get("mirror") or abs(s.get("time_scale", 1.0) - 1.0) > 1e-6:
                 skipped.append(x); continue
             meta[x] = j

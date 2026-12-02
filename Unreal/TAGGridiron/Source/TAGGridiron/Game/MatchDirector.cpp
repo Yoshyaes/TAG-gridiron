@@ -5707,9 +5707,10 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		}
 		else if (Ev.type == "dive" && Ev.a)
 		{
-			// going for the loose ball: a dive whose hands reach the turf where the sim has him land, when it has him land
-			if (AAthlete* Dv = AthOf(Ev.a); Dv && !Dv->IsFalling())
-				Dv->PlayLooseDive(static_cast<float>(FMath::Max(0.05, Ev.a->looseDiveT)), ToWorld(Ev.a->looseDiveAt.x, Ev.a->looseDiveAt.y, Dir));
+			// going for the loose ball: the dive's capture the sim committed him to, from where it starts it (the sim moves
+			// him on its root path: Ent::diveCap)
+			if (AAthlete* Dv = AthOf(Ev.a); Dv && !Dv->IsFalling() && Ev.a->diveCap >= 0)
+				Dv->PlayLooseDive(Ev.a->diveCap, static_cast<float>(Ev.a->diveFrom), FaceToYaw(Ev.a->diveH, Dir));
 		}
 		else if (Ev.type == "recover" && Ev.a)
 		{
@@ -5722,7 +5723,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				bool bDove = false;
 				for (size_t k = 0; k < SeenEvents; ++k)
 					if (Sim->events[k].type == "dive" && Sim->events[k].a == Ev.a && Ev.t - Sim->events[k].t < 1.0) bDove = true;
-				if (!bDove) Rc->PlayLooseDive(0.12f, ToWorld(Sim->ball.pos.x, Sim->ball.pos.y, Dir));
+				if (!bDove) Rc->PlayLooseDiveAt(ToWorld(Sim->ball.pos.x, Sim->ball.pos.y, Dir));
 			}
 			UE_LOG(LogTemp, Display, TEXT("TAG fumble recovered by #%d (%s, %s)"), Ev.a->p ? Ev.a->p->number : -1, UTF8_TO_TCHAR(Ev.note.c_str()),
 				Ev.a->side == tag::Side::Def ? TEXT("defense") : TEXT("offense"));

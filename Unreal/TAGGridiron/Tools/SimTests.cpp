@@ -21,6 +21,7 @@
 #include "Roster.h"
 #include "BlockMirrorFixture.h"
 #include "TackleCaps.h"
+#include "DiveCaps.h"
 #include "TackleSet.h"
 
 using namespace tag;
@@ -216,11 +217,33 @@ int main(int argc, char** argv) {
     check(R < 0.85, "the bounces all go one way (resultant " + fx(R) + ")");
   });
 
-  t("fumbles: no more than two men leave their feet at once for a loose ball, and every fumble ends", [&] {
+  t("fumbles: no more than two men leave their feet at once for a loose ball, and every fumble ends; a diver goes where "
+    "his dive's capture goes, and the near-ball dives are not all one capture", [&] {
     const double keep = tune().fumbleK;
     setTune("fumbleK", 60);
     Rng rng(23);
     int fumbles = 0, maxDiving = 0, dives = 0, squirts = 0, misses = 0, recs = 0, oob = 0;
+    double offPath = 0;
+    std::map<int, int> capPicks;
+    // (the capture's root at asset s, from its root at diveFrom, placed at diveO facing diveH: Sim/DiveCaps.h, as stepDive)
+    auto capAt = [](const Ent* e, double s) {
+      const dvcap::Cap& c = dvcap::kCaps[e->diveCap];
+      auto at = [&c](double u, double& x, double& y, double& f) {
+        const double v = (std::min)((std::max)(u * 30.0, 0.0), c.pathN - 1.0);
+        const int i = (std::min)(static_cast<int>(v), c.pathN - 2);
+        const double k = v - i;
+        const dvcap::PathPt& a = dvcap::kPath[c.path0 + i];
+        const dvcap::PathPt& b = dvcap::kPath[c.path0 + i + 1];
+        x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k, f = a.face + (b.face - a.face) * k;
+      };
+      double x0, y0, f0, x, y, f;
+      at(e->diveFrom, x0, y0, f0);
+      at((std::min)(s, static_cast<double>(c.len)), x, y, f);
+      const double r = -f0 * kPi / 180, cr = std::cos(r), sr = std::sin(r);
+      const double px = (x - x0) * cr - (y - y0) * sr, py = (x - x0) * sr + (y - y0) * cr;
+      const double ch = std::cos(e->diveH), sh = std::sin(e->diveH);
+      return V2{e->diveO.x + (px * ch - py * sh) / 0.9144, e->diveO.y + (px * sh + py * ch) / 0.9144};
+    };
     for (int k = 0; k < 120; ++k) {
       PlayConfig cfg;
       cfg.off = league[4].get();
@@ -233,9 +256,15 @@ int main(int argc, char** argv) {
       cfg.weather.tempF = 60;
       cfg.rng = rng.fork();
       PlaySim sim(cfg);
+      std::set<const Ent*> seen;
       sim.onStep = [&](const PlaySim& s) {
         int n = 0;
-        for (const Ent* e : s.ents) n += e->looseDiveT >= 0;
+        for (const Ent* e : s.ents) {
+          n += e->looseDiveT >= 0;
+          if (e->diveCap < 0) continue;
+          offPath = (std::max)(offPath, dist(e->pos, capAt(e, e->diveFrom + (s.t - e->diveT0))));
+          if (seen.insert(e).second) capPicks[e->diveCap]++;
+        }
         maxDiving = (std::max)(maxDiving, n);
       };
       const PlayResult& r = sim.runToEnd();
@@ -254,6 +283,12 @@ int main(int argc, char** argv) {
     check(maxDiving <= 2, std::to_string(maxDiving) + " men in the air at once");
     std::printf("       (fumbles %d: dives %d, knocked on %d, dived and missed %d, recovered %d, out of bounds %d)\n", fumbles, dives, squirts, misses, recs, oob);
     check(dives <= fumbles * 3, std::to_string(dives) + " dives for " + std::to_string(fumbles) + " fumbles");
+    int top = 0, all = 0;
+    for (const auto& kv : capPicks) top = (std::max)(top, kv.second), all += kv.second;
+    std::printf("       (dive captures: %zu of %d used, the most-used %d of %d; off the capture's path at most %.3f yd)\n", capPicks.size(), dvcap::kNumCaps,
+                top, all, offPath);
+    check(offPath < 0.01, "a diver off his dive capture's path by " + fx(offPath) + " yd");
+    check(all < 10 || top * 2 <= all, "one dive capture taken " + std::to_string(top) + " times of " + std::to_string(all));
   });
 
   t("physics: 99-speed player runs a ~4.3 forty, lineman ~5.2", [&] {

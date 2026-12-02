@@ -123,7 +123,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: leaping catch",
+   "desc": "Single front-end pose: P01 in the air, both arms reaching up for a high catch.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion. He is airborne, not standing.",
+   "detector_wrong": [
+    "Single pose: standing"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_BigCatch_Var2": {
   "category": "Catching",
@@ -235,7 +246,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: layout catch",
+   "desc": "Single front-end pose: P01 airborne and stretched out, one leg kicked back, reaching up for the ball above his head.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion. He is airborne, not standing.",
+   "detector_wrong": [
+    "Single pose: standing"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Catch_WR_Var1": {
   "category": "Catching",
@@ -347,7 +369,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: WR running catch",
+   "desc": "Single front-end pose: P01 mid-stride with both arms reaching forward and up for the ball.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Catch_WR_Var2": {
   "category": "Catching",
@@ -459,7 +489,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: WR reaching catch",
+   "desc": "Single front-end pose: P01 in a long stride, arms up in front of the face to catch.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Defeat_Player_Int_Var1": {
   "category": "Catching",
@@ -571,7 +609,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: defeated after INT",
+   "desc": "Single front-end pose: P01 standing upright mid-step, arms low near the chest.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Player_Interception_Var1": {
   "category": "Catching",
@@ -683,7 +729,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: interception lunge",
+   "desc": "Single front-end pose: P01 lunging forward in a long stride, arms out in front to pick off the ball.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play (interception art)",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Player_Interception_Var2": {
   "category": "Catching",
@@ -795,7 +849,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: interception secured",
+   "desc": "Single front-end pose: P01 standing, ball hands tucked at the chest.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play (interception art)",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Press_Player_BigGame_Var1": {
   "category": "Catching",
@@ -902,7 +964,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FE pose: big-game stance",
+   "desc": "Single front-end pose: P01 standing tall with one hand raised to his helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+   "notes": "Front-end pose, not motion.",
+   "batch": "low_all_003"
+  }
  },
  "2013_FE_Press_Player_Explains_Var1": {
   "category": "Catching",
@@ -1009,7 +1079,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Press conference: player explains (single frame)",
+   "desc": "Two frames of P01 standing with hands up in front of him; no motion at all.",
+   "verdict": "unusable",
+   "use": "none as motion; at most a static press-conference standing pose",
+   "notes": "0.07 s capture, the talking animation is missing (truncated data)",
+   "batch": "low_all_004"
+  }
  },
  "2013_FE_Press_Player_Retires_Var1": {
   "category": "Catching",
@@ -1116,7 +1194,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Press conference: player retires (single frame)",
+   "desc": "Two frames of P01 standing with one arm raised; no motion at all.",
+   "verdict": "unusable",
+   "use": "none as motion; at most a static press-conference pose",
+   "notes": "0.07 s capture, the animation is missing (truncated data)",
+   "batch": "low_all_004"
+  }
  },
  "2014_PI_Interception_EndZone_Var2": {
   "category": "Catching",
@@ -1572,7 +1658,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball knocked out, both crash down",
+   "desc": "P01 and P02 run side by side and both leap high for the ball at 0.5 s; they collide in the air, the ball is knocked out, and both come down hard onto their backs by 1.2 s and stay down.",
+   "verdict": "usable",
+   "use": "contested deep ball broken up / knocked away (swat) with both men landing hard; incompletion big hit",
+   "notes": "ends with both lying on the ground, no get-up",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Catch_Under_ALittleNudge_v1": {
   "category": "Catching",
@@ -2714,7 +2811,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass breakup, defender knocked down, P01 taunts",
+   "desc": "P01 and P02 run a route together and fight for the ball at about 1.1 s; the pass falls incomplete, P02 goes to the ground and gets up at 3.3 s while P01 jogs off and struts/taunts.",
+   "verdict": "usable",
+   "use": "incomplete pass in tight coverage followed by a trash-talk/taunt reaction; pass breakup",
+   "notes": "the 518 deg turn is the tussle at the catch point plus P01 turning around afterwards, not a spin move",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Inside_ShutDown_v1": {
   "category": "Catching",
@@ -3001,7 +3110,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass breakup, P02 falls, P01 reacts",
+   "desc": "P01 and P02 run together and contest the ball at about 1.2 s; P02 falls to the ground at 2.2 s and rises at 3.4 s, while P01 jogs away and stands reacting.",
+   "verdict": "usable",
+   "use": "incomplete pass in tight coverage with a 'shut down' taunt reaction; pass breakup",
+   "notes": "turn is the tussle and walking off, not a spin move",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Under_BadThrow_v1": {
   "category": "Catching",
@@ -3275,7 +3396,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Incompletion, receiver complains about the throw",
+   "desc": "P01 and P02 run together; P01 leaps for the ball at 0.6 s, P02 goes to the ground at 1.1 s and gets up at 2.4 s; P01 jogs off in a loop gesturing about the bad throw.",
+   "verdict": "usable",
+   "use": "incomplete pass reaction (receiver frustrated with QB) after contested coverage",
+   "notes": "turn is the curving jog-off after the play, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Under_CantHoldOn_v1": {
   "category": "Catching",
@@ -4118,7 +4250,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Late breakup, P02 falls, P01 reacts",
+   "desc": "P01 and P02 run together; P01 leaps at 1.07 s and the ball is knocked away at the last moment; P02 goes down at 2.1 s and gets up at 3.9 s while P01 stands reacting.",
+   "verdict": "usable",
+   "use": "last-second pass breakup / dropped pass in tight coverage with post-play reaction",
+   "notes": "turn is twisting at the catch point and turning around afterwards, not a spin move",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Under_LowBall_v1": {
   "category": "Catching",
@@ -4361,7 +4505,18 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low ball incomplete, P01 reacts",
+   "desc": "P01 and P02 run together; P01 hops and reaches down for a low ball at 1.1-1.4 s and misses it; both men stay up, P02 runs off and P01 walks away reacting.",
+   "verdict": "usable",
+   "use": "incomplete low throw in coverage, receiver reaction",
+   "detector_wrong": [
+    "spin",
+    "hurdle"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Under_NotOnTheSamePage_v1": {
   "category": "Catching",
@@ -4608,7 +4763,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Incompletion, receiver 'not on the same page'",
+   "desc": "P01 and P02 run together and tangle at about 1.5 s; P02 goes to the ground at 2.0 s and up at 3.8 s while P01 walks off gesturing at the QB.",
+   "verdict": "usable",
+   "use": "incomplete pass / miscommunication reaction after coverage",
+   "notes": "turn is the tangle and walk-off, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_Drop_Under_TooTough_v1": {
   "category": "Catching",
@@ -4897,7 +5063,19 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass breakup, P02 falls, P01 taunts",
+   "desc": "P01 and P02 run together; P01 leaps at 1.1 s and the ball is broken up; P02 tumbles to the ground at 2.2 s and gets up at 3.8 s while P01 walks off posing.",
+   "verdict": "usable",
+   "use": "contested incompletion with a 'too tough' taunt reaction; pass breakup",
+   "detector_wrong": [
+    "spin",
+    "hurdle",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_EZ_Catch_Inside_LowAndAway_v1": {
   "category": "Catching",
@@ -5477,7 +5655,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "End-zone catch in tight coverage, crouch celebration",
+   "desc": "P01 and P02 run together and P01 catches the ball at about 1.4 s; P02 falls at 1.8 s and gets up; P01 runs on, then squats down with the ball (4.6-7.0 s) celebrating.",
+   "verdict": "usable",
+   "use": "touchdown catch in tight coverage followed by a crouch/kneel celebration",
+   "notes": "the 'down' at 4.6 s is a deliberate celebration squat, not a fall",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_EZ_Catch_Under_HighAndAway_v1": {
   "category": "Catching",
@@ -6052,7 +6241,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "End-zone catch over defender, pose celebration",
+   "desc": "P01 catches the ball at 1.4 s with P02 tight on him; P02 stumbles to the ground at 1.8 s and gets up at 5.8 s while P01 walks away holding the ball, then poses with an arm out.",
+   "verdict": "usable",
+   "use": "touchdown catch in tight coverage with a short celebration",
+   "notes": "defender does not stay up; he goes to the ground",
+   "detector_wrong": [
+    "spin",
+    "defender stays up"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_BS_EZ_Catch_Under_OneHander_v1": {
   "category": "Catching",
@@ -6690,7 +6891,19 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "End-zone catch, defender falls, P01 celebrates",
+   "desc": "P01 catches at 1.1 s as P02 trails him; P02 stumbles to the ground at 2.0 s and gets up at 5.5 s while P01 runs on and stands celebrating.",
+   "verdict": "usable",
+   "use": "touchdown catch beating the defender with celebration",
+   "notes": "defender goes down rather than staying up",
+   "detector_wrong": [
+    "spin",
+    "defender stays up"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_Def_In_Over_AttackBall": {
   "category": "Catching",
@@ -9207,7 +9420,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 3.5 m/s, head 0.45 m from the pelvis across the ground and 0.43 m above it, after contact"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping diving catch, both land prone",
+   "desc": "P01 and P02 leap together at about 0.4 s; P02 secures the ball and both come down forward onto the ground, ending on hands and knees.",
+   "verdict": "usable",
+   "use": "contested leaping catch that ends with the receiver diving to the turf",
+   "notes": "it is a leap that turns into a forward dive landing; no get-up",
+   "detector_wrong": [
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_Def_In_Over_JustHoldOn_v15": {
   "category": "Catching",
@@ -15334,7 +15558,17 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 407 deg in 2.0 s (shoulders 725, path turns 43)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, hit in the air, both go down",
+   "desc": "P01 and P02 leap together at 1.2 s; P02 catches the ball and spins as P01 hits him in the air, both come down at 1.7-1.9 s and end tangled on their knees.",
+   "verdict": "usable",
+   "use": "contested catch where the defender hits the receiver in the air and both go down",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_Def_In_Under_StopGoUp": {
   "category": "Catching",
@@ -17265,7 +17499,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 3.7 m/s, head 0.52 m from the pelvis across the ground and 0.24 m above it, after contact"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving catch with defender landing on him",
+   "desc": "P01 and P02 go up together; P02 catches at 0.9 s while diving forward and lands on the ground, with P01 falling over him; P01 gets up at 3.4 s, P02 stays down.",
+   "verdict": "usable",
+   "use": "diving catch in coverage, defender falls over the receiver",
+   "notes": "P02 lies still from about 2.7 s to the end",
+   "detector_wrong": [
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_Def_Out_Over_JumpInside_v1": {
   "category": "Catching",
@@ -21053,7 +21298,15 @@
   "review": [
    "near-duplicate of ['2man_Drop_Def_Under_YouGotLaidOut_v4']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver laid out by defender",
+   "desc": "P01 leaps for the ball at 0.4 s and P02 hits him low; P01 is flipped and lands on his back at 1.4 s, the ball coming loose, while P02 lands on all fours and gets up.",
+   "verdict": "duplicate",
+   "use": "big hit on a leaping receiver",
+   "notes": "same data as 2man_Drop_Def_Under_YouGotLaidOut_v4 (identical measures and sheet); keep the Drop one, since the ball comes loose",
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_EZ_FaceLOS_DefD5_Jump_AlongForTheRide_v1": {
   "category": "Catching",
@@ -24217,7 +24470,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch then celebration run",
+   "desc": "P01 and P02 leap together at 1.0-1.2 s and P01 catches the ball; P01 runs off in a curve and comes back to P02 at the end, while P02 lands and stays near the catch point.",
+   "verdict": "usable",
+   "use": "jump-ball catch over a defender followed by a taunt/celebration",
+   "notes": "the 498 deg turn is the curving run after the catch, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_FaceLOS_DefD3_Helmet_CloseCall_v1": {
   "category": "Catching",
@@ -25736,7 +26000,14 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch, both go to the ground together",
+   "desc": "P01 catches at 0.9 s with P02 on his back; both fall to the ground together at 1.4-1.5 s and roll, P01 holding the ball; P01 gets up at 5.7 s and P02 at 6.8 s.",
+   "verdict": "usable",
+   "use": "catch with the defender wrapped up, both falling together (catch-and-tackle)",
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_FaceLOS_DefD5_Jump_JustGoDown_v1": {
   "category": "Catching",
@@ -26680,7 +26951,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball, wrestle for possession on the ground",
+   "desc": "P01 catches over P02 at 1.3 s; both fall to the ground at 2.0 s and wrestle for the ball, then both get up (P02 at 4.6 s, P01 at 6.0 s).",
+   "verdict": "usable",
+   "use": "contested jump ball / simultaneous catch with a ground wrestle for possession",
+   "notes": "ball dot switches between the men during the wrestle; who ends with the ball is unclear",
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_FaceLOS_DefD5_Jump_OverTheHill_v1": {
   "category": "Catching",
@@ -28107,7 +28386,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Box-out catch, defender falls",
+   "desc": "P01 and P02 leap together at 0.6 s; P02 goes to the ground at 1.7 s and gets up at 4.9 s, while P01 jogs away holding the ball at his chest.",
+   "verdict": "usable",
+   "use": "contested catch where the receiver boxes out the defender",
+   "notes": "ball dot is drawn on both men after 3 s; from the arms P01 carries it away",
+   "batch": "low_all_004"
+  }
  },
  "2man_Catch_Out_Over_PiggyBack": {
   "category": "Catching",
@@ -28736,7 +29023,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-the-shoulder catch, cut down by diving defender",
+   "desc": "P01 turns back for the ball as P02 dives at his legs at 0.9-1.1 s; P01 catches it and is upended over P02, stumbling to the ground at 2.3 s and lying there before starting to rise; P02 gets up.",
+   "verdict": "usable",
+   "use": "catch followed by a low dive tackle at the legs; dive tackle",
+   "notes": "P02 is not drawn after about 3 s",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_ComebacktoBall_Chest_Catch_HoldOn_v1": {
   "category": "Catching",
@@ -29891,7 +30190,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch through pass interference, both go down",
+   "desc": "P01 and P02 leap together at 0.5-1.0 s with P02 hanging on P01; P02 goes to the ground at 1.5 s and P01 falls with him at 1.7 s, then P01 gets up at 2.8 s while P02 stays down.",
+   "verdict": "usable",
+   "use": "defensive pass interference / contested catch with both falling",
+   "notes": "P02 lies still from about 4 s",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_DefPI_Inside_Under_CatchArmBarred_v2": {
   "category": "Catching",
@@ -30816,7 +31126,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver flipped by defender",
+   "desc": "P01 and P02 leap together at 0.6 s; P01 is flipped over P02 and comes down head first, both landing on their backs at 1.2-1.8 s.",
+   "verdict": "usable",
+   "use": "big airborne hit that flips the receiver; incompletion",
+   "notes": "ends with both on the ground, no get-up",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_Def_In_Over_KnockOut_v7": {
   "category": "Catching",
@@ -32646,7 +32967,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver slammed down",
+   "desc": "P01 and P02 leap together at 0.9 s; P01 is taken down onto his back at 1.5 s with P02 landing on him; P02 gets up at 3.5 s and walks off while P01 stays down.",
+   "verdict": "usable",
+   "use": "big hit on a jump ball, receiver driven to the ground; incompletion",
+   "notes": "P01 lies still from about 3 s",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_Def_In_Over_v1": {
   "category": "Catching",
@@ -33149,7 +33481,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, defender falls",
+   "desc": "P01 and P02 leap together at 1.0 s; P02 is knocked to the ground at 1.5 s and ends kneeling, while P01 lands and jogs away.",
+   "verdict": "usable",
+   "use": "pass breakup on a jump ball, one man knocked down",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_Def_In_Over_v3": {
   "category": "Catching",
@@ -35287,7 +35629,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver slammed to the ground",
+   "desc": "P01 leaps at 0.5 s with P02 underneath; P02 drives him down and P01 lands on his back at 1.0 s with P02 on top; both get up (P02 3.4 s, P01 3.7 s).",
+   "verdict": "usable",
+   "use": "big hit / body slam on a leaping receiver, incompletion with get-ups",
+   "detector_wrong": [
+    "beats_man",
+    "lateral"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_Def_In_Under_StopGoUp": {
   "category": "Catching",
@@ -38980,7 +39333,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender tips the pass",
+   "desc": "P01 and P02 run side by side; P01 leaps at 0.6 s and tips the ball away, then both keep running as P02 turns to look back for the ball.",
+   "verdict": "usable",
+   "use": "tipped / batted pass in coverage (swat)",
+   "notes": "P02's turn is him looking back while running, not a spin move; short clip, no ending pose",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_Def_Out_Over_v2": {
   "category": "Catching",
@@ -40816,7 +41180,15 @@
   "review": [
    "near-duplicate of ['2man_Catch_Def_Under_YouGotLaidOut_v4']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver laid out by defender",
+   "desc": "P01 leaps for the ball at 0.4 s and P02 hits him low; P01 is flipped and lands on his back at 1.4 s with the ball coming loose, while P02 lands on all fours and gets up.",
+   "verdict": "usable",
+   "use": "big hit on a leaping receiver that knocks the ball loose; incompletion",
+   "notes": "2man_Catch_Def_Under_YouGotLaidOut_v4 is a copy of this one",
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD1_FacingD5_GetOutofHere_v1": {
   "category": "Catching",
@@ -41123,7 +41495,17 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, both tumble",
+   "desc": "P01 and P02 leap together at 1.3 s; coming down they tangle and both go to the ground (P01 on his back at 2.4 s, P02 at 3.1 s); P01 gets up at 5.3 s and walks off, P02 at 7.7 s.",
+   "verdict": "usable",
+   "use": "contested jump ball broken up with both falling and getting up",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD1_FacingD5_StopTryingOnMe_v1": {
   "category": "Catching",
@@ -41634,7 +42016,17 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, then face-to-face taunt",
+   "desc": "P01 and P02 leap together at 1.3 s and the ball is knocked away; both land, then come together face to face at 3.3 s for a taunt.",
+   "verdict": "usable",
+   "use": "pass breakup followed by a taunt",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD2_Jump_AlmostHadIt_v1": {
   "category": "Catching",
@@ -42166,7 +42558,15 @@
   "review": [
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, P01 stumbles to knees",
+   "desc": "P01 and P02 leap together at 1.2 s; P01 lands and stumbles down to his knees at 2.0 s and gets up at 2.7 s, while P02 lands and runs off.",
+   "verdict": "usable",
+   "use": "pass breakup on a jump ball",
+   "notes": "P02 leaves the sheet after about 3.3 s still running",
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD2_Jump_SameOldSpot_v1": {
   "category": "Catching",
@@ -42904,7 +43304,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball swatted away",
+   "desc": "P01 and P02 leap together at 0.8 s and the ball is swatted away; P02 runs off in a wide curve while P01 stays and ends bent over in frustration.",
+   "verdict": "usable",
+   "use": "swatted pass at the catch point",
+   "notes": "P02's turn is a curving run, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD4_Helmet_KnockedAway_v1": {
   "category": "Catching",
@@ -43686,7 +44097,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball knocked away from behind",
+   "desc": "P02 comes from behind and both leap together at 0.75-0.85 s; the ball is knocked away and both land and jog on.",
+   "verdict": "usable",
+   "use": "pass knocked away at the catch point (swat)",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD5_Jump_NoMoss_v1": {
   "category": "Catching",
@@ -44196,7 +44618,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, receiver knocked down",
+   "desc": "P01 and P02 leap together at 1.0-1.2 s; P01 goes down onto his back at 1.8 s with the ball loose beside him and stays down until 4.5 s, while P02 lands and runs off in a loop.",
+   "verdict": "usable",
+   "use": "pass breakup with the receiver knocked to the ground",
+   "notes": "P02's turn is a curving run, not a spin move",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD5_Jump_PlaceYourBets_v1": {
   "category": "Catching",
@@ -44740,7 +45174,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball broken up, receiver shoved",
+   "desc": "P01 and P02 leap together at 1.1 s; on landing P02 shoves P01, who staggers forward bent over but stays up; later P02 walks back past P01.",
+   "verdict": "usable",
+   "use": "pass breakup with a shove after the play",
+   "detector_wrong": [
+    "spin",
+    "beats_man"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_FaceLOS_DefD5_Jump_SwattedAway_v1": {
   "category": "Catching",
@@ -45560,7 +46005,14 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Ball swatted out, both tumble",
+   "desc": "P01 and P02 leap together at 0.4 s and the ball is swatted out; P02 falls at 1.1 s and P01 at 1.5 s, both lie on the ground, then P01 gets up at 3.8 s and P02 at 4.7 s.",
+   "verdict": "usable",
+   "use": "swatted pass with both men going to the ground and getting up",
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_In_Over_TapOut_v1": {
   "category": "Catching",
@@ -47784,7 +48236,18 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pass just out of reach, diving attempt",
+   "desc": "P01 and P02 leap together at 0.6 s; P02 stretches for the ball and goes to the ground at 1.9 s, getting up at 2.7 s, while P01 lands and turns back.",
+   "verdict": "usable",
+   "use": "incomplete pass just beyond the receiver's reach in coverage",
+   "notes": "P02's 'hurdle' is the leap for the ball",
+   "detector_wrong": [
+    "hurdle"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_In_Under_LastMinuteRipAway_v1": {
   "category": "Catching",
@@ -48596,7 +49059,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Textbook pass swat",
+   "desc": "P01 leaps at 0.6 s and swats the ball away from P02; P02 falls to the ground at 1.4 s and stays down with the ball beside him, while P01 runs on.",
+   "verdict": "usable",
+   "use": "defender swat / pass breakup",
+   "notes": "P02 lies still from about 3 s",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_004"
+  }
  },
  "2man_Drop_In_Under_TooHigh_v1": {
   "category": "Catching",
@@ -51448,7 +51922,15 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping interception, both go down",
+   "desc": "P01 and P02 leap together at about 1.0 s; P02 goes up over P01 and takes the ball, and both come down onto their sides by 1.8 s, P02 holding the ball.",
+   "verdict": "usable",
+   "use": "interception on a jump ball with both men going to the ground",
+   "notes": "P02 lies still from about 2.5 s; no get-up",
+   "batch": "low_all_004"
+  }
  },
  "2man_INT_Def_Out_Under_BetterLuckNextTime_v2": {
   "category": "Catching",
@@ -51732,7 +52214,15 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested jump ball, both men go to the ground",
+   "desc": "P01 and P02 run side by side, both leap for the ball at about 1.0 s and come down tangled; both hit the ground by 1.8 s with the ball in the pile, P01 stays on his front while P02 starts to push up at the end.",
+   "verdict": "usable",
+   "use": "Contested deep ball / interception attempt where both receiver and defender go down together; the INT ending if the game gives the ball to P02.",
+   "notes": "Who ends with the ball is not readable from the sheet (dots on both men while they lie down). P02 below ground is not visible as a problem.",
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_Def_Out_Under_ComeAtMeBro": {
   "category": "Catching",
@@ -52635,7 +53125,15 @@
   "review": [
    "role swap: P01 is named the interceptor but the other man ends with the ball"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fight for the ball on the ground, P02 comes up with it",
+   "desc": "P01 and P02 go up together at 1.0 s and both fall by 1.9 s; they wrestle on the ground until P02 gets up at 5.9 s and walks off with the ball while P01 stays down.",
+   "verdict": "roles-swapped",
+   "use": "Wrestle-for-the-ball after a contested catch; the man who ends with the ball is P02, so use P02 as the winner (interceptor if the defender should win).",
+   "notes": "P01 is named the interceptor but the standing man P02 carries the ball at the end; the 4.87 s 'ball secured P01' is in the pile and not reliable.",
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_Def_Out_Under_Flipper": {
   "category": "Catching",
@@ -54023,7 +54521,18 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Interception, interceptor knocked onto his back",
+   "desc": "P01 and P02 meet at the catch point; both leap at 0.8 s, P01 pulls the ball in at 1.2 s and is knocked flat onto his back by P02 coming through, P02 stays on his feet.",
+   "verdict": "usable",
+   "use": "Interception where the defender (P01) catches and is decked by the receiver; also a big hit on a catch.",
+   "notes": "The 'hurdle' is P02's leap for the ball, not a hurdle.",
+   "detector_wrong": [
+    "hurdle"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_Def_Under_ExploitKiller_v2": {
   "category": "Catching",
@@ -57093,7 +57602,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump-ball INT, interceptor runs off, receiver's dive misses",
+   "desc": "Both leap at 1.2 s; P02 comes down with the ball, turns upfield and runs away while P01 lunges/dives at him around 3.1 s, misses and goes to the ground before getting up.",
+   "verdict": "usable",
+   "use": "INTERCEPTION with return; WHIFF (receiver P01's diving tackle attempt misses P02 at ~3.1 s).",
+   "notes": "P02's 'spin' is just his turn upfield after the catch.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_FaceLOS_DefD5_Jump_ThanksForTheFreebie_v1": {
   "category": "Catching",
@@ -57453,7 +57973,15 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump ball, both fall, P02 keeps the ball",
+   "desc": "Both leap at 1.0-1.2 s; P02 secures the ball at 1.7 s and both go to the ground tangled, then P02 gets up at 5.9 s and jogs off while P01 gets up later and stands.",
+   "verdict": "roles-swapped",
+   "use": "Contested jump ball where both go down; the ball stays with P02, so P02 is the catcher/interceptor.",
+   "notes": "P01 is named the interceptor but the ball dots stay on P02 from the air catch (1.67 s) through the ground (4.07 s); P01's 'secured' at 2.43 s is in the pile.",
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_FaceLOS_DefD5_Jump_TipDrill_v1": {
   "category": "Catching",
@@ -58061,7 +58589,18 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Interception rip-away, receiver left on the ground",
+   "desc": "Both go up together at 1.2 s; P01 rips the ball away at 2.0 s, both fall, P01 pops up at 3.6 s with the ball while P02 stays down on all fours.",
+   "verdict": "usable",
+   "use": "INTERCEPTION by rip-away in a contested catch; defender wins the ball.",
+   "notes": "The 'hurdle' at 1.17 s is P01's leap for the ball.",
+   "detector_wrong": [
+    "hurdle"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_Out_Under_Dont_Mind_if_I_Do_v1": {
   "category": "Catching",
@@ -59478,7 +60017,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Interception, both men fall",
+   "desc": "P01 and P02 leap together at 0.7 s; both go down, P02 lies on his back with the ball while P01 gets up at 2.5 s and walks away.",
+   "verdict": "usable",
+   "use": "INTERCEPTION where the defender (P02) catches and lands on his back; receiver gets up dejected.",
+   "notes": "Clip ends at 3.1 s with P01 still walking (truncation is just the short clip).",
+   "batch": "low_all_005"
+  }
  },
  "2man_INT_WR_Out_Under_v2": {
   "category": "Catching",
@@ -60386,7 +60933,15 @@
   "review": [
    "role swap: P02 is named the interceptor but the other man ends with the ball"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Both men dive for a low ball",
+   "desc": "P01 and P02 both dive full length for the ball at 0.9-1.0 s and land side by side on their fronts, then lie still to the end.",
+   "verdict": "usable",
+   "use": "Diving contested catch / diving INT attempt on a low throw; both men end flat.",
+   "notes": "Ball dot sits on P01 from 0 s (before any catch), so the ball track can't tell who wins; the role-swap flag rests on that dot.",
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump135_Def_RunIn_D1_v1": {
   "category": "Catching",
@@ -64416,7 +64971,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch over a standing defender, both fall",
+   "desc": "P01 runs in and leaps to catch at 1.0 s with P02 standing in front; both go down, P01 gets up at 3.6 s with the ball and walks off, P02 gets up at 5.6 s.",
+   "verdict": "usable",
+   "use": "High-point catch in traffic where receiver and defender collide and both go down.",
+   "notes": "The 'spin' at 4.4 s is P01 turning while walking after getting up.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_RunIn_D1_v1": {
   "category": "Catching",
@@ -65349,7 +65915,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender undercuts him",
+   "desc": "P02 leaps for the ball while P01 runs in low and hits his legs at 0.8 s; P02 catches at 1.0 s and is flipped down over P01, both lie down and get up later.",
+   "verdict": "usable",
+   "use": "Catch-and-hit: defender undercuts a leaping receiver who holds on; big hit on a catch.",
+   "notes": "P01 makes contact (low undercut), it is not a miss.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_RunIn_D4_v1": {
   "category": "Catching",
@@ -65633,7 +66210,14 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender goes low, both fall",
+   "desc": "P02 leaps and catches at 0.9 s as P01 runs in low under him; both go to the ground, P01 gets up at 2.1 s and P02 lies with the ball until 4.5 s.",
+   "verdict": "usable",
+   "use": "Catch in traffic with a low hit from the defender; receiver holds the ball and stays down a while.",
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_RunIn_D6_v1": {
   "category": "Catching",
@@ -65931,7 +66515,14 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender dives under, both fall",
+   "desc": "P02 leaps and catches as P01 dives in under him at 1.0 s; both go down, P01 gets up at 2.0 s and P02 rolls to his knees with the ball and stands at 5.7 s.",
+   "verdict": "usable",
+   "use": "Catch in traffic with a low hit; receiver holds on and gets up slowly.",
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_RunIn_D7_v1": {
   "category": "Catching",
@@ -66281,7 +66872,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender undercuts him",
+   "desc": "P02 leaps and catches at 0.9 s while P01 cuts in low into his legs; both go down, P01 is up at 2.6 s and P02 at 4.5 s holding the ball.",
+   "verdict": "usable",
+   "use": "Catch-and-hit: undercut on a leaping receiver who holds on.",
+   "notes": "P01 makes contact; the 4.07 s 'ball secured P01' is detector noise.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_RunIn_D8_v1": {
   "category": "Catching",
@@ -66617,7 +67219,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender dives at his legs",
+   "desc": "P01 dives low into P02's legs at 0.7-0.8 s as P02 leaps and catches at 0.9 s; P02 is flipped down over him, both lie down and get up later, P02 keeps the ball.",
+   "verdict": "usable",
+   "use": "Catch-and-hit: low diving hit on a leaping receiver who holds on.",
+   "notes": "P01 makes contact; not a miss.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_Stand_D1_v1": {
   "category": "Catching",
@@ -67769,7 +68382,14 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch over a standing defender, both fall",
+   "desc": "P01 runs in and leaps to catch at 1.1 s over P02, who turns into him; both go to the ground and get up around 5.8 s, P01 with the ball.",
+   "verdict": "usable",
+   "use": "High-point catch in traffic, receiver and defender both go down.",
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_Stand_D6_v1": {
   "category": "Catching",
@@ -68349,7 +68969,15 @@
    "quality: P01 below ground",
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, defender lands on him",
+   "desc": "P01 leaps and catches at 1.1 s as P02 jumps with him; both come down in a heap, P01 gets up to a crouch at 5.2 s and P02 stands at 5.6 s.",
+   "verdict": "usable",
+   "use": "Contested catch where both go down; receiver holds the ball.",
+   "notes": "Below-ground flags are not visible as a problem on the sheet.",
+   "batch": "low_all_005"
+  }
  },
  "2man_MidAir_Catch_Jump90_Def_Stand_D8_v1": {
   "category": "Catching",
@@ -74371,7 +74999,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Turn-around catch, shoestring dive trips him",
+   "desc": "P02 turns back for the ball and catches at 1.0 s; P01 dives from behind at his legs at 0.9-1.2 s and trips him, P02 stumbles to his knees with the ball and gets up at 3.6 s.",
+   "verdict": "usable",
+   "use": "DIVE TACKLE (shoestring trip from behind) on a receiver right after the catch.",
+   "notes": "P01's dive does catch the legs and P02 goes down to his knees, so not a whiff.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_180_Catch_Behind_AlmostGotAway_v1": {
   "category": "Catching",
@@ -74685,7 +75324,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Turn-around catch, shoestring dive trips him (copy)",
+   "desc": "Same motion as 2man_RAC_180_Catch_AlmostGotAway_v1: P02 catches turning back, P01 dives at his legs from behind and trips him to his knees.",
+   "verdict": "duplicate",
+   "use": "As 2man_RAC_180_Catch_AlmostGotAway_v1.",
+   "notes": "Duplicate of 2man_RAC_180_Catch_AlmostGotAway_v1 (frame-for-frame the same, only P01 travel differs by 0.3 m).",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_180_Catch_Helmet_Dotted_In_v1": {
   "category": "Catching",
@@ -75546,7 +76196,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick-out catch, shoestring dive trips him",
+   "desc": "P02 cuts and catches at 1.2 s; P01 dives from behind at his legs at 0.9-1.2 s, P02 stumbles down to his knees with the ball and gets up at 3.6 s.",
+   "verdict": "usable",
+   "use": "DIVE TACKLE (shoestring trip) right after a catch on a 90-degree route.",
+   "notes": "P01's dive catches the legs; not a whiff.",
+   "detector_wrong": [
+    "whiff"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_90_Catch_Helmet_Dotted_In_v1": {
   "category": "Catching",
@@ -79745,7 +80406,18 @@
   "review": [
    "name vs motion: named a miss, nobody misses or lunges"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Missed interception, both pull up",
+   "desc": "P01 and P02 run together; at 0.9-1.1 s both reach for the ball and nobody catches it, then they slow down and jog/walk away from each other.",
+   "verdict": "usable",
+   "use": "Missed INT / incompletion reaction for receiver and defender after a pass falls between them.",
+   "notes": "The 'miss' is the missed interception (ball), not a missed tackle. Last 3 s are just walking.",
+   "detector_wrong": [
+    "name vs motion: named a miss, nobody misses or lunges"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_In_Under_NoCallRef_v1": {
   "category": "Catching",
@@ -80037,7 +80709,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving low catch, other man tumbles, complaint",
+   "desc": "P02 dives low for the ball at 1.8 s and ends on the ground with it at 2.6 s while P01 tumbles over and falls at 2.9 s; both get up and P01 walks around complaining.",
+   "verdict": "usable",
+   "use": "Diving low catch / diving interception under the receiver; post-play complaint (no-call) reaction.",
+   "notes": "The 'spin' at 6.3 s is P01 turning while walking around.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_In_Under_NoLookSwat_v1": {
   "category": "Catching",
@@ -80276,7 +80959,21 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "No-look pass breakup",
+   "desc": "P01 and P02 run together; P02 reaches up across P01 at 1.0-1.3 s to knock the ball away and runs on to his left while P01 slows to a stop and stands.",
+   "verdict": "usable",
+   "use": "SWAT / pass breakup by P02 in tight coverage; receiver reaction for P01.",
+   "notes": "Nobody is a QB and there is no throw; the arm reach is the swat. The 'hurdle' and 'spin' are P02's reach and turn while running on.",
+   "detector_wrong": [
+    "spin",
+    "hurdle",
+    "throw",
+    "QB role"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_In_Under_NotToday_v1": {
   "category": "Catching",
@@ -81003,7 +81700,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Back-shoulder ball contested, no catch",
+   "desc": "P01 and P02 run together; P01 jumps back for a back-shoulder ball at 1.2 s while P02 turns into him; nobody falls and they separate, P02 jogs off.",
+   "verdict": "usable",
+   "use": "Back-shoulder pass broken up / incomplete; coverage reaction.",
+   "notes": "Both men's 'spin' tags are turns to play the ball, not spin moves.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_In_Under_UnderThrown_v1": {
   "category": "Catching",
@@ -82275,7 +82983,15 @@
   "review": [
    "near-duplicate of ['2man_RAC_Drop_Over_No_No_No_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Both dive for the ball, get up and jaw",
+   "desc": "Both men reach for the ball at 1.3 s and fall at 1.8-1.9 s, roll and get up at 3.0 s, then stand face to face trash-talking.",
+   "verdict": "usable",
+   "use": "Contested incompletion with both going down, then a taunting / face-off reaction.",
+   "notes": "2man_RAC_Drop_Over_No_No_No_v1 is a copy of this one.",
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_Over_NoChance_v1": {
   "category": "Catching",
@@ -82797,7 +83513,18 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping receiver falls, defender runs past",
+   "desc": "P01 leaps for the ball at 0.7 s and comes down to his knees by 1.9 s; P02 runs through and steps over him and keeps running.",
+   "verdict": "usable",
+   "use": "Incompletion where the receiver goes down and the defender runs on.",
+   "notes": "The 'hurdle' at 2.43 s is a step over the fallen man, not a real hurdle.",
+   "detector_wrong": [
+    "hurdle"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_Over_No_No_No_v1": {
   "category": "Catching",
@@ -83099,7 +83826,15 @@
   "review": [
    "near-duplicate of ['2man_RAC_Drop_Out_Under_YouMadBro_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Both dive for the ball, get up and jaw (copy)",
+   "desc": "Same motion as 2man_RAC_Drop_Out_Under_YouMadBro_v1: both reach and fall, get up and stand face to face.",
+   "verdict": "duplicate",
+   "use": "As 2man_RAC_Drop_Out_Under_YouMadBro_v1.",
+   "notes": "Duplicate of 2man_RAC_Drop_Out_Under_YouMadBro_v1.",
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_Over_OneDayYouWillLearn_v1": {
   "category": "Catching",
@@ -83331,7 +84066,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested ball over the top, no catch",
+   "desc": "P01 leaps for the ball at 0.7 s with P02 tight on him; nobody falls, they separate and P02 cuts back and jogs away.",
+   "verdict": "usable",
+   "use": "Pass defended in tight coverage, both stay up; low value.",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_Drop_Over_StopTrying_v1": {
   "category": "Catching",
@@ -84112,7 +84855,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested jump ball, one man falls forward",
+   "desc": "Both leap at 1.0 s; P02 lands and falls forward flat onto the ground at 1.7 s while P01 stays up and walks off, P02 starts to rise at the end.",
+   "verdict": "usable",
+   "use": "Contested jump ball / pass breakup where one man ends on the turf.",
+   "notes": "P02 falls forward after the jump, he is not driven back onto his back.",
+   "detector_wrong": [
+    "pancake"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_EZ_Catch_In_Under_MakeAPlay_v1": {
   "category": "Catching",
@@ -85430,7 +86184,20 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Underthrown ball intercepted low",
+   "desc": "P01 and P02 run together; P01 turns back for an underthrown ball, catches it low at 1.5 s and goes down, P02 comes back to him; P01 gets up at 3.5 s and runs off.",
+   "verdict": "usable",
+   "use": "INTERCEPTION of an underthrown ball by a defender coming back to it, going to ground.",
+   "notes": "There is no QB and no throw and no sack; P01 is the interceptor.",
+   "detector_wrong": [
+    "throw",
+    "QB role",
+    "sack"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_RAC_INT_Out_Under_AllMine_v1": {
   "category": "Catching",
@@ -92995,7 +93762,19 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender leaps to swat, receiver catches and runs",
+   "desc": "P01 and P02 leap at 0.8-0.9 s; P02 reaches back for the ball and misses, P01 secures it at 2.5 s and runs on while P02 slows to a stop.",
+   "verdict": "usable",
+   "use": "Failed SWAT attempt by trailing corner; receiver makes the catch and runs.",
+   "notes": "P02's 'hurdle' is his leap for the ball and the 'spin' is his turn while backpedaling.",
+   "detector_wrong": [
+    "spin",
+    "hurdle"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "2man_Secure_Drop_Def_Behind_Corner_ReachForItSwat_v2": {
   "category": "Catching",
@@ -93736,7 +94515,15 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.4 m/s, head 0.44 m from the pelvis across the ground and 0.41 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives under, receiver goes by",
+   "desc": "P02 dives low under P01 at 0.9-1.1 s and lands on the turf; P01 runs past and freezes in a crouch from about 1.5 s while P02 sits up and gets up at 4.7 s.",
+   "verdict": "usable",
+   "use": "Diving pass breakup / failed dive tackle under the receiver.",
+   "notes": "usable window: 0-1.5 s",
+   "batch": "low_all_005"
+  }
  },
  "2man_Secure_Drop_Def_Under_HighBall_v1": {
   "category": "Catching",
@@ -104970,7 +105757,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun HB draw handoff",
+   "desc": "P02 (QB) drops back about 3 m and turns to P01 (HB), who crosses in front at 1.2 s and takes the ball, then carries it away crouched; P02 carries on with his drop.",
+   "verdict": "usable",
+   "use": "HB draw handoff exchange from the shotgun.",
+   "notes": "Not a catch: no defender, no receiver, no whiff; P01 is the HB and P02 the QB. P02 vanishes after 1.9 s and P01 is frozen from 1.9 s. usable window: 0-1.9 s",
+   "detector_wrong": [
+    "whiff",
+    "defender/receiver roles"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "BehindRight_SG_HB_Draw_RH0or2_TR_Dropback_v2": {
   "category": "Catching",
@@ -105457,7 +106256,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun HB sweep handoff",
+   "desc": "P01 (HB) runs across toward P02 (QB) and takes the ball at 1.2 s, then carries it away to the side crouched; P02 sets up as if to keep dropping back.",
+   "verdict": "usable",
+   "use": "HB sweep handoff / toss exchange from the shotgun.",
+   "notes": "Not a catch: no defender and no whiff; P01 is the HB, P02 the QB. P01 is frozen from 1.9 s. usable window: 0-1.9 s",
+   "detector_wrong": [
+    "whiff",
+    "defender/receiver roles"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "BehindRight_SG_InsideZone_PopPass_RH1_NoDropback_v1": {
   "category": "Catching",
@@ -107276,7 +108087,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing turn-back catch at the chest",
+   "desc": "P01 stands, turns about 140 degrees to his left stepping back, and catches the ball at chest height around 1.0 s.",
+   "verdict": "usable",
+   "use": "Short turn-around catch from a stand (screen/quick pass, comeback).",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_005"
+  }
  },
  "C5VED3M3_Catch_1": {
   "category": "Catching",
@@ -107390,7 +108209,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running catch at the chest",
+   "desc": "P01 runs forward with hands up in front of his chest and tucks the ball by 0.8 s.",
+   "verdict": "usable",
+   "use": "Short in-stride catch on a crossing/slant route.",
+   "batch": "low_all_005"
+  }
  },
  "CQSHSF24_Quick_instride_catch_running_forward_hands_to_the_side_ball_from_front": {
   "category": "Catching",
@@ -107504,7 +108330,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick in-stride catch running forward",
+   "desc": "P01 runs forward, brings his hands up in front at 0.1-0.4 s to catch and keeps running.",
+   "verdict": "usable",
+   "use": "In-stride catch on a short route, ball from the front.",
+   "batch": "low_all_005"
+  }
  },
  "CatchDrop_Run_0_Jump_Exit90_v1": {
   "category": "Catching",
@@ -107651,7 +108484,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_0_Jump_Exit90_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running leap for the ball (copy of the catch)",
+   "desc": "P01 runs, leaps with both arms up at 0.6-0.8 s, lands and runs off to the side.",
+   "verdict": "duplicate",
+   "use": "Same as Catch_Run_0_Jump_Exit90_v1; a drop must come from the game's ball.",
+   "notes": "Duplicate of Catch_Run_0_Jump_Exit90_v1 (body motion frame-for-frame the same; nothing shows a drop).",
+   "batch": "low_all_005"
+  }
  },
  "CatchDrop_Run_135_Jump_Behind_Exit90": {
   "category": "Catching",
@@ -107980,7 +108821,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running leap catch in front (copy of the catch)",
+   "desc": "P01 runs, leaps at 0.8 s with arms up, comes down with the ball at 1.2 s and runs on.",
+   "verdict": "duplicate",
+   "use": "Same as Catch_Run_135_Jump_InFront_Exit45_v1.",
+   "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v1 (identical sheet); nothing in the body shows a drop.",
+   "batch": "low_all_005"
+  }
  },
  "CatchDrop_Run_135_Jump_OneHand_Exit0": {
   "category": "Catching",
@@ -108284,7 +109133,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_SlowJump_Exit45']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slow leap catch (copy of the catch)",
+   "desc": "P01 runs, leaps straight up at 0.7-0.9 s, comes down with the ball at 1.1 s and turns away.",
+   "verdict": "duplicate",
+   "use": "Same as Catch_Run_135_Jump_SlowJump_Exit45.",
+   "notes": "Duplicate of Catch_Run_135_Jump_SlowJump_Exit45 (identical sheet); nothing in the body shows a drop.",
+   "batch": "low_all_005"
+  }
  },
  "CatchDrop_Run_135_Jump_Turn360_Exit0": {
   "category": "Catching",
@@ -108446,7 +109303,18 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leap with a full turn in the air",
+   "desc": "P01 runs, leaps at 0.9 s and turns a full circle in the air reaching for the ball, lands and runs on.",
+   "verdict": "usable",
+   "use": "Acrobatic spinning leap at the ball (spectacular catch attempt / drop).",
+   "notes": "The spin is the Turn360 the name says.",
+   "detector_wrong": [
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_005"
+  }
  },
  "CatchDrop_Run_135_Jump_WayBehind_Exit45": {
   "category": "Catching",
@@ -108904,7 +109772,18 @@
   "review": [
    "near-duplicate of ['Catch_Run_45_Jump_StopTurn_Exit90']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch, stop and turn back (copy of the Catch_ take)",
+   "desc": "P01 runs, plants at ~0.5 s and jumps (in the air ~0.55-0.85 s) with the hands above the head, lands, then turns about 250 deg to his right and comes back the other way crouched with the ball.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_45_Jump_StopTurn_Exit90",
+   "notes": "Sheet identical to Catch_Run_45_Jump_StopTurn_Exit90 frame for frame, including the ball at the chest from 1.23 s, so the 'Drop' is not shown. Keep the Catch_ version. The 'juke 0.53 s' is the plant before the jump.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "CatchDrop_Run_90_Jump_Behind_Turn180_Exit45": {
   "category": "Catching",
@@ -109220,7 +110099,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_90_Jump_InFront_Exit45_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch in front, run on 45 left (copy of the Catch_ take)",
+   "desc": "P01 runs, leaps ~0.6-0.9 s reaching above and ahead of the helmet, lands with the ball at the chest ~1.1 s and runs on, bending about 45-70 deg to his left.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_90_Jump_InFront_Exit45_v1",
+   "notes": "Sheet identical to Catch_Run_90_Jump_InFront_Exit45_v1 including the ball from 1.13 s; the drop is not visible. Keep the Catch_ version.",
+   "batch": "low_all_006"
+  }
  },
  "CatchDrop_Run_90_Jump_InStride_Exit30": {
   "category": "Catching",
@@ -109844,7 +110731,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested fade, defender knocks the ball out, both fall",
+   "desc": "P01 and P02 run a fade together in contact from the start; both go up ~1.9-2.0 s, P01 crashes down onto his back ~2.5 s and P02 stumbles down to his knees ~2.9 s, then P02 sits up while P01 stays down.",
+   "verdict": "usable",
+   "use": "deep fade / go ball broken up at the catch point by a trailing defender (gap-filler: swat / knocked-away pass), both men falling",
+   "notes": "No block or drive: the 'pancake' is P01 landing on his back after the jump, and nobody is driven back. The sheet can't show which man is the receiver; P01 trails slightly at the start so is probably the defender going over the top. Long tail on the ground (to 4.87 s); usable window: 0-3.3 s.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_2man_Fade_Jump_DefOverTheTop_JumpCatch": {
   "category": "Catching",
@@ -110403,7 +111302,20 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested fade, jump-ball drop, both land on their backs",
+   "desc": "P01 and P02 run a fade hand-fighting, both jump together ~1.2-1.5 s at the ball, and both come down onto their backs ~1.8 s and stay down to the end.",
+   "verdict": "usable",
+   "use": "deep fade / jump ball where the defender gets a hand in over the top and the pass falls incomplete, both players down",
+   "notes": "No pancake and no man beaten: the falls are the landing from the jump ball and P02 never gets past P01. Which man is the receiver can't be read from the sheet. P01 is drawn faded in the last cell (3.43 s), so tracking may be thin at the very end; usable window: 0-3.1 s.",
+   "detector_wrong": [
+    "pancake",
+    "beats_man",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_2man_Fades_Jump_DefenderUnderneath_Catch_v1": {
   "category": "Catching",
@@ -111422,7 +112334,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Streak with defender in stride, extended reach, drop / PI contact",
+   "desc": "P01 and P02 sprint a streak side by side; P01 reaches up at helmet height ~1.1-1.4 s with P02 in contact on his arm, the ball isn't caught, they separate ~2 s and P01 slows, stops and turns around while P02 drifts off.",
+   "verdict": "usable",
+   "use": "go route broken up / incomplete with the defender in phase (defensive pass interference contact), deep sideline throws",
+   "notes": "usable window: 0-2.7 s. After ~2.7 s P01 just jogs to a stop and turns back (that is where his 470 deg turn comes from) and P02 leaves the frame. No visible bone pop in the cells. The 'gets past' at 2.0 s is the two men separating after the play, not a beaten defender.",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_2man_Streak_Helmet_DefOverTheTop_Catch": {
   "category": "Catching",
@@ -112594,7 +113517,15 @@
   "review": [
    "near-duplicate of ['Catch_Backpedal_135_AboveHead_Reach_Exit180']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Backpedal, high jump catch, turn and run back",
+   "desc": "P01 backpedals, jumps ~0.6-1.0 s with both hands above the head for a ball over him, lands and turns about 180 deg to his right to run back the way he faced, ball tucked by 2.0 s.",
+   "verdict": "usable",
+   "use": "defender backpedalling in coverage who leaps and picks off a high ball then turns to return it (gap-filler: interceptions); also a receiver on a comeback catching a high ball",
+   "notes": "Identical sheet to Catch_Backpedal_135_AboveHead_Reach_Exit180; keep this one. Catch ~0.75-0.95 s at the top of the jump; the ball is only drawn at 2.0 s.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Backpedal_0_Chest_Exit_0": {
   "category": "Catching",
@@ -114778,7 +115709,15 @@
   "review": [
    "near-duplicate of ['Catch_Backpedal_0_AboveHead_Reach_Exit180']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Backpedal, high jump catch, turn and run back (copy)",
+   "desc": "P01 backpedals, jumps ~0.6-1.0 s with the hands above the head, lands and turns about 180 deg to his right to run back, ball tucked by 2.0 s.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Backpedal_0_AboveHead_Reach_Exit180",
+   "notes": "Sheet identical frame for frame to Catch_Backpedal_0_AboveHead_Reach_Exit180, so the 135 ball angle is not shown by the body; keep the _0 version.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Backpedal_45_AboveHead_InFront_Exit_0": {
   "category": "Catching",
@@ -115755,7 +116694,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Backpedal chest catch, plant and drive forward",
+   "desc": "P01 backpedals about 1.5 m, reaches across for a ball at chest height and secures it ~0.5-0.6 s, then plants and drives forward again (the way he faces).",
+   "verdict": "usable",
+   "use": "defender driving on a curl / comeback ball and picking it off at the chest (gap-filler: interceptions); receiver catching while drifting back",
+   "notes": "No bone pop visible in the cells. Net travel is small (0.8 m) because he goes back then forward. Short (1.77 s).",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Backpedal_45_Chest_ReachSide_Exit_0": {
   "category": "Catching",
@@ -118864,7 +119811,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.8 m/s, head 0.52 m from the pelvis across the ground and 0.21 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full layout diving catch, high over the shoulder",
+   "desc": "P01 runs two steps and launches flat ~0.2 s, hands out ahead of the helmet in the air ~0.2-0.5 s, lands on his front ~0.7 s and rolls over onto his side/back holding the ball.",
+   "verdict": "usable",
+   "use": "diving catch at full stretch on a deep ball leading the receiver, ball at head height; ends on the ground (no get-up)",
+   "notes": "Real dive: body horizontal in the air 0.27-0.53 s. Catch ~0.3-0.5 s; ball first drawn at 0.93 s on the ground. The 141 deg turn is the roll after landing. Very short (1.23 s), ends lying down.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 5.8 m/s, head 0.52 m from the pelvis across the ground and 0.21 m above it"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Dive_12_1359_RunDiveHigh_OverShoulder_D5_v2": {
   "category": "Catching",
@@ -119008,7 +119966,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.8 m/s, head 0.52 m from the pelvis across the ground and 0.21 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full layout diving catch, high over the shoulder (take 2)",
+   "desc": "P01 runs and launches flat ~0.2 s, hands out ahead of the helmet ~0.2-0.5 s, lands on his front ~0.75 s and rolls onto his side/back holding the ball.",
+   "verdict": "usable",
+   "use": "diving catch at full stretch on a deep ball leading the receiver, ball at head height; ends on the ground (no get-up)",
+   "notes": "Real dive, a second take of Catch_Dive_12_1359_RunDiveHigh_OverShoulder_D5 with a slightly lower launch (pelvis peak ~1.0 m vs 1.2 m); not a copy. Catch ~0.3-0.5 s. Very short (1.2 s).",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 5.8 m/s, head 0.52 m from the pelvis across the ground and 0.21 m above it"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Dive_12_1360_RunDiveLow_OverShoulder_D5": {
   "category": "Catching",
@@ -120820,7 +121789,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High pitch caught above the head behind, keep running",
+   "desc": "P01 runs, turns his shoulders back to his right and jumps ~0.7-1.0 s with the hands above and behind the head, comes down with the ball at the chest ~1.2 s and keeps running in his first direction.",
+   "verdict": "usable",
+   "use": "high pitch or lateral thrown behind a runner (gap-filler: pitch); also a high ball behind a receiver in stride",
+   "notes": "Not a hurdle: the 0.90 s 'hurdle' is the jump to reach the ball (no obstacle, legs not tucked over anything). 'ball secured 2.00 s' is late; the ball is drawn at the chest from 1.20 s, catch ~0.9-1.1 s.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_135_AboveHead_Behind_Exit_0_v2": {
   "category": "Catching",
@@ -121972,7 +122953,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High pitch, jump and full turn to catch behind, keep running",
+   "desc": "P01 runs, jumps ~0.7-0.9 s reaching up and back for a ball behind him, turns a full circle clockwise through the catch ~1.0-1.4 s, and runs on in his first direction with the ball.",
+   "verdict": "usable",
+   "use": "high pitch or lateral behind a runner (gap-filler: pitch)",
+   "notes": "The 380 deg 'spin' is the body coming round to the ball behind him, not an evasive spin move. Catch ~0.9-1.1 s (ball drawn from 1.10 s).",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_135_Jump_InFront_Exit_0_v1": {
   "category": "Catching",
@@ -123145,7 +124138,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pitch from behind caught above the head, turning back",
+   "desc": "P01 drifts to his right while turning left to face back, hands up above the head ~0.25-0.5 s for the ball, then brings it to the chest ~0.8 s.",
+   "verdict": "usable",
+   "use": "high pitch / toss from directly behind a runner going wide (gap-filler: pitch)",
+   "notes": "The 272 deg 'spin' is him opening up to look the ball in from behind, not an evasive spin. Very short (1.17 s); ball drawn from 0.87 s.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_180_Chest_Exit_0_v1": {
   "category": "Catching",
@@ -123436,7 +124441,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pitch from behind caught at helmet height",
+   "desc": "P01 moves forward and to his right while turning left to face back, catches at about helmet height ~0.5-0.7 s and tucks it, running on to his right.",
+   "verdict": "usable",
+   "use": "toss / pitch from behind a runner on a sweep, ball at head height (gap-filler: pitch)",
+   "notes": "The 'spin' is the turn back to the ball, not a spin move. 'ball secured 0.73 s' fits.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_180_Jump_Exit_0_v2": {
   "category": "Catching",
@@ -123760,7 +124777,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low pitch from behind caught at the knees",
+   "desc": "P01 turns left to face back, bends low ~0.4-0.7 s to scoop a ball around knee height, tucks it ~0.9 s and runs on to his right.",
+   "verdict": "usable",
+   "use": "low toss / pitch from behind a runner (gap-filler: pitch)",
+   "notes": "The 'spin' is the turn back to the ball, not a spin move. 'arm extended 1.63 s' is just the running arm.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_180_Waist_Exit_0_v1": {
   "category": "Catching",
@@ -123901,7 +124930,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pitch from behind caught at the waist",
+   "desc": "P01 turns left all the way round to face back, takes the ball at waist height ~0.6-0.9 s, and comes back round to run on in his first direction.",
+   "verdict": "usable",
+   "use": "toss / pitch from behind a runner at waist height (gap-filler: pitch)",
+   "notes": "The 350 deg 'spin' is the turn to the ball and back, not an evasive spin.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_45_AboveHead_Behind_Exit_0_v1": {
   "category": "Catching",
@@ -124041,7 +125082,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High pitch caught above the head while running forward-left",
+   "desc": "P01 runs forward and to his left, hops ~0.2 s with the hands above the head, brings the ball down to the chest ~0.6 s and keeps running.",
+   "verdict": "usable",
+   "use": "high pitch / lateral to a runner, or a high ball slightly behind a receiver (gap-filler: pitch)",
+   "notes": "Catch ~0.25-0.4 s above the head; 'ball secured 0.67 s' is the tuck. No bone pop visible in the cells.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_45_AboveHead_InFront_Exit_0": {
   "category": "Catching",
@@ -124859,7 +125908,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Quick pitch caught at helmet height in front",
+   "desc": "P01 runs forward with the hands up in front at helmet height ~0.1-0.4 s, takes the ball (drawn in front of the face at 0.40 s) and tucks it by 0.9 s.",
+   "verdict": "usable",
+   "use": "quick pitch / toss leading a runner at head height (gap-filler: pitch)",
+   "notes": "Catch ~0.35-0.45 s. Very short (0.93 s), ends as he tucks; the run-out must come from a blend. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_45_Helmet_InStride_Exit_0": {
   "category": "Catching",
@@ -125111,7 +126168,15 @@
   "review": [
    "near-duplicate of ['Catch_Pitch_45_Jump_InStride_Exit_0']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High pitch, jump catch reaching back over the shoulder",
+   "desc": "P01 runs straight, looks back and jumps ~0.7-1.0 s reaching up and slightly behind the head, lands and runs on with the ball at the chest ~1.6 s.",
+   "verdict": "usable",
+   "use": "high pitch / lateral behind a runner, or a high ball behind a receiver in stride (gap-filler: pitch)",
+   "notes": "Sheet identical to Catch_Pitch_45_Jump_InStride_Exit_0; keep this one - the hands go up behind the head, which fits 'Behind'. Catch ~0.85-1.0 s at the top of the jump.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_45_Jump_InStride_Exit_0": {
   "category": "Catching",
@@ -125257,7 +126322,15 @@
   "review": [
    "near-duplicate of ['Catch_Pitch_45_Jump_Behind_Exit_0']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High pitch, jump catch (copy of the Behind take)",
+   "desc": "P01 runs straight, jumps ~0.7-1.0 s reaching up and slightly behind the head, lands and runs on with the ball.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Pitch_45_Jump_Behind_Exit_0",
+   "notes": "Sheet identical frame for frame to Catch_Pitch_45_Jump_Behind_Exit_0; the reach goes behind the head rather than ahead in stride, so keep the Behind version.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Pitch_45_Knees_Behind_Exit_0_v1": {
   "category": "Catching",
@@ -128362,7 +129435,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running jump catch above the head",
+   "desc": "P01 runs straight, leaps ~0.5-0.9 s with the hands above the head, lands and runs on; ball shown at the chest at 1.6 s.",
+   "verdict": "usable",
+   "use": "high ball over the top to a receiver running straight away (go / seam)",
+   "notes": "Catch ~0.6-0.8 s at the top of the jump. 'arm extended 1.47 s' is the running arm. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_0_AboveHead_Turn180_R_v1": {
   "category": "Catching",
@@ -129774,7 +130855,15 @@
   "review": [
    "near-duplicate of ['CatchDrop_Run_0_Jump_Exit90_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running jump catch, run on",
+   "desc": "P01 runs forward and slightly to his right, leaps ~0.6-0.9 s with the hands above the head, lands and runs on, drifting back left at the end.",
+   "verdict": "usable",
+   "use": "high ball to a receiver running a straight route",
+   "notes": "No 90 deg exit is visible: he finishes running roughly the way he started (turn 20 deg). The body motion looks frame-for-frame like Catch_Run_135_Jump_InFront_Exit45_v2 (same 7.35 m, arm 0.33 s, leap 0.80 s) with a different heading. Ball never drawn on the sheet; catch ~0.7-0.85 s.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_0_Jump_Exit90_v2": {
   "category": "Catching",
@@ -131207,7 +132296,18 @@
    "quality: P01 bone pop",
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch above the head, stumble, recover and cut left",
+   "desc": "P01 leaps early ~0.2-0.4 s with the hands above the head, comes down off balance and stumbles low (pelvis ~0.5 m, 1.3-2.0 s) without going down, then rises and runs off to his left with the ball.",
+   "verdict": "usable",
+   "use": "high ball ahead of a receiver who has to stumble to keep his feet after the catch, then turns upfield",
+   "notes": "End state is him rising back into a run (standing by ~2.9 s). Catch ~0.3-0.5 s; ball at the chest from 1.0 s. No bone pop visible.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_AboveHead_InFrontLeap_Exit45": {
   "category": "Catching",
@@ -131490,7 +132590,15 @@
   "review": [
    "near-duplicate of ['Catch_Strafe_135_AboveHead_InFront_Exit135_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch above the head in front, turn left",
+   "desc": "P01 runs forward-left, raises the hands above the head ~0.4-0.6 s for the catch, then turns left and runs off crouched.",
+   "verdict": "usable",
+   "use": "high ball to a receiver on a crossing / out-breaking route, turning upfield after",
+   "notes": "No jump. Very short (1.37 s); ball never drawn on the sheet. The near-duplicate pairing with Catch_Strafe_135_AboveHead_InFront_Exit135_v1 can't be checked here (that sheet is not in this batch); this one is plainly a forward run, not a strafe.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_AboveHead_InFront_v2": {
   "category": "Catching",
@@ -134288,7 +135396,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Chest catch in stride (short fragment)",
+   "desc": "P01 runs forward-left, brings the hands to the chest ~0.2-0.35 s and keeps running with them there.",
+   "verdict": "usable",
+   "use": "chest-high catch in stride on a crossing route (as a short in-between clip)",
+   "notes": "Very short (0.67 s): a fragment with no visible turn up-field and no ball drawn; catch frame ~0.25-0.4 s is an estimate. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_Chest_WayInFront_Exit45": {
   "category": "Catching",
@@ -135577,7 +136693,15 @@
   "review": [
    "near-duplicate of ['CatchDrop_Run_135_Jump_InFront_Exit45_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch in front, turn left",
+   "desc": "P01 runs forward-left, leaps ~0.5-1.1 s with the hands above the head, lands with the ball at the chest ~1.17 s and turns left, ending crouched.",
+   "verdict": "usable",
+   "use": "high ball ahead of a receiver on a crossing route, turning upfield after",
+   "notes": "Catch ~0.8-0.95 s at the top of the jump. The CatchDrop_ twin is in another batch; keep this Catch_ version.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_Jump_InFront_Exit45_v2": {
   "category": "Catching",
@@ -135726,7 +136850,15 @@
   "review": [
    "near-duplicate of ['Catch_Strafe135_Jump_Exit0', 'Catch_Strafe_135_Jump_InFront_Exit135', 'Catch_Strafe_90_Jump_InFront_Exit135']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch in front, run on bending left",
+   "desc": "P01 runs, leaps ~0.6-0.9 s with the hands above and ahead of the helmet, lands and runs on, bending left to finish crouched.",
+   "verdict": "usable",
+   "use": "high ball ahead of a receiver, turning upfield after",
+   "notes": "Looks frame-for-frame like Catch_Run_90_Jump_InFront_Exit45_v1 (same path shape and poses, but 7.35 m vs 8.0 m travel), and its body also matches Catch_Run_0_Jump_Exit90_v1 - probably the same take reused under several ball angles. Ball never drawn; catch ~0.7-0.85 s. The Strafe near-duplicates named by the detector aren't in this batch.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_Jump_InFront_Sidelline_v1": {
   "category": "Catching",
@@ -136023,7 +137155,15 @@
   "review": [
    "near-duplicate of ['CatchDrop_Run_135_Jump_SlowJump_Exit45']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Slow hang-time jump catch, turn left",
+   "desc": "P01 runs forward-left, goes up ~0.6-1.1 s with a long hang and the hands above the head, lands with the ball ~1.1 s and turns left upfield, ending crouched.",
+   "verdict": "usable",
+   "use": "high floated ball ahead of a receiver, turning upfield after",
+   "notes": "Catch ~0.85-1.0 s. The CatchDrop_ twin is in another batch; keep this Catch_ version.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_Jump_WayBehind_Exit45": {
   "category": "Catching",
@@ -137005,7 +138145,15 @@
   "review": [
    "near-duplicate of ['Catch_Strafe_135_Waist_Reach_Exit135_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch, curl left upfield",
+   "desc": "P01 runs forward-left and curves left, reaching out to catch at waist height ~0.5-0.8 s, and keeps running upfield to his left with the ball.",
+   "verdict": "usable",
+   "use": "waist-high ball to a receiver on a crossing or out route, turning upfield",
+   "notes": "Ball at the waist from 0.83 s. The Strafe near-duplicate named by the detector isn't in this batch.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_135_Waist_WayBehind_Exit90": {
   "category": "Catching",
@@ -137148,7 +138296,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch way behind, turn back and run left",
+   "desc": "P01 runs, twists round clockwise ~0.3-0.7 s to reach back for a ball well behind him at waist height, then turns upfield and runs off to his left.",
+   "verdict": "usable",
+   "use": "badly under-led ball behind a crossing receiver, caught at the waist",
+   "notes": "The 'spin' is the twist back to the ball, not an evasive spin. Catch ~0.5-0.9 s; ball only drawn at 1.87 s.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_180_AboveHead_BehindInStride_Exit0": {
   "category": "Catching",
@@ -139159,7 +140319,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch behind with a 360 turn, run on",
+   "desc": "P01 runs, jumps ~0.5-1.0 s and turns clockwise in the air to reach up for a ball behind him, comes round a full circle and runs on in his first direction.",
+   "verdict": "usable",
+   "use": "high ball thrown behind a receiver, or a high pitch / lateral behind a runner",
+   "notes": "The name already says Turn360, so the 'spin' review is wrong; the turn is the catch, not an evasive spin. Catch ~0.8-0.95 s; ball drawn at 1.87 s.",
+   "detector_wrong": [
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_180_Jump_FBOCT08_0246": {
   "category": "Catching",
@@ -139607,7 +140778,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stretching catch with a fall, get up",
+   "desc": "P01 runs, stretches out for the ball and secures it ~0.8 s as he goes down forward ~1.0 s, rolls round on the ground and gets up ~2.1 s, ending standing with the ball facing back.",
+   "verdict": "usable",
+   "use": "lunging catch on a low ball ahead of a receiver who goes down and gets up (no contact)",
+   "notes": "Not a full layout dive - a lunge into a fall. The ball drawn at the hands at 0.00 s is a drawing error. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_180_Waist_FBOCT08_0248": {
   "category": "Catching",
@@ -139721,7 +140900,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch, turning right (short)",
+   "desc": "P01 runs to his right with the hands at the waist, takes the ball ~0.5-0.8 s and turns his body toward his running line.",
+   "verdict": "usable",
+   "use": "waist-high ball from behind a receiver drifting to his right (short in-between clip)",
+   "notes": "Very short (0.93 s); ball at the chest from 0.80 s. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_45_AboveHead_Exit0": {
   "category": "Catching",
@@ -140221,7 +141408,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low catch at the shoe tops, run on",
+   "desc": "P01 runs forward-left and dips low ~0.2-0.5 s (pelvis ~0.6 m) to scoop a ball near his feet, then rises and runs on with it.",
+   "verdict": "usable",
+   "use": "low ball at the shoe tops to a receiver (also a low pitch)",
+   "notes": "Very short (0.93 s); catch ~0.3-0.5 s, ball at the chest from 0.80 s. No bone pop visible.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_45_Ankles_Exit90": {
   "category": "Catching",
@@ -141730,7 +142925,18 @@
   "review": [
    "near-duplicate of ['CatchDrop_Run_45_Jump_StopTurn_Exit90']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch, stop and turn back",
+   "desc": "P01 runs, plants at ~0.5 s and jumps (in the air ~0.55-0.85 s) with the hands above the head, lands, turns about 250 deg to his right and comes back the other way crouched with the ball.",
+   "verdict": "usable",
+   "use": "high ball on a comeback / hitch where the receiver jumps, then stops and turns back",
+   "notes": "Keep this one; CatchDrop_Run_45_Jump_StopTurn_Exit90 is an identical copy. Catch ~0.7-0.85 s; 'ball secured 1.23 s' is the tuck. The 'juke 0.53 s' is the plant before the jump.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_45_Waist_InFront_Exit0_v1": {
   "category": "Catching",
@@ -142097,7 +143303,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch in front, cut left",
+   "desc": "P01 runs forward, takes the ball at waist height ~0.3-0.6 s and cuts sharply left upfield, running crouched.",
+   "verdict": "usable",
+   "use": "waist-high ball to a receiver breaking inside / upfield",
+   "notes": "No bone pop visible. Short (1.27 s).",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_45_Waist_InStride_Exit45": {
   "category": "Catching",
@@ -142212,7 +143426,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch in stride, cut left",
+   "desc": "P01 runs forward-left, catches at waist height ~0.4-0.8 s in stride and curls left upfield.",
+   "verdict": "usable",
+   "use": "waist-high ball to a receiver in stride turning upfield",
+   "notes": "Ball at the waist from 0.80 s. No bone pop visible. Short (1.23 s).",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_90_AboveHead_Back2Ball_Exit90": {
   "category": "Catching",
@@ -144920,7 +146142,15 @@
   "review": [
    "near-duplicate of ['CatchDrop_Run_90_Jump_InFront_Exit45_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch in front, run on 45 left",
+   "desc": "P01 runs, leaps ~0.6-0.9 s reaching above and ahead of the helmet, lands with the ball at the chest ~1.1 s and runs on, bending left.",
+   "verdict": "usable",
+   "use": "high ball ahead of a receiver on a crossing route",
+   "notes": "Keep this one; CatchDrop_Run_90_Jump_InFront_Exit45_v1 is an identical copy. Catch ~0.75-0.9 s. Catch_Run_135_Jump_InFront_Exit45_v2 looks like the same body motion.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_90_Jump_InStride_Exit30": {
   "category": "Catching",
@@ -145541,7 +146771,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jump catch, land off balance, recover",
+   "desc": "P01 runs, leaps ~0.6-1.1 s with the hands above the head, comes down off balance and staggers forward crouched ~1.4-1.8 s with the ball, then runs on bending left.",
+   "verdict": "usable",
+   "use": "high ball ahead of a receiver who lands off balance and keeps his feet",
+   "notes": "'juke 1.73 s' is the recovery stagger, not a juke. Catch ~0.85-1.0 s; 'ball secured 1.70 s' is the tuck. The clip ends mid-run (the 'truncated' note) - blend out of it.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_90_Jump_OutFront_Exit45": {
   "category": "Catching",
@@ -145808,7 +147049,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low catch behind at the knees, turn upfield",
+   "desc": "P01 runs forward-left, turns back clockwise and bends ~0.5-1.0 s to scoop a low ball behind him around the knees, then turns upfield and runs off to his left with it.",
+   "verdict": "usable",
+   "use": "low ball thrown behind a crossing receiver",
+   "notes": "Catch ~0.8-1.0 s; ball at the chest from 1.13 s. Foot slide not visible in the cells.",
+   "batch": "low_all_006"
+  }
  },
  "Catch_Run_90_Knees_Exit90": {
   "category": "Catching",
@@ -148339,7 +149588,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-the-shoulder catch behind, turn upfield",
+   "desc": "P01 runs a route, twists back over his shoulder to take a high ball thrown behind him (secured about 0.87 s), and turns upfield in a crouch.",
+   "verdict": "usable",
+   "use": "receiver adjusting to a ball thrown behind him on a crossing/out route, then turning upfield",
+   "notes": "The big turn is him turning back for the ball and then upfield, not an evasive spin.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Abovehead_90_TurnUpfield_v1": {
   "category": "Catching",
@@ -151167,7 +152427,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_Helmet_90_SecureBall_InFront_GoToGround']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Chest catch in front, goes to ground to secure, gets up",
+   "desc": "P01 runs, reaches for a ball in front at chest height, secures it as he goes to the ground at about 1.37 s, rolls, and gets back up (3.27 s) holding the ball.",
+   "verdict": "usable",
+   "use": "low/sliding catch where the receiver goes down to secure the ball and gets up (untouched)",
+   "notes": "Frame for frame the same as Catch_Run_Helmet_90_SecureBall_InFront_GoToGround; keep this one.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Chest_90_SecureBall_TurnUpField": {
   "category": "Catching",
@@ -157715,7 +158983,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running helmet-high catch, turn upfield (INT)",
+   "desc": "P01 runs, catches a ball at helmet height in front at about 1.37 s, then cuts right and heads upfield in a crouch.",
+   "verdict": "usable",
+   "use": "interception or catch on the run with a turn upfield",
+   "notes": "No visible bone pop on the sheet.",
+   "detector_wrong": [
+    "quality: P01 bone pop"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Helmet_135_InStride_TurnUpField": {
   "category": "Catching",
@@ -158220,7 +159499,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping back-shoulder catch",
+   "desc": "P01 runs to his left, leaps at about 0.43 s turning back toward the ball, and catches it high at about 1.2 s, ending upright facing back.",
+   "verdict": "usable",
+   "use": "back-shoulder catch on a fade/go route",
+   "notes": "The airborne moment is a leap for the ball, not a hurdle.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Helmet_180_BackShldr_v2": {
   "category": "Catching",
@@ -158771,7 +160062,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch behind at helmet height (INT)",
+   "desc": "P01 runs, jumps at about 0.7-1.1 s twisting back for a ball behind him, secures it at about 1.4 s on landing, and turns upfield.",
+   "verdict": "usable",
+   "use": "interception or catch of a ball thrown behind the man, then return",
+   "notes": "The jump is for the ball, not a hurdle.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Helmet_90_Behind_INT_v2": {
   "category": "Catching",
@@ -159744,7 +161047,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_Chest_90_SecureBall_InFront_GoToGround']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the chest go-to-ground catch",
+   "desc": "P01 runs, reaches in front, goes to the ground at about 1.37 s securing the ball, and gets back up at 3.27 s; identical to the Chest version.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_Chest_90_SecureBall_InFront_GoToGround",
+   "notes": "Duplicate of Catch_Run_Chest_90_SecureBall_InFront_GoToGround (every frame matches; the Helmet name does not change the motion).",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Helmet_90_SecureBall_InStride_GoToGround": {
   "category": "Catching",
@@ -165456,7 +166767,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hot-route catch: turn back, waist catch, turn upfield",
+   "desc": "P01 releases, whips round to face the QB, takes a quick throw at the waist at about 0.6 s, and turns back upfield running.",
+   "verdict": "usable",
+   "use": "hot route / sight adjustment against the blitz, quick slant or bubble turn-back catch",
+   "notes": "The 325 deg turn is him turning to face the QB and back upfield, not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Run_Waist_90_SecureBall_Behind_GoToGround": {
   "category": "Catching",
@@ -166835,7 +168158,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full-layout diving catch, airborne only",
+   "desc": "P01 takes two strides, launches into a full horizontal layout dive at about 0.5 s and has the ball in his hands at about 0.8 s; the clip ends with him still in the air.",
+   "verdict": "usable",
+   "use": "spectacular diving catch entry; needs a landing/fall clip chained after it",
+   "notes": "Ends airborne (truncated before the landing), so it cannot be played alone. The auto desc's 'ends standing' is wrong.",
+   "detector_wrong": [
+    "ends standing"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_SpectCatch_Run_D3_Nov07_0030_2": {
   "category": "Catching",
@@ -167792,7 +169126,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing jump reach far right, turn back",
+   "desc": "From a stand P01 jumps reaching high and far to his right, comes down turning right about 130 deg, and pulls the ball in at about 1.07 s in a crouch.",
+   "verdict": "usable",
+   "use": "high ball off to the side of a stationary receiver/defender, then turn to run",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_0_AboveHead_ReachLF_INT": {
   "category": "Catching",
@@ -169745,7 +171086,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing helmet-high catch, break forward (INT)",
+   "desc": "From a set stance P01 takes a short step, catches the ball at helmet height at about 0.77 s, and breaks forward running.",
+   "verdict": "usable",
+   "use": "interception or catch by a stationary man, ball right at him, then run",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_0_Helmet_ReachFar_Interception_v1": {
   "category": "Catching",
@@ -171015,7 +172363,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing vertical leap interception",
+   "desc": "From a stand P01 jumps straight up for a high ball (0.5-1.0 s), lands, secures it at about 1.17 s and starts running forward.",
+   "verdict": "usable",
+   "use": "high-pointed interception by a defender sitting in zone; also jump-ball catch",
+   "notes": "The 'juke' at 1.2 s is just the landing and first step.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_0_JumpHigh_Reach_Interception_v1": {
   "category": "Catching",
@@ -171614,7 +172973,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing jump catch, turn 180 right",
+   "desc": "From a stand P01 jumps straight up for a high ball (about 0.4-0.8 s), lands and turns about 175 deg to his right into a run.",
+   "verdict": "usable",
+   "use": "jump catch by a stationary man followed by a turn to run the other way",
+   "notes": "No ball is drawn on the sheet; the game's ball must be attached at about 0.6 s.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_0_Jump_v1": {
   "category": "Catching",
@@ -172764,7 +174131,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing hop, reach high behind, turn and run",
+   "desc": "P01 hops up and reaches high over his left shoulder for a ball behind him, turns about 234 deg left pulling it in (about 0.97 s), and runs off the other way.",
+   "verdict": "usable",
+   "use": "ball thrown high and behind a stationary man, then turn to run",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_90_AboveHead_ReachFront": {
   "category": "Catching",
@@ -175473,7 +176847,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Knee-high squat catch, no turn or run",
+   "desc": "P01 stands and squats down into a low catch at knee height and holds it; the clip ends (0.97 s) just as he starts to turn.",
+   "verdict": "mislabelled",
+   "use": "low (knee-high) catch by a stationary man; would need a separate turn/run clip after it",
+   "notes": "Named Run_Turn180 but he never runs or turns 180 deg; the clip stops before the exit.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_Reach_Ankle_0_Run_Turn180_v2": {
   "category": "Catching",
@@ -175956,7 +177338,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Reach far left at waist, turn back and run",
+   "desc": "P01 steps and runs to his left in a curve, catches at the waist at about 0.83 s, turns about 140 deg left and runs back the other way.",
+   "verdict": "usable",
+   "use": "ball thrown wide to a receiver's left at waist height, then turn upfield",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Stand_Reach_Far_L_Waist_0_Turn180": {
   "category": "Catching",
@@ -180091,7 +181480,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe_135_Jump_InFront_Exit135', 'Catch_Strafe_90_Jump_InFront_Exit135']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the running jump catch",
+   "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, lands and gathers, then turns left upfield.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+   "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe_135_Jump_InFront_Exit135 and Catch_Strafe_90_Jump_InFront_Exit135). Not a strafe: he runs forward.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_AboveHead_Behind_v1": {
   "category": "Catching",
@@ -180220,7 +181617,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Side-shuffle jump catch high behind",
+   "desc": "P01 shuffles to his left and jumps (about 0.3-0.6 s), reaching high and back for a ball behind him, then lands upright.",
+   "verdict": "usable",
+   "use": "high ball behind a receiver drifting sideways (curl/hook, zone defender)",
+   "notes": "No ball is drawn on the sheet.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_AboveHead_InFront_Exit135_v1": {
   "category": "Catching",
@@ -180348,7 +181753,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_AboveHead_InFront_Exit45']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the running above-head catch",
+   "desc": "P01 runs diagonally, reaches above his head for a ball in front at about 0.4-0.6 s, and turns left upfield in a crouch.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_135_AboveHead_InFront_Exit45",
+   "notes": "Duplicate of Catch_Run_135_AboveHead_InFront_Exit45 (every frame matches).",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_Ankles_Behind_Exit90": {
   "category": "Catching",
@@ -181668,7 +183081,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "In-stride helmet-high catch, turn upfield",
+   "desc": "P01 runs diagonally, takes the ball at helmet height in stride at about 0.77 s, and turns left upfield.",
+   "verdict": "usable",
+   "use": "catch in stride on a crossing or post route",
+   "notes": "No visible bone pop on the sheet.",
+   "detector_wrong": [
+    "quality: P01 bone pop"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_Jump_Behind_Exit180_v1": {
   "category": "Catching",
@@ -181957,7 +183381,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe135_Jump_Exit0', 'Catch_Strafe_90_Jump_InFront_Exit135']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the running jump catch",
+   "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, gathers it at about 1.3 s, and turns left upfield.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+   "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe135_Jump_Exit0 and Catch_Strafe_90_Jump_InFront_Exit135).",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_Jump_InFront_Exit90": {
   "category": "Catching",
@@ -182429,7 +183861,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low catch behind, turn back upfield",
+   "desc": "P01 runs, reaches low and behind for a knee-high ball while turning clockwise (about 0.6-0.8 s), pulls it in, and turns upfield.",
+   "verdict": "usable",
+   "use": "low ball thrown behind the receiver, scoop and turn upfield",
+   "notes": "The turn is him reaching back for the ball, not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_Knees_InStride_Exit135": {
   "category": "Catching",
@@ -182918,7 +184362,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Waist_Reach_Exit45_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the waist reach catch",
+   "desc": "P01 runs a curve to his left, catches at the waist at about 0.83 s and runs upfield.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_135_Waist_Reach_Exit45_v1",
+   "notes": "Duplicate of Catch_Run_135_Waist_Reach_Exit45_v1 (every frame matches).",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_135_Waist_WayBehind_Exit180": {
   "category": "Catching",
@@ -184642,7 +186094,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Bubble-screen catch on the move",
+   "desc": "P01 runs forward, turns his body back toward the passer around 0.5-0.8 s while drifting, and continues on a curving path; the catch is at waist height.",
+   "verdict": "usable",
+   "use": "bubble or tunnel screen catch moving laterally",
+   "notes": "No ball is drawn on the sheet.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_180_Waist_OnHip_Exit135": {
   "category": "Catching",
@@ -186673,7 +188133,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Waist catch in front while running diagonally",
+   "desc": "P01 runs forward and left, reaches for a waist-high ball in front at about 0.43 s, and keeps running.",
+   "verdict": "usable",
+   "use": "quick slant or drag catch at the waist",
+   "notes": "No ball is drawn on the sheet.",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_45_Waist_InStride_Exit135": {
   "category": "Catching",
@@ -189395,7 +190863,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping twist for a ball way behind",
+   "desc": "P01 leaps (about 0.1-0.5 s) twisting back to reach a helmet-high ball well behind him, lands and settles in a crouch.",
+   "verdict": "usable",
+   "use": "badly thrown ball behind the receiver; acrobatic adjust",
+   "notes": "The airborne part is a leap for the ball, not a hurdle. No ball drawn.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_90_Helmet_WayBehind_Exit0_v2": {
   "category": "Catching",
@@ -189778,7 +191258,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe135_Jump_Exit0', 'Catch_Strafe_135_Jump_InFront_Exit135']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Copy of the running jump catch",
+   "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, lands and turns left upfield.",
+   "verdict": "duplicate",
+   "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+   "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe135_Jump_Exit0 and Catch_Strafe_135_Jump_InFront_Exit135).",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_90_Jump_OutFront_Exit135": {
   "category": "Catching",
@@ -190069,7 +191557,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Side-step jump catch, quick turn back",
+   "desc": "P01 shuffles to his left, jumps for a high ball at about 0.6-1.0 s, secures it at 1.17 s on landing, and quickly turns about 160 deg to run back the other way.",
+   "verdict": "usable",
+   "use": "jump catch on a comeback/curl with a quick turn to run",
+   "notes": "The 'juke' at 2.03 s is just the turn into the run.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_90_Jump_ReachTurn_Exit180": {
   "category": "Catching",
@@ -190635,7 +192134,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Low catch behind, spin back upfield",
+   "desc": "P01 runs diagonally, reaches low behind him and turns about 260 deg right to scoop a knee-high ball (in hand about 1.1 s), and heads back upfield.",
+   "verdict": "usable",
+   "use": "low ball thrown behind the receiver, scoop and turn",
+   "batch": "low_all_007"
+  }
  },
  "Catch_Strafe_90_Knees_InFront_Exit180": {
   "category": "Catching",
@@ -193480,7 +194986,22 @@
    "quality: P01 release off",
    "quality: P01 release at end"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High ball drop, frustrated jog back",
+   "desc": "P01 runs a curving route, reaches high over his head for the ball at about 0.6 s and it gets away; he reacts (flicks the ball away about 2.1-2.5 s) and jogs back.",
+   "verdict": "usable",
+   "use": "dropped/overthrown pass with a frustrated receiver reaction after the play",
+   "notes": "He is a receiver, not a QB; the 'throw' is a flick of the ball in disgust. The drop itself is driven by the game's ball.",
+   "detector_wrong": [
+    "throw",
+    "juke",
+    "QB",
+    "quality: P01 release off",
+    "quality: P01 release at end"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_AboveHead_v5": {
   "category": "Catching",
@@ -194682,7 +196203,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Chest drop, turns back, walks off",
+   "desc": "P01 runs, turns back and crouches for a chest-high ball around 1.0-1.2 s, it gets away, and he circles round and walks back upright.",
+   "verdict": "usable",
+   "use": "dropped pass with a post-play walk back",
+   "notes": "The big turn is the turn back for the ball and walking round afterwards, not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Chest_v7": {
   "category": "Catching",
@@ -195078,7 +196611,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping over-shoulder try, turn back upfield",
+   "desc": "P01 runs, leaps at about 0.57 s turning back for the ball over his shoulder, lands, turns back round and keeps running; the ball dot is with him from 1.83 s.",
+   "verdict": "usable",
+   "use": "contested/over-the-shoulder attempt; drop or catch decided by the game's ball",
+   "notes": "The sheet's ball dot ends at his chest, so the drop must come from the game ball. The turn is not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Dive_v1": {
   "category": "Catching",
@@ -195240,7 +196785,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.5 m/s, head 0.58 m from the pelvis across the ground and -0.03 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full-layout diving incompletion, get up",
+   "desc": "P01 runs and launches a full horizontal dive at about 0.53 s, lands on his front at 1.03 s with the ball loose beside him, rolls and gets up (3.03 s).",
+   "verdict": "usable",
+   "use": "diving incompletion / ball just out of reach, then get up",
+   "notes": "A real dive: he is flat in the air before landing.",
+   "detector_wrong": [
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Dive_v10": {
   "category": "Catching",
@@ -195550,7 +197106,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.4 m/s, head 0.59 m from the pelvis across the ground and 0.00 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving incompletion, quick get-up",
+   "desc": "P01 runs and dives forward at about 0.87 s, lands on his front at 1.23 s, pops up by 2.57 s, then stands and walks around until the end.",
+   "verdict": "usable",
+   "use": "diving incompletion with a quick get-up and post-play reaction",
+   "notes": "A real dive. After about 3.5 s he is just standing/walking around.",
+   "detector_wrong": [
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Dive_v2": {
   "category": "Catching",
@@ -196150,7 +197717,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 4.7 m/s, head 0.59 m from the pelvis across the ground and 0.05 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Diving incompletion, slow get-up",
+   "desc": "P01 leaps into a full layout dive at about 0.73 s, lands on his front at 1.3 s, rolls to sit, and slowly gets up by 5.97 s.",
+   "verdict": "usable",
+   "use": "diving incompletion with a slow, dejected get-up",
+   "notes": "A real dive.",
+   "detector_wrong": [
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Dive_v6": {
   "category": "Catching",
@@ -196668,7 +198246,19 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.1 m/s, head 0.58 m from the pelvis across the ground and -0.07 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Full-layout dive, lies down, gets up",
+   "desc": "P01 launches a long horizontal dive at about 0.57 s, lands flat on his front at 1.17 s with the ball beside him, lies there, then pushes up and stands (4.67 s).",
+   "verdict": "usable",
+   "use": "diving incompletion or diving catch at full extension",
+   "notes": "This is a dive, not a stumble.",
+   "detector_wrong": [
+    "stumble",
+    "name vs motion: named a dive"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "Drop_Run_Dive_v9": {
   "category": "Catching",
@@ -210026,7 +211616,23 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun HB draw handoff (two takes overlaid)",
+   "desc": "P02 (QB, overlaid by P02_2) drops back and hands off around 1.4-1.6 s to P01 (HB, overlaid by P01_2), who runs right with the ball; the two pairs are the RH0 and RH2 versions recorded together.",
+   "verdict": "usable",
+   "use": "shotgun HB draw handoff exchange (QB and HB)",
+   "notes": "usable window: 0.00-2.10 s",
+   "detector_wrong": [
+    "whiff",
+    "defender",
+    "contested catch",
+    "tag the name does not mention: whiff",
+    "beats_man",
+    "juke"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v2": {
   "category": "Catching",
@@ -211128,7 +212734,21 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun HB sweep handoff",
+   "desc": "P01 (HB) runs past P02 (shotgun QB), takes the handoff at about 1.3 s and runs off on the sweep; P02 turns away into a dropback.",
+   "verdict": "usable",
+   "use": "shotgun HB sweep handoff exchange",
+   "notes": "usable window: 0.00-1.90 s",
+   "detector_wrong": [
+    "whiff",
+    "defender",
+    "contested catch",
+    "tag the name does not mention: whiff"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "EvenRight_SG_InsideZone_PopPass_RH1_NoDropback_v1": {
   "category": "Catching",
@@ -212062,7 +213682,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB and WR hand-fight on a streak",
+   "desc": "P01 and P02 run a streak side by side, pushing and jostling each other with their hands from about 0.33 s.",
+   "verdict": "usable",
+   "use": "press/trail coverage hand-fighting on a deep route; contact before the ball arrives",
+   "notes": "Only 1.2 s. The ball dot on P01 early on is wrong; no ball is in play. Can't tell from the sheet which man is the DB.",
+   "batch": "low_all_007"
+  }
  },
  "FB_Normal_Strong_FB_Dive_RH0_TR_Dropback_v1": {
   "category": "Catching",
@@ -212314,7 +213942,22 @@
    "name vs motion: named a dive, but nobody goes down",
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Under-center FB dive handoff",
+   "desc": "P02 (QB) opens and drops back, handing off at about 0.9-1.0 s to P01 (FB), who drives forward from his stance with the ball.",
+   "verdict": "usable",
+   "use": "FB dive handoff from under center",
+   "notes": "usable window: 0.00-1.60 s",
+   "detector_wrong": [
+    "whiff",
+    "defender",
+    "receiver",
+    "name vs motion: named a dive, but nobody goes down",
+    "tag the name does not mention: whiff"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "FB_Normal_UC_FB_Dive_RH0_TL_Dropback_v1": {
   "category": "Catching",
@@ -212562,7 +214205,19 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Under-center FB dive handoff",
+   "desc": "P02 (QB) opens and drops back, handing off at about 1.0-1.2 s to P01 (FB), who drives forward from his stance with the ball.",
+   "verdict": "usable",
+   "use": "FB dive handoff from under center",
+   "notes": "usable window: 0.00-1.87 s",
+   "detector_wrong": [
+    "receiver",
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_007"
+  }
  },
  "FB_Normal_UC_FB_Dive_RH0_TR_Dropback_v1": {
   "category": "Catching",
@@ -212818,7 +214473,19 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FB dive mesh (play-action), QB carries out into a dropback",
+   "desc": "P01 (fullback) comes out of a three-point stance and runs straight ahead through the mesh with P02 at about 0.87 s, arms folded over the ball, and runs on. P02 (QB) reverses out from under center, extends the ball right-handed to P01, then turns and drops back.",
+   "verdict": "usable",
+   "use": "FB dive handoff or play-action fake from under center with the QB's dropback carry-out",
+   "notes": "'Dive' is the run play, not a dive to the ground; the 'Dropback' suffix points to a play-action fake (both men are drawn with a ball afterwards, so the sheet can't settle who keeps it). Mesh ~0.8-1.0 s.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "juke"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "FB_Normal_UC_FB_Dive_RH1_TL_Dropback_v1": {
   "category": "Catching",
@@ -213058,7 +214725,18 @@
    "name vs motion: named a dive, but nobody goes down",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FB dive mesh (play-action), QB drops back",
+   "desc": "P01 (fullback) runs straight forward through the mesh with P02 at about 0.77 s and carries on with his arms folded. P02 (QB) extends the ball, pulls away and backs off into his drop.",
+   "verdict": "usable",
+   "use": "FB dive handoff or play-action fake from under center",
+   "notes": "'Dive' is the run play; 'Dropback' suggests a play-action fake. Bone pop on P01 not visible on the sheet.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "FB_Normal_UC_FB_Dive_RH1_TR_Dropback_v1": {
   "category": "Catching",
@@ -213299,7 +214977,20 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FB dive mesh (play-action), QB turns and drops back",
+   "desc": "P01 (fullback) runs forward through the mesh with P02 at about 0.87 s and runs on up the field. P02 (QB) extends the ball, turns away and backs off into a dropback.",
+   "verdict": "usable",
+   "use": "FB dive handoff or play-action fake from under center",
+   "notes": "'Dive' is the run play; 'Dropback' suggests a play-action fake. P02's 'arm extended' at 1.60 s is part of the carry-out, not a stiff arm.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "P02 role carrier",
+    "arm extended P02 1.60 s"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "FB_Normal_Weak_FB_Dive_RH1_TL_Dropback_v1": {
   "category": "Catching",
@@ -213532,7 +215223,18 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FB weak-side dive mesh (play-action), QB drops back",
+   "desc": "P01 (fullback) runs forward and slightly across through the mesh with P02 at about 0.90 s. P02 (QB) extends the ball and drops back diagonally away.",
+   "verdict": "usable",
+   "use": "FB weak-side dive handoff or play-action fake",
+   "notes": "'Dive' is the run play; 'Dropback' suggests a play-action fake.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Fatigued_DB_PRESS": {
   "category": "Catching",
@@ -216034,7 +217736,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB reverse pivot, pitch to the right, then 3-step drop",
+   "desc": "P01 (QB) reverses out from under center turning to his left, swings his arm out in a pitch motion at about 0.7 s, then turns back and backs off in a 3-step drop with his hands at his chest.",
+   "verdict": "usable",
+   "use": "QB toss/pitch from under center (gap: pitches), or pitch fake into a drop",
+   "notes": "Single man; the back is not in the capture. The turn is a reverse pivot, not a spin move. The ball drawn at his chest after 1.43 s is either the fake or a dot error.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "MADNMAY04_0243_1_QB_Under_Center_Reverse_Pitch_L_then_3_Step_Drop": {
   "category": "Catching",
@@ -216185,7 +217899,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB reverse pivot, pitch to the left, then 3-step drop",
+   "desc": "P01 (QB) reverses out turning to his right, extends his arm in a pitch motion around 1.0 s, then turns back and drops 3 steps with his hands at his chest.",
+   "verdict": "usable",
+   "use": "QB toss/pitch from under center to the left (gap: pitches), or pitch fake into a drop",
+   "notes": "Mirror of 0242_2. The turn is the reverse pivot, not a spin move.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "MADNMAY04_0248_1_QB_Shotgun_Hands_Up_Catch_Quick_Pitch_R_then_Set": {
   "category": "Catching",
@@ -216920,7 +218646,21 @@
    "tag the name does not mention: spin",
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Handoff on the move: RB runs through, QB turns into a 3-step drop",
+   "desc": "P02 (RB) runs straight up through the mesh and the ball is exchanged around 0.3-0.5 s as P01 (QB) dropping back hands it off; P01 then turns away and drops, finishing with his hands at his chest.",
+   "verdict": "usable",
+   "use": "handoff to a running back crossing behind the QB, with the QB carry-out",
+   "notes": "The ball dots jump between the men (P02 ~0.5-0.9 s, then P01 from 1.17 s), so the exact exchange frame is uncertain; P01 holding the ball at the end may be the fake. Not a contested catch: nobody defends.",
+   "detector_wrong": [
+    "whiff",
+    "P02 role defender",
+    "tag the name does not mention: whiff",
+    "spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "MADNMAY04_0912_2_QB_Shotgun_Catch_Fake_Handoff": {
   "category": "Catching",
@@ -219320,7 +221060,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender jumps into the receiver and chops the ball out, both fall",
+   "desc": "P01 (receiver) stands facing the line waiting for the ball; P02 (defender) runs in, leaps into him and chops at the ball at about 0.9 s. Both crash to the ground by 1.5 s, P02 gets up at 3.0 s and P01 at 4.7 s.",
+   "verdict": "usable",
+   "use": "pass breakup where the defender jars the ball loose with a hit (gap: swats / batted balls); incompletion with both men down",
+   "notes": "usable window: 0.0-5.0 s",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "MPCI_Drop_FaceLOS_DefD2_Jump_KarateChopOut_v2": {
   "category": "Catching",
@@ -223860,7 +225612,15 @@
   "review": [
    "quality: P02 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Interception over the receiver: both leap, defender takes it, both go down",
+   "desc": "P01 (defender) and P02 (receiver) run side by side, both leap at about 1.4-1.5 s, P01 comes down with the ball at 1.8 s and both men fall; P01 gets up at 5.8 s, P02 lies until 9.7 s.",
+   "verdict": "usable",
+   "use": "contested interception on an out route (gap: interceptions)",
+   "notes": "usable window: 0.0-6.0 s. P02 below-ground flag not obvious on the sheet; the tail is mostly P02 lying down.",
+   "batch": "low_all_008"
+  }
  },
  "MPCI_INT_Off_Out_Over_BoxedOut_v3": {
   "category": "Catching",
@@ -225615,7 +227375,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR on the run adjusts to a waist-high ball, body catch",
+   "desc": "P01 (receiver) runs forward, drops his hands low and takes the ball into his body at waist height around 0.6 s, then runs on.",
+   "verdict": "usable",
+   "use": "running catch of a low ball against the body",
+   "notes": "Very short (1.03 s); clip ends in stride.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Madnnov04_0481_1_8_WR_Run_D5_Ball_Chest_Quick_Body_Catch": {
   "category": "Catching",
@@ -225743,7 +227515,19 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "WR on the run, quick chest-high body catch",
+   "desc": "P01 (receiver) runs forward and pulls a chest-high ball into his body around 0.4-0.6 s without breaking stride.",
+   "verdict": "usable",
+   "use": "running catch of a quick chest-high ball",
+   "notes": "Very short (0.93 s); no ball dot drawn, catch frame estimated from the hands. End snap flag not visible.",
+   "detector_wrong": [
+    "hurdle",
+    "tag the name does not mention: hurdle"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Madnnov04_0482_1_WR_Running_D_5_Ball_Waist_Level_Quick_Body_Catch": {
   "category": "Catching",
@@ -227981,7 +229765,21 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "HB draw mesh: back waits, QB backpedals into him",
+   "desc": "P01 (halfback) sits in his stance; P02 (QB) backpedals into him and they mesh at about 1.7 s, then P01 runs forward with his arms folded over the ball while P02 carries on into his drop.",
+   "verdict": "usable",
+   "use": "HB draw handoff (or draw fake) out of a dropback look",
+   "notes": "Only P01 is drawn with the ball afterwards, so it reads as a real draw handoff. Not a missed tackle.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P01 role defender",
+    "P02 role carrier"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Normal_UC_HB_Draw_RH1_Dropback_v1": {
   "category": "Catching",
@@ -229747,7 +231545,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "HB misdirection mesh, QB drops back",
+   "desc": "P01 (halfback) jab-steps one way, then cuts back through the mesh with P02 (QB) at about 1.4-1.6 s and runs off to his right. P02 continues into a dropback.",
+   "verdict": "usable",
+   "use": "misdirection / counter handoff or play-action fake from under center",
+   "notes": "The 'juke' is the misdirection step. Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "Normal_UC_HB_Misdirect_RH3_TR_Dropback_v2": {
   "category": "Catching",
@@ -231804,7 +233610,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "HB stretch mesh to the right, QB drops back",
+   "desc": "P01 (halfback) runs wide and diagonally to his right, meshing with P02 (QB) at about 1.2-1.4 s and running on. P02 extends the ball, then backpedals into his drop.",
+   "verdict": "usable",
+   "use": "outside zone / stretch handoff or play-action fake",
+   "notes": "Not a contested catch or a missed tackle; it is the handoff mesh.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P02 role defender"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Normal_UC_HB_Trap_RH0_TR_Dropback_v1": {
   "category": "Catching",
@@ -234830,7 +236649,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol HB draw mesh, QB drops back",
+   "desc": "P01 (halfback) waits, then steps up into the mesh with P02 (QB) at about 1.8-1.97 s and runs on with the ball; P02 backpedals, extends the ball and carries on into his drop.",
+   "verdict": "usable",
+   "use": "pistol draw handoff (or draw fake)",
+   "notes": "Only P01 holds the ball afterwards. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "P02 role defender"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Pistol_HB_Power_RH3_TR_Dropback_v1": {
   "category": "Catching",
@@ -237469,7 +239299,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol power-left play-action fake, back releases outside",
+   "desc": "P01 (back) runs up and to his left through the mesh with P02 (QB) at about 1.2-1.5 s and keeps going outside, settling at the end. P02 extends the ball, then turns and drops back.",
+   "verdict": "usable",
+   "use": "play-action fake from pistol with the back releasing to the flat",
+   "notes": "The 'spin' is the QB turning out of the fake. Both men are drawn with the ball after the mesh.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Pistol_Strong_PowerRt_Dropback_RB_Inside_v1": {
   "category": "Catching",
@@ -237715,7 +239557,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol power-right mesh, back runs inside, QB drops",
+   "desc": "P01 (back) runs forward through the mesh with P02 (QB) at about 1.2-1.5 s and continues 11 m up the field. P02 turns out of the mesh and backs off into his drop.",
+   "verdict": "usable",
+   "use": "pistol power handoff or play-action fake, back hitting inside",
+   "notes": "The 'spin' is the QB turning out of the fake.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Pistol_Strong_PowerRt_Dropback_RB_Outside_v1": {
   "category": "Catching",
@@ -237930,7 +239784,19 @@
    "tag the name does not mention: spin",
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol power-right mesh, back bends outside, QB drops",
+   "desc": "P01 (back) runs diagonally to his right through the mesh with P02 (QB) at about 1.1-1.4 s and runs on with the ball; P02 turns and drops back.",
+   "verdict": "usable",
+   "use": "pistol power handoff or play-action fake, back bouncing outside",
+   "notes": "The 'spin' is the QB turning out of the mesh. Bone pop not visible on the sheet.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Press_Man_D1_Neutral_TrailTech_v01": {
   "category": "Catching",
@@ -238161,7 +240027,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Press-man release: DB jams, then trails the receiver",
+   "desc": "P01 (receiver) and P02 (DB) start in contact at the line; P01 releases and runs straight up the field while P02 turns and trails on his inside hip.",
+   "verdict": "usable",
+   "use": "WR release against press-man, DB in trail technique",
+   "notes": "Short (1.77 s). Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "Press_Man_D1_Neutral_TrailTech_v02": {
   "category": "Catching",
@@ -245072,7 +246946,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver turns back, small hop, catches the ball",
+   "desc": "P01 (receiver) runs back toward the passer, turns around to his left to face the ball, makes a small hop and has it at his chest by about 0.73 s, then settles.",
+   "verdict": "usable",
+   "use": "comeback / curl catch where the receiver turns to the ball",
+   "notes": "The turn is a turn to find the ball, not a spin move. The jump is small.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "R5S89JS3_run_jump_swats_ball_D4": {
   "category": "Catching",
@@ -245218,7 +247104,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender runs, leaps and swats the ball with one arm",
+   "desc": "P01 (defender) runs forward, leaps at about 0.47 s with his arm straight up overhead to swat the ball, lands and runs on.",
+   "verdict": "usable",
+   "use": "DB or LB pass breakup on the run (gap: swats / batted balls)",
+   "notes": "Short (1.2 s). The pelvis-height plot is flat at its top during the jump (plot ceiling), not a data fault.",
+   "batch": "low_all_008"
+  }
  },
  "R5S89RS3_run_jump_swats_ball_D4": {
   "category": "Catching",
@@ -246653,7 +248547,19 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender leaps with both arms up to swat, lands crouched",
+   "desc": "P01 (defender) takes a few steps, jumps at about 0.5 s with both arms reaching high to swat the ball, and lands in a crouch.",
+   "verdict": "usable",
+   "use": "pass breakup / batted ball at the catch point (gap: swats / batted balls)",
+   "notes": "The 'kick' is the take-off step.",
+   "detector_wrong": [
+    "kick",
+    "quality: P01 contact off"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "RSW025W2_jump_swats_ball_D5": {
   "category": "Catching",
@@ -246793,7 +248699,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender leaps and swats high, lands crouched (take 2)",
+   "desc": "P01 (defender) runs a few steps, jumps at about 0.47 s reaching overhead to swat the ball and lands low in a crouch.",
+   "verdict": "usable",
+   "use": "pass breakup / batted ball (gap: swats / batted balls)",
+   "notes": "Short (1.0 s). Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "RSW026W5_jump_swats_ball_D6": {
   "category": "Catching",
@@ -248244,7 +250158,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Chest catch running, falls forward, rolls up and runs on",
+   "desc": "P01 (receiver) runs, takes the ball at his chest at about 0.97 s, goes to the ground forward right after, rolls and gets back up at about 2.5 s to run on.",
+   "verdict": "usable",
+   "use": "receiver catches and stumbles to the ground untouched, then gets up",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "SPCI_Catch_Chest_Behind_Fall_v1": {
   "category": "Catching",
@@ -249383,7 +251305,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Reaching high catch, goes down, gets up",
+   "desc": "P01 (receiver) runs, reaches up for a helmet-high ball around 0.8 s, goes down at about 1.0 s with the ball, lies briefly and gets up at about 2.6 s.",
+   "verdict": "usable",
+   "use": "high reaching catch that ends on the ground untouched",
+   "notes": "The auto title misses the catch; the ball is drawn from ~1.0 s.",
+   "batch": "low_all_008"
+  }
  },
  "SPCI_Catch_Helmet_ReachOut_Fall_v3": {
   "category": "Catching",
@@ -249675,7 +251605,20 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 204 deg in 0.8 s (shoulders 206, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing receiver turns 180 and catches a helmet-high ball",
+   "desc": "P01 (receiver) stands, turns about half a turn to face the ball, reaches up at about 1.4-1.8 s for a high ball and brings it down to his chest.",
+   "verdict": "usable",
+   "use": "back-shoulder or comeback catch with a turn-around, standing",
+   "notes": "Almost stationary (0.6 m). The 'throw' is his reach for the ball.",
+   "detector_wrong": [
+    "throw",
+    "P01 role QB",
+    "name vs motion: named a spin, the most his hips turn is 204 deg in 0.8 s (shoulders 206, path turns 0)"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "SPCI_Knees_Spin180_Catch_v1": {
   "category": "Catching",
@@ -251982,7 +253925,20 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play-action counter fake, QB drops back",
+   "desc": "P01 (QB) reverses out and fakes to P02 (halfback) at about 1.2-1.4 s as P02 comes across on the counter, then drops back with the ball. P02 runs on past with his arms folded as if carrying it.",
+   "verdict": "usable",
+   "use": "play-action counter fake with the QB's drop and the back's carry-out",
+   "notes": "The 'spin' is the QB's reverse pivot; the 'juke' is the counter step.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin",
+    "juke"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Split_Pro_3pt_HB_Lt_Dive_Lt_PA_Dropback": {
   "category": "Catching",
@@ -252203,7 +254159,18 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play-action dive fake to the left, QB drops back",
+   "desc": "P01 (QB) opens to his left, fakes to P02 (halfback) at about 0.9 s as P02 runs diagonally through the mesh, then drops back and sets with the ball.",
+   "verdict": "usable",
+   "use": "play-action dive fake, QB drop and set",
+   "notes": "'Dive' is the run play.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Split_Pro_3pt_HB_Rt_Counter_Lt_PA_Dropback": {
   "category": "Catching",
@@ -252691,7 +254658,21 @@
    "name vs motion: named a dive, but nobody goes down",
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play-action dive fake to the right, QB drops back",
+   "desc": "P02 (halfback) runs diagonally out of his stance through the mesh with P01 (QB) at about 1.0 s and carries on; P01 fakes, then drops back and sets.",
+   "verdict": "usable",
+   "use": "play-action dive fake, QB drop and set",
+   "notes": "'Dive' is the run play; not a missed tackle.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P01 role defender"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Split_Pro_3pt_Quick_Toss_Left_PA_Dropback": {
   "category": "Catching",
@@ -260225,7 +262206,19 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender lays out flat to swat a chest-high ball",
+   "desc": "P01 (defender) runs, dives out flat with his arms reaching ahead at about 0.3-0.6 s and lands on his front, staying down to the end.",
+   "verdict": "usable",
+   "use": "diving pass breakup (gap: swats / batted balls)",
+   "notes": "Ends prone; needs a get-up. The ball drawn from 0.97 s is a dot error; he swats, he does not catch.",
+   "detector_wrong": [
+    "secures_ball",
+    "P01 role carrier"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Swat_Run_90_Chest_InFront": {
   "category": "Catching",
@@ -260962,7 +262955,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 6.0 m/s, head 0.50 m from the pelvis across the ground and 0.15 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives at a high ball to swat, rolls and gets up",
+   "desc": "P01 (defender) runs, dives forward reaching high at about 0.4 s, lands and rolls at 0.6 s, then gets up by 1.8 s and stands.",
+   "verdict": "usable",
+   "use": "diving pass breakup with a roll and get-up (gap: swats / batted balls)",
+   "notes": "It is a real dive; the review reason only measures it.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 6.0 m/s, head 0.50 m from the pelvis across the ground and 0.15 m above it"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Swat_Run_90_Helmet_Dive_v02": {
   "category": "Catching",
@@ -261116,7 +263120,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.1 m/s, head 0.50 m from the pelvis across the ground and 0.15 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives at a high ball to swat, rolls up (take 2)",
+   "desc": "P01 (defender) runs, dives forward reaching high at about 0.37 s, lands and rolls at 0.6 s and gets up at about 1.8 s.",
+   "verdict": "usable",
+   "use": "diving pass breakup with a roll and get-up (gap: swats / batted balls)",
+   "notes": "It is a real dive. Clip ends as he rises.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 5.1 m/s, head 0.50 m from the pelvis across the ground and 0.15 m above it"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Swat_Run_90_Helmet_FBOCT_0255_2": {
   "category": "Catching",
@@ -262538,7 +264553,18 @@
   "review": [
    "name vs motion: named a dive; his fall: 5.9 m/s, head 0.44 m from the pelvis across the ground and -0.22 m above it"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives low to swat a waist-high ball, ends on all fours",
+   "desc": "P01 (defender) runs, dives low reaching ahead at about 0.3-0.7 s and ends on his hands and knees.",
+   "verdict": "usable",
+   "use": "low diving pass breakup (gap: swats / batted balls)",
+   "notes": "Ends on all fours; needs a get-up.",
+   "detector_wrong": [
+    "name vs motion: named a dive; his fall: 5.9 m/s, head 0.44 m from the pelvis across the ground and -0.22 m above it"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "Swat_Run_90_Waist_FBOCT_0256_1": {
   "category": "Catching",
@@ -272602,7 +274628,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB chucks the receiver and funnels him inside",
+   "desc": "P01 (DB) and P02 (receiver) start facing each other; P01 jams P02 at about 0.8 s and holds lightly, P02 releases inside and runs past while P01 turns and runs with him.",
+   "verdict": "usable",
+   "use": "press/chuck at the line with the receiver releasing inside",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Chuck_Man_OnTB_Funnel_Inside_Long_Chuck_LT_v1": {
   "category": "Catching",
@@ -275548,7 +277582,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver counter release beats the press DB",
+   "desc": "P01 (DB) and P02 (receiver) engage at the line at about 0.13 s; P02 sells one way, cuts back and breaks away on a curving release while P01 is left turned around.",
+   "verdict": "usable",
+   "use": "WR winning release against press-man",
+   "notes": "Short (1.57 s).",
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Counter_Diamond_Release_Normal_Loss_v1": {
   "category": "Catching",
@@ -280630,7 +282672,18 @@
    "quality: P01 foot slide",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Cover 2 press corner: jam, flatten and sink (several reps)",
+   "desc": "P01 (corner) jams P02 (receiver) at about 1.2 s and both run off; the men then walk back and repeat the release, so the take holds several reps over 6.3 s.",
+   "verdict": "usable",
+   "use": "Cover 2 corner jam then sink with a vertical release",
+   "notes": "usable window: 0.7-2.5 s",
+   "detector_wrong": [
+    "cut"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Cover2Press_PivotPop_v1": {
   "category": "Catching",
@@ -281095,7 +283148,18 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Cover 2 press corner: jam, pivot and pop (several reps)",
+   "desc": "P01 (corner) jams P02 (receiver) at about 0.6 s, P02 releases up the field; the men then reset and repeat, so the 5.8 s take holds more than one rep.",
+   "verdict": "usable",
+   "use": "Cover 2 corner press then pivot to the flat",
+   "notes": "usable window: 0.0-1.9 s",
+   "detector_wrong": [
+    "kick"
+   ],
+   "batch": "low_all_008"
+  }
  },
  "WRDB_DontSendABoy_InstantWin_Right_v1": {
   "category": "Catching",
@@ -281722,7 +283786,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver foot-fire release, instant win past the DB",
+   "desc": "P02 (receiver) chops his feet at the line, then bursts past P01 (DB) at about 0.9 s; P01 turns and chases from behind.",
+   "verdict": "usable",
+   "use": "WR quick release beating press",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Inside_Press_Down_OnFireLeft_DefEliteLose_v1": {
   "category": "Catching",
@@ -283211,7 +285283,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, DB stays on the receiver's hip (defense wins)",
+   "desc": "P01 (receiver) releases diagonally to his right after the jam at about 0.47 s; P02 (DB) turns and runs with him step for step, staying in contact.",
+   "verdict": "usable",
+   "use": "press-man coverage where the DB wins the release",
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Inside_Press_Down_OnFireRight_EliteDefLoss_v1": {
   "category": "Catching",
@@ -284674,7 +286753,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, receiver wins the release (defense loses)",
+   "desc": "P01 (receiver) releases to his right through the jam at about 0.27 s; P02 (DB) opens late and trails.",
+   "verdict": "usable",
+   "use": "press-man coverage where the WR wins the release",
+   "notes": "Short (1.3 s).",
+   "batch": "low_all_008"
+  }
  },
  "WRDB_Inside_Press_Down_OnLocoRight_DefWin_v1": {
   "category": "Catching",
@@ -286957,7 +289044,15 @@
    "quality: P01 bone pop",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, DB rides the receiver's release (elite defense win)",
+   "desc": "P01 (receiver) and P02 (DB) start in contact at the line; P01 releases forward and to his left and P02 turns and runs with him the whole way, hand on his hip.",
+   "verdict": "usable",
+   "use": "press-man coverage where the DB wins the release",
+   "notes": "Bone pops flagged on both men are not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Left_OnLocoLeft_DefEliteLose_v1": {
   "category": "Catching",
@@ -287388,7 +289483,15 @@
    "quality: P01 bone pop",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, DB stays attached up the field (elite defense win)",
+   "desc": "P01 (receiver) releases straight up the field after the jam at about 0.27 s; P02 (DB) turns and runs in contact with him for 10 m, hand-fighting.",
+   "verdict": "usable",
+   "use": "press-man vertical release with the DB in phase",
+   "notes": "Bone pops not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Left_OnLocoRight_DefEliteLoss_v1": {
   "category": "Catching",
@@ -288808,7 +290911,15 @@
    "quality: P01 bone pop",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, DB jams late and runs with the receiver",
+   "desc": "P01 (receiver) comes off the line and meets P02 (DB) at about 0.9 s; P02 turns and runs with him in contact up the field.",
+   "verdict": "usable",
+   "use": "press-man coverage, DB in phase on a vertical route",
+   "notes": "Bone pops not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Right_OnFireLeft_DefLose_v1": {
   "category": "Catching",
@@ -289457,7 +291568,19 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, receiver wins the release to his right (defense loses)",
+   "desc": "P01 (receiver) jabs and releases forward and to his right past the jam at about 0.3 s; P02 (DB) opens late and trails behind.",
+   "verdict": "usable",
+   "use": "press-man coverage where the WR wins the release",
+   "notes": "The 'juke' is the release footwork. P01 does not carry a ball.",
+   "detector_wrong": [
+    "P01 role carrier",
+    "P02 role defender"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Right_OnFireRight_DefWin_v1": {
   "category": "Catching",
@@ -290681,7 +292804,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside press, quick receiver win to the right (defense loses)",
+   "desc": "P01 (receiver) releases forward and right through P02's jam; P02 (DB) turns late and trails.",
+   "verdict": "usable",
+   "use": "press-man release where the WR wins",
+   "notes": "Short (1.17 s); both end low in stride.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Right_OnLocoRight_DefWin_v1": {
   "category": "Catching",
@@ -291112,7 +293243,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver beats a good press DB, DB loses ground",
+   "desc": "P01 (receiver) gets through the jam at about 0.3 s and sprints off forward and to his right; P02 (DB) is turned and drifts back, ending well behind.",
+   "verdict": "usable",
+   "use": "WR release beating press, DB beaten",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Inside_Press_Right_OnLocoRight_EliteDefForce_v1": {
   "category": "Catching",
@@ -291570,7 +293708,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver and DB run together, both look back for the ball",
+   "desc": "P01 and P02 start together and run up the field side by side, looking back; P01 stops and comes back toward the ball at about 0.8 s while P02 carries on, then both settle.",
+   "verdict": "usable",
+   "use": "downfield WR/DB tracking the ball, comeback adjustment",
+   "notes": "Which man is the receiver is not clear from the sheet. Bone pop not visible.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Interaction_WR_look_D1_Def_look_D5_Edge_v1": {
   "category": "Catching",
@@ -292269,7 +294415,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver releases off the edge past a near-stationary defender",
+   "desc": "P01 (defender) and P02 (receiver) start in contact; P02 releases past P01 at about 0.7 s and runs away while P01 stays close to his spot looking after him.",
+   "verdict": "usable",
+   "use": "receiver release off a jamming defender who stays home",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Interaction_WR_look_D1_Def_look_D5_Edge_v4": {
   "category": "Catching",
@@ -292488,7 +294641,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver releases off the edge, defender stays and looks (take 2)",
+   "desc": "P01 (defender) and P02 (receiver) touch at the line at about 0.13 s; P02 releases away to the side while P01 stays near his spot, rising up as he watches.",
+   "verdict": "usable",
+   "use": "receiver release off a defender who stays home",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Interaction_WR_look_D1_Def_look_D5_v1": {
   "category": "Catching",
@@ -293893,7 +296053,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver releases straight past a crouched defender",
+   "desc": "P01 (defender) and P02 (receiver) touch at the line; P02 releases straight up past P01 at about 0.9 s and runs away while P01 stays crouched in place.",
+   "verdict": "usable",
+   "use": "receiver release past a defender sitting in his zone",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Interaction_WR_look_D3_Def_look_D5_v4": {
   "category": "Catching",
@@ -294378,7 +296545,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver runs up and comes back, defender stays near",
+   "desc": "P02 (receiver) releases past P01 (defender) at the line, runs about 7 m up, turns and comes back toward P01, who shuffles in place and ends next to him.",
+   "verdict": "usable",
+   "use": "comeback route with a defender sitting underneath",
+   "notes": "The 'kick' is a plant step on the turn.",
+   "detector_wrong": [
+    "kick"
+   ],
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Interaction_WR_look_D3_Def_look_D6_v1": {
   "category": "Catching",
@@ -298389,7 +300567,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver takes a wide release, DB mirrors without contact",
+   "desc": "P01 (receiver) releases wide to his right and runs off; P02 (DB) opens and runs with him at a distance, no contact.",
+   "verdict": "usable",
+   "use": "WR wide release vs press, DB in off-mirror",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Stacking_Win_v1": {
   "category": "Catching",
@@ -300679,7 +302864,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Zone DB light chuck, receiver released outside",
+   "desc": "P01 (receiver) runs up from his stance; P02 (DB) chucks him lightly at about 1.3 s and funnels him outside, then P01 runs on while P02 settles in his zone.",
+   "verdict": "usable",
+   "use": "zone coverage chuck at 5 yards funnelling the receiver outside",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Zone_Press_OffBall_Def_In_FunneOutside": {
   "category": "Catching",
@@ -301727,7 +303920,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Zone press DB light chuck, receiver funnelled inside",
+   "desc": "P01 (receiver) runs up and meets P02 (DB) at about 1.1-1.4 s; P02 chucks him inside and P01 releases on, curving inside.",
+   "verdict": "usable",
+   "use": "zone press chuck funnelling the receiver inside",
+   "batch": "low_all_009"
+  }
  },
  "WRDB_Zone_Press_OffTB_SpecialRelease_Light_Chuck_FunnelOutside": {
   "category": "Catching",

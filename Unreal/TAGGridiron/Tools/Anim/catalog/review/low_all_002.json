@@ -1,0 +1,6062 @@
+{
+ "batch": "low_all_002",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_002.json",
+ "items": [
+  {
+   "capture": "NonBC_DiveLunge_Stand_D4_V1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\NonBC_DiveLunge_Stand_D4_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Goes down, ends on front",
+   "auto_desc": "P01 (player): moves 2.6 m to his right, turns 132 deg right, holds an arm out straight at 0.20 s, down at 0.57 s, ends on front.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 3.3 m/s, head 0.42 m from the pelvis across the ground and 0.47 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_NonBC_DiveLunge_Stand_D4_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.64,
+     "travel_dir_deg": -92.0,
+     "turn_deg": -132.0,
+     "peak_speed": 4.4,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.2,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 0.57,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.63,
+      "spin": {
+       "hips_turn": -132.0,
+       "shoulders_turn": -133.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.09
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 3.0,
+       "net_m": -2.63
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.3,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.4,
+       "contact_first": false,
+       "hands_past_head": 0.51,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing dive lunge to his right",
+    "desc": "P01 starts standing, swings round to his right and lunges out flat with arms reaching, landing on his front about 2.5 m away and staying down.",
+    "verdict": "usable",
+    "use": "Dive tackle / desperation lunge at a carrier from a standing start; diving at a loose ball; whiff when the target is gone.",
+    "notes": "A real dive from a stand: the low head height is the lunge, not a fault.",
+    "detector_wrong": [
+     "name vs motion: named a dive; his fall: 3.3 m/s, head 0.42 m from the pelvis across the ground and 0.47 m above it"
+    ]
+   }
+  },
+  {
+   "capture": "NonBC_Dive_Med_Running_D2_V1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\NonBC_Dive_Med_Running_D2_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 1,
+   "auto_title": "Dive by the player, lands on all fours",
+   "auto_desc": "P01 (player): moves 7.6 m forward and right, turns 73 deg right, juke at 1.20 s, holds an arm out straight at 0.27 s, dive at 0.83 s, down at 0.97 s, ends on all fours.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_NonBC_Dive_Med_Running_D2_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 7.62,
+     "travel_dir_deg": -34.0,
+     "turn_deg": -73.0,
+     "peak_speed": 7.1,
+     "falls_s": [
+      0.97
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.2,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.3,
+       "speed": 3.6,
+       "net_lateral_m": -4.22
+      },
+      "dive": {
+       "t": 0.83,
+       "speed": 6.5,
+       "head_ahead": 0.63,
+       "fall_s": 0.13,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.97,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.22,
+      "spin": {
+       "hips_turn": -88.0,
+       "shoulders_turn": -50.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.11
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 3.0,
+       "net_m": -4.22
+      },
+      "air": {
+       "lower_foot_max": 0.68,
+       "frames_both_up": 3
+      },
+      "dive": {
+       "speed": 6.5,
+       "head_ahead": 0.63,
+       "head_over_pelvis": 0.04,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": 0.24,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running dive, lands flat then gets to knees",
+    "desc": "P01 runs forward-right, launches into a flat dive at about 0.8 s, lands on his front and lies there, then pushes up to his knees at the end.",
+    "verdict": "usable",
+    "use": "Dive tackle on the run / missed diving tackle (whiff), diving at a loose ball.",
+    "notes": "Ends kneeling, not standing; the 'truncated' flag is the get-up being cut short.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "NonBC_Dive_Med_Running_D3_V1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\NonBC_Dive_Med_Running_D3_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.63,
+   "n_men": 1,
+   "auto_title": "Run forward 2.3 m",
+   "auto_desc": "P01 (player): moves 2.3 m forward, holds an arm out straight at 0.10 s, ends crouched.",
+   "review_reasons": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_NonBC_Dive_Med_Running_D3_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.34,
+     "travel_dir_deg": -24.0,
+     "turn_deg": -44.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.1,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.94,
+      "spin": {
+       "hips_turn": -51.0,
+       "shoulders_turn": -13.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.8,
+       "net_m": -0.94
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Dive launch only (no dive)",
+    "desc": "P01 runs forward 2.3 m, leans and reaches out with both arms as if to take off, but the clip ends at 0.63 s with him still on his feet.",
+    "verdict": "mislabelled",
+    "use": "At most the take-off lean into a separate dive/fall clip.",
+    "notes": "Only the first 0.6 s of a dive: nobody leaves the ground or lands.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Robinson_TD_Ball_Spin_NoPoint",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\Robinson_TD_Ball_Spin_NoPoint.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.4,
+   "n_men": 1,
+   "auto_title": "Jog backward 2.0 m, turns 169 deg left",
+   "auto_desc": "P01 (carrier): moves 2.0 m backward, turns 169 deg left, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 162 deg in 1.6 s (shoulders 158, path turns 44)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Robinson_TD_Ball_Spin_NoPoint__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.02,
+     "travel_dir_deg": -180.0,
+     "turn_deg": 169.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.02
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.02,
+      "spin": {
+       "hips_turn": 162.0,
+       "shoulders_turn": 158.0,
+       "over_s": 1.6,
+       "path_turn": 44.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.6,
+       "net_m": -0.02
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "TD celebration: ball spin",
+    "desc": "P01 carries the ball, drifts back and turns round slowly with the ball at his hip, then lowers it to spin it on the turf near the end; he never spins his body fast.",
+    "verdict": "usable",
+    "use": "Touchdown celebration in the end zone.",
+    "notes": "'Spin' is the ball being spun on the ground, not a spin move.",
+    "detector_wrong": [
+     "name vs motion: named a spin, the most his hips turn is 162 deg in 1.6 s (shoulders 158, path turns 44)",
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Step_Loco_Cycle_D2_Jog_BC_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\Step_Loco_Cycle_D2_Jog_BC_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.17,
+   "n_men": 1,
+   "auto_title": "Run forward 6.8 m",
+   "auto_desc": "P01 (player): moves 6.8 m forward, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_BC_BLOS_MC_Run_D2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_BC_BLOS_MC_Run_D2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Step_Loco_Cycle_D2_Jog_BC_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.83,
+     "travel_dir_deg": -20.0,
+     "turn_deg": -5.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.34,
+      "spin": {
+       "hips_turn": 13.0,
+       "shoulders_turn": -7.0,
+       "over_s": 0.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.9,
+       "net_m": -2.34
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.943,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier run cycle, straight",
+    "desc": "P01 runs straight forward 6.8 m in a steady stride.",
+    "verdict": "duplicate",
+    "use": "Straight carrier run cycle (use the loaded copy).",
+    "notes": "Same motion frame for frame as MG_BC_BLOS_MC_Run_D2 (which is loaded); this copy has no ball dot.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_BC_Fwd_to_Bkpd_0",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\Turn_BC_Fwd_to_Bkpd_0.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.87,
+   "n_men": 1,
+   "auto_title": "Sprint forward 2.8 m",
+   "auto_desc": "P01 (carrier): moves 2.8 m forward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Turn_BC_Fwd_to_Bkpd_0__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.82,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -16.0,
+     "peak_speed": 7.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.06,
+      "spin": {
+       "hips_turn": -24.0,
+       "shoulders_turn": 4.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.59
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.6,
+       "net_m": -0.06
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier decelerates into a stop",
+    "desc": "P01 runs forward with the ball tucked, sinks his hips and brakes to almost a stop over 0.8 s; he never actually moves backward.",
+    "verdict": "usable",
+    "use": "Carrier braking / plant before reversing or backpedalling; blend into a backpedal clip.",
+    "notes": "usable window: 0-0.8 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_22_Agile_v01",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_22_Agile_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Sprint forward 5.8 m, turns 47 deg left",
+   "auto_desc": "P01 (player): moves 5.8 m forward, turns 47 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_22_Agile_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.85,
+     "travel_dir_deg": 23.0,
+     "turn_deg": 47.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.28,
+      "spin": {
+       "hips_turn": 47.0,
+       "shoulders_turn": 57.0,
+       "over_s": 0.77,
+       "path_turn": 37.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.6,
+       "net_m": 2.28
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Receiver run with a soft cut left",
+    "desc": "P01 runs forward, dips at about 0.2 s and bends his path about 45 deg to his left, running upright at the end.",
+    "verdict": "usable",
+    "use": "Route stem with a soft angle cut left (corner/post release), carrier soft cut.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_45",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_45.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Kick (right foot), with a run-up",
+   "auto_desc": "P01 (player): moves 7.5 m forward, turns 45 deg right, juke at 0.20 s, kick at 0.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 contact off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_45__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.53,
+     "travel_dir_deg": -16.0,
+     "turn_deg": -45.0,
+     "peak_speed": 8.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 0.17,
+       "foot": "R",
+       "foot_speed": 10.4,
+       "foot_height": 0.51
+      },
+      "juke": {
+       "t": 0.2,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 1.8,
+       "forward_speed": 8.4,
+       "speed": 8.6,
+       "net_lateral_m": -2.08
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.08,
+      "spin": {
+       "hips_turn": -52.0,
+       "shoulders_turn": -45.0,
+       "over_s": 0.27,
+       "path_turn": 41.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.0,
+       "net_m": -2.08
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "contact_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "Receiver 45-degree cut right",
+    "desc": "P01 runs forward, plants at about 0.4-0.5 s and cuts 45 deg to his right, accelerating out of it.",
+    "verdict": "usable",
+    "use": "Route break 45 deg right (slant/post), carrier sharp cut right.",
+    "notes": "No kick: the 0.17 s 'kick' is a normal stride.",
+    "detector_wrong": [
+     "kick",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_Moves_12_3450_Hitch_and_Go_Outside",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Moves_12_3450_Hitch_and_Go_Outside.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.87,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 7.4 m forward, turns 357 deg left, spin at 0.80 s, holds an arm out straight at 1.20 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.8,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Moves_12_3450_Hitch_and_Go_Outside__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.4,
+     "travel_dir_deg": -5.0,
+     "turn_deg": 357.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.8,
+       "turn": 369.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.9
+      },
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.69,
+      "spin": {
+       "hips_turn": 369.0,
+       "shoulders_turn": 374.0,
+       "over_s": 1.57,
+       "path_turn": 1.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 3.3,
+       "net_m": -0.69
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver hitch-and-go",
+    "desc": "P01 runs forward, stops and turns back toward the passer at about 0.6-0.8 s (hitch), then turns on round and accelerates away upfield.",
+    "verdict": "usable",
+    "use": "Hitch-and-go / stop-and-go route; receiver selling a hitch.",
+    "notes": "The full turn is the hitch turn back and away, not a spin move.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "X180BAG4_180_BC_Turn_R_run",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\X180BAG4_180_BC_Turn_R_run.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.77,
+   "n_men": 1,
+   "auto_title": "Sprint forward 3.5 m, turns 104 deg right",
+   "auto_desc": "P01 (player): moves 3.5 m forward, turns 104 deg right, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_X180BAG4_180_BC_Turn_R_run__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 3.51,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -104.0,
+     "peak_speed": 7.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.07,
+      "spin": {
+       "hips_turn": -104.0,
+       "shoulders_turn": -102.0,
+       "over_s": 0.73,
+       "path_turn": 1.0,
+       "low_pelvis": 0.57
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.1,
+       "net_m": -0.07
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier plant, start of a right turn (cut off)",
+    "desc": "P01 sprints forward, brakes and starts turning to his right, but the clip ends at 0.77 s about 100 deg into the turn, crouched, before any run back.",
+    "verdict": "mislabelled",
+    "use": "Only the braking plant before a reverse; not a full 180 turn-and-run.",
+    "notes": "Named a 180 turn and run, gets ~104 deg and no run.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Block_3ManPass_Def_Held_Off_FBOCT_0181_3",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Block_3ManPass_Def_Held_Off_FBOCT_0181_3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.17,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.50 s. P01 (lineman): moves 2.7 m backward, arm over P02 at 4.93 s, ends standing. P02 (lineman): moves 3.8 m forward, ends standing. P03 (lineman): moves 2.7 m backward, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.5,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "arm over",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Block_3ManPass_Def_Held_Off_FBOCT_0181_3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.67,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -6.0,
+     "peak_speed": 1.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 4.93,
+       "hand": "R",
+       "over": "P02",
+       "frames": 3
+      },
+      "backpedal": {
+       "dist": 2.67
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.18,
+      "spin": {
+       "hips_turn": 57.0,
+       "shoulders_turn": 83.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.3,
+       "net_m": 0.18
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Block_3ManPass_Def_Held_Off_FBOCT_0181_3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.84,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 34.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.5,
+      "spin": {
+       "hips_turn": 111.0,
+       "shoulders_turn": 138.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.6,
+       "net_m": 0.5
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Block_3ManPass_Def_Held_Off_FBOCT_0181_3__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.7,
+     "travel_dir_deg": 169.0,
+     "turn_deg": 16.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.54,
+      "spin": {
+       "hips_turn": -60.0,
+       "shoulders_turn": -66.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.6,
+       "net_m": 0.54
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pass-pro double team holds a rusher",
+    "desc": "P01 and P03 pass set and double-team P02, who rushes in from the front; for 7 s they absorb and hold him, P02 never getting through.",
+    "verdict": "usable",
+    "use": "Long pass-protection double team, rusher stalemated.",
+    "notes": "P01 and P03 are the blockers, P02 the rusher.",
+    "detector_wrong": [
+     "arm_over"
+    ]
+   }
+  },
+  {
+   "capture": "Block_FBSEP10_1389_1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Block_FBSEP10_1389_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.4,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 8.9 m, turns 45 deg left",
+   "auto_desc": "First contact at 0.17 s. P01 (blocker): moves 8.9 m forward, turns 45 deg left, gets past P02 on his right at 0.80 s, ends standing. P02 (defender): moves 7.5 m back and left, turns 158 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.17,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "blocker",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Block_FBSEP10_1389_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.91,
+     "travel_dir_deg": 19.0,
+     "turn_deg": 45.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.8,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.11,
+       "past": 0.45
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.97,
+      "spin": {
+       "hips_turn": 117.0,
+       "shoulders_turn": 106.0,
+       "over_s": 1.83,
+       "path_turn": 77.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.9,
+       "net_m": 2.97
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Block_FBSEP10_1389_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.46,
+     "travel_dir_deg": 144.0,
+     "turn_deg": 158.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 7.46
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.33,
+      "spin": {
+       "hips_turn": 149.0,
+       "shoulders_turn": 119.0,
+       "over_s": 1.33,
+       "path_turn": 50.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 0.0,
+       "net_m": 4.33
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Open-field block on the move",
+    "desc": "P01 and P02 run side by side curving to the left; P01 gets into P02 and rides him for about 3 s as both keep running.",
+    "verdict": "usable",
+    "use": "Lead/escort block downfield on a pursuing defender; screen or sweep blocking in space.",
+    "notes": "P01 fades at the very end (data ends ~3.3 s).",
+    "detector_wrong": [
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "Dline_PassBlock_Stationary_to_Left_Loss_Aggressive_v02",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Dline_PassBlock_Stationary_to_Left_Loss_Aggressive_v02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 2,
+   "auto_title": "Stumble: the rusher lurches forward 1.2 m, goes onto front",
+   "auto_desc": "First contact at 0.00 s. P01 (rusher): moves 4.1 m forward, turns 408 deg right, stumble at 1.17 s, secures the ball at 1.60 s, gets past P02 on his left at 0.87 s, down at 1.17 s, ends on front. P02 (blocker): moves 1.9 m to his right, turns 123 deg right, ends standing.",
+   "review_reasons": [
+    "table vs motion: BlockCaps files it as PassPancake (pick 0) but nobody is driven onto his back - a man stumbles forward 1.2 m instead"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "rusher",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Dline_PassBlock_Stationary_to_Left_Loss_Aggressive_v02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 4.07,
+     "travel_dir_deg": 29.0,
+     "turn_deg": -408.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      1.17
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.6,
+       "hands_together_t": 1.23,
+       "hands_gap": 0.52
+      },
+      "beats_man": {
+       "t": 0.87,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.69,
+       "past": 1.51
+      },
+      "stumble": {
+       "t": 1.17,
+       "fwd_before_down": 1.17,
+       "lands": "on front",
+       "ends": "on front",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 1.17,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.0,
+      "spin": {
+       "hips_turn": -408.0,
+       "shoulders_turn": -378.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.6,
+       "net_m": 2.0
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.5,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.13,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "blocker",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Dline_PassBlock_Stationary_to_Left_Loss_Aggressive_v02__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.89,
+     "travel_dir_deg": -103.0,
+     "turn_deg": -123.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.84,
+      "spin": {
+       "hips_turn": -124.0,
+       "shoulders_turn": -136.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.4,
+       "net_m": -1.84
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.996,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Rusher thrown down face-first by the blocker",
+    "desc": "P01 (rusher) engages P02, gets turned and thrown past to the blocker's side, falls flat on his front at about 1.2 s and starts to get up; P02 stays standing.",
+    "verdict": "usable",
+    "use": "Pass-pro win where the lineman throws the rusher to the ground (face-down pancake / knockdown).",
+    "notes": "Face-down, not onto his back. P02's data ends about 2 s. No ball here.",
+    "detector_wrong": [
+     "secures_ball",
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "DoubleTeam_PassBlock_HeadsUp_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\DoubleTeam_PassBlock_HeadsUp_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.87,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 5.7 m forward and right, turns 139 deg right, ends crouched. P02 (lineman): moves 4.5 m backward, turns 108 deg left, arm over P01 at 6.93 s, ends standing. P03 (lineman): moves 2.4 m backward, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over",
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 6.93,
+     "what": "arm over",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_DoubleTeam_PassBlock_HeadsUp_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.65,
+     "travel_dir_deg": -59.0,
+     "turn_deg": -139.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.83,
+      "spin": {
+       "hips_turn": -115.0,
+       "shoulders_turn": -104.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.1,
+       "net_m": -4.83
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_DoubleTeam_PassBlock_HeadsUp_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.46,
+     "travel_dir_deg": 172.0,
+     "turn_deg": 108.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 6.93,
+       "hand": "R",
+       "over": "P01",
+       "frames": 4
+      },
+      "backpedal": {
+       "dist": 4.46
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.65,
+      "spin": {
+       "hips_turn": 84.0,
+       "shoulders_turn": 86.0,
+       "over_s": 1.97,
+       "path_turn": 4.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.5,
+       "net_m": 0.65
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_DoubleTeam_PassBlock_HeadsUp_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.35,
+     "travel_dir_deg": 154.0,
+     "turn_deg": 32.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.35
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.04,
+      "spin": {
+       "hips_turn": 83.0,
+       "shoulders_turn": 67.0,
+       "over_s": 1.97,
+       "path_turn": 139.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.4,
+       "net_m": 1.04
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long pass-pro double team on a head-up rusher",
+    "desc": "P02 and P03 double-team P01 for about 7.5 s, holding him in place; then they separate and P01 peels away.",
+    "verdict": "usable",
+    "use": "Pass-protection double team, rusher held.",
+    "notes": "usable window: 0-7.9 s",
+    "detector_wrong": [
+     "arm_over"
+    ]
+   }
+  },
+  {
+   "capture": "MG_PASSBLOCK_WALK_180",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\MG_PASSBLOCK_WALK_180.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 5032,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.4 m",
+   "auto_desc": "P01 (player): moves 1.4 m backward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_MG_PASSBLOCK_WALK_180__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 5032,
+     "positions_seen": {
+      "OT": 1417,
+      "OG": 1344,
+      "DT": 637,
+      "C": 477,
+      "DE": 394,
+      "WR": 203,
+      "LB": 165,
+      "CB": 147,
+      "TE": 86,
+      "RB": 78,
+      "S": 76,
+      "K": 8
+     },
+     "end_state": "crouched",
+     "travel_m": 1.4,
+     "travel_dir_deg": 173.0,
+     "turn_deg": -2.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.17,
+      "spin": {
+       "hips_turn": -15.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.53,
+       "path_turn": 22.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.17
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.855,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pass-pro kick-step backward",
+    "desc": "P01 in a pass set shuffles straight back about 1.4 m, hands up, staying square.",
+    "verdict": "usable",
+    "use": "Pass-block set / retreat step (in use in games).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_Def_Shed_Inside_Move_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_Def_Shed_Inside_Move_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 7.0 m forward, gets past P02 on his left at 0.57 s, ends crouched. P02 (lineman): moves 2.5 m back and right, turns 178 deg right, ends standing. P03 (lineman): moves 2.6 m backward, arm over P01 at 1.00 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over",
+    "quality: P03 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "arm over",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.97,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -29.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.57,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.77,
+       "past": 3.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.29,
+      "spin": {
+       "hips_turn": -110.0,
+       "shoulders_turn": -105.0,
+       "over_s": 0.67,
+       "path_turn": 28.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 0.9,
+       "net_m": -2.29
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.46,
+     "travel_dir_deg": -124.0,
+     "turn_deg": -178.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.04,
+      "spin": {
+       "hips_turn": -164.0,
+       "shoulders_turn": -159.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.2,
+       "net_m": -2.04
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.63,
+     "travel_dir_deg": -150.0,
+     "turn_deg": 23.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 1.0,
+       "hand": "L",
+       "over": "P01",
+       "frames": 3
+      },
+      "backpedal": {
+       "dist": 2.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.31,
+      "spin": {
+       "hips_turn": 98.0,
+       "shoulders_turn": 144.0,
+       "over_s": 0.77,
+       "path_turn": 17.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -1.31
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Rusher sheds a double team inside",
+    "desc": "P01 is double-teamed by P02 and P03, rips through between them at about 0.6-1.0 s and runs free into the backfield.",
+    "verdict": "usable",
+    "use": "Pass rush beating a double team (pressure/sack set-up).",
+    "notes": "The arm-over at 1.00 s is credited to P03, a blocker.",
+    "detector_wrong": [
+     "arm_over"
+    ]
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_Def_Shed_Inside_Move_v2",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_Def_Shed_Inside_Move_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 3,
+   "auto_title": "3 men: run forward 6.2 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 6.2 m forward, gets past P02 on his left at 1.10 s, ends standing. P02 (lineman): moves 3.9 m backward, turns 162 deg right, ends crouched. P03 (lineman): moves 1.4 m to his left, turns 107 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.22,
+     "travel_dir_deg": -22.0,
+     "turn_deg": 13.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.1,
+       "man": "P02",
+       "side": "left",
+       "lateral": 1.09,
+       "past": 2.25
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.28,
+      "spin": {
+       "hips_turn": 71.0,
+       "shoulders_turn": 54.0,
+       "over_s": 1.03,
+       "path_turn": 44.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.5,
+       "net_m": -2.28
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.94,
+     "travel_dir_deg": 150.0,
+     "turn_deg": -162.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.94
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.98,
+      "spin": {
+       "hips_turn": -223.0,
+       "shoulders_turn": -184.0,
+       "over_s": 1.23,
+       "path_turn": 79.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.4,
+       "net_m": 1.98
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Inside_Move_v2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.38,
+     "travel_dir_deg": 87.0,
+     "turn_deg": 107.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.38,
+      "spin": {
+       "hips_turn": 126.0,
+       "shoulders_turn": 132.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.2,
+       "net_m": 1.38
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Rusher splits a double team",
+    "desc": "P01 engages P02 and P03, slips between them at about 1.1 s and runs on 6 m into the backfield while they turn after him.",
+    "verdict": "usable",
+    "use": "Pass rush beating a double team (pressure/sack set-up).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v2",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.2,
+   "n_men": 3,
+   "auto_title": "Spin move: lineman beats lineman to his right",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 6.3 m to his right, turns 311 deg left, spin at 0.93 s, gets past P02 on his right at 1.57 s, ends crouched. P02 (lineman): moves 2.8 m back and left, turns 122 deg left, ends crouched. P03 (lineman): moves 1.1 m back and left, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.26,
+     "travel_dir_deg": -62.0,
+     "turn_deg": 311.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.93,
+       "turn": 335.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 2.7
+      },
+      "beats_man": {
+       "t": 1.57,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.34,
+       "past": 1.39
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.5,
+      "spin": {
+       "hips_turn": 335.0,
+       "shoulders_turn": 333.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.5,
+       "net_m": -5.5
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.78,
+     "travel_dir_deg": 126.0,
+     "turn_deg": 122.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.26,
+      "spin": {
+       "hips_turn": 120.0,
+       "shoulders_turn": 136.0,
+       "over_s": 1.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.26
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_Def_Shed_Outside_Move_D2_v2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.13,
+     "travel_dir_deg": 144.0,
+     "turn_deg": -39.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.66,
+      "spin": {
+       "hips_turn": -54.0,
+       "shoulders_turn": -33.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.66
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Rusher spins outside a double team",
+    "desc": "P01 engages P02 and P03, spins out at about 0.9 s and escapes to his right past P02, running free.",
+    "verdict": "usable",
+    "use": "Pass-rush spin move off a double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_DisEng_Off_D3",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_DisEng_Off_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 3,
+   "auto_title": "3 men: jog to his right 2.0 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 2.0 m to his right, ends standing. P02 (lineman): moves 0.9 m forward and left, turns 51 deg right, ends standing. P03 (lineman): moves 0.5 m to his right, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_DisEng_Off_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.98,
+     "travel_dir_deg": -113.0,
+     "turn_deg": -8.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.82,
+      "spin": {
+       "hips_turn": -20.0,
+       "shoulders_turn": -4.0,
+       "over_s": 0.37,
+       "path_turn": 33.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -1.82
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_DisEng_Off_D3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.95,
+     "travel_dir_deg": 31.0,
+     "turn_deg": -51.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.49,
+      "spin": {
+       "hips_turn": -80.0,
+       "shoulders_turn": -118.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.6,
+       "net_m": 0.49
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.906,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_DisEng_Off_D3__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.54,
+     "travel_dir_deg": -81.0,
+     "turn_deg": 21.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.53,
+      "spin": {
+       "hips_turn": 22.0,
+       "shoulders_turn": 14.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.1,
+       "net_m": -0.53
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Second blocker peels off a double team",
+    "desc": "P01 lets go of the double team and slides away to his right; P03 stays on P02 alone.",
+    "verdict": "usable",
+    "use": "Double team splitting off one blocker to pick up a late rusher / climb.",
+    "notes": "Short (1 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_GetEng_Add_RB_D3",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_GetEng_Add_RB_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.23,
+   "n_men": 3,
+   "auto_title": "3 men: walk backward 2.1 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 2.1 m backward, ends standing. P02 (lineman): moves 1.7 m to his right, ends standing. P03 (lineman): moves 2.1 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Add_RB_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.15,
+     "travel_dir_deg": 178.0,
+     "turn_deg": -18.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.15
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.06,
+      "spin": {
+       "hips_turn": 29.0,
+       "shoulders_turn": 40.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.06
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Add_RB_D3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.72,
+     "travel_dir_deg": -84.0,
+     "turn_deg": -13.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.71,
+      "spin": {
+       "hips_turn": -31.0,
+       "shoulders_turn": -46.0,
+       "over_s": 1.5,
+       "path_turn": 118.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.7,
+       "net_m": -1.71
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Add_RB_D3__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.09,
+     "travel_dir_deg": -3.0,
+     "turn_deg": 37.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.12,
+      "spin": {
+       "hips_turn": 34.0,
+       "shoulders_turn": 53.0,
+       "over_s": 1.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.8,
+       "net_m": -0.12
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Back adds to a pass block",
+    "desc": "P03 rushes into P01, who gives ground; P02 comes across from the side and joins to double-team P03 for the rest of the clip.",
+    "verdict": "usable",
+    "use": "Pass protection with a back or guard adding to a block (chip/help).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_GetEng_Loop_WingTE",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_GetEng_Loop_WingTE.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.8,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.13 s. P01 (lineman): moves 1.7 m to his right, ends standing. P02 (lineman): moves 2.5 m forward and left, arm over P01 at 4.37 s, ends standing. P03 (lineman): moves 1.1 m backward, turns 104 deg right, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over",
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.13,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 4.37,
+     "what": "arm over",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Loop_WingTE__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.7,
+     "travel_dir_deg": -107.0,
+     "turn_deg": 7.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.63,
+      "spin": {
+       "hips_turn": 48.0,
+       "shoulders_turn": 77.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.0,
+       "net_m": -1.63
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Loop_WingTE__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.52,
+     "travel_dir_deg": 31.0,
+     "turn_deg": -9.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 4.37,
+       "hand": "L",
+       "over": "P01",
+       "frames": 3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.29,
+      "spin": {
+       "hips_turn": -90.0,
+       "shoulders_turn": -87.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 1.0,
+       "net_m": 1.29
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Loop_WingTE__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.08,
+     "travel_dir_deg": -161.0,
+     "turn_deg": -104.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.35,
+      "spin": {
+       "hips_turn": -98.0,
+       "shoulders_turn": -106.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.1,
+       "net_m": -0.35
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wing TE loops in to a double team",
+    "desc": "P01 engages P02; P03 loops round from the wing and joins in, and they hold P02 for over 5 s.",
+    "verdict": "usable",
+    "use": "Pass-pro double team with a tight end helping.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DbleTm_GetEng_Stacked",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DbleTm_GetEng_Stacked.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 3,
+   "auto_title": "3 men: walk forward and right 1.1 m",
+   "auto_desc": "First contact at 0.10 s. P01 (lineman): moves 1.1 m forward and right, ends crouched. P02 (lineman): ends crouched. P03 (lineman): ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.1,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Stacked__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.11,
+     "travel_dir_deg": -54.0,
+     "turn_deg": 8.0,
+     "peak_speed": 1.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.89,
+      "spin": {
+       "hips_turn": 15.0,
+       "shoulders_turn": 32.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.6,
+       "net_m": -0.89
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Stacked__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.42,
+     "travel_dir_deg": 7.0,
+     "turn_deg": -43.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.05,
+      "spin": {
+       "hips_turn": -44.0,
+       "shoulders_turn": -39.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.4,
+       "net_m": 0.05
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DbleTm_GetEng_Stacked__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.24,
+     "travel_dir_deg": null,
+     "turn_deg": 4.0,
+     "peak_speed": 1.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.17,
+      "spin": {
+       "hips_turn": 19.0,
+       "shoulders_turn": 14.0,
+       "over_s": 0.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.8,
+       "net_m": 0.17
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.919,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Stacked blockers form a double team",
+    "desc": "P01 and P02, one behind the other, close onto P03 as he comes in and lock him up together.",
+    "verdict": "usable",
+    "use": "Getting into a pass-pro double team.",
+    "notes": "Short (1.3 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DoubleTeam_D2_Add_D8",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DoubleTeam_D2_Add_D8.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.37,
+   "n_men": 3,
+   "auto_title": "3 men: walk to his right 1.9 m",
+   "auto_desc": "First contact at 0.60 s. P01 (lineman): moves 1.9 m to his right, ends standing. P02 (lineman): moves 2.3 m to his right, ends standing. P03 (lineman): moves 2.9 m forward and left, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.6,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_D2_Add_D8__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.87,
+     "travel_dir_deg": -101.0,
+     "turn_deg": -1.0,
+     "peak_speed": 1.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.83,
+      "spin": {
+       "hips_turn": 77.0,
+       "shoulders_turn": 55.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 1.7,
+       "net_m": -1.83
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.953,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_D2_Add_D8__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.26,
+     "travel_dir_deg": -115.0,
+     "turn_deg": -24.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.26,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.05,
+      "spin": {
+       "hips_turn": -31.0,
+       "shoulders_turn": -24.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.3,
+       "net_m": -2.05
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_D2_Add_D8__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.9,
+     "travel_dir_deg": 49.0,
+     "turn_deg": -5.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.2,
+      "spin": {
+       "hips_turn": -74.0,
+       "shoulders_turn": -66.0,
+       "over_s": 1.17,
+       "path_turn": 65.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.5,
+       "net_m": 2.2
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pass-pro double team, second man adds",
+    "desc": "P02 takes P03's rush, then P01 swings round and adds; they hold P03 for the rest of the 7 s clip.",
+    "verdict": "usable",
+    "use": "Pass-protection double team, rusher held.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DoubleTeam_DefWin_Spits",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DoubleTeam_DefWin_Spits.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 3,
+   "auto_title": "3 men: walk to his right 1.7 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 1.7 m to his right, ends standing. P02 (lineman): moves 1.6 m backward, turns 173 deg right, ends standing. P03 (lineman): moves 3.2 m forward and left, gets past P01 on his right at 1.07 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_DefWin_Spits__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.68,
+     "travel_dir_deg": -89.0,
+     "turn_deg": 2.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.68,
+      "spin": {
+       "hips_turn": 65.0,
+       "shoulders_turn": 67.0,
+       "over_s": 0.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.5,
+       "net_m": -1.68
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.996,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_DefWin_Spits__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.65,
+     "travel_dir_deg": -170.0,
+     "turn_deg": -173.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.29,
+      "spin": {
+       "hips_turn": -174.0,
+       "shoulders_turn": -170.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.9,
+       "net_m": -0.29
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_DefWin_Spits__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.23,
+     "travel_dir_deg": 34.0,
+     "turn_deg": 22.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.07,
+       "man": "P01",
+       "side": "right",
+       "lateral": -1.08,
+       "past": 1.93
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.81,
+      "spin": {
+       "hips_turn": 68.0,
+       "shoulders_turn": 96.0,
+       "over_s": 0.57,
+       "path_turn": 20.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 1.1,
+       "net_m": 1.81
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Rusher splits a pass-pro double team",
+    "desc": "P03 rushes into P01 and P02, splits between them at about 1 s and runs on past; P01 is knocked away to his right and P02 turns after him.",
+    "verdict": "usable",
+    "use": "Pass rush beating a double team.",
+    "notes": "'Spits' = splits.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DoubleTeam_HeadsUp_v3",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DoubleTeam_HeadsUp_v3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 1,
+   "auto_title": "Jog backward 1.2 m",
+   "auto_desc": "P01 (player): moves 1.2 m backward, holds an arm out straight at 1.40 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.4,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_HeadsUp_v3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.17,
+     "travel_dir_deg": -164.0,
+     "turn_deg": 2.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.4,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.31,
+      "spin": {
+       "hips_turn": -66.0,
+       "shoulders_turn": -67.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.8,
+       "net_m": -0.31
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman out of stance into a pass set (solo)",
+    "desc": "P01 rises from a three-point stance, steps up, then retreats into a pass set with hands out. Only one man is in the capture.",
+    "verdict": "usable",
+    "use": "Solo offensive-line get-off into pass protection.",
+    "notes": "Partner and rusher of the double team are not in this capture.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_DoubleTeam_Impact_90_D1_High",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\PassBlock_DoubleTeam_Impact_90_D1_High.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.33,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P02 (player): holds an arm out straight at 2.67 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.67,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_DoubleTeam_Impact_90_D1_High__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.49,
+     "travel_dir_deg": 137.0,
+     "turn_deg": 29.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.67,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.33,
+      "spin": {
+       "hips_turn": 50.0,
+       "shoulders_turn": 81.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.58
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.4,
+       "net_m": 0.33
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman rises and punches (solo)",
+    "desc": "P02 rises from a crouch, turns slightly and settles into a high pass set, punching out with his hands around 2.7 s. Only one man is in the capture.",
+    "verdict": "usable",
+    "use": "Solo pass-pro set and punch; filler for a blocker absorbing contact.",
+    "notes": "No partner or rusher captured.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Passblock_3man_Def_Splits_DoubleTeam_v01",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Passblock_3man_Def_Splits_DoubleTeam_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 3,
+   "auto_title": "Arm-over move: lineman beats lineman to his right",
+   "auto_desc": "First contact at 0.47 s. P01 (lineman): moves 1.8 m backward, ends standing. P02 (lineman): moves 3.4 m backward, turns 202 deg right, ends standing. P03 (lineman): moves 6.8 m forward, arm over P02 at 0.97 s, gets past P01 on his right at 1.93 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.47,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "arm over",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Passblock_3man_Def_Splits_DoubleTeam_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.81,
+     "travel_dir_deg": 178.0,
+     "turn_deg": 12.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.06,
+      "spin": {
+       "hips_turn": 75.0,
+       "shoulders_turn": 56.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.1,
+       "net_m": 0.06
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Passblock_3man_Def_Splits_DoubleTeam_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.43,
+     "travel_dir_deg": 162.0,
+     "turn_deg": -202.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": -203.0,
+       "shoulders_turn": -180.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.8,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Passblock_3man_Def_Splits_DoubleTeam_v01__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.76,
+     "travel_dir_deg": -5.0,
+     "turn_deg": 20.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.97,
+       "hand": "L",
+       "over": "P02",
+       "frames": 8
+      },
+      "beats_man": {
+       "t": 1.93,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.78,
+       "past": 3.14
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.54,
+      "spin": {
+       "hips_turn": 103.0,
+       "shoulders_turn": 86.0,
+       "over_s": 1.7,
+       "path_turn": 19.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 2.2,
+       "net_m": -0.54
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Rusher splits a double team",
+    "desc": "P03 rushes at P01 and P02, swims between them at about 1 s and runs through; the blockers stand up behind him.",
+    "verdict": "usable",
+    "use": "Pass rush beating a double team (pressure/sack set-up).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_D1_addD2",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_D1_addD2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.57,
+   "n_men": 3,
+   "auto_title": "3 men: run forward and left 6.6 m",
+   "auto_desc": "First contact at 0.37 s. P01 (lineman): moves 6.6 m forward and left, ends crouched. P02 (lineman): moves 6.4 m forward, ends crouched. P03 (lineman): moves 5.3 m back and right, ends crouched.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": 0.37,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_D1_addD2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.56,
+     "travel_dir_deg": 31.0,
+     "turn_deg": 14.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.36,
+      "spin": {
+       "hips_turn": 61.0,
+       "shoulders_turn": 55.0,
+       "over_s": 1.63,
+       "path_turn": 6.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.4,
+       "net_m": 3.36
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_D1_addD2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.41,
+     "travel_dir_deg": 25.0,
+     "turn_deg": 8.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.69,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": -6.0,
+       "over_s": 1.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.2,
+       "net_m": 2.69
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_D1_addD2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.3,
+     "travel_dir_deg": -144.0,
+     "turn_deg": -4.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.08,
+      "spin": {
+       "hips_turn": 15.0,
+       "shoulders_turn": 9.0,
+       "over_s": 0.43,
+       "path_turn": 18.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.4,
+       "net_m": -3.08
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Run-block double team drives the defender back",
+    "desc": "P02 engages P03 and P01 adds; together they drive P03 about 5 m back on an angle.",
+    "verdict": "usable",
+    "use": "Run-blocking double team winning at the point of attack.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_DefWin_Split_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_DefWin_Split_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.67,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 1.5 m forward and left, arm over P03 at 0.23 s, ends standing. P02 (lineman): moves 3.0 m forward and right, turns 85 deg right, gets past P01 on his left at 1.37 s, ends standing. P03 (lineman): moves 2.9 m forward, turns 117 deg left, gets past P01 on his right at 0.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "arm over",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_DefWin_Split_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.51,
+     "travel_dir_deg": 37.0,
+     "turn_deg": 34.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.23,
+       "hand": "L",
+       "over": "P03",
+       "frames": 4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.91,
+      "spin": {
+       "hips_turn": -101.0,
+       "shoulders_turn": -116.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.7,
+       "net_m": 0.91
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_DefWin_Split_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.05,
+     "travel_dir_deg": -40.0,
+     "turn_deg": -85.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.37,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.98,
+       "past": 1.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.97,
+      "spin": {
+       "hips_turn": -95.0,
+       "shoulders_turn": -107.0,
+       "over_s": 1.97,
+       "path_turn": 56.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.6,
+       "net_m": -1.97
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_DefWin_Split_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.9,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 117.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.87,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.83,
+       "past": 2.71
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.54,
+      "spin": {
+       "hips_turn": 118.0,
+       "shoulders_turn": 132.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.5,
+       "net_m": -0.54
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender splits a run-block double team",
+    "desc": "P02 and P03 fire into P01, who swims and splits between them; the blockers carry on past and P01 comes out the other side.",
+    "verdict": "usable",
+    "use": "Defensive lineman beating a run-block double team.",
+    "notes": "usable window: 0-2.2 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_Def_Shed_Outside_Move_D2_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_Def_Shed_Outside_Move_D2_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 3,
+   "auto_title": "3 men: run to his right 8.0 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 8.0 m to his right, ends standing. P02 (lineman): moves 2.2 m to his left, ends crouched. P03 (lineman): moves 6.4 m to his left, turns 134 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_Def_Shed_Outside_Move_D2_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.95,
+     "travel_dir_deg": -76.0,
+     "turn_deg": -40.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 7.95,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.71,
+      "spin": {
+       "hips_turn": -111.0,
+       "shoulders_turn": -68.0,
+       "over_s": 0.63,
+       "path_turn": 5.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.8,
+       "net_m": -7.71
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_Def_Shed_Outside_Move_D2_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.18,
+     "travel_dir_deg": 69.0,
+     "turn_deg": -39.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.18,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.03,
+      "spin": {
+       "hips_turn": -45.0,
+       "shoulders_turn": -47.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.0,
+       "net_m": 2.03
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_Def_Shed_Outside_Move_D2_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.41,
+     "travel_dir_deg": 113.0,
+     "turn_deg": 134.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.9,
+      "spin": {
+       "hips_turn": 166.0,
+       "shoulders_turn": 158.0,
+       "over_s": 1.93,
+       "path_turn": 50.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 1.4,
+       "net_m": 5.9
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender sheds a run double team outside",
+    "desc": "P01 engages P02 and P03, sheds to his right at about 1 s and runs along the line with P03 chasing; P02 drops out.",
+    "verdict": "usable",
+    "use": "Defensive lineman shedding a double team to flow to the ball.",
+    "notes": "usable window: 0-1.8 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_GapLF_D2_to_D8_AddD2_to_D2_DefWin",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_GapLF_D2_to_D8_AddD2_to_D2_DefWin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.13,
+   "n_men": 3,
+   "auto_title": "Arm-over move by the lineman, does not get past",
+   "auto_desc": "First contact at 0.13 s. P01 (lineman): moves 2.3 m forward and left, arm over P02 at 1.23 s, ends crouched. P02 (lineman): moves 2.1 m forward, gets past P01 on his left at 1.70 s, ends standing. P03 (lineman): moves 3.6 m to his right, turns 61 deg right, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.13,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "arm over",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapLF_D2_to_D8_AddD2_to_D2_DefWin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.3,
+     "travel_dir_deg": 38.0,
+     "turn_deg": -28.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 1.23,
+       "hand": "R",
+       "over": "P02",
+       "frames": 3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.42,
+      "spin": {
+       "hips_turn": -85.0,
+       "shoulders_turn": -87.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.0,
+       "net_m": 1.42
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapLF_D2_to_D8_AddD2_to_D2_DefWin__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.14,
+     "travel_dir_deg": 13.0,
+     "turn_deg": 26.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.7,
+       "man": "P01",
+       "side": "left",
+       "lateral": 1.4,
+       "past": 1.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.48,
+      "spin": {
+       "hips_turn": 64.0,
+       "shoulders_turn": 80.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.7,
+       "net_m": 0.48
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapLF_D2_to_D8_AddD2_to_D2_DefWin__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.58,
+     "travel_dir_deg": -68.0,
+     "turn_deg": -61.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.32,
+      "spin": {
+       "hips_turn": -61.0,
+       "shoulders_turn": -67.0,
+       "over_s": 1.97,
+       "path_turn": 45.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.8,
+       "net_m": -3.32
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender splits a gap double team",
+    "desc": "P02 and P03 double P01, who swims through between them at about 1.2 s and comes out free while the blockers go past.",
+    "verdict": "usable",
+    "use": "Defensive lineman beating a run-block double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_GapRT_D2_to_D1_AddD8_to_D2_DefWin",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_GapRT_D2_to_D1_AddD8_to_D2_DefWin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 3,
+   "auto_title": "Arm-over move: lineman beats lineman to his right",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 2.1 m forward, arm over P02 at 0.80 s, gets past P03 on his right at 0.93 s, ends standing. P02 (lineman): moves 2.2 m forward, gets past P01 on his left at 1.20 s, ends crouched. P03 (lineman): moves 2.5 m to his right, turns 64 deg right, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "arm over",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapRT_D2_to_D1_AddD8_to_D2_DefWin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.11,
+     "travel_dir_deg": 3.0,
+     "turn_deg": -17.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.8,
+       "hand": "R",
+       "over": "P02",
+       "frames": 5
+      },
+      "beats_man": {
+       "t": 0.93,
+       "man": "P03",
+       "side": "right",
+       "lateral": -0.92,
+       "past": 2.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.12,
+      "spin": {
+       "hips_turn": -55.0,
+       "shoulders_turn": -57.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.5,
+       "net_m": 0.12
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapRT_D2_to_D1_AddD8_to_D2_DefWin__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.23,
+     "travel_dir_deg": 21.0,
+     "turn_deg": 2.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.2,
+       "man": "P01",
+       "side": "left",
+       "lateral": 1.18,
+       "past": 1.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.79,
+      "spin": {
+       "hips_turn": -23.0,
+       "shoulders_turn": -14.0,
+       "over_s": 0.3,
+       "path_turn": 31.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.0,
+       "net_m": 0.79
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.916,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_GapRT_D2_to_D1_AddD8_to_D2_DefWin__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.55,
+     "travel_dir_deg": -66.0,
+     "turn_deg": -64.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.34,
+      "spin": {
+       "hips_turn": -70.0,
+       "shoulders_turn": -81.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 1.7,
+       "net_m": -2.34
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender splits a gap double team",
+    "desc": "P02 and P03 double P01, who arm-overs through at about 0.8-0.9 s and gets free while they go past.",
+    "verdict": "usable",
+    "use": "Defensive lineman beating a run-block double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_OffWin_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_OffWin_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.97,
+   "n_men": 3,
+   "auto_title": "3 men: jog forward and right 6.0 m",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 6.0 m forward and right, gets past P02 on his right at 3.57 s, ends standing. P02 (lineman): moves 6.8 m to his left, gets past P01 on his right at 3.80 s, ends standing. P03 (lineman): moves 6.9 m forward and right, turns 61 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 3.57,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.8,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_OffWin_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.04,
+     "travel_dir_deg": -58.0,
+     "turn_deg": 38.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 3.57,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.95,
+       "past": 1.42
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.11,
+      "spin": {
+       "hips_turn": -87.0,
+       "shoulders_turn": -80.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 3.1,
+       "net_m": -5.11
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_OffWin_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.8,
+     "travel_dir_deg": 67.0,
+     "turn_deg": -10.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 3.8,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.74,
+       "past": 1.65
+      },
+      "lateral": {
+       "dist": 6.8,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.24,
+      "spin": {
+       "hips_turn": 61.0,
+       "shoulders_turn": 43.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 0.3,
+       "net_m": 6.24
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D1_to_D1_AddD2_OffWin_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.94,
+     "travel_dir_deg": -34.0,
+     "turn_deg": 61.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.87,
+      "spin": {
+       "hips_turn": 72.0,
+       "shoulders_turn": 52.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.1,
+       "net_m": -3.87
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Lateral double team, one blocker climbs",
+    "desc": "P01 and P03 double P02 while sliding to their right; at about 3.6 s P01 comes off to climb to the next level and P03 keeps P02.",
+    "verdict": "usable",
+    "use": "Zone/combo double team with a climb to the linebacker.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_DefWin",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_DefWin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 3,
+   "auto_title": "Arm-over move: lineman beats lineman to his right",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 3.1 m forward, turns 81 deg left, gets past P02 on his right at 0.57 s, ends standing. P02 (lineman): moves 1.9 m forward, ends standing. P03 (lineman): moves 4.7 m forward, arm over P02 at 0.63 s, gets past P01 on his right at 1.53 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "arm over",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_DefWin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.09,
+     "travel_dir_deg": 13.0,
+     "turn_deg": 81.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.57,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.23,
+       "past": 3.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.7,
+      "spin": {
+       "hips_turn": 81.0,
+       "shoulders_turn": 52.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.5,
+       "net_m": 0.7
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_DefWin__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.86,
+     "travel_dir_deg": 16.0,
+     "turn_deg": -28.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.51,
+      "spin": {
+       "hips_turn": -107.0,
+       "shoulders_turn": -132.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.9,
+       "net_m": 0.51
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD2_DefWin__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.72,
+     "travel_dir_deg": -17.0,
+     "turn_deg": -4.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.63,
+       "hand": "L",
+       "over": "P02",
+       "frames": 4
+      },
+      "beats_man": {
+       "t": 1.53,
+       "man": "P01",
+       "side": "right",
+       "lateral": -2.22,
+       "past": 0.95
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.4,
+      "spin": {
+       "hips_turn": -56.0,
+       "shoulders_turn": -54.0,
+       "over_s": 1.1,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.3,
+       "net_m": -1.4
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender splits a lateral double team",
+    "desc": "P01 and P03 try to double P02, who splits between them at about 0.6 s; the blockers come apart and run off in different directions.",
+    "verdict": "usable",
+    "use": "Defensive lineman beating a run-block double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 3,
+   "auto_title": "Arm-over move: lineman beats lineman to his left",
+   "auto_desc": "First contact at 0.00 s. P01 (lineman): moves 8.0 m to his right, ends standing. P02 (lineman): moves 8.3 m to his left, arm over P01 at 0.70 s, gets past P03 on his left at 0.70 s, ends standing. P03 (lineman): moves 4.8 m forward, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over",
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "arm over",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.02,
+     "travel_dir_deg": -69.0,
+     "turn_deg": 13.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 8.02,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.47,
+      "spin": {
+       "hips_turn": -77.0,
+       "shoulders_turn": -93.0,
+       "over_s": 1.73,
+       "path_turn": 17.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.5,
+       "net_m": -7.47
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.34,
+     "travel_dir_deg": 75.0,
+     "turn_deg": -43.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.7,
+       "hand": "R",
+       "over": "P01",
+       "frames": 5
+      },
+      "beats_man": {
+       "t": 0.7,
+       "man": "P03",
+       "side": "left",
+       "lateral": 1.17,
+       "past": 2.21
+      },
+      "lateral": {
+       "dist": 8.34,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 8.07,
+      "spin": {
+       "hips_turn": -91.0,
+       "shoulders_turn": -63.0,
+       "over_s": 1.97,
+       "path_turn": 31.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 0.0,
+       "net_m": 8.07
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_LatRT_D8_to_D1_AddD3_ShoveExit__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.77,
+     "travel_dir_deg": 1.0,
+     "turn_deg": 32.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.07,
+      "spin": {
+       "hips_turn": 51.0,
+       "shoulders_turn": 42.0,
+       "over_s": 1.47,
+       "path_turn": 53.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.2,
+       "net_m": 0.07
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Double team: shove and exit to the second level",
+    "desc": "P01 and P03 double P02; P03 gives a shove and leaves upfield at about 0.7 s while P01 stays on P02 and they slide together the rest of the clip.",
+    "verdict": "usable",
+    "use": "Combo block: help-and-climb to a linebacker.",
+    "notes": "P02 never gets past anyone; the event at 0.70 s is P03 leaving.",
+    "detector_wrong": [
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "RunBlock_DbleTm_ZoneRT_D8_to_D8_AddD1_to_D2_DefWin",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DbleTm_ZoneRT_D8_to_D8_AddD1_to_D2_DefWin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 3,
+   "auto_title": "Arm-over move: lineman beats lineman to his right",
+   "auto_desc": "First contact at 0.30 s. P01 (lineman): moves 1.6 m forward, ends standing. P02 (lineman): moves 4.1 m forward, arm over P01 at 0.63 s, gets past P01 on his right at 0.83 s, ends standing. P03 (lineman): moves 3.2 m forward, turns 68 deg left, gets past P01 on his right at 0.67 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: arm over"
+   ],
+   "first_contact_s": 0.3,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "arm over",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_ZoneRT_D8_to_D8_AddD1_to_D2_DefWin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.56,
+     "travel_dir_deg": 18.0,
+     "turn_deg": -10.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.48,
+      "spin": {
+       "hips_turn": -89.0,
+       "shoulders_turn": -121.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.9,
+       "net_m": 0.48
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_ZoneRT_D8_to_D8_AddD1_to_D2_DefWin__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.08,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 5.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_over": {
+       "t": 0.63,
+       "hand": "L",
+       "over": "P01",
+       "frames": 4
+      },
+      "beats_man": {
+       "t": 0.83,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.91,
+       "past": 2.62
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.27,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": 38.0,
+       "over_s": 0.7,
+       "path_turn": 14.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.3,
+       "net_m": -1.27
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": null,
+     "asset": "A_TAG_Pack_RunBlock_DbleTm_ZoneRT_D8_to_D8_AddD1_to_D2_DefWin__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.16,
+     "travel_dir_deg": 5.0,
+     "turn_deg": 68.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.67,
+       "man": "P01",
+       "side": "right",
+       "lateral": -1.26,
+       "past": 2.76
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.29,
+      "spin": {
+       "hips_turn": 68.0,
+       "shoulders_turn": 41.0,
+       "over_s": 1.67,
+       "path_turn": 97.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.7,
+       "net_m": 0.29
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender splits a zone double team",
+    "desc": "P02 and P03 fire into P01, who works between them at about 0.6-0.8 s; the blockers go on past and P01 comes out the other side.",
+    "verdict": "usable",
+    "use": "Defensive lineman beating a zone double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_DoubleTeam_HeadUp_AddD2_ZoneLF",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_DoubleTeam_HeadUp_AddD2_ZoneLF.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 3,
+   "auto_title": "3 men: jog to his left 5.8 m",
+   "auto_desc": "First contact at 0.37 s. P01 (lineman): moves 5.8 m to his left, ends standing. P02 (lineman): moves 6.6 m forward and left, turns 73 deg left, ends standing. P03 (lineman): moves 6.5 m to his right, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.37,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DoubleTeam_HeadUp_AddD2_ZoneLF__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.78,
+     "travel_dir_deg": 74.0,
+     "turn_deg": 18.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 5.78,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.55,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 52.0,
+       "over_s": 1.73,
+       "path_turn": 94.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.8,
+       "net_m": 5.55
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "lineman",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_DoubleTeam_HeadUp_AddD2_ZoneLF__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.64,
+     "travel_dir_deg": 45.0,
+     "turn_deg": 73.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.7,
+      "spin": {
+       "hips_turn": 72.0,
+       "shoulders_turn": 79.0,
+       "over_s": 1.9,
+       "path_turn": 92.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 1.1,
+       "net_m": 4.7
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P03": {
+     "role": "lineman",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_DoubleTeam_HeadUp_AddD2_ZoneLF__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.45,
+     "travel_dir_deg": -113.0,
+     "turn_deg": 41.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 6.45,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.93,
+      "spin": {
+       "hips_turn": 67.0,
+       "shoulders_turn": 95.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -5.93
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.869,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Zone double team sliding left",
+    "desc": "P01 and P02 step laterally about 5.5 m to their left together and double P03 the whole way, holding him.",
+    "verdict": "usable",
+    "use": "Outside-zone run blocking double team.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RunBlock_GetEng_Force_D1_to_D6_DefWin",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_GetEng_Force_D1_to_D6_DefWin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.83,
+   "n_men": 2,
+   "auto_title": "Stumble: the defender lurches forward 2.0 m, goes onto front",
+   "auto_desc": "First contact at 0.07 s. P01 (defender): moves 3.9 m forward, turns 97 deg left, stumble at 0.63 s, down at 0.63 s, ends on front. P02 (blocker): moves 5.1 m forward and left, turns 295 deg left, cut at 0.30 s, down at 1.30 s, up at 3.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.07,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.43,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_GetEng_Force_D1_to_D6_DefWin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 3.9,
+     "travel_dir_deg": -23.0,
+     "turn_deg": 97.0,
+     "peak_speed": 4.1,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "stumble": {
+       "t": 0.63,
+       "fwd_before_down": 2.05,
+       "lands": "on front",
+       "ends": "on front",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.51,
+      "spin": {
+       "hips_turn": 138.0,
+       "shoulders_turn": 84.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.11
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.8,
+       "net_m": -1.51
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.8,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.4,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.942,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "blocker",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_GetEng_Force_D1_to_D6_DefWin__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.14,
+     "travel_dir_deg": 54.0,
+     "turn_deg": 295.0,
+     "peak_speed": 3.7,
+     "falls_s": [
+      1.3
+     ],
+     "getups_s": [
+      3.43
+     ],
+     "tags": {
+      "cut": {
+       "t": 0.3,
+       "path_turn": 40.0,
+       "body_turn": 60.0,
+       "side": "left",
+       "speed": 2.8
+      },
+      "goes_down": {
+       "t": 1.3,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.16,
+      "spin": {
+       "hips_turn": 297.0,
+       "shoulders_turn": 306.0,
+       "over_s": 1.63,
+       "path_turn": 136.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.7,
+       "net_m": 4.16
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.55,
+       "head_over_pelvis": -0.07,
+       "fall_s": 0.4,
+       "contact_first": true,
+       "hands_past_head": 0.11,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender submarines under the run block",
+    "desc": "P01 drops low under P02's block at about 0.5 s; P02 lunges over him and falls flat. P01 gets back up first and P02 rises at about 3.4 s.",
+    "verdict": "usable",
+    "use": "Defensive lineman going low/submarine to beat a run block; blocker whiffs and ends on the ground.",
+    "notes": "usable window: 0-2.2 s",
+    "detector_wrong": [
+     "stumble"
+    ]
+   }
+  },
+  {
+   "capture": "RunBlock_GetEng_Force_D1_to_D7_OffWin_v1",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\RunBlock_GetEng_Force_D1_to_D7_OffWin_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.2,
+   "n_men": 2,
+   "auto_title": "Stumble: the defender lurches forward 1.5 m, goes onto all fours, ends crouched",
+   "auto_desc": "First contact at 0.10 s. P01 (defender): moves 3.5 m forward, stumble at 0.97 s, down at 0.97 s, up at 1.83 s, ends crouched. P02 (blocker): moves 3.2 m forward and right, leap at 0.53 s, ends crouched.",
+   "review_reasons": [
+    "table vs motion: BlockCaps files it as RunPancake (pick 0) but nobody is driven onto his back - a man stumbles forward 1.5 m instead"
+   ],
+   "first_contact_s": 0.1,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_RunBlock_GetEng_Force_D1_to_D7_OffWin_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.55,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -38.0,
+     "peak_speed": 2.5,
+     "falls_s": [
+      0.97
+     ],
+     "getups_s": [
+      1.83
+     ],
+     "tags": {
+      "stumble": {
+       "t": 0.97,
+       "fwd_before_down": 1.46,
+       "lands": "on all fours",
+       "ends": "crouched",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.97,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.52,
+      "spin": {
+       "hips_turn": -43.0,
+       "shoulders_turn": -25.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.39
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.9,
+       "net_m": -0.52
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.8,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.07,
+       "fall_s": 0.43,
+       "contact_first": true,
+       "hands_past_head": 0.02,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "blocker",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_RunBlock_GetEng_Force_D1_to_D7_OffWin_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.2,
+     "travel_dir_deg": -56.0,
+     "turn_deg": 43.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.2,
+       "low_foot_max": 0.3,
+       "speed": 1.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.65,
+      "spin": {
+       "hips_turn": 93.0,
+       "shoulders_turn": 83.0,
+       "over_s": 0.83,
+       "path_turn": 115.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 2.6,
+       "net_m": -2.65
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Blocker knocks the defender to all fours",
+    "desc": "P02 stands up into P01 and drives him down; P01 goes to his hands and knees at about 1 s, then gets up and carries on to his right.",
+    "verdict": "usable",
+    "use": "Run-block win, defender knocked down (not onto his back).",
+    "notes": "A knockdown, not a pancake onto the back.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_PassBlock_Bkpd_to_Fwd_180R",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Turn_PassBlock_Bkpd_to_Fwd_180R.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Jog backward 1.9 m, turns 162 deg right",
+   "auto_desc": "P01 (player): moves 1.9 m backward, turns 162 deg right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Turn_PassBlock_Bkpd_to_Fwd_180R__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.91,
+     "travel_dir_deg": -166.0,
+     "turn_deg": -162.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.48,
+      "spin": {
+       "hips_turn": -167.0,
+       "shoulders_turn": -176.0,
+       "over_s": 0.77,
+       "path_turn": 14.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.6,
+       "net_m": -0.48
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.762,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pass blocker turns around to his right",
+    "desc": "P01 in a pass set turns about 160-180 deg to his right while drifting back, ending in a blocking stance facing the other way.",
+    "verdict": "usable",
+    "use": "Blocker reversing direction to pick up a rusher behind him / turnaround in a pass set.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

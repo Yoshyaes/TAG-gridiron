@@ -5512,7 +5512,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: injured player sitting hunched on the bench",
+   "desc": "Single pose: P01 sits hunched forward, arms on his knees.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s); a pose, not a motion.",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Injury_Cart_Var1": {
   "category": "Injuries",
@@ -5627,7 +5635,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: injured player sitting on the cart",
+   "desc": "Single pose: P01 sits leaning back with legs out.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Injury_Concussion_Var1": {
   "category": "Injuries",
@@ -5742,7 +5758,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: concussed player sitting",
+   "desc": "Single pose: P01 sits on the turf leaning back on his arms, legs out.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Injury_Knee_Var1": {
   "category": "Injuries",
@@ -5857,7 +5881,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: knee injury, sitting",
+   "desc": "Single pose: P01 sits on the turf with one knee bent, leaning back.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Injury_Knee_Var2": {
   "category": "Injuries",
@@ -5972,7 +6004,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: knee injury, holding the knee",
+   "desc": "Single pose: P01 sits with a knee drawn up and his hands on it.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "Injury_pose_Sidesplatleft_to_back": {
   "category": "Injuries",
@@ -7064,7 +7104,15 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Injured man rolls from all fours onto his back",
+   "desc": "P01 is on all fours, sinks and rolls over onto his back by about 0.8 s and lies there.",
+   "verdict": "usable",
+   "use": "injury: player collapses onto his back",
+   "notes": "Below-ground flag not visible on the sheet.",
+   "batch": "low_all_012"
+  }
  },
  "injury_sidesplat_r_to_back": {
   "category": "Injuries",

@@ -298,10 +298,13 @@ public:
 	void PlayDiveAttempt(float CatchIn = -1.f);
 	/** A scrambling quarterback's slide (the sim ends the play where he goes down). */
 	void PlaySlide();
-	/** Turnovers. A loose ball: a dive at it, timed so his hands reach the turf in TouchIn seconds at AtW (the capture
-	 *  whose remaining travel fits best, started that far before its touch). The scoop on the run. A strip: the second
-	 *  man's punch at a carrier already going down (his part of a strip capture, from just before its punch). */
-	bool PlayLooseDive(float TouchIn, const FVector& AtW);
+	/** Turnovers. A loose ball: the dive the sim committed him to (Sim/DiveCaps.h kCaps[Cap], from asset s From, its
+	 *  first frame facing YawW - the sim moves him on the same capture's root path, Ent::diveCap); PlayLooseDiveAt a man
+	 *  the ball came to without one going down on it (the dive whose hands come down nearest his feet). The scoop on the
+	 *  run. A strip: the second man's punch at a carrier already going down (his part of a strip capture, from just
+	 *  before its punch). */
+	bool PlayLooseDive(int32 Cap, float From, float YawW);
+	bool PlayLooseDiveAt(const FVector& AtW);
 	bool PlayScoop();
 	bool PlayStripPunch(const AAthlete* Carrier);
 	/** A pass the sim has rolled as intercepted (PlaySim::preRollCatch), CatchIn seconds before it gets there: the
@@ -1182,10 +1185,11 @@ struct FAthleteAssets
 	 *           (Ox / Oy / Yaw), a sack strip, how it ends ("loses", "tackled", "keeps", "breaks", "misses");
 	 *  ints   - two-man interceptions: the defender (D) and the receiver (R), the catch (T), the receiver in the
 	 *           defender's frame then (Rx / Ry, m; RYaw, deg), the ball's height (Bz, m) and both men's speeds into it;
-	 *  dives  - a man going down onto a ball on the turf: when his hands reach it (Touch) and how far ahead (Reach, m). */
+	 *  dives  - Sim/DiveCaps.h's captures (Tools/Anim/dive_table.py), the dives the sim commits a man to: Cap its index
+	 *           there, Touch the asset s his hands reach the turf. */
 	struct FPackStrip { TObjectPtr<UAnimSequence> T, C; float Start = 0, Out = 0, PopX = 0, PopY = 0, PopZ = 0, Ox = 0, Oy = 0, Yaw = 0, CMinZ = 0; bool bRightHand = true, bSack = false; FString Name, Outcome; };
 	struct FPackInt { TObjectPtr<UAnimSequence> D, R; float T = 0, Rx = 0, Ry = 0, RYaw = 0, Bz = 0, DSpeed = 0, RSpeed = 0; FString Name; };
-	struct FPackDive { TObjectPtr<UAnimSequence> Anim; float Touch = 0, Reach = 0, V0 = 0; FString Name; };
+	struct FPackDive { TObjectPtr<UAnimSequence> Anim; float Touch = 0; int32 Cap = -1; FString Name; };
 	TArray<FPackStrip> PackStrips;
 	TArray<FPackInt> PackInts;
 	TArray<FPackDive> PackDives;

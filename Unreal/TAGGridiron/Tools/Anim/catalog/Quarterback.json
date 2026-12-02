@@ -297,7 +297,18 @@
   "review": [
    "quality: P07 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coin toss handshake and walk back",
+   "desc": "P05, P07 and P08 stand at midfield for the toss; around 5-6 s P07 and P08 shake hands with arms out, then all three turn around and walk away toward their sidelines (P05 and P07 one way, P08 the other).",
+   "verdict": "usable",
+   "use": "pre-game coin toss presentation: captains/referee after the call, walking back",
+   "notes": "They turn about 180 deg and walk forward away from the spot, not backpedal. The ball dot on P07 at the end is wrong. P05 stands apart and looks like the referee.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_Player_FistPump_Neutral_Var1": {
   "category": "Quarterback",
@@ -404,7 +415,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: fist pump",
+   "desc": "P01 stands with one arm bent up in front of the chest in a fist-pump pose.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_Player_FistPump_Neutral_Var2": {
   "category": "Quarterback",
@@ -511,7 +530,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: fist pump (arm out)",
+   "desc": "P01 stands with one bent arm held out in front, a fist-pump pose.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_QB_Action_Var1": {
   "category": "Quarterback",
@@ -623,7 +650,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: QB in full stride with ball",
+   "desc": "P01 is caught low in a long running stride, ball carried out in front.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_QB_Action_Var2": {
   "category": "Quarterback",
@@ -735,7 +770,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: QB throwing stride",
+   "desc": "P01 stands on one leg with the other knee up and arms set as in a throwing motion.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_QB_Action_Var3": {
   "category": "Quarterback",
@@ -847,7 +890,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: QB running with ball",
+   "desc": "P01 is caught mid-stride running with the ball held high at the chest.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_QB_Action_Var4": {
   "category": "Quarterback",
@@ -959,7 +1010,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: QB low rollout",
+   "desc": "P01 is in a low, lunging stride with arms forward, as on a rollout.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "2013_FE_Victory_QB_Var1": {
   "category": "Quarterback",
@@ -1071,7 +1130,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Front-end pose: QB victory",
+   "desc": "P01 stands in a walking stance with one arm raised.",
+   "verdict": "usable",
+   "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+   "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+   "batch": "low_all_023"
+  }
  },
  "BOPHFAF6_Receive_pitch_Hi_front": {
   "category": "Quarterback",
@@ -1340,7 +1407,20 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Back catches a high pitch and turns upfield",
+   "desc": "P01 runs forward, reaches both hands up high at about 0.3-0.4 s to catch a high pitch, pulls the ball in by 0.6 s, then turns about 60 deg left and runs upfield with it.",
+   "verdict": "usable",
+   "use": "PITCH receiver: toss/option pitch caught high on the run (fills the pitch gap)",
+   "notes": "This is the catch side of a pitch, not a throw; P01 is the back, not the QB. Pair with a QB pitch capture.",
+   "detector_wrong": [
+    "throw",
+    "quality: P01 release off",
+    "role QB"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "BOPLFAF11_Receive_pitch_low_front": {
   "category": "Quarterback",
@@ -3366,7 +3446,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender faked out, plants and recovers",
+   "desc": "P01 pursues forward drifting right, gets fooled and sinks hard at about 0.5-0.8 s, then cuts back about 90 deg to his left and runs after the ball.",
+   "verdict": "usable",
+   "use": "pursuer fooled by a QB juke or pump fake and recovering; WHIFF reaction",
+   "notes": "Bone pop flag not visible on the sheet.",
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_135_v01": {
   "category": "Quarterback",
@@ -4028,7 +4116,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-pursuing defender dives and misses",
+   "desc": "P01 runs at the QB, reaches out at 1.1 s and dives at 1.3 s, misses and hits the ground at 1.5 s, rolls and gets up by 2.9 s, then turns and runs back to his right.",
+   "verdict": "usable",
+   "use": "WHIFF / missed DIVE TACKLE on a scrambling QB who escapes; dive-and-miss then recover",
+   "notes": "Good miss-and-get-up clip. Bone pop flag not visible on the sheet; check the roll at 2.0-3.1 s in game.",
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_135_v05": {
   "category": "Quarterback",
@@ -4179,7 +4275,19 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-pursuing defender lunges, misses, turns back",
+   "desc": "P01 runs forward drifting left, lunges with arms out at about 0.9 s and grabs air, then whirls around about 245 deg and chases back the other way.",
+   "verdict": "usable",
+   "use": "WHIFF: pursuer grabs at a QB who sidesteps / spins away, then turns to chase",
+   "notes": "The 'spin' is the defender turning around after the miss, not a spin move. Foot slide flag not visible on the sheet.",
+   "detector_wrong": [
+    "spin",
+    "leap"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_135_v06": {
   "category": "Quarterback",
@@ -5410,7 +5518,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-pursuing defender plants and turns back",
+   "desc": "P01 runs forward drifting right, reaches low at about 0.9 s, plants at 1.3 s and turns sharply back to his right, then runs back the way the QB went.",
+   "verdict": "usable",
+   "use": "WHIFF / over-pursuit: pass rusher or spy overruns a scrambling QB and recovers",
+   "notes": "The 'spin' is a turnaround after over-running, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_135_v17": {
   "category": "Quarterback",
@@ -5540,7 +5659,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-pursuing defender grabs air and recovers",
+   "desc": "P01 runs straight ahead, reaches at 0.9 s, flings both arms wide at 1.3 s as he misses, then turns hard to his right and runs back.",
+   "verdict": "usable",
+   "use": "WHIFF on a QB escape: arm grab misses, defender turns to chase",
+   "notes": "The 'spin' is the recovery turn, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_135_v18": {
   "category": "Quarterback",
@@ -8830,7 +8960,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender misses a grab and loops back",
+   "desc": "P01 runs forward, reaches at 0.7 s, arms fly wide on the miss at about 1.0 s, then he loops around and runs back diagonally to his right.",
+   "verdict": "usable",
+   "use": "WHIFF: missed arm tackle on a QB who steps away, then pursuit",
+   "notes": "The 'spin' is the loop back after the miss, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_90_v06": {
   "category": "Quarterback",
@@ -9433,7 +9574,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender faked, twirls and reverses",
+   "desc": "P01 runs forward-right, gets fooled around 1.0-1.3 s and twists nearly a full turn, sinks low at 2.0 s, then reverses and runs off to his left.",
+   "verdict": "usable",
+   "use": "ankle-broken pursuer reacting to a QB juke/spin-away; WHIFF",
+   "notes": "The measured 655 deg turn is mostly the fooled twirl; it is a defender being faked, not a spin move. Check the 1.0-1.5 s twist in game.",
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_90_v10": {
   "category": "Quarterback",
@@ -12112,7 +12261,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender faked head-up, twirls and recovers",
+   "desc": "P01 runs forward, reaches at 0.6 s, is turned around by the fake at about 1.1 s, comes back around, sinks and cuts at 2.4 s, then runs back the way he came.",
+   "verdict": "usable",
+   "use": "ankle-broken defender reacting to a QB fake/juke in the open field; WHIFF",
+   "notes": "The 'spin' and 'cut' are the defender getting turned around, not an offensive spin move.",
+   "batch": "low_all_023"
+  }
  },
  "Def_Fakeout_OverPursue_HeadsUp_v16": {
   "category": "Quarterback",
@@ -15810,7 +15967,14 @@
   "review": [
    "quality: P04 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake FG: holder rises, edge rushers close on him",
+   "desc": "P04 (the holder) rises from his kneel and drifts back as edge rushers P05 and P06 come in; P05 meets him at about 1.0 s and P06 wraps round from his left, so all three end jammed together with P04 still on his feet.",
+   "verdict": "usable",
+   "use": "Fake field goal / botched hold where the holder gets swarmed by the edge rush; rusher closing on the holder. Pressure only, nobody goes down.",
+   "batch": "low_all_024"
+  }
  },
  "FakeFG_EdgeRushers_Jammed_Up_v2": {
   "category": "Quarterback",
@@ -16255,7 +16419,19 @@
    "quality: P01 release off",
    "quality: P01 release at end"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB fake-pass draw handoff (QB side)",
+   "desc": "P01 rises out of the under-center stance, turns left and reaches the ball hand back to the mesh around 0.45-0.55 s, then stands tall with the arm cocked high selling a pass. No ball is thrown.",
+   "verdict": "usable",
+   "use": "QB half of a draw: handoff then pass-fake carry-out. Pair with an RB draw take.",
+   "notes": "The throw/release flags come from the cocked pass-fake arm; there is no release.",
+   "detector_wrong": [
+    "throw",
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Handoff_Flexbone_Trap_Opt_FBSEP07_0049": {
   "category": "Quarterback",
@@ -16491,7 +16667,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Flexbone trap option mesh (QB and back)",
+   "desc": "P01 (the QB, though tagged receiver) opens and meshes with P02 (the back) as he runs past close by at about 0.45-0.55 s; P01 then pulls back and sinks into a crouch carrying out the option read while P02 continues upfield.",
+   "verdict": "usable",
+   "use": "Option / trap mesh point handoff, QB carry-out after the give.",
+   "notes": "Not a missed tackle: the 0.8 m pass is the handoff mesh. P01 is the QB, P02 the ball carrier; ball dots appear on both after the mesh.",
+   "detector_wrong": [
+    "whiff",
+    "beats_man",
+    "tag the name does not mention: whiff"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Handoff_Misdirection_FBOCT08_0340": {
   "category": "Quarterback",
@@ -20688,7 +20877,19 @@
   "review": [
    "near-duplicate of ['Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play-action toss left fake, QB sets up",
+   "desc": "P01 opens from under center and shows a toss to his left (arm out at about 0.7 s) while P02 swings out wide to that side; P01 keeps the ball, drops back and squares up holding it high in a quick pass set.",
+   "verdict": "usable",
+   "use": "Play-action fake toss/pitch then quick drop and set; P02 as the back swinging out on the fake.",
+   "notes": "Ball stays with P01 the whole clip (play-action); the PA version differs from the non-PA toss it is flagged near-duplicate of.",
+   "detector_wrong": [
+    "juke",
+    "secures_ball"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick": {
   "category": "Quarterback",
@@ -21201,7 +21402,18 @@
   "review": [
    "near-duplicate of ['Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Play-action toss right fake, QB sets up",
+   "desc": "P01 (the QB, tagged receiver) comes out of the under-center crouch, turns and extends the ball toward his right at about 0.8-0.9 s as P02 runs out that way, then pulls it back, drops and sets up with the ball high.",
+   "verdict": "usable",
+   "use": "Play-action fake toss right then quick pass set; mirror of the Toss_Left_PA take.",
+   "notes": "P01 is the QB and keeps the ball; P02's ball dot around 1.4 s is spurious.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick": {
   "category": "Quarterback",
@@ -22975,7 +23187,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DL faked out: stumble and recover, sprint off at 90 deg",
+   "desc": "P01 sprints forward, gets wrong-footed and stumbles low around 0.6-1.5 s, then recovers and sprints off to his right on a new line.",
+   "verdict": "usable",
+   "use": "Defender faked out by a juke or the QB: whiff / stumble-recover reaction before re-pursuing. Useful for missed-tackle aftermath.",
+   "notes": "Not a QB move despite the Quarterback category.",
+   "batch": "low_all_024"
+  }
  },
  "MADNAUG04_0229_1_FakeoutRecovery_DLStraightRunD1_Sprint_StumbleRecover_StraightRunD4_Sprint": {
   "category": "Quarterback",
@@ -23331,7 +23551,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB faked out: stumble, recover and run back",
+   "desc": "P01 starts forward, gets turned around and stumbles with his pelvis dropping low (about 0.3 s), then recovers and runs off diagonally back to his right.",
+   "verdict": "usable",
+   "use": "DB/defender faked out by a juke or double move: whiff reaction then recovery pursuit.",
+   "notes": "Not a QB move despite the Quarterback category.",
+   "batch": "low_all_024"
+  }
  },
  "MADNAUG04_1299_1_DB_Proactive_Ready_To_Hit_Low_D1_TO_Fakeout_Straight_Run_D3_01": {
   "category": "Quarterback",
@@ -23456,7 +23684,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB breaks down low, faked out, turns and runs",
+   "desc": "P01 breaks down low ready to hit, gets beaten, plants and turns about 90 deg to his right and runs off.",
+   "verdict": "usable",
+   "use": "Open-field tackler breakdown that gets juked: whiff then pursuit. Missed tackle setup.",
+   "notes": "Not a QB move despite the Quarterback category.",
+   "batch": "low_all_024"
+  }
  },
  "MADNMAR05_0124_1_7_BC_Positive_FROM_BACK_SPLAT_BC_t_osses_ball_across_his_body_as_he_jum_34903fc": {
   "category": "Quarterback",
@@ -25420,7 +25656,15 @@
    "quality: P01 bone pop",
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB under center reverse pivot, overhand pitch, carry-out",
+   "desc": "P01 turns from under center, reaches the ball out with both arms around 0.7-0.9 s (the pitch), then keeps running away the other way as a carry-out.",
+   "verdict": "usable",
+   "use": "Pitch / toss to a back on a reverse or sweep, QB carry-out. The game is short of pitches.",
+   "notes": "The clip ends mid-stride (truncated), fine to blend into a run.",
+   "batch": "low_all_024"
+  }
  },
  "MADNMAY04_0270_1_QB_Under_Center_Quick_Kneel": {
   "category": "Quarterback",
@@ -28785,7 +29029,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_Jog_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket shuffle, ball high (upper-body rig copy)",
+   "desc": "P01 shuffles in the pocket with the ball held high at the chest, drifting about 0.9 m to his left over one short cycle.",
+   "verdict": "duplicate",
+   "use": "Pocket movement loop with ball high.",
+   "notes": "Same motion as MG_QB_InPocket_Jog_D1 (upper-body-rig export).",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_BallHigh_Walk_D1": {
   "category": "Quarterback",
@@ -28899,7 +29151,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_BallHigh_Walk_D1_UBRig']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket walk-shuffle, ball high",
+   "desc": "P01 steps in the pocket with the ball high at the chest, drifting about 0.9 m to his left over one short cycle.",
+   "verdict": "usable",
+   "use": "Pocket climb/slide loop, ball high, slow speed.",
+   "notes": "MG_QB_InPocket_BallHigh_Walk_D1_UBRig is the same motion.",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_BallHigh_Walk_D1_UBRig": {
   "category": "Quarterback",
@@ -29013,7 +29273,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_BallHigh_Walk_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket walk-shuffle, ball high (UB rig copy)",
+   "desc": "P01 steps in the pocket with the ball high at the chest, drifting about 0.9 m to his left over one short cycle.",
+   "verdict": "duplicate",
+   "use": "Pocket movement loop with ball high.",
+   "notes": "Same motion as MG_QB_InPocket_BallHigh_Walk_D1 (upper-body-rig export).",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_BallHigh_Walk_D3": {
   "category": "Quarterback",
@@ -29881,7 +30149,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_Slinger_Jog_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket shuffle, ball low",
+   "desc": "P01 shuffles in the pocket with the ball carried low at the waist, drifting about 1.4 m to his left over one short cycle.",
+   "verdict": "usable",
+   "use": "Pocket movement loop with ball low.",
+   "notes": "Same legs as MG_QB_InPocket_Slinger_Jog_D1; only the arm carriage differs.",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_Jog_D1": {
   "category": "Quarterback",
@@ -29995,7 +30271,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_BallHigh_Jog_D1_upperbodyrig']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket shuffle, ball high",
+   "desc": "P01 shuffles in the pocket with the ball high at the chest, drifting about 0.9 m to his left over one short cycle.",
+   "verdict": "usable",
+   "use": "Pocket movement loop with ball high, jog speed.",
+   "notes": "MG_QB_InPocket_BallHigh_Jog_D1_upperbodyrig is the same motion.",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_Jog_D2": {
   "category": "Quarterback",
@@ -31068,7 +31352,15 @@
   "review": [
    "near-duplicate of ['MG_QB_InPocket_BallLow_Jog_D1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket shuffle, slinger arm carriage",
+   "desc": "P01 shuffles in the pocket with a low, loose slinger ball carriage, drifting about 1.4 m to his left over one short cycle.",
+   "verdict": "usable",
+   "use": "Pocket movement loop for sidearm/slinger QBs.",
+   "notes": "Same legs as MG_QB_InPocket_BallLow_Jog_D1; arms differ slightly.",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_InPocket_Stand": {
   "category": "Quarterback",
@@ -33862,7 +34154,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB option sprint cycle",
+   "desc": "P01 sprints straight ahead with the ball held at the chest, one short run cycle of about 3.9 m.",
+   "verdict": "usable",
+   "use": "QB option/scramble sprint loop.",
+   "notes": "Short loop cycle; the truncated flag is just the loop end.",
+   "batch": "low_all_024"
+  }
  },
  "MG_QB_Option_Sprint_D2_s99": {
   "category": "Quarterback",
@@ -36147,7 +36447,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Run with early arm reach, angling left",
+   "desc": "P01 runs off angling to his left, with an arm reaching out early (about 0.1-0.2 s) as if collecting or delivering a pitch, then runs on.",
+   "verdict": "usable",
+   "use": "Pitch play: runner leaving the pitch, D4 direction.",
+   "notes": "No clear ball toss visible on the sheet; the arm reach is at the very start.",
+   "batch": "low_all_024"
+  }
  },
  "PITCH_RUN_D5": {
   "category": "Quarterback",
@@ -36304,7 +36612,17 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Option pitch on the run",
+   "desc": "P01 runs forward and flicks the ball out to the side with an arm extended at about 0.33-0.37 s, then keeps running.",
+   "verdict": "usable",
+   "use": "Option pitch while running (QB pitch to the trailing back). The game is short of pitches.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "PITCH_RUN_D8": {
   "category": "Quarterback",
@@ -44439,7 +44757,19 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol triple option dive give, QB pulls off left",
+   "desc": "P02 (the QB) takes the snap and meshes with P01 (the back) at about 1.3 s; P01 takes the dive handoff and runs on while P02 carries out the option fake toward P01's left.",
+   "verdict": "usable",
+   "use": "Triple option / zone read give: mesh handoff and QB carry-out.",
+   "notes": "'Dive' is the dive play, not a dive tackle. P02 is the QB, P01 the dive back.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Pistol_Dive_TripleOption_Rt_v1": {
   "category": "Quarterback",
@@ -44691,7 +45021,19 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol triple option dive give, QB pulls off right",
+   "desc": "P02 (the QB, tagged defender) meshes with P01 (the back) at about 1.0-1.3 s; P01 takes the dive handoff and runs on while P02 carries out the option fake toward P01's right.",
+   "verdict": "usable",
+   "use": "Triple option / zone read give: mesh handoff and QB carry-out.",
+   "notes": "'Dive' is the dive play, not a dive tackle; not a contested catch. P02 is the QB, P01 the dive back.",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down",
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Pistol_HB_Counter_RH3or5_TL_BootRT_v1": {
   "category": "Quarterback",
@@ -46472,7 +46814,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pistol inside zone handoff, QB boot fake left",
+   "desc": "P02 (the QB) meshes with P01 (the back) at about 1.1-1.4 s; P01 takes the ball and runs off to his right on the inside zone while P02 carries out a bootleg fake to P01's left.",
+   "verdict": "usable",
+   "use": "Inside zone handoff with QB bootleg carry-out fake.",
+   "notes": "P02 is the QB, P01 the back with the ball.",
+   "batch": "low_all_024"
+  }
  },
  "Pistol_InsideZone_RH3or5_Boot_Rt": {
   "category": "Quarterback",
@@ -51438,7 +51788,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket plant and redirect",
+   "desc": "P01 stands in the pocket with the ball high, dips and plants around 0.2-0.4 s, then rises and settles, moving only about half a metre.",
+   "verdict": "usable",
+   "use": "Pocket slide / hitch with a quick plant to change direction.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1225_5_Pocket_Cut_D3_to_D6_v01": {
   "category": "Quarterback",
@@ -54913,7 +55270,15 @@
   "review": [
    "near-duplicate of ['QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadLeft_V01', 'QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadRight_V01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout jog, head forward",
+   "desc": "P01 jogs straight ahead about 2.8 m with the ball high at the chest, one cycle.",
+   "verdict": "usable",
+   "use": "Rollout jog loop, eyes forward.",
+   "notes": "Same body as the HeadLeft/HeadRight takes; they differ only in head direction, which the sheet does not show.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadLeft_V01": {
   "category": "Quarterback",
@@ -55035,7 +55400,15 @@
   "review": [
    "near-duplicate of ['QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadFwd_V01', 'QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadRight_V01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout jog, head left",
+   "desc": "P01 jogs straight ahead about 2.8 m with the ball high at the chest, one cycle.",
+   "verdict": "usable",
+   "use": "Rollout jog loop, eyes looking left.",
+   "notes": "Same body as the HeadFwd/HeadRight takes; head direction not visible on the sheet.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadRight_V01": {
   "category": "Quarterback",
@@ -55156,7 +55529,15 @@
   "review": [
    "near-duplicate of ['QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadFwd_V01', 'QB_Loco_1250_6_Rollout_Loco_Jog_D1_HeadLeft_V01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout jog, head right",
+   "desc": "P01 jogs straight ahead about 2.8 m with the ball high at the chest, one cycle.",
+   "verdict": "usable",
+   "use": "Rollout jog loop, eyes looking right.",
+   "notes": "Same body as the HeadFwd/HeadLeft takes; head direction not visible on the sheet.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadFwd_V01": {
   "category": "Quarterback",
@@ -55292,7 +55673,18 @@
   "review": [
    "near-duplicate of ['QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01', 'QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout run, head forward",
+   "desc": "P01 runs straight ahead about 1.9 m with the ball at the chest, one run cycle.",
+   "verdict": "usable",
+   "use": "Rollout run loop, eyes forward.",
+   "notes": "The path is straight; there is no cut.",
+   "detector_wrong": [
+    "cut"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01": {
   "category": "Quarterback",
@@ -57162,7 +57554,17 @@
   "review": [
    "quality: P01 root jump"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout from stand, deep and wide, then squares up",
+   "desc": "P01 starts standing, turns and runs back and to his right about 10 m with the ball high, then around 2.9-3.7 s turns back to face downfield and sets.",
+   "verdict": "usable",
+   "use": "Deep rollout / sprint-out from a standing start ending in a throwing set; also a QB escape from pressure.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_1264_6_Rollout_Stand_to_D5_V01": {
   "category": "Quarterback",
@@ -62593,7 +62995,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB rollout run curving 90 deg right",
+   "desc": "P01 runs with the ball at the chest and curves about 90 deg to his right, ending upright on the new line.",
+   "verdict": "usable",
+   "use": "Rollout turning to run along the line of scrimmage, head looking left.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_Inpocket_D1_to_D3_DrasticTurn": {
   "category": "Quarterback",
@@ -63044,7 +63453,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Single pose: QB left-hand ball transfer arm pose",
+   "desc": "P01 stands still in one pose with the arms at the chest; it is a single frame.",
+   "verdict": "usable",
+   "use": "Arm pose layer only (left-hand ball transfer), not a motion.",
+   "notes": "Single frame meant for layering; useless as a standalone clip.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Loco_Rollout_Cycle_Right": {
   "category": "Quarterback",
@@ -64463,7 +64880,14 @@
    "quality: P01 bone pop",
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB long throw on the rollout",
+   "desc": "P01 runs on a rollout, winds up around 0.33-0.5 s and throws long with the right arm at about 0.67 s, then follows through and keeps running.",
+   "verdict": "usable",
+   "use": "Deep throw on the run while rolling out.",
+   "batch": "low_all_024"
+  }
  },
  "QB_Pass_1410_5_Rollout_HeadLeft_Throw_Short_D2_v01": {
   "category": "Quarterback",
@@ -67898,7 +68322,18 @@
    "name vs motion: named a spin, the most his hips turn is 139 deg in 0.9 s (shoulders 162, path turns 0)",
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pistol play-action pivot to the right",
+   "desc": "P01 rises from the pistol stance and turns about 140 deg to his right to open for a play-action fake, ending upright facing back toward the mesh.",
+   "verdict": "usable",
+   "use": "Start of a pistol play-action fake (open/reverse pivot to the right).",
+   "notes": "'Spin' here is the play-action pivot, not a spin move; the clip ends early (truncated) partway through.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 139 deg in 0.9 s (shoulders 162, path turns 0)"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "QB_PumpFake_Scramble_Quick_D2": {
   "category": "Quarterback",
@@ -72848,7 +73283,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun back's first steps for a protection cross-check",
+   "desc": "P01 leaves a two-point stance, steps forward-right and then plants around 0.9 s and turns down to his right, scanning for a rusher.",
+   "verdict": "usable",
+   "use": "Shotgun RB pass-protection release/cross-check to the right.",
+   "notes": "An RB move, not a QB one.",
+   "batch": "low_all_024"
+  }
  },
  "RB_3pt_InitialMove_CrossCheck_Shotgun_Left": {
   "category": "Quarterback",
@@ -73212,7 +73655,15 @@
    "quality: P02 bone pop",
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB shotgun: calls timeout, long raw take",
+   "desc": "P02 stands in the shotgun, brings his hands together at the chest around 4.5 s (the timeout signal), then walks around for the rest of a 37 s raw take.",
+   "verdict": "usable",
+   "use": "Presentation: QB calling a timeout from the shotgun, sideline/idle walking.",
+   "notes": "Long raw take; trim to the signal (roughly 3-8 s). Pelvis spikes near 19 s and 35 s look like small glitches.",
+   "batch": "low_all_024"
+  }
  },
  "SL_Player_QB_UnderCenter_Call_Timeout": {
   "category": "Quarterback",
@@ -73373,7 +73824,18 @@
    "quality: P02 foot slide",
    "quality: P02 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB under center: calls timeout, repeated takes",
+   "desc": "P02 repeatedly gets into the under-center crouch, stands, signals and walks away over a 59 s raw take; no kick happens.",
+   "verdict": "usable",
+   "use": "Presentation: QB calling timeout from under center.",
+   "notes": "Long raw take with many reps; trim one rep (for example 0-7 s). Pelvis spikes throughout are the repeated crouches.",
+   "detector_wrong": [
+    "kick"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Shotgun_Approach_Brady": {
   "category": "Quarterback",
@@ -77248,7 +77710,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB scramble from crouch, 90 deg left turn",
+   "desc": "P01 rises out of a crouch, turns about 85-90 deg to his left and runs off that way about 2.6 m.",
+   "verdict": "mislabelled",
+   "use": "Scramble start out of a crouch turning 90 deg left; QB escape from pressure.",
+   "notes": "Named 180L but the turn is only about 90 deg; use it as a 90L.",
+   "batch": "low_all_024"
+  }
  },
  "Turn_QB_Scramble_Fwd_to_Fwd_180L_Jog": {
   "category": "Quarterback",
@@ -77363,7 +77833,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB scramble turnaround to the left (jog)",
+   "desc": "P01 starts low, takes a step forward, then wheels left and jogs back and to his left, turning about 130-140 deg.",
+   "verdict": "usable",
+   "use": "QB escape / scramble turning back away from pressure.",
+   "notes": "Turn is about 135 deg, a bit short of 180.",
+   "batch": "low_all_024"
+  }
  },
  "Turn_QB_Scramble_Fwd_to_Fwd_180L_TEST": {
   "category": "Quarterback",
@@ -77496,7 +77974,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB scramble 180 deg turn to the left",
+   "desc": "P01 runs forward, plants low around 0.4 s, wheels to his left and runs back the way he came.",
+   "verdict": "usable",
+   "use": "QB escape / reverse field on a scramble.",
+   "notes": "TEST take but the motion is clean.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_024"
+  }
  },
  "Turn_QB_Scramble_Fwd_to_Fwd_180R_Jog": {
   "category": "Quarterback",
@@ -77870,7 +78359,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB scramble 90 deg cut to the left",
+   "desc": "P01 runs forward, plants around 0.37 s and turns about 90 deg to his left, running off on the new line.",
+   "verdict": "usable",
+   "use": "QB scramble cut / escape to the left.",
+   "notes": "TEST take but the motion is clean.",
+   "batch": "low_all_024"
+  }
  },
  "Turn_QB_Scramble_Fwd_to_Fwd_90R_TEST": {
   "category": "Quarterback",
@@ -78607,7 +79104,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Wildcat direct snap, blast run",
+   "desc": "P01 takes the direct snap, sinks low and drives forward about 3.6 m with the ball, running low.",
+   "verdict": "usable",
+   "use": "Wildcat or QB power/sneak downhill run after a shotgun snap.",
+   "batch": "low_all_024"
+  }
  },
  "lpoinak2_CenterPointsOutLB": {
   "category": "Quarterback",
@@ -78723,6 +79227,17 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center in stance points out the Mike linebacker",
+   "desc": "P01 sits in the center's stance over the ball and points out the linebacker with an extended arm around 1 s, staying in his stance throughout.",
+   "verdict": "usable",
+   "use": "Pre-snap center line call (point out the Mike).",
+   "notes": "A center move, not a QB one; ends in his stance.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_024"
+  }
  }
 }

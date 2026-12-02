@@ -11,7 +11,8 @@ Sources, each named in the result as the way the asset is loaded:
                     the time after it, an upright man for the stand-up families) - all of them every batch
   tackle_set        Sim/TackleCaps.h captures in Sim/TackleSet.h's load order (committable, clean paths), every man
   block_set         Sim/BlockCaps.h captures with pick 1, both men (the *_MIR men of mirrored entries too)
-  handoffs / tosses / pafakes / turnovers   the json tables LoadPackDoubles / LoadPackTurnovers load (with their filters)
+  handoffs / tosses / pafakes / turnovers   the json tables LoadPackDoubles / LoadPackTurnovers load (with their filters;
+                    the dives from Sim/DiveCaps.h)
   keyed:<file>      a whole asset name (or a printf pattern of one) written in the C++ (the quarterback's library, ...)
   mm:<database>     a motion-matching database (Content/TAG/AnimH/MM/*.uasset) that names the asset
 The visual review's overrides (pack_fix.json, Tools/Anim/catalog_apply.py) are applied as FAthleteAssets applies them:
@@ -339,8 +340,11 @@ def json_tables(index, fix=None):
                 fixed_out(fix, r["D"], "turnovers") or fixed_out(fix, r["R"], "turnovers"):
             continue
         add("turnovers", r["D"], "interceptor", r["Name"]); add("turnovers", r["R"], "receiver", r["Name"])
-    for r in T.get("dives", []):
-        add("turnovers", r["Name"], "diver", r["Name"])
+    # (the loose-ball dives: Sim/DiveCaps.h's captures, as LoadPackTurnovers loads them)
+    dv = cpp_table(open(os.path.join(SRC, "Sim", "DiveCaps.h"), encoding="utf-8").read(), "kCaps")
+    for c in dv:
+        if not fixed_out(fix, c[0], "PackDives"):
+            add("turnovers", c[0], "diver", c[0])
     # (named roles only: the tables the game does not load)
     named = {}
     for r in J("pack_pairs.json"):

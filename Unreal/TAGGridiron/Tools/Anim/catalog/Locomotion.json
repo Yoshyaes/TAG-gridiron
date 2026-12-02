@@ -117,7 +117,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jogs out and circles (team run-out)",
+   "desc": "P01 jogs forward, loops round in a small circle and turns back.",
+   "verdict": "usable",
+   "use": "pre-game run-out / warm-up jog",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_BigLoss_Player_Stand_Var1": {
   "category": "Locomotion",
@@ -221,7 +229,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: hunched over after a big loss",
+   "desc": "Single pose: P01 stands bent forward with hands on his knees area.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (big loss)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_BigLoss_Player_Stand_Var2": {
   "category": "Locomotion",
@@ -332,7 +348,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Player_Stand_Defeat_Var1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: standing, hands to the helmet after a big loss",
+   "desc": "Single pose: P01 stands upright with his hands up by his helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (big loss)",
+   "notes": "Single frame. 2013_FE_Player_Stand_Defeat_Var1 looks the same and is marked duplicate of this one.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Defense_Pursuit_Var1": {
   "category": "Locomotion",
@@ -436,7 +460,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defender in pursuit stride",
+   "desc": "Single pose: P01 in a running stride, leaning forward.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_LB_Run_Var1": {
   "category": "Locomotion",
@@ -540,7 +572,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: linebacker running",
+   "desc": "Single pose: P01 in a running stride, arm forward.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_NoBall_Var1": {
   "category": "Locomotion",
@@ -644,7 +684,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running without the ball",
+   "desc": "Single pose: P01 in a low running stride.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_NoBall_Var2": {
   "category": "Locomotion",
@@ -748,7 +796,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running without the ball (var 2)",
+   "desc": "Single pose: P01 in a long running stride, arms swinging.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_WithBall_Var1": {
   "category": "Locomotion",
@@ -852,7 +908,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running with the ball",
+   "desc": "Single pose: P01 in a running stride with the ball held out in front.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_WithBall_Var2": {
   "category": "Locomotion",
@@ -956,7 +1020,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running with the ball tucked (var 2)",
+   "desc": "Single pose: P01 in a crouched running stride, ball tucked.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_WithBall_Var3": {
   "category": "Locomotion",
@@ -1060,7 +1132,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running with the ball (var 3)",
+   "desc": "Single pose: P01 in a long low stride with the ball at his side.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_WithBall_Var4": {
   "category": "Locomotion",
@@ -1164,7 +1244,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running stride (var 4)",
+   "desc": "Single pose: P01 in a running stride.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame; no ball drawn.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Run_WithBall_Var5": {
   "category": "Locomotion",
@@ -1268,7 +1356,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: running with the ball (var 5)",
+   "desc": "Single pose: P01 in a running stride with the ball in one arm.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var1": {
   "category": "Locomotion",
@@ -1379,7 +1475,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_BigLoss_Player_Stand_Var2']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: standing, hands to the helmet (defeat)",
+   "desc": "Single pose: P01 stands upright with his hands up by his helmet.",
+   "verdict": "duplicate",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Duplicate of 2013_FE_BigLoss_Player_Stand_Var2: the single-frame poses look the same (detector also flagged the pair).",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var2": {
   "category": "Locomotion",
@@ -1483,7 +1587,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, standing slumped",
+   "desc": "Single pose: P01 stands with shoulders slumped, arms down.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var3": {
   "category": "Locomotion",
@@ -1587,7 +1699,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, hands on hips",
+   "desc": "Single pose: P01 stands with his arms out at his sides.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var4": {
   "category": "Locomotion",
@@ -1691,7 +1811,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, standing (var 4)",
+   "desc": "Single pose: P01 stands with arms bent at his sides, head down.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var5": {
   "category": "Locomotion",
@@ -1802,7 +1930,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Player_Stand_Dismay_Var1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, both hands on the helmet",
+   "desc": "Single pose: P01 stands with both hands on top of his helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame. 2013_FE_Player_Stand_Dismay_Var1 looks the same and is marked duplicate of this one.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var6": {
   "category": "Locomotion",
@@ -1906,7 +2042,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, one hand to the helmet",
+   "desc": "Single pose: P01 stands with one hand raised to his helmet.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Defeat_Var7": {
   "category": "Locomotion",
@@ -2010,7 +2154,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: defeated, kneeling",
+   "desc": "Single pose: P01 on one knee, head down.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (defeat)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Dismay_Var1": {
   "category": "Locomotion",
@@ -2121,7 +2273,15 @@
    "quality: P01 very short",
    "near-duplicate of ['2013_FE_Player_Stand_Defeat_Var5']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: dismay, both hands on the helmet",
+   "desc": "Single pose: P01 stands with both hands on top of his helmet.",
+   "verdict": "duplicate",
+   "use": "front-end / menu pose (dismay)",
+   "notes": "Duplicate of 2013_FE_Player_Stand_Defeat_Var5: the single-frame poses look the same (detector also flagged the pair).",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Dismay_Var2": {
   "category": "Locomotion",
@@ -2225,7 +2385,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: dismay, hand to the face mask",
+   "desc": "Single pose: P01 stands with one hand up at his face mask.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (dismay)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Frustrated_Var1": {
   "category": "Locomotion",
@@ -2329,7 +2497,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: frustrated, arms raised",
+   "desc": "Single pose: P01 stands with both arms raised forward in frustration.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (frustrated)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Neutral_Var1": {
   "category": "Locomotion",
@@ -2433,7 +2609,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: neutral stand",
+   "desc": "Single pose: P01 stands relaxed, arms down.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (neutral)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Neutral_Var2": {
   "category": "Locomotion",
@@ -2537,7 +2721,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: neutral stand (var 2)",
+   "desc": "Single pose: P01 stands relaxed, weight on one leg.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (neutral)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_FE_Player_Stand_Neutral_Var3": {
   "category": "Locomotion",
@@ -2641,7 +2833,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: neutral stand holding the ball",
+   "desc": "Single pose: P01 stands holding the ball out in one hand.",
+   "verdict": "usable",
+   "use": "front-end / menu pose (neutral, with ball)",
+   "notes": "Single frame.",
+   "batch": "low_all_013"
+  }
  },
  "2013_PreGame_ReturnToLocker_Pos_Var1__MG07": {
   "category": "Locomotion",
@@ -3151,7 +3351,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender knocks a leaping receiver out of the air",
+   "desc": "P01 (receiver) leaps for the ball and P02 (defender) runs in and hits him in the air at about 0.6 s; both crash down by about 1.0 s, P02 gets up at about 3.8 s and P01 at about 6.0 s.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air that breaks up the pass (gap: swats / jarring hits)",
+   "notes": "Not a pancake block; it is a mid-air hit.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_RunIn_D2_v1": {
   "category": "Locomotion",
@@ -3676,7 +3888,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender hits a leaping receiver in the air (D3)",
+   "desc": "P01 (receiver) jumps and P02 (defender) leaps into him at about 0.45-0.5 s; P01 is knocked to the turf at about 1.3 s and gets up at about 5.4 s while P02 lands on his feet.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_RunIn_D4_v1": {
   "category": "Locomotion",
@@ -3939,7 +4162,19 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender knocks a leaping receiver flat, receiver stays down",
+   "desc": "P01 (receiver) leaps and P02 (defender) hits him in the air at about 0.25-0.5 s; P01 is thrown to the turf at about 1.1 s and lies there to the end while P02 stays up.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air; receiver left down (injury lead-in)",
+   "notes": "P01 never gets up (4.3 s). Below-ground flag not obvious on the sheet.",
+   "detector_wrong": [
+    "stumble",
+    "secures_ball"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_RunIn_D6_v1": {
   "category": "Locomotion",
@@ -4208,7 +4443,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender hits a leaping receiver in the air (D6)",
+   "desc": "P01 (receiver) jumps and P02 (defender) leaps into him at about 0.3-0.5 s; P01 drops to the turf at about 1.2 s and gets up at about 6.4 s while P02 stays up.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_RunIn_D7_v1": {
   "category": "Locomotion",
@@ -5847,7 +6093,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing defender meets a leaping receiver, both go down",
+   "desc": "P01 (receiver) leaps and P02 (defender) rises into him at about 0.67 s; both fall at about 1.2-1.3 s, P02 gets up at about 4.3 s and P01 at about 6.6 s.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air, both players down",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake",
+    "stumble"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump135_Def_Stand_D6_v1": {
   "category": "Locomotion",
@@ -8034,7 +8292,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender dives low into a leaping receiver's legs",
+   "desc": "P01 (receiver) jumps and P02 (defender) dives in low at his legs at about 0.8-0.9 s; P01 is flipped down at about 1.4 s and stays down while P02 gets up at about 3.4 s.",
+   "verdict": "usable",
+   "use": "low diving hit on a receiver in the air (gap: dive tackles)",
+   "notes": "It is a hit, not a miss. P01 does not get up before the end.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "P01 role carrier"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump90_Def_RunIn_D3_v2": {
   "category": "Locomotion",
@@ -9071,7 +9342,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender knocks a leaping receiver down (D7)",
+   "desc": "P01 (receiver) leaps and P02 (defender) hits him at about 0.9 s; P01 falls to the turf at about 1.2 s and gets up at about 4.9 s while P02 stays up.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "2man_MidAir_Knockout_Jump90_Def_RunIn_D8_v1": {
   "category": "Locomotion",
@@ -11004,7 +11286,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing defender meets a leaping receiver, both crash down",
+   "desc": "P01 (receiver) leaps and P02 (defender) rises into him at about 0.8-1.0 s; both go down at about 1.8-2.0 s, roll apart, and get up around 6.4-6.5 s.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air, both players down (pass breakup)",
+   "notes": "usable window: 0.0-6.5 s",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "2man_MidAir_Knockout_Jump90_Def_Stand_D7_v1": {
   "category": "Locomotion",
@@ -12379,7 +12673,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender runs in and hits a receiver jumping straight up",
+   "desc": "P01 (receiver) jumps straight up and P02 (defender) runs into him at about 0.4-0.6 s; both fall at about 1.2-1.4 s, P02 gets up at 3.8 s and P01 at 4.6 s.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "2man_MidAir_Knockout_JumpStraightUp_Def_RunIn_D3_v2": {
   "category": "Locomotion",
@@ -14555,7 +14860,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender hits a receiver jumping straight up (D6)",
+   "desc": "P01 (receiver) jumps and P02 (defender) drives into him at about 0.7-0.9 s; both go down at about 1.4-1.6 s, P01 gets up at 3.2 s and P02 at 6.1 s.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "2man_MidAir_Knockout_JumpStraightUp_Def_RunIn_D7_v1": {
   "category": "Locomotion",
@@ -15106,7 +15422,18 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender leaps into a receiver jumping straight up (D7)",
+   "desc": "P01 (receiver) jumps and P02 (defender) leaps into him at about 0.5-0.6 s; P01 is knocked to the turf at about 1.3 s and gets up at 3.4 s, while P02 lands on his feet.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "2man_MidAir_Knockout_JumpStraightUp_Def_RunIn_D8_v1": {
   "category": "Locomotion",
@@ -15393,7 +15720,19 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender hits a receiver jumping straight up (D8), both go down",
+   "desc": "P01 (receiver) jumps and P02 (defender) hits him at about 0.3 s; both go down at about 1.1-1.2 s and get up at about 2.9-3.1 s, then walk about.",
+   "verdict": "usable",
+   "use": "big hit on a receiver in the air (pass breakup)",
+   "notes": "Long tail of walking after 3 s.",
+   "detector_wrong": [
+    "pancake",
+    "tag the name does not mention: pancake"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "2man_MidAir_Knockout_JumpStraightUp_Def_RunIn_D8_v3": {
   "category": "Locomotion",
@@ -19511,7 +19850,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Sprint cycle forward",
+   "desc": "P01 sprints straight ahead at full speed for about 12.7 m.",
+   "verdict": "usable",
+   "use": "sprint locomotion cycle",
+   "notes": "Bone pop not visible on the sheet.",
+   "batch": "low_all_014"
+  }
  },
  "DW__NonBC_Run_sp115": {
   "category": "Locomotion",
@@ -19747,7 +20094,18 @@
   "review": [
    "near-duplicate of ['MG_NonBC_Run_D1_s99']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Short straight run cycle (no ball)",
+   "desc": "P01 runs straight forward for about half a second, no turn.",
+   "verdict": "usable",
+   "use": "run locomotion cycle for a non-carrier",
+   "notes": "Flagged near-duplicate of MG_NonBC_Run_D1_s99, which is not in this batch to compare. The path does not turn.",
+   "detector_wrong": [
+    "cut"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "EvenLeft_SG_OutsideZone_BootLt_v1": {
   "category": "Locomotion",
@@ -28158,7 +28516,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Linebacker read shuffle backward",
+   "desc": "P01 stays low in a linebacker crouch and shuffles backward about 1.4 m, reading the play.",
+   "verdict": "usable",
+   "use": "LB/DB anticipation shuffle before the snap or while reading",
+   "batch": "low_all_014"
+  }
  },
  "MG_Agile_158_Jog_TEST": {
   "category": "Locomotion",
@@ -32642,7 +33007,18 @@
   "review": [
    "near-duplicate of ['MG_LB_Walk_D7_Bounce']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB bounce step to one side",
+   "desc": "P01 bounces in a linebacker crouch and steps sideways about 0.6 m.",
+   "verdict": "usable",
+   "use": "LB pre-snap bounce / shuffle",
+   "notes": "Mirror of MG_LB_Walk_D7_Bounce (moves the other way), not a copy. Very short (0.4 s).",
+   "detector_wrong": [
+    "near-duplicate of ['MG_LB_Walk_D7_Bounce']"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "MG_LB_Walk_D3_Shuffle_MLB": {
   "category": "Locomotion",
@@ -33336,7 +33712,18 @@
   "review": [
    "near-duplicate of ['MG_LB_Walk_D3_Bounce']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB bounce step to the other side",
+   "desc": "P01 bounces in a linebacker crouch and steps sideways about 0.6 m the opposite way to the D3 clip.",
+   "verdict": "usable",
+   "use": "LB pre-snap bounce / shuffle",
+   "notes": "Mirror of MG_LB_Walk_D3_Bounce, not a copy. Very short (0.4 s).",
+   "detector_wrong": [
+    "near-duplicate of ['MG_LB_Walk_D3_Bounce']"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "MG_LB_Walk_D7_Shuffle_MLB": {
   "category": "Locomotion",
@@ -34520,7 +34907,19 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standard sprint, full speed",
+   "desc": "P01 sprints straight forward at full speed.",
+   "verdict": "usable",
+   "use": "sprint locomotion cycle",
+   "notes": "The 'kick' is a stride.",
+   "detector_wrong": [
+    "kick",
+    "quality: P01 contact off"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "MG_NonBC_15_Jog_Loop_D1_Neutral_v1": {
   "category": "Locomotion",
@@ -36014,7 +36413,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_Agile_MC_Sprint_D2_s99']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Agile sprint, slight drift",
+   "desc": "P01 sprints forward about 12 m, drifting slightly to one side.",
+   "verdict": "usable",
+   "use": "sprint locomotion for a quick non-carrier",
+   "notes": "Flagged near-duplicate of MG_NonBC_Agile_MC_Sprint_D2_s99, which is not in this batch to compare.",
+   "batch": "low_all_014"
+  }
  },
  "MG_NonBC_Agile_MC_Sprint_D2_s99": {
   "category": "Locomotion",
@@ -38083,7 +38490,19 @@
   "review": [
    "quality: P01 contact off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Big man sprint",
+   "desc": "P01 runs forward with a heavier lineman stride for about 3 s.",
+   "verdict": "usable",
+   "use": "sprint locomotion for linemen",
+   "notes": "The 'kick' is a stride.",
+   "detector_wrong": [
+    "kick",
+    "quality: P01 contact off"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "MG_NonBC_Both_ArmsUp_Jog_D1": {
   "category": "Locomotion",
@@ -48540,7 +48959,21 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Inside zone play-action fake, QB reverses out and boots left",
+   "desc": "P01 (halfback) runs diagonally through the mesh with P02 (QB) at about 1.1 s, arms folded as if carrying; P02 reverses out, fakes and bootlegs away deep with the ball.",
+   "verdict": "usable",
+   "use": "play-action bootleg off an inside-zone fake",
+   "notes": "Not a missed tackle; it is the fake mesh.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "juke",
+    "arm extended P02"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "Normal_UC_HB_InsideZone_ReverseOut_RH3_BootRt_Deep_v1": {
   "category": "Locomotion",
@@ -51862,7 +52295,19 @@
   "review": [
    "quality: P03 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Run-block double team, one blocker comes off",
+   "desc": "P01 and P02 double-team P03 at the snap; P02 comes off the block at about 0.4 s and climbs away while P01 stays on P03.",
+   "verdict": "usable",
+   "use": "run-block combo: double team with one man climbing to the second level",
+   "notes": "Short (0.93 s). Nobody carries the ball.",
+   "detector_wrong": [
+    "P01 role carrier",
+    "P02 role defender"
+   ],
+   "batch": "low_all_014"
+  }
  },
  "Small_Moments_15_Neutral_Jog_Var9": {
   "category": "Locomotion",
@@ -53057,7 +53502,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Accelerating burst into a sprint",
+   "desc": "P01 accelerates hard from a run into a full sprint over about 8.6 m.",
+   "verdict": "usable",
+   "use": "speed burst / sprint boost",
+   "notes": "Flagged truncated: ends mid-stride.",
+   "batch": "low_all_014"
+  }
  },
  "Step_Loco_CarTurn_Back_to_Side_90_v1": {
   "category": "Locomotion",
@@ -56790,7 +57243,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Side shuffle, open the hips and run forward",
+   "desc": "P01 shuffles sideways, opens his hips at about 0.6 s and turns into a forward run.",
+   "verdict": "usable",
+   "use": "DB/LB transition from a shuffle to a run",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Step_Loco_Side_to_Fwd_90_L2L_v1": {
   "category": "Locomotion",
@@ -60568,7 +61029,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Trot, plant and turn 90 degrees",
+   "desc": "P01 trots forward, plants at about 0.3 s and turns sharply 90 degrees to his left, then walks on.",
+   "verdict": "usable",
+   "use": "plant-and-turn from a trot",
+   "notes": "Flagged truncated: ends mid-step.",
+   "batch": "low_all_014"
+  }
  },
  "TURNS_backpedal_to_forward_slow": {
   "category": "Locomotion",
@@ -60989,7 +61458,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runs in and touches a downed player",
+   "desc": "P01 runs in, bends down and reaches to tap a player on the ground at about 0.6-0.9 s, then runs on.",
+   "verdict": "usable",
+   "use": "defender touching down a player who went down untouched",
+   "batch": "low_all_014"
+  }
  },
  "TouchPlayerDown_Stand_v1": {
   "category": "Locomotion",
@@ -61235,7 +61711,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running turn 90 degrees to the left",
+   "desc": "P01 runs forward, then turns about 90 degrees to his left around 1.0 s and continues.",
+   "verdict": "usable",
+   "use": "running 90-degree turn",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_Fwd_Fwd_90_Walk_FBAUG15_3795_1_10": {
   "category": "Locomotion",
@@ -62414,7 +62898,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB backpedal, turn and run (D7)",
+   "desc": "P01 backpedals, then turns about 115 degrees to his left at about 0.4 s and runs forward.",
+   "verdict": "usable",
+   "use": "LB backpedal into a turn and run",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_Bkpd_to_D8_M2H": {
   "category": "Locomotion",
@@ -62535,7 +63027,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_Bkpd_to_D8_RunFwd_M2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB backpedal, turn left and run (D8)",
+   "desc": "P01 backpedals, turns about 83 degrees to his left at about 0.4-0.6 s and runs.",
+   "verdict": "usable",
+   "use": "LB backpedal into a turn and run",
+   "notes": "Turn_LB_Bkpd_to_D8_RunFwd_M2H is the same motion.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_Bkpd_to_D8_RunFwd_H2H": {
   "category": "Locomotion",
@@ -62769,7 +63269,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_Bkpd_to_D8_M2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB backpedal, turn left and run (D8, copy)",
+   "desc": "P01 backpedals, turns about 83 degrees to his left and runs.",
+   "verdict": "duplicate",
+   "use": "LB backpedal into a turn and run",
+   "notes": "Duplicate of Turn_LB_Bkpd_to_D8_M2H: identical frames and measurements.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_Bkpd_to_RunFwd": {
   "category": "Locomotion",
@@ -63190,7 +63698,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D1_to_D3_RunFwd_H2H', 'Turn_LB_D3_Neg180Tun_ExitRunFwd_H2H', 'Turn_LB_D3_Neg90Tun_ExitSideR_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB run, curving 90-degree turn to the right",
+   "desc": "P01 runs forward and curves about 70-90 degrees to his right over the second, ending running the new way.",
+   "verdict": "usable",
+   "use": "LB running turn to the right",
+   "notes": "Turn_LB_D1_to_D3_RunFwd_H2H, Turn_LB_D3_Neg180Tun_ExitRunFwd_H2H and Turn_LB_D3_Neg90Tun_ExitSideR_H2H are the same motion.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D1_to_D3_RunFwd_H2H": {
   "category": "Locomotion",
@@ -63315,7 +63831,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D1_to_D3_H2H', 'Turn_LB_D3_Neg180Tun_ExitRunFwd_H2H', 'Turn_LB_D3_Neg90Tun_ExitSideR_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB run, curving turn to the right (copy)",
+   "desc": "P01 runs forward and curves to his right, ending running the new way.",
+   "verdict": "duplicate",
+   "use": "LB running turn to the right",
+   "notes": "Duplicate of Turn_LB_D1_to_D3_H2H: identical frames; measurements differ by 1 degree.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D1_to_D4": {
   "category": "Locomotion",
@@ -64069,7 +64593,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D2_to_D8_SideL_L2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB settle, then turn and run",
+   "desc": "P01 dips at about 0.3 s, turns and runs off, curving about 45 degrees.",
+   "verdict": "usable",
+   "use": "LB turn and run",
+   "notes": "Turn_LB_D2_to_D8_SideL_L2H is near-identical.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D2_to_D8_SideL_L2H": {
   "category": "Locomotion",
@@ -64210,7 +64742,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D2_to_D8_RunFwd']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB settle, then turn and run (copy)",
+   "desc": "P01 dips at about 0.3 s, turns and runs off the same way as the RunFwd clip.",
+   "verdict": "duplicate",
+   "use": "LB turn and run",
+   "notes": "Duplicate of Turn_LB_D2_to_D8_RunFwd: same path and turn; only the last frames differ slightly (ends a bit lower). No side shuffle exit as the name suggests.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D3_ExitD3_RunFwd": {
   "category": "Locomotion",
@@ -64538,7 +65078,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D1_to_D3_H2H', 'Turn_LB_D1_to_D3_RunFwd_H2H', 'Turn_LB_D3_Neg90Tun_ExitSideR_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB curving turn to the right (copy, misnamed 180)",
+   "desc": "P01 runs forward and curves about 70-90 degrees to his right, not 180.",
+   "verdict": "duplicate",
+   "use": "LB running turn to the right",
+   "notes": "Duplicate of Turn_LB_D1_to_D3_H2H: identical frames. The name promises a 180-degree turn, which this clip does not have.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D3_Neg90Tun_ExitSideR_H2H": {
   "category": "Locomotion",
@@ -64663,7 +65211,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D1_to_D3_H2H', 'Turn_LB_D1_to_D3_RunFwd_H2H', 'Turn_LB_D3_Neg180Tun_ExitRunFwd_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB curving turn to the right (copy, no side exit)",
+   "desc": "P01 runs forward and curves to his right, ending running, not shuffling sideways.",
+   "verdict": "duplicate",
+   "use": "LB running turn to the right",
+   "notes": "Duplicate of Turn_LB_D1_to_D3_H2H: identical frames and measurements.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D3_Pos90Turn_SideL": {
   "category": "Locomotion",
@@ -64869,7 +65425,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB slow 180-degree turn and run back",
+   "desc": "P01 moves forward, turns right round about 160-180 degrees at about 0.4-0.8 s and runs back the other way.",
+   "verdict": "usable",
+   "use": "LB low-speed turn-around",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D3_to_D5_H2H": {
   "category": "Locomotion",
@@ -65751,7 +66315,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D4_Pos90Turn_ExitSideL']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB 180-degree turn to the left, exit running",
+   "desc": "P01 moves off, spins left round about 200 degrees by about 0.6 s and runs away diagonally.",
+   "verdict": "usable",
+   "use": "LB turn-around and run",
+   "notes": "Turn_LB_D4_Pos90Turn_ExitSideL is the same motion.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D4_Pos90Turn_ExitSideL": {
   "category": "Locomotion",
@@ -65871,7 +66443,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D4_Pos180Turn_ExitRunFwd']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB 180-degree turn to the left (copy, misnamed 90)",
+   "desc": "P01 turns left round about 200 degrees and runs away, the same as the Pos180 clip.",
+   "verdict": "duplicate",
+   "use": "LB turn-around and run",
+   "notes": "Duplicate of Turn_LB_D4_Pos180Turn_ExitRunFwd: identical frames. The name's 90-degree turn and side exit are not what it does.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D4_to_D2": {
   "category": "Locomotion",
@@ -66396,7 +66976,15 @@
    "quality: P01 foot slide",
    "near-duplicate of ['Turn_LB_D4_to_D7_RunFwd_L2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB backward drift, turn left and run",
+   "desc": "P01 drifts back, turns about 120 degrees to his left at about 0.4 s and runs on.",
+   "verdict": "usable",
+   "use": "LB drop into a turn and run",
+   "notes": "Turn_LB_D4_to_D7_RunFwd_L2H is the same motion. Foot slide flag not obvious.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D4_to_D7_L2L": {
   "category": "Locomotion",
@@ -66608,7 +67196,15 @@
    "quality: P01 foot slide",
    "near-duplicate of ['Turn_LB_D4_to_D7_L2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB backward drift, turn left and run (copy)",
+   "desc": "P01 drifts back, turns about 120 degrees to his left and runs on.",
+   "verdict": "duplicate",
+   "use": "LB drop into a turn and run",
+   "notes": "Duplicate of Turn_LB_D4_to_D7_L2H: identical frames and measurements.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D4_to_D8": {
   "category": "Locomotion",
@@ -67386,7 +67982,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D8_to_D4_RunFwd_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB run, turn right about 120 degrees",
+   "desc": "P01 runs, plants and turns about 120 degrees to his right at about 0.5-0.8 s.",
+   "verdict": "usable",
+   "use": "LB running turn to the right",
+   "notes": "Turn_LB_D8_to_D4_RunFwd_H2H is the same motion.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_D8_to_D4_RunFwd_H2H": {
   "category": "Locomotion",
@@ -67507,7 +68111,15 @@
   "review": [
    "near-duplicate of ['Turn_LB_D8_to_D4_H2H']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "LB run, turn right about 120 degrees (copy)",
+   "desc": "P01 runs, plants and turns about 120 degrees to his right.",
+   "verdict": "duplicate",
+   "use": "LB running turn to the right",
+   "notes": "Duplicate of Turn_LB_D8_to_D4_H2H: identical frames and measurements.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_LB_Stand_to_D1_RunFwd": {
   "category": "Locomotion",
@@ -69619,7 +70231,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Agile turn from facing away, run forward",
+   "desc": "P01 starts turned away, swings round about 190 degrees to his left by about 0.7 s and runs off.",
+   "verdict": "usable",
+   "use": "quick turn-around into a run (non-carrier)",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_NonBC_Agile_225_to_Fwd_90_L2H": {
   "category": "Locomotion",
@@ -69965,7 +70585,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Agile turn into a run, curving right",
+   "desc": "P01 turns and runs, curving to his right with a plant at about 0.73 s.",
+   "verdict": "usable",
+   "use": "quick turn into a run (non-carrier)",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_NonBC_Agile_225_to_SSL_135_L2L": {
   "category": "Locomotion",
@@ -70329,7 +70957,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Agile short turn left",
+   "desc": "P01 turns about 45 degrees to his left in a crouch and steps off.",
+   "verdict": "usable",
+   "use": "short quick turn (non-carrier)",
+   "notes": "Very short (0.67 s).",
+   "batch": "low_all_014"
+  }
  },
  "Turn_NonBC_Agile_225_to_SSL_90_L2L": {
   "category": "Locomotion",
@@ -70570,7 +71206,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Agile turn, plant and run",
+   "desc": "P01 turns, plants at about 0.47 s and runs off on a curve.",
+   "verdict": "usable",
+   "use": "quick turn into a run (non-carrier)",
+   "notes": "Short (0.93 s). Bone pop not visible.",
+   "batch": "low_all_014"
+  }
  },
  "Turn_NonBC_Agile_225_to_fwd_135_L2H": {
   "category": "Locomotion",
@@ -71678,7 +72322,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Backpedal, turn left, run forward",
+   "desc": "P01 starts in a low backpedal facing right, drifts back, then opens to his left and runs upfield (about 90-110 deg turn), rising to full height by 0.6 s.",
+   "verdict": "usable",
+   "use": "DB/LB backpedal breaking on a ball or route to his left; defender transition from bail to pursuit.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_Bkpd_to_Fwd_90_L2L": {
   "category": "Locomotion",
@@ -72357,7 +73008,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crouch, first drive step forward",
+   "desc": "P01 fires out of a crouch straight ahead with a long first drive step, staying low (pelvis about 0.7 m) through the end of the 0.47 s clip.",
+   "verdict": "usable",
+   "use": "First step out of a two-point crouch going straight ahead (defender or blocker get-off); needs a run to follow.",
+   "notes": "Short transition clip; moves about half a metre, so 'in place' is loose but harmless.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_Crouch_to_Fwd_0_L2L": {
   "category": "Locomotion",
@@ -72807,7 +73466,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crouch, open 90 to his right",
+   "desc": "P01 starts in a low crouch facing right and turns roughly 70-90 deg to his right while staying low, ending in a crouch facing the new way.",
+   "verdict": "usable",
+   "use": "Low-to-low 90 deg reorientation from a ready crouch (LB/DL redirect to his right).",
+   "notes": "Short (0.57 s) and truncated; plays as a transition only.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_Fwd_to_Bkpd_0_H2H": {
   "category": "Locomotion",
@@ -73370,7 +74037,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Forward steps, plant, backpedal",
+   "desc": "P01 takes a short step forward facing right, plants, and reverses into a backpedal while still facing right, ending near where he started.",
+   "verdict": "usable",
+   "use": "DB/LB coming forward then retreating into a backpedal (read play-action, bail).",
+   "notes": "The 180 is a change of travel direction, not a body turn.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_Fwd_to_Bkpd_180_L2H": {
   "category": "Locomotion",
@@ -75597,7 +76272,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shuffle start, turn and run back-left",
+   "desc": "P01 starts mid-stride facing right, turns about 90 deg to his left and runs diagonally back and to his left, facing his path.",
+   "verdict": "usable",
+   "use": "Defender turning to run deep at 135 deg from his facing (zone drop, carrying a vertical).",
+   "notes": "He turns and runs; he does not backpedal. Very close in path to Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H but starts from a stride instead of a stand.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_SSR_to_Bkpd_90_H2H": {
   "category": "Locomotion",
@@ -76733,7 +77419,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shuffle right, swing round, run back",
+   "desc": "P01 starts facing right, steps toward his right, then keeps turning to his right until he faces left and runs that way, about 175 deg of body turn over 1 s.",
+   "verdict": "usable",
+   "use": "Defender reversing direction through a long turn (chasing a carrier who cut back behind him).",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_SSR_to_Fwd_315_L2H": {
   "category": "Locomotion",
@@ -76967,7 +77660,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shuffle right, break forward",
+   "desc": "P01 drifts a step to his right (down the frame) while facing right, then breaks forward and runs straight ahead, rising from low to high.",
+   "verdict": "usable",
+   "use": "Defender shuffling laterally then driving downhill on the ball (LB fill, DB break forward).",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_SSR_to_Fwd_90_L2L": {
   "category": "Locomotion",
@@ -78091,7 +78791,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn left and run back-left",
+   "desc": "P01 starts standing facing right, opens to his left and runs diagonally back and left, facing his path, about 3.8 m in 1 s.",
+   "verdict": "usable",
+   "use": "Defender opening his hips left to turn and run deep (zone drop, chasing a deep route).",
+   "notes": "Turns and runs rather than backpedalling.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Agile_Stand_to_Bkpd_135R_H2H": {
   "category": "Locomotion",
@@ -80269,7 +80980,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Big man turns around and jogs",
+   "desc": "P01 (big-man style) starts standing facing right, turns about 165 deg to his right and jogs off the other way, facing where he goes.",
+   "verdict": "usable",
+   "use": "Lineman turning to chase back the other way (pursuit after a reverse, jogging back).",
+   "notes": "He faces his travel after the turn; 'jog backward' means opposite his start facing, not a backpedal.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_BigGuy_Stand_to_Fwd_90_Low": {
   "category": "Locomotion",
@@ -83622,7 +84344,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Big man redirects, runs to his right",
+   "desc": "P01 starts low facing right with a small step to his left, then reverses and turns about 80 deg to his right, running 5 m toward his original right and rising to full height.",
+   "verdict": "usable",
+   "use": "Heavy defender reversing from a step left to pursue to his right.",
+   "notes": "After the reverse he turns and runs rather than staying square in a side shuffle, so it suits pursuit better than a pure shuffle reversal.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Bruiser_SSR_to_Bkpd_90_H2H": {
   "category": "Locomotion",
@@ -84380,7 +85110,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Big man turn and run back-right",
+   "desc": "P01 (bruiser style) starts in a low stand facing right, opens to his right and runs diagonally back and right, facing his path.",
+   "verdict": "usable",
+   "use": "Heavy LB/DL turning to chase back and to his right (screen pursuit, dropping into a zone).",
+   "notes": "Mirror path of Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H in a heavier style. Turns and runs, no backpedal.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Bruiser_Stand_to_Bkpd_135_L2L": {
   "category": "Locomotion",
@@ -85647,7 +86388,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Crouch, rise, move to his left",
+   "desc": "P01 dips from a crouch, rises and moves about 2.8 m to his left, turning his body roughly 45-60 deg left as he goes.",
+   "verdict": "usable",
+   "use": "Defender coming out of a stance to flow laterally to his left (LB scrape, DL stunt step).",
+   "notes": "Ball dot at the hand on the first frame is spurious; no ball in this clip.",
+   "batch": "low_all_015"
+  }
  },
  "Turn_NonBC_Fwd_to_SSL_180_v1": {
   "category": "Locomotion",

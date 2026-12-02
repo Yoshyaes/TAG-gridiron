@@ -474,7 +474,15 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pose: pitching forward to fall face-down",
+   "desc": "Single pose of P01 bent sharply forward with his arms reaching toward the ground, the start of a face-down fall.",
+   "verdict": "usable",
+   "use": "pose key for a non-carrier falling face-first (blend target for falls)",
+   "notes": "Single pose (0.07 s).",
+   "batch": "low_all_020"
+  }
  },
  "OFP_NonBC_FrontSplatOnGround": {
   "category": "Poses",

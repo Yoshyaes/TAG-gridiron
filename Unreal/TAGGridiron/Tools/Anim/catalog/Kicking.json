@@ -225,7 +225,19 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Kicker and teammate celebrate a made kick",
+   "desc": "P01 and P02 meet, hug and slap hands at about 0.8-1.5 s, then walk round together.",
+   "verdict": "usable",
+   "use": "kicker celebration after a made FG",
+   "notes": "No ball is caught. Flagged truncated: ends mid-move.",
+   "detector_wrong": [
+    "secures_ball",
+    "P02 role receiver"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Player_KickReturn_Catch_Var1": {
   "category": "Kicking",
@@ -344,7 +356,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: returner crouched to field a kick",
+   "desc": "Single pose: P01 crouches with hands out to receive the ball.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Player_KickReturn_Catch_Var2": {
   "category": "Kicking",
@@ -463,7 +483,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: returner set to catch",
+   "desc": "Single pose: P01 stands with arms up to catch the ball.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Player_KickReturn_Catch_Var3": {
   "category": "Kicking",
@@ -582,7 +610,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: returner taking off with the ball",
+   "desc": "Single pose: P01 in a running stride holding the ball.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Player_Kick_FollowThru_Var1": {
   "category": "Kicking",
@@ -696,7 +732,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: kicker follow-through",
+   "desc": "Single pose: P01 on one leg with the kicking leg extended forward and arms out.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Player_Kick_FollowThru_Var2": {
   "category": "Kicking",
@@ -810,7 +854,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: kicker high follow-through",
+   "desc": "Single pose: P01 with the kicking leg swung high and arms out.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s). Looks very close to 2013_FE_Victory_Kicker_Var1.",
+   "batch": "low_all_012"
+  }
  },
  "2013_FE_Victory_Kicker_Var1": {
   "category": "Kicking",
@@ -929,7 +981,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: kicker high follow-through (victory)",
+   "desc": "Single pose: P01 with the kicking leg swung high and arms out.",
+   "verdict": "usable",
+   "use": "front-end / menu pose",
+   "notes": "Single frame (0.07 s). Looks very close to 2013_FE_Player_Kick_FollowThru_Var2; check the numbers before treating as a duplicate.",
+   "batch": "low_all_012"
+  }
  },
  "2014_PC_Generic_KickEmOffField": {
   "category": "Kicking",
@@ -2575,7 +2635,15 @@
   "review": [
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Snapper only: long snap from the stance",
+   "desc": "Only P02 (the snapper) is in the take: he stays bent over the ball and snaps it back at about 0.1-0.2 s, then holds his stance.",
+   "verdict": "mislabelled",
+   "use": "long snapper's snap (direct snap / punt / FG)",
+   "notes": "The upback who should take the snap and pass left-handed is missing from the capture.",
+   "batch": "low_all_012"
+  }
  },
  "DirectSnap_to_Upback_Pass_RH_v1": {
   "category": "Kicking",
@@ -2790,7 +2858,15 @@
   "review": [
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Upback takes the direct snap and sets to pass",
+   "desc": "P02 (snapper) snaps the ball back; P01 (upback) takes it at about 1.17 s and sets with it at his chest as if to pass.",
+   "verdict": "usable",
+   "use": "fake punt: direct snap to the upback (start of the pass)",
+   "notes": "Ends at 1.7 s before any throw; the pass itself is not in the clip.",
+   "batch": "low_all_012"
+  }
  },
  "DirectSnap_to_Upback_Run_Backside_v1": {
   "category": "Kicking",
@@ -3028,7 +3104,18 @@
    "quality: P01 bone pop",
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Upback takes the direct snap and runs backside",
+   "desc": "P02 (snapper) snaps; P01 (upback) catches it at about 1.1 s and runs off to the backside.",
+   "verdict": "usable",
+   "use": "fake punt: direct snap to the upback, run",
+   "notes": "The 'juke' is his first cut. Bone pop not visible.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "DirectSnap_to_Upback_Run_Middle_v1": {
   "category": "Kicking",
@@ -3455,7 +3542,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Upback takes the direct snap and runs outside",
+   "desc": "P02 (snapper) snaps; P01 (upback) catches it at about 1.07 s and runs off outside.",
+   "verdict": "usable",
+   "use": "fake punt: direct snap to the upback, run",
+   "notes": "Bone pop not visible.",
+   "batch": "low_all_012"
+  }
  },
  "FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1": {
   "category": "Kicking",
@@ -3824,7 +3919,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "FG block from the far left edge: rusher lays out",
+   "desc": "P06 rushes off the edge and dives to the turf at about 1.6 s trying to block the kick, getting up at about 3.6 s; P04 and P05 engage near the line and turn to watch.",
+   "verdict": "usable",
+   "use": "edge rush on a field goal with a diving block attempt",
+   "notes": "The 'spin' is P04 turning to follow the kick.",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "FG_Block_Left_3rdFromMiddle_v3": {
   "category": "Kicking",
@@ -5523,7 +5630,18 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake FG: direct snap to the kicker, holder stays down",
+   "desc": "P01 (holder) kneels as if to hold and stands up at about 2.9 s; P02 (kicker) takes the direct snap at about 1.4 s and runs off; P03 (snapper) stays bent over.",
+   "verdict": "usable",
+   "use": "fake field goal, direct snap to the kicker",
+   "notes": "P03 is drawn with a stray floating piece above him (looks like a marker). The kicker leaves the frame early.",
+   "detector_wrong": [
+    "P02 role receiver"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "FakePunt_Punter_Shovels_to_Upback_Short_v1": {
   "category": "Kicking",
@@ -5845,7 +5963,18 @@
   "review": [
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake punt: punter shovels to the upback (short)",
+   "desc": "P02 (punter) shovels the ball to P01 (upback), who turns, takes it at about 1.5 s and tucks it.",
+   "verdict": "usable",
+   "use": "fake punt shovel pass to the upback (gap: pitches / shovel passes)",
+   "notes": "P03 is the snapper far off. The upback barely moves after the catch.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "FakePunt_Punter_Shovels_to_Upback_v1": {
   "category": "Kicking",
@@ -6167,7 +6296,18 @@
   "review": [
    "ambiguous end state: P02"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake punt: punter shovels to the upback",
+   "desc": "P02 (punter) shovels the ball to P01 (upback), who turns back, takes it at about 1.9 s and holds it.",
+   "verdict": "usable",
+   "use": "fake punt shovel pass to the upback (gap: pitches / shovel passes)",
+   "notes": "Longer take of the short version.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "FakeSnap_Shotgun_ARodgers": {
   "category": "Kicking",
@@ -9987,7 +10127,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake FG: holder pitches outside to the kicker",
+   "desc": "P01 (holder) rises from his kneel and pitches the ball outside at about 1.1 s to P02 (kicker), who runs past; P03 (snapper) stays bent over.",
+   "verdict": "usable",
+   "use": "fake field goal pitch from the holder to the kicker (gap: pitches)",
+   "notes": "Short (2.1 s). Bone pop not visible.",
+   "batch": "low_all_012"
+  }
  },
  "Fake_FG_Holder_Rollout_Pass_Backside_RH_v1": {
   "category": "Kicking",
@@ -11055,7 +11203,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake FG: holder rolls out and throws right-handed",
+   "desc": "P01 (holder) takes the snap, rises and rolls out at about 1.3 s while P02 (kicker) runs past him as a lead blocker; P01 throws at about 2.0 s.",
+   "verdict": "usable",
+   "use": "fake field goal, holder rollout pass",
+   "notes": "Not a missed tackle and no kick: P02 is his teammate crossing.",
+   "detector_wrong": [
+    "whiff",
+    "tag the name does not mention: whiff",
+    "kick"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "Fake_FG_Holder_Run_Left_v1": {
   "category": "Kicking",
@@ -11926,7 +12087,15 @@
   "review": [
    "ambiguous end state: P03"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fake FG: holder stands and sets to pass left-handed",
+   "desc": "P01 (holder) kneels, takes the snap and stands up with the ball at about 1.07 s, cocking it to throw; P03 (snapper) stays down.",
+   "verdict": "usable",
+   "use": "fake field goal, holder set-up to pass",
+   "notes": "Ends at 1.6 s with the ball cocked; the release is not in the clip.",
+   "batch": "low_all_012"
+  }
  },
  "Fake_FG_Holder_ShovelPass_away_from_Holder_v1": {
   "category": "Kicking",
@@ -15068,7 +15237,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Returner on the run catches a helmet-high kick",
+   "desc": "P01 runs forward and to his left, reaches up and takes the ball at about helmet height around 1.0-1.3 s, tucking it as he runs.",
+   "verdict": "usable",
+   "use": "kick/punt return catch on the run",
+   "notes": "Short (1.5 s). Bone pop not visible.",
+   "batch": "low_all_012"
+  }
  },
  "KickCatch_Run_Knees_90_Behind": {
   "category": "Kicking",
@@ -15501,7 +15678,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Returner on the run scoops a knee-high kick",
+   "desc": "P01 runs and reaches down for a knee-high ball, securing it at about 0.73 s, and runs on.",
+   "verdict": "usable",
+   "use": "low kick/punt return catch on the run",
+   "notes": "The 'juke' is the dip to reach low. Short (1.3 s).",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_012"
+  }
  },
  "KickCatch_Run_Waist_90_v1": {
   "category": "Kicking",
@@ -18350,7 +18538,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Rusher leaps with both hands up to block a kick",
+   "desc": "P01 runs forward, leaps at about 0.5 s with both arms straight up to block the kick, lands and runs on.",
+   "verdict": "usable",
+   "use": "FG/punt block attempt (gap: batted balls / blocked kicks)",
+   "notes": "Pelvis plot clipped at the top during the leap.",
+   "batch": "low_all_012"
+  }
  },
  "Landry_TD_Karate_Kid_Crane_Kick_Stance": {
   "category": "Kicking",
@@ -22094,7 +22290,14 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Snapper pre-snap stance loop",
+   "desc": "P01 stays bent over the ball in his snapping stance with small movements for 4 s.",
+   "verdict": "usable",
+   "use": "center / long snapper pre-snap idle loop",
+   "batch": "low_all_012"
+  }
  },
  "P_Holder_PreSnap_Loop": {
   "category": "Kicking",
@@ -23575,7 +23778,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "OL kick-slide right out of a 3-point stance, left arm punch",
+   "desc": "P01 (lineman) rises from a 3-point stance, kick-slides to his right and shoots his left arm out at about 0.47 s, settling in a pass-set.",
+   "verdict": "usable",
+   "use": "pass protection first step (tackle/guard kick-slide right)",
+   "notes": "Filed under Kicking but it is a pass-block set. Short (1.5 s).",
+   "batch": "low_all_013"
+  }
  },
  "PassBlock_OL_InitialMove_lateral_center_KickSlideLeft": {
   "category": "Kicking",
@@ -23949,7 +24160,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center kick-slide left, left arm punch",
+   "desc": "P01 (center) rises from his stance, slides to his left and punches with his left arm at about 0.43 s, ending in a pass-set crouch.",
+   "verdict": "usable",
+   "use": "pass protection first step for the center",
+   "notes": "Filed under Kicking but it is a pass-block set. Short (1.0 s).",
+   "batch": "low_all_013"
+  }
  },
  "PassBlock_OL_InitialMove_lateral_center_KickSlideLeft_ArmPostRight": {
   "category": "Kicking",
@@ -24937,7 +25156,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two teammates celebrate a made field goal",
+   "desc": "P01 and P02 come together, slap hands and bump at about 0.6-1.5 s, then walk apart.",
+   "verdict": "usable",
+   "use": "2-man celebration after a made FG",
+   "detector_wrong": [
+    "spin",
+    "tag the name does not mention: spin"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "PostPlay_NonBC_15_TwoMan_FG_Celeb_Happy_4": {
   "category": "Kicking",
@@ -27747,7 +27977,17 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Snapper over the ball looks back between his legs, head up",
+   "desc": "P01 (snapper) is bent over the ball, looks back between his legs at the target, then lifts his head, with small weight shifts.",
+   "verdict": "usable",
+   "use": "long snapper pre-snap idle on punts and kicks",
+   "detector_wrong": [
+    "P01 role carrier"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_02": {
   "category": "Kicking",
@@ -27868,7 +28108,17 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Snapper looks back and up (var 2)",
+   "desc": "P01 (snapper) stays bent over the ball, rises slightly early on, then looks back between his legs and lifts his head again.",
+   "verdict": "usable",
+   "use": "long snapper pre-snap idle",
+   "detector_wrong": [
+    "P01 role carrier"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_03": {
   "category": "Kicking",
@@ -27989,7 +28239,17 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Snapper looks back and up (var 3)",
+   "desc": "P01 (snapper) settles over the ball, rises a little in the middle, looks back and lifts his head.",
+   "verdict": "usable",
+   "use": "long snapper pre-snap idle",
+   "detector_wrong": [
+    "P01 role carrier"
+   ],
+   "batch": "low_all_013"
+  }
  },
  "Preplay_Fidgets_OL_DL_3pt_Jump_Snap_01": {
   "category": "Kicking",
@@ -31188,7 +31448,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun QB reaches for a low, off-target snap",
+   "desc": "P01 (QB) in the shotgun reaches down and to his side for a low snap around 0.2-0.4 s and turns with it.",
+   "verdict": "usable",
+   "use": "bad (low, wide) shotgun snap",
+   "notes": "Short (0.9 s); no ball drawn.",
+   "batch": "low_all_013"
+  }
  },
  "RecSnap_QB_OffTarg_R_Hi_1Hand": {
   "category": "Kicking",
@@ -31739,7 +32007,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun QB crouches to dig out a very low snap",
+   "desc": "P01 (QB) drops low to scoop a very low snap at about 0.3-0.6 s, rises with the ball and has it at his chest by about 1.2 s, turning to set.",
+   "verdict": "usable",
+   "use": "bad (very low) shotgun snap fielded cleanly",
+   "batch": "low_all_013"
+  }
  },
  "RecSnap_QB_OffTarg_VeryLow_V2": {
   "category": "Kicking",

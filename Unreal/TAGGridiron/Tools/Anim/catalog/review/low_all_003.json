@@ -1,0 +1,6023 @@
+{
+ "batch": "low_all_003",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_003.json",
+ "items": [
+  {
+   "capture": "Turn_PassBlock_Fwd_2_Bkped_Walk",
+   "category": "Blocking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Blocking\\Turn_PassBlock_Fwd_2_Bkped_Walk.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): moves 0.7 m backward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Turn_PassBlock_Fwd_2_Bkped_Walk__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.69,
+     "travel_dir_deg": -177.0,
+     "turn_deg": -3.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.03,
+      "spin": {
+       "hips_turn": -12.0,
+       "shoulders_turn": 9.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.2,
+       "net_m": -0.03
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.735,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pass-set shuffle back",
+    "desc": "P01 sits in a crouched pass-block stance, hands up, and shuffles about 0.7 m straight back with short steps.",
+    "verdict": "usable",
+    "use": "OL pass-set kick/shuffle step backward; a short loop between pass-pro set and engage",
+    "notes": "Hips stay low the whole clip; small foot slide on the back foot.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2014_Montage_RB_StiffArm_Var1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\2014_Montage_RB_StiffArm_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 2,
+   "auto_title": "Juke to his left at 3.5 m/s (2.0 m/s sideways)",
+   "auto_desc": "First contact at 0.53 s. P01 (carrier): moves 4.6 m forward, juke at 0.80 s, holds an arm out straight at 0.37 s, gets past P02 on his left at 0.93 s, ends standing. P02 (defender): moves 3.0 m forward and right, turns 124 deg right, down at 1.17 s, ends on front.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.53,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Montage_RB_StiffArm_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.63,
+     "travel_dir_deg": 24.0,
+     "turn_deg": 24.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.8,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.0,
+       "forward_speed": 2.8,
+       "speed": 3.5,
+       "net_lateral_m": 1.88
+      },
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "R",
+       "hold_s": 0.13
+      },
+      "beats_man": {
+       "t": 0.93,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.63,
+       "past": 0.58
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.88,
+      "spin": {
+       "hips_turn": 30.0,
+       "shoulders_turn": -3.0,
+       "over_s": 1.33,
+       "path_turn": 22.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.0,
+       "net_m": 1.88
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2014_Montage_RB_StiffArm_Var1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.96,
+     "travel_dir_deg": -40.0,
+     "turn_deg": -124.0,
+     "peak_speed": 3.2,
+     "falls_s": [
+      1.17
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.17,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.92,
+      "spin": {
+       "hips_turn": -139.0,
+       "shoulders_turn": -132.0,
+       "over_s": 1.27,
+       "path_turn": 90.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 2.5,
+       "net_m": -1.92
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.4,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.08,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB stiff arm, defender thrown down",
+    "desc": "P01 runs in with the ball and gets his arm out early; P02 closes from the side, P01 straight-arms him at contact and P02 is twisted down onto his front as P01 runs on.",
+    "verdict": "usable",
+    "use": "stiff arm that puts the defender on the ground; broken tackle in the open field",
+    "notes": "Path is a smooth drift to his left, not a cut.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "2man_CatchBrokenTackle_Def_Out_Over_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\2man_CatchBrokenTackle_Def_Out_Over_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.7,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 1.23 s. P01 (player): moves 17.5 m forward, leap at 1.23 s, gets past P02 on his right at 2.03 s, ends standing. P02 (player): moves 11.0 m forward, turns 270 deg right, pancake at 1.87 s, down at 1.87 s, ends on back.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 1.23,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "pancake",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_CatchBrokenTackle_Def_Out_Over_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 17.54,
+     "travel_dir_deg": 7.0,
+     "turn_deg": -3.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 1.23,
+       "air_s": 0.27,
+       "low_foot_max": 0.36,
+       "speed": 5.4
+      },
+      "beats_man": {
+       "t": 2.03,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.51,
+       "past": 5.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.1,
+      "spin": {
+       "hips_turn": 89.0,
+       "shoulders_turn": 73.0,
+       "over_s": 1.7,
+       "path_turn": 19.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 5.0,
+       "peak_right_ms": 0.6,
+       "net_m": 2.1
+      },
+      "air": {
+       "lower_foot_max": 0.36,
+       "frames_both_up": 8
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_CatchBrokenTackle_Def_Out_Over_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 11.03,
+     "travel_dir_deg": -17.0,
+     "turn_deg": -270.0,
+     "peak_speed": 7.0,
+     "falls_s": [
+      1.87
+     ],
+     "getups_s": [],
+     "tags": {
+      "pancake": {
+       "t": 1.87,
+       "by": [
+        "P01"
+       ],
+       "fwd_before_down": 0.24,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.87,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.2,
+      "spin": {
+       "hips_turn": -236.0,
+       "shoulders_turn": -175.0,
+       "over_s": 1.97,
+       "path_turn": 21.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 5.4,
+       "peak_right_ms": 1.4,
+       "net_m": -3.2
+      },
+      "air": {
+       "lower_foot_max": 0.69,
+       "frames_both_up": 9
+      },
+      "dive": {
+       "speed": 2.8,
+       "head_ahead": 0.5,
+       "head_over_pelvis": 0.35,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.26,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "High catch, defender bowled over",
+    "desc": "P01 (receiver) leaps for a high ball as P02 comes over the top; they collide, P02 is spun around and lands on his back, and P01 lands and runs on with the ball.",
+    "verdict": "usable",
+    "use": "contested high catch then broken tackle; defender knocked flat by the receiver (truck-like)",
+    "notes": "The 'pancake' is the defender knocked down by the collision, not a block.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2man_CatchBroken_Def_In_Over_TooLegit",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\2man_CatchBroken_Def_In_Over_TooLegit.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.93,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.40 s. P01 (player): moves 5.7 m forward, turns 245 deg right, pancake at 1.30 s, down at 1.30 s, ends on knees. P02 (player): moves 10.7 m forward and left, leap at 0.63 s, gets past P01 on his left at 1.87 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.4,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_CatchBroken_Def_In_Over_TooLegit__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 5.69,
+     "travel_dir_deg": 21.0,
+     "turn_deg": -245.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      1.3
+     ],
+     "getups_s": [],
+     "tags": {
+      "pancake": {
+       "t": 1.3,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -0.45,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.3,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.01,
+      "spin": {
+       "hips_turn": -269.0,
+       "shoulders_turn": -169.0,
+       "over_s": 1.57,
+       "path_turn": 11.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 4.8,
+       "peak_right_ms": 1.8,
+       "net_m": 2.01
+      },
+      "air": {
+       "lower_foot_max": 0.9,
+       "frames_both_up": 21
+      },
+      "dive": {
+       "speed": 2.5,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.14,
+       "fall_s": 0.1,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_CatchBroken_Def_In_Over_TooLegit__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 10.7,
+     "travel_dir_deg": 40.0,
+     "turn_deg": 26.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.63,
+       "air_s": 0.27,
+       "low_foot_max": 0.48,
+       "speed": 3.9
+      },
+      "beats_man": {
+       "t": 1.87,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.28,
+       "past": 2.28
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.81,
+      "spin": {
+       "hips_turn": 83.0,
+       "shoulders_turn": 103.0,
+       "over_s": 1.97,
+       "path_turn": 14.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 4.7,
+       "peak_right_ms": 1.2,
+       "net_m": 6.81
+      },
+      "air": {
+       "lower_foot_max": 0.48,
+       "frames_both_up": 8
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Contested catch, defender falls",
+    "desc": "Both men go up for the ball; P01 (defender) collides with P02 in the air, falls to the ground and ends on his knees, while P02 (receiver) comes down with it and runs off up the field.",
+    "verdict": "usable",
+    "use": "contested catch where the defender loses the jump ball and goes down; catch-and-run",
+    "notes": "P01 stays kneeling from about 2.7 s on.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BC_StiffArm_Prep_High",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BC_StiffArm_Prep_High.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_StiffArm_Prep_High__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.62,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Stiff-arm prep pose",
+    "desc": "Single pose of P01 in a forward lean, ball tucked high, about to put out a stiff arm.",
+    "verdict": "usable",
+    "use": "held pose / blend target for a stiff-arm wind-up",
+    "notes": "Only a pose (0.1 s), not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BC_Truck_Modified_Jog_T2_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BC_Truck_Modified_Jog_T2_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 7.1 m/s (2.6 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 10.7 m forward, juke at 1.37 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['BC_Truck_Modified_Run_T2_v1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "BC_Truck_Modified_Run_T2_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Truck_Modified_Jog_T2_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.73,
+     "travel_dir_deg": -11.0,
+     "turn_deg": -12.0,
+     "peak_speed": 7.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.37,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.6,
+       "forward_speed": 6.6,
+       "speed": 7.1,
+       "net_lateral_m": -2.01
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.01,
+      "spin": {
+       "hips_turn": -48.0,
+       "shoulders_turn": -20.0,
+       "over_s": 1.23,
+       "path_turn": 1.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 2.6,
+       "net_m": -2.01
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Solo truck: dip and drive",
+    "desc": "P01 dips his shoulder low into an imagined hit, pops back up and drives on, running about 10.7 m on a straight diagonal.",
+    "verdict": "usable",
+    "use": "solo carrier truck/lower-shoulder move (pair with a defender knock-back)",
+    "notes": "Same frames as BC_Truck_Modified_Run_T2_v1 (keep this one, drop that). Path is a straight line, no cut.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "BC_Truck_Modified_Run_T2_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BC_Truck_Modified_Run_T2_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 7.1 m/s (2.6 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 10.7 m forward, juke at 1.37 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['BC_Truck_Modified_Jog_T2_v1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "BC_Truck_Modified_Jog_T2_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_BC_Truck_Modified_Run_T2_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.73,
+     "travel_dir_deg": -11.0,
+     "turn_deg": -12.0,
+     "peak_speed": 7.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.37,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.6,
+       "forward_speed": 6.6,
+       "speed": 7.1,
+       "net_lateral_m": -2.01
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.01,
+      "spin": {
+       "hips_turn": -48.0,
+       "shoulders_turn": -20.0,
+       "over_s": 1.23,
+       "path_turn": 1.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 2.6,
+       "net_m": -2.01
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Solo truck: dip and drive (copy)",
+    "desc": "Identical to BC_Truck_Modified_Jog_T2_v1: P01 dips the shoulder low, pops up and runs on straight.",
+    "verdict": "duplicate",
+    "use": "as BC_Truck_Modified_Jog_T2_v1",
+    "notes": "duplicate of BC_Truck_Modified_Jog_T2_v1 (every frame matches).",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "BrknTackle_Branch_D3_Juke_L_FBOCT_0052_1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BrknTackle_Branch_D3_Juke_L_FBOCT_0052_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.47,
+   "n_men": 2,
+   "auto_title": "Stumble: the defender lurches forward 1.7 m, goes onto front, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (defender): moves 3.4 m forward, stumble at 0.63 s, down at 0.63 s, up at 2.13 s, ends standing. P02 (carrier): moves 5.5 m to his left, holds an arm out straight at 0.77 s, leap at 0.90 s, ends crouched.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D3_Juke_L_FBOCT_0052_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.43,
+     "travel_dir_deg": 3.0,
+     "turn_deg": -37.0,
+     "peak_speed": 3.1,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.13
+     ],
+     "tags": {
+      "stumble": {
+       "t": 0.63,
+       "fwd_before_down": 1.68,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.19,
+      "spin": {
+       "hips_turn": -54.0,
+       "shoulders_turn": -70.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.58
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 1.5,
+       "net_m": 0.19
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.0,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.45,
+       "fall_s": 0.27,
+       "contact_first": true,
+       "hands_past_head": 0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D3_Juke_L_FBOCT_0052_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.53,
+     "travel_dir_deg": 68.0,
+     "turn_deg": 12.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.9,
+       "air_s": 0.1,
+       "low_foot_max": 0.33,
+       "speed": 4.0
+      },
+      "arm_extended": {
+       "t": 0.77,
+       "arm": "L",
+       "hold_s": 0.27
+      },
+      "lateral": {
+       "dist": 5.53,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.12,
+      "spin": {
+       "hips_turn": 63.0,
+       "shoulders_turn": 51.0,
+       "over_s": 0.83,
+       "path_turn": 5.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 1.0,
+       "net_m": 5.12
+      },
+      "air": {
+       "lower_foot_max": 0.33,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Juke breaks tackle, defender dives and misses",
+    "desc": "P01 (defender) is on P02 at the start; P02 (carrier) jukes off him and stiff-arms away, P01 lunges and falls flat on his front, then gets up at about 2.1 s. P02 runs off.",
+    "verdict": "usable",
+    "use": "whiff: defender's dive misses and he hits the turf; carrier juke + arm-off out of contact",
+    "notes": "P02 fades out (data ends) from about 1.9 s; P01's get-up runs to the end.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BrknTackle_Branch_D7_Juke_R_FBOCT_0055_1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BrknTackle_Branch_D7_Juke_R_FBOCT_0055_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.4,
+   "n_men": 2,
+   "auto_title": "Stumble: the player lurches forward 1.1 m, goes onto front, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 2.5 m forward, stumble at 0.57 s, down at 0.57 s, up at 1.83 s, ends standing. P02 (player): moves 3.4 m forward and right, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D7_Juke_R_FBOCT_0055_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.55,
+     "travel_dir_deg": 8.0,
+     "turn_deg": 39.0,
+     "peak_speed": 2.6,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [
+      1.83
+     ],
+     "tags": {
+      "stumble": {
+       "t": 0.57,
+       "fwd_before_down": 1.08,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.57,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.35,
+      "spin": {
+       "hips_turn": 84.0,
+       "shoulders_turn": 86.0,
+       "over_s": 1.67,
+       "path_turn": 49.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.5,
+       "net_m": 0.35
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.0,
+       "head_ahead": 0.39,
+       "head_over_pelvis": 0.48,
+       "fall_s": 0.43,
+       "contact_first": true,
+       "hands_past_head": 0.27,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.996,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D7_Juke_R_FBOCT_0055_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.44,
+     "travel_dir_deg": -54.0,
+     "turn_deg": -18.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.77,
+      "spin": {
+       "hips_turn": -59.0,
+       "shoulders_turn": -44.0,
+       "over_s": 0.77,
+       "path_turn": 63.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.0,
+       "net_m": -2.77
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Juke breaks tackle, defender falls",
+    "desc": "P01 (defender) has P02 at the start; P02 (carrier) jukes out and away up-field while P01 falls forward onto his front, then gets up at about 1.8 s.",
+    "verdict": "usable",
+    "use": "whiff / missed tackle with the defender hitting the ground; carrier juke out of contact",
+    "notes": "P02 fades out (data ends) at about 1.2 s; no ball drawn, P02 carries by action.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BrknTackle_Branch_D7_Spin_R_FBOCT_0061_1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BrknTackle_Branch_D7_Spin_R_FBOCT_0061_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 2,
+   "auto_title": "Spin: the carrier turns 322 deg clockwise, ends 0.6 m to his left",
+   "auto_desc": "First contact at 0.00 s. P01 (defender): moves 2.1 m forward, turns 158 deg right, stumble at 0.83 s, gets past P02 on his left at 0.63 s, down at 0.83 s, ends on front. P02 (carrier): moves 0.7 m forward and left, turns 322 deg right, spin at 0.57 s, holds an arm out straight at 0.70 s, ends crouched.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D7_Spin_R_FBOCT_0061_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.13,
+     "travel_dir_deg": 24.0,
+     "turn_deg": -158.0,
+     "peak_speed": 2.7,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.63,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.95,
+       "past": 1.49
+      },
+      "stumble": {
+       "t": 0.83,
+       "fwd_before_down": 1.48,
+       "lands": "on front",
+       "ends": "on front",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.83,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.88,
+      "spin": {
+       "hips_turn": -174.0,
+       "shoulders_turn": -148.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.88
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.2,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Branch_D7_Spin_R_FBOCT_0061_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.71,
+     "travel_dir_deg": 55.0,
+     "turn_deg": -322.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.57,
+       "turn": -322.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 1.3
+      },
+      "arm_extended": {
+       "t": 0.7,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.58,
+      "spin": {
+       "hips_turn": -322.0,
+       "shoulders_turn": -364.0,
+       "over_s": 1.17,
+       "path_turn": 84.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.6,
+       "net_m": 0.58
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Spin off tackle, defender falls",
+    "desc": "P01 (defender) has P02 at the start; P02 (carrier) spins clockwise out of it and steps away while P01 stumbles forward and falls on his front.",
+    "verdict": "mislabelled",
+    "use": "spin out of a tackle with the defender falling (as a LEFT spin); whiff",
+    "notes": "Named R but P02 turns clockwise and ends 0.6 m to his left, which is the pack's Left spin. P02 fades out at about 1.2 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BrknTackle_Stiffarm_Punch_D8_v01",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\BrknTackle_Stiffarm_Punch_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 2,
+   "auto_title": "Stiff arm: the carrier straight-arms the defender",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 5.0 m forward, stiff-arms P02 at 0.17 s, holds an arm out straight at 0.17 s, ends standing. P02 (defender): moves 5.2 m backward, turns 126 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "stiff arm",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Stiffarm_Punch_D8_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.99,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -14.0,
+     "peak_speed": 7.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "stiff_arm": {
+       "t": 0.17,
+       "arm": "L",
+       "on": "P02",
+       "hold_s": 0.2
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.66,
+      "spin": {
+       "hips_turn": 21.0,
+       "shoulders_turn": -2.0,
+       "over_s": 0.37,
+       "path_turn": 1.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.9,
+       "net_m": -0.66
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BrknTackle_Stiffarm_Punch_D8_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.2,
+     "travel_dir_deg": 152.0,
+     "turn_deg": 126.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.48,
+      "spin": {
+       "hips_turn": 191.0,
+       "shoulders_turn": 182.0,
+       "over_s": 1.27,
+       "path_turn": 96.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 2.0,
+       "net_m": 2.48
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Stiff-arm punch shed",
+    "desc": "P02 (defender) is on P01 (carrier) at the start; P01 punches him off with a left stiff arm and they separate, P02 turning to chase on a parallel line while P01 runs on.",
+    "verdict": "usable",
+    "use": "stiff arm / punch that sheds a defender who keeps chasing",
+    "notes": "P01 fades out (data ends) at about 1.7 s. P02 turns and runs, he does not backpedal.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.57,
+   "n_men": 3,
+   "auto_title": "Spin: the carrier turns 298 deg counter-clockwise, ends 2.2 m to his right",
+   "auto_desc": "First contact at 0.00 s. P01 (defender): moves 4.3 m forward, turns 251 deg left, ends crouched. P02 (carrier): moves 4.9 m forward, turns 342 deg left, spin at 2.33 s, holds an arm out straight at 2.97 s, ends crouched. P03 (defender): moves 6.0 m back and right, turns 86 deg left, down at 1.73 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "down",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.97,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.26,
+     "travel_dir_deg": -20.0,
+     "turn_deg": 251.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.43,
+      "spin": {
+       "hips_turn": 249.0,
+       "shoulders_turn": 260.0,
+       "over_s": 1.57,
+       "path_turn": 97.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.1,
+       "net_m": -1.43
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.93,
+     "travel_dir_deg": -27.0,
+     "turn_deg": 342.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 2.33,
+       "turn": 298.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.0
+      },
+      "arm_extended": {
+       "t": 2.97,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.24,
+      "spin": {
+       "hips_turn": 298.0,
+       "shoulders_turn": 266.0,
+       "over_s": 1.97,
+       "path_turn": 67.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.3,
+       "net_m": -2.24
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.04,
+     "travel_dir_deg": -139.0,
+     "turn_deg": 86.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      1.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 6.04
+      },
+      "goes_down": {
+       "t": 1.73,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.97,
+      "spin": {
+       "hips_turn": 208.0,
+       "shoulders_turn": 184.0,
+       "over_s": 1.0,
+       "path_turn": 3.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 3.9,
+       "net_m": -3.97
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.3,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.01,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.0,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Breaks gang tackle with spin",
+    "desc": "P03 wraps P02 (carrier) at the start with P01 arriving; P02 fights through, P03 slides off to the ground, and P02 spins counter-clockwise free at about 2.3 s and runs off.",
+    "verdict": "usable",
+    "use": "carrier breaking a two-man tackle; spin out of a wrap; defender falling off",
+    "notes": "usable window: 0.00-3.40 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Brkn_Gang_Tackle_D1_Add_D4_HeadRight_v2",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Gang_Tackle_D1_Add_D4_HeadRight_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.17,
+   "n_men": 3,
+   "auto_title": "Spin: the defender turns 294 deg clockwise, ends 1.7 m to his right",
+   "auto_desc": "First contact at 0.00 s. P01 (defender): moves 10.5 m forward, turns 67 deg right, spin at 1.17 s, secures the ball at 3.43 s, gets past P03 on his left at 1.27 s, down at 2.30 s, up at 5.67 s, ends crouched. P02 (carrier): moves 13.5 m forward and left, turns 338 deg right, spin at 2.20 s, gets past P03 on his left at 2.13 s, ends standing. P03 (defender): moves 6.9 m backward, turns 182 deg right, down at 3.03 s, up at 5.77 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.2,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.03,
+     "what": "down",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 3.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.67,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.77,
+     "what": "up",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadRight_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 10.52,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -67.0,
+     "peak_speed": 3.9,
+     "falls_s": [
+      2.3
+     ],
+     "getups_s": [
+      5.67
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 3.43,
+       "hands_together_t": 2.93,
+       "hands_gap": 0.49
+      },
+      "spin": {
+       "t": 1.17,
+       "turn": -294.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 3.4
+      },
+      "beats_man": {
+       "t": 1.27,
+       "man": "P03",
+       "side": "left",
+       "lateral": 0.79,
+       "past": 1.97
+      },
+      "goes_down": {
+       "t": 2.3,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.68,
+      "spin": {
+       "hips_turn": -294.0,
+       "shoulders_turn": -301.0,
+       "over_s": 1.97,
+       "path_turn": 8.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 1.4,
+       "net_m": -1.68
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.4,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.26,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadRight_v2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.49,
+     "travel_dir_deg": 40.0,
+     "turn_deg": -338.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 2.2,
+       "turn": -331.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.3
+      },
+      "beats_man": {
+       "t": 2.13,
+       "man": "P03",
+       "side": "left",
+       "lateral": 1.14,
+       "past": 4.05
+      }
+     },
+     "measures": {
+      "net_lateral_m": 8.75,
+      "spin": {
+       "hips_turn": -331.0,
+       "shoulders_turn": -316.0,
+       "over_s": 1.97,
+       "path_turn": 28.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 3.3,
+       "net_m": 8.75
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D1_Add_D4_HeadRight_v2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.89,
+     "travel_dir_deg": -166.0,
+     "turn_deg": -182.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      3.03
+     ],
+     "getups_s": [
+      5.77
+     ],
+     "tags": {
+      "backpedal": {
+       "dist": 6.89
+      },
+      "goes_down": {
+       "t": 3.03,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.64,
+      "spin": {
+       "hips_turn": -284.0,
+       "shoulders_turn": -294.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 3.3,
+       "net_m": -1.64
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.28,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Spins out of gang tackle, both fall",
+    "desc": "P03 and then P01 pile onto P02 (carrier); P02 spins clockwise out at about 2.2 s and runs off while P01 and P03 both end up on the ground, getting up at about 5.7 s.",
+    "verdict": "usable",
+    "use": "carrier breaking a gang tackle; both tacklers whiff and fall; spin out of a pile",
+    "notes": "P02 leaves the frame at about 3.4 s; the rest is the two defenders lying and getting up.",
+    "detector_wrong": [
+     "P01 secures the ball",
+     "P01 spin"
+    ]
+   }
+  },
+  {
+   "capture": "Brkn_Gang_Tackle_D2_Add_D5_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Gang_Tackle_D2_Add_D5_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.8,
+   "n_men": 3,
+   "auto_title": "Tackle: the receiver is brought down at 1.2 s by the tackler from the front, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (receiver): moves 6.4 m forward and right, turns 355 deg left, stiff-arms P02 at 0.60 s, secures the ball at 5.10 s, down at 1.20 s, ends on front. P02 (carrier): moves 9.7 m forward, holds an arm out straight at 1.20 s, hurdle at 1.47 s, gets past P03 on his left at 1.33 s, ends standing. P03 (tackler): moves 4.0 m to his right, turns 110 deg right, down at 0.93 s, up at 4.03 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "stiff arm",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "down",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "hurdle",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.03,
+     "what": "up",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 5.1,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D2_Add_D5_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 6.39,
+     "travel_dir_deg": -38.0,
+     "turn_deg": 355.0,
+     "peak_speed": 5.3,
+     "falls_s": [
+      1.2
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 5.1,
+       "hands_together_t": 4.83,
+       "hands_gap": 0.27
+      },
+      "stiff_arm": {
+       "t": 0.6,
+       "arm": "L",
+       "on": "P02",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 1.2,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.97,
+      "spin": {
+       "hips_turn": 212.0,
+       "shoulders_turn": 193.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.3,
+       "net_m": -3.97
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.36,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.37,
+       "contact_first": true,
+       "hands_past_head": 0.35,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D2_Add_D5_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.68,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -11.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "hurdle": {
+       "t": 1.47,
+       "air_s": 0.2,
+       "low_foot_max": 0.63,
+       "speed": 4.0
+      },
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "L",
+       "hold_s": 0.63
+      },
+      "beats_man": {
+       "t": 1.33,
+       "man": "P03",
+       "side": "left",
+       "lateral": 0.4,
+       "past": 5.66
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.99,
+      "spin": {
+       "hips_turn": -39.0,
+       "shoulders_turn": -10.0,
+       "over_s": 0.3,
+       "path_turn": 13.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.9,
+       "net_m": -0.99
+      },
+      "air": {
+       "lower_foot_max": 0.63,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D2_Add_D5_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.02,
+     "travel_dir_deg": -119.0,
+     "turn_deg": -110.0,
+     "peak_speed": 3.9,
+     "falls_s": [
+      0.93
+     ],
+     "getups_s": [
+      4.03
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.93,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.51,
+      "spin": {
+       "hips_turn": -213.0,
+       "shoulders_turn": -180.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.9,
+       "net_m": -3.51
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.8,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.36,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.07,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.937,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Breaks gang tackle and hurdles pile",
+    "desc": "P03 and P01 both hit P02 (carrier); the two defenders go down at about 1 s and P02 jumps over them at 1.47 s and runs away. P03 gets up at about 4 s, P01 stays on his front.",
+    "verdict": "usable",
+    "use": "broken gang tackle; two defenders whiff and fall; carrier hurdles over fallen men",
+    "notes": "P01 is a defender, not a receiver, and is not stiff-arming. P02 leaves the frame at about 2 s.",
+    "detector_wrong": [
+     "Tackle: the receiver is brought down",
+     "P01 stiff-arms P02",
+     "P01 secures the ball"
+    ]
+   }
+  },
+  {
+   "capture": "Brkn_Gang_Tackle_D3_Add_D5_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Gang_Tackle_D3_Add_D5_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.57,
+   "n_men": 3,
+   "auto_title": "Hurdle at 3.5 m/s",
+   "auto_desc": "P01 (defender): moves 12.4 m forward, turns 352 deg right, dive at 1.23 s, gets past P03 on his left at 1.30 s, down at 1.47 s, up at 2.83 s, ends standing. P02 (carrier): moves 11.5 m forward and left, juke at 2.90 s, holds an arm out straight at 2.37 s, hurdle at 2.40 s, ends standing. P03 (defender): moves 6.9 m to his right, turns 237 deg left, down at 2.47 s, ends on front.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.37,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "hurdle",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.47,
+     "what": "down",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 2.83,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D3_Add_D5_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.37,
+     "travel_dir_deg": 23.0,
+     "turn_deg": -352.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      1.47
+     ],
+     "getups_s": [
+      2.83
+     ],
+     "tags": {
+      "dive": {
+       "t": 1.23,
+       "speed": 3.2,
+       "head_ahead": 0.52,
+       "fall_s": 0.23,
+       "reaches_man": false
+      },
+      "beats_man": {
+       "t": 1.3,
+       "man": "P03",
+       "side": "left",
+       "lateral": 1.12,
+       "past": 1.79
+      },
+      "goes_down": {
+       "t": 1.47,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.75,
+      "spin": {
+       "hips_turn": -350.0,
+       "shoulders_turn": -348.0,
+       "over_s": 1.97,
+       "path_turn": 17.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 1.2,
+       "net_m": 4.75
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.2,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.23,
+       "contact_first": false,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D3_Add_D5_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.53,
+     "travel_dir_deg": 54.0,
+     "turn_deg": 34.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 2.9,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.7,
+       "forward_speed": 3.7,
+       "speed": 4.1,
+       "net_lateral_m": 9.27
+      },
+      "hurdle": {
+       "t": 2.4,
+       "air_s": 0.13,
+       "low_foot_max": 0.46,
+       "speed": 3.5
+      },
+      "arm_extended": {
+       "t": 2.37,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 9.27,
+      "spin": {
+       "hips_turn": 73.0,
+       "shoulders_turn": 65.0,
+       "over_s": 1.93,
+       "path_turn": 1.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 0.3,
+       "net_m": 9.27
+      },
+      "air": {
+       "lower_foot_max": 0.46,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Gang_Tackle_D3_Add_D5_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 6.93,
+     "travel_dir_deg": -88.0,
+     "turn_deg": 237.0,
+     "peak_speed": 4.1,
+     "falls_s": [
+      2.47
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 2.47,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.92,
+      "spin": {
+       "hips_turn": 242.0,
+       "shoulders_turn": 148.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.8,
+       "net_m": -6.92
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.24,
+       "head_over_pelvis": 0.55,
+       "fall_s": 0.33,
+       "contact_first": false,
+       "hands_past_head": 0.38,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Two diving tackles miss, carrier hurdles",
+    "desc": "P01 and P03 chase P02 (carrier); P01 dives and misses at 1.2 s, gets up at 2.8 s; P03 dives at P02's legs at about 2.4 s and P02 hurdles him and runs on, P03 ending on his front.",
+    "verdict": "usable",
+    "use": "dive tackles that miss (two whiffs); carrier hurdle over a diving tackler",
+    "notes": "P02 leaves the frame at about 2.5 s, so the juke at 2.9 s is not seen. Ball dot on P03 at the end is wrong.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Brkn_Spin_Left_Tackle_D2_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Spin_Left_Tackle_D2_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.53,
+   "n_men": 2,
+   "auto_title": "Spin: the carrier turns 382 deg clockwise, ends 0.6 m to his right",
+   "auto_desc": "P01 (defender): moves 5.5 m to his right, turns 126 deg right, misses P02 at 0.30 s, down at 0.73 s, up at 2.07 s, ends standing. P02 (carrier): moves 12.8 m forward, turns 378 deg right, spin at 0.93 s, gets past P01 on his left at 0.17 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Spin_Left_Tackle_D2_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.45,
+     "travel_dir_deg": -96.0,
+     "turn_deg": -126.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [
+      2.07
+     ],
+     "tags": {
+      "whiff": {
+       "t": 0.3,
+       "on": "P02",
+       "closest": 1.33,
+       "closest_reach": 0.55,
+       "closing_speed": 4.2
+      },
+      "goes_down": {
+       "t": 0.73,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.42,
+      "spin": {
+       "hips_turn": -231.0,
+       "shoulders_turn": -262.0,
+       "over_s": 0.97,
+       "path_turn": 8.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.2,
+       "net_m": -5.42
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "dive": {
+       "speed": 2.6,
+       "head_ahead": 0.4,
+       "head_over_pelvis": 0.42,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": 0.31,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Spin_Left_Tackle_D2_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.83,
+     "travel_dir_deg": -3.0,
+     "turn_deg": -378.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.93,
+       "turn": -382.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 3.7
+      },
+      "beats_man": {
+       "t": 0.17,
+       "man": "P01",
+       "side": "left",
+       "lateral": 1.57,
+       "past": 7.79
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.57,
+      "spin": {
+       "hips_turn": -382.0,
+       "shoulders_turn": -340.0,
+       "over_s": 1.87,
+       "path_turn": 13.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 3.4,
+       "peak_right_ms": 2.7,
+       "net_m": -0.57
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.942,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender whiffs, carrier spins away",
+    "desc": "P01 (defender) lunges at P02 (carrier) and misses, falling to the ground; P02 spins clockwise and runs off down the field. P01 gets up at about 2 s and turns to chase.",
+    "verdict": "usable",
+    "use": "whiff / missed tackle with defender falling; carrier spin (left)",
+    "notes": "P02 leaves the frame at about 1.2 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Brkn_Tackle_Neu_12_D2_HeadLeft_V3",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Tackle_Neu_12_D2_HeadLeft_V3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.87,
+   "n_men": 2,
+   "auto_title": "Juke to his right at 5.3 m/s (2.3 m/s sideways)",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 6.0 m forward, juke at 1.07 s, holds an arm out straight at 0.63 s, gets past P02 on his left at 0.13 s, ends standing. P02 (defender): moves 2.2 m back and right, turns 208 deg right, down at 0.47 s, ends on front.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.13,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Tackle_Neu_12_D2_HeadLeft_V3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.05,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -28.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.07,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.3,
+       "forward_speed": 4.8,
+       "speed": 5.3,
+       "net_lateral_m": -2.98
+      },
+      "arm_extended": {
+       "t": 0.63,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "beats_man": {
+       "t": 0.13,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.56,
+       "past": 2.65
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.98,
+      "spin": {
+       "hips_turn": -40.0,
+       "shoulders_turn": 6.0,
+       "over_s": 0.77,
+       "path_turn": 22.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 2.3,
+       "net_m": -2.98
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Brkn_Tackle_Neu_12_D2_HeadLeft_V3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.25,
+     "travel_dir_deg": -126.0,
+     "turn_deg": -208.0,
+     "peak_speed": 3.3,
+     "falls_s": [
+      0.47
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.47,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.82,
+      "spin": {
+       "hips_turn": -209.0,
+       "shoulders_turn": -227.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.0,
+       "net_m": -1.82
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Runs through tackle, defender slides off",
+    "desc": "P02 (defender) hits P01 (carrier) head-on, slides down him and ends on his front while P01 keeps his feet, fends with an arm and runs on.",
+    "verdict": "usable",
+    "use": "carrier running through an arm tackle; defender falls off (whiff)",
+    "notes": "P01 fades out (data ends) at about 1.5 s. Path is a gentle bend, no cut.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Brkn_Tackle_UnderPursuit_D1_contact_D2_v01",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Brkn_Tackle_UnderPursuit_D1_contact_D2_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 2,
+   "auto_title": "Spin: the carrier turns 352 deg clockwise, ends 2.1 m to his left",
+   "auto_desc": "First contact at 0.00 s. P01 (defender): moves 2.1 m forward, turns 484 deg right, down at 0.47 s, ends on all fours. P02 (carrier): moves 3.3 m forward and left, turns 340 deg right, spin at 0.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Brkn_Tackle_UnderPursuit_D1_contact_D2_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.14,
+     "travel_dir_deg": 12.0,
+     "turn_deg": -484.0,
+     "peak_speed": 1.7,
+     "falls_s": [
+      0.47
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.47,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.44,
+      "spin": {
+       "hips_turn": -488.0,
+       "shoulders_turn": -483.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.6,
+       "net_m": 0.44
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.6,
+       "head_ahead": 0.37,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Brkn_Tackle_UnderPursuit_D1_contact_D2_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.26,
+     "travel_dir_deg": 41.0,
+     "turn_deg": -340.0,
+     "peak_speed": 7.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.43,
+       "turn": -352.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.14,
+      "spin": {
+       "hips_turn": -352.0,
+       "shoulders_turn": -350.0,
+       "over_s": 0.87,
+       "path_turn": 4.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 2.0,
+       "net_m": 2.14
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Spins out of pursuit tackle",
+    "desc": "P01 (tackler) grabs P02 (carrier) at the start; P02 spins clockwise out of it at about 0.4 s and runs off while P01 falls to all fours and stays down.",
+    "verdict": "usable",
+    "use": "spin out of a tackle from the side/behind; tackler whiffs and falls",
+    "notes": "P02 leaves the frame at about 1 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Broken_Tackle_StripBall_12_3097_Def_D4",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Broken_Tackle_StripBall_12_3097_Def_D4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 7.2 m",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 7.2 m forward, ends standing. P02 (defender): moves 6.7 m forward, turns 104 deg right, down at 0.93 s, ends on all fours.",
+   "review_reasons": [
+    "role swap: P01 is named stripper but holds the ball from the start",
+    "role swap: P02 is named carrier but never holds the ball; P01 does"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "stripper",
+     "asset": "A_TAG_Pack_Broken_Tackle_StripBall_12_3097_Def_D4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.19,
+     "travel_dir_deg": 10.0,
+     "turn_deg": -26.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.31,
+      "spin": {
+       "hips_turn": -67.0,
+       "shoulders_turn": -58.0,
+       "over_s": 1.03,
+       "path_turn": 9.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 4.3,
+       "peak_right_ms": 0.0,
+       "net_m": 1.31
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Broken_Tackle_StripBall_12_3097_Def_D4__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 6.73,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -104.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.93
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.93,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.98,
+      "spin": {
+       "hips_turn": -196.0,
+       "shoulders_turn": -217.0,
+       "over_s": 1.03,
+       "path_turn": 41.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 4.7,
+       "peak_right_ms": 1.2,
+       "net_m": 0.98
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.7,
+       "head_ahead": 0.28,
+       "head_over_pelvis": 0.54,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.3,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Strip attempt misses, defender falls",
+    "desc": "P02 reaches in at the ball as he hits P01; P01 holds on and runs off with the ball while P02 falls to all fours.",
+    "verdict": "roles-swapped",
+    "use": "failed strip attempt / whiff: defender lunges at the ball and falls, carrier keeps it",
+    "notes": "P01 (named stripper) is the carrier the whole clip; P02 (named carrier) is the man trying the strip. P01 fades out at about 1.8 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_2man_Streak_DefUnderneath_CatchBroken",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Catch_2man_Streak_DefUnderneath_CatchBroken.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.53,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender ends on all fours",
+   "auto_desc": "First contact at 0.73 s. P01 (receiver): moves 14.2 m forward, turns 385 deg right, spin at 2.53 s, secures the ball at 1.30 s, ends standing. P02 (defender): moves 12.8 m forward, leap at 1.00 s, down at 2.27 s, ends on all fours.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.73,
+   "key_moments": [
+    {
+     "t": 0.73,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.53,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Catch_2man_Streak_DefUnderneath_CatchBroken__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 14.15,
+     "travel_dir_deg": 28.0,
+     "turn_deg": -385.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.3,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.25
+      },
+      "spin": {
+       "t": 2.53,
+       "turn": -278.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.61,
+      "spin": {
+       "hips_turn": -278.0,
+       "shoulders_turn": -291.0,
+       "over_s": 1.93,
+       "path_turn": 22.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 5.1,
+       "peak_right_ms": 3.5,
+       "net_m": 6.61
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Catch_2man_Streak_DefUnderneath_CatchBroken__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 12.8,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 2.0,
+     "peak_speed": 6.2,
+     "falls_s": [
+      2.27
+     ],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 1.0,
+       "air_s": 0.1,
+       "low_foot_max": 0.35,
+       "speed": 5.1
+      },
+      "goes_down": {
+       "t": 2.27,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.12,
+      "spin": {
+       "hips_turn": -222.0,
+       "shoulders_turn": 26.0,
+       "over_s": 0.3,
+       "path_turn": 12.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 4.3,
+       "net_m": 3.12
+      },
+      "air": {
+       "lower_foot_max": 0.35,
+       "frames_both_up": 3
+      },
+      "dive": {
+       "speed": 3.2,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.48,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.35,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Streak catch, spins off defender",
+    "desc": "P01 (receiver) catches the ball at about 1.0-1.3 s with P02 (defender) underneath; P02 grabs at him, P01 spins out of it and runs on while P02 falls to all fours.",
+    "verdict": "usable",
+    "use": "contested deep catch then broken tackle; spin out of contact; defender whiff",
+    "notes": "Ball dot on P02 at 3.1 s is wrong.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBJUN06_0636_2_BC_StiffArm_Sprint_D1_99",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\FBJUN06_0636_2_BC_StiffArm_Sprint_D1_99.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Sprint forward 7.4 m",
+   "auto_desc": "P01 (player): moves 7.4 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_FBJUN06_0636_2_BC_StiffArm_Sprint_D1_99__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.43,
+     "travel_dir_deg": -5.0,
+     "turn_deg": -9.0,
+     "peak_speed": 9.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.65,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": -12.0,
+       "over_s": 0.3,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.9,
+       "net_m": -0.65
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.867,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint (stiff-arm exit)",
+    "desc": "P01 sprints straight ahead about 7 m with normal arm pumping; no stiff arm is shown.",
+    "verdict": "usable",
+    "use": "carrier sprint loop/exit after a stiff arm",
+    "notes": "Cut short at 0.97 s; no ball drawn and no stiff-arm pose in the clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FailBranchBrokenTackle_Spin_L_10_D1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\FailBranchBrokenTackle_Spin_L_10_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.77,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from the front, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.4 m to his left, turns 387 deg right, down at 0.67 s, ends on all fours. P02 (tackler): moves 1.6 m to his right, turns 207 deg right, down at 0.83 s, up at 3.33 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 379 deg in 2.0 s (shoulders 381, path turns 0)"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.33,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_L_10_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.4,
+     "travel_dir_deg": 82.0,
+     "turn_deg": -387.0,
+     "peak_speed": 2.4,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.67,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.38,
+      "spin": {
+       "hips_turn": -379.0,
+       "shoulders_turn": -381.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.7,
+       "net_m": 2.38
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.0,
+       "head_ahead": 0.27,
+       "head_over_pelvis": 0.49,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": -0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_L_10_D1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.62,
+     "travel_dir_deg": -77.0,
+     "turn_deg": -207.0,
+     "peak_speed": 2.4,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [
+      3.33
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.58,
+      "spin": {
+       "hips_turn": -177.0,
+       "shoulders_turn": -186.0,
+       "over_s": 1.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.6,
+       "net_m": -1.58
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.9,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.27,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.923,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Failed spin, tackled",
+    "desc": "P01 (carrier) starts a spin as P02 wraps him from the front; both go to the ground, P01 ends on all fours and P02 gets up at about 3.3 s.",
+    "verdict": "usable",
+    "use": "failed spin move ending in a tackle (spin attempt that does not work)",
+    "notes": "Fail branch: the slow, smothered turn is the point.",
+    "detector_wrong": [
+     "name vs motion: named a spin"
+    ]
+   }
+  },
+  {
+   "capture": "FailBranchBrokenTackle_Spin_R_10_D1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\FailBranchBrokenTackle_Spin_R_10_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.43,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from the front, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.3 m forward and right, turns 183 deg left, down at 0.67 s, ends on back. P02 (tackler): moves 1.2 m back and left, turns 66 deg left, down at 0.83 s, up at 3.30 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 195 deg in 0.7 s (shoulders 199, path turns 17)"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.3,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.29,
+     "travel_dir_deg": -43.0,
+     "turn_deg": 183.0,
+     "peak_speed": 2.8,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.67,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.55,
+      "spin": {
+       "hips_turn": 195.0,
+       "shoulders_turn": 199.0,
+       "over_s": 0.73,
+       "path_turn": 17.0,
+       "low_pelvis": 0.29
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 2.4,
+       "net_m": -1.55
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.3,
+       "head_ahead": 0.4,
+       "head_over_pelvis": 0.38,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.18,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.861,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.19,
+     "travel_dir_deg": 128.0,
+     "turn_deg": 66.0,
+     "peak_speed": 2.4,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [
+      3.3
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.94,
+      "spin": {
+       "hips_turn": 148.0,
+       "shoulders_turn": 142.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.25
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.4,
+       "net_m": 0.94
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.0,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.16,
+       "fall_s": 0.47,
+       "contact_first": true,
+       "hands_past_head": 0.13,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Failed spin, tackled onto back",
+    "desc": "P01 (carrier) starts turning out of P02's tackle but P02 holds on and both go down, P01 on his back; P02 gets up at about 3.3 s.",
+    "verdict": "usable",
+    "use": "failed spin move ending in a tackle",
+    "notes": "Fail branch: the spin is cut off by the tackle, so a half-turn is expected.",
+    "detector_wrong": [
+     "name vs motion: named a spin"
+    ]
+   }
+  },
+  {
+   "capture": "FailBranchBrokenTackle_Spin_R_10_D5",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\FailBranchBrokenTackle_Spin_R_10_D5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from behind, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 1.6 m forward, down at 0.70 s, ends on front. P02 (tackler): moves 2.6 m forward, secures the ball at 1.27 s, down at 0.80 s, ends on all fours.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 192 deg in 1.0 s (shoulders 195, path turns 0)"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 1.61,
+     "travel_dir_deg": -28.0,
+     "turn_deg": 20.0,
+     "peak_speed": 3.0,
+     "falls_s": [
+      0.7
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.7,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.75,
+      "spin": {
+       "hips_turn": 192.0,
+       "shoulders_turn": 195.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.8,
+       "net_m": -0.75
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.8,
+       "head_ahead": 0.48,
+       "head_over_pelvis": 0.31,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.06,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.93,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D5__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.58,
+     "travel_dir_deg": -15.0,
+     "turn_deg": 21.0,
+     "peak_speed": 3.2,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.27,
+       "hands_together_t": 1.27,
+       "hands_gap": 0.62
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.65,
+      "spin": {
+       "hips_turn": 32.0,
+       "shoulders_turn": 20.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.9,
+       "net_m": -0.65
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.04,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.01,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Failed spin, tackled from behind",
+    "desc": "P02 hits P01 (carrier) from behind as he starts to turn; both fall forward and lie on the ground to the end.",
+    "verdict": "usable",
+    "use": "failed spin move / tackle from behind",
+    "notes": "Fail branch. Ball dot on P02 lying down is wrong.",
+    "detector_wrong": [
+     "name vs motion: named a spin",
+     "P02 secures the ball"
+    ]
+   }
+  },
+  {
+   "capture": "FailBranchBrokenTackle_Spin_R_10_D7",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\FailBranchBrokenTackle_Spin_R_10_D7.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.63,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.5 s by the tackler from his left, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.1 m to his right, turns 110 deg left, down at 0.50 s, ends on back. P02 (tackler): moves 1.5 m forward, down at 0.77 s, up at 3.23 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 116 deg in 0.4 s (shoulders 115, path turns 4)"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.23,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D7__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.11,
+     "travel_dir_deg": -70.0,
+     "turn_deg": 110.0,
+     "peak_speed": 2.5,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.5,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.98,
+      "spin": {
+       "hips_turn": 116.0,
+       "shoulders_turn": 115.0,
+       "over_s": 0.43,
+       "path_turn": 4.0,
+       "low_pelvis": 0.55
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 2.4,
+       "net_m": -1.98
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.3,
+       "head_ahead": 0.2,
+       "head_over_pelvis": 0.54,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.11,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.874,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FailBranchBrokenTackle_Spin_R_10_D7__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.46,
+     "travel_dir_deg": 28.0,
+     "turn_deg": -12.0,
+     "peak_speed": 3.0,
+     "falls_s": [
+      0.77
+     ],
+     "getups_s": [
+      3.23
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.77,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.68,
+      "spin": {
+       "hips_turn": -81.0,
+       "shoulders_turn": -63.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.29
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.6,
+       "net_m": 0.68
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.8,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.06,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.14,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Failed spin, pulled down",
+    "desc": "P01 (carrier) starts turning as P02 grabs him from his left; P02 drags him down onto his back and gets up at about 3.2 s.",
+    "verdict": "usable",
+    "use": "failed spin move ending in a tackle",
+    "notes": "Fail branch; P01 fades out at about 3.0 s.",
+    "detector_wrong": [
+     "name vs motion: named a spin"
+    ]
+   }
+  },
+  {
+   "capture": "PassBlock_Reach_Brkn_Sack_from_90_D5_v2",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\PassBlock_Reach_Brkn_Sack_from_90_D5_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.97,
+   "n_men": 3,
+   "auto_title": "Stumble: the defender lurches forward 1.2 m, goes onto front, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 0.6 m to his left, ends standing. P02 (defender): moves 5.7 m forward and right, turns 276 deg right, stumble at 2.63 s, gets past P01 on his left at 1.30 s, down at 2.63 s, up at 4.33 s, ends standing. P03 (defender): moves 2.8 m to his right, turns 157 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P02 foot slide",
+    "quality: P03 foot slide"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.63,
+     "what": "stumble",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.33,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_90_D5_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.55,
+     "travel_dir_deg": 80.0,
+     "turn_deg": -4.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.54,
+      "spin": {
+       "hips_turn": 64.0,
+       "shoulders_turn": 72.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.4,
+       "net_m": 0.54
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.542,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_90_D5_v2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.67,
+     "travel_dir_deg": -39.0,
+     "turn_deg": -276.0,
+     "peak_speed": 2.9,
+     "falls_s": [
+      2.63
+     ],
+     "getups_s": [
+      4.33
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 1.3,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.58,
+       "past": 3.67
+      },
+      "stumble": {
+       "t": 2.63,
+       "fwd_before_down": 1.23,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 2.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.56,
+      "spin": {
+       "hips_turn": -124.0,
+       "shoulders_turn": -107.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.55
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.7,
+       "net_m": -3.56
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.0,
+       "head_ahead": 0.6,
+       "head_over_pelvis": 0.08,
+       "fall_s": 0.47,
+       "contact_first": true,
+       "hands_past_head": 0.22,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_90_D5_v2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.77,
+     "travel_dir_deg": -103.0,
+     "turn_deg": -157.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.7,
+      "spin": {
+       "hips_turn": -170.0,
+       "shoulders_turn": -135.0,
+       "over_s": 1.97,
+       "path_turn": 6.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 2.1,
+       "net_m": -2.7
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB slips sack, rusher falls",
+    "desc": "P02 (rusher) beats P03 (blocker) and reaches P01 (QB) at about 1 s, but P01 slips away with the ball; P02 stumbles past and goes down at 2.6 s, gets up at 4.3 s and re-engages with P03.",
+    "verdict": "usable",
+    "use": "QB escaping a sack; pass rusher whiffs and falls",
+    "notes": "P01 fades out (data ends) at about 3.5 s; after that only the rusher and blocker move.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_Reach_Brkn_Sack_from_HeadsUp_D6_v3",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\PassBlock_Reach_Brkn_Sack_from_HeadsUp_D6_v3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.5,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the defender closes on the carrier and misses (1.1 m)",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 1.9 m forward, ends standing. P02 (defender): moves 6.3 m to his right, turns 75 deg right, misses P01 at 0.73 s, secures the ball at 2.20 s, down at 1.83 s, up at 6.47 s, ends standing. P03 (defender): moves 4.1 m back and left, turns 60 deg left, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.2,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 6.47,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D6_v3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.93,
+     "travel_dir_deg": 15.0,
+     "turn_deg": 10.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.49,
+      "spin": {
+       "hips_turn": 56.0,
+       "shoulders_turn": 42.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.8,
+       "net_m": 0.49
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.706,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D6_v3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.32,
+     "travel_dir_deg": -73.0,
+     "turn_deg": -75.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      1.83
+     ],
+     "getups_s": [
+      6.47
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 2.2,
+       "hands_together_t": 2.03,
+       "hands_gap": 0.38
+      },
+      "whiff": {
+       "t": 0.73,
+       "on": "P01",
+       "closest": 1.15,
+       "closest_reach": 0.44,
+       "closing_speed": 2.1
+      },
+      "goes_down": {
+       "t": 1.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.05,
+      "spin": {
+       "hips_turn": 169.0,
+       "shoulders_turn": 185.0,
+       "over_s": 1.57,
+       "path_turn": 32.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.4,
+       "net_m": -6.05
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.3,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.06,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D6_v3__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.07,
+     "travel_dir_deg": 134.0,
+     "turn_deg": 60.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.92,
+      "spin": {
+       "hips_turn": 124.0,
+       "shoulders_turn": 142.0,
+       "over_s": 1.97,
+       "path_turn": 26.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.2,
+       "net_m": 2.92
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB escapes, rusher dives and misses",
+    "desc": "P02 (rusher) gets off P03 (blocker) and lunges at P01 (QB) at 0.7 s, missing and falling to the ground; P01 steps away up-field holding the ball. P02 gets up at about 6.5 s.",
+    "verdict": "usable",
+    "use": "QB escaping a sack; rusher dive whiff",
+    "notes": "usable window: 0.00-3.00 s",
+    "detector_wrong": [
+     "P02 secures the ball"
+    ]
+   }
+  },
+  {
+   "capture": "PassBlock_Reach_Brkn_Sack_from_HeadsUp_D8_v1",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\PassBlock_Reach_Brkn_Sack_from_HeadsUp_D8_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.5,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the defender closes on the carrier and misses (0.9 m)",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 1.9 m backward, ends standing. P02 (defender): moves 4.2 m forward and left, misses P01 at 0.53 s, ends standing. P03 (defender): moves 1.9 m backward, turns 94 deg right, secures the ball at 0.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P03"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D8_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.85,
+     "travel_dir_deg": 166.0,
+     "turn_deg": -8.0,
+     "peak_speed": 2.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.43,
+      "spin": {
+       "hips_turn": -54.0,
+       "shoulders_turn": -57.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.1,
+       "net_m": 0.43
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D8_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.16,
+     "travel_dir_deg": 59.0,
+     "turn_deg": -43.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 0.53,
+       "on": "P01",
+       "closest": 0.93,
+       "closest_reach": 0.32,
+       "closing_speed": 2.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.57,
+      "spin": {
+       "hips_turn": -141.0,
+       "shoulders_turn": -155.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.9,
+       "net_m": 3.57
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PassBlock_Reach_Brkn_Sack_from_HeadsUp_D8_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.91,
+     "travel_dir_deg": -157.0,
+     "turn_deg": -94.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.33,
+       "hands_together_t": 0.17,
+       "hands_gap": 0.32
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.75,
+      "spin": {
+       "hips_turn": -108.0,
+       "shoulders_turn": -118.0,
+       "over_s": 1.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.8,
+       "net_m": -0.75
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB slides away from reaching rusher",
+    "desc": "P02 (rusher), held by P03 (blocker), reaches for P01 (QB) at 0.5 s and misses; P01 slides back out of reach with the ball while P02 and P03 keep fighting and drift away.",
+    "verdict": "usable",
+    "use": "QB escape / pocket slide away from a reaching rusher; rusher whiff",
+    "notes": "P01 stays upright with the ball; no fall.",
+    "detector_wrong": [
+     "P03 secures the ball"
+    ]
+   }
+  },
+  {
+   "capture": "Sack_Broken_16_Moving_BackPedal_D3_Agile_v1_P01",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Sack_Broken_16_Moving_BackPedal_D3_Agile_v1_P01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 358 deg clockwise, keeps his line",
+   "auto_desc": "P01 (carrier): moves 3.7 m backward, turns 347 deg right, spin at 0.97 s, holds an arm out straight at 0.67 s, secures the ball at 1.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Sack_Broken_16_Moving_BackPedal_D3_Agile_v1_P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.72,
+     "travel_dir_deg": -174.0,
+     "turn_deg": -347.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.31
+      },
+      "spin": {
+       "t": 0.97,
+       "turn": -358.0,
+       "dir": "clockwise (turning right)",
+       "side": null,
+       "speed": 2.0
+      },
+      "arm_extended": {
+       "t": 0.67,
+       "arm": "L",
+       "hold_s": 0.33
+      },
+      "backpedal": {
+       "dist": 3.72
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.37,
+      "spin": {
+       "hips_turn": -358.0,
+       "shoulders_turn": -349.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 1.5,
+       "net_m": -0.37
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB spin-away from sack",
+    "desc": "P01 (QB) drops back, spins clockwise out of an imagined grab and resets facing up-field with the ball up in throwing position.",
+    "verdict": "usable",
+    "use": "QB spin-away / sack escape, ends ready to throw",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Sack_Broken_16_Moving_BackPedal_D4_Agile_v1_P01",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Sack_Broken_16_Moving_BackPedal_D4_Agile_v1_P01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 343 deg clockwise, ends 0.6 m to his right",
+   "auto_desc": "P01 (carrier): moves 1.1 m back and right, turns 340 deg right, spin at 0.57 s, secures the ball at 0.97 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Sack_Broken_16_Moving_BackPedal_D4_Agile_v1_P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.13,
+     "travel_dir_deg": -148.0,
+     "turn_deg": -340.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.97,
+       "hands_together_t": 0.97,
+       "hands_gap": 0.26
+      },
+      "spin": {
+       "t": 0.57,
+       "turn": -343.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 1.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.6,
+      "spin": {
+       "hips_turn": -343.0,
+       "shoulders_turn": -350.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 0.5,
+       "net_m": -0.6
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.839,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB spin-away from sack",
+    "desc": "P01 (QB) moves back, spins clockwise away from a rusher and settles facing up-field with the ball high, ready to throw.",
+    "verdict": "usable",
+    "use": "QB spin-away / sack escape, ends ready to throw",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Sack_Broken_16_Moving_BackPedal_D5_Agile_v1_P02",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Sack_Broken_16_Moving_BackPedal_D5_Agile_v1_P02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.3 m",
+   "auto_desc": "P01 (carrier): moves 1.3 m backward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Sack_Broken_16_Moving_BackPedal_D5_Agile_v1_P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.28,
+     "travel_dir_deg": 163.0,
+     "turn_deg": -8.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.37,
+      "spin": {
+       "hips_turn": -51.0,
+       "shoulders_turn": -57.0,
+       "over_s": 0.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.1,
+       "net_m": 0.37
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.835,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB duck-away from sack",
+    "desc": "P01 (QB) dips and turns his shoulders to shrug off an imagined rusher, steps back and settles in a throwing stance with the ball high.",
+    "verdict": "usable",
+    "use": "QB escape / shrug-off from a sack, ends ready to throw",
+    "notes": "A dip and quarter turn, not a full spin.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Sack_Broken_16_Moving_BackPedal_D7_Agile_v1_P01",
+   "category": "BrokenTackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BrokenTackles\\Sack_Broken_16_Moving_BackPedal_D7_Agile_v1_P01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 388 deg clockwise, ends 1.5 m to his right",
+   "auto_desc": "P01 (carrier): moves 1.7 m to his right, turns 348 deg right, spin at 0.57 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Sack_Broken_16_Moving_BackPedal_D7_Agile_v1_P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.74,
+     "travel_dir_deg": -120.0,
+     "turn_deg": -348.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.57,
+       "turn": -388.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 1.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.5,
+      "spin": {
+       "hips_turn": -388.0,
+       "shoulders_turn": -393.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.5,
+       "net_m": -1.5
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.801,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB spin-away from sack",
+    "desc": "P01 (QB) spins clockwise away from a rusher, sliding about 1.5 m to his right, and resets facing up-field with the ball up, ready to throw.",
+    "verdict": "usable",
+    "use": "QB spin-away / sack escape, ends ready to throw",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_BigCatch_Var1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_BigCatch_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): leap at 0.03 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_BigCatch_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.03,
+       "air_s": 0.07,
+       "low_foot_max": 0.34,
+       "speed": 0.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: leaping catch",
+    "desc": "Single front-end pose: P01 in the air, both arms reaching up for a high catch.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion. He is airborne, not standing.",
+    "detector_wrong": [
+     "Single pose: standing"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_BigCatch_Var2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_BigCatch_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_BigCatch_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.12
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.808,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: layout catch",
+    "desc": "Single front-end pose: P01 airborne and stretched out, one leg kicked back, reaching up for the ball above his head.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion. He is airborne, not standing.",
+    "detector_wrong": [
+     "Single pose: standing"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Catch_WR_Var1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Catch_WR_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_Catch_WR_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.842,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: WR running catch",
+    "desc": "Single front-end pose: P01 mid-stride with both arms reaching forward and up for the ball.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Catch_WR_Var2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Catch_WR_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_Catch_WR_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.715,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: WR reaching catch",
+    "desc": "Single front-end pose: P01 in a long stride, arms up in front of the face to catch.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Defeat_Player_Int_Var1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Defeat_Player_Int_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_2013_FE_Defeat_Player_Int_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: defeated after INT",
+    "desc": "Single front-end pose: P01 standing upright mid-step, arms low near the chest.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Interception_Var1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Player_Interception_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_2013_FE_Player_Interception_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.703,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: interception lunge",
+    "desc": "Single front-end pose: P01 lunging forward in a long stride, arms out in front to pick off the ball.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play (interception art)",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Interception_Var2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Player_Interception_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_2013_FE_Player_Interception_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.93,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: interception secured",
+    "desc": "Single front-end pose: P01 standing, ball hands tucked at the chest.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play (interception art)",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Press_Player_BigGame_Var1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\2013_FE_Press_Player_BigGame_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Press_Player_BigGame_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.936,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "FE pose: big-game stance",
+    "desc": "Single front-end pose: P01 standing tall with one hand raised to his helmet.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards); not for on-field play",
+    "notes": "Front-end pose, not motion.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

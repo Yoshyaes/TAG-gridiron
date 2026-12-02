@@ -114,7 +114,19 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Acceleration lean additive",
+   "desc": "An additive offset layer, not a whole-body motion: drawn on its own P01 shows as a flat body at the turf with the upper body lifting and settling between 0.2 and 1.0 s.",
+   "verdict": "usable",
+   "use": "Additive lean layered on a run/accelerate clip (carrier or any runner bursting forward).",
+   "notes": "Additive: judge it only layered on a base clip; the 'down'/'below ground' reading is the raw offsets drawn as a pose.",
+   "detector_wrong": [
+    "goes_down",
+    "quality: P01 below ground"
+   ],
+   "batch": "low_all_001"
+  }
  },
  "Pose_Fatigue_Anim": {
   "category": "Additive",
@@ -458,6 +470,18 @@
   "review": [
    "quality: P01 below ground"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Torso twist left additive (head tracking)",
+   "desc": "An additive offset layer: P01 is drawn flat at the turf with a small upper-body twist over 0.37 s.",
+   "verdict": "usable",
+   "use": "Additive torso/head turn for look-at (QB scanning, carrier or defender tracking the ball).",
+   "notes": "Additive: judge it only layered on a base clip; the 'down'/'below ground' reading is the raw offsets drawn as a pose.",
+   "detector_wrong": [
+    "goes_down",
+    "quality: P01 below ground"
+   ],
+   "batch": "low_all_001"
+  }
  }
 }

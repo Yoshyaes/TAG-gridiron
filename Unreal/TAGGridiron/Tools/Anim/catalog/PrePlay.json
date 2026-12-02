@@ -101,7 +101,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defensive two-point stance pose",
+   "desc": "Single-frame pose: P01 in a defensive two-point stance, knees bent, hands near his thighs, slight stagger.",
+   "verdict": "usable",
+   "use": "held pre-snap pose for a defender (linebacker/DB) before the snap",
+   "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+   "batch": "low_all_022"
+  }
  },
  "2013_FE_LB_Stance_Var1": {
   "category": "PrePlay",
@@ -205,7 +213,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Linebacker stance pose (deep)",
+   "desc": "Single-frame pose: P01 in a deep linebacker squat, hands in front of his knees.",
+   "verdict": "usable",
+   "use": "held pre-snap linebacker stance",
+   "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+   "batch": "low_all_022"
+  }
  },
  "2013_FE_LB_Stance_Var2": {
   "category": "PrePlay",
@@ -309,7 +325,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Linebacker stance pose (deep, arms loose)",
+   "desc": "Single-frame pose: P01 in a deep linebacker squat with arms hanging loose in front.",
+   "verdict": "usable",
+   "use": "held pre-snap linebacker stance (variant)",
+   "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+   "batch": "low_all_022"
+  }
  },
  "2013_FE_LB_Stance_Var3": {
   "category": "PrePlay",
@@ -413,7 +437,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Linebacker stance pose (staggered)",
+   "desc": "Single-frame pose: P01 in a taller staggered stance, one foot back, leaning forward with hands near his front knee.",
+   "verdict": "usable",
+   "use": "held pre-snap linebacker stance (variant)",
+   "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+   "batch": "low_all_022"
+  }
  },
  "End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt": {
   "category": "PrePlay",
@@ -737,7 +769,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB fakes to two backs then boots out",
+   "desc": "P01 (QB) takes the snap, fakes to P03 crossing at about 1.2 s, then fakes the end-around to P02 at about 2.3 s, and keeps going on the bootleg; P02 and P03 carry out their fakes.",
+   "verdict": "usable",
+   "use": "play-action / end-around fake with QB bootleg; backfield carry-out fakes for the RB and WR",
+   "notes": "Ball dot jumps between men during the fakes; judge by the name (QB keeps it). P02 and P03 'ball secured' tags are the fake meshes.",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Missed tackle"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt": {
   "category": "PrePlay",
@@ -1081,7 +1125,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB fakes to two backs then boots out right",
+   "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.3 s, fakes the end-around to P02 at about 2.4 s, then runs the bootleg away; P02 and P03 carry out the fakes.",
+   "verdict": "usable",
+   "use": "play-action / end-around fake with QB bootleg; backfield carry-out fakes",
+   "notes": "First ~2.5 s matches End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt; they differ after the mesh (here the QB runs the boot). P01 is the QB, not a defender.",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Missed tackle",
+    "juke"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "End_Arounds_Bunch_NoMotion_Handoff_to_HB_Lt": {
   "category": "PrePlay",
@@ -1741,7 +1798,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB handoff to HB with end-around fake",
+   "desc": "P01 (QB) takes the snap and meshes with P03 (HB) crossing at about 1.3-1.4 s, then shows the end-around fake to P02 at about 2.0-2.3 s and finishes standing with hands at his chest.",
+   "verdict": "usable",
+   "use": "run play handoff to the HB with an end-around/jet fake carry-out; QB carry-out after handoff",
+   "notes": "Ball dot is unreliable through the meshes. P01 is the QB, not a would-be tackler.",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Missed tackle",
+    "juke"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt": {
   "category": "PrePlay",
@@ -2066,7 +2136,20 @@
   "review": [
    "quality: P02 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB end-around handoff to WR (left)",
+   "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.2 s, then hands off to P02 (end-around WR) at about 2.1-2.8 s; P02's data stops shortly after the exchange.",
+   "verdict": "usable",
+   "use": "end-around / reverse handoff from the QB to a WR, with a fake to the back first",
+   "notes": "usable window: 0.0-2.9 s",
+   "detector_wrong": [
+    "auto: Contested catch",
+    "role: P01 receiver (he is the QB)",
+    "role: P02 defender (he is the end-around WR)"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt": {
   "category": "PrePlay",
@@ -2410,7 +2493,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB end-around handoff to WR (right)",
+   "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.3 s, then hands to P02 (end-around WR) at about 2.4 s; P02 runs off with it and P01 settles.",
+   "verdict": "usable",
+   "use": "end-around / reverse handoff from the QB to a WR, with a fake to the back first",
+   "notes": "First ~2.5 s matches End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt; differs after the mesh (QB stays home here).",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Missed tackle",
+    "juke"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "FATIGUED_STANCE_CENTER": {
   "category": "PrePlay",
@@ -2510,7 +2606,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Tired center over the ball",
+   "desc": "P01 (center) crouches over the ball with hands on it, breathing heavily with small body heaves, without moving.",
+   "verdict": "usable",
+   "use": "center pre-snap idle late in a drive / fatigued state",
+   "notes": "Ends in the same crouched snap stance it starts in (loops).",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "FATIGUED_STANCE_P_HB_looping": {
   "category": "PrePlay",
@@ -4099,7 +4206,19 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "I-form handoff to HB with motion-man fake",
+   "desc": "P01 (QB) takes the snap, turns and hands to P03 (HB) at about 1.3 s, then shows the end-around fake to P02 (motion WR) at about 1.9 s and finishes holding the fake at his chest.",
+   "verdict": "usable",
+   "use": "I-formation run handoff to the HB with a jet/end-around fake carry-out",
+   "notes": "P01 is the QB; his 'miss' of P03 is the handoff mesh.",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Missed tackle"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt": {
   "category": "PrePlay",
@@ -4433,7 +4552,20 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "I-form end-around handoff to WR",
+   "desc": "P01 (QB) takes the snap, fakes to P03 (HB) at about 1.3 s, then hands to P02 (motion WR) on the end-around at about 2.0-2.1 s; P02 runs off with the ball.",
+   "verdict": "usable",
+   "use": "I-formation end-around / jet handoff to a WR with a fake to the HB first",
+   "notes": "Roles are off: P01 is the QB, not a defender.",
+   "detector_wrong": [
+    "whiff (QB's handoff/fake mesh, not a missed tackle)",
+    "auto: Contested catch",
+    "role: P01 defender (he is the QB)"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Rt": {
   "category": "PrePlay",
@@ -5537,7 +5669,15 @@
   "review": [
    "near-duplicate of ['Idle_PrePlay_LB']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Linebacker pre-snap idle (copy)",
+   "desc": "P01 holds a crouched linebacker stance with small idle sway for 2.9 s.",
+   "verdict": "duplicate",
+   "use": "same as Idle_PrePlay_LB",
+   "notes": "duplicate of Idle_PrePlay_LB (same path and poses, pelvis about 3 cm lower; Idle_PrePlay_LB is the loaded one).",
+   "batch": "low_all_022"
+  }
  },
  "L5AULBF2_Linebacker_audible_two_hands_to_hit_helmet": {
   "category": "PrePlay",
@@ -11132,7 +11272,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Receiver release off the line",
+   "desc": "P01 starts from an upright two-point stance and releases off the line, dropping his hips and stepping to his right with an arm swipe, ending low in his first strides.",
+   "verdict": "usable",
+   "use": "WR/TE release off the line of scrimmage at the snap (outside release vs press)",
+   "notes": "Short (1 s); ends mid-stride, so blend into a route run.",
+   "batch": "low_all_022"
+  }
  },
  "MADNMAY04_1545_1_4_WR_2_Point_Stance_Hands_Down_TO_WR_Jog_D3": {
   "category": "PrePlay",
@@ -12653,7 +12801,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Jog into fullback three-point stance",
+   "desc": "P01 jogs in, turns about 107 deg to his left and drops into a fullback three-point stance with one hand down, ending set.",
+   "verdict": "usable",
+   "use": "fullback breaking the huddle and getting set in the I-formation",
+   "notes": "Ends set in the three-point stance (hand down); the ball dot at the end is his down hand.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "MADNOCT04_0052_1_3_Pre_Play_Transition_Jog_D6_To_FB_Stance": {
   "category": "PrePlay",
@@ -13234,7 +13393,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap lateral jog (copy)",
+   "desc": "P01 in a slight crouch moves 2.7 m to his left with shuffle/jog steps while still facing forward.",
+   "verdict": "duplicate",
+   "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3",
+   "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3 (identical sheet and measures).",
+   "batch": "low_all_022"
+  }
  },
  "MG_NonBC_PrePlay_DB_Jog_D4": {
   "category": "PrePlay",
@@ -13457,7 +13624,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap backpedal jog (copy)",
+   "desc": "P01 backpedals 2.4 m in a crouched DB posture, still facing forward.",
+   "verdict": "duplicate",
+   "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5",
+   "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5 (same path and poses, pelvis about 3 cm lower).",
+   "batch": "low_all_022"
+  }
  },
  "MG_NonBC_PrePlay_DB_Run_D3": {
   "category": "PrePlay",
@@ -13573,7 +13748,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap fast lateral move (copy)",
+   "desc": "P01 moves 4.8 m to his left quickly in a slight crouch while facing forward.",
+   "verdict": "duplicate",
+   "use": "same as MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3",
+   "notes": "duplicate of MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3 (same path and poses, pelvis about 3 cm lower).",
+   "batch": "low_all_022"
+  }
  },
  "MG_NonBC_PrePlay_DB_Walk_D1": {
   "category": "PrePlay",
@@ -14144,7 +14327,18 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap backpedal walk (copy)",
+   "desc": "P01 walks backward 1.5 m in a slight crouch, facing forward.",
+   "verdict": "duplicate",
+   "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5",
+   "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5 (identical sheet and measures). The 'arm extended' tag is just an arm swing.",
+   "detector_wrong": [
+    "arm_extended"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3": {
   "category": "PrePlay",
@@ -14260,7 +14454,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_DB_Run_D3']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap shuffle-run to his left",
+   "desc": "P01 in a low DB crouch, facing the line, runs sideways to his left about 4.8 m while staying square, a looping 1 s cycle.",
+   "verdict": "usable",
+   "use": "DB/LB pre-snap shift or motion-follow to his left (fast)",
+   "notes": "Kept copy: MG_NonBC_PrePlay_DB_Run_D3 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+   "batch": "low_all_023"
+  }
  },
  "MG_NonBC_PrePlay_LB_Jog_D2": {
   "category": "PrePlay",
@@ -15481,7 +15683,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_DB_Jog_D3']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap shuffle-jog to his left",
+   "desc": "P01 in a DB crouch shuffles sideways to his left about 2.7 m at a jog, staying square to the line; a 1.2 s loop.",
+   "verdict": "usable",
+   "use": "DB/LB pre-snap shift to his left (slow)",
+   "notes": "Kept copy: MG_NonBC_PrePlay_DB_Jog_D3 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+   "batch": "low_all_023"
+  }
  },
  "MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5": {
   "category": "PrePlay",
@@ -15596,7 +15806,15 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_DB_Jog_D5']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap backpedal jog",
+   "desc": "P01 in a DB crouch backpedals about 2.4 m straight back at a jog, facing the line; a 1 s loop.",
+   "verdict": "usable",
+   "use": "DB pre-snap bail / backing off before the snap",
+   "notes": "Kept copy: MG_NonBC_PrePlay_DB_Jog_D5 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+   "batch": "low_all_023"
+  }
  },
  "MG_NonBC_PrePlay_Slow_SlightLean_Walk_D1": {
   "category": "PrePlay",
@@ -16050,7 +16268,18 @@
   "review": [
    "near-duplicate of ['MG_NonBC_PrePlay_DB_Walk_D5']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DB pre-snap backpedal walk",
+   "desc": "P01 in a DB crouch walks backward about 1.5 m facing the line; the 'arm out' at 0.60 s is just the back-swinging arm in the stride.",
+   "verdict": "usable",
+   "use": "DB pre-snap creep back / disguise",
+   "notes": "Kept copy: MG_NonBC_PrePlay_DB_Walk_D5 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+   "detector_wrong": [
+    "arm_extended"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "MadnAug04_0288_1_PrePlay_LB2Pt_to_Show_Blitz_to_LB2Pt": {
   "category": "PrePlay",
@@ -18063,7 +18292,15 @@
   "review": [
    "near-duplicate of ['PrePlay_Def_4pt_cycle', 'Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DL 4-point stance hold",
+   "desc": "P01 holds a still 4-point defensive line stance for 2.5 s with almost no movement.",
+   "verdict": "duplicate",
+   "use": "DL 4-point stance idle (goal line / short yardage)",
+   "notes": "Matches PrePlay_Def_4pt_cycle (played 103) on every frame of the sheet; pelvis ~4 cm lower is the only difference. Keep PrePlay_Def_4pt_cycle.",
+   "batch": "low_all_023"
+  }
  },
  "P_LB_2POINT_AINIM_LOOPING_STANCE_VERSION_2": {
   "category": "PrePlay",
@@ -21945,7 +22182,18 @@
   "review": [
    "near-duplicate of ['Stance_DL_3pt']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "DL 3-point stance with a balk flinch",
+   "desc": "P01 is in a 3-point stance, at about 0.3-0.6 s pops up and lunges forward off his hand (a flinch at a hard count), then settles back into the same 3-point hold for the rest of the clip.",
+   "verdict": "usable",
+   "use": "DL hard-count flinch / encroachment or offsides reaction, then a normal 3-point stance idle",
+   "notes": "Only the first ~0.8 s differs from Stance_DL_3pt; the rest is the same hold. The flinch is the useful part.",
+   "detector_wrong": [
+    "near-duplicate of ['Stance_DL_3pt']"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "PrePlay_Def_4pt_BalkMove": {
   "category": "PrePlay",
@@ -36464,7 +36712,18 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBUC_DakPrescott_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB under center fidget (hands settle on the ball)",
+   "desc": "P01 stands bent under center, brings his hands in under the center's ball by 0.33 s and holds the under-center stance with small shifts.",
+   "verdict": "usable",
+   "use": "QB under-center pre-snap idle / settling into the snap",
+   "notes": "Not a copy of Preplay_19_Idle_QBUC_DakPrescott_v1: the first 0.3 s is the hands going in under center. Small motion overall.",
+   "detector_wrong": [
+    "near-duplicate of ['Preplay_19_Idle_QBUC_DakPrescott_v1']"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_19_Fidget_QBUC_RusselWilson_v1": {
   "category": "PrePlay",
@@ -36668,7 +36927,18 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBUC_TomBrady_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB under center fidget (hands off and back)",
+   "desc": "P01 is under center, lifts his hands off the ball around 1.2 s to adjust, then puts them back and settles.",
+   "verdict": "usable",
+   "use": "QB under-center pre-snap fidget for variety between idles",
+   "notes": "Differs from Preplay_19_Idle_QBUC_TomBrady_v1 by the hands-off adjust in the middle; ends in the same stance so it can blend back to the idle.",
+   "detector_wrong": [
+    "near-duplicate of ['Preplay_19_Idle_QBUC_TomBrady_v1']"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_19_HuddleBreak_CarsonWentz_v1": {
   "category": "PrePlay",
@@ -39309,7 +39579,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center jogs to the ball and sets",
+   "desc": "P01 jogs forward about 6 m from the huddle, slows, turns right about 56 deg to square up, then bends down, grips the ball and settles into the center stance.",
+   "verdict": "usable",
+   "use": "center breaking the huddle and setting over the ball",
+   "notes": "Ends in the center stance with a hand on the ball (end state is crouched center stance, not unclear).",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_19_Jog_D4_5_to_QBSG_Even_v1": {
   "category": "PrePlay",
@@ -42255,7 +42536,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center stand to stance",
+   "desc": "P01 stands at the ball, bends down over about 1.5 s, grips the ball and holds the center stance.",
+   "verdict": "usable",
+   "use": "center getting set over the ball after walking up",
+   "notes": "Ends in center stance with the ball under him; 'carrier' role is just the center's hand on the ball.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_19_Stand_to_QBSG_Even_v1": {
   "category": "PrePlay",
@@ -42907,7 +43199,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_02']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender 2-point stance, looks right",
+   "desc": "P01 holds a crouched 2-point stance, turns his head to his right around 1 s, rises a little and looks back.",
+   "verdict": "usable",
+   "use": "LB/DE 2-point pre-snap idle fidget (reading the offense)",
+   "notes": "A separate take from _02, not a copy: this one has a small rise of the hips mid-clip.",
+   "detector_wrong": [
+    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_02']"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_DEF_2pt_Look_R_02": {
   "category": "PrePlay",
@@ -43013,7 +43316,18 @@
   "review": [
    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender 2-point stance, looks right (take 2)",
+   "desc": "P01 holds a crouched 2-point stance and glances to his right around 1 s, then back, with no hip rise.",
+   "verdict": "usable",
+   "use": "LB/DE 2-point pre-snap idle fidget",
+   "notes": "Second take of the same fidget; very close to _01 but not identical. Use both for variety.",
+   "detector_wrong": [
+    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_01']"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_DEF_3pt_DL_Adjust_01": {
   "category": "PrePlay",
@@ -70193,7 +70507,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center points out the defense (forward)",
+   "desc": "P01 is in the center stance over the ball, lifts one arm and points forward-left to make a line call around 0.8-1.3 s, then puts the hand back on the ball.",
+   "verdict": "usable",
+   "use": "center making the Mike/line call before the snap",
+   "notes": "Ends back in center stance gripping the ball (not unclear).",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Point_D1_02": {
   "category": "PrePlay",
@@ -70298,7 +70623,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center points out the defense (forward, take 2)",
+   "desc": "P01 in the center stance points forward with one arm from about 0.6-1.4 s, then returns the hand to the ball.",
+   "verdict": "usable",
+   "use": "center line call before the snap",
+   "notes": "Second take of the D1 point; ends in center stance with the ball.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Point_D3_01": {
   "category": "PrePlay",
@@ -70403,7 +70739,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center points out the defense (to his right)",
+   "desc": "P01 in the center stance turns his head and shoulders to his right and points that way around 0.6-1.3 s, then squares back up on the ball.",
+   "verdict": "usable",
+   "use": "center line call to the right side",
+   "notes": "Ends in center stance with the ball.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_OL_3pt_C_Point_D7_01": {
   "category": "PrePlay",
@@ -70522,7 +70869,18 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center points out the defense (to his left)",
+   "desc": "P01 in the center stance rises a bit, turns to his left and points with a raised arm from about 0.7-2 s, then returns his hand to the ball.",
+   "verdict": "usable",
+   "use": "center line call to the left side",
+   "notes": "Ends in center stance with the ball.",
+   "detector_wrong": [
+    "ambiguous end state: P01"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Preplay_Fidgets_OL_DL_2pt_Gesture_L_R_01": {
   "category": "PrePlay",
@@ -81281,7 +81639,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB pocket step-up with ball high",
+   "desc": "P01 holds the ball high at the chest in a throwing-ready posture, starts walking forward, steps up about 5.7 m with a slight drift to his right, and stops back in a set stance.",
+   "verdict": "usable",
+   "use": "QB stepping up / climbing the pocket, pocket movement start-cycle-stop",
+   "notes": "Distance is long for a pocket climb; trim or use the cycle part. Foot slide flag not visible on the sheet; check in game.",
+   "batch": "low_all_023"
+  }
  },
  "Stance_DL_3pt": {
   "category": "PrePlay",
@@ -82444,7 +82810,15 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBSG_OffsetR_v1', 'Stance_Shotgun_TomBrady']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun stance hold (lower crouch)",
+   "desc": "P01 stands in a shotgun stance, knees bent, hands out in front ready for the snap, essentially still for 1 s.",
+   "verdict": "usable",
+   "use": "QB shotgun pre-snap idle (style variant)",
+   "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Preplay_19_Idle_QBSG_OffsetR_v1, but about 5 cm lower in the hips; worth keeping only for QB stance variety.",
+   "batch": "low_all_023"
+  }
  },
  "Stance_Shotgun_Cassel": {
   "category": "PrePlay",
@@ -82846,7 +83220,15 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBSG_AaronRodgers_v2', 'Stance_Shotgun_Flacco']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun stance hold",
+   "desc": "P01 stands in a shotgun stance with his right foot back and hands out in front, still for 1 s.",
+   "verdict": "usable",
+   "use": "QB shotgun pre-snap idle (style variant)",
+   "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Stance_Shotgun_Flacco; Preplay_19_Idle_QBSG_AaronRodgers_v2 has the other foot back; worth keeping only for QB stance variety.",
+   "batch": "low_all_023"
+  }
  },
  "Stance_Shotgun_Fatigued_AaronRodgers": {
   "category": "PrePlay",
@@ -85208,7 +85590,15 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBSG_AaronRodgers_v2', 'Stance_Shotgun_EliManning']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun stance hold",
+   "desc": "P01 stands in a shotgun stance with his right foot back and hands low in front, still for 1 s.",
+   "verdict": "usable",
+   "use": "QB shotgun pre-snap idle (style variant)",
+   "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Stance_Shotgun_EliManning (hands a little lower here); worth keeping only for QB stance variety.",
+   "batch": "low_all_023"
+  }
  },
  "Stance_Shotgun_Garcia": {
   "category": "PrePlay",
@@ -86128,7 +86518,15 @@
   "review": [
    "near-duplicate of ['Preplay_19_Idle_QBSG_OffsetR_v1', 'Stance_Shotgun_CarsonPalmer']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Shotgun stance hold (upright)",
+   "desc": "P01 stands fairly upright in a shotgun stance, hands out in front, still for 1 s.",
+   "verdict": "duplicate",
+   "use": "QB shotgun pre-snap idle",
+   "notes": "Same pose and stagger as Preplay_19_Idle_QBSG_OffsetR_v1 (played 105) within ~1 cm; keep that one.",
+   "batch": "low_all_023"
+  }
  },
  "Stance_Shotgun_TonyRomo": {
   "category": "PrePlay",
@@ -87821,7 +88219,20 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center walks up and sets",
+   "desc": "P01 starts standing, walks/jogs forward about 4 m, then squats into the center stance and grips the ball at about 3.1 s.",
+   "verdict": "usable",
+   "use": "center walking up to the ball and getting set (no-huddle or after the huddle)",
+   "notes": "P01 is the center, not a receiver; the 'arm out' at 0 s is just his standing arm. Ends in center stance.",
+   "detector_wrong": [
+    "ambiguous end state: P01",
+    "role receiver",
+    "arm_extended"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Transition_Stand_to_Center_stance": {
   "category": "PrePlay",
@@ -87947,7 +88358,19 @@
   "review": [
    "ambiguous end state: P01"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Center quick stand to stance",
+   "desc": "P01 standing at the ball squats down quickly into the center stance and grips the ball by 0.9 s, then holds.",
+   "verdict": "usable",
+   "use": "center getting set over the ball (short transition)",
+   "notes": "Ends in center stance; shorter version of Preplay_19_Stand_to_OLCenter_v1.",
+   "detector_wrong": [
+    "ambiguous end state: P01",
+    "arm_extended"
+   ],
+   "batch": "low_all_023"
+  }
  },
  "Transition_Stand_to_DL_3point_stance_D1": {
   "category": "PrePlay",

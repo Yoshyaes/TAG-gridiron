@@ -1,0 +1,4907 @@
+{
+ "batch": "low_all_007",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_007.json",
+ "items": [
+  {
+   "capture": "Catch_Run_Abovehead_90_Behind_TurnUpfield_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Abovehead_90_Behind_TurnUpfield_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Spin: the receiver turns 285 deg clockwise, ends 2.2 m to his left",
+   "auto_desc": "P01 (receiver): moves 4.7 m forward, turns 285 deg right, spin at 0.70 s, secures the ball at 0.87 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Abovehead_90_Behind_TurnUpfield_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.69,
+     "travel_dir_deg": 28.0,
+     "turn_deg": -285.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.87,
+       "hands_together_t": 0.37,
+       "hands_gap": 0.25
+      },
+      "spin": {
+       "t": 0.7,
+       "turn": -285.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.19,
+      "spin": {
+       "hips_turn": -285.0,
+       "shoulders_turn": -244.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 5.2,
+       "peak_right_ms": 2.8,
+       "net_m": 2.19
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Over-the-shoulder catch behind, turn upfield",
+    "desc": "P01 runs a route, twists back over his shoulder to take a high ball thrown behind him (secured about 0.87 s), and turns upfield in a crouch.",
+    "verdict": "usable",
+    "use": "receiver adjusting to a ball thrown behind him on a crossing/out route, then turning upfield",
+    "notes": "The big turn is him turning back for the ball and then upfield, not an evasive spin.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Run_Chest_90_SecureBall_InFront_GoToGround",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Chest_90_SecureBall_InFront_GoToGround.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.03,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.10 s",
+   "auto_desc": "P01 (carrier): moves 8.8 m forward and left, turns 229 deg right, holds an arm out straight at 0.63 s, secures the ball at 1.10 s, down at 1.37 s, up at 3.27 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_Helmet_90_SecureBall_InFront_GoToGround']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.27,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_Helmet_90_SecureBall_InFront_GoToGround"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Chest_90_SecureBall_InFront_GoToGround__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.8,
+     "travel_dir_deg": 35.0,
+     "turn_deg": -229.0,
+     "peak_speed": 6.4,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [
+      3.27
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.1,
+       "hands_together_t": 0.67,
+       "hands_gap": 0.13
+      },
+      "arm_extended": {
+       "t": 0.63,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 1.37,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.06,
+      "spin": {
+       "hips_turn": -354.0,
+       "shoulders_turn": -328.0,
+       "over_s": 1.97,
+       "path_turn": 81.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 2.8,
+       "net_m": 5.06
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.53,
+       "head_over_pelvis": -0.15,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": -0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Chest catch in front, goes to ground to secure, gets up",
+    "desc": "P01 runs, reaches for a ball in front at chest height, secures it as he goes to the ground at about 1.37 s, rolls, and gets back up (3.27 s) holding the ball.",
+    "verdict": "usable",
+    "use": "low/sliding catch where the receiver goes down to secure the ball and gets up (untouched)",
+    "notes": "Frame for frame the same as Catch_Run_Helmet_90_SecureBall_InFront_GoToGround; keep this one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Run_Helmet_135_InFront_INT_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Helmet_135_InFront_INT_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.37 s",
+   "auto_desc": "P01 (carrier): moves 7.7 m forward, turns 72 deg right, cut at 1.53 s, secures the ball at 1.37 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Helmet_135_InFront_INT_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 7.68,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -72.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.25
+      },
+      "cut": {
+       "t": 1.53,
+       "path_turn": -46.0,
+       "body_turn": -25.0,
+       "side": "right",
+       "speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.14,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.0,
+       "path_turn": 73.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 1.3,
+       "net_m": -1.14
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running helmet-high catch, turn upfield (INT)",
+    "desc": "P01 runs, catches a ball at helmet height in front at about 1.37 s, then cuts right and heads upfield in a crouch.",
+    "verdict": "usable",
+    "use": "interception or catch on the run with a turn upfield",
+    "notes": "No visible bone pop on the sheet.",
+    "detector_wrong": [
+     "quality: P01 bone pop"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Run_Helmet_180_BackShldr_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Helmet_180_BackShldr_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Hurdle at 5.2 m/s",
+   "auto_desc": "P01 (player): moves 5.6 m to his left, turns 77 deg left, hurdle at 0.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "hurdle",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Helmet_180_BackShldr_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.64,
+     "travel_dir_deg": 67.0,
+     "turn_deg": 77.0,
+     "peak_speed": 8.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "hurdle": {
+       "t": 0.43,
+       "air_s": 0.2,
+       "low_foot_max": 0.43,
+       "speed": 5.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.18,
+      "spin": {
+       "hips_turn": 96.0,
+       "shoulders_turn": 119.0,
+       "over_s": 0.77,
+       "path_turn": 11.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 5.4,
+       "peak_right_ms": 1.5,
+       "net_m": 5.18
+      },
+      "air": {
+       "lower_foot_max": 0.43,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping back-shoulder catch",
+    "desc": "P01 runs to his left, leaps at about 0.43 s turning back toward the ball, and catches it high at about 1.2 s, ending upright facing back.",
+    "verdict": "usable",
+    "use": "back-shoulder catch on a fade/go route",
+    "notes": "The airborne moment is a leap for the ball, not a hurdle.",
+    "detector_wrong": [
+     "hurdle",
+     "tag the name does not mention: hurdle"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Run_Helmet_90_Behind_INT_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Helmet_90_Behind_INT_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Hurdle at 3.2 m/s",
+   "auto_desc": "P01 (receiver): moves 5.4 m forward, turns 71 deg right, cut at 1.43 s, holds an arm out straight at 0.13 s, hurdle at 0.90 s, secures the ball at 1.40 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "hurdle",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Helmet_90_Behind_INT_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.38,
+     "travel_dir_deg": 4.0,
+     "turn_deg": -71.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.25
+      },
+      "cut": {
+       "t": 1.43,
+       "path_turn": -75.0,
+       "body_turn": 30.0,
+       "side": "right",
+       "speed": 2.7
+      },
+      "hurdle": {
+       "t": 0.9,
+       "air_s": 0.4,
+       "low_foot_max": 0.88,
+       "speed": 3.2
+      },
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.37,
+      "spin": {
+       "hips_turn": -140.0,
+       "shoulders_turn": -132.0,
+       "over_s": 1.0,
+       "path_turn": 55.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 0.0,
+       "net_m": 0.37
+      },
+      "air": {
+       "lower_foot_max": 0.88,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Leaping catch behind at helmet height (INT)",
+    "desc": "P01 runs, jumps at about 0.7-1.1 s twisting back for a ball behind him, secures it at about 1.4 s on landing, and turns upfield.",
+    "verdict": "usable",
+    "use": "interception or catch of a ball thrown behind the man, then return",
+    "notes": "The jump is for the ball, not a hurdle.",
+    "detector_wrong": [
+     "hurdle",
+     "tag the name does not mention: hurdle"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Run_Helmet_90_SecureBall_InFront_GoToGround",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Helmet_90_SecureBall_InFront_GoToGround.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.03,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.10 s",
+   "auto_desc": "P01 (carrier): moves 8.8 m forward and left, turns 229 deg right, holds an arm out straight at 0.63 s, secures the ball at 1.10 s, down at 1.37 s, up at 3.27 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_Chest_90_SecureBall_InFront_GoToGround']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.27,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_Chest_90_SecureBall_InFront_GoToGround"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Helmet_90_SecureBall_InFront_GoToGround",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.8,
+     "travel_dir_deg": 35.0,
+     "turn_deg": -229.0,
+     "peak_speed": 6.4,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [
+      3.27
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.1,
+       "hands_together_t": 0.7,
+       "hands_gap": 0.15
+      },
+      "arm_extended": {
+       "t": 0.63,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 1.37,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.07,
+      "spin": {
+       "hips_turn": -354.0,
+       "shoulders_turn": -328.0,
+       "over_s": 1.97,
+       "path_turn": 81.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 2.8,
+       "net_m": 5.07
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.53,
+       "head_over_pelvis": -0.15,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": -0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Copy of the chest go-to-ground catch",
+    "desc": "P01 runs, reaches in front, goes to the ground at about 1.37 s securing the ball, and gets back up at 3.27 s; identical to the Chest version.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_Chest_90_SecureBall_InFront_GoToGround",
+    "notes": "Duplicate of Catch_Run_Chest_90_SecureBall_InFront_GoToGround (every frame matches; the Helmet name does not change the motion).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Run_Waist_180_BlitzCatch",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Run_Waist_180_BlitzCatch.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.17,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 325 deg counter-clockwise, ends 3.3 m to his right",
+   "auto_desc": "P01 (carrier): moves 6.2 m forward and right, turns 321 deg left, spin at 0.53 s, secures the ball at 0.60 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Waist_180_BlitzCatch__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.17,
+     "travel_dir_deg": -33.0,
+     "turn_deg": 321.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.6,
+       "hands_together_t": 0.27,
+       "hands_gap": 0.22
+      },
+      "spin": {
+       "t": 0.53,
+       "turn": 325.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 5.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.33,
+      "spin": {
+       "hips_turn": 325.0,
+       "shoulders_turn": 307.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 5.5,
+       "peak_right_ms": 6.9,
+       "net_m": -3.33
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.918,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Hot-route catch: turn back, waist catch, turn upfield",
+    "desc": "P01 releases, whips round to face the QB, takes a quick throw at the waist at about 0.6 s, and turns back upfield running.",
+    "verdict": "usable",
+    "use": "hot route / sight adjustment against the blitz, quick slant or bubble turn-back catch",
+    "notes": "The 325 deg turn is him turning to face the QB and back upfield, not a spin move.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_SpectCatch_Nov07_0034_2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_SpectCatch_Nov07_0034_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.9,
+   "n_men": 1,
+   "auto_title": "Run forward 3.1 m",
+   "auto_desc": "P01 (player): moves 3.1 m forward, leap at 0.53 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_SpectCatch_Nov07_0034_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.13,
+     "travel_dir_deg": 13.0,
+     "turn_deg": -12.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.7,
+       "low_foot_max": 1.06,
+       "speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.72,
+      "spin": {
+       "hips_turn": -22.0,
+       "shoulders_turn": -47.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 0.0,
+       "net_m": 0.72
+      },
+      "air": {
+       "lower_foot_max": 1.06,
+       "frames_both_up": 21
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Full-layout diving catch, airborne only",
+    "desc": "P01 takes two strides, launches into a full horizontal layout dive at about 0.5 s and has the ball in his hands at about 0.8 s; the clip ends with him still in the air.",
+    "verdict": "usable",
+    "use": "spectacular diving catch entry; needs a landing/fall clip chained after it",
+    "notes": "Ends airborne (truncated before the landing), so it cannot be played alone. The auto desc's 'ends standing' is wrong.",
+    "detector_wrong": [
+     "ends standing"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Stand_0_AboveHead_ReachFarRT_Turn180",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_0_AboveHead_ReachFarRT_Turn180.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.8 m, turns 129 deg right",
+   "auto_desc": "P01 (player): moves 1.8 m to his right, turns 129 deg right, holds an arm out straight at 0.37 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_0_AboveHead_ReachFarRT_Turn180__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.82,
+     "travel_dir_deg": -89.0,
+     "turn_deg": -129.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.82,
+      "spin": {
+       "hips_turn": -129.0,
+       "shoulders_turn": -161.0,
+       "over_s": 1.17,
+       "path_turn": 81.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.0,
+       "net_m": -1.82
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing jump reach far right, turn back",
+    "desc": "From a stand P01 jumps reaching high and far to his right, comes down turning right about 130 deg, and pulls the ball in at about 1.07 s in a crouch.",
+    "verdict": "usable",
+    "use": "high ball off to the side of a stationary receiver/defender, then turn to run",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Stand_0_Helmet_INT_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_0_Helmet_INT_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.77 s",
+   "auto_desc": "P01 (receiver): moves 2.0 m forward, secures the ball at 0.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_0_Helmet_INT_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.0,
+     "travel_dir_deg": 4.0,
+     "turn_deg": -8.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.77,
+       "hands_together_t": 0.3,
+       "hands_gap": 0.26
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.12,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.5,
+       "net_m": 0.12
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing helmet-high catch, break forward (INT)",
+    "desc": "From a set stance P01 takes a short step, catches the ball at helmet height at about 0.77 s, and breaks forward running.",
+    "verdict": "usable",
+    "use": "interception or catch by a stationary man, ball right at him, then run",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Stand_0_JumpHigh_Interception_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_0_JumpHigh_Interception_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.0,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.17 s",
+   "auto_desc": "P01 (carrier): moves 2.7 m forward, juke at 1.20 s, leap at 0.67 s, secures the ball at 1.17 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_0_JumpHigh_Interception_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.69,
+     "travel_dir_deg": -8.0,
+     "turn_deg": 7.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 1.07,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 1.2,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.7,
+       "forward_speed": 0.4,
+       "speed": 1.7,
+       "net_lateral_m": -0.39
+      },
+      "leap": {
+       "t": 0.67,
+       "air_s": 0.6,
+       "low_foot_max": 0.74,
+       "speed": 0.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.39,
+      "spin": {
+       "hips_turn": 76.0,
+       "shoulders_turn": 61.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.8,
+       "net_m": -0.39
+      },
+      "air": {
+       "lower_foot_max": 0.74,
+       "frames_both_up": 18
+      },
+      "arm_straightest": {
+       "ratio": 0.913,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing vertical leap interception",
+    "desc": "From a stand P01 jumps straight up for a high ball (0.5-1.0 s), lands, secures it at about 1.17 s and starts running forward.",
+    "verdict": "usable",
+    "use": "high-pointed interception by a defender sitting in zone; also jump-ball catch",
+    "notes": "The 'juke' at 1.2 s is just the landing and first step.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Stand_0_Jump_TurnRT180_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_0_Jump_TurnRT180_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Turns 175 deg right in place",
+   "auto_desc": "P01 (player): turns 175 deg right, holds an arm out straight at 0.07 s, leap at 0.60 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_0_Jump_TurnRT180_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.34,
+     "travel_dir_deg": -161.0,
+     "turn_deg": -175.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.6,
+       "air_s": 0.4,
+       "low_foot_max": 0.43,
+       "speed": 0.2
+      },
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.11,
+      "spin": {
+       "hips_turn": -175.0,
+       "shoulders_turn": -178.0,
+       "over_s": 1.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.2,
+       "net_m": -0.11
+      },
+      "air": {
+       "lower_foot_max": 0.43,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing jump catch, turn 180 right",
+    "desc": "From a stand P01 jumps straight up for a high ball (about 0.4-0.8 s), lands and turns about 175 deg to his right into a run.",
+    "verdict": "usable",
+    "use": "jump catch by a stationary man followed by a turn to run the other way",
+    "notes": "No ball is drawn on the sheet; the game's ball must be attached at about 0.6 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Stand_90_AboveHead_ReachBehind",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_90_AboveHead_ReachBehind.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Run backward 2.5 m, turns 234 deg left",
+   "auto_desc": "P01 (player): moves 2.5 m backward, turns 234 deg left, holds an arm out straight at 0.30 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_90_AboveHead_ReachBehind__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.5,
+     "travel_dir_deg": -153.0,
+     "turn_deg": 234.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.3
+      },
+      "backpedal": {
+       "dist": 2.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.16,
+      "spin": {
+       "hips_turn": 234.0,
+       "shoulders_turn": 231.0,
+       "over_s": 1.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.2,
+       "net_m": -1.16
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing hop, reach high behind, turn and run",
+    "desc": "P01 hops up and reaches high over his left shoulder for a ball behind him, turns about 234 deg left pulling it in (about 0.97 s), and runs off the other way.",
+    "verdict": "usable",
+    "use": "ball thrown high and behind a stationary man, then turn to run",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Stand_Knees_0_Run_Turn180_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_Knees_0_Run_Turn180_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_Knees_0_Run_Turn180_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.2,
+     "travel_dir_deg": null,
+     "turn_deg": -39.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.06,
+      "spin": {
+       "hips_turn": -39.0,
+       "shoulders_turn": -32.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.5,
+       "net_m": -0.06
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Knee-high squat catch, no turn or run",
+    "desc": "P01 stands and squats down into a low catch at knee height and holds it; the clip ends (0.97 s) just as he starts to turn.",
+    "verdict": "mislabelled",
+    "use": "low (knee-high) catch by a stationary man; would need a separate turn/run clip after it",
+    "notes": "Named Run_Turn180 but he never runs or turns 180 deg; the clip stops before the exit.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Stand_Reach_Far_L_Waist_0_Run_Turn180_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Stand_Reach_Far_L_Waist_0_Run_Turn180_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Run to his left 3.4 m, turns 142 deg left",
+   "auto_desc": "P01 (player): moves 3.4 m to his left, turns 142 deg left, holds an arm out straight at 0.33 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Stand_Reach_Far_L_Waist_0_Run_Turn180_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.37,
+     "travel_dir_deg": 103.0,
+     "turn_deg": 142.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.29,
+      "spin": {
+       "hips_turn": 151.0,
+       "shoulders_turn": 124.0,
+       "over_s": 1.0,
+       "path_turn": 83.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.0,
+       "net_m": 3.29
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Reach far left at waist, turn back and run",
+    "desc": "P01 steps and runs to his left in a curve, catches at the waist at about 0.83 s, turns about 140 deg left and runs back the other way.",
+    "verdict": "usable",
+    "use": "ball thrown wide to a receiver's left at waist height, then turn upfield",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe135_Jump_Exit0",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe135_Jump_Exit0.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Run forward 7.3 m, turns 63 deg left",
+   "auto_desc": "P01 (player): moves 7.3 m forward, turns 63 deg left, holds an arm out straight at 0.33 s, leap at 0.80 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe_135_Jump_InFront_Exit135', 'Catch_Strafe_90_Jump_InFront_Exit135']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_135_Jump_InFront_Exit45_v2",
+    "Catch_Strafe_135_Jump_InFront_Exit135",
+    "Catch_Strafe_90_Jump_InFront_Exit135"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe135_Jump_Exit0__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.35,
+     "travel_dir_deg": 19.0,
+     "turn_deg": 63.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.8,
+       "air_s": 0.4,
+       "low_foot_max": 0.45,
+       "speed": 3.9
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.53
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": 137.0,
+       "shoulders_turn": 103.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 0.5,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.45,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Copy of the running jump catch",
+    "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, lands and gathers, then turns left upfield.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+    "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe_135_Jump_InFront_Exit135 and Catch_Strafe_90_Jump_InFront_Exit135). Not a strafe: he runs forward.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_AboveHead_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_AboveHead_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.93,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.0 m",
+   "auto_desc": "P01 (player): moves 2.0 m to his left, leap at 0.40 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_AboveHead_Behind_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.96,
+     "travel_dir_deg": 94.0,
+     "turn_deg": -21.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.4,
+       "air_s": 0.13,
+       "low_foot_max": 0.28,
+       "speed": 2.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.95,
+      "spin": {
+       "hips_turn": -38.0,
+       "shoulders_turn": -55.0,
+       "over_s": 0.6,
+       "path_turn": 5.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 1.95
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.935,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Side-shuffle jump catch high behind",
+    "desc": "P01 shuffles to his left and jumps (about 0.3-0.6 s), reaching high and back for a ball behind him, then lands upright.",
+    "verdict": "usable",
+    "use": "high ball behind a receiver drifting sideways (curl/hook, zone defender)",
+    "notes": "No ball is drawn on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_AboveHead_InFront_Exit135_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_AboveHead_InFront_Exit135_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Sprint forward and left 4.8 m, turns 80 deg left",
+   "auto_desc": "P01 (player): moves 4.8 m forward and left, turns 80 deg left, holds an arm out straight at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_135_AboveHead_InFront_Exit45']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_135_AboveHead_InFront_Exit45"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_AboveHead_InFront_Exit135_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.77,
+     "travel_dir_deg": 40.0,
+     "turn_deg": 80.0,
+     "peak_speed": 7.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.09,
+      "spin": {
+       "hips_turn": 111.0,
+       "shoulders_turn": 95.0,
+       "over_s": 0.73,
+       "path_turn": 143.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 4.0,
+       "peak_right_ms": 1.2,
+       "net_m": 3.09
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Copy of the running above-head catch",
+    "desc": "P01 runs diagonally, reaches above his head for a ball in front at about 0.4-0.6 s, and turns left upfield in a crouch.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_135_AboveHead_InFront_Exit45",
+    "notes": "Duplicate of Catch_Run_135_AboveHead_InFront_Exit45 (every frame matches).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_Helmet_InStride_Exit135_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_Helmet_InStride_Exit135_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.8 m, turns 96 deg left",
+   "auto_desc": "P01 (player): moves 4.8 m forward and left, turns 96 deg left, holds an arm out straight at 0.23 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_Helmet_InStride_Exit135_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.75,
+     "travel_dir_deg": 52.0,
+     "turn_deg": 96.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.73,
+      "spin": {
+       "hips_turn": 103.0,
+       "shoulders_turn": 84.0,
+       "over_s": 0.87,
+       "path_turn": 36.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 1.0,
+       "net_m": 3.73
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "In-stride helmet-high catch, turn upfield",
+    "desc": "P01 runs diagonally, takes the ball at helmet height in stride at about 0.77 s, and turns left upfield.",
+    "verdict": "usable",
+    "use": "catch in stride on a crossing or post route",
+    "notes": "No visible bone pop on the sheet.",
+    "detector_wrong": [
+     "quality: P01 bone pop"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_Jump_InFront_Exit135",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_Jump_InFront_Exit135.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Run forward 7.3 m, turns 63 deg left",
+   "auto_desc": "P01 (player): moves 7.3 m forward, turns 63 deg left, holds an arm out straight at 1.60 s, leap at 0.80 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe135_Jump_Exit0', 'Catch_Strafe_90_Jump_InFront_Exit135']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.8,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_135_Jump_InFront_Exit45_v2",
+    "Catch_Strafe135_Jump_Exit0",
+    "Catch_Strafe_90_Jump_InFront_Exit135"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_Jump_InFront_Exit135__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.35,
+     "travel_dir_deg": 19.0,
+     "turn_deg": 63.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.8,
+       "air_s": 0.4,
+       "low_foot_max": 0.51,
+       "speed": 3.9
+      },
+      "arm_extended": {
+       "t": 1.6,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": 137.0,
+       "shoulders_turn": 126.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 0.5,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.51,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Copy of the running jump catch",
+    "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, gathers it at about 1.3 s, and turns left upfield.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+    "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe135_Jump_Exit0 and Catch_Strafe_90_Jump_InFront_Exit135).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_Knees_Behind_Exit135",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_Knees_Behind_Exit135.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 5.8 m forward, turns 293 deg right, spin at 0.67 s, cut at 1.00 s, holds an arm out straight at 0.40 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_Knees_Behind_Exit135__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.81,
+     "travel_dir_deg": 16.0,
+     "turn_deg": -293.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.67,
+       "turn": -305.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 4.2
+      },
+      "cut": {
+       "t": 1.0,
+       "path_turn": 37.0,
+       "body_turn": -71.0,
+       "side": "left",
+       "speed": 3.0
+      },
+      "arm_extended": {
+       "t": 0.4,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.6,
+      "spin": {
+       "hips_turn": -305.0,
+       "shoulders_turn": -249.0,
+       "over_s": 1.33,
+       "path_turn": 55.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 5.1,
+       "peak_right_ms": 2.7,
+       "net_m": 1.6
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Low catch behind, turn back upfield",
+    "desc": "P01 runs, reaches low and behind for a knee-high ball while turning clockwise (about 0.6-0.8 s), pulls it in, and turns upfield.",
+    "verdict": "usable",
+    "use": "low ball thrown behind the receiver, scoop and turn upfield",
+    "notes": "The turn is him reaching back for the ball, not a spin move.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Strafe_135_Waist_Reach_Exit135_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_135_Waist_Reach_Exit135_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.83 s",
+   "auto_desc": "P01 (receiver): moves 4.7 m to his left, turns 112 deg left, secures the ball at 0.83 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_135_Waist_Reach_Exit45_v1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.83,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_135_Waist_Reach_Exit45_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_135_Waist_Reach_Exit135_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.68,
+     "travel_dir_deg": 64.0,
+     "turn_deg": 112.0,
+     "peak_speed": 8.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.83,
+       "hands_together_t": 0.4,
+       "hands_gap": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.19,
+      "spin": {
+       "hips_turn": 128.0,
+       "shoulders_turn": 112.0,
+       "over_s": 0.87,
+       "path_turn": 62.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 1.9,
+       "net_m": 4.19
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.956,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Copy of the waist reach catch",
+    "desc": "P01 runs a curve to his left, catches at the waist at about 0.83 s and runs upfield.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_135_Waist_Reach_Exit45_v1",
+    "notes": "Duplicate of Catch_Run_135_Waist_Reach_Exit45_v1 (every frame matches).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_180_Waist_Bubble",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_180_Waist_Bubble.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Run forward 6.2 m, turns 59 deg right",
+   "auto_desc": "P01 (player): moves 6.2 m forward, turns 59 deg right, holds an arm out straight at 0.57 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_180_Waist_Bubble__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.25,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -59.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.57,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.06,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -87.0,
+       "over_s": 0.8,
+       "path_turn": 27.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 4.3,
+       "peak_right_ms": 0.0,
+       "net_m": -1.06
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Bubble-screen catch on the move",
+    "desc": "P01 runs forward, turns his body back toward the passer around 0.5-0.8 s while drifting, and continues on a curving path; the catch is at waist height.",
+    "verdict": "usable",
+    "use": "bubble or tunnel screen catch moving laterally",
+    "notes": "No ball is drawn on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_45_Waist_InFront_Exit90_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_45_Waist_InFront_Exit90_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Run forward and left 3.4 m, turns 55 deg left",
+   "auto_desc": "P01 (player): moves 3.4 m forward and left, turns 55 deg left, holds an arm out straight at 0.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_45_Waist_InFront_Exit90_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.42,
+     "travel_dir_deg": 37.0,
+     "turn_deg": 55.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.06,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 91.0,
+       "over_s": 0.93,
+       "path_turn": 16.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.8,
+       "net_m": 2.06
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Waist catch in front while running diagonally",
+    "desc": "P01 runs forward and left, reaches for a waist-high ball in front at about 0.43 s, and keeps running.",
+    "verdict": "usable",
+    "use": "quick slant or drag catch at the waist",
+    "notes": "No ball is drawn on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_90_Helmet_WayBehind_Exit0",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_90_Helmet_WayBehind_Exit0.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.13,
+   "n_men": 1,
+   "auto_title": "Hurdle at 3.1 m/s",
+   "auto_desc": "P01 (player): moves 2.9 m forward, turns 108 deg right, holds an arm out straight at 0.33 s, hurdle at 0.40 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "hurdle",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_90_Helmet_WayBehind_Exit0__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.86,
+     "travel_dir_deg": 28.0,
+     "turn_deg": -108.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "hurdle": {
+       "t": 0.4,
+       "air_s": 0.4,
+       "low_foot_max": 0.88,
+       "speed": 3.1
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.34,
+      "spin": {
+       "hips_turn": -112.0,
+       "shoulders_turn": -103.0,
+       "over_s": 0.83,
+       "path_turn": 20.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 1.2,
+       "net_m": 1.34
+      },
+      "air": {
+       "lower_foot_max": 0.88,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping twist for a ball way behind",
+    "desc": "P01 leaps (about 0.1-0.5 s) twisting back to reach a helmet-high ball well behind him, lands and settles in a crouch.",
+    "verdict": "usable",
+    "use": "badly thrown ball behind the receiver; acrobatic adjust",
+    "notes": "The airborne part is a leap for the ball, not a hurdle. No ball drawn.",
+    "detector_wrong": [
+     "hurdle",
+     "tag the name does not mention: hurdle"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Strafe_90_Jump_InFront_Exit135",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_90_Jump_InFront_Exit135.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Run forward 7.3 m, turns 63 deg left",
+   "auto_desc": "P01 (player): moves 7.3 m forward, turns 63 deg left, leap at 0.80 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_135_Jump_InFront_Exit45_v2', 'Catch_Strafe135_Jump_Exit0', 'Catch_Strafe_135_Jump_InFront_Exit135']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.8,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_135_Jump_InFront_Exit45_v2",
+    "Catch_Strafe135_Jump_Exit0",
+    "Catch_Strafe_135_Jump_InFront_Exit135"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_90_Jump_InFront_Exit135__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.35,
+     "travel_dir_deg": 19.0,
+     "turn_deg": 63.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.8,
+       "air_s": 0.4,
+       "low_foot_max": 0.45,
+       "speed": 3.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": 137.0,
+       "shoulders_turn": 127.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 0.5,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.45,
+       "frames_both_up": 12
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Copy of the running jump catch",
+    "desc": "P01 runs, leaps for a high ball at about 0.6-1.0 s, lands and turns left upfield.",
+    "verdict": "duplicate",
+    "use": "same as Catch_Run_135_Jump_InFront_Exit45_v2",
+    "notes": "Duplicate of Catch_Run_135_Jump_InFront_Exit45_v2 (also identical to Catch_Strafe135_Jump_Exit0 and Catch_Strafe_135_Jump_InFront_Exit135).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Catch_Strafe_90_Jump_QuickTurn_Exit180",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_90_Jump_QuickTurn_Exit180.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.17 s",
+   "auto_desc": "P01 (carrier): moves 3.5 m to his left, turns 158 deg left, juke at 2.03 s, leap at 0.77 s, secures the ball at 1.17 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_90_Jump_QuickTurn_Exit180__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.47,
+     "travel_dir_deg": 105.0,
+     "turn_deg": 158.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 0.67,
+       "hands_gap": 0.23
+      },
+      "juke": {
+       "t": 2.03,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.4,
+       "speed": 3.8,
+       "net_lateral_m": 3.35
+      },
+      "leap": {
+       "t": 0.77,
+       "air_s": 0.43,
+       "low_foot_max": 0.54,
+       "speed": 2.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.35,
+      "spin": {
+       "hips_turn": 171.0,
+       "shoulders_turn": 141.0,
+       "over_s": 1.57,
+       "path_turn": 105.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 0.0,
+       "net_m": 3.35
+      },
+      "air": {
+       "lower_foot_max": 0.54,
+       "frames_both_up": 13
+      },
+      "arm_straightest": {
+       "ratio": 0.946,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Side-step jump catch, quick turn back",
+    "desc": "P01 shuffles to his left, jumps for a high ball at about 0.6-1.0 s, secures it at 1.17 s on landing, and quickly turns about 160 deg to run back the other way.",
+    "verdict": "usable",
+    "use": "jump catch on a comeback/curl with a quick turn to run",
+    "notes": "The 'juke' at 2.03 s is just the turn into the run.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Strafe_90_Knees_Behind_Exit180",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Catch_Strafe_90_Knees_Behind_Exit180.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Run forward and left 3.5 m, turns 261 deg right",
+   "auto_desc": "P01 (player): moves 3.5 m forward and left, turns 261 deg right, holds an arm out straight at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Strafe_90_Knees_Behind_Exit180__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.51,
+     "travel_dir_deg": 56.0,
+     "turn_deg": -261.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.92,
+      "spin": {
+       "hips_turn": -261.0,
+       "shoulders_turn": -231.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 2.0,
+       "net_m": 2.92
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low catch behind, spin back upfield",
+    "desc": "P01 runs diagonally, reaches low behind him and turns about 260 deg right to scoop a knee-high ball (in hand about 1.1 s), and heads back upfield.",
+    "verdict": "usable",
+    "use": "low ball thrown behind the receiver, scoop and turn",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_AboveHead_v4",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_AboveHead_v4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.97,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 16.2 m forward, turns 73 deg left, juke at 2.10 s, holds an arm out straight at 4.70 s, leap at 0.60 s, throw at 2.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.1,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.5,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.7,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_AboveHead_v4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 16.2,
+     "travel_dir_deg": -25.0,
+     "turn_deg": 73.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 2.5,
+       "hand": "R",
+       "ball_speed": 6.5,
+       "over_shoulder": 0.38,
+       "had_ball": true
+      },
+      "juke": {
+       "t": 2.1,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 2.3,
+       "forward_speed": 3.7,
+       "speed": 4.4,
+       "net_lateral_m": -6.77
+      },
+      "leap": {
+       "t": 0.6,
+       "air_s": 0.07,
+       "low_foot_max": 0.3,
+       "speed": 5.1
+      },
+      "arm_extended": {
+       "t": 4.7,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.77,
+      "spin": {
+       "hips_turn": 138.0,
+       "shoulders_turn": 131.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 3.4,
+       "net_m": -6.77
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "High ball drop, frustrated jog back",
+    "desc": "P01 runs a curving route, reaches high over his head for the ball at about 0.6 s and it gets away; he reacts (flicks the ball away about 2.1-2.5 s) and jogs back.",
+    "verdict": "usable",
+    "use": "dropped/overthrown pass with a frustrated receiver reaction after the play",
+    "notes": "He is a receiver, not a QB; the 'throw' is a flick of the ball in disgust. The drop itself is driven by the game's ball.",
+    "detector_wrong": [
+     "throw",
+     "juke",
+     "QB",
+     "quality: P01 release off",
+     "quality: P01 release at end"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Chest_v6",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Chest_v6.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.27,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 10.5 m forward, turns 438 deg left, spin at 1.00 s, holds an arm out straight at 1.23 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.0,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Chest_v6__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.51,
+     "travel_dir_deg": -10.0,
+     "turn_deg": 438.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.0,
+       "turn": 352.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.4
+      },
+      "arm_extended": {
+       "t": 1.23,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.77,
+      "spin": {
+       "hips_turn": 352.0,
+       "shoulders_turn": 310.0,
+       "over_s": 1.97,
+       "path_turn": 6.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 4.4,
+       "net_m": -1.77
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Chest drop, turns back, walks off",
+    "desc": "P01 runs, turns back and crouches for a chest-high ball around 1.0-1.2 s, it gets away, and he circles round and walks back upright.",
+    "verdict": "usable",
+    "use": "dropped pass with a post-play walk back",
+    "notes": "The big turn is the turn back for the ball and walking round afterwards, not a spin move.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Chest_v9",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Chest_v9.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Spin: the receiver turns 350 deg counter-clockwise, ends 2.4 m to his right",
+   "auto_desc": "P01 (receiver): moves 9.3 m forward, turns 338 deg left, spin at 0.97 s, leap at 0.57 s, secures the ball at 1.83 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Chest_v9__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.33,
+     "travel_dir_deg": -15.0,
+     "turn_deg": 338.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.83,
+       "hands_together_t": 1.73,
+       "hands_gap": 0.58
+      },
+      "spin": {
+       "t": 0.97,
+       "turn": 350.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 4.3
+      },
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.13,
+       "low_foot_max": 0.3,
+       "speed": 4.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.35,
+      "spin": {
+       "hips_turn": 350.0,
+       "shoulders_turn": 327.0,
+       "over_s": 1.97,
+       "path_turn": 4.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 4.8,
+       "net_m": -2.35
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.914,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping over-shoulder try, turn back upfield",
+    "desc": "P01 runs, leaps at about 0.57 s turning back for the ball over his shoulder, lands, turns back round and keeps running; the ball dot is with him from 1.83 s.",
+    "verdict": "usable",
+    "use": "contested/over-the-shoulder attempt; drop or catch decided by the game's ball",
+    "notes": "The sheet's ball dot ends at his chest, so the drop must come from the game ball. The turn is not a spin move.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.77,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 1.27 s",
+   "auto_desc": "P01 (player): moves 8.9 m forward, turns 291 deg right, holds an arm out straight at 0.00 s, secures the ball at 1.27 s, down at 1.03 s, up at 3.03 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 5.5 m/s, head 0.58 m from the pelvis across the ground and -0.03 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.03,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.9,
+     "travel_dir_deg": -4.0,
+     "turn_deg": -291.0,
+     "peak_speed": 5.6,
+     "falls_s": [
+      1.03
+     ],
+     "getups_s": [
+      3.03
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.27,
+       "hands_together_t": 0.77,
+       "hands_gap": 0.23
+      },
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 1.03,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.67,
+      "spin": {
+       "hips_turn": -314.0,
+       "shoulders_turn": -316.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 2.6,
+       "net_m": -0.67
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 5
+      },
+      "dive": {
+       "speed": 5.5,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.03,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": -0.01,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full-layout diving incompletion, get up",
+    "desc": "P01 runs and launches a full horizontal dive at about 0.53 s, lands on his front at 1.03 s with the ball loose beside him, rolls and gets up (3.03 s).",
+    "verdict": "usable",
+    "use": "diving incompletion / ball just out of reach, then get up",
+    "notes": "A real dive: he is flat in the air before landing.",
+    "detector_wrong": [
+     "name vs motion: named a dive"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v11",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v11.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.83,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 12.5 m forward, turns 545 deg left, down at 1.23 s, up at 2.57 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 5.4 m/s, head 0.59 m from the pelvis across the ground and 0.00 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.57,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v11__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.46,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 545.0,
+     "peak_speed": 5.9,
+     "falls_s": [
+      1.23
+     ],
+     "getups_s": [
+      2.57
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.23,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.65,
+      "spin": {
+       "hips_turn": 345.0,
+       "shoulders_turn": 339.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 2.6,
+       "net_m": 0.65
+      },
+      "air": {
+       "lower_foot_max": 0.65,
+       "frames_both_up": 10
+      },
+      "dive": {
+       "speed": 5.4,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.0,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": -0.0,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion, quick get-up",
+    "desc": "P01 runs and dives forward at about 0.87 s, lands on his front at 1.23 s, pops up by 2.57 s, then stands and walks around until the end.",
+    "verdict": "usable",
+    "use": "diving incompletion with a quick get-up and post-play reaction",
+    "notes": "A real dive. After about 3.5 s he is just standing/walking around.",
+    "detector_wrong": [
+     "name vs motion: named a dive"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v5",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.73,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 7.5 m forward, turns 263 deg right, down at 1.30 s, up at 5.97 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 4.7 m/s, head 0.59 m from the pelvis across the ground and 0.05 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.97,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.52,
+     "travel_dir_deg": -20.0,
+     "turn_deg": -263.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      1.3
+     ],
+     "getups_s": [
+      5.97
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.3,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.56,
+      "spin": {
+       "hips_turn": -177.0,
+       "shoulders_turn": 164.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 3.0,
+       "net_m": -2.56
+      },
+      "air": {
+       "lower_foot_max": 0.81,
+       "frames_both_up": 10
+      },
+      "dive": {
+       "speed": 4.7,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.05,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": -0.03,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion, slow get-up",
+    "desc": "P01 leaps into a full layout dive at about 0.73 s, lands on his front at 1.3 s, rolls to sit, and slowly gets up by 5.97 s.",
+    "verdict": "usable",
+    "use": "diving incompletion with a slow, dejected get-up",
+    "notes": "A real dive.",
+    "detector_wrong": [
+     "name vs motion: named a dive"
+    ]
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v8",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v8.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.2,
+   "n_men": 1,
+   "auto_title": "Stumble: the player lurches forward 5.4 m, goes onto front, ends standing",
+   "auto_desc": "P01 (player): moves 8.8 m forward, turns 64 deg right, holds an arm out straight at 0.77 s, stumble at 1.17 s, secures the ball at 1.37 s, down at 1.17 s, up at 4.67 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive; his fall: 5.1 m/s, head 0.58 m from the pelvis across the ground and -0.07 m above it"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.67,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v8__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.78,
+     "travel_dir_deg": 1.0,
+     "turn_deg": -64.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      1.17
+     ],
+     "getups_s": [
+      4.67
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.37,
+       "hands_gap": 0.21
+      },
+      "arm_extended": {
+       "t": 0.77,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "stumble": {
+       "t": 1.17,
+       "fwd_before_down": 5.4,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": false
+      },
+      "goes_down": {
+       "t": 1.17,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.08,
+      "spin": {
+       "hips_turn": -56.0,
+       "shoulders_turn": -59.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.32
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.0,
+       "net_m": 0.08
+      },
+      "air": {
+       "lower_foot_max": 0.91,
+       "frames_both_up": 14
+      },
+      "dive": {
+       "speed": 5.1,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.07,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": -0.08,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full-layout dive, lies down, gets up",
+    "desc": "P01 launches a long horizontal dive at about 0.57 s, lands flat on his front at 1.17 s with the ball beside him, lies there, then pushes up and stands (4.67 s).",
+    "verdict": "usable",
+    "use": "diving incompletion or diving catch at full extension",
+    "notes": "This is a dive, not a stumble.",
+    "detector_wrong": [
+     "stumble",
+     "name vs motion: named a dive"
+    ]
+   }
+  },
+  {
+   "capture": "EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 4,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.6 s, the defender ends crouched",
+   "auto_desc": "First contact at 0.00 s. P01 (receiver): moves 6.6 m forward, juke at 0.70 s, secures the ball at 1.60 s, gets past P02 on his right at 1.40 s, ends standing. P01_2 (defender): moves 3.1 m forward and left, misses P02 at 1.43 s, gets past P02 on his right at 1.33 s, ends crouched. P02 (receiver): moves 2.5 m backward, turns 79 deg right, juke at 2.07 s, secures the ball at 2.07 s, ends standing. P02_2 (receiver): moves 2.5 m backward, turns 76 deg right, juke at 2.00 s, secures the ball at 2.10 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_2"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "beats man",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "whiff",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P02_2"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "juke",
+     "men": [
+      "P02_2"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.1,
+     "what": "ball secured",
+     "men": [
+      "P02_2"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.6,
+     "travel_dir_deg": 10.0,
+     "turn_deg": -21.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.6,
+       "hands_together_t": 1.6,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.7,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.0,
+       "forward_speed": 0.6,
+       "speed": 2.1,
+       "net_lateral_m": 1.11
+      },
+      "beats_man": {
+       "t": 1.4,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.92,
+       "past": 8.58
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.11,
+      "spin": {
+       "hips_turn": -59.0,
+       "shoulders_turn": -52.0,
+       "over_s": 1.43,
+       "path_turn": 75.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.3,
+       "net_m": 1.11
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.919,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P01_2": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1__P01_2",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.11,
+     "travel_dir_deg": 45.0,
+     "turn_deg": 13.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.33,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.93,
+       "past": 2.33
+      },
+      "whiff": {
+       "t": 1.43,
+       "on": "P02",
+       "closest": 0.81,
+       "closest_reach": 0.3,
+       "closing_speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.2,
+      "spin": {
+       "hips_turn": 38.0,
+       "shoulders_turn": 50.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.6,
+       "net_m": 2.2
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.919,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.54,
+     "travel_dir_deg": -171.0,
+     "turn_deg": -79.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.07,
+       "hands_together_t": 2.0,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 2.07,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.1,
+       "forward_speed": 0.8,
+       "speed": 3.2,
+       "net_lateral_m": -0.38
+      },
+      "backpedal": {
+       "dist": 2.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.38,
+      "spin": {
+       "hips_turn": -106.0,
+       "shoulders_turn": -71.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.3,
+       "net_m": -0.38
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.929,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02_2": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Draw_RH0or2_TR_Dropback_v1__P02_2",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.51,
+     "travel_dir_deg": -172.0,
+     "turn_deg": -76.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.1,
+       "hands_together_t": 2.03,
+       "hands_gap": 0.27
+      },
+      "juke": {
+       "t": 2.0,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.1,
+       "forward_speed": 0.8,
+       "speed": 3.2,
+       "net_lateral_m": -0.35
+      },
+      "backpedal": {
+       "dist": 2.51
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.35,
+      "spin": {
+       "hips_turn": -107.0,
+       "shoulders_turn": -70.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.3,
+       "net_m": -0.35
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.906,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun HB draw handoff (two takes overlaid)",
+    "desc": "P02 (QB, overlaid by P02_2) drops back and hands off around 1.4-1.6 s to P01 (HB, overlaid by P01_2), who runs right with the ball; the two pairs are the RH0 and RH2 versions recorded together.",
+    "verdict": "usable",
+    "use": "shotgun HB draw handoff exchange (QB and HB)",
+    "notes": "usable window: 0.00-2.10 s",
+    "detector_wrong": [
+     "whiff",
+     "defender",
+     "contested catch",
+     "tag the name does not mention: whiff",
+     "beats_man",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "EvenRight_SG_HB_Sweep_RH7_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\EvenRight_SG_HB_Sweep_RH7_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.17,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "P01 (receiver): moves 6.1 m to his right, turns 50 deg right, secures the ball at 1.33 s, gets past P02 on his left at 0.57 s, ends crouched. P02 (defender): turns 66 deg right, misses P01 at 1.27 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Sweep_RH7_TR_Dropback_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.13,
+     "travel_dir_deg": -66.0,
+     "turn_deg": -50.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.24
+      },
+      "beats_man": {
+       "t": 0.57,
+       "man": "P02",
+       "side": "left",
+       "lateral": 2.44,
+       "past": 2.51
+      },
+      "lateral": {
+       "dist": 6.13,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.58,
+      "spin": {
+       "hips_turn": -72.0,
+       "shoulders_turn": -48.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.2,
+       "net_m": -5.58
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Sweep_RH7_TR_Dropback_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.31,
+     "travel_dir_deg": 166.0,
+     "turn_deg": -66.0,
+     "peak_speed": 0.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.27,
+       "on": "P01",
+       "closest": 1.03,
+       "closest_reach": 0.38,
+       "closing_speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.07,
+      "spin": {
+       "hips_turn": -83.0,
+       "shoulders_turn": -88.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.1,
+       "net_m": 0.07
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun HB sweep handoff",
+    "desc": "P01 (HB) runs past P02 (shotgun QB), takes the handoff at about 1.3 s and runs off on the sweep; P02 turns away into a dropback.",
+    "verdict": "usable",
+    "use": "shotgun HB sweep handoff exchange",
+    "notes": "usable window: 0.00-1.90 s",
+    "detector_wrong": [
+     "whiff",
+     "defender",
+     "contested catch",
+     "tag the name does not mention: whiff"
+    ]
+   }
+  },
+  {
+   "capture": "FBJUN06_0604_1_DB_WR_S_Jostle_Behind",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\FBJUN06_0604_1_DB_WR_S_Jostle_Behind.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 2,
+   "auto_title": "2 men: run forward and right 5.7 m",
+   "auto_desc": "First contact at 0.33 s. P01 (player): moves 5.7 m forward and right, ends standing. P02 (player): moves 6.1 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.33,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0604_1_DB_WR_S_Jostle_Behind__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.66,
+     "travel_dir_deg": -54.0,
+     "turn_deg": -31.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.59,
+      "spin": {
+       "hips_turn": -34.0,
+       "shoulders_turn": -18.0,
+       "over_s": 0.87,
+       "path_turn": 2.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 4.5,
+       "net_m": -4.59
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.856,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0604_1_DB_WR_S_Jostle_Behind__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.11,
+     "travel_dir_deg": -5.0,
+     "turn_deg": -5.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.51,
+      "spin": {
+       "hips_turn": 27.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.27,
+       "path_turn": 6.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.9,
+       "net_m": -0.51
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.885,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "DB and WR hand-fight on a streak",
+    "desc": "P01 and P02 run a streak side by side, pushing and jostling each other with their hands from about 0.33 s.",
+    "verdict": "usable",
+    "use": "press/trail coverage hand-fighting on a deep route; contact before the ball arrives",
+    "notes": "Only 1.2 s. The ball dot on P01 early on is wrong; no ball is in play. Can't tell from the sheet which man is the DB.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FB_Normal_Strong_FB_Dive_RH0_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\FB_Normal_Strong_FB_Dive_RH0_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.0,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.6 s, the defender stays up",
+   "auto_desc": "P01 (defender): moves 4.4 m forward, misses P02 at 1.00 s, gets past P02 on his right at 0.97 s, ends standing. P02 (receiver): moves 5.8 m backward, turns 81 deg right, juke at 1.60 s, secures the ball at 1.63 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive, but nobody goes down",
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.87,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FB_Normal_Strong_FB_Dive_RH0_TR_Dropback_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.37,
+     "travel_dir_deg": 9.0,
+     "turn_deg": -13.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.97,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.92,
+       "past": 3.15
+      },
+      "whiff": {
+       "t": 1.0,
+       "on": "P02",
+       "closest": 0.88,
+       "closest_reach": 0.43,
+       "closing_speed": 5.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.68,
+      "spin": {
+       "hips_turn": -34.0,
+       "shoulders_turn": -9.0,
+       "over_s": 0.8,
+       "path_turn": 13.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.3,
+       "net_m": 0.68
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FB_Normal_Strong_FB_Dive_RH0_TR_Dropback_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.75,
+     "travel_dir_deg": -164.0,
+     "turn_deg": -81.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.63,
+       "hands_together_t": 1.63,
+       "hands_gap": 0.29
+      },
+      "juke": {
+       "t": 1.6,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.2,
+       "forward_speed": 1.9,
+       "speed": 3.7,
+       "net_lateral_m": -1.56
+      },
+      "backpedal": {
+       "dist": 5.75
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.56,
+      "spin": {
+       "hips_turn": -146.0,
+       "shoulders_turn": -121.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 3.2,
+       "net_m": -1.56
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center FB dive handoff",
+    "desc": "P02 (QB) opens and drops back, handing off at about 0.9-1.0 s to P01 (FB), who drives forward from his stance with the ball.",
+    "verdict": "usable",
+    "use": "FB dive handoff from under center",
+    "notes": "usable window: 0.00-1.60 s",
+    "detector_wrong": [
+     "whiff",
+     "defender",
+     "receiver",
+     "name vs motion: named a dive, but nobody goes down",
+     "tag the name does not mention: whiff"
+    ]
+   }
+  },
+  {
+   "capture": "FB_Normal_UC_FB_Dive_RH0_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\FB_Normal_UC_FB_Dive_RH0_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.20 s",
+   "auto_desc": "P01 (receiver): moves 5.5 m forward, secures the ball at 1.20 s, gets past P02 on his right at 1.20 s, ends standing. P02 (receiver): moves 4.8 m backward, turns 274 deg left, juke at 1.20 s, secures the ball at 2.10 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.2,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.1,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FB_Normal_UC_FB_Dive_RH0_TL_Dropback_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.53,
+     "travel_dir_deg": -11.0,
+     "turn_deg": -14.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.2,
+       "hands_together_t": 1.17,
+       "hands_gap": 0.2
+      },
+      "beats_man": {
+       "t": 1.2,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.87,
+       "past": 5.14
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.05,
+      "spin": {
+       "hips_turn": 18.0,
+       "shoulders_turn": -16.0,
+       "over_s": 0.83,
+       "path_turn": 31.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.9,
+       "net_m": -1.05
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FB_Normal_UC_FB_Dive_RH0_TL_Dropback_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.78,
+     "travel_dir_deg": 177.0,
+     "turn_deg": 274.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.1,
+       "hands_together_t": 2.03,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 1.2,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 1.9,
+       "speed": 2.5,
+       "net_lateral_m": 0.27
+      },
+      "backpedal": {
+       "dist": 4.78
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.27,
+      "spin": {
+       "hips_turn": 229.0,
+       "shoulders_turn": 246.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.5,
+       "net_m": 0.27
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center FB dive handoff",
+    "desc": "P02 (QB) opens and drops back, handing off at about 1.0-1.2 s to P01 (FB), who drives forward from his stance with the ball.",
+    "verdict": "usable",
+    "use": "FB dive handoff from under center",
+    "notes": "usable window: 0.00-1.87 s",
+    "detector_wrong": [
+     "receiver",
+     "name vs motion: named a dive, but nobody goes down"
+    ]
+   }
+  }
+ ]
+}

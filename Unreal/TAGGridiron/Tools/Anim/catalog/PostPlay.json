@@ -1363,7 +1363,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: big win, fist up",
+   "desc": "Single standing pose of P01 with one arm raised by his head in a celebration.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Angry_Var1__MG01": {
   "category": "PostPlay",
@@ -1467,7 +1475,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: angry",
+   "desc": "Single standing pose of P01 leaning slightly forward with an arm out in front.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Angry_Var2__MG01": {
   "category": "PostPlay",
@@ -1571,7 +1587,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: angry, bent forward",
+   "desc": "Single pose of P01 bent forward at the waist with arms down in front.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Angry_Var3__MG01": {
   "category": "PostPlay",
@@ -1675,7 +1699,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: angry, arms tucked",
+   "desc": "Single standing pose of P01 upright with his arms bent in front of his body.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Clap_Happy_Var1__MG01": {
   "category": "PostPlay",
@@ -1779,7 +1811,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: clapping",
+   "desc": "Single standing pose of P01 with both hands together in front of his chest, mid-clap.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "detector_wrong": [
+    "role: P01 carrier (no ball; a coach pose)"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Frustration_Var1__MG01": {
   "category": "PostPlay",
@@ -1883,7 +1926,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: frustration",
+   "desc": "Single standing pose of P01 with an arm thrown out forward in frustration.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_HandsHead_Frustrated_Var1__MG01": {
   "category": "PostPlay",
@@ -1987,7 +2038,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: hands on head",
+   "desc": "Single standing pose of P01 with a hand up on his head in frustration.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "detector_wrong": [
+    "role: P01 carrier (no ball; a coach pose)"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Pensive_Var1__MG01": {
   "category": "PostPlay",
@@ -2091,7 +2153,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: pensive, hand to chin",
+   "desc": "Single standing pose of P01 with one hand raised to his chin.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "detector_wrong": [
+    "role: P01 carrier (no ball; a coach pose)"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Point_Neutral_Var1__MG01": {
   "category": "PostPlay",
@@ -2195,7 +2268,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: neutral, arm forward",
+   "desc": "Single standing pose of P01 with one arm held forward (a point/gesture).",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Stand_Frustrated_Var1__MG01": {
   "category": "PostPlay",
@@ -2299,7 +2380,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: standing frustrated",
+   "desc": "Single upright standing pose of P01 with his arms hanging slightly forward.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Stand_Neutral_Var1__MG01": {
   "category": "PostPlay",
@@ -2403,7 +2492,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: standing neutral",
+   "desc": "Single upright neutral standing pose of P01, hands at his hips.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Talk_Var1__MG01": {
   "category": "PostPlay",
@@ -2507,7 +2604,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: talking",
+   "desc": "Single standing pose of P01 with one forearm raised in a talking gesture.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Talk_Var2__MG01": {
   "category": "PostPlay",
@@ -2611,7 +2716,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: talking, hand at side",
+   "desc": "Single standing pose of P01 with a hand held out to the side at waist height.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "detector_wrong": [
+    "role: P01 carrier (no ball; a coach pose)"
+   ],
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Talk_Var3__MG01": {
   "category": "PostPlay",
@@ -2715,7 +2831,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: talking, arm out",
+   "desc": "Single standing pose of P01 with one arm extended forward in a talking gesture.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Coach_Walk_Neutral_Var1__MG01": {
   "category": "PostPlay",
@@ -2819,7 +2943,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach walk, one frozen frame",
+   "desc": "Single pose of P01 caught mid-stride; there is no walk cycle, only one frame.",
+   "verdict": "unusable",
+   "use": "none as a walk; at most a mid-stride key",
+   "notes": "Only 2 identical frames (0.07 s) of a clip named as a walk, so it cannot play as a walk and a held mid-stride pose would look frozen.",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Neutral_Coaches_Var1__MG01": {
   "category": "PostPlay",
@@ -2923,7 +3055,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach pose: neutral, arm raised",
+   "desc": "Single standing pose of P01 with one forearm raised in front.",
+   "verdict": "usable",
+   "use": "sideline coach idle pose, post-play coach reaction cut-ins",
+   "notes": "Single-frame body pose (2 identical frames, 0.07 s); hold it as a static sideline coach pose (the FE/MG01 name suggests it drives a facial clip).",
+   "batch": "low_all_020"
+  }
  },
  "2013_FE_Neutral_Coaches_Var2__MG01": {
   "category": "PostPlay",
@@ -3027,7 +3167,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach standing, hands at chest",
+   "desc": "P01 stands upright with both forearms raised in front of his chest as if holding a play sheet. A single held pose.",
+   "verdict": "usable",
+   "use": "sideline coach idle",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend; the ball dot is the hands, P01 is a coach not a carrier",
+   "detector_wrong": [
+    "role: carrier"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_Neutral_Coaches_Var3__MG01": {
   "category": "PostPlay",
@@ -3131,7 +3282,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach bent over, hands toward knees",
+   "desc": "P01 stands bent forward at the waist, knees flexed, arms hanging toward his knees. A single held pose.",
+   "verdict": "usable",
+   "use": "sideline coach idle, watching a play",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend",
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_PlayerCoach_Conference_Var1": {
   "category": "PostPlay",
@@ -3235,7 +3394,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Standing, one hand up at the head",
+   "desc": "P01 stands upright with one hand raised to the side of his head (headset/helmet). A single held pose.",
+   "verdict": "usable",
+   "use": "sideline coach/player conference idle",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend",
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_SidelinePlayer_Deject_Var1": {
   "category": "PostPlay",
@@ -3339,7 +3506,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dejected player seated, head down",
+   "desc": "P01 sits (pelvis ~0.5 m, thighs level as on a bench) leaning forward with elbows toward his knees, head down. A single held pose.",
+   "verdict": "usable",
+   "use": "bench player after a loss/turnover (needs a bench to sit on)",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend; seated pose, not a crouch - needs a bench under him",
+   "detector_wrong": [
+    "end state: crouched"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_SidelinePlayer_Deject_Var2": {
   "category": "PostPlay",
@@ -3443,7 +3621,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Dejected player on one knee",
+   "desc": "P01 kneels on one knee, torso leaning forward, head down. A single held pose.",
+   "verdict": "usable",
+   "use": "sideline dejection after a score against / lost game",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend",
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_SidelinePlayer_LooksUp_Var1": {
   "category": "PostPlay",
@@ -3547,7 +3733,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Sideline player standing, hand to face, looking up",
+   "desc": "P01 stands with one foot forward and a hand raised to his chin/face, looking up (at the scoreboard). A single held pose.",
+   "verdict": "usable",
+   "use": "sideline player reaction, watching the big screen",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend",
+   "batch": "low_all_021"
+  }
  },
  "2013_FE_Victory_Coach_Var1__MG01": {
   "category": "PostPlay",
@@ -3651,7 +3845,18 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Coach crouched lunge, fist up",
+   "desc": "P01 is in a low forward lunge (pelvis ~0.78 m) with one arm raised by his head, a celebrating fist-pump pose. A single held pose.",
+   "verdict": "usable",
+   "use": "coach celebration on the sideline after a big play",
+   "notes": "single-frame pose; hold it as a static idle (sideline crowd/bench filler); no motion to blend",
+   "detector_wrong": [
+    "end state: standing"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "2014_Coach_Angry_Var2__C01": {
   "category": "PostPlay",
@@ -4179,7 +4384,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Get up from back, walk away",
+   "desc": "P01 starts lying on his back, sits up, rolls to his feet by about 1.1 s, and walks off turning back to his left. No clear hand-over of the ball to anyone is visible.",
+   "verdict": "usable",
+   "use": "carrier getting up after being tackled onto his back, then walking back to the huddle",
+   "notes": "the 'hand ball to ref' gesture isn't readable on the sheet (no ref in the capture); treat it as a get-up and walk-off",
+   "batch": "low_all_021"
+  }
  },
  "2man_Secure_Catch_Def_Under_ReachUpSideline_v1": {
   "category": "PostPlay",
@@ -4468,7 +4681,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested catch over a defender, defender falls",
+   "desc": "P01 (defender) and P02 (receiver) run side by side, both leap at about 1.1 s; P02 comes down with the ball at 1.8 s and runs on, while P01 stumbles and goes down on his front.",
+   "verdict": "usable",
+   "use": "contested sideline catch won by the receiver; defender's failed breakup/fall",
+   "notes": "P02's 'spin' is his body turning in the air as he goes up for the ball, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "C00BHAK2_sideline_NCAA": {
   "category": "PostPlay",
@@ -5802,7 +6026,18 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Over-the-shoulder catch above head",
+   "desc": "P01 runs a diagonal, turns his upper body back to look for the ball, catches it above his head at about 1.3 s, tucks it and keeps going.",
+   "verdict": "usable",
+   "use": "receiver catching a deep ball over the shoulder near the sideline",
+   "notes": "the 'spin' is the look-back turn toward the ball and back upfield, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_135_Chest_Bobble_Sideline": {
   "category": "PostPlay",
@@ -7309,7 +7544,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_90_Jump_InFrontFall_Sideline', 'Catch_Strafe_90_Jump_InFrontFall_Sideline_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, falls, gets up",
+   "desc": "Same motion as Catch_Run_90_Jump_InFrontFall_Sideline: P01 runs, leaps high with arms up, catches at the top, comes down onto the turf by 1.4 s and gets back up by 3.1 s, walking off with the ball.",
+   "verdict": "duplicate",
+   "use": "leaping catch with a fall",
+   "notes": "duplicate of Catch_Run_90_Jump_InFrontFall_Sideline (identical sheet); the 'InStride' name doesn't fit - he falls",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_135_Jump_InStride_Sideline_v1": {
   "category": "PostPlay",
@@ -9976,7 +10219,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Running catch at the chest",
+   "desc": "P01 runs forward, the ball arrives in front of him around 1.5-1.8 s and he catches it at chest height in stride, then keeps running.",
+   "verdict": "usable",
+   "use": "receiver catching in stride on a crossing/out route",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_90_Jump_BehindFall_Sideline": {
   "category": "PostPlay",
@@ -10297,7 +10547,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InStride_Sideline', 'Catch_Strafe_90_Jump_InFrontFall_Sideline_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, falls, gets up",
+   "desc": "P01 runs, leaps high with both arms up and catches at the top, comes down and falls to the turf by 1.4 s (seated/on his side), then gets back up by 3.1 s and walks off with the ball.",
+   "verdict": "usable",
+   "use": "high-point catch where the receiver goes to the ground then gets up",
+   "notes": "Catch_Run_135_Jump_InStride_Sideline and Catch_Strafe_90_Jump_InFrontFall_Sideline_v1 are identical copies; keep this one",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_90_Jump_InFront_Sideline_v1": {
   "category": "PostPlay",
@@ -10574,7 +10832,15 @@
   "review": [
    "near-duplicate of ['Catch_Strafe_90_Jump_InStrideFall_Sideline_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, falls to the turf",
+   "desc": "P01 runs, leaps with arms up, catches at about 1.0 s, falls forward to the turf by 1.4 s and ends on his hands and knees.",
+   "verdict": "usable",
+   "use": "high-point catch where the receiver goes down and stays down (tackle-free end of play)",
+   "notes": "Catch_Strafe_90_Jump_InStrideFall_Sideline_v1 is an identical copy; keep this one",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_90_Waist_InFront_Sideline_v1": {
   "category": "PostPlay",
@@ -10843,7 +11109,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Turn-back catch at the waist",
+   "desc": "P01 runs forward, turns back to his left to face the ball, catches it at the waist at about 1.4 s, and turns back upfield to keep running.",
+   "verdict": "usable",
+   "use": "receiver turning back for an underthrown ball",
+   "notes": "the 'spin' is the turn back to face the ball and around again, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "Catch_Run_AboveHead_Sideline_Rac_Average_v1": {
   "category": "PostPlay",
@@ -13317,7 +13594,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Catch behind, at the helmet, while drifting",
+   "desc": "P01 moves to his left while turned back toward the ball, reaches up behind his helmet around 1.0 s, then turns to face his travel and settles upright.",
+   "verdict": "usable",
+   "use": "receiver adjusting to a ball thrown behind him near the sideline",
+   "notes": "no ball-secured moment detected; the 'spin' is the turn back for the ball",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "Catch_Strafe_135_Helmet_Sideline_Reach_v1": {
   "category": "PostPlay",
@@ -15639,7 +15927,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_135_Jump_InStride_Sideline', 'Catch_Run_90_Jump_InFrontFall_Sideline']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, falls, gets up",
+   "desc": "Same motion as Catch_Run_90_Jump_InFrontFall_Sideline: P01 leaps, catches, falls to the turf and gets back up.",
+   "verdict": "duplicate",
+   "use": "leaping catch with a fall",
+   "notes": "duplicate of Catch_Run_90_Jump_InFrontFall_Sideline (identical sheet)",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Strafe_90_Jump_InStrideFall_Sideline_v1": {
   "category": "PostPlay",
@@ -15798,7 +16094,15 @@
   "review": [
    "near-duplicate of ['Catch_Run_90_Jump_InStrideFall_Sideline_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Leaping catch, falls to the turf",
+   "desc": "Same motion as Catch_Run_90_Jump_InStrideFall_Sideline_v1: P01 leaps, catches, falls and ends on hands and knees.",
+   "verdict": "duplicate",
+   "use": "leaping catch ending on the ground",
+   "notes": "duplicate of Catch_Run_90_Jump_InStrideFall_Sideline_v1 (identical sheet)",
+   "batch": "low_all_021"
+  }
  },
  "Catch_Strafe_90_Knees_Fall_Sideline": {
   "category": "PostPlay",
@@ -22745,7 +23049,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Ref sprint cycle, root runs backward",
+   "desc": "P01 runs a forward sprint stride facing right, but his root travels 4.5 m backward and to his left over 0.7 s, opposite to where he faces.",
+   "verdict": "unusable",
+   "use": "only as an in-place sprint cycle with the root motion thrown away",
+   "notes": "body and root disagree: forward running pose while the root moves backward at ~6 m/s (moonwalk) - would look wrong with root motion",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "MG_Ref_D5_Run": {
   "category": "PostPlay",
@@ -23800,7 +24115,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand to jog, glancing right",
+   "desc": "P01 starts standing, steps off into a jog straight ahead, turning his body to look over his right side for a moment before facing forward again.",
+   "verdict": "usable",
+   "use": "non-carrier leaving the pile/jogging back to the huddle after the whistle",
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D1_Var2": {
   "category": "PostPlay",
@@ -24019,7 +24341,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand to jog forward",
+   "desc": "P01 starts standing and breaks into a jog straight ahead, 3.4 m.",
+   "verdict": "usable",
+   "use": "non-carrier jogging off after the play",
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D1_Var4": {
   "category": "PostPlay",
@@ -25174,7 +25503,17 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand to jog forward-right",
+   "desc": "P01 stands for about 0.8 s, then jogs off diagonally forward and to his right.",
+   "verdict": "usable",
+   "use": "post-play jog to the huddle at an angle",
+   "detector_wrong": [
+    "arm extended"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D2_Var6": {
   "category": "PostPlay",
@@ -25416,7 +25755,15 @@
   "review": [
    "near-duplicate of ['NonBC_PostPlay_15_Stand_To_Jog_D8_Var7']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand to jog forward-right",
+   "desc": "P01 stands, turns about 45 deg to his right and walks then jogs off on that diagonal.",
+   "verdict": "usable",
+   "use": "post-play walk/jog to the huddle at an angle",
+   "notes": "mirror of NonBC_PostPlay_15_Stand_To_Jog_D8_Var7 (same motion to the left); keep both for the two sides",
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D2_Var8": {
   "category": "PostPlay",
@@ -25993,7 +26340,14 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn right, run off",
+   "desc": "P01 stands, turns about 90 deg to his right and runs 9.9 m in that direction.",
+   "verdict": "usable",
+   "use": "post-play run off to the sideline / huddle to the right",
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D3_Var5": {
   "category": "PostPlay",
@@ -26792,7 +27146,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn back right, jog off",
+   "desc": "P01 stands, turns about 140 deg to his right and jogs away back and to his right, facing where he goes.",
+   "verdict": "usable",
+   "use": "post-play jog back to the huddle behind him",
+   "notes": "he turns and faces his travel; it is not a backpedal",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D4_Var5": {
   "category": "PostPlay",
@@ -27465,7 +27830,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn around left, jog off",
+   "desc": "P01 stands, turns around to his left and jogs away in the direction he started with his back to, 7.2 m.",
+   "verdict": "usable",
+   "use": "post-play jog back to the huddle",
+   "notes": "faces his travel after the turn; not a backpedal",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D5_Var3": {
   "category": "PostPlay",
@@ -27834,7 +28210,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn around left, run off",
+   "desc": "P01 stands, turns around to his left and runs back the way he faced, 9.1 m.",
+   "verdict": "usable",
+   "use": "post-play run back to the huddle",
+   "notes": "faces his travel after the turn; not a backpedal",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D5_Var6": {
   "category": "PostPlay",
@@ -27961,7 +28348,18 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand, turn around right, jog off",
+   "desc": "P01 stands, turns around to his right and jogs back the way he faced, 5.9 m.",
+   "verdict": "usable",
+   "use": "post-play jog back to the huddle",
+   "notes": "faces his travel after the turn; not a backpedal; flagged truncated (ends mid-stride)",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "NonBC_PostPlay_15_Stand_To_Jog_D5_Var7": {
   "category": "PostPlay",
@@ -28439,7 +28837,15 @@
   "review": [
    "near-duplicate of ['NonBC_PostPlay_15_Stand_To_Jog_D2_Var7']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stand to jog forward-left",
+   "desc": "P01 stands, turns about 45 deg to his left and walks then jogs off on that diagonal.",
+   "verdict": "usable",
+   "use": "post-play walk/jog to the huddle at an angle",
+   "notes": "mirror of NonBC_PostPlay_15_Stand_To_Jog_D2_Var7; keep both for the two sides",
+   "batch": "low_all_021"
+  }
  },
  "PTM_Loco_PostPlay_FWD_0_Constant_Jog_Slow_Loop_Gunn": {
   "category": "PostPlay",
@@ -30722,7 +31128,18 @@
    "tag the name does not mention: spin",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Penalized player protests, walks around",
+   "desc": "P01 walks in a small loop gesturing with his arms (arguing a call), turns back and forth, then walks off to his left over 13 s.",
+   "verdict": "usable",
+   "use": "player reacting to a flag against him / arguing with the ref",
+   "notes": "the 'spin' is slow turning while he paces, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_16_OTF_Reaction_Penalized_v05": {
   "category": "PostPlay",
@@ -31998,7 +32415,18 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Fouled player gestures, paces",
+   "desc": "P01 steps forward with arms out appealing, paces around turning in place, and gestures again over 9 s.",
+   "verdict": "usable",
+   "use": "player appealing for a flag after being fouled (late hit, holding)",
+   "notes": "the 'spin' is pacing turns, not a spin move",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D1_v01": {
   "category": "PostPlay",
@@ -32212,7 +32640,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents face off and jaw",
+   "desc": "P01 and P02 walk up to each other, meet chest to chest at about 0.5 s, circle and jaw with arms gesturing, separate, come together again around 4-5 s, then walk apart.",
+   "verdict": "usable",
+   "use": "post-play trash talk / shoving between opponents",
+   "notes": "P02's track ends before P01's (only P01 shown at the end)",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D1_v02": {
   "category": "PostPlay",
@@ -33238,7 +33677,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents walk together jawing",
+   "desc": "P01 and P02 come together at about 1 s and walk side by side, P01 gesturing at P02, then they drift apart by 7 s.",
+   "verdict": "usable",
+   "use": "post-play jawing walking back to the huddles",
+   "notes": "no ball in this clip",
+   "detector_wrong": [
+    "secures_ball"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D5_v01": {
   "category": "PostPlay",
@@ -33634,7 +34084,14 @@
    "quality: P01 bone pop",
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponent gets in his face",
+   "desc": "P02 comes up behind P01, they meet chest to chest around 2-7 s with P01 gesturing, then P01 walks away to the right.",
+   "verdict": "usable",
+   "use": "post-play confrontation / taunting between opponents",
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D7_v01": {
   "category": "PostPlay",
@@ -33848,7 +34305,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents meet, shove and circle",
+   "desc": "P02 walks in from P01's left, they meet at about 1 s, go chest to chest and circle each other with some shoving until about 5.5 s, then split and walk off.",
+   "verdict": "usable",
+   "use": "post-play scuffle / shoving",
+   "notes": "P02's track ends before P01's (only P01 shown at 7.1 s)",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D7_v02": {
   "category": "PostPlay",
@@ -34282,7 +34750,18 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents bump and walk apart",
+   "desc": "P02 walks in from P01's left, they bump chest to chest from 0.7 to 2.3 s, then P02 walks off to the left and P01 walks on to the right.",
+   "verdict": "usable",
+   "use": "post-play chest bump / words between opponents",
+   "notes": "P02's track ends at about 4.5 s",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Negative_D7_v04": {
   "category": "PostPlay",
@@ -35046,7 +35525,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents meet and shake hands",
+   "desc": "P01 and P02 walk toward each other, meet at about 1.4 s for a handshake/hug, then part and walk away from each other.",
+   "verdict": "usable",
+   "use": "post-play sportsmanship between opponents, end-of-game handshake",
+   "notes": "P02's track ends before P01's",
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Neutral_D3_v01": {
   "category": "PostPlay",
@@ -35260,7 +35747,17 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents meet and walk on",
+   "desc": "P02 walks in from P01's left, they touch briefly at about 1 s (pat/handshake), walk side by side, then part.",
+   "verdict": "usable",
+   "use": "post-play friendly exchange between opponents",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Neutral_D3_v02": {
   "category": "PostPlay",
@@ -35489,7 +35986,17 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents cross, hug, part",
+   "desc": "P02 walks in toward P01, they meet at about 1 s and embrace/shake hands until about 2.5 s, then walk off in different directions.",
+   "verdict": "usable",
+   "use": "post-play hug/handshake between opponents",
+   "detector_wrong": [
+    "beats_man"
+   ],
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Neutral_D3_v03": {
   "category": "PostPlay",
@@ -35683,7 +36190,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Opponents meet, pat, part",
+   "desc": "P02 walks in from P01's left, they meet at about 1.6-2.6 s with a pat/handshake, then P01 turns back and P02 walks off down the field.",
+   "verdict": "usable",
+   "use": "post-play friendly exchange between opponents",
+   "batch": "low_all_021"
+  }
  },
  "PostPlay_2Man_16_Interaction_Opp_Neutral_D5_v01": {
   "category": "PostPlay",
@@ -37058,7 +37572,15 @@
   "review": [
    "quality: P02 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates console each other walking off",
+   "desc": "P01 and P02 walk in side by side, come together at 1.6 s for a consoling exchange (heads down, a pat and a brief face-to-face), then walk off apart in the same direction.",
+   "verdict": "usable",
+   "use": "after a turnover, failed 3rd/4th down or big gain allowed; two teammates walking back to the huddle or sideline dejected",
+   "notes": "P02 foot slide flag is minor (walking turn while facing P01).",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Negative_D5_v02": {
   "category": "PostPlay",
@@ -38082,7 +38604,14 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates meet and celebrate briefly",
+   "desc": "P02 walks over to P01, they meet at 1.1 s and share a short hug/dap with arms around each other through about 2.8 s, then step apart standing.",
+   "verdict": "usable",
+   "use": "after a good play: two teammates congratulating each other between plays",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Positive_D3_v02": {
   "category": "PostPlay",
@@ -38321,7 +38850,19 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates jog together and chest-bump",
+   "desc": "P01 and P02 jog in from different angles, meet and do an arms-up celebration/chest bump around 2.0-2.8 s, then jog off apart.",
+   "verdict": "usable",
+   "use": "after a big play or score: two teammates celebrating on the way back",
+   "notes": "The 'ball secured' and 'beats man' tags come from the hands meeting in the celebration; nobody carries a ball.",
+   "detector_wrong": [
+    "secures_ball",
+    "beats_man"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Positive_D5_v01": {
   "category": "PostPlay",
@@ -39426,7 +39967,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates converge and walk together celebrating",
+   "desc": "P02 angles in to P01 and they jog together with arms around/high-fiving from about 0.5 s to 3.4 s, then split apart and jog on.",
+   "verdict": "usable",
+   "use": "after a good play: two teammates celebrating while heading back to the huddle",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Positive_D7_v02": {
   "category": "PostPlay",
@@ -39620,7 +40168,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates celebrate apart then rejoin",
+   "desc": "P01 and P02 jog several yards apart; P01 stops and celebrates/points toward P02 around 3 s while P02 drifts, and they come back together at the end (6.7 s) without real contact.",
+   "verdict": "usable",
+   "use": "after a good play: two teammates acknowledging each other at a distance on the way back",
+   "notes": "Little physical contact; mostly two separate celebration jogs that converge at the end.",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Positive_D7_v03": {
   "category": "PostPlay",
@@ -39828,7 +40384,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Teammates embrace then jog off together",
+   "desc": "P01 and P02 run into each other at 0.2 s, hug/celebrate with arms wrapped through about 2.6 s, then jog off side by side, P01 drifting away at the end.",
+   "verdict": "usable",
+   "use": "after a big play or touchdown: two teammates celebrating as they leave the spot",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_2Man_16_Interaction_Team_Positive_D7_v04": {
   "category": "PostPlay",
@@ -40519,7 +41082,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two players meet face to face, then part ways",
+   "desc": "P01 and P02 walk straight at each other, stop face to face from 0.3 s to about 3.6 s (a brief exchange, chests close), then P02 walks off left and P01 walks off right.",
+   "verdict": "usable",
+   "use": "post-play opponents (or teammates) brushing up against each other and separating; jawing after the whistle",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_Avoid_D1_to_D3_v1": {
   "category": "PostPlay",
@@ -46401,7 +46971,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender swagger strut after a big play",
+   "desc": "P01 struts nearly in place in a hunched, bouncing posture with arms flexed in front (pumped-up celebration), then leans forward into a jog at the end.",
+   "verdict": "usable",
+   "use": "defender reaction after a sack, stop or turnover; short hype loop before jogging off",
+   "notes": "Travels only 1 m; it is more a pumped-up strut than a walk. Ends leaning into a jog stride.",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_FirstDown_BC_Jog_D1_v01": {
   "category": "PostPlay",
@@ -46539,7 +47117,15 @@
   "review": [
    "near-duplicate of ['PostPlay_FirstDown_NonBC_Jog_D1_v01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier stops, raises the ball and signals first down",
+   "desc": "P01 jogs in, slows, raises his right hand overhead around 1.8-2.3 s, turns back and points the first-down signal (arm out at 3.9 s), then walks back toward where he came from.",
+   "verdict": "usable",
+   "use": "ball carrier after converting a first down: celebrate and signal, then return to the huddle",
+   "notes": "Same data as PostPlay_FirstDown_NonBC_Jog_D1_v01 (keep this one).",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_FirstDown_BC_Jog_D3_v01": {
   "category": "PostPlay",
@@ -46911,7 +47497,15 @@
   "review": [
    "near-duplicate of ['PostPlay_FirstDown_BC_Jog_D1_v01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "First-down signal jog (copy of BC version)",
+   "desc": "Same motion as the BC version: P01 jogs in, raises a hand overhead, turns and points the first-down signal, then walks back.",
+   "verdict": "duplicate",
+   "use": "same as PostPlay_FirstDown_BC_Jog_D1_v01",
+   "notes": "duplicate of PostPlay_FirstDown_BC_Jog_D1_v01 (identical sheet and measures).",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_FirstDown_NonBC_Jog_D1_v02": {
   "category": "PostPlay",
@@ -49621,7 +50215,19 @@
   "review": [
    "quality: P01 release off"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier waves teammates over, ball in hand",
+   "desc": "P01 stands in place holding the ball at his chest and waves teammates over with big left-arm sweeps (around 1 s, 1.8 s, 3.8 s and 5-6 s), then settles with the ball tucked.",
+   "verdict": "usable",
+   "use": "ball carrier rallying teammates after the play / waiting for the huddle; standing idle with ball",
+   "notes": "No throw happens; the 'throw' tag is the waving arm.",
+   "detector_wrong": [
+    "throw",
+    "auto: Throw from a set stance (left hand)"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_RallyIdle_BC_WaveOver_180_V3": {
   "category": "PostPlay",
@@ -51915,7 +52521,19 @@
   "review": [
    "near-duplicate of ['PostPlay_Saftey_From_Jog_v02']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Player signals safety from a jog",
+   "desc": "P01 jogs in, stops and puts both hands together above his head (the safety signal) at 0.6 s, holding it to the end.",
+   "verdict": "usable",
+   "use": "defender signalling a safety after tackling a carrier in the end zone",
+   "notes": "Nobody carries a ball; the ball tag is the hands meeting overhead. Same data as PostPlay_Saftey_From_Jog_v02.",
+   "detector_wrong": [
+    "secures_ball",
+    "role: carrier"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_Saftey_From_Jog_v02": {
   "category": "PostPlay",
@@ -52035,7 +52653,19 @@
   "review": [
    "near-duplicate of ['PostPlay_Saftey_From_Jog_v01']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Safety signal from a jog (copy of v01)",
+   "desc": "Same motion as v01: P01 jogs in, stops and holds both hands together overhead.",
+   "verdict": "duplicate",
+   "use": "same as PostPlay_Saftey_From_Jog_v01",
+   "notes": "duplicate of PostPlay_Saftey_From_Jog_v01 (identical apart from one trailing frame).",
+   "detector_wrong": [
+    "secures_ball",
+    "role: carrier"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_Saftey_From_Splat_v01": {
   "category": "PostPlay",
@@ -54034,7 +54664,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Bouncy celebratory jog",
+   "desc": "P01 jogs forward with a few excited bounding steps and small hops around 0.9-2.1 s, an arm pump, then settles back into a jog.",
+   "verdict": "usable",
+   "use": "minor positive reaction while jogging back after a good play",
+   "notes": "The 'leap' is a celebratory hop, not a hurdle.",
+   "batch": "low_all_022"
+  }
  },
  "PostPlay_Small_Moment_Pos_Jog_v07": {
   "category": "PostPlay",
@@ -59763,7 +60401,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 235 deg in 1.8 s (shoulders 225, path turns 32)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier pops up from all fours and celebrates",
+   "desc": "P01 starts on hands and knees (after spinning the ball on the turf), pops up by 0.7 s, bounces in celebration, then turns around and walks back pointing at 4.1 s.",
+   "verdict": "usable",
+   "use": "ball carrier celebrating after a score or big run that ended on the ground; ends walking back",
+   "notes": "Starts on all fours, so it needs a down/dive pose before it. 'BallSpin' means spinning the football, not a spin move.",
+   "detector_wrong": [
+    "name vs motion: named a spin, the most his hips turn is 235 deg in 1.8 s (shoulders 225, path turns 32)"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "Postplay_12_3355_Madn_Happy_AllFours_Excited": {
   "category": "PostPlay",
@@ -60117,7 +60766,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Hyped celebration run with a twirl",
+   "desc": "P02 runs forward hyped, does a full celebratory twirl around 1.4-2.1 s, then jogs on with animated arms.",
+   "verdict": "usable",
+   "use": "celebration run after a touchdown or big play",
+   "notes": "The spin tag is a celebration twirl; don't use it as a ball-carrier spin move.",
+   "batch": "low_all_022"
+  }
  },
  "Postplay_12_3359_NCAA_Happy_AllFours_Hyped": {
   "category": "PostPlay",
@@ -60358,7 +61015,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Pops up, twirls and points to the name on his back",
+   "desc": "P01 starts low/bent over, pops up, twirls around at 1.2 s, then reaches back with both thumbs to point at the name on his jersey (2.2-2.8 s) and walks off.",
+   "verdict": "usable",
+   "use": "player celebration after a score or big play, from a low/ground start",
+   "notes": "The spin tag is a celebration twirl, not a juke spin.",
+   "batch": "low_all_022"
+  }
  },
  "Postplay_12_3362_Madn_Happy_AllFours_Swagger": {
   "category": "PostPlay",
@@ -60953,7 +61618,18 @@
   "review": [
    "name vs motion: named a dive, but nobody goes down"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Three players get up after an end-zone dive",
+   "desc": "P01, P02 and P03 all start lying on the turf after a dive; P01 is up first (4.3 s), then P02 (5.1 s) and P03 (6.0 s), each standing up slowly.",
+   "verdict": "usable",
+   "use": "pile in the end zone after a diving score or goal-line play; staggered get-ups",
+   "notes": "The dive itself isn't in the clip; it starts already down, as the name says ('AfterDive').",
+   "detector_wrong": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "Postplay_12_3415_NCAA_Happy_Run_PumpHands": {
   "category": "PostPlay",
@@ -63091,7 +63767,15 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender reacts after breaking up a pass",
+   "desc": "P01 jogs forward, gestures emphatically (arms out, a lunging 'no' wave at 3.2 s) and loops around to walk back the way he came.",
+   "verdict": "usable",
+   "use": "defender reaction after an incompletion / pass broken up",
+   "notes": "Post-play reaction only; the breakup swat is not in the clip.",
+   "batch": "low_all_022"
+  }
  },
  "Postplay_15_Pass_Breakup_12": {
   "category": "PostPlay",
@@ -64274,7 +64958,14 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier jogs and points first down",
+   "desc": "P01 jogs forward with the ball tucked in his right arm and points the first-down signal with his left arm from about 1 s to 2.9 s, then keeps jogging.",
+   "verdict": "usable",
+   "use": "ball carrier after a first-down gain, on the run",
+   "batch": "low_all_022"
+  }
  },
  "Postplay_16_OTF_BC_First_Down_Reaction_v06": {
   "category": "PostPlay",
@@ -75620,7 +76311,18 @@
    "tag the name does not mention: spin",
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Carrier shoved at the sideline, both stay up",
+   "desc": "Starts at contact: P02 shoves P01 (carrier, ball in arms) out of bounds at 0.0-0.2 s; P01 stumbles and spins around from the push while P02 pulls up and turns back; nobody goes down.",
+   "verdict": "usable",
+   "use": "sideline push-out / run out of bounds finish (follow-through after the shove)",
+   "notes": "Short (1.8 s) and starts in contact, so it needs a lead-in. P01's turn is from the shove, not a spin move.",
+   "detector_wrong": [
+    "spin"
+   ],
+   "batch": "low_all_022"
+  }
  },
  "Tackle_Sideline_10_D6": {
   "category": "PostPlay",

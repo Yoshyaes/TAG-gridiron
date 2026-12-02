@@ -261,7 +261,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "RB stiff arm, defender thrown down",
+   "desc": "P01 runs in with the ball and gets his arm out early; P02 closes from the side, P01 straight-arms him at contact and P02 is twisted down onto his front as P01 runs on.",
+   "verdict": "usable",
+   "use": "stiff arm that puts the defender on the ground; broken tackle in the open field",
+   "notes": "Path is a smooth drift to his left, not a cut.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "2man_BrokenTackle_In_Over_PoorlyTimedSwat_v1": {
   "category": "BrokenTackles",
@@ -5867,7 +5878,15 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "High catch, defender bowled over",
+   "desc": "P01 (receiver) leaps for a high ball as P02 comes over the top; they collide, P02 is spun around and lands on his back, and P01 lands and runs on with the ball.",
+   "verdict": "usable",
+   "use": "contested high catch then broken tackle; defender knocked flat by the receiver (truck-like)",
+   "notes": "The 'pancake' is the defender knocked down by the collision, not a block.",
+   "batch": "low_all_003"
+  }
  },
  "2man_CatchBrokenTackle_Def_Out_Over_v2": {
   "category": "BrokenTackles",
@@ -7585,7 +7604,15 @@
   "review": [
    "tag the name does not mention: pancake"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Contested catch, defender falls",
+   "desc": "Both men go up for the ball; P01 (defender) collides with P02 in the air, falls to the ground and ends on his knees, while P02 (receiver) comes down with it and runs off up the field.",
+   "verdict": "usable",
+   "use": "contested catch where the defender loses the jump ball and goes down; catch-and-run",
+   "notes": "P01 stays kneeling from about 2.7 s on.",
+   "batch": "low_all_003"
+  }
  },
  "2man_CatchBroken_Def_In_Over_v1": {
   "category": "BrokenTackles",
@@ -15040,7 +15067,15 @@
   "review": [
    "quality: P01 very short"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stiff-arm prep pose",
+   "desc": "Single pose of P01 in a forward lean, ball tucked high, about to put out a stiff arm.",
+   "verdict": "usable",
+   "use": "held pose / blend target for a stiff-arm wind-up",
+   "notes": "Only a pose (0.1 s), not motion.",
+   "batch": "low_all_003"
+  }
  },
  "BC_Stiffarm_Prep_D1": {
   "category": "BrokenTackles",
@@ -18560,7 +18595,18 @@
   "review": [
    "near-duplicate of ['BC_Truck_Modified_Run_T2_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Solo truck: dip and drive",
+   "desc": "P01 dips his shoulder low into an imagined hit, pops back up and drives on, running about 10.7 m on a straight diagonal.",
+   "verdict": "usable",
+   "use": "solo carrier truck/lower-shoulder move (pair with a defender knock-back)",
+   "notes": "Same frames as BC_Truck_Modified_Run_T2_v1 (keep this one, drop that). Path is a straight line, no cut.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "BC_Truck_Modified_Jog_T3_v1": {
   "category": "BrokenTackles",
@@ -19022,7 +19068,18 @@
   "review": [
    "near-duplicate of ['BC_Truck_Modified_Jog_T2_v1']"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Solo truck: dip and drive (copy)",
+   "desc": "Identical to BC_Truck_Modified_Jog_T2_v1: P01 dips the shoulder low, pops up and runs on straight.",
+   "verdict": "duplicate",
+   "use": "as BC_Truck_Modified_Jog_T2_v1",
+   "notes": "duplicate of BC_Truck_Modified_Jog_T2_v1 (every frame matches).",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "BC_Truck_Modified_Run_T3_v1": {
   "category": "BrokenTackles",
@@ -21899,7 +21956,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Juke breaks tackle, defender dives and misses",
+   "desc": "P01 (defender) is on P02 at the start; P02 (carrier) jukes off him and stiff-arms away, P01 lunges and falls flat on his front, then gets up at about 2.1 s. P02 runs off.",
+   "verdict": "usable",
+   "use": "whiff: defender's dive misses and he hits the turf; carrier juke + arm-off out of contact",
+   "notes": "P02 fades out (data ends) from about 1.9 s; P01's get-up runs to the end.",
+   "batch": "low_all_003"
+  }
  },
  "BrknTackle_Branch_D3_Spin_L_FBOCT_0058_1": {
   "category": "BrokenTackles",
@@ -24134,7 +24199,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Juke breaks tackle, defender falls",
+   "desc": "P01 (defender) has P02 at the start; P02 (carrier) jukes out and away up-field while P01 falls forward onto his front, then gets up at about 1.8 s.",
+   "verdict": "usable",
+   "use": "whiff / missed tackle with the defender hitting the ground; carrier juke out of contact",
+   "notes": "P02 fades out (data ends) at about 1.2 s; no ball drawn, P02 carries by action.",
+   "batch": "low_all_003"
+  }
  },
  "BrknTackle_Branch_D7_Spin_R_FBOCT_0061_1": {
   "category": "BrokenTackles",
@@ -24403,7 +24476,15 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spin off tackle, defender falls",
+   "desc": "P01 (defender) has P02 at the start; P02 (carrier) spins clockwise out of it and steps away while P01 stumbles forward and falls on his front.",
+   "verdict": "mislabelled",
+   "use": "spin out of a tackle with the defender falling (as a LEFT spin); whiff",
+   "notes": "Named R but P02 turns clockwise and ends 0.6 m to his left, which is the pack's Left spin. P02 fades out at about 1.2 s.",
+   "batch": "low_all_003"
+  }
  },
  "BrknTackle_Branch_D7_StiffArm_FBOCT_0066_1": {
   "category": "BrokenTackles",
@@ -31580,7 +31661,18 @@
   "review": [
    "quality: P02 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Stiff-arm punch shed",
+   "desc": "P02 (defender) is on P01 (carrier) at the start; P01 punches him off with a left stiff arm and they separate, P02 turning to chase on a parallel line while P01 runs on.",
+   "verdict": "usable",
+   "use": "stiff arm / punch that sheds a defender who keeps chasing",
+   "notes": "P01 fades out (data ends) at about 1.7 s. P02 turns and runs, he does not backpedal.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "BrknTackle_Stiffarm_Punch_D8_v02": {
   "category": "BrokenTackles",
@@ -39769,7 +39861,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Breaks gang tackle with spin",
+   "desc": "P03 wraps P02 (carrier) at the start with P01 arriving; P02 fights through, P03 slides off to the ground, and P02 spins counter-clockwise free at about 2.3 s and runs off.",
+   "verdict": "usable",
+   "use": "carrier breaking a two-man tackle; spin out of a wrap; defender falling off",
+   "notes": "usable window: 0.00-3.40 s",
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Gang_Tackle_D1_Add_D4_HeadLeft_v2": {
   "category": "BrokenTackles",
@@ -41056,7 +41156,19 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spins out of gang tackle, both fall",
+   "desc": "P03 and then P01 pile onto P02 (carrier); P02 spins clockwise out at about 2.2 s and runs off while P01 and P03 both end up on the ground, getting up at about 5.7 s.",
+   "verdict": "usable",
+   "use": "carrier breaking a gang tackle; both tacklers whiff and fall; spin out of a pile",
+   "notes": "P02 leaves the frame at about 3.4 s; the rest is the two defenders lying and getting up.",
+   "detector_wrong": [
+    "P01 secures the ball",
+    "P01 spin"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Gang_Tackle_D2_Add_D1_v1": {
   "category": "BrokenTackles",
@@ -42586,7 +42698,20 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Breaks gang tackle and hurdles pile",
+   "desc": "P03 and P01 both hit P02 (carrier); the two defenders go down at about 1 s and P02 jumps over them at 1.47 s and runs away. P03 gets up at about 4 s, P01 stays on his front.",
+   "verdict": "usable",
+   "use": "broken gang tackle; two defenders whiff and fall; carrier hurdles over fallen men",
+   "notes": "P01 is a defender, not a receiver, and is not stiff-arming. P02 leaves the frame at about 2 s.",
+   "detector_wrong": [
+    "Tackle: the receiver is brought down",
+    "P01 stiff-arms P02",
+    "P01 secures the ball"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Gang_Tackle_D2_Add_D6_v1": {
   "category": "BrokenTackles",
@@ -45013,7 +45138,18 @@
   "review": [
    "tag the name does not mention: hurdle"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Two diving tackles miss, carrier hurdles",
+   "desc": "P01 and P03 chase P02 (carrier); P01 dives and misses at 1.2 s, gets up at 2.8 s; P03 dives at P02's legs at about 2.4 s and P02 hurdles him and runs on, P03 ending on his front.",
+   "verdict": "usable",
+   "use": "dive tackles that miss (two whiffs); carrier hurdle over a diving tackler",
+   "notes": "P02 leaves the frame at about 2.5 s, so the juke at 2.9 s is not seen. Ball dot on P03 at the end is wrong.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Gang_Tackle_D3_Add_D6_v1": {
   "category": "BrokenTackles",
@@ -58788,7 +58924,15 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Defender whiffs, carrier spins away",
+   "desc": "P01 (defender) lunges at P02 (carrier) and misses, falling to the ground; P02 spins clockwise and runs off down the field. P01 gets up at about 2 s and turns to chase.",
+   "verdict": "usable",
+   "use": "whiff / missed tackle with defender falling; carrier spin (left)",
+   "notes": "P02 leaves the frame at about 1.2 s.",
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Spin_Left_Tackle_D3_v1": {
   "category": "BrokenTackles",
@@ -73499,7 +73643,18 @@
   "review": [
    "quality: P01 bone pop"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Runs through tackle, defender slides off",
+   "desc": "P02 (defender) hits P01 (carrier) head-on, slides down him and ends on his front while P01 keeps his feet, fends with an arm and runs on.",
+   "verdict": "usable",
+   "use": "carrier running through an arm tackle; defender falls off (whiff)",
+   "notes": "P01 fades out (data ends) at about 1.5 s. Path is a gentle bend, no cut.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Tackle_Neu_12_D2_HeadLeft_V4": {
   "category": "BrokenTackles",
@@ -93174,7 +93329,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Spins out of pursuit tackle",
+   "desc": "P01 (tackler) grabs P02 (carrier) at the start; P02 spins clockwise out of it at about 0.4 s and runs off while P01 falls to all fours and stays down.",
+   "verdict": "usable",
+   "use": "spin out of a tackle from the side/behind; tackler whiffs and falls",
+   "notes": "P02 leaves the frame at about 1 s.",
+   "batch": "low_all_003"
+  }
  },
  "Brkn_Tackle_UnderPursuit_D1_contact_D2_v02": {
   "category": "BrokenTackles",
@@ -122544,7 +122707,15 @@
    "role swap: P01 is named stripper but holds the ball from the start",
    "role swap: P02 is named carrier but never holds the ball; P01 does"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Strip attempt misses, defender falls",
+   "desc": "P02 reaches in at the ball as he hits P01; P01 holds on and runs off with the ball while P02 falls to all fours.",
+   "verdict": "roles-swapped",
+   "use": "failed strip attempt / whiff: defender lunges at the ball and falls, carrier keeps it",
+   "notes": "P01 (named stripper) is the carrier the whole clip; P02 (named carrier) is the man trying the strip. P01 fades out at about 1.8 s.",
+   "batch": "low_all_003"
+  }
  },
  "Broken_Tackle_StripBall_12_3098_Def_D6": {
   "category": "BrokenTackles",
@@ -123576,7 +123747,15 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Streak catch, spins off defender",
+   "desc": "P01 (receiver) catches the ball at about 1.0-1.3 s with P02 (defender) underneath; P02 grabs at him, P01 spins out of it and runs on while P02 falls to all fours.",
+   "verdict": "usable",
+   "use": "contested deep catch then broken tackle; spin out of contact; defender whiff",
+   "notes": "Ball dot on P02 at 3.1 s is wrong.",
+   "batch": "low_all_003"
+  }
  },
  "Catch_2man_Streak_Jump_DefInside_CatchBroken_v1": {
   "category": "BrokenTackles",
@@ -124036,7 +124215,15 @@
   "review": [
    "quality: P01 truncated"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Sprint (stiff-arm exit)",
+   "desc": "P01 sprints straight ahead about 7 m with normal arm pumping; no stiff arm is shown.",
+   "verdict": "usable",
+   "use": "carrier sprint loop/exit after a stiff arm",
+   "notes": "Cut short at 0.97 s; no ball drawn and no stiff-arm pose in the clip.",
+   "batch": "low_all_003"
+  }
  },
  "FBNOV05_1601_BC_StiffArm_Run_D1_99": {
   "category": "BrokenTackles",
@@ -128319,7 +128506,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 379 deg in 2.0 s (shoulders 381, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Failed spin, tackled",
+   "desc": "P01 (carrier) starts a spin as P02 wraps him from the front; both go to the ground, P01 ends on all fours and P02 gets up at about 3.3 s.",
+   "verdict": "usable",
+   "use": "failed spin move ending in a tackle (spin attempt that does not work)",
+   "notes": "Fail branch: the slow, smothered turn is the point.",
+   "detector_wrong": [
+    "name vs motion: named a spin"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "FailBranchBrokenTackle_Spin_R_10_D1": {
   "category": "BrokenTackles",
@@ -128562,7 +128760,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 195 deg in 0.7 s (shoulders 199, path turns 17)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Failed spin, tackled onto back",
+   "desc": "P01 (carrier) starts turning out of P02's tackle but P02 holds on and both go down, P01 on his back; P02 gets up at about 3.3 s.",
+   "verdict": "usable",
+   "use": "failed spin move ending in a tackle",
+   "notes": "Fail branch: the spin is cut off by the tackle, so a half-turn is expected.",
+   "detector_wrong": [
+    "name vs motion: named a spin"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "FailBranchBrokenTackle_Spin_R_10_D5": {
   "category": "BrokenTackles",
@@ -128807,7 +129016,19 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 192 deg in 1.0 s (shoulders 195, path turns 0)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Failed spin, tackled from behind",
+   "desc": "P02 hits P01 (carrier) from behind as he starts to turn; both fall forward and lie on the ground to the end.",
+   "verdict": "usable",
+   "use": "failed spin move / tackle from behind",
+   "notes": "Fail branch. Ball dot on P02 lying down is wrong.",
+   "detector_wrong": [
+    "name vs motion: named a spin",
+    "P02 secures the ball"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "FailBranchBrokenTackle_Spin_R_10_D7": {
   "category": "BrokenTackles",
@@ -129050,7 +129271,18 @@
   "review": [
    "name vs motion: named a spin, the most his hips turn is 116 deg in 0.4 s (shoulders 115, path turns 4)"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "Failed spin, pulled down",
+   "desc": "P01 (carrier) starts turning as P02 grabs him from his left; P02 drags him down onto his back and gets up at about 3.2 s.",
+   "verdict": "usable",
+   "use": "failed spin move ending in a tackle",
+   "notes": "Fail branch; P01 fades out at about 3.0 s.",
+   "detector_wrong": [
+    "name vs motion: named a spin"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "FailBranchBrokenTackle_StiffArm_D1": {
   "category": "BrokenTackles",
@@ -136942,7 +137174,15 @@
    "quality: P02 foot slide",
    "quality: P03 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB slips sack, rusher falls",
+   "desc": "P02 (rusher) beats P03 (blocker) and reaches P01 (QB) at about 1 s, but P01 slips away with the ball; P02 stumbles past and goes down at 2.6 s, gets up at 4.3 s and re-engages with P03.",
+   "verdict": "usable",
+   "use": "QB escaping a sack; pass rusher whiffs and falls",
+   "notes": "P01 fades out (data ends) at about 3.5 s; after that only the rusher and blocker move.",
+   "batch": "low_all_003"
+  }
  },
  "PassBlock_Reach_Brkn_Sack_from_90_D6_v1": {
   "category": "BrokenTackles",
@@ -142846,7 +143086,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB escapes, rusher dives and misses",
+   "desc": "P02 (rusher) gets off P03 (blocker) and lunges at P01 (QB) at 0.7 s, missing and falling to the ground; P01 steps away up-field holding the ball. P02 gets up at about 6.5 s.",
+   "verdict": "usable",
+   "use": "QB escaping a sack; rusher dive whiff",
+   "notes": "usable window: 0.00-3.00 s",
+   "detector_wrong": [
+    "P02 secures the ball"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "PassBlock_Reach_Brkn_Sack_from_HeadsUp_D7_v1": {
   "category": "BrokenTackles",
@@ -143837,7 +144088,18 @@
   "review": [
    "tag the name does not mention: whiff"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB slides away from reaching rusher",
+   "desc": "P02 (rusher), held by P03 (blocker), reaches for P01 (QB) at 0.5 s and misses; P01 slides back out of reach with the ball while P02 and P03 keep fighting and drift away.",
+   "verdict": "usable",
+   "use": "QB escape / pocket slide away from a reaching rusher; rusher whiff",
+   "notes": "P01 stays upright with the ball; no fall.",
+   "detector_wrong": [
+    "P03 secures the ball"
+   ],
+   "batch": "low_all_003"
+  }
  },
  "RunBlock_Brkn_Reach_Tackle_Left_from_90_v1": {
   "category": "BrokenTackles",
@@ -157472,7 +157734,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB spin-away from sack",
+   "desc": "P01 (QB) drops back, spins clockwise out of an imagined grab and resets facing up-field with the ball up in throwing position.",
+   "verdict": "usable",
+   "use": "QB spin-away / sack escape, ends ready to throw",
+   "batch": "low_all_003"
+  }
  },
  "Sack_Broken_16_Moving_BackPedal_D3_Agile_v1_P02": {
   "category": "BrokenTackles",
@@ -157737,7 +158006,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB spin-away from sack",
+   "desc": "P01 (QB) moves back, spins clockwise away from a rusher and settles facing up-field with the ball high, ready to throw.",
+   "verdict": "usable",
+   "use": "QB spin-away / sack escape, ends ready to throw",
+   "batch": "low_all_003"
+  }
  },
  "Sack_Broken_16_Moving_BackPedal_D4_Agile_v1_P02": {
   "category": "BrokenTackles",
@@ -158121,7 +158397,15 @@
   "review": [
    "quality: P01 foot slide"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB duck-away from sack",
+   "desc": "P01 (QB) dips and turns his shoulders to shrug off an imagined rusher, steps back and settles in a throwing stance with the ball high.",
+   "verdict": "usable",
+   "use": "QB escape / shrug-off from a sack, ends ready to throw",
+   "notes": "A dip and quarter turn, not a full spin.",
+   "batch": "low_all_003"
+  }
  },
  "Sack_Broken_16_Moving_BackPedal_D6_Agile_v1_P01": {
   "category": "BrokenTackles",
@@ -158481,7 +158765,14 @@
   "review": [
    "tag the name does not mention: spin"
   ],
-  "priority": "low"
+  "priority": "low",
+  "review_result": {
+   "title": "QB spin-away from sack",
+   "desc": "P01 (QB) spins clockwise away from a rusher, sliding about 1.5 m to his right, and resets facing up-field with the ball up, ready to throw.",
+   "verdict": "usable",
+   "use": "QB spin-away / sack escape, ends ready to throw",
+   "batch": "low_all_003"
+  }
  },
  "Sack_Broken_16_Moving_BackPedal_D7_Agile_v1_P02": {
   "category": "BrokenTackles",
