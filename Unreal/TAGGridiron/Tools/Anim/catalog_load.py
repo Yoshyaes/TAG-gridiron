@@ -140,7 +140,6 @@ TIMED = [
     ("PackCatchSideline", "Catching", ["Sideline", "ToeDrag", "Toe_Drag", "TipToe"], ["Catch"], CATCH_NODIVE, "release", 4, 0.7, 0.0),
     ("PackCatchStand", "Catching", ["Catch_Stand", "Stand_", "Strafe", "Chest"], ["Catch"], CATCH_NODIVE, "release", 4, 0.7, 0.0),
     ("PackCatchComeback", "Catching", ["Bkpd", "Comeback", "Curl", "Catch_Backpedal", "Catch_Run_0_", "Catch_Run_45"], ["Catch"], CATCH_NODIVE, "release", 4, 0.7, 0.0),
-    ("PackCatchDive", "Catching", ["Dive", "Layout"], ["Catch"], CATCH_NONE, "release", 6, 0.9, 0.0),
     ("PackCatchPitch", "Catching", ["Catch_Pitch_"], [], ["BRANCHING", "2man", "Fumble", "Drop"], "release", 4, 0.5, 0.0),
     ("PackCatchMiss", "Catching", ["Catch_NonCatch_"], [], ["2man", "Fumble", "Ground", "Dive"], "release", 4, 0.5, 0.0),
     ("PackQBSlide", "Quarterback", ["QB_Slide"], [], [], "pelvis_min", 14, 1.0, 0.0),
@@ -345,6 +344,12 @@ def json_tables(index, fix=None):
     for c in dv:
         if not fixed_out(fix, c[0], "PackDives"):
             add("turnovers", c[0], "diver", c[0])
+    # (the diving catches: Sim/CatchDiveCaps.h's captures, as SelectPack loads PackCatchDive - the ones the sim commits a
+    # layout with; Tools/Anim/catch_dive_table.py picks them with this family's name filter, CATCH_NONE)
+    cd = cpp_table(open(os.path.join(SRC, "Sim", "CatchDiveCaps.h"), encoding="utf-8").read(), "kCaps")
+    for c in cd:
+        if not fixed_out(fix, c[0], "PackCatchDive"):
+            add("catchdives", c[0], "catcher", c[0])
     # (named roles only: the tables the game does not load)
     named = {}
     for r in J("pack_pairs.json"):

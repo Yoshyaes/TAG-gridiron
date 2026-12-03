@@ -89,6 +89,8 @@ $Base   = Join-Path $env:LOCALAPPDATA "TAGAnim"
 $Teams = @{ 101 = "18 19"; 11 = "16 17"; 113 = "20 21"; 127 = "22 23"; 139 = "24 25"; 151 = "26 27"; 29 = "0 1"; 41 = "8 9"; 53 = "2 3"; 67 = "6 7"; 7 = "4 5"; 71 = "10 11"; 83 = "12 13"; 97 = "14 15" }
 $Plays = "gun_trips__smash,gun_doubles__dagger,gun_trips__flood,gun_spread__4verts,gun_doubles__hilo,sb_doubles__curls,gun_trey__deepover,gun_doubles__levels,gun_bunch__mesh,gun_doubles__comebacks,gun_spread__china,gun_trips__ycross,sb_doubles__smash,gun_ace__dblpost,gun_trips__curlflat,gun_doubles__slants"
 $SeedL = @($Seeds -split "[,\s]+" | Where-Object { $_ } | ForEach-Object { [int]$_ })
+# (a seed past 1000 plays the teams of the seed 1000 below it: other games of the same matchups - 1007 .. 1151)
+foreach ($s in $SeedL) { if ($s -gt 1000 -and -not $Teams.ContainsKey($s) -and $Teams.ContainsKey($s - 1000)) { $Teams[$s] = $Teams[$s - 1000] } }
 foreach ($s in $SeedL) { if (-not $Teams.ContainsKey($s)) { Write-Output "seed $s has no teams in the table (7,11,29,41,53,67,71,83,97,101,113,127,139,151)"; exit 2 } }
 if ($Jobs -le 0) { $Jobs = 1 }
 if (-not $Packaged -and -not $PSBoundParameters.ContainsKey("FreeGB")) { $FreeGB = 13 }

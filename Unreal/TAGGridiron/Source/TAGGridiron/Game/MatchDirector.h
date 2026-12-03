@@ -472,7 +472,7 @@ private:
 	FVector BallBend = FVector::ZeroVector, AttachOff = FVector::ZeroVector;
 	float AttachLeft = 0.f, AttachDur = 0.f;
 	FVector BallDrawnW = FVector::ZeroVector, BallDrawnVelW = FVector::ZeroVector, BallDrawnRel = FVector::ZeroVector;
-	unsigned long long BallDrawnSerial = 0, DivePrimedSerial = 0, IntPrimedSerial = 0; // (Dive / Int: the layout, the one-man interception started before the ball got there)
+	unsigned long long BallDrawnSerial = 0, IntPrimedSerial = 0; // (Int: the one-man interception started before the ball got there)
 	int32 BallDrawnMode = -1;
 	const tag::Ent* BallDrawnHolder = nullptr;
 	int32 FatePrimedFate = 0;

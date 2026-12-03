@@ -23,6 +23,7 @@
 #include "BlockMirrorFixture.h"
 #include "TackleCaps.h"
 #include "DiveCaps.h"
+#include "CatchDiveCaps.h"
 #include "TackleSet.h"
 
 using namespace tag;
@@ -223,6 +224,8 @@ int main(int argc, char** argv) {
     const double keep = tune().fumbleK;
     setTune("fumbleK", 60);
     Rng rng(23);
+    // (a league of its own: the shared one carries the injuries of the games before - see the block scenes test)
+    const League league = createLeague(2027);
     int fumbles = 0, maxDiving = 0, dives = 0, squirts = 0, misses = 0, recs = 0, oob = 0;
     double offPath = 0;
     std::map<int, int> capPicks;
@@ -290,6 +293,103 @@ int main(int argc, char** argv) {
                 top, all, offPath);
     check(offPath < 0.01, "a diver off his dive capture's path by " + fx(offPath) + " yd");
     check(all < 10 || top * 2 <= all, "one dive capture taken " + std::to_string(top) + " times of " + std::to_string(all));
+  });
+
+  t("diving catches: a man laid out for a pass goes where his committed capture's root goes from its contact on, and a "
+    "catcher on it is down where it brings him to rest; the layouts are not all one capture", [&] {
+    Rng rng(41);
+    const League own = createLeague(2027);  // (a league of its own: the injuries of the games before carry over)
+    int laid = 0, caught = 0, restEnds = 0, kinds[5] = {0, 0, 0, 0, 0};
+    double offPath = 0, offSpot = 0, restOff = 0;
+    std::vector<double> handMiss, easeOff;
+    std::map<int, int> capPicks;
+    // (his capture's root s after its contact, placed at cdO facing cdH: Sim/CatchDiveCaps.h, as stepCatchDive)
+    auto capAt = [](const Ent* e, double s) {
+      const cdcap::Cap& c = cdcap::kCaps[e->cdCap];
+      const double v = (std::min)((std::max)((std::min)(s, static_cast<double>(c.len - c.contact)) * 30.0 + c.pre, 0.0), c.pathN - 1.0);
+      const int i = (std::min)(static_cast<int>(v), c.pathN - 2);
+      const double k = v - i;
+      const cdcap::PathPt& a = cdcap::kPath[c.path0 + i];
+      const cdcap::PathPt& b = cdcap::kPath[c.path0 + i + 1];
+      const double x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
+      const double ch = std::cos(e->cdH), sh = std::sin(e->cdH);
+      return V2{e->cdO.x + (x * ch - y * sh) / 0.9144, e->cdO.y + (x * sh + y * ch) / 0.9144};
+    };
+    for (int k = 0; k < 900 && laid < 60; ++k) {
+      PlayConfig cfg;
+      cfg.off = own[(k * 7) % own.size()].get();
+      cfg.def = own[(k * 7 + 3) % own.size()].get();
+      cfg.offPlay = &OFF_PLAYS()[k % OFF_PLAYS().size()];
+      cfg.defCall = &DEF_PLAYS()[k % DEF_PLAYS().size()];
+      if (cfg.offPlay->type != PlayType::Pass) continue;
+      cfg.los = rng.range(20, 80);
+      cfg.ballY = FIELD_W / 2;
+      cfg.worldDir = 1;
+      cfg.weather.tempF = 60;
+      cfg.rng = rng.fork();
+      PlaySim sim(cfg);
+      std::set<const Ent*> seen, leads;
+      const Ent* carrier = nullptr;
+      sim.onStep = [&](const PlaySim& s) {
+        for (const Ent* e : s.ents) {
+          // (taken onto it before its contact - its lead: how far off it his run had him, eased out by the contact)
+          if (e->cdCap >= 0 && s.t < e->cdT0 - 1e-9 && leads.insert(e).second) easeOff.push_back(len(e->cdEase) * 0.9144);
+          // (from its contact on: before it - its lead - he is eased onto it)
+          if (e->cdCap < 0 || s.t < e->cdT0 - 1e-9) continue;
+          if (seen.insert(e).second) {
+            ++laid;
+            capPicks[e->cdCap]++;
+            // (his committed spot: the capture's root at the contact, where the commit had him - and he is on it)
+            const bool first = s.ball.fcBy == e && s.ball.fcDone;
+            if (first) offSpot = (std::max)(offSpot, (std::max)(dist(e->cdO, s.ball.fcManAt), dist(e->pos, s.ball.fcManAt)));
+            // (its hands at its contact against where the ball was played)
+            if (first) {
+              const cdcap::Cap& c = cdcap::kCaps[e->cdCap];
+              const double ch = std::cos(e->cdH), sh = std::sin(e->cdH);
+              const V2 hw{e->cdO.x + (c.handX * ch - c.handY * sh) / 0.9144, e->cdO.y + (c.handX * sh + c.handY * ch) / 0.9144};
+              handMiss.push_back(dist(hw, s.ball.fcAt) * 0.9144);
+            }
+            if (s.ball.holder == e) ++caught, carrier = e;
+          }
+          offPath = (std::max)(offPath, dist(e->pos, capAt(e, s.t - e->cdT0)));
+        }
+      };
+      sim.runToEnd();
+      check(sim.phase == SimPhase::Dead, "a play with a layout never ended");
+      for (const Ent* e : seen) {
+        const int f = sim.ball.fcBy == e ? sim.ball.fcFate : sim.ball.fc2By == e ? sim.ball.fc2Fate : 0;
+        if (f >= 1 && f <= 4) kinds[f]++;
+      }
+      if (carrier && sim.result && sim.endReason == "tackle" && carrier->cdCap >= 0) {
+        ++restEnds;
+        restOff = (std::max)(restOff, std::fabs(sim.t - carrier->cdT0 - cdcap::kCaps[carrier->cdCap].rest));
+      }
+    }
+    int top = 0, all = 0;
+    for (const auto& kv : capPicks) top = (std::max)(top, kv.second), all += kv.second;
+    std::printf("       (laid out %d: caught %d, dropped %d, broken up %d, picked %d; down at rest %d, %.3f s off it at most; captures %zu of %d, "
+                "the most-used %d of %d; off the capture's path at most %.3f yd, its contact off the committed spot at most %.3f yd)\n",
+                laid, kinds[1], kinds[2], kinds[3], kinds[4], restEnds, restOff, capPicks.size(), cdcap::kNumCaps, top, all, offPath, offSpot);
+    std::sort(handMiss.begin(), handMiss.end());
+    std::sort(easeOff.begin(), easeOff.end());
+    if (!handMiss.empty())
+      std::printf("       (its hands at its contact off the ball's committed spot: p50 %.2f m, max %.2f m over %zu)\n", handMiss[handMiss.size() / 2], handMiss.back(),
+                  handMiss.size());
+    if (!easeOff.empty())
+      std::printf("       (taken onto it before its contact %zu times, off its path then p50 %.2f m, p90 %.2f m, max %.2f m)\n", easeOff.size(), easeOff[easeOff.size() / 2],
+                  easeOff[easeOff.size() * 9 / 10], easeOff.back());
+    check(laid >= 10, "too few layouts to judge: " + std::to_string(laid));
+    check(!handMiss.empty() && handMiss.back() < 0.05, "a layout's hands off the ball at its contact by " + fx(handMiss.empty() ? 0 : handMiss.back()) + " m");
+    // (its path picks him up where his run has him - its lead fitted to it: what is left eased out over the lead, kept to a
+    // few centimetres, not a lunge; 0.33 m at the median, p90 0.75 m, with a fixed 0.3 s lead off an estimate of his run)
+    check(easeOff.empty() || (easeOff[easeOff.size() / 2] < 0.12 && easeOff[easeOff.size() * 9 / 10] < 0.25),
+          "a layout's lead eased " + fx(easeOff.empty() ? 0 : easeOff[easeOff.size() / 2]) + " m at the median, " + fx(easeOff.empty() ? 0 : easeOff[easeOff.size() * 9 / 10]) + " m at the p90");
+    check(offPath < 0.01, "a man laid out off his capture's path by " + fx(offPath) + " yd");
+    check(offSpot <= tune().planTol + 1e-6, "a layout's contact " + fx(offSpot) + " yd off his committed spot");
+    check(restEnds == 0 || restOff < 0.02, "a laid-out catcher down " + fx(restOff) + " s off his capture's rest");
+    // (as the loose-ball dives: no capture half of them - chest-high balls to men at full speed take the one with the longest
+    // run-in most)
+    check(all < 10 || top * 2 <= all, "one diving catch capture taken " + std::to_string(top) + " times of " + std::to_string(all));
   });
 
   t("physics: 99-speed player runs a ~4.3 forty, lineman ~5.2", [&] {
@@ -1736,6 +1836,16 @@ int main(int argc, char** argv) {
     // every run play with an exchange, three snaps each (Tools/HandoffCal prints the same numbers by play)
     int n = 0, none = 0, tosses = 0;
     double tSum = 0, vSum = 0, qbMove = 0;
+    // (a league of its own: the shared one carries the injuries of the games before - see the block scenes test)
+    const League own = createLeague(2027);
+    auto scrimmage = [&own](uint32_t seed, int a, int b) {
+      GameOptions o;
+      o.seed = seed;
+      auto g = std::make_unique<Game>(*own[a], *own[b], o);
+      g->phase = GamePhase::Scrimmage;
+      g->ballOn = 35;
+      return g;
+    };
     for (const OffPlay& play : OFF_PLAYS()) {
       // (option plays - a zone read the quarterback keeps, an RPO he throws - have their own test)
       if (play.type != PlayType::Run || !play.run || play.run->carrier == "QB" || !play.run->read.empty() || !formationById(play.formation)) continue;
@@ -3419,6 +3529,17 @@ int main(int argc, char** argv) {
   t("block scenes: a human rusher's move is rolled at his press and played - a win's capture of his move, a stoned one's, the shed at its moment", [&] {
     int presses = 0, scenes = 0, wins = 0, winsAt = 0, ownCap = 0, shedAt = 0, ignoredInScene = 0;
     std::map<std::string, int> byMove;
+    // (a league of its own: the shared one carries the injuries of every game the tests before played - one more step in a
+    // diving catch there shifted this test's games, which pass from the league as created, --fresh)
+    const League own = createLeague(2027);
+    auto scrimmage = [&own](uint32_t seed, int a, int b) {
+      GameOptions o;
+      o.seed = seed;
+      auto g = std::make_unique<Game>(*own[a], *own[b], o);
+      g->phase = GamePhase::Scrimmage;
+      g->ballOn = 35;
+      return g;
+    };
     const char* moves[] = {"spin", "swim", "bull", "rip", "club", "longarm"};
     for (int i = 0; i < 160; i++) {
       auto g2 = scrimmage(9100 + i, i % 32, (i + 11) % 32);

@@ -42,6 +42,7 @@
 #include "Sim/Types.h"
 #include "Sim/PlaySim.h"
 #include "Sim/DiveCaps.h"
+#include "Sim/CatchDiveCaps.h"
 #include "Sim/Abilities.h"
 #include "Game/TagContact.h"
 #include "Game/TacklePlan.h"
@@ -1291,9 +1292,8 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		const std::initializer_list<const TCHAR*> DropNone = {TEXT("Pump"), TEXT("Fake"), TEXT("PA_"), TEXT("Boot"), TEXT("Roll"), TEXT("Bubble"), TEXT("Spike"), TEXT("Pocket"), TEXT("Throw"), TEXT("Pass")};
 		PackTimed(TEXT(""), {TEXT("QB_Drop_SG")}, {}, DropNone, 8, Seed + 63, nullptr, 0, 1.0f, 0.f, PackDropsSG);
 		PackTimed(TEXT(""), {TEXT("QB_Drop_UC")}, {}, DropNone, 8, Seed + 64, nullptr, 0, 1.0f, 0.f, PackDropsUC);
-		const std::initializer_list<const TCHAR*> CatchNone = {TEXT("2man"), TEXT("Drop"), TEXT("Def_"), TEXT("INT"), TEXT("Int_"), TEXT("Swat"), TEXT("Knock"), TEXT("Tip"), TEXT("Bobble"), TEXT("Miss"), TEXT("Fumble"), TEXT("Kick"), TEXT("Punt"), TEXT("Pump"), TEXT("Handoff"), TEXT("Pitch"), TEXT("Almost"), TEXT("Out_of_Bounds"), TEXT("Celeb"), TEXT("Jump_Ball"), TEXT("Juggl")};
-		// a diving / layout capture carries the body forward on its own; it plays only when the catch is a dive (the sim ends the
-		// play there): on any other catch the body dived ahead while the runner turned upfield, then snapped back
+		// a diving / layout capture carries the body forward on its own; it plays only when the sim lays the man out for the ball
+		// (its own capture, below): on any other catch the body dived ahead while the runner turned upfield, then snapped back
 		const std::initializer_list<const TCHAR*> CatchNoDive = {TEXT("2man"), TEXT("Drop"), TEXT("Def_"), TEXT("INT"), TEXT("Int_"), TEXT("Swat"), TEXT("Knock"), TEXT("Tip"), TEXT("Bobble"), TEXT("Miss"), TEXT("Fumble"), TEXT("Kick"), TEXT("Punt"), TEXT("Pump"), TEXT("Handoff"), TEXT("Pitch"), TEXT("Almost"), TEXT("Out_of_Bounds"), TEXT("Celeb"), TEXT("Jump_Ball"), TEXT("Juggl"), TEXT("Dive"), TEXT("Layout"), TEXT("Slide"), TEXT("Fall"),
 			// (captures that end with the catcher on the turf: played on a catch the sim runs on from, he went to the ground,
 			// got up and ran on - "SecureBall_InFront_GoToGround", p73 c035)
@@ -1314,7 +1314,33 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		PackTimed(TEXT("Catching"), {TEXT("Sideline"), TEXT("ToeDrag"), TEXT("Toe_Drag"), TEXT("TipToe")}, {TEXT("Catch")}, CatchNoDive, 8, Seed + 74, TEXT("release"), 4, 0.7f, 0.f, PackCatchSideline);
 		PackTimed(TEXT("Catching"), {TEXT("Catch_Stand"), TEXT("Stand_"), TEXT("Strafe"), TEXT("Chest")}, {TEXT("Catch")}, CatchNoDive, 12, Seed + 75, TEXT("release"), 4, 0.7f, 0.f, PackCatchStand);
 		PackTimed(TEXT("Catching"), {TEXT("Bkpd"), TEXT("Comeback"), TEXT("Curl"), TEXT("Catch_Backpedal"), TEXT("Catch_Run_0_"), TEXT("Catch_Run_45")}, {TEXT("Catch")}, CatchNoDive, 12, Seed + 76, TEXT("release"), 4, 0.7f, 0.f, PackCatchComeback);
-		PackTimed(TEXT("Catching"), {TEXT("Dive"), TEXT("Layout")}, {TEXT("Catch")}, CatchNone, 8, Seed + 77, TEXT("release"), 6, 0.9f, 0.f, PackCatchDive);
+		// the diving catches: Sim/CatchDiveCaps.h's (Tools/Anim/catch_dive_table.py), the captures the sim commits a play laid
+		// out for with - every one, its contact the table's (pack_fix.json's "out" already applied there; checked again here)
+		{
+			FPendingTimed T;
+			T.Sink = &PackCatchDive;
+			for (int32 k = 0; k < tag::cdcap::kNumCaps; ++k)
+			{
+				const tag::cdcap::Cap& Cd = tag::cdcap::kCaps[k];
+				const FString N = UTF8_TO_TCHAR(Cd.key);
+				FString Cat;
+				const TSharedPtr<FJsonObject>* E = PackIndex.Find(N);
+				if (PackFixedOut(N, TEXT("PackCatchDive")) || !(E && E->IsValid() && (*E)->TryGetStringField(TEXT("cat"), Cat))) continue;
+				FPackClip C;
+				C.Name = N;
+				const FString* Cls = PackFixClass.Find(N);
+				C.Class = Cls ? *Cls : N;
+				C.Len = static_cast<float>((*E)->GetNumberField(TEXT("len")));
+				C.Start = FMath::Max(Cd.start, Cd.contact - 6.f / 30.f);
+				C.Contact = Cd.contact;
+				C.DiveCap = k;
+				double Speed = 0.0;
+				if ((*E)->TryGetNumberField(TEXT("speed"), Speed)) C.Speed = static_cast<float>(Speed);
+				C.Path = FSoftObjectPath(FString::Printf(TEXT("%s/Pack/%s/%s.%s"), *AnimRoot, *Cat, *N, *N));
+				T.Clips.Add(C);
+			}
+			PendingTimed.Add(MoveTemp(T));
+		}
 		// (the back's side of a toss: Catch_Pitch_<from>_<height>, not the BRANCHING variants that cut away mid-capture)
 		PackTimed(TEXT("Catching"), {TEXT("Catch_Pitch_")}, {}, {TEXT("BRANCHING"), TEXT("2man"), TEXT("Fumble"), TEXT("Drop")}, 12, Seed + 78, TEXT("release"), 4, 0.5f, 0.f, PackCatchPitch);
 		// (the misses: a pass that ends with nobody on it plays one on the man it was thrown to; arm sweep 3)
@@ -1939,8 +1965,9 @@ void FAthleteAssets::FillPackLoaded()
 			}
 			Keep(Seq);
 			C.Anim = Seq;
-			// (the catches': their own hands-on-the-ball moment, not the index's reach mark; arm sweep 3)
-			if (!AAthlete::ArmSweepOff() && (T.Sink == &PackCatchStride || T.Sink == &PackCatchHigh || T.Sink == &PackCatchLow || T.Sink == &PackCatchOverShoulder ||
+			// (the catches': their own hands-on-the-ball moment, not the index's reach mark; arm sweep 3 - a diving catch's is the
+			// sim's table's, Sim/CatchDiveCaps.h)
+			if (!AAthlete::ArmSweepOff() && C.DiveCap < 0 && (T.Sink == &PackCatchStride || T.Sink == &PackCatchHigh || T.Sink == &PackCatchLow || T.Sink == &PackCatchOverShoulder ||
 				T.Sink == &PackCatchSideline || T.Sink == &PackCatchStand || T.Sink == &PackCatchComeback || T.Sink == &PackCatchSpectacular || T.Sink == &PackCatchPitch ||
 				T.Sink == &PackCatchDrops || T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun || T.Sink == &PackCatchDive || T.Sink == &PackCatchMiss || T.Sink == &PackIntCatch))
 				C.Contact = CatchContactT(Seq, C.Start + (T.Sink == &PackCatchDive || T.Sink == &PackKickCatchStand || T.Sink == &PackKickCatchRun ? 6.f : 4.f) / 30.f, &C.ContactHand,
@@ -4974,6 +5001,22 @@ void AAthlete::PlaySlide()
 	PlayDiveAttempt();  // (no slide capture in this pack: the layout at least takes him to the turf)
 }
 
+bool AAthlete::PlaySimCatchDive(int32 Cap, float YawW)
+{
+	const FAthleteAssets& A = FAthleteAssets::Get();
+	if (bRagdoll || bFalling || bGettingUp) return false;
+	const FAthleteAssets::FPackClip* P = A.PackCatchDive.FindByPredicate([Cap](const FAthleteAssets::FPackClip& X) { return X.DiveCap == Cap && X.Anim; });
+	if (!P) { UE_LOG(LogTemp, Display, TEXT("TAG sim dive #%d: capture %d not loaded"), Player ? Player->number : -1, Cap); return false; }
+	// from its contact, facing the way its root faces there (the sim moves him on its root path from here: Ent::cdCap)
+	SmoothedYaw = YawW;
+	SetActorRotation(FRotator(0, SmoothedYaw, 0));
+	PlayOneShotFrom(P->Anim, P->Contact);
+	OneShotRate = 1.f;
+	OneShotLeft = FMath::Max(0.05f, P->Anim->GetPlayLength() - P->Contact - 0.07f);
+	UE_LOG(LogTemp, Display, TEXT("TAG sim dive #%d: %s from its contact %.2f s (no pass plan)"), Player ? Player->number : -1, *P->Name, P->Contact);
+	return true;
+}
+
 bool AAthlete::PlayLooseDive(int32 Cap, float From, float YawW)
 {
 	const FAthleteAssets& A = FAthleteAssets::Get();
@@ -6175,6 +6218,18 @@ void AAthlete::ResetPose()
 	{
 		bFalling = false;
 		FallClip = nullptr;
+		CurrentClip = nullptr;
+		CurrentAnim.Reset();
+	}
+	// and a one-shot still running: a loose ball's dive or a layout ending on the turf is held there by the ground hold, which
+	// carried the sim's man's jump to his new formation spot into the offset - a defensive tackle whose fumble dive outlived
+	// its play lay 77 m from his spot through the presnap, walked in at 4.5 m/s and cut onto it at the snap (dc2, seed 1007)
+	if (OneShot || OneShotLeft > 0.f)
+	{
+		OneShot = nullptr;
+		OneShotLeft = 0.f;
+		bOneShotCatch = bOneShotDrop = bOneShotRep = bOneShotPA = false;
+		bPreShot = false;
 		CurrentClip = nullptr;
 		CurrentAnim.Reset();
 	}

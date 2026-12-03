@@ -294,8 +294,12 @@ public:
 	/** The same rule at sim time Ts for a release at RelT (the tackle plan asks before this frame's feed): his throw still
 	 *  has him, so a hit as he throws takes him once it is through its release. */
 	bool QBThrowHolds(double Ts, double RelT) const;
-	/** Layout dive at an incompletion just out of reach (gets back up at the end). */
+	/** Layout dive at an incompletion just out of reach (gets back up at the end): the showcase's and the slide's stand-in -
+	 *  the game's layouts are the sim's (PlaySimCatchDive, Game/PassPlan.cpp). */
 	void PlayDiveAttempt(float CatchIn = -1.f);
+	/** A play on a pass the sim laid him out for with no pass plan to draw it (Ball::fcDiveCap, Sim/CatchDiveCaps.h kCaps[Cap]):
+	 *  the same capture from its contact, his facing there YawW - the sim moves him on its root path (Ent::cdCap). */
+	bool PlaySimCatchDive(int32 Cap, float YawW);
 	/** A scrambling quarterback's slide (the sim ends the play where he goes down). */
 	void PlaySlide();
 	/** Turnovers. A loose ball: the dive the sim committed him to (Sim/DiveCaps.h kCaps[Cap], from asset s From, its
@@ -1086,7 +1090,9 @@ struct FAthleteAssets
 	 *  the hands closest together and slowest off the pelvis after their reach); < 0 unknown (then Start + its lead). */
 	/** Class: the name its gait / ball angle / height are read from by the catch pickers - its own, or the one the visual
 	 *  review gave it (pack_fix.json "class": a "Chest" dive whose hands meet the ball at the helmet). */
-	struct FPackClip { TObjectPtr<UAnimationAsset> Anim; float Start = 0.f; float Len = 0.f; float Speed = 0.f; FString Name; FSoftObjectPath Path; float Contact = -1.f; FVector ContactHand = FVector::ZeroVector; FString Class; };
+	/** DiveCap: a diving catch's index in Sim/CatchDiveCaps.h (PackCatchDive: the captures the sim commits a layout with, its
+	 *  contact the table's), -1 otherwise. */
+	struct FPackClip { TObjectPtr<UAnimationAsset> Anim; float Start = 0.f; float Len = 0.f; float Speed = 0.f; FString Name; FSoftObjectPath Path; float Contact = -1.f; FVector ContactHand = FVector::ZeroVector; FString Class; int32 DiveCap = -1; };
 	TArray<FPackClip> PackThrowsSet, PackThrowsQuick, PackThrowsDeep, PackThrowsRollR, PackThrowsRollL;
 	TArray<FPackClip> PackKickoffs, PackFieldGoals, PackPunts, PackDropsSG, PackDropsUC;
 	TArray<FPackClip> PackCatchStride, PackCatchHigh, PackCatchLow, PackCatchOverShoulder, PackCatchSideline, PackCatchStand, PackCatchComeback, PackCatchDive;

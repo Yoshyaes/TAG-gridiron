@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include "CatchDiveCaps.h"
 #include "DiveCaps.h"
 #include "Roster.h"
 
@@ -3714,7 +3715,8 @@ void PlaySim::setCarrier(Ent* e) {
 // ------------------------------------------------------------------ AI
 void PlaySim::think(Ent* e, double dt) {
   e->stickDrove = false;  // (applyUser says so when his stick drives this step: steerVel's player steering)
-  if (e->state == EntState::Down || e->capIdx >= 0) {
+  // (nor a man laid out for a pass: his capture's path moves him - Ent::cdCap)
+  if (e->state == EntState::Down || e->capIdx >= 0 || e->cdCap >= 0) {
     e->want = V2{0, 0};
     return;
   }
@@ -6438,10 +6440,12 @@ void PlaySim::move(Ent* e, double dt) {
   if (stepCapture(e, dt)) {  // a man in a tackle's capture, or down: its root path, or where it left him
     // (a tackle's capture that takes a man in the air for a loose ball is his now: the dive is over)
     if (e->diveCap >= 0) e->diveCap = -1, e->looseDiveT = -1;
+    if (e->cdCap >= 0) e->cdCap = -1;
     return;
   }
   if (e->engaged) return;  // engaged pairs are moved by updateEngagements
   if (stepDive(e, dt)) return;  // a loose-ball dive: its capture's root path, in the air and on the turf after
+  if (stepCatchDive(e, dt)) return;  // a play on a pass laid out for: its capture's root path from the contact on
   if (e->looseDiveT >= 0) {
     // in the air on a kick block's layout: he flies along the dive to the spot he left his feet for (no steering in the air)
     // (at the speed he left his feet with: a body in the way holds him short, he does not make it up in the air)
@@ -6894,13 +6898,14 @@ void PlaySim::collide() {
   for (size_t i = 0; i < es.size(); i++) {
     Ent* a = es[i];
     if (flat(a)) continue;
-    // (and a loose-ball diver on his dive's capture path - Ent::diveCap: the drawn man's own, nobody moves him off it)
-    const bool ga = a->capIdx >= 0 || bkDriven(a) || a->diveCap >= 0;
+    // (and a loose-ball diver on his dive's capture path - Ent::diveCap - or a man laid out for a pass on his - Ent::cdCap:
+    // the drawn man's own, nobody moves him off it)
+    const bool ga = a->capIdx >= 0 || bkDriven(a) || a->diveCap >= 0 || a->cdCap >= 0;
     const TackleCommit* ka = tkOpen(a);
     for (size_t j = i + 1; j < es.size(); j++) {
       Ent* b = es[j];
       if (flat(b)) continue;
-      const bool gb = b->capIdx >= 0 || bkDriven(b) || b->diveCap >= 0;
+      const bool gb = b->capIdx >= 0 || bkDriven(b) || b->diveCap >= 0 || b->cdCap >= 0;
       if (ga && gb) continue;
       if (a->engaged == b || b->engaged == a) continue;
       if (ka && ka == tkOpen(b)) continue;
@@ -7285,6 +7290,227 @@ bool PlaySim::stepDive(Ent* e, double dt) {
   e->vel = s >= c.len || dt <= 0 ? V2{0, 0} : scale(sub(np, e->pos), 1.0 / dt);
   e->pos = np;
   e->face = e->diveH + f;
+  return true;
+}
+
+// ---- a play on a pass laid out for (Sim/CatchDiveCaps.h, Tools/Anim/catch_dive_table.py)
+namespace {
+// the root at s from its contact (before it negative; m, deg; the root's frame at the contact) on its 30 Hz path
+void cdAt(const cdcap::Cap& c, double s, double& x, double& y, double& f) {
+  const cdcap::PathPt* P = cdcap::kPath + c.path0;
+  const int n = c.pathN;
+  const double u = clamp(s * 30.0 + c.pre, 0.0, n - 1.0);
+  const int i = static_cast<int>(u);
+  if (i >= n - 1) {
+    x = P[n - 1].x, y = P[n - 1].y, f = P[n - 1].face;
+    return;
+  }
+  const double k = u - i;
+  x = P[i].x + (P[i + 1].x - P[i].x) * k;
+  y = P[i].y + (P[i + 1].y - P[i].y) * k;
+  f = P[i].face + (P[i + 1].face - P[i].face) * k;
+}
+// a man taken onto a layout's capture before its contact (its lay-out's flight and the last steps into it): D s before
+// it (0.3), from L s of the capture before its contact - its run-in played at his speed against its own (0.75-1.4 of its
+// rate, as much as it has), starting at R0 of its rate and ending at its own at the contact (the pass plan's run-in clock,
+// AAthlete::TickScene: the sim's and the drawn man's are the one)
+constexpr double kCdLead = 0.3;
+struct CdLead { double D = 0, L = 0, R0 = 1; };
+CdLead cdLeadFor(const cdcap::Cap& c, double spMps) {
+  CdLead l;
+  const double rate = clamp(c.vin > 0.5 ? spMps / c.vin : 1.0, 0.75, 1.4);
+  l.D = kCdLead;
+  l.L = rate * l.D;
+  if (l.L > c.pre / 30.0) l.L = c.pre / 30.0, l.D = l.L / rate;
+  l.R0 = rate;
+  return l;
+}
+// the capture's time (s from its contact) at sim time tt of a lead ending at the contact T0
+double cdLeadClip(double tt, double T0, double D, double L, double R0) {
+  // (a step before its start too: the cubic run on back - the offset he is taken on with is measured from the top of the
+  // lead's first step, where the capture is a step short of its start: clamped there, it read a step of his run, 10-15 cm)
+  const double u = clamp(D > 1e-6 ? (tt - (T0 - D)) / D : 1.0, -0.5, 1), u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * -L + (u3 - 2 * u2 + u) * R0 * D + (u3 - u2) * D;
+}
+// its root at s from its contact, placed with its root there at O (yd) facing H (rad)
+V2 cdPlaced(const cdcap::Cap& c, double s, const V2& O, double H) {
+  double x, y, f;
+  cdAt(c, s, x, y, f);
+  return add(O, scale(dvRot(V2{x, y}, H), kDvM2Yd));
+}
+// the lead that picks a man up off his planned run (traj: his spot a step apart from bt) onto a capture placed at O facing H
+// for a contact at Tc: D s before it (0.2-0.6), from L s of the capture (its mean rate L / D 0.7-1.6), starting at R0 of its
+// rate - the one whose start is nearest where he is then, going his way at his speed. Its cost (the offset past 4 cm, the
+// way and the rate off the capture's own); 1e9 when none fits
+double cdFitLead(const cdcap::Cap& c, const V2& O, double H, const std::vector<V2>& traj, double bt, double Tc, double& outD, double& outL, double& outR0) {
+  double best = 1e9;
+  for (int di = 0; di <= 8; di++) {
+    const double D = 0.2 + 0.05 * di;
+    const long n = std::lround((Tc - D - bt) / SIM_DT);
+    if (n < 1 || n >= static_cast<long>(traj.size())) continue;
+    const V2 manP = traj[static_cast<size_t>(n)];
+    const V2 manV = scale(sub(manP, traj[static_cast<size_t>(n - 1)]), 1.0 / SIM_DT);
+    const double manSp = len(manV) * 0.9144;
+    // (its run-in a ninetieth of a second apart: a frame's step was 20 cm of a sprinting capture's travel)
+    for (int pi = 9; pi <= 3 * c.pre; pi++) {
+      const double L = pi / 90.0, rate = L / D;
+      if (rate < 0.7 || rate > 1.6) continue;
+      const V2 P0 = cdPlaced(c, -L, O, H);
+      const double ease = dist(P0, manP) * 0.9144;
+      // (its way and speed there against his: the capture's root over the frame after, at the rate it starts at)
+      const V2 P1 = cdPlaced(c, -L + 1.0 / 30, O, H);
+      const double capSp = dist(P1, P0) * 30 * 0.9144;
+      const double way = manSp > 1.5 && capSp > 0.5 ? std::fabs(std::remainder(angleOf(sub(P1, P0)) - angleOf(manV), 2 * kPi)) * 180 / kPi : 0.0;
+      const double r0 = capSp > 0.5 ? clamp(manSp / capSp, 0.5, 2.0) : rate;
+      // (within 4 cm of him every start is as good: the captures' own differences and the jitter choose among those)
+      const double c1 = (std::max)(0.0, ease - 0.04) / 0.06 + way / 30 + std::fabs(rate - 1) * 0.5;
+      if (c1 < best) best = c1, outD = D, outL = L, outR0 = (std::min)(r0, 2.8 * rate);
+    }
+  }
+  return best;
+}
+}  // namespace
+
+int PlaySim::pickCatchDive(const Ent* e, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H, const std::vector<V2>* traj,
+                           double Tc, double* lead) const {
+  const double bz = B.z * 0.9144, sp = runSp * 0.9144;
+  // the way the ball comes from off his run (the captures' names: 0 in front, 180 behind)
+  const double fromDeg = std::acos(clamp(dot(in, runDir), -1, 1)) * 180 / kPi;
+  const V2 to = sub(V2{B.x, B.y}, at);
+  const double reach = len(to) * 0.9144;
+  // (a jitter off the play - the throw and the man, hashed: no draw from the play's random stream - so balls alike do not
+  // all take the one capture; the same for every step the commit tries - his number and side, not Player::id, a process-wide
+  // counter: two leagues made in one run gave the same game two ways)
+  const uint32_t key = static_cast<uint32_t>(std::lround(throwStart * 600.0)) * 2654435761u ^
+                       static_cast<uint32_t>((e->p ? e->p->number + 1 : 0) * 2 + (e->side == Side::Def ? 1 : 0)) * 40503u;
+  int best = -1;
+  double bestCost = 1e9;
+  for (int k = 0; k < cdcap::kNumCaps; k++) {
+    const cdcap::Cap& c = cdcap::kCaps[k];
+    // its hands at the ball's height, its run-in at his speed, and a shorter slide on the turf after the landing better (a
+    // metre of it as much as 0.13 m of height: the 2.8-3.2 m belly slides of the fastest captures read as glides on film)
+    double cost = std::fabs(c.handZ - bz) / 0.2 + 0.65 * c.slide + 0.35 * std::fabs(c.vin - sp);
+    double h, kD = 0, kL = 0, kR0 = 1;
+    if (spot) {
+      // laid along his run (its run-in's way on his): his spot is then the ball less its hands
+      h = angleOf(runDir) - c.ain * kPi / 180;
+      if (c.from > 0) cost += std::fabs(fromDeg - c.from) / 60;
+    } else {
+      // from where his legs get him: turned between the way that puts its hands on the ball and the way he is running
+      // (a man on the move lays out the way he is going: turned onto a ball off to his side, the capture's run-in started up
+      // to 2.7 m and 95 deg off the body, dc1) - its hands as near the ball as that leaves them
+      const double hr = jsHypot(c.handX, c.handY);
+      if (hr < 0.05 || len(to) < 1e-6) continue;
+      const double hBall = angleOf(to) - std::atan2(c.handY, c.handX);
+      const double hRun = angleOf(runDir) - c.ain * kPi / 180;
+      const double span = std::remainder(hRun - hBall, 2 * kPi);
+      double best1 = 1e9, bD = 0, bL = 0, bR0 = 1;
+      h = hBall;
+      // its root under its hands on the ball at the contact, and its run-in back from there: where it picks him up - from
+      // his run as his plan has it (traj: a step apart from now), the lead (D s before the contact, from L s of the capture,
+      // its mean rate L / D) whose start is nearest where he is then, going his way at his speed. That start's distance from
+      // him is the offset the sim eases out over the lead (leadCatchDive): eased at a fixed 0.3 s from an estimate of his
+      // run it was 0.33 m at the median, a visible lunge, and the drawn start 47 cm off the body (dc1)
+      const CdLead l0 = cdLeadFor(c, sp);
+      const V2 atLead = sub(at, scale(runDir, runSp * l0.D));
+      const double bt = baseT();
+      for (int s = 0; s <= 19; s++) {
+        // (between that and his run's way, and his run's way +-60 deg)
+        const double hh = s <= 6 ? hBall + span * s / 6.0 : hRun + (s - 13) * 10 * kPi / 180;
+        const V2 O = sub(V2{B.x, B.y}, scale(dvRot(V2{c.handX, c.handY}, hh), kDvM2Yd));
+        const double turn = runSp > 2.0 ? std::fabs(std::remainder(hh - hRun, 2 * kPi)) * 180 / kPi : 0.0;
+        if (!traj || traj->size() < 3) {
+          const double ease = dist(cdPlaced(c, -l0.L, O, hh), atLead) * 0.9144;
+          const double c1 = ease / 0.3 + turn / 30;
+          if (c1 < best1) best1 = c1, h = hh, bD = l0.D, bL = l0.L, bR0 = l0.R0;
+          continue;
+        }
+        double D = 0, L = 0, R0 = 1;
+        const double c1 = cdFitLead(c, O, hh, *traj, bt, Tc, D, L, R0) + turn / 60;
+        if (c1 < best1) best1 = c1, h = hh, bD = D, bL = L, bR0 = R0;
+      }
+      cost += best1;
+      kD = bD, kL = bL, kR0 = bR0;
+    }
+    uint32_t hh = (key + 1) ^ static_cast<uint32_t>(k + 1) * 2246822519u;
+    hh ^= hh >> 15;
+    hh *= 0x5bd1e995u;
+    hh ^= hh >> 13;
+    cost += ((hh >> 8) & 1023) / 1023.0 * 0.6;
+    if (cost < bestCost) {
+      bestCost = cost, best = k, H = h;
+      if (lead) lead[0] = kD, lead[1] = kL, lead[2] = kR0;
+    }
+  }
+  return best;
+}
+
+void PlaySim::startCatchDive(Ent* e, int cap, double H) {
+  if (cap < 0 || cap >= cdcap::kNumCaps) return;
+  const cdcap::Cap& c = cdcap::kCaps[cap];
+  // (already on it from its lead - Ball::fcDiveLead: at its contact now, on the committed spot)
+  if (e->cdCap != cap || std::fabs(e->cdT0 - t) > 1e-6) {
+    e->cdCap = cap;
+    e->cdT0 = t;
+    e->cdH = H;
+    e->cdO = e->pos;
+    e->cdEase = V2{0, 0};
+    e->cdEaseT0 = t;
+  }
+  // (laid out short of the goal line: down short of it - the slide does not score)
+  const double gd = goalDir(e);
+  e->cdShort = gd > 0 ? e->pos.x < 100 : e->pos.x > 0;
+  // on it to its end: not free, nobody steers him (a catcher is down at its rest: checkBounds)
+  e->stun = (std::max)(e->stun, static_cast<double>(c.len - c.contact) + 0.05);
+}
+
+void PlaySim::leadCatchDive(Ent* e) {
+  // the first play's man laid out for it: onto its capture's path fcDiveLead s before its contact - the root where the
+  // commit placed it (fcManAt at fcT, facing fcDiveH), his body eased onto it from where his run has him by the contact
+  const Ball& b = ball;
+  if (e->cdCap >= 0 || b.mode != BallMode::Air || b.fcDone || b.fcBy != e || b.fcClass != CatchClass::Dive || b.fcDiveCap < 0 || b.fcDiveLead <= 0) return;
+  if (t < b.fcT - b.fcDiveLead - 1e-9 || t >= b.fcT - 1e-9) return;
+  if (e->engaged || e->stun > 0 || e->state == EntState::Down || e->capIdx >= 0 || e->diveCap >= 0) return;
+  const cdcap::Cap& c = cdcap::kCaps[b.fcDiveCap];
+  e->cdCap = b.fcDiveCap;
+  e->cdT0 = b.fcT;
+  e->cdH = b.fcDiveH;
+  e->cdO = b.fcManAt;
+  e->cdLeadD = b.fcDiveLead;
+  e->cdSpan = b.fcDiveSpan;
+  e->cdR0 = b.fcDiveR0;
+  e->cdEaseT0 = t - SIM_DT;  // (this step is the path's first: from where he stood at its top)
+  e->cdEase = sub(e->pos, cdPlaced(c, cdLeadClip(e->cdEaseT0, e->cdT0, e->cdLeadD, e->cdSpan, e->cdR0), e->cdO, e->cdH));}
+
+bool PlaySim::stepCatchDive(Ent* e, double dt) {
+  leadCatchDive(e);
+  if (e->cdCap < 0) return false;
+  const cdcap::Cap& c = cdcap::kCaps[e->cdCap];
+  const double span = c.len - c.contact;
+  // (the capture's time from its contact: before it on the lead's clock)
+  const double s = t < e->cdT0 - 1e-9 ? cdLeadClip(t, e->cdT0, e->cdLeadD, e->cdSpan, e->cdR0) - 1e-6 : t - e->cdT0;
+  // (before the contact: still the committed play's - re-committed, played off, gone loose: back on his own run)
+  if (s < -1e-9 && (ball.mode != BallMode::Air || ball.fcDone || ball.fcBy != e || ball.fcDiveCap != e->cdCap)) {
+    e->cdCap = -1;
+    return false;
+  }
+  if (s >= span - 1e-9 && ball.holder != e) {
+    // the capture played out (a man without the ball: the drop, the breakup): back in the play from where it left him
+    e->cdCap = -1;
+    e->vel = V2{0, 0};
+    return false;
+  }
+  double x, y, f;
+  cdAt(c, (std::min)(s, span), x, y, f);
+  V2 np = add(e->cdO, scale(dvRot(V2{x, y}, e->cdH), kDvM2Yd));
+  // (the offset he was taken onto it with, eased out by the contact)
+  if (t < e->cdT0 - 1e-9 && e->cdT0 > e->cdEaseT0) {
+    const double u = clamp((t - e->cdEaseT0) / (e->cdT0 - e->cdEaseT0), 0, 1);
+    np = add(np, scale(e->cdEase, 1 - u * u * (3 - 2 * u)));
+  }
+  e->vel = s >= span || dt <= 0 ? V2{0, 0} : scale(sub(np, e->pos), 1.0 / dt);
+  e->pos = np;
+  e->face = e->cdH + f * kPi / 180;
   return true;
 }
 
@@ -7704,6 +7930,8 @@ void PlaySim::commitPass(const char* why) {
   }();
   // the man got to his spot for it (a lineman's hand at the line is where he is: he is not steered)
   b.fcClass = CatchClass::None;
+  b.fcDiveCap = -1;
+  b.fcDiveLead = 0;
   b.fcHand = V3{0, 0, 0};
   b.fcHandSide = 0;
   if (b.fcFate >= 1 && b.fcFate <= 4 && b.fcBy) {
@@ -7721,7 +7949,7 @@ void PlaySim::commitPass(const char* why) {
       b.fcHandSide = b.fcHand.y > 0.12 ? 1 : b.fcHand.y < -0.12 ? -1 : 0;
     } else {
       auto commitOn = [&](Ent* who, int kind) {
-        return commitMan(plan1_, who, kind, path, pathV, bt, pi, kind <= 2 && b.fcDive, false, b.fcClass, b.fcHand, b.fcHandSide, b.fcManAt, b.fcManVel, b.fcManFace);
+        return commitMan(plan1_, who, kind, path, pathV, bt, pi, kind <= 2 && b.fcDive, false, b.fcClass, b.fcHand, b.fcHandSide, b.fcManAt, b.fcManVel, b.fcManFace, b.fcDiveCap, b.fcDiveH, b.fcDiveLead, b.fcDiveSpan, b.fcDiveR0);
       };
       // a defender's play that turns out to be a breakup: the ball off his hands (his tip's fall from there)
       auto breakup = [&](Ent* who) {
@@ -8150,7 +8378,7 @@ V3 PlaySim::tipVel(int kind, const Ent* who, const V3& v) const {
 }
 
 bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P, const std::vector<V3>& PV, double t0, size_t& i, bool dive, bool soon,
-                        CatchClass& cls, V3& hand, int& side, V2& manAt, V2& manVel, double& face) {
+                        CatchClass& cls, V3& hand, int& side, V2& manAt, V2& manVel, double& face, int& dcap, double& dH, double& dLead, double& dSpan, double& dR0) {
   const double bt = baseT();
   const double hm = e->p ? e->p->heightIn / 36.0 : 2.05;
   const bool defMan = e->side == Side::Def;
@@ -8177,6 +8405,9 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     CatchClass cls = CatchClass::None;
     V2 spot{0, 0}, at{0, 0}, vel{0, 0}, in{1, 0}, runDir{1, 0};
     double miss = 1e9;
+    int dcap = -1;  // (a rolled layout's capture and its facing at the contact: pickCatchDive)
+    double dH = 0;
+    double lD = 0, lL = 0, lR0 = 1;  // (and its lead: cdLeadFor)
   };
   auto attempt = [&](size_t j) {
     Try r;
@@ -8197,14 +8428,33 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     // pelvis to the wrists' midpoint flat, p50: chest 0.46 m, high 0.38 m, low 0.50 m - and the ball a hand beyond the
     // wrists: chest 0.6 yd out, high 0.5 (over his head 0.35), low 0.5; they were 0.35 / 0.15 / 0.45 and the bodies were steered
     // a median 62 cm to them, 2026-11-30); over the shoulder out in front of his run and to the ball's side; a toe tap
-    // reaching over the sideline from a spot inside it; a layout a body's length along his run; a swat an arm out
+    // reaching over the sideline from a spot inside it; a layout where its capture's hands are at its contact (laid along his
+    // run: his spot that capture's root there); a swat an arm out
     V2 hf;
+    // (a layout: his plan takes him to where its capture's path picks him up - its lead before the contact, its root then -
+    // and the capture's own path to the contact: leadT s before T, leadOff off his spot at the contact)
+    double leadT = 0;
+    V2 leadOff{0, 0};
+    auto layDive = [&](double spYd) {
+      if (r.dcap < 0) {
+        hf = scale(runDir, 1.1);
+        leadT = 0, leadOff = V2{0, 0};
+        return;
+      }
+      const cdcap::Cap& c = cdcap::kCaps[r.dcap];
+      hf = scale(dvRot(V2{c.handX, c.handY}, r.dH), kDvM2Yd);
+      const CdLead l = cdLeadFor(c, spYd * 0.9144);
+      leadT = soon ? 0.0 : l.D;
+      leadOff = soon ? V2{0, 0} : cdPlaced(c, -l.L, V2{0, 0}, r.dH);
+      r.lD = leadT, r.lL = soon ? 0.0 : l.L, r.lR0 = l.R0;
+    };
     if (kind == 3) {
       r.cls = CatchClass::Swat;
       hf = scale(r.in, 0.5);
     } else if (!defMan && kind <= 2 && dive && B.z <= 1.25 && B.x < 99.0) {
       r.cls = CatchClass::Dive;
-      hf = scale(runDir, 1.1);
+      r.dcap = pickCatchDive(e, B, runDir, runSp, r.in, true, e->pos, r.dH);
+      layDive(runSp);
     } else if (B.z > sh + 0.45) {
       r.cls = CatchClass::High;
       hf = scale(r.in, defMan ? kDefHandHigh : B.z > hm + 0.1 ? kHandOverhead : kHandHigh);
@@ -8271,16 +8521,19 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
           r.spot = V2{(std::min)(r.spot.x, END_LINE - 0.35), clamp(r.spot.y, 0.35, FIELD_W - 0.35)};
         }
       }
+      // (a layout's: where its capture's path picks him up, its lead before the contact)
+      const double Tq = T - leadT;
+      r.spot = add(r.spot, leadOff);
       PlanMan q;
       q.e = e;
       q.on = true;
       q.spot = r.spot;
-      q.T = T;
+      q.T = Tq;
       q.in = r.in;
-      q.goT = (std::min)(goT, T - 0.3);  // (a third of a second at least to get to his spot)
+      q.goT = (std::min)(goT, Tq - 0.3);  // (a third of a second at least to get to his spot)
       q.route = route;
       q.hold = e->vel;
-      const int n = (std::max)(0, static_cast<int>(std::lround((T - bt) / SIM_DT)));
+      const int n = (std::max)(0, static_cast<int>(std::lround((Tq - bt) / SIM_DT)));
       V2 p = e->pos, v = e->vel;
       size_t idx = e->routeIdx;
       double pd = e->pressDelay;
@@ -8296,6 +8549,8 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
       r.at = p;
       r.vel = v;
       r.miss = dist(p, r.spot);
+      // (a layout's: where that has him at the contact, its capture's path on from there)
+      if (leadT > 0) r.at = sub(p, leadOff);
       pm = q;
     };
     // (a toe tap not on the run faces the ball where he meets it: PlanMan::look)
@@ -8311,6 +8566,18 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
       }
     } else {
       runPlan();
+      // (a layout laid along his run as his plan brings him in - its way and speed - not the arrival model's: its capture
+      // chosen again for those, twice at most. Laid on the model's run the capture's run-in started 0.9-1.5 m off the body
+      // and up to 50 deg off its way, dc1)
+      for (int pass = 0; pass < 2 && r.cls == CatchClass::Dive && r.dcap >= 0 && len(r.vel) > 1.0; pass++) {
+        const cdcap::Cap& c = cdcap::kCaps[r.dcap];
+        const double off = std::fabs(std::remainder(angleOf(r.vel) - (r.dH + c.ain * kPi / 180), 2 * kPi));
+        if (off < 4 * kPi / 180 && std::fabs(len(r.vel) * 0.9144 - r.lR0 * c.vin) < 0.4) break;
+        r.dcap = pickCatchDive(e, B, norm(r.vel), len(r.vel), r.in, true, e->pos, r.dH);
+        if (r.dcap < 0) break;
+        layDive(len(r.vel));
+        runPlan();
+      }
     }
     return r;
   };
@@ -8400,9 +8667,68 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
   cls = best.cls;
   manAt = best.at;
   manVel = best.vel;
+  // a play laid out for, committed with its capture (Sim/CatchDiveCaps.h): the rolled layout's, laid along his run with his
+  // spot its root at the contact; else the one whose hands reach the ball from where his legs get him
+  dcap = -1;
+  dH = 0;
+  double fit[3] = {0, 0, 1};  // (the reach's lead fitted to his run: D, L, R0)
+  if (best.cls == CatchClass::Dive) {
+    // (his run as his plan has it, a step apart from now to the contact: the lead is fitted to pick him up off it - the rolled
+    // layout's too: his plan to its start within planTol left up to 0.25 yd to ease out, the reach's an estimate of his run)
+    std::vector<V2> traj;
+    const double Tc = t0 + bestJ * SIM_DT;
+    {
+      if (!soon) {
+        const int n = (std::max)(0, static_cast<int>(std::lround((Tc - bt) / SIM_DT)));
+        V2 p = e->pos, v = e->vel;
+        size_t idx = e->routeIdx;
+        double pd = e->pressDelay;
+        traj.push_back(p);
+        for (int k = 0; k < n; k++) {
+          const double posT = bt + k * SIM_DT;
+          if (pd > 0 && (k > 0 || stepMoved_)) pd -= SIM_DT;
+          v = steerLaw(e, v, planWantAt(pm, e, p, v, posT, idx, pd), SIM_DT, nullptr);
+          const double ns = len(v);
+          if (ns > e->vmax) v = scale(v, e->vmax / ns);
+          p = add(p, scale(v, SIM_DT));
+          traj.push_back(p);
+        }
+      }
+    }
+    if (how == 1 && best.dcap >= 0) {
+      dcap = best.dcap, dH = best.dH;
+      if (!soon) {
+        const cdcap::Cap& c = cdcap::kCaps[dcap];
+        const V2 O = sub(V2{B.x, B.y}, scale(dvRot(V2{c.handX, c.handY}, dH), kDvM2Yd));
+        if (cdFitLead(c, O, dH, traj, bt, Tc, fit[0], fit[1], fit[2]) > 1e8) fit[0] = 0;
+      }
+    } else {
+      dcap = pickCatchDive(e, B, len(best.vel) > 1.0 ? norm(best.vel) : best.runDir, len(best.vel), best.in, false, best.at, dH, soon ? nullptr : &traj, Tc, fit);
+    }
+  }
   pm.look = !defMan && kind <= 2 && best.cls == CatchClass::ToeTap && jsHypot(B.x - best.at.x, B.y - best.at.y) > 0.05 ? norm(V2{B.x - best.at.x, B.y - best.at.y}) : V2{0, 0};
   face = catchFace(best.vel, best.in, pm.turn, pm.look);
-  const V2 hfa{B.x - best.at.x, B.y - best.at.y};
+  // the layout's man at the contact: its root under its hands on the ball, at its speed there, facing its way - he is
+  // taken onto its path dLead s before (PlaySim::leadCatchDive: from where his run has him, eased onto it by the contact);
+  // a tipped ball's from where he is at it (no lead: his plan starts now)
+  dLead = 0, dSpan = 0, dR0 = 1;
+  if (dcap >= 0 && !soon) {
+    const cdcap::Cap& c = cdcap::kCaps[dcap];
+    manAt = sub(V2{B.x, B.y}, scale(dvRot(V2{c.handX, c.handY}, dH), kDvM2Yd));
+    const double a = c.ain * kPi / 180;
+    manVel = scale(dvRot(V2{c.vin * std::cos(a), c.vin * std::sin(a)}, dH), kDvM2Yd);
+    face = dH;
+    if (fit[0] > 0) {
+      // (picked up off the run his plan has him on, where the lead fitted to it starts - his plan left as it is)
+      dLead = fit[0], dSpan = fit[1], dR0 = fit[2];
+    } else if (how == 1 && best.dcap == dcap) {
+      dLead = best.lD, dSpan = best.lL, dR0 = best.lR0;
+    } else {
+      const CdLead l = cdLeadFor(c, len(best.vel) * 0.9144);
+      dLead = l.D, dSpan = l.L, dR0 = l.R0;
+    }
+  }
+  const V2 hfa{B.x - manAt.x, B.y - manAt.y};
   const V2 fd = fromAngle(face);
   hand = V3{dot(hfa, fd), fd.x * hfa.y - fd.y * hfa.x, B.z};
   side = hand.y > 0.12 ? 1 : hand.y < -0.12 ? -1 : 0;
@@ -8429,12 +8755,14 @@ void PlaySim::commitTip(int kind, Ent* tipper) {
   forecastTip(kind, tipper, b.pos, b.vel, baseT());
   plan2_.on = false;
   b.fc2Class = CatchClass::None;
+  b.fc2DiveCap = -1;
+  b.fc2DiveLead = 0;
   // the release's second play kept when his legs can still make it (the fall is the one forecast - the first play came off
   // as committed - only where the men are has moved on from the model's): else the fall's own, from where they are
   bool kept = false;
   if ((f0 == 1 || f0 == 3 || f0 == 4) && by0 && by0 != tipper && by0->free() && by0->state != EntState::Down && !tipPath_.empty()) {
     size_t j = static_cast<size_t>((std::min)((std::max)(std::lround((t20 - tipT0_) / SIM_DT), 0L), static_cast<long>(tipPath_.size()) - 1));
-    if (commitMan(plan2_, by0, f0, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace)) {
+    if (commitMan(plan2_, by0, f0, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace, b.fc2DiveCap, b.fc2DiveH, b.fc2DiveLead, b.fc2DiveSpan, b.fc2DiveR0)) {
       b.fc2Fate = f0;
       b.fc2By = by0;
       b.fc2At = V2{tipPath_[j].x, tipPath_[j].y};
@@ -8454,7 +8782,7 @@ void PlaySim::commitTip(int kind, Ent* tipper) {
   }
   if (!kept && (b.fc2Fate == 1 || b.fc2Fate == 3 || b.fc2Fate == 4)) {
     size_t j = tipJ_;
-    if (commitMan(plan2_, b.fc2By, b.fc2Fate, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace)) {
+    if (commitMan(plan2_, b.fc2By, b.fc2Fate, tipPath_, tipPathV_, tipT0_, j, false, true, b.fc2Class, b.fc2Hand, b.fc2HandSide, b.fc2ManAt, b.fc2ManVel, b.fc2ManFace, b.fc2DiveCap, b.fc2DiveH, b.fc2DiveLead, b.fc2DiveSpan, b.fc2DiveR0)) {
       b.fc2At = V2{tipPath_[j].x, tipPath_[j].y};
       b.fc2Z = tipPath_[j].z;
       b.fc2T = tipT0_ + j * SIM_DT;
@@ -8586,26 +8914,13 @@ void PlaySim::playFirst() {
     intBlind = !canSeeBall(e);  // (telemetry: never, with eyes on the ball - the commit gives a pick only to a man who sees it)
     intFaceDeg = ballFacingDeg(e);
     intercept(e);
-    if (b.fcClass == CatchClass::Dive) {
-      // a pick laid out for is down where he lands (the layout's 2.8 yd toward the ball, on his side of the goal line)
-      const V2 toBall{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
-      const V2 dir = len(toBall) > 0.3 ? norm(toBall) : len(e->vel) > 0.5 ? norm(e->vel) : V2{-1, 0};
-      const bool inEz = e->pos.x >= 100;
-      e->pos = add(e->pos, scale(dir, 2.8));
-      e->pos.x = inEz ? clamp(e->pos.x, 100.1, 109.5) : clamp(e->pos.x, 0.6, 99.9);
-      e->pos.y = clamp(e->pos.y, 0.3, FIELD_W - 0.3);
-      e->vel = V2{0, 0};
-      e->state = EntState::Down;
-      endPlay("tackle");
-    }
+    // a pick laid out for: on his capture's path from here, down where it brings him to rest (checkBounds)
+    if (b.fcClass == CatchClass::Dive) startCatchDive(e, b.fcDiveCap, b.fcDiveH);
     return;
   }
   if (b.fcFate == 3) {
-    if (b.fcClass == CatchClass::Dive) {
-      // a breakup laid out for: on the turf a beat
-      e->vel = V2{0, 0};
-      e->stun = (std::max)(e->stun, 1.0);
-    }
+    // a breakup laid out for: on his capture's path, on the turf to its end
+    if (b.fcClass == CatchClass::Dive) startCatchDive(e, b.fcDiveCap, b.fcDiveH);
     pbuBy = e;
     pbuBlind = !eyesOnBall(e);
     if (deepBall) deepContested = true;
@@ -8647,10 +8962,11 @@ void PlaySim::playFirst() {
     if (deepBall) deepContested = true;
   }
   if (b.fcFate == 1) {
-    catchBy(e, b.fcClass == CatchClass::Dive, contested);
+    catchBy(e, b.fcClass == CatchClass::Dive, contested, b.fcDiveCap, b.fcDiveH);
     return;
   }
-  // off his hands
+  // off his hands (laid out for it: on his capture's path, on the turf to its end)
+  if (b.fcClass == CatchClass::Dive) startCatchDive(e, b.fcDiveCap, b.fcDiveH);
   gContact.add(2, e, b.pos);
   ev(contested ? "contested_inc" : "drop", e);
   // (the box score: a contested ball he was at the catch point for is a pass he defended - Tune::pdCredit)
@@ -8666,8 +8982,10 @@ void PlaySim::playSecond() {
   Ent* e = b.fc2By;
   b.fc2Done = true;
   plan2_.on = false;
+  // (laid out for: the play's capture, as the first play's)
+  const bool dive = b.fc2Class == CatchClass::Dive;
   if (b.fc2Fate == 1) {
-    catchBy(e, false, false);
+    catchBy(e, dive, false, b.fc2DiveCap, b.fc2DiveH);
     return;
   }
   if (b.fc2Fate == 4) {
@@ -8676,9 +8994,11 @@ void PlaySim::playSecond() {
     intBlind = !canSeeBall(e);
     intFaceDeg = ballFacingDeg(e);
     intercept(e);
+    if (dive) startCatchDive(e, b.fc2DiveCap, b.fc2DiveH);
     return;
   }
   // knocked away again: it falls
+  if (dive) startCatchDive(e, b.fc2DiveCap, b.fc2DiveH);
   pbuBy = e;
   gContact.add(5, e, b.pos);
   ev("pbu", e);
@@ -8686,7 +9006,7 @@ void PlaySim::playSecond() {
   startTumble(1.0);
 }
 
-void PlaySim::catchBy(Ent* e, bool dive, bool contested) {
+void PlaySim::catchBy(Ent* e, bool dive, bool contested, int diveCap, double diveH) {
   Ball& b = ball;
   // feet in bounds?
   if (e->pos.y < -0.05 || e->pos.y > FIELD_W + 0.05 || e->pos.x > 110) {
@@ -8714,19 +9034,19 @@ void PlaySim::catchBy(Ent* e, bool dive, bool contested) {
   e->anim = Anim::Catch;
   e->animT = 0;
   e->secureT = t + tune().catchSecure;  // (no tackle's contact on him before it: Sim/Tackle.cpp)
-  // momentum loss when catching
-  impulse(e, scale(e->vel, (std::min)(0.9, (contested ? 0.3 : tune().catchKeep) + e->fx.catchKeep) - 1), 0.35);
+  // momentum loss when catching (laid out for it: his capture's path has him - the landing, the slide - and he is down where
+  // it brings him to rest, short of the goal line: checkBounds)
+  if (!dive) impulse(e, scale(e->vel, (std::min)(0.9, (contested ? 0.3 : tune().catchKeep) + e->fx.catchKeep) - 1), 0.35);
   setCarrier(e);
   if (dive) {
-    // a layout is down where he lands: the dive carries him on 2.8 yd toward the ball (the capture's travel)
-    const V2 toBall{b.pos.x - e->pos.x, b.pos.y - e->pos.y};
-    const V2 dir = len(toBall) > 0.3 ? norm(toBall) : len(e->vel) > 0.5 ? norm(e->vel) : V2{1, 0};
-    e->pos = add(e->pos, scale(dir, 2.8));
-    e->pos.x = (std::min)(e->pos.x, 99.4);  // (short of the goal line: a dive that scores is not this)
-    e->pos.y = clamp(e->pos.y, 0.3, FIELD_W - 0.3);
-    e->vel = V2{0, 0};
-    e->state = EntState::Down;
-    endPlay("tackle");
+    if (diveCap >= 0) {
+      startCatchDive(e, diveCap, diveH);
+    } else {
+      // (no capture committed with it: down where he is)
+      e->vel = V2{0, 0};
+      e->state = EntState::Down;
+      endPlay("tackle");
+    }
   }
 }
 
@@ -8820,8 +9140,18 @@ void PlaySim::checkBounds() {
     return;
   }
   const double gd = goalDir(c);
-  if (gd > 0 && c->pos.x >= 100) endPlay("td");
-  else if (gd < 0 && c->pos.x <= 0) endPlay("td");
+  // a man who laid out for the ball (Ent::cdCap) is down where his capture brings him to rest - its landing and slide - short
+  // of the goal line he caught it short of (the slide does not score: a layout is down where he lands)
+  const bool laid = c->cdCap >= 0 && c->cdShort;
+  if (c->cdCap >= 0 && t - c->cdT0 >= cdcap::kCaps[c->cdCap].rest - 1e-9) {
+    if (laid) c->pos.x = gd > 0 ? (std::min)(c->pos.x, 99.4) : (std::max)(c->pos.x, 0.6);
+    c->vel = V2{0, 0};
+    c->state = EntState::Down;
+    endPlay("tackle");
+    return;
+  }
+  if (!laid && gd > 0 && c->pos.x >= 100) endPlay("td");
+  else if (!laid && gd < 0 && c->pos.x <= 0) endPlay("td");
   else if (c->pos.x > 110 || c->pos.x < -10) endPlay("oob");
 }
 

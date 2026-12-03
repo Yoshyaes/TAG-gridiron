@@ -5779,9 +5779,9 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		}
 		else if (Ev.type == "divecatch" && Ev.a)
 		{
-			// laid out for it: the sim ends the play at the spot, the receiver dives, secures it and gets up
-			// (already in the air for it when the catch was rolled a dive before the ball got there: see DivePrimedSerial)
-			if (AAthlete* R = AthOf(Ev.a); R && DivePrimedSerial != Sim->serial && !FPassPlan::Of(this).Owns(Ev.a)) R->PlayDiveAttempt();
+			// laid out for it: the pass plan draws the capture the sim committed it with (Game/PassPlan.cpp); with none planned,
+			// the same capture from its contact - the sim moves him on its root path to where he is down (Ent::cdCap)
+			if (AAthlete* R = AthOf(Ev.a); R && Ev.a->cdCap >= 0 && !FPassPlan::Of(this).Owns(Ev.a)) R->PlaySimCatchDive(Ev.a->cdCap, FaceToYaw(Ev.a->cdH, Dir));
 		}
 		else if (Ev.type == "slide" && Ev.a)
 		{
@@ -6013,7 +6013,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 		// interception from 0.6 s; the A/B for arm sweep 5's defenders)
 		static const bool bFc5Off = FParse::Param(FCommandLine::Get(), TEXT("TagFc5Off"));
 		static const bool bFc6Off = bFc5Off || FParse::Param(FCommandLine::Get(), TEXT("TagFc6Off")); // (and the pass-6 defenders: the pass-5 ones)
-		auto Window = [&](bool bSecondMan) { return Fate == 1 && B.fcDive ? 0.3 : Fate == 4 ? (bFc5Off ? 0.6 : 0.9) : (Fate == 3 && !bSecondMan) ? 0.6 : 0.9; };
+		auto Window = [&](bool bSecondMan) { return Fate == 4 ? (bFc5Off ? 0.6 : 0.9) : (Fate == 3 && !bSecondMan) ? 0.6 : 0.9; };
 		auto StartOn = [&](const tag::Ent* Who, bool bSecondMan) -> bool
 		{
 			AAthlete* Aw = Who ? AthOf(Who) : nullptr;
@@ -6021,8 +6021,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			const float In = static_cast<float>(TIn);
 			if (Fate == 1)
 			{
-				// (a catch is the plan's; with no capture planned it is the reactive one at the catch)
-				if (B.fcDive) { Aw->PlayDiveAttempt(In); DivePrimedSerial = Sim->serial; return true; }
+				// (a catch is the plan's; with no capture planned it is the reactive one at the catch - laid out for, the sim's
+				// capture from its contact: the "divecatch" event)
 				return false;
 			}
 			if (Fate == 2 || ((Fate == 3 || Fate == 4) && bSecondMan)) return Aw->PlayDrop(In, ZCm, BallVelW);

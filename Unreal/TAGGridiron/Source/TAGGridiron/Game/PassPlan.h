@@ -11,6 +11,9 @@
 // rate there. What is left over is eased out over the run-in (75 cm at most; past kStartTol off at its start it is chosen
 // and fitted again from there), and after the contact it is
 // handed back to the follower, the same clip played on, at the frame the body is nearest the sim's man on his path. A
+// play laid out for (fcClass Dive) is not chosen here: the sim commits it with its capture (Ball::fcDiveCap, Sim/
+// CatchDiveCaps.h) and moves the man on that capture's root path from the contact on - it is drawn with its root on the
+// sim's man at the contact, turned the sim's way (only its run-in's rate fitted), and played to its end. A
 // re-commit (Ball::fcCommits: a human's man moving or pressing for the ball before fcFreezeT, a tip) re-reads all of it.
 // The drawn ball is the sim's ball - only the first 0.15-0.3 s carry the hand's offset off the sim's launch point - and on
 // a catch it goes from between the hands into the carrying arm over the sim's time to secure it (Tune::catchSecure, 0.3 s:

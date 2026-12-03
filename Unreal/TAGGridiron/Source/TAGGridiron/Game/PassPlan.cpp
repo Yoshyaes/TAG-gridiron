@@ -4,6 +4,7 @@
 #include "Game/MatchDirector.h"
 #include "Render/Athlete.h"
 #include "Render/Coords.h"
+#include "Sim/CatchDiveCaps.h"
 #include "Sim/Game.h"
 #include "Sim/PlaySim.h"
 
@@ -232,6 +233,14 @@ struct FPassPlan::FWant
 	int32 Side = 0;          // -1 his right hand, +1 his left, 0 both
 	int32 Commit = 0;        // Ball::fcCommits it was read at
 	bool bTip = false;
+	// a play laid out for (Class Dive): the capture the sim committed it with (Ball::fcDiveCap, Sim/CatchDiveCaps.h) and the
+	// way its root faces at its contact (fcDiveH; world yaw DiveYawW) - its root there on the sim's man (ManW)
+	int32 DiveCap = -1;
+	// (DiveLead: s before T the sim has him on its path - Ball::fcDiveLead - its run-in, from DiveSpan s of the capture before its
+	// contact, its clock starting at DiveR0 of its rate)
+	double DiveH = 0.0, DiveLead = 0.0, DiveSpan = 0.0, DiveR0 = 1.0;
+	float DiveYawW = 0.f;
+	bool SimDive() const { return Class == tag::CatchClass::Dive && DiveCap >= 0; }
 };
 
 struct FPassPlan::FMan
@@ -249,7 +258,7 @@ struct FPassPlan::FMan
 	FVector HandW = FVector::ZeroVector;
 	FTransform Crel = FTransform::Identity, CrelFull = FTransform::Identity;
 	bool bOwnsBall = true, bStarted = false, bHandedBack = false, bDone = false, bReleased = false, bRepicked = false, bUser = false;
-	float GapMin = 1e9f;
+	float GapMin = 1e9f, GapMax = 0.f;
 };
 
 FPassPlan::FPassPlan() = default;
@@ -302,7 +311,8 @@ void FPassPlan::Wants(const AMatchDirector& D, TArray<FWant>& Out) const
 	// the commitments as the sim has them now: the first play on the ball (fc*) until it has happened, then the tipped
 	// ball's (fc2*). A pass nobody plays (fcFate 5), a throwaway and a kick have none.
 	const tag::Ball& B = D.Sim->ball;
-	auto Add = [&](int32 Play, int32 Fate, const tag::Ent* By, tag::CatchClass Cls, double T, const tag::V3& Hand, int32 Side, const tag::V2& ManAt, const tag::V2& ManVel, double Face)
+	auto Add = [&](int32 Play, int32 Fate, const tag::Ent* By, tag::CatchClass Cls, double T, const tag::V3& Hand, int32 Side, const tag::V2& ManAt, const tag::V2& ManVel, double Face,
+		int32 DiveCap, double DiveH, double DiveLead, double DiveSpan, double DiveR0)
 	{
 		if (!By || T <= 0.0 || Fate < 1 || Fate > 4) return;
 		FWant W;
@@ -320,12 +330,19 @@ void FPassPlan::Wants(const AMatchDirector& D, TArray<FWant>& Out) const
 		W.ManW = WPos(D.Dir, ManAt);
 		W.ManVelW = WVel(D.Dir, ManVel.x, ManVel.y);
 		W.FaceW = FaceToYaw(Face, D.Dir);
+		W.DiveCap = Cls == tag::CatchClass::Dive ? DiveCap : -1;
+		W.DiveH = DiveH;
+		W.DiveLead = W.DiveCap >= 0 ? DiveLead : 0.0;
+		W.DiveSpan = DiveSpan;
+		W.DiveR0 = DiveR0;
+		W.DiveYawW = FaceToYaw(DiveH, D.Dir);
 		Out.Add(W);
 	};
 	if (B.mode != tag::BallMode::Air || B.away || D.Sim->cfg.kick) return;
-	if (!B.fcDone) Add(1, B.fcFate, B.fcBy, B.fcClass, B.fcT, B.fcHand, B.fcHandSide, B.fcManAt, B.fcManVel, B.fcManFace);
+	if (!B.fcDone) Add(1, B.fcFate, B.fcBy, B.fcClass, B.fcT, B.fcHand, B.fcHandSide, B.fcManAt, B.fcManVel, B.fcManFace, B.fcDiveCap, B.fcDiveH, B.fcDiveLead, B.fcDiveSpan, B.fcDiveR0);
 	else if (!B.fc2Done && (B.fc2Fate == 1 || B.fc2Fate == 3 || B.fc2Fate == 4))
-		Add(2, B.fc2Fate, B.fc2By, B.fc2Class, B.fc2T, B.fc2Hand, B.fc2HandSide, B.fc2ManAt, B.fc2ManVel, B.fc2ManFace);
+		Add(2, B.fc2Fate, B.fc2By, B.fc2Class, B.fc2T, B.fc2Hand, B.fc2HandSide, B.fc2ManAt, B.fc2ManVel, B.fc2ManFace, B.fc2DiveCap, B.fc2DiveH, B.fc2DiveLead,
+			B.fc2DiveSpan, B.fc2DiveR0);
 }
 
 // ------------------------------------------------------------------ the plan
@@ -391,9 +408,16 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 			Add(Cp, Extra, bName);
 		}
 	};
-	const bool bDive = W.Class == tag::CatchClass::Dive;
+	// a play laid out for: the capture the sim committed it with, and only it (the sim moves him on its root path from the
+	// contact: drawn on the sim's man, turned his way there - not chosen here)
+	const bool bSimDive = W.SimDive();
+	if (W.Class == tag::CatchClass::Dive)
+	{
+		const FAthleteAssets::FPackClip* Sd = AA.PackCatchDive.FindByPredicate([&W](const FAthleteAssets::FPackClip& X) { return X.DiveCap == W.DiveCap && X.Anim; });
+		if (!bSimDive || !Sd) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: the sim's dive capture %d not loaded (kind %d)"), Num, W.DiveCap, W.Kind); return false; }
+		Add(*Sd, 0.f, false);
+	}
 	// the class's captures first (the sim's class costs nothing; the rest of the man's kind a little)
-	if (bDive) AddList(AA.PackCatchDive, 0.f, true, true);
 	else if (W.Kind == 1)
 	{
 		const tag::CatchClass C = W.Class;
@@ -493,10 +517,13 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 			// median 1.4 m/s under the sim's man at the catch, and the start warp was the difference: median 62 cm, cs0)
 			for (int32 Solve = 0; Solve < (Cd.Pair ? 1 : 2); ++Solve)
 			{
+				// (the sim's layout taken on its path before the contact - Ball::fcDiveLead: its run-in is that, at its own rate)
+				const bool bLead = bSimDive && W.DiveLead > 1e-3;
+				if (bLead && (Solve || FMath::Abs(RunIn - RunMax) > 1e-6)) continue;
 				// the run-in's wall time (at its own rate the capture's whole start before the contact at most; solved, its clip
 				// span fitted into it)
 				if (Solve && Cd.K < kRateLo * RunIn) continue;
-				const double Run = Solve ? RunIn : FMath::Min(RunIn, Cd.K);
+				const double Run = bLead ? FMath::Min(W.DiveLead, Cd.K) : Solve ? RunIn : FMath::Min(RunIn, Cd.K);
 				// (at its own rate a capture whose start is nearer its contact than the run-in starts at its start for each:
 				// tried once)
 				if (!Solve && FMath::Abs(Run - PlainRun) < 1e-6) continue;
@@ -533,6 +560,8 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 					}
 					Cx.Rate = static_cast<float>(R);
 				}
+				// (the sim's layout: its lead's clip span over its time - Ball::fcDiveSpan / fcDiveLead)
+				if (bLead && Run > 1e-3) Cx.Rate = static_cast<float>(FMath::Min(W.DiveSpan, Cd.K) / Run);
 				Cx.S = FMath::Max(0.0, Cx.K - Cx.Rate * Run);
 				const FClipGeo G(Cx.Seq, Crel, CrelFull, Cx.S);
 				float CapSp = 0.f;
@@ -548,12 +577,21 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 				}
 				Cx.Side = HandSideOf(G, Cx.K);
 				Cx.Anchor = Flat(W.HandW) - Rot(Cx.Yaw, Flat(Cx.Hand));
+				if (bSimDive)
+				{
+					// (the sim's layout: its root at the contact on the sim's man, facing the way the sim has it face there - he goes
+					// on along its root path from there, in the sim and on screen alike)
+					Cx.Turn = 0.f;
+					Cx.Yaw = W.DiveYawW - G.Yaw(Cx.K);
+					Cx.Anchor = Flat(W.ManW) - Rot(Cx.Yaw, Flat(G.Root(Cx.K)));
+				}
 				Cx.BodyAtS = BodyAtS;
 				Cx.Warp = static_cast<float>(FVector::Dist2D(Cx.BodyAtS, Cx.Anchor));
 				{
 					// (the run-in starts at the rate that matches the capture's speed there to the man's, its own at the contact)
 					const float SpS = static_cast<float>(Flat(G.Vel(Cx.S)).Size());
 					Cx.R0 = SpS > 150.f ? FMath::Clamp(SpNow / SpS, FMath::Min(Cx.Rate, 1.f) * 0.8f, FMath::Max(Cx.Rate, 1.f) * 1.25f) : Cx.Rate;
+					if (bLead) Cx.R0 = static_cast<float>(W.DiveR0); // (on the sim's clock: PlaySim's lead, the same cubic)
 				}
 				const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : W.FaceW;
 				Cx.WarpDeg = FMath::Abs(DYaw(Cx.Yaw + G.Yaw(Cx.S), FaceAtS));
@@ -734,7 +772,8 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		// (his body is not where the plan had it - a plan made before its run-in reads his body at its start off the sim's
 		// run: the capture is chosen and solved again from where it is, starting now - one that fits rather than a body moved
 		// onto one; once only, a one-man play)
-		if (W0.Size() > kStartTol && !M.bRepicked && M.Kind != 6 && !Men.ContainsByPredicate([](const FMan& O) { return O.Kind == 6 && !O.bReleased; }) && M.WallK - Now >= kMinRun)
+		// (not the sim's layout: there is nothing to choose, and the sim has the man on its path already)
+		if (W0.Size() > kStartTol && !M.bRepicked && M.Kind != 6 && !M.W.SimDive() && !Men.ContainsByPredicate([](const FMan& O) { return O.Kind == 6 && !O.bReleased; }) && M.WallK - Now >= kMinRun)
 		{
 			const FWant Want = M.W;
 			const float WasCm = static_cast<float>(W0.Size());
@@ -751,7 +790,8 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		}
 		FMan& Mm = Men[Mi];
 		float Capped = 0.f;
-		if (W0.Size() > kWarpCap)
+		// (not the sim's layout: its capture stays on the sim's man - the body is eased onto it however far)
+		if (W0.Size() > kWarpCap && !Mm.W.SimDive())
 		{
 			// (the body is not moved more than the cap onto it: the capture moves to the body instead, and its hands with it)
 			const FVector Sh = W0 * (1.f - kWarpCap / static_cast<float>(W0.Size()));
@@ -764,9 +804,13 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		const float WDeg = FMath::Abs(DYaw(AtYaw, static_cast<float>(A->GetActorRotation().Yaw)));
 		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(Mm.ClipK), static_cast<float>(FMath::Max(0.05, Mm.WallK - Now)), Mm.R0, Mm.Kind == 2 || Mm.Kind == 3);
 		Mm.bStarted = true;
-		UE_LOG(LogTemp, Display, TEXT("TAG plan start #%d %s: %s from %.2f (contact %.2f, %.2f s to it), warp %.0f cm %.0f deg%s"), Mm.Num,
+		// (the sim's layout: the sim's man against the same start - the sim's own offset there, eased out over its lead - and
+		// the body against the sim's man: what the warp is made of)
+		const FString SimOff = Mm.W.SimDive() && Mm.W.E ? FString::Printf(TEXT(", sim dive: the sim's man %.0f cm off it, the body %.0f cm off him"),
+			FVector::Dist2D(WPos(D.Dir, Mm.W.E->pos), At), FVector::Dist2D(A->GetActorLocation(), WPos(D.Dir, Mm.W.E->pos))) : FString();
+		UE_LOG(LogTemp, Display, TEXT("TAG plan start #%d %s: %s from %.2f (contact %.2f, %.2f s to it), warp %.0f cm %.0f deg%s%s"), Mm.Num,
 			Mm.Kind == 6 ? TEXT("int receiver") : Mm.Kind == 4 ? TEXT("int") : Mm.Kind == 3 ? TEXT("breakup") : Mm.Kind == 2 ? TEXT("drop") : TEXT("catch"), *Mm.Name, C0, Mm.ClipK,
-			Mm.WallK - Now, W0.Size(), WDeg, Capped > 0.f ? *FString::Printf(TEXT(", %.0f cm over the cap moved onto the capture"), Capped) : TEXT(""));
+			Mm.WallK - Now, W0.Size(), WDeg, Capped > 0.f ? *FString::Printf(TEXT(", %.0f cm over the cap moved onto the capture"), Capped) : TEXT(""), *SimOff);
 		return;
 	}
 	if (M.bHandedBack) return;
@@ -784,24 +828,29 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		return;
 	}
 	// after the contact: back to the follower, on the sim's path, at the frame his body is nearest the sim's man (the
-	// capture's own steps, then the follower's, make up the rest), at its end at the latest - or once he is on the turf
-	// and the sim's man is too (a dive: the ground hold has him from there)
+	// capture's own steps, then the follower's, make up the rest), at its end at the latest - the sim's layout at its end
+	// only (the sim's man is on the same capture's root path: the landing, the slide, the crawl)
 	const float Gap = M.W.E ? static_cast<float>(FVector::Dist2D(A->GetActorLocation(), WPos(D.Dir, M.W.E->pos))) : 0.f;
 	const double Past = ClipNow - M.ClipK;
 	const TCHAR* Why = nullptr;
-	if (Past >= 0.1)
+	if (Past >= 0.1 && !M.W.SimDive())
 	{
 		if (Gap <= 25.f) Why = TEXT("on his sim spot");
 		else if (Gap > M.GapMin + 4.f && Past >= 0.15) Why = TEXT("nearest passed");
 	}
 	M.GapMin = FMath::Min(M.GapMin, Gap);
-	if (!Why && ClipNow >= FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1)) Why = TEXT("capture's end");
+	// (the sim's layout: the measure while the play is live, up to where it brings him to rest - after the whistle, a catch's
+	// at the rest or an incompletion's when the ball is down, the sim's man stands where it ended)
+	if (M.W.SimDive() && D.Sim->isLive() && Past <= tag::cdcap::kCaps[M.W.DiveCap].rest + 1e-3) M.GapMax = FMath::Max(M.GapMax, Gap);
+	if (!Why && ClipNow >= (M.W.SimDive() ? static_cast<double>(Seq->GetPlayLength()) - 0.1 : FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1)))
+		Why = TEXT("capture's end");
 	if (Why)
 	{
 		A->HandBackPlanScene();
 		M.bHandedBack = true;
 		M.bDone = true;
-		UE_LOG(LogTemp, Display, TEXT("TAG plan handback #%d: gap %.0f cm, %.2f s past the contact (%s)"), M.Num, Gap, Past, Why);
+		UE_LOG(LogTemp, Display, TEXT("TAG plan handback #%d: gap %.0f cm, %.2f s past the contact (%s)%s"), M.Num, Gap, Past, Why,
+			M.W.SimDive() ? *FString::Printf(TEXT(", sim dive %s: off the sim's man %.0f cm at most from the contact to its rest, the play live"), *M.Name, M.GapMax) : TEXT(""));
 	}
 }
 
@@ -859,7 +908,11 @@ void FPassPlan::Tick(AMatchDirector& D, float Dt)
 	for (FMan& M : Men)
 	{
 		if (M.bDone || M.bReleased || M.Kind == 6) continue;
-		const FWant* Same = Ws.FindByPredicate([&M](const FWant& W) { return W.Play == M.W.Play && W.E == M.W.E && W.Kind == M.W.Kind && W.Class == M.W.Class; });
+		// (a layout the same capture, turned the same way: another one, or turned, is planned again)
+		const FWant* Same = Ws.FindByPredicate([&M](const FWant& W)
+		{
+			return W.Play == M.W.Play && W.E == M.W.E && W.Kind == M.W.Kind && W.Class == M.W.Class && W.DiveCap == M.W.DiveCap && FMath::Abs(W.DiveH - M.W.DiveH) < 1e-6;
+		});
 		const bool bPlayed = M.WallK <= Now + 1e-6; // (its moment has come: what follows is the sim's)
 		if (bPlayed) continue;
 		if (!Same)
@@ -872,7 +925,8 @@ void FPassPlan::Tick(AMatchDirector& D, float Dt)
 		{
 			// the same play re-committed (a human's man moved, pressed for it): the hand point moved and maybe the moment -
 			// moved with it when the scene can take it, chosen again otherwise
-			const FVector Dl = Flat(Same->HandW - M.W.HandW);
+			// (the sim's layout goes where his spot goes: its root is on it)
+			const FVector Dl = M.W.SimDive() ? Flat(Same->ManW - M.W.ManW) : Flat(Same->HandW - M.W.HandW);
 			const bool bSameT = FMath::Abs(Same->T - M.W.T) < 0.5 / 60.0;
 			if (bSameT && (!M.bStarted || (Dl.Size() < 60.f && M.A.IsValid() && M.A->ShiftPlanScene(Dl))))
 			{

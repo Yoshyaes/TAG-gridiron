@@ -885,7 +885,9 @@ void PlaySim::tackleStep() {
   tkPlans_.erase(std::remove_if(tkPlans_.begin(), tkPlans_.end(), [](const PlanMan& pm) { return !pm.on; }), tkPlans_.end());
   Ent* c = ball.holder;
   if (!c || ball.mode != BallMode::Held) return;
-  if (c->capIdx >= 0 || c->state == EntState::Down) return;  // (going down, or on a broken tackle's path: no new meeting)
+  // (going down, or on a broken tackle's path: no new meeting; nor a man who laid out for the catch - down where his
+  // capture brings him to rest, Ent::cdCap)
+  if (c->capIdx >= 0 || c->state == EntState::Down || c->cdCap >= 0) return;
   // ---- the open meeting: commit it again from here when a human's man in it moved before the freeze, or a man in it is
   // off his committed line (bumped; the quarterback's action changed)
   if (TackleCommit* k = tkOpen(c); k && !k->tkDone) {

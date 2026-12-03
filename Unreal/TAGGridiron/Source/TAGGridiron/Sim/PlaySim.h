@@ -749,6 +749,19 @@ class Ent {
   int diveCap = -1;
   double diveFrom = 0, diveT0 = 0, diveH = 0;
   V2 diveO{0, 0};
+  /** A play on a pass laid out for (Ball::fcDiveCap): the capture (Sim/CatchDiveCaps.h kCaps; -1 none) from its contact at
+   *  cdT0 (sim s), its root there at cdO facing cdH (rad) - the sim moves him on its root path, the landing, the slide and
+   *  the crawl after it, as the drawn man plays it (PlaySim::stepCatchDive); a catcher on it is down where it brings him to
+   *  rest (its rest), short of the goal line he caught it short of (cdShort). */
+  int cdCap = -1;
+  double cdT0 = 0, cdH = 0;
+  V2 cdO{0, 0};
+  bool cdShort = false;
+  // (taken onto it before the contact - Ball::fcDiveLead: from cdEaseT0, the offset cdEase from where his run had him eased
+  // out by the contact)
+  V2 cdEase{0, 0};
+  double cdEaseT0 = 0;
+  double cdLeadD = 0, cdSpan = 0, cdR0 = 1;  // (the lead's clock: Ball::fcDiveLead / fcDiveSpan / fcDiveR0)
   const Ratings& r() const { return rr; }
   double speed() const { return len(vel); }
   bool free() const { return !engaged && stun <= 0 && state != EntState::Down; }
@@ -816,8 +829,9 @@ struct Ball {
   //   fcFreezeT  the sim time from which nothing can change it: the release when no human's man is in the play, else
   //           Tune::freezeT s before fcT (until then a human moving his man, or pressing for the ball, re-commits it)
   //   fcClass  how the ball is played (CatchClass): chest, high, low, over the shoulder, toe tap, dive, swat, bat. Dive is
-  //           a receiver's layout on 1 / 2, and a defender's on 3 / 4 (a diving breakup - he is on the turf a second - or
-  //           a diving pick, down where he lands: the play ends there); fcDive is set only for the receiver's
+  //           a receiver's layout on 1 / 2, and a defender's on 3 / 4 (a diving breakup or a diving pick), committed with
+  //           its capture (fcDiveCap): from the contact the man goes where its root goes - a catch or a pick is down where it
+  //           brings him to rest, a drop or a breakup on the turf to its end; fcDive is set only for the receiver's
   //   fcHand  where the ball meets the hands, against the man at fcT: x forward and y to his left along fcManFace (yd),
   //           z the height over the turf (yd); fcHandSide -1 his right hand, +1 his left, 0 both
   //   fcManAt / fcManVel / fcManFace  the man at fcT: his spot on the turf (yd), velocity (yd/s), facing (radians, offense
@@ -905,6 +919,15 @@ struct Ball {
   double fcDefT = -1;
   V2 fcDefAt{0, 0};
   int fcDefPlay = 0;
+  // a play laid out for (fcClass / fc2Class Dive): the capture it is committed with (Sim/CatchDiveCaps.h kCaps; -1 none)
+  // and the way its root faces at its contact (fcDiveH, radians, offense frame) - its root is on the man at fcManAt at fcT,
+  // and from there the sim moves him on its root path (Ent::cdCap); the renderer plays the same capture there
+  // fcDiveLead: s before fcT the sim takes him onto the capture's path (its run-in and the lay-out's flight - his body
+  // eased from where his run has him onto it by the contact; 0: from the contact, a tipped ball's play), from fcDiveSpan s
+  // of the capture before its contact, its clock starting at fcDiveR0 of its rate and ending at its own at the contact
+  int fcDiveCap = -1, fc2DiveCap = -1;
+  double fcDiveH = 0, fc2DiveH = 0, fcDiveLead = 0, fc2DiveLead = 0;
+  double fcDiveSpan = 0, fcDiveR0 = 1, fc2DiveSpan = 0, fc2DiveR0 = 1;
   double fateU[5] = {0, 0, 0, 0, 0};  // (the roll's draws: first man's play, his pick, the contested breakup, its pick, the catch)
   uint32_t fateKey = 0;               // (a lane defender's draws: off this and his key)
 };
@@ -1757,9 +1780,22 @@ class PlaySim {
   /** Fix a man's play on the flight P / PV (positions and velocities a step apart, P[0] at sim time t0), near step i (the
    *  arrival's model's contact; on return the step chosen): the first step around it his plan - run with the sim's own
    *  law - gets him to his spot for, the class, his hand point, manAt / manVel / face there. False: he cannot be got to
-   *  it. kind as Ball::fcFate; dive: the roll's layout; soon: his plan starts now (a tipped ball's man). */
+   *  it. kind as Ball::fcFate; dive: the roll's layout; soon: his plan starts now (a tipped ball's man). A play laid out for
+   *  (cls Dive) is committed with its capture: dcap (Sim/CatchDiveCaps.h; -1 none) and its root's facing at the contact
+   *  dH (rad), its root on manAt, its hands on the ball; dLead the s before it he is taken onto its path (0 when soon). */
   bool commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P, const std::vector<V3>& PV, double t0, size_t& i, bool dive, bool soon, CatchClass& cls,
-                 V3& hand, int& side, V2& manAt, V2& manVel, double& face);
+                 V3& hand, int& side, V2& manAt, V2& manVel, double& face, int& dcap, double& dH, double& dLead, double& dSpan, double& dR0);
+  /** A layout's capture (Sim/CatchDiveCaps.h) for a ball at B: rolled (spot): the one whose hands are at its height, its
+   *  run-in nearest his speed (runSp yd/s) and its ball from the ball's way (in: where it comes from), laid along his run
+   *  (runDir) - his spot is then B less its hands; else (reach) the one whose hands reach B from `at`, where his legs get
+   *  him. H: its root's facing at its contact (rad). -1: none. The reach's with his planned run (traj: his spot a step apart
+   *  from now, the contact at Tc) also fits the lead that picks him up off it: lead[0..2] = its D, L, R0 (cdLeadFor's). */
+  int pickCatchDive(const Ent* e, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H,
+                    const std::vector<V2>* traj = nullptr, double Tc = 0, double* lead = nullptr) const;
+  /** A man laid out for a pass on his capture's path (Ent::cdCap): started at his play, moved on it each step. */
+  void startCatchDive(Ent* e, int cap, double H);
+  bool stepCatchDive(Ent* e, double dt);
+  void leadCatchDive(Ent* e);  // (the first play's man onto his committed capture Ball::fcDiveLead before its contact)
   std::vector<V3> tipPath_, tipPathV_;  // (the tipped ball's fall forecastTip flew, from tipT0_, and the step of its play)
   double tipT0_ = 0;
   size_t tipJ_ = 0;
@@ -1774,8 +1810,9 @@ class PlaySim {
   void playPlays();
   void playFirst();
   void playSecond();
-  /** The catch itself (the first play's or a tipped ball's): in bounds, the carrier, a layout ends on the turf. */
-  void catchBy(Ent* e, bool dive, bool contested);
+  /** The catch itself (the first play's or a tipped ball's): in bounds, the carrier, a layout on its capture's path
+   *  (diveCap / diveH: the play's Ball::fcDiveCap / fcDiveH) to the turf, down where it brings him to rest. */
+  void catchBy(Ent* e, bool dive, bool contested, int diveCap = -1, double diveH = 0);
   double pressK(const Ent* e) const;  // (Tune::userPlayBall while his human has pressed for the ball)
   double lastReplanT_ = -9;
   bool userDrove_ = false;  // (a human's man in the play driven since the last commit)
