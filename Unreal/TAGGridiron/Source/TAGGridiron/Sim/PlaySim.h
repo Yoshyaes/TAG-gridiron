@@ -109,7 +109,10 @@ struct Tune {
   double contested = 0.51;  // (0.45 before 2026-11-29) catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
   double breakdownBase = 1.32;  // pursuit breakdown: speed over the carrier's
   double breakdownK = 1.98;  // ... per yard away
-  double catchKeep = 0.33;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch;
+  double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch;
+                            // 0.33 until 2026-12-02: with no tackle's contact before the catch is secured (catchSecure) the man
+                            // hit at the catch ran on 0.3 s - YAC 4.89 -> 5.15, YPA 7.09 -> 7.31 (the gain on catches at under
+                            // 2 yd of separation); 0.22 over 12 seeds x 200 games: YAC 4.88, YPA 7.08, the rest within noise;
                             // 0.30 until 2026-12-01: round 3h's chest hand point, 0.36 yd from 0.6, put the receiver a step nearer
                             // the line - YAC 4.78; 0.33 over 12 seeds x 200 games: 4.86, completion / ypa / INT within noise;
                             // 0.22 until 2026-11-30 round 3f: the receiver met the ball a yard past it on a quarter of catches -
@@ -320,6 +323,12 @@ struct Tune {
   // committed again - a new roll - and the capture re-picked); in reach already, whatever the geometry leaves (2026-11-29;
   // the freeze was 0.35 s before, with the commit at 0.4: a 0.07 s median window, none on 30 % of meetings)
   double tkCommitHuman = 0.7;
+  // a pass caught (or picked) is his once the ball is in to his body: the catch captures the renderer plays bring the hands
+  // to the torso 0.07-0.40 s after the hands meet the ball (p25-p75 over the 1000-odd catches of 28 test games, the hand
+  // within 0.30-0.35 m of the hips-neck line, 2026-12-02), and the drawn ball goes from the hands into the carrying arm over
+  // this. A tackle committed on him makes its contact no sooner than this after the catch (2026-12-02: before it, the tackle
+  // capture took his body on the catch's own frame - 7-8 % of catches, the drawn ball left off his hands)
+  double catchSecure = 0.3;
   // the quarterback's hitch up into the throw (m; the side-on step-up captures travel 1.3-1.6 m: 0.85 before 2026-11-30)
   double hitchLen = 1.4;
   double tkFreezeHuman = 0.2;
@@ -679,6 +688,9 @@ class Ent {
   bool moveOn(Move m) const { return move == m && moveT < moveWindow(m); }
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
   double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
+  // the sim time his catch of a pass (or his pick) is secured - the ball in to his body, Tune::catchSecure s after the
+  // catch: no tackle committed on him makes its contact before it (Sim/Tackle.cpp); -1 none
+  double secureT = -1;
   /** deep-third / half / quarter / single-high defender: keeps last-line leverage */
   bool deepRole = false;
   bool eligible = false;

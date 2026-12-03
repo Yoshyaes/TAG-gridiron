@@ -26,7 +26,9 @@ namespace
 	// cm the body is eased onto its capture's path before the contact, at most (past it the capture is moved to the body,
 	// its hands off the ball by the rest: at 45 cm that was 7 starts in 10 and the ball came through the body on short passes)
 	constexpr float kWarpCap = 75.f;
-	constexpr double kHoldBlend = 0.3;   // s from the hands' middle to the carrying socket once the sim has the catch
+	// s from the hands' middle to the carrying socket once the sim has the catch: the sim's own time to secure it (no
+	// tackle's contact on him before then)
+	double HoldBlend() { return FMath::Max(0.05, tag::tune().catchSecure); }
 
 	FVector Flat(const FVector& V) { return FVector(V.X, V.Y, 0.0); }
 	float YawOf(const FVector& V) { return static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(V.Y, V.X))); }
@@ -764,11 +766,11 @@ bool FPassPlan::DrawHeld(AMatchDirector& D, FVector& OutLoc, FRotator& OutRot)
 	const FMan& M = Men[HeldMan];
 	AAthlete* A = M.A.Get();
 	const double Now = D.Sim->t;
-	if (!A || B.mode != tag::BallMode::Held || B.holder != M.W.E || Now - HeldT > kHoldBlend) { HeldMan = -1; return false; }
+	if (!A || B.mode != tag::BallMode::Held || B.holder != M.W.E || Now - HeldT > HoldBlend()) { HeldMan = -1; return false; }
 	FVector Hold;
 	FRotator HoldR;
 	if (!A->GetBallHold(Hold, HoldR)) return false;
-	const float S = FMath::SmoothStep(0.f, static_cast<float>(kHoldBlend), static_cast<float>(Now - HeldT));
+	const float S = FMath::SmoothStep(0.f, static_cast<float>(HoldBlend()), static_cast<float>(Now - HeldT));
 	OutLoc = FMath::Lerp(HandsPoint(A, Hold), Hold, S);
 	OutRot = HoldR;
 	return true;

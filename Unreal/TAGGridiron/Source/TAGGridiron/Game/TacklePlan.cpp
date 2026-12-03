@@ -1018,6 +1018,9 @@ void FTacklePlan::TickMan(AMatchDirector& D, FMan& M, float Alpha)
 		Run = FMath::Min(Run, static_cast<double>(W.start) + M.HitS);
 		double Start = Key - Run;
 		if (E->userControlled) Start = FMath::Max(Start, k.tkFreezeT);
+		// (a man securing his catch is his catch capture's until the sim has it secured - Ent::secureT, the sim's contact no
+		// sooner: the tackle capture took his body on the catch's own frame before, his hands off the ball)
+		if (M.Role == 0 && E->secureT > 0.0) Start = FMath::Max(Start, E->secureT);
 		if (!M.bNow && Tr < Start - 1e-9) return;
 		// (a hit as he throws: his throw has him through its release and a beat past it - Render/AthleteQB.cpp, the one
 		// owner of the quarterback until then, the release on the ball - and this from there, on the sim's path)

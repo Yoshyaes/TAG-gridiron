@@ -11,6 +11,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 
 #include "Game.h"
 #include "GameInvariants.h"
@@ -2866,6 +2867,39 @@ int main(int argc, char** argv) {
     check(changedQb * 100 < meetings * 3, "too many hit-as-he-throws decided after the commit: " + std::to_string(changedQb));
     check(clipChanged * 100 < meetings * 10, "captures re-picked on too many meetings: " + std::to_string(clipChanged));
     check(cancelled * 100 < meetings * 20, "too many meetings called off: " + std::to_string(cancelled));
+  });
+
+  t("tackle commit: a man who has just caught the ball is not hit before his catch is secured (Tune::catchSecure)", [&] {
+    // every catch and pick of 12 CPU games: no tackle, hit, broken tackle or whiff on the catcher before his catch is
+    // secured - the meetings committed on him inside that window have their contact at it or later
+    std::set<std::pair<unsigned long long, size_t>> catches, early, soon;
+    std::set<std::tuple<unsigned long long, size_t, int>> windowMeets;
+    int badCommit = 0;
+    cpuGames(12, 91, [&](const PlaySim& s, bool) {
+      for (size_t i = 0; i < s.events.size(); i++) {
+        const PlayEvent& e = s.events[i];
+        if ((e.type != "catch" && e.type != "int") || !e.a) continue;
+        catches.insert(std::make_pair(s.serial, i));
+        check(std::fabs(e.a->secureT - (e.t + tune().catchSecure)) < 1e-9, "a catch without its secure time");
+        for (const PlayEvent& f : s.events) {
+          const bool onHim = ((f.type == "tackle" || f.type == "hitthrow") && f.b == e.a) || ((f.type == "broken" || f.type == "divemiss") && f.a == e.a);
+          if (!onHim || f.t < e.t - 1e-9) continue;
+          if (f.t < e.t + tune().catchSecure - 1e-9) early.insert(std::make_pair(s.serial, i));
+          else if (f.t < e.t + tune().catchSecure + 0.1) soon.insert(std::make_pair(s.serial, i));
+        }
+        for (const PlaySim::TackleCommit& k : s.tks)
+          if (k.tkCar == e.a && k.tkFate != 0 && k.tkCommitT >= e.t - 1e-9 && k.tkCommitT < e.t + tune().catchSecure - 1e-9) {
+            windowMeets.insert(std::make_tuple(s.serial, i, k.tkCommits));
+            if (k.tkT < e.t + tune().catchSecure - 1e-9) badCommit++;
+          }
+      }
+    });
+    std::printf("       (%zu catches and picks: %zu meetings committed on the catcher before his catch was secured, %zu hit within 0.1 s of it; hit before it %zu, committed to a contact before it %d)\n",
+                catches.size(), windowMeets.size(), soon.size(), early.size(), badCommit);
+    check(catches.size() > 300, "too few catches: " + std::to_string(catches.size()));
+    check(windowMeets.size() > 20, "too few meetings on a man securing his catch to judge: " + std::to_string(windowMeets.size()));
+    check(early.empty(), "catchers hit before their catch was secured: " + std::to_string(early.size()));
+    check(badCommit == 0, "meetings on a man securing his catch committed to a contact before it: " + std::to_string(badCommit));
   });
 
   t("tackle commit: a human's carrier can change his meeting until the freeze, never after", [&] {

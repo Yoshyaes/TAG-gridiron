@@ -9,6 +9,8 @@
 // until the freeze), the contact falls on the committed step, then each man is moved on the capture's own root path -
 // the ball spotted where the capture first puts ball, knee or elbow on the turf, and every man down for his capture's
 // lie and get-up, in the way of the others and moved by nobody. The renderer plays the capture by its key.
+// A man who has just caught a pass (or picked it) is his catch's until it is secured (Ent::secureT, Tune::catchSecure after
+// the catch): a meeting with him may be committed then, its contact no sooner (2026-12-02).
 //
 // What it replaced: tryTackle's roll at the contact, the moving pile (stepWrap) and finishTackle's spot, which jumped the
 // carrier up to 2.6 yd in the tackle's step; a whiffing defender stunned for a second while his capture lay him down for
@@ -133,6 +135,7 @@ int moveSub(Move m) {
 struct TkStats {
   bool on = std::getenv("TAG_TK_STATS") != nullptr;
   long commits = 0, meetings = 0, recommits = 0, changed = 0, cancelled = 0, contacts = 0, noFit = 0, now = 0, gangs = 0, maskMiss = 0, faceHead = 0, faceHeadQb = 0;
+  long secureHeld = 0, secureNotNow = 0;  // meetings on a man securing his catch (contact held to it); arms / dives not made on him then
   std::map<std::string, long> why, fate, kind;
   std::vector<double> resCar, resBy, resByNow, resArm, resDive, resReach, fitErr, lead, spotT, downBy;
   static double pct(std::vector<double> v, double q) {
@@ -144,6 +147,7 @@ struct TkStats {
     if (!on || !meetings) return;
     std::printf("tackle commits: %ld meetings (%ld commits, %ld re-commits of which %ld changed it, %ld called off), %ld contacts; %ld committed in reach with no run to make (arm, dive, already there); %ld gang captures; %ld spots outside the tolerance; %ld picks with none of the kind loaded; the contact laid on his facing, not his run, %ld (the quarterback %ld)\n",
                 meetings, commits, recommits, changed, cancelled, contacts, now, gangs, noFit, maskMiss, faceHead, faceHeadQb);
+    std::printf("  on a man securing his catch: %ld meetings committed with the contact at his catch secured or later, %ld arm / dive tackles not made on him then\n", secureHeld, secureNotNow);
     std::printf("  why:");
     for (auto& kv : why) std::printf(" [%s] %ld", kv.first.c_str(), kv.second);
     std::printf("\n  fates:");
@@ -262,6 +266,13 @@ void PlaySim::tkCancel(TackleCommit& k, const char* why) {
 // ------------------------------------------------------------------ the commit
 bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool dive, bool now) {
   const double dt = SIM_DT, bt = baseT();
+  // a man who has just caught the ball: the contact no sooner than his catch is secured (Ent::secureT, Tune::catchSecure) -
+  // the first step it may fall on. A blocked man's arm and a dive are at once: not on him until then
+  const int nFloor = c->secureT > bt + 1e-9 ? static_cast<int>(std::ceil((c->secureT - bt) / dt - 1e-6)) : 0;
+  if ((arm || dive) && nFloor > 1) {
+    gTk.secureNotNow++;
+    return false;
+  }
   const bool first = k.key == 0;
   if (first) {
     // the meeting's draws: off the play's tackle key and the two men (and how often they have met), not the play's stream
@@ -290,7 +301,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   // (a human's man in it: committed further out, so he has his window - Tune::tkCommitHuman)
   const bool humanIn = c->userControlled || d->userControlled;
   const double commitT = humanIn ? tune().tkCommitHuman : tune().tackleCommitT;
-  const int nMax = (std::max)(1, (std::min)(n0 + 2 * kSearch, static_cast<int>(std::lround((commitT + 0.1) / dt))));
+  const int nMax = (std::max)((std::max)(1, (std::min)(n0 + 2 * kSearch, static_cast<int>(std::lround((commitT + 0.1) / dt)))), nFloor > 0 ? nFloor + 2 * kSearch : 0);
   std::vector<V2> P, V;
   {
     V2 p = c->pos, v = c->vel, ir = c->impulseRate;
@@ -350,7 +361,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     return dist(p, spot);
   };
   // ---- the roll, on the contact's geometry about n0 steps ahead (the old tryTackle's odds, read once)
-  const int nr = (std::min)(nMax, (std::max)(1, n0));
+  const int nr = (std::min)(nMax, (std::max)((std::max)(1, n0), nFloor));
   const V2 Pc = P[static_cast<size_t>(nr)], Vc = V[static_cast<size_t>(nr)];
   const double gd = goalDir(c);
   const V2 rel = len(sub(d->pos, Pc)) > 1e-6 ? norm(sub(d->pos, Pc)) : V2{-gd, 0};
@@ -483,14 +494,16 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   const int subW = fate == 1 && dive && kind == tkcap::Tackle ? 5 : fate == 3 ? moveSub(won) : -1;
   // (the steps from a little before the estimate on: the first his legs get him to the capture's place for)
   // (in reach already: the first step his legs get him to its place in, else at once where he is; a blocked man's arm
-  // and a dive at once)
+  // and a dive at once. None before nFloor: on a man still securing his catch, the first step his legs get him there for
+  // from it on - with no committing him where he is, a step away, until it has come)
   std::vector<std::pair<int, bool>> order;
   if (arm || dive) order.push_back(std::make_pair(1, false));
   else if (now) {
-    for (int n = 1; n <= (std::min)(12, nMax); n++) order.push_back(std::make_pair(n, true));
-    order.push_back(std::make_pair(1, false));
+    const int n1 = (std::max)(1, nFloor);
+    for (int n = n1; n <= (std::min)(n1 + 11, nMax); n++) order.push_back(std::make_pair(n, true));
+    if (nFloor <= 1) order.push_back(std::make_pair(1, false));
   } else
-    for (int n = (std::max)(1, n0 - kSearch); n <= nMax; n++) order.push_back(std::make_pair(n, true));
+    for (int n = (std::max)((std::max)(1, n0 - kSearch), nFloor); n <= nMax; n++) order.push_back(std::make_pair(n, true));
   int bestCi = -1, bestN = -1;
   bool bestRun = true;
   double bestErr = 0;
@@ -637,6 +650,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     gTk.lead.push_back(k.tkT - t);
     if (!bestRun) gTk.now++;
     if (assist) gTk.gangs++;
+    if (nFloor > 0) gTk.secureHeld++;
     if (len(Vn) > 0.4 && std::fabs(std::remainder(angleOf(Vn) - c->face, 2 * kPi)) > kHeadAgree) gTk.faceHead++, gTk.faceHeadQb += c == qb;
     if (fate == 1 && bestErr > tune().tkSpotTol) gTk.noFit++;
     if (fate == 1) gTk.fitErr.push_back(bestErr);

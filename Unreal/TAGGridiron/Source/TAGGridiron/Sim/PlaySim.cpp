@@ -475,6 +475,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "bkCatchBreak") return t.bkCatchBreak = v, true;
   if (name == "tackleCommitT") return t.tackleCommitT = v, true;
   if (name == "tkCommitHuman") return t.tkCommitHuman = v, true;
+  if (name == "catchSecure") return t.catchSecure = v, true;
   if (name == "hitchLen") return t.hitchLen = v, true;
   if (name == "tkFreezeHuman") return t.tkFreezeHuman = v, true;
   if (name == "tkSpotTol") return t.tkSpotTol = v, true;
@@ -4530,7 +4531,12 @@ V2 PlaySim::routeWant(const Ent* e, const V2& pos, const V2& vel, size_t& idx) c
   if (pos.y > FIELD_W - edge && w.y > 0) w = V2{e->vmax, 0};
   if (pos.x > DEEP_AIM - 1.5 && w.x > 0) {
     // out of room at the back of the end zone: stop, square up to the QB and work along the end line
-    const double toQB = qb ? jsSign(qb->pos.y - pos.y) : 0;
+    // (with the pass in the air, to where it left his hand - Ball::relAt, fixed at the release: the pass's commitment runs
+    // this route forward from the release, the quarterback where he threw; read live, his drift after it - 0.4 yd across -
+    // kept a man level with him working the other way along the line until his plan took over, and he met the ball
+    // 0.17 yd off his committed spot, 2026-12-02)
+    const double qbY = passThrown && ball.mode == BallMode::Air ? ball.relAt.y : qb ? qb->pos.y : pos.y;
+    const double toQB = qb || passThrown ? jsSign(qbY - pos.y) : 0;
     w = V2{(DEEP_AIM - 0.5 - pos.x) * 3, toQB * 2.5};
   }
   return w;
@@ -8698,6 +8704,7 @@ void PlaySim::catchBy(Ent* e, bool dive, bool contested) {
   ev(dive ? "divecatch" : "catch", e);
   e->anim = Anim::Catch;
   e->animT = 0;
+  e->secureT = t + tune().catchSecure;  // (no tackle's contact on him before it: Sim/Tackle.cpp)
   // momentum loss when catching
   impulse(e, scale(e->vel, (std::min)(0.9, (contested ? 0.3 : tune().catchKeep) + e->fx.catchKeep) - 1), 0.35);
   setCarrier(e);
@@ -8719,6 +8726,7 @@ void PlaySim::intercept(Ent* e) {
   ev("int", e);
   e->anim = Anim::Catch;
   e->animT = 0;
+  e->secureT = t + tune().catchSecure;  // (as a catch: no tackle's contact on him before it)
   // switch everybody: defense now carries
   for (Ent* o : off)
     if (o->state != EntState::Down) {

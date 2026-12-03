@@ -132,6 +132,7 @@ int main(int argc, char** argv) {
   double qbSwaps = 0, qbSnaps = 0;
   // the loose ball: fumbles, who came up with it and how (PlaySim::recoverHow), the dives at it
   double fumN = 0, fumLostN = 0, fumRecDive = 0, fumRecScoop = 0, fumRecOther = 0, fumDives = 0, fumDiveMiss = 0, fumSquirt = 0;
+  double catchFum = 0, catchFum1 = 0;  // fumbles by a man who caught the pass on the play (within 1 s of his catch)
   double yacSum = 0, compAirSum = 0, compN = 0;
   double fHold[2] = {0, 0}, fN[2] = {0, 0}, fDpi = 0, fDpiN = 0, fDhold = 0, fRough = 0, fOpi = 0, fOpiN = 0, fMask = 0;
   double dN[5] = {0, 0, 0, 0, 0}, dYds[5] = {0, 0, 0, 0, 0}, dPass[5] = {0, 0, 0, 0, 0}, dTg[5] = {0, 0, 0, 0, 0}, dSucc[5] = {0, 0, 0, 0, 0};
@@ -238,6 +239,12 @@ int main(int argc, char** argv) {
           fumDiveMiss += e.type == "divemiss";
           fumSquirt += e.type == "squirt";
         }
+        double caughtT = -1, fumT = -1;
+        for (const PlayEvent& e : sim.events) {
+          if (e.type == "catch" && e.a && e.a->p == r.fumbleBy && caughtT < 0) caughtT = e.t;
+          if (e.type == "fumble" && e.a && e.a->p == r.fumbleBy && fumT < 0) fumT = e.t;
+        }
+        if (caughtT >= 0 && fumT >= caughtT) catchFum++, catchFum1 += fumT - caughtT < 1.0;
       }
       if (sim.qb && sim.qb->p && sim.qb->p->pos == Pos::QB) {  // (a wildcat snap's runner is not a QB change)
         const int qid = sim.qb->p->id;
@@ -965,6 +972,8 @@ int main(int argc, char** argv) {
     std::printf("fumbles %.3f a team game, lost %.1f%%; recovered on a dive %.0f, scooped %.0f, otherwise %.0f; dives %.2f a fumble (missed %.0f, knocked on %.0f)\n",
                 fumN / (2.0 * N), 100 * fumLostN / (std::max)(1.0, fumN), fumRecDive, fumRecScoop, fumRecOther, fumDives / (std::max)(1.0, fumN), fumDiveMiss,
                 fumSquirt);
+    std::printf("fumbles after a catch %.3f a team game (within 1 s of it %.3f)\n", catchFum / (2.0 * N), catchFum1 / (2.0 * N));
+    J["catch_fumbles_per_team_game"] = catchFum / (2.0 * N);
     J["fumbles_per_team_game"] = fumN / (2.0 * N);
     J["fumbles_lost_pct"] = 100 * fumLostN / (std::max)(1.0, fumN);
     J["fumble_rec_dive_pct"] = 100 * fumRecDive / (std::max)(1.0, fumN);

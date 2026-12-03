@@ -10,7 +10,8 @@
 // handed back to the follower, the same clip played on, at the frame the body is nearest the sim's man on his path. A
 // re-commit (Ball::fcCommits: a human's man moving or pressing for the ball before fcFreezeT, a tip) re-reads all of it.
 // The drawn ball is the sim's ball - only the first 0.15-0.3 s carry the hand's offset off the sim's launch point - and on
-// a catch it goes from between the hands into the carrying arm over 0.3 s, both on his body.
+// a catch it goes from between the hands into the carrying arm over the sim's time to secure it (Tune::catchSecure, 0.3 s:
+// no tackle's contact on him before then), both on his body.
 #pragma once
 
 #include "CoreMinimal.h"

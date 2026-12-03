@@ -5,7 +5,8 @@
 // it down. This shows exactly that, and chooses nothing:
 //  - each man of a committed meeting (the carrier on a tackle, a sack, a hit as he throws or a broken tackle's carrier
 //    part; the tackler always - a whiff is his alone; the committed second man of a gang capture from his hit, aHit)
-//    is pinned to his part of the committed capture (AAthlete::PinSim) for a short run-in before his contact frame;
+//    is pinned to his part of the committed capture (AAthlete::PinSim) for a short run-in before his contact frame - a
+//    man who has just caught the ball not before the sim has his catch secured (Ent::secureT; its contact is no sooner);
 //  - the clip time is the sim's clock: asset s = Man.start + (sim t - tkT), so the contact frame is the sim's contact
 //    step and the pose cannot drift off the path; before the contact a re-commit's new tkT is met by retiming what is
 //    left of the run-in;
