@@ -5620,6 +5620,7 @@ void AAthlete::BeginScene(UAnimSequence* Clip, const FVector& AnchorW, float Yaw
 {
 	if (!Clip || bRagdoll) return;
 	ClearReplayHold();
+	if (bPlanScene) PlanBlendDefault();
 	bPlanScene = false; // (BeginPlanScene sets it again after)
 	bSimPin = false;    // (a scene takes a pinned man - a help-up: the tackle plan logs him taken)
 	PinState = 0;
@@ -5675,8 +5676,17 @@ void AAthlete::TickScene(float DeltaTime)
 	}
 	// the capture's root carries the body (the same transform a library fall uses: TickFall), the pose set at the time
 	// the root was taken at, held a frame short of the end
-	// (a planned play on the ball keeps its own clock: its rate is nudged to keep the contact on the sim's moment)
-	if (bPlanScene) PlanClipT += DeltaTime;
+	// (a planned play on the ball keeps its own clock: over the run-in from its start to its contact on the sim's moment - a
+	// cubic from the rate it starts at to its own rate at the contact - then its own rate)
+	if (bPlanScene)
+	{
+		if (PlanKey >= 0.f && SceneT < PlanEaseDur)
+		{
+			const float U = SceneT / PlanEaseDur, U2 = U * U, U3 = U2 * U;
+			PlanClipT = (2.f * U3 - 3.f * U2 + 1.f) * SceneStart + (U3 - 2.f * U2 + U) * PlanR0 * PlanEaseDur + (3.f * U2 - 2.f * U3) * PlanKey + (U3 - U2) * PlanEaseDur;
+		}
+		else PlanClipT = PlanKey >= 0.f ? PlanKey + (SceneT - PlanEaseDur) : PlanClipT + DeltaTime;
+	}
 	const float Tc = FMath::Clamp(bPlanScene ? PlanClipT : SceneStart + SceneT * SceneRate, 0.f, FMath::Max(SceneStart, Seq->GetPlayLength() - 1.f / 30.f));
 	const FTransform RM = Seq->ExtractRootMotionFromRange(SceneStart, Tc, FAnimExtractContext(0.0, true));
 	const USkeletalMeshComponent* V = Visible();
@@ -5692,7 +5702,7 @@ void AAthlete::TickScene(float DeltaTime)
 	if (UAnimSingleNodeInstance* SI = Body->GetSingleNodeInstance()) SI->SetPosition(Tc, true);
 }
 
-void AAthlete::BeginPlanScene(UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float EaseSecs, bool bDrop)
+void AAthlete::BeginPlanScene(UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float RunSecs, float StartRate, bool bDrop)
 {
 	if (!Clip || bRagdoll) return;
 	// (from where he stands and the way he faces: the scene's own ease takes both out by the contact - not the 0.3 s of a
@@ -5705,23 +5715,36 @@ void AAthlete::BeginPlanScene(UAnimSequence* Clip, const FVector& AnchorW, float
 	PlanClipT = Start;
 	PlanKey = Key;
 	OneShotKeyT = Key; // (the telemetry's key moment: OneShotKeyIn)
-	PlanEaseDur = FMath::Max(0.05f, EaseSecs);
+	PlanEaseDur = FMath::Max(0.05f, RunSecs);
+	// (the cubic stays monotone - the clip never runs back - with both end rates under three times its mean)
+	PlanR0 = FMath::Clamp(StartRate, 0.f, 2.9f * FMath::Max(0.f, Key - Start) / PlanEaseDur);
 	SceneEaseOff = FVector(Was.X - SceneAnchor.X, Was.Y - SceneAnchor.Y, 0.f);
 	SceneEaseYaw = FMath::FindDeltaAngleDegrees(YawW, WasYaw);
 	SetActorLocationAndRotation(FVector(Was.X, Was.Y, SceneAnchor.Z), FRotator(0, WasYaw, 0));
 	SmoothedYaw = WasYaw;
+	// (the crossfade from the pose shown done before the contact: at the default 0.2 s a 0.13-0.17 s run-in met the ball
+	// with the follower's pose still in the arms, the hands 31-38 cm off it, cs3)
+	if (MHBody)
+		if (UTagRetargetAnimInstance* RI = Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance())) RI->Proc.BlendTime = FMath::Clamp(0.7f * PlanEaseDur, 0.05f, 0.2f);
 }
 
 void AAthlete::DropPlanScene()
 {
 	if (!bPlanScene) return;
 	bPlanScene = false;
+	PlanBlendDefault();
 	if (!bScene) return;
 	bScene = false;
 	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
 	VisOffset.Z = 0.f;
 	SmoothedYaw = static_cast<float>(GetActorRotation().Yaw);
 	CurrentAnim.Reset();
+}
+
+void AAthlete::PlanBlendDefault()
+{
+	if (MHBody)
+		if (UTagRetargetAnimInstance* RI = Cast<UTagRetargetAnimInstance>(MHBody->GetAnimInstance())) RI->Proc.BlendTime = 0.2f; // (the default again)
 }
 
 float AAthlete::PlanEaseAt(float T) const
@@ -5749,6 +5772,7 @@ void AAthlete::HandBackPlanScene()
 	const float T = FMath::Clamp(PlanClipT, 0.f, Seq ? FMath::Max(0.f, Seq->GetPlayLength() - 1.f / 30.f) : 0.f);
 	bScene = false;
 	bPlanScene = false;
+	PlanBlendDefault();
 	VisOffset = (GetActorLocation() - LastSimLoc).GetClampedToMaxSize2D(300.f);
 	VisOffset.Z = 0.f;
 	SmoothedYaw = static_cast<float>(GetActorRotation().Yaw);
@@ -6128,7 +6152,7 @@ void AAthlete::ResetPose()
 {
 	ClearReplayHold();
 	bReplaying = false;
-	if (bPlanScene) { bPlanScene = false; bScene = false; } // (a planned play on the ball never outlives its play)
+	if (bPlanScene) { bPlanScene = false; bScene = false; PlanBlendDefault(); } // (a planned play on the ball never outlives its play)
 	if (bSimPin) { bSimPin = false; bScene = false; PinState = 0; } // (nor a tackle's capture)
 	VisOffset = FVector::ZeroVector;
 	bGettingUp = false;

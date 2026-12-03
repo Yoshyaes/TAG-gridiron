@@ -2543,7 +2543,7 @@ int main(int argc, char** argv) {
       CatchClass cls = CatchClass::None;
       bool batted = false, checked = false;
     } rel;
-    int manChecked = 0, passes = 0, overturned = 0, checked = 0, onStep = 0, posOk = 0, velOk = 0, faceOk = 0, handOk = 0, torso = 0, sideSet = 0;
+    int manChecked = 0, passes = 0, overturned = 0, checked = 0, onStep = 0, posOk = 0, velOk = 0, faceOk = 0, handOk = 0, torso = 0, sideSet = 0, lowAll = 0, lowBehind = 0;
     std::map<std::string, int> cls;
     bool seen = false, over = false;
     cpuGames(30, 43, [&](const PlaySim& s, bool fresh) {
@@ -2561,6 +2561,8 @@ int main(int argc, char** argv) {
         if (rel.fate >= 1 && rel.fate <= 4) {
           cls[catchClassName(rel.cls)]++;
           sideSet += b.fcHandSide != 0;
+          // (a receiver's low ball: the hands in front of him, where the low catch captures have them)
+          if (rel.cls == CatchClass::Low && rel.fate <= 2 && rel.by && rel.by->side == Side::Off) lowAll++, lowBehind += rel.hand.x < 0.0;
           check(b.fcFreezeT <= s.throwStart + 1e-9, "a CPU pass not frozen at the release");
         }
       }
@@ -2597,6 +2599,10 @@ int main(int argc, char** argv) {
     std::printf("       (classes:");
     for (auto& kv : cls) std::printf(" %s %d", kv.first.c_str(), kv.second);
     std::printf(")\n");
+    // (the hand point in front of him where his spot is his to choose - kHandLowF: 57 of 218 behind before it, 25 of 201
+    // after; the rest are spots held in at the sideline or the end line, and arrivals the facing rule turns from his run)
+    std::printf("       (a receiver's low balls: %d, the hand point behind him %d)\n", lowAll, lowBehind);
+    check(lowAll > 20 && lowBehind * 6 <= lowAll, std::to_string(lowBehind) + " of " + std::to_string(lowAll) + " low balls met behind the receiver");
     check(passes > 1000, "too few passes: " + std::to_string(passes));
     check(overturned * 100 < passes * 4, "overturned on too many passes: " + std::to_string(overturned) + " of " + std::to_string(passes));
     check(checked > 600 && onStep == checked, "plays not on their committed step: " + std::to_string(checked - onStep) + " of " + std::to_string(checked));

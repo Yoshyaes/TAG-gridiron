@@ -839,6 +839,12 @@ constexpr double kSwatF = 0.2, kSwatSide = 0.4;  // yd a swat's reach is in fron
 // over the shoulder 31-34 cm in front - 0.35 yd, not 0.5 - and a high ball 28 cm: at least 0.3 yd in front of him; a toe tap
 // reaching over the sideline is in front of him too, the over-the-shoulder reach)
 constexpr double kHandHighF = 0.3, kHandToeTapF = 0.37;
+// (and a low ball in front of him too: "toward the ball" laid a low ball from behind his run behind him - 29 of 76 plans
+// on low catches in 14 games, 43 cm behind at the p10 - where no low capture has its hands (theirs 38 cm in front at the
+// median), so the drawn catch's root ended 72 cm off his spot; SimTests' 30 games: 57 of 218 low balls behind, 25 of 201
+// with it - the rest held in at a sideline or the end line, or turned from his run by the facing rule. Catch start, cs0
+// 2026-12-03)
+constexpr double kHandLowF = 0.35;
 // (a defender's play on it - a pick, a breakup in the air - keeps the old reach: the interception captures are their own,
 // and his reach is what the interception rate was fitted with)
 constexpr double kDefHandChest = 0.35, kDefHandHigh = 0.15, kDefHandLow = 0.45;
@@ -6916,9 +6922,11 @@ void PlaySim::collide() {
       const V2 n{dx / d, dy / d};
       const double pen = rr - d;
       double wa = b->mass / (a->mass + b->mass);
-      // (the man a pass's play is committed to holds his line to it: the other body gives way)
-      const bool pa = planOf(a) != nullptr || ka != nullptr, pb = planOf(b) != nullptr || tkOpen(b) != nullptr;
-      if (pa != pb) wa = pa ? 0.0 : 1.0;
+      // (the man a pass's play is committed to holds his line to it: the other body gives way - a man on a tackle's
+      // commitment too, the pass's play coming first: a receiver bumped by one in the flight was 0.28 yd/s off his
+      // committed speed at the catch, SimTests 2026-12-03)
+      const int pa = planOf(a) ? 2 : ka ? 1 : 0, pb = planOf(b) ? 2 : tkOpen(b) ? 1 : 0;
+      if (pa != pb) wa = pa > pb ? 0.0 : 1.0;
       if (ga || gb) wa = ga ? 0.0 : 1.0;
       const double wb = 1 - wa;
       a->pos = sub(a->pos, scale(n, pen * wa));
@@ -8239,6 +8247,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
         hx = kHandToeTapF;
         hy = clamp(hy, -kHandToeTapSide, kHandToeTapSide);
       } else if (r.cls == CatchClass::Low) {
+        hx = (std::max)(hx, kHandLowF);
         hy = clamp(hy, -kHandLowSide, kHandLowSide);
       } else if (r.cls == CatchClass::Swat) {
         hx = (std::max)(hx, kSwatF);

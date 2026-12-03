@@ -20,12 +20,18 @@ pat = {
     'dropped': re.compile(r'TAG plan dropped #(-?\d+): (.*)'),
     'repick': re.compile(r'TAG plan repick #(-?\d+): (\d+) cm'),
     'rel': re.compile(r'TAG plan release: the ball (\d+) cm off'),
+    # the start warp's parts as the plan saw them (the sim's reach against the capture's, the man's run against the
+    # capture's root over the run-in, the drawn body off the sim's man), the least any capture tried had and what kept
+    # that one from being taken
+    'why': re.compile(r'TAG plan why #(-?\d+): warp (\d+): reach (\d+), path (\d+), body (\d+); least (\d+) (\S+), kept off by ([\w\' ]+) \(\+([\d.]+)\)'),
 }
 rows = {k: [] for k in pat}
+started = []  # (start row, the 'why' of the plan that started)
 for r in runs:
     log = os.path.join(r, 'run.log') if os.path.isdir(r) else r
     if not os.path.exists(log):
         continue
+    why = {}
     with open(log, encoding='utf-8', errors='replace') as f:
         for line in f:
             if 'TAG plan' not in line:
@@ -34,6 +40,10 @@ for r in runs:
                 m = p.search(line)
                 if m:
                     rows[k].append(m.groups())
+                    if k == 'why':
+                        why[m.group(1)] = m.groups()
+                    elif k == 'start':
+                        started.append((m.groups(), why.get(m.group(1))))
                     break
 
 
@@ -69,6 +79,44 @@ w = np.array([float(g[6]) for g in starts]) if starts else np.array([])
 if len(w):
     print('  warp distribution (cm):', ', '.join(f'<= {b}: {np.mean(w <= b) * 100:.0f}%' for b in (10, 20, 30, 45)))
 print('  capped at the start:', sum(1 for g in starts if 'over the cap' in g[8]))
+# the start offset: the body off where its capture expects it at the start of the run-in (the warp eased out over the
+# run-in, plus what went over the cap - the capture moved onto the body, its hands off the ball by as much)
+print('  start offset (body off the capture\'s start, before the cap), by kind:')
+for kind in sorted(set(g[1].strip() for g in starts)):
+    v = np.array([float(g[6]) + (float(re.search(r'(\d+) cm over the cap', g[8]).group(1)) if 'over the cap' in g[8] else 0.0)
+                  for g in starts if g[1].strip() == kind])
+    print(f'    {kind:12s} n {len(v):4d}  p50 {np.median(v):3.0f}  p90 {np.percentile(v, 90):3.0f}  max {v.max():3.0f} cm;  '
+          + '  '.join(f'<= {b}: {np.mean(v <= b) * 100:3.0f}%' for b in (5, 10, 20, 40)))
+
+def start_cm(g):
+    return float(g[6]) + (float(re.search(r'(\d+) cm over the cap', g[8]).group(1)) if 'over the cap' in g[8] else 0.0)
+
+
+# why a catch started off its capture (over 20 cm): the plan's prediction (the body not where it read it); else a capture
+# tried would have started within 20 cm but its cost had more of something (the choice, and what); else none would have
+# (no capture in the loaded set fits from there: the largest part of the warp)
+cause = {}
+for g, w in started:
+    if g[1].strip() != 'catch' or w is None:
+        continue
+    s = start_cm(g)
+    if s <= 20:
+        k = 'within 20 cm'
+    elif abs(s - float(w[1])) > 15:
+        k = 'prediction'
+    elif float(w[5]) <= 20:
+        k = 'choice: ' + w[7].strip()
+    else:
+        parts = {'reach': float(w[2]), 'path': float(w[3]), 'body': float(w[4])}
+        k = 'none fits: ' + max(parts, key=parts.get)
+    cause[k] = cause.get(k, 0) + 1
+if cause:
+    print('  catch starts by cause:', ', '.join(f'{k} {v}' for k, v in sorted(cause.items(), key=lambda kv: -kv[1])))
+rt = [re.search(r'clip rate ([\d.]+) \(from ([\d.]+)\), turned (-?\d+) deg', g[-1]) for g in P]
+rt = [m for m in rt if m]
+if rt:
+    q([abs(float(m.group(1)) - 1) * 100 for m in rt], 'run-in clip rate off its own (picked)', '%')
+    q([abs(float(m.group(3))) for m in rt], 'capture turned about the hand point (picked)', 'deg')
 q([g[0] for g in rows['flight']], 'drawn vs sim ball in the air after the release blend, largest per pass')
 q([g[1] for g in rows['flight']], 'drawn vs sim ball in the air incl. the release blend, largest per pass')
 fl = np.array([float(g[0]) for g in rows['flight']]) if rows['flight'] else np.array([])

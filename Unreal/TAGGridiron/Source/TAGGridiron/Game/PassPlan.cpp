@@ -26,6 +26,20 @@ namespace
 	// cm the body is eased onto its capture's path before the contact, at most (past it the capture is moved to the body,
 	// its hands off the ball by the rest: at 45 cm that was 7 starts in 10 and the ball came through the body on short passes)
 	constexpr float kWarpCap = 75.f;
+	// the run-in's mean rate (the capture's clip seconds a second) the plan may pick to start the capture on the body, and the
+	// turn of the capture about the sim's hand point off his facing there (deg)
+	constexpr double kRateLo = 0.75, kRateHi = 1.4;
+	constexpr float kYawFree = 25.f;
+	// cm of start warp that cost as much as anything else the choice weighs at 1 (a quarter faster clip, a 20 deg turn, the
+	// hands 4 cm off the ball's height: at 25 the choice took a 20-75 cm warp over a capture that started on the body in 1
+	// plan in 4, cs2; at 8 the start warp's median is 7 cm over 600 plans re-chosen from their logged costs, cs3 - lower,
+	// and picks with the ball near the torso before the hands go up)
+	constexpr float kWarpPer = 8.f;
+	// the choice's cost, in parts (the plan's log names the part that kept a capture starting nearer the body from being taken)
+	constexpr int32 kTerms = 12;
+	const TCHAR* const kTermNames[kTerms] = {TEXT("name"), TEXT("speed"), TEXT("warp"), TEXT("start turn"), TEXT("hands' height"), TEXT("root off his spot"), TEXT("exit"), TEXT("hand side"), TEXT("ball through the body"), TEXT("late run-in"), TEXT("clip rate"), TEXT("turn")};
+	// cm off the plan's start the body may be at its start before the capture is chosen again from there
+	constexpr float kStartTol = 8.f;
 	// s from the hands' middle to the carrying socket once the sim has the catch: the sim's own time to secure it (no
 	// tackle's contact on him before then)
 	double HoldBlend() { return FMath::Max(0.05, tag::tune().catchSecure); }
@@ -171,6 +185,33 @@ namespace
 		return FVector::DistSquared2D(L, Rt) > FVector::DistSquared2D(R, Rt) ? 1 : -1;
 	}
 
+	/** A capture at its contact, against where it is 0.4 s before it (its scene's origin then): both hands, the root, the
+	 *  way its hips face - measured once a capture and contact (the choice's first cut reads them for every capture). */
+	struct FContactGeo
+	{
+		TWeakObjectPtr<const UAnimSequence> Seq;
+		FVector HandL = FVector::ZeroVector, HandR = FVector::ZeroVector, Root = FVector::ZeroVector;
+		float BodyYaw = 0.f, Span = 0.f;
+	};
+	TMap<TPair<const UAnimSequence*, int32>, FContactGeo> GContactGeo;
+	const FContactGeo& ContactGeoOf(const UAnimSequence* Seq, double K, const FTransform& Crel, const FTransform& CrelFull)
+	{
+		const TPair<const UAnimSequence*, int32> Key(Seq, FMath::RoundToInt32(K * 1000.0));
+		FContactGeo* Found = GContactGeo.Find(Key);
+		// (a capture unloaded and another loaded at its address is measured again)
+		if (Found && Found->Seq.Get() == Seq) return *Found;
+		FContactGeo& C = GContactGeo.Add(Key);
+		C.Seq = Seq;
+		const double S0 = FMath::Max(0.0, K - 0.4);
+		const FClipGeo G(Seq, Crel, CrelFull, S0);
+		C.HandL = G.Point(BoneOf(Seq, TEXT("hand_l")), K);
+		C.HandR = G.Point(BoneOf(Seq, TEXT("hand_r")), K);
+		C.Root = G.Root(K);
+		C.BodyYaw = G.BodyYaw(K);
+		C.Span = static_cast<float>(K - S0);
+		return C;
+	}
+
 	// ---- the sim, read only
 	FVector WPos(int Dir, const tag::V2& P, double Z = 0.0) { return ToWorld(P.x, P.y, Dir, Z); }
 	FVector WVel(int Dir, double X, double Y, double Z = 0.0) { return (Dir > 0 ? FVector(X, -Y, Z) : FVector(-X, Y, Z)) * YD; }
@@ -202,6 +243,7 @@ struct FPassPlan::FMan
 	TWeakObjectPtr<UAnimSequence> Seq;
 	FString Name;
 	double ClipS = 0.0, ClipK = 0.0, WallS = 0.0, WallK = 0.0;
+	float Rate = 1.f, R0 = 1.f; // the run-in's mean clip rate and the rate it starts at (its own at the contact)
 	FVector Anchor = FVector::ZeroVector;
 	float Yaw = 0.f;
 	FVector HandW = FVector::ZeroVector;
@@ -287,7 +329,7 @@ void FPassPlan::Wants(const AMatchDirector& D, TArray<FWant>& Out) const
 }
 
 // ------------------------------------------------------------------ the plan
-bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
+bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 {
 	const tag::PlaySim& S = *D.Sim;
 	const tag::Ball& B = S.ball;
@@ -313,13 +355,19 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	const FVector Body = A->GetActorLocation();
 	const FVector VisOff = Flat(Body - WPos(D.Dir, Who->pos));
 	const float BodyYawNow = static_cast<float>(A->GetActorRotation().Yaw);
+	const float SpNow = static_cast<float>(WVel(D.Dir, Who->vel.x, Who->vel.y).Size2D());
 	const FTransform Crel = CrelOf(A, false), CrelFull = CrelOf(A, true);
 	// after it: what the capture's root does over the 0.4 s past its contact against the sim's man going on as he was
 	// (a catch takes some of his speed: 0.6 of it; a swat, a bat none)
 	const FVector WantExit = W.ManVelW * (W.Kind == 3 ? 1.f : W.Class == tag::CatchClass::Dive ? 0.3f : 0.6f);
 	const FAthleteAssets& AA = FAthleteAssets::Get();
 	// (Cls: the name its height / angle / gait are read from - the review's where it re-classed the capture, pack_fix.json)
-	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0; float Yaw = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f, ReachF = 0, ReachL = 0; int32 Side = 0; FString Cls; };
+	// (Terms: the cost's parts - kTermNames; the warp's parts as the measure reads them: the sim's reach against the capture's,
+	// the man's run over the run-in against the capture's root, the drawn body off the sim's man then)
+	struct FC { const UAnimSequence* Seq; double K; const FAthleteAssets::FPackInt* Pair; FString Name; float Cheap; double Cost = 0; double S = 0, Trun = 0; float Yaw = 0, Rate = 1, R0 = 1, Turn = 0; FVector Anchor, Hand, BodyAtS; float Warp = 0, WarpDeg = 0, Dz = 0, Gap = 0, Exit = 0, RecWarp = -1, Thru = 1e9f, ReachF = 0, ReachL = 0, PartReach = 0, PartPath = 0, PartBody = 0; float Terms[kTerms] = {}; float Pre = 0; int32 Side = 0; FString Cls; };
+	// (the measure: the least warp any capture tried at any run-in had, and what its cost had over the pick's)
+	FC Least{nullptr, 0.0, nullptr, FString(), 0.f};
+	Least.Warp = 1e9f;
 	TArray<FC> Cands;
 	TSet<const UAnimationAsset*> Seen;
 	auto Add = [&](const FAthleteAssets::FPackClip& Cp, float Extra, bool bName)
@@ -388,8 +436,38 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 				}
 	}
 	if (!Cands.Num()) { UE_LOG(LogTemp, Display, TEXT("TAG plan none #%d: no %s capture loaded (kind %d)"), Num, ClassName, W.Kind); return false; }
-	// the cheap part first (the name), the geometry for the best of them
-	Cands.Sort([](const FC& X, const FC& Y) { return X.Cheap < Y.Cheap; });
+	// the cheap part first - the name, and the capture's hands and way in at its contact (measured once a capture) against
+	// the sim's hand point and where the body comes from - the full geometry for the best of them. (On the name alone the
+	// 32 measured were mostly captures whose hands are at another height than the ball, or that come at it from another
+	// way: a capture that would have started within 10 cm of the body was passed over for one 20 cm or more off it in 159 of
+	// 597 plans, mostly for its hands' height, cs2; with this cut the least start warp tried is 15 cm at the p90, not 41)
+	{
+		const float Span0 = 0.4f;
+		const FVector BodyAt0 = TIn <= Span0 + 1e-3 ? Body : W.ManW - W.ManVelW * Span0 + VisOff;
+		const FVector Am = Rot(-W.FaceW, Flat(W.HandW - BodyAt0));
+		for (FC& Cd : Cands)
+		{
+			const FContactGeo& Cg = ContactGeoOf(Cd.Seq, Cd.K, Crel, CrelFull);
+			const FVector H = FVector::Dist(Cg.HandL, Cg.HandR) < 35.0 ? (Cg.HandL + Cg.HandR) * 0.5
+				: FVector::DistSquared2D(Cg.HandL, Cg.Root) > FVector::DistSquared2D(Cg.HandR, Cg.Root) ? Cg.HandL : Cg.HandR;
+			const float Dz = static_cast<float>(FMath::Abs(H.Z - BallZ));
+			float Pre = Dz / 25.f + FMath::Max(0.f, Dz - 8.f) / (H.Z < BallZ ? 4.f : 6.f);
+			// (its way from 0.4 s out to its contact hand, in its contact facing, against the body's to the sim's hand point
+			// in his: the turn and the clip rate the fit would need, and what would be left over past their bounds)
+			const FVector Ac = Rot(-Cg.BodyYaw, Flat(H));
+			const float La = static_cast<float>(Ac.Size2D()), Lm = static_cast<float>(Am.Size2D());
+			if (La > 10.f && Lm > 10.f)
+			{
+				const float Turn = FMath::Abs(DYaw(YawOf(Ac), YawOf(Am)));
+				const float Rt = FMath::Clamp(Lm / La * Cg.Span / Span0, static_cast<float>(kRateLo), static_cast<float>(kRateHi));
+				const float LenLeft = FMath::Abs(Lm - La * Rt * Span0 / FMath::Max(0.05f, Cg.Span));
+				const float SideLeft = 2.f * Lm * FMath::Sin(FMath::DegreesToRadians(FMath::Max(0.f, Turn - kYawFree)) * 0.5f);
+				Pre += FMath::Sqrt(LenLeft * LenLeft + SideLeft * SideLeft) / kWarpPer + FMath::Abs(Rt - 1.f) * 4.f + FMath::Min(Turn, kYawFree) / 20.f;
+			}
+			Cd.Pre = Cd.Cheap + Pre;
+		}
+	}
+	Cands.Sort([](const FC& X, const FC& Y) { return X.Pre < Y.Pre; });
 	if (Cands.Num() > 32) Cands.SetNum(32);
 	const AAthlete* RecA = W.Kind == 4 && B.target ? AthOf(D, B.target) : nullptr;
 	for (FC& Cd : Cands)
@@ -399,81 +477,163 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 		// price for starting late into the reach
 		FC Best = Cd;
 		Best.Cost = 1e9;
+		// (the capture's contact hand in its own frame at the contact: where it is from any start is that frame's root motion)
+		FVector HandLocK = FVector::ZeroVector;
+		{
+			const FClipGeo G0(Cd.Seq, Crel, CrelFull, 0.0);
+			HandLocK = G0.Actor(Cd.K).InverseTransformPosition(G0.Hands(Cd.K));
+		}
+		double PlainRun = -1.0;
 		for (const double RunIn : {RunMax, 0.75, 0.6, 0.45, 0.35})
 		{
-			if (RunIn > RunMax + 1e-6 || (RunIn < RunMax - 1e-6 && RunIn < 0.35 - 1e-6)) continue;
-			FC Cx = Cd;
-			Cx.S = FMath::Max(0.0, Cx.K - RunIn);
-			const FClipGeo G(Cx.Seq, Crel, CrelFull, Cx.S);
-			float CapSp = 0.f;
-			G.Heading(Cx.K, &CapSp);
-			// turned so his hips at its contact face the way the sim has him facing then, its contact hand on the sim's hand
-			// point: the ball comes to it on its own flight
-			Cx.Yaw = DYaw(G.BodyYaw(Cx.K), W.FaceW);
-			Cx.Hand = G.Hands(Cx.K);
-			Cx.Side = HandSideOf(G, Cx.K);
-			Cx.Anchor = Flat(W.HandW) - Rot(Cx.Yaw, Flat(Cx.Hand));
-			const double WallS = W.T - (Cx.K - Cx.S);
-			// (his body at its start: back along the sim's run onto his spot, as far off his sim spot as he is now)
-			Cx.BodyAtS = WallS <= Now + 1e-3 ? Body : W.ManW - W.ManVelW * (W.T - WallS) + VisOff;
-			Cx.Warp = static_cast<float>(FVector::Dist2D(Cx.BodyAtS, Cx.Anchor));
-			const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : W.FaceW;
-			Cx.WarpDeg = FMath::Abs(DYaw(Cx.Yaw + G.Yaw(Cx.S), FaceAtS));
-			Cx.Dz = static_cast<float>(FMath::Abs(Cx.Hand.Z - BallZ));
+			if (RunIn > RunMax + 1e-6 || (RunIn < RunMax - 1e-6 && RunIn < 0.35 - 1e-6) || (bNow && RunIn < RunMax - 1e-6)) continue;
+			// at its own rate, turned to the sim's facing - and solved: the clip span (the run-in's mean rate) that makes the
+			// capture's way from its start to its contact hand as long as the body's way to the sim's hand point, and the turn
+			// about that hand point that lays it along it, so the capture starts where the body is (the captures' roots run a
+			// median 1.4 m/s under the sim's man at the catch, and the start warp was the difference: median 62 cm, cs0)
+			for (int32 Solve = 0; Solve < (Cd.Pair ? 1 : 2); ++Solve)
 			{
-				// (the capture's own reach at its contact: its hands against its root, along and across its hips' facing)
-				const FVector R = Rot(-G.BodyYaw(Cx.K), Flat(Cx.Hand - G.Root(Cx.K)));
-				Cx.ReachF = static_cast<float>(R.X);
-				Cx.ReachL = static_cast<float>(-R.Y);
-			}
-			Cx.Gap = static_cast<float>(FVector::Dist2D(WorldOf(Cx.Anchor, Cx.Yaw, G.Root(Cx.K)), W.ManW));
-			const FVector ExitV = Rot(Cx.Yaw, Flat(G.Root(Cx.K + 0.4) - G.Root(Cx.K))) / 0.4;
-			Cx.Exit = static_cast<float>(FVector::Dist2D(ExitV, WantExit));
-			const float SideCost = W.Side == 0 ? (Cx.Side != 0 ? 0.8f : 0.f) : (Cx.Side == W.Side ? 0.f : Cx.Side == 0 ? 0.4f : 1.5f);
-			// the ball's last 0.27 s on its flight against the capture's body: a ball that comes to the hands through his
-			// torso (from behind a front catch, across a waist catch from the far side) is the wrong capture however well its
-			// hands sit - the catch check's THRU, 6.8 % of round 2's first runs on the hand point alone. (Kept 35 cm clear of
-			// the capture's own pelvis-head line: the shown body is the retargeted one, with a helmet, and 25 cm here was 3-14
-			// cm on film, one frame before the hands, in 30 of 527 catches. With sim round 3f's over-the-shoulder hand points it
-			// was still the cheapest for one capture - OutFront_OneHand, its hands at the waist under a ball at the helmet - in
-			// 15 of its 35 picks: now all but ruled out, as is a ball coming down onto hands below it)
-			float Thru = 1e9f;
-			{
-				const int32 BP = BoneOf(Cx.Seq, TEXT("pelvis")), BH = BoneOf(Cx.Seq, TEXT("head")), BL = BoneOf(Cx.Seq, TEXT("hand_l")), BR = BoneOf(Cx.Seq, TEXT("hand_r"));
-				if (BP != INDEX_NONE && BH != INDEX_NONE && BL != INDEX_NONE && BR != INDEX_NONE)
-					for (int32 k = 1; k <= 8; ++k)
+				// the run-in's wall time (at its own rate the capture's whole start before the contact at most; solved, its clip
+				// span fitted into it)
+				if (Solve && Cd.K < kRateLo * RunIn) continue;
+				const double Run = Solve ? RunIn : FMath::Min(RunIn, Cd.K);
+				// (at its own rate a capture whose start is nearer its contact than the run-in starts at its start for each:
+				// tried once)
+				if (!Solve && FMath::Abs(Run - PlainRun) < 1e-6) continue;
+				if (!Solve) PlainRun = Run;
+				const double WallS = W.T - Run;
+				// (his body at its start: back along the sim's run onto his spot, as far off his sim spot as he is now)
+				const FVector BodyAtS = WallS <= Now + 1e-3 ? Body : W.ManW - W.ManVelW * (W.T - WallS) + VisOff;
+				const FVector ToHand = Flat(W.HandW - BodyAtS);
+				FC Cx = Cd;
+				Cx.Trun = Run;
+				Cx.Rate = 1.f;
+				if (Solve)
+				{
+					auto LenAt = [&](double R)
 					{
-						const double Dt = k / 30.0, Kc = FMath::Max(Cx.S, Cx.K - Dt);
-						const FVector Pb = W.HandW - BallV * Dt - FVector(0, 0, 0.5 * tag::G * YD * Dt * Dt);
-						const FVector Pp = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BP, Kc)), Ph = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BH, Kc));
-						const float HandD = static_cast<float>(FMath::Min(FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BL, Kc))), FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BR, Kc)))));
-						if (HandD > 20.f) Thru = FMath::Min(Thru, static_cast<float>(FVector::Dist(Pb, FMath::ClosestPointOnSegment(Pb, Pp, Ph))));
+						const FClipGeo Gr(Cd.Seq, Crel, CrelFull, FMath::Max(0.0, Cd.K - R * Run));
+						return Flat(Gr.Actor(Cd.K).TransformPosition(HandLocK)).Size() - ToHand.Size();
+					};
+					double R = kRateLo, PrevR = -1.0, PrevF = 0.0, BestF = 1e9;
+					for (double Rr = kRateLo; Rr <= kRateHi + 1e-6; Rr += 0.05)
+					{
+						if (Cd.K - Rr * Run < -1e-6) break;
+						const double F = LenAt(Rr);
+						if (FMath::Abs(F) < BestF) { BestF = FMath::Abs(F); R = Rr; }
+						if (PrevR > 0.0 && PrevF * F < 0.0)
+						{
+							// (between the two: where the length crosses)
+							const double Rx = PrevR + (Rr - PrevR) * PrevF / (PrevF - F);
+							const double Fx = FMath::Abs(LenAt(Rx));
+							if (Fx < BestF) { BestF = Fx; R = Rx; }
+						}
+						PrevR = Rr;
+						PrevF = F;
 					}
+					Cx.Rate = static_cast<float>(R);
+				}
+				Cx.S = FMath::Max(0.0, Cx.K - Cx.Rate * Run);
+				const FClipGeo G(Cx.Seq, Crel, CrelFull, Cx.S);
+				float CapSp = 0.f;
+				G.Heading(Cx.K, &CapSp);
+				// turned so his hips at its contact face the way the sim has him facing then, its contact hand on the sim's hand
+				// point: the ball comes to it on its own flight (solved: turned about the hand point, at most kYawFree off it)
+				Cx.Yaw = DYaw(G.BodyYaw(Cx.K), W.FaceW);
+				Cx.Hand = G.Hands(Cx.K);
+				if (Solve && ToHand.Size() > 10.0 && Flat(Cx.Hand).Size() > 10.0)
+				{
+					Cx.Turn = FMath::Clamp(DYaw(Cx.Yaw, YawOf(ToHand) - YawOf(Flat(Cx.Hand))), -kYawFree, kYawFree);
+					Cx.Yaw += Cx.Turn;
+				}
+				Cx.Side = HandSideOf(G, Cx.K);
+				Cx.Anchor = Flat(W.HandW) - Rot(Cx.Yaw, Flat(Cx.Hand));
+				Cx.BodyAtS = BodyAtS;
+				Cx.Warp = static_cast<float>(FVector::Dist2D(Cx.BodyAtS, Cx.Anchor));
+				{
+					// (the run-in starts at the rate that matches the capture's speed there to the man's, its own at the contact)
+					const float SpS = static_cast<float>(Flat(G.Vel(Cx.S)).Size());
+					Cx.R0 = SpS > 150.f ? FMath::Clamp(SpNow / SpS, FMath::Min(Cx.Rate, 1.f) * 0.8f, FMath::Max(Cx.Rate, 1.f) * 1.25f) : Cx.Rate;
+				}
+				const float FaceAtS = WallS <= Now + 1e-3 ? BodyYawNow : W.FaceW;
+				Cx.WarpDeg = FMath::Abs(DYaw(Cx.Yaw + G.Yaw(Cx.S), FaceAtS));
+				Cx.Dz = static_cast<float>(FMath::Abs(Cx.Hand.Z - BallZ));
+				{
+					// (the capture's own reach at its contact: its hands against its root, along and across its hips' facing)
+					const FVector R = Rot(-G.BodyYaw(Cx.K), Flat(Cx.Hand - G.Root(Cx.K)));
+					Cx.ReachF = static_cast<float>(R.X);
+					Cx.ReachL = static_cast<float>(-R.Y);
+				}
+				Cx.Gap = static_cast<float>(FVector::Dist2D(WorldOf(Cx.Anchor, Cx.Yaw, G.Root(Cx.K)), W.ManW));
+				const FVector ExitV = Rot(Cx.Yaw, Flat(G.Root(Cx.K + 0.4) - G.Root(Cx.K))) / 0.4;
+				Cx.Exit = static_cast<float>(FVector::Dist2D(ExitV, WantExit));
+				const float SideCost = W.Side == 0 ? (Cx.Side != 0 ? 0.8f : 0.f) : (Cx.Side == W.Side ? 0.f : Cx.Side == 0 ? 0.4f : 1.5f);
+				// the ball's last 0.27 s on its flight against the capture's body: a ball that comes to the hands through his
+				// torso (from behind a front catch, across a waist catch from the far side) is the wrong capture however well its
+				// hands sit - the catch check's THRU, 6.8 % of round 2's first runs on the hand point alone. (Kept 35 cm clear of
+				// the capture's own pelvis-head line: the shown body is the retargeted one, with a helmet, and 25 cm here was 3-14
+				// cm on film, one frame before the hands, in 30 of 527 catches. With sim round 3f's over-the-shoulder hand points it
+				// was still the cheapest for one capture - OutFront_OneHand, its hands at the waist under a ball at the helmet - in
+				// 15 of its 35 picks: now all but ruled out, as is a ball coming down onto hands below it)
+				float Thru = 1e9f;
+				{
+					const int32 BP = BoneOf(Cx.Seq, TEXT("pelvis")), BH = BoneOf(Cx.Seq, TEXT("head")), BL = BoneOf(Cx.Seq, TEXT("hand_l")), BR = BoneOf(Cx.Seq, TEXT("hand_r"));
+					if (BP != INDEX_NONE && BH != INDEX_NONE && BL != INDEX_NONE && BR != INDEX_NONE)
+						for (int32 k = 1; k <= 8; ++k)
+						{
+							const double Dt = k / 30.0, Kc = FMath::Max(Cx.S, Cx.K - Dt);
+							const FVector Pb = W.HandW - BallV * Dt - FVector(0, 0, 0.5 * tag::G * YD * Dt * Dt);
+							const FVector Pp = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BP, Kc)), Ph = WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BH, Kc));
+							const float HandD = static_cast<float>(FMath::Min(FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BL, Kc))), FVector::Dist(Pb, WorldOf(Cx.Anchor, Cx.Yaw, G.Point(BR, Kc)))));
+							if (HandD > 20.f) Thru = FMath::Min(Thru, static_cast<float>(FVector::Dist(Pb, FMath::ClosestPointOnSegment(Pb, Pp, Ph))));
+						}
+				}
+				Cx.Thru = Thru;
+				// (a capture whose hands at its measured contact are nowhere near the height its name says - a "Helmet" one-hander
+				// met at the waist: its contact frame is not the catch, and the ball came over its hands through the head in 15 of
+				// 35 picks, s5b 2026-12-01 - is taken only when nothing else will do)
+				float NameOff = 0.f;
+				{
+					const FString& N = Cx.Cls.Len() ? Cx.Cls : Cx.Name;
+					const float Hz = static_cast<float>(Cx.Hand.Z);
+					const float Lo = N.Contains(TEXT("AboveHead")) ? 165.f : N.Contains(TEXT("Helmet")) ? 135.f : N.Contains(TEXT("Chest")) ? 95.f : N.Contains(TEXT("Waist")) ? 65.f : N.Contains(TEXT("Knees")) ? 20.f : -1.f;
+					const float Hi = N.Contains(TEXT("AboveHead")) ? 260.f : N.Contains(TEXT("Helmet")) ? 215.f : N.Contains(TEXT("Chest")) ? 160.f : N.Contains(TEXT("Waist")) ? 125.f : N.Contains(TEXT("Knees")) ? 90.f : -1.f;
+					if (Lo >= 0.f) NameOff = FMath::Max(0.f, FMath::Max(Lo - Hz, Hz - Hi));
+				}
+				// (the start warp is the body slid under the capture's feet over the run-in: kWarpPer cm of it a unit)
+				Cx.Terms[0] = (NameOff > 15.f ? 6.f : 0.f) + Cx.Cheap;
+				Cx.Terms[1] = FMath::Abs(CapSp - Sp) / 150.f;
+				Cx.Terms[2] = Cx.Warp / kWarpPer + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.f;
+				Cx.Terms[3] = Cx.WarpDeg / 45.f;
+				Cx.Terms[4] = Cx.Dz / 25.f + FMath::Max(0.f, Cx.Dz - 8.f) / (Cx.Hand.Z < BallZ ? 4.f : 6.f);
+				Cx.Terms[5] = Cx.Gap / 25.f;
+				Cx.Terms[6] = Cx.Exit / 150.f;
+				Cx.Terms[7] = SideCost;
+				Cx.Terms[8] = Thru < 35.f ? 5.f + (35.f - Thru) / 3.f : 0.f;
+				Cx.Terms[9] = static_cast<float>((RunMax - RunIn) * 2.0 + (Run < 0.3 ? 1.0 : 0.0));
+				Cx.Terms[10] = FMath::Abs(Cx.Rate - 1.f) * 4.f;
+				Cx.Terms[11] = FMath::Abs(Cx.Turn) / 20.f;
+				Cx.Cost = 0.0;
+				for (const float Tm : Cx.Terms) Cx.Cost += Tm;
+				if (Cx.Pair && RecA)
+				{
+					// (the receiver of a two-man interception: where its part has him against where his body will be)
+					const FClipGeo GR(Cx.Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Cx.S);
+					const FTransform FR = IntReceiverFrame(G, SceneXf(Cx.Anchor, Cx.Yaw), GR, *Cx.Pair);
+					const FVector RecAtS = WallS <= Now + 1e-3 ? RecA->GetActorLocation() : RecA->GetActorLocation() + WVel(D.Dir, B.target->vel.x, B.target->vel.y) * (WallS - Now);
+					Cx.RecWarp = static_cast<float>(FVector::Dist2D(FR.GetLocation(), RecAtS));
+					Cx.Cost += Cx.RecWarp / 60.0;
+				}
+				{
+					// (the measure: the warp's parts)
+					const FVector CapD = Rot(Cx.Yaw, Flat(G.Root(Cx.K)));
+					Cx.PartReach = static_cast<float>(FVector::Dist2D(Flat(W.HandW - W.ManW), Rot(Cx.Yaw, Flat(Cx.Hand - G.Root(Cx.K)))));
+					Cx.PartPath = static_cast<float>(FVector::Dist2D(Flat(W.ManVelW) * Run, CapD));
+					Cx.PartBody = static_cast<float>(FVector::Dist2D(Cx.BodyAtS, W.ManW - W.ManVelW * Run));
+					if (Cx.Warp < Least.Warp) Least = Cx;
+				}
+				if (Cx.Cost < Best.Cost) Best = Cx;
 			}
-			Cx.Thru = Thru;
-			// (a capture whose hands at its measured contact are nowhere near the height its name says - a "Helmet" one-hander
-			// met at the waist: its contact frame is not the catch, and the ball came over its hands through the head in 15 of
-			// 35 picks, s5b 2026-12-01 - is taken only when nothing else will do)
-			float NameOff = 0.f;
-			{
-				const FString& N = Cx.Cls.Len() ? Cx.Cls : Cx.Name;
-				const float Hz = static_cast<float>(Cx.Hand.Z);
-				const float Lo = N.Contains(TEXT("AboveHead")) ? 165.f : N.Contains(TEXT("Helmet")) ? 135.f : N.Contains(TEXT("Chest")) ? 95.f : N.Contains(TEXT("Waist")) ? 65.f : N.Contains(TEXT("Knees")) ? 20.f : -1.f;
-				const float Hi = N.Contains(TEXT("AboveHead")) ? 260.f : N.Contains(TEXT("Helmet")) ? 215.f : N.Contains(TEXT("Chest")) ? 160.f : N.Contains(TEXT("Waist")) ? 125.f : N.Contains(TEXT("Knees")) ? 90.f : -1.f;
-				if (Lo >= 0.f) NameOff = FMath::Max(0.f, FMath::Max(Lo - Hz, Hz - Hi));
-			}
-			Cx.Cost = (NameOff > 15.f ? 6.0 : 0.0) + Cx.Cheap + FMath::Abs(CapSp - Sp) / 150.0 + FMath::Max(0.f, Cx.Warp - 20.f) / 40.0 + FMath::Max(0.f, Cx.Warp - kWarpCap) / 15.0 + Cx.WarpDeg / 45.0 + Cx.Dz / 25.0 + FMath::Max(0.f, Cx.Dz - 8.f) / (Cx.Hand.Z < BallZ ? 4.0 : 6.0) + Cx.Gap / 25.0 + Cx.Exit / 150.0 + SideCost +
-				(Thru < 35.f ? 5.0 + (35.f - Thru) / 3.0 : 0.0) + (RunMax - RunIn) * 2.0 + (Cx.K - Cx.S < 0.3 ? 1.0 : 0.0);
-			if (Cx.Pair && RecA)
-			{
-				// (the receiver of a two-man interception: where its part has him against where his body will be)
-				const FClipGeo GR(Cx.Pair->R.Get(), CrelOf(RecA, false), CrelOf(RecA, true), Cx.S);
-				const FTransform FR = IntReceiverFrame(G, SceneXf(Cx.Anchor, Cx.Yaw), GR, *Cx.Pair);
-				const FVector RecAtS = WallS <= Now + 1e-3 ? RecA->GetActorLocation() : RecA->GetActorLocation() + WVel(D.Dir, B.target->vel.x, B.target->vel.y) * (WallS - Now);
-				Cx.RecWarp = static_cast<float>(FVector::Dist2D(FR.GetLocation(), RecAtS));
-				Cx.Cost += Cx.RecWarp / 60.0;
-			}
-			if (Cx.Cost < Best.Cost) Best = Cx;
 		}
 		Cd = Best;
 	}
@@ -489,7 +649,9 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	M.ClipS = Pick.S;
 	M.ClipK = Pick.K;
 	M.WallK = W.T;
-	M.WallS = W.T - (Pick.K - Pick.S);
+	M.WallS = W.T - Pick.Trun;
+	M.Rate = Pick.Rate;
+	M.R0 = Pick.R0;
 	M.Anchor = Pick.Anchor;
 	M.Yaw = Pick.Yaw;
 	M.HandW = WorldOf(Pick.Anchor, Pick.Yaw, Pick.Hand);
@@ -498,10 +660,21 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W)
 	M.CrelFull = CrelFull;
 	M.bUser = bUser;
 	if (bUser) ++UserPlanCount;
-	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm, its reach %.0f fwd %.0f left (the sim's %.0f fwd %.0f left)%s%s"),
+	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm, its reach %.0f fwd %.0f left (the sim's %.0f fwd %.0f left), clip rate %.2f (from %.2f), turned %.0f deg%s%s"),
 		W.Kind == 4 ? (Pick.Pair ? TEXT("int pair") : TEXT("int")) : W.Kind == 3 ? TEXT("breakup") : W.Kind == 2 ? TEXT("drop") : TEXT("catch"), Num, *Pick.Name, Pick.Cost, Cands.Num(), ClassName,
-		Pick.K - Pick.S, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), Pick.ReachF, Pick.ReachL, SimReach.X, -SimReach.Y, bUser ? TEXT(", user") : TEXT(""),
+		Pick.Trun, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), Pick.ReachF, Pick.ReachL, SimReach.X, -SimReach.Y,
+		Pick.Rate, Pick.R0, Pick.Turn, bUser ? TEXT(", user") : TEXT(""),
 		W.bTip ? TEXT(", tipped ball") : TEXT(""));
+	{
+		// (the measure, pass_plan.py: what the start warp is made of, and the capture tried that would have started nearest the
+		// body - what kept it from being taken: the part of its cost most over the pick's)
+		int32 Over = -1;
+		float OverBy = 0.f;
+		for (int32 i = 0; i < kTerms; ++i)
+			if (i != 2 && Least.Terms[i] - Pick.Terms[i] > OverBy) OverBy = Least.Terms[i] - Pick.Terms[i], Over = i;
+		UE_LOG(LogTemp, Display, TEXT("TAG plan why #%d: warp %.0f: reach %.0f, path %.0f, body %.0f; least %.0f %s, kept off by %s (+%.1f)"),
+			Num, Pick.Warp, Pick.PartReach, Pick.PartPath, Pick.PartBody, Least.Warp, *Least.Name, Over >= 0 ? kTermNames[Over] : TEXT("nothing"), OverBy);
+	}
 	// the receiver's part of a two-man interception, from the same moment of the capture
 	if (Pick.Pair && RecA && Pick.RecWarp >= 0.f && Pick.RecWarp < 90.f)
 	{
@@ -552,20 +725,21 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		if (Now + 1e-6 < M.WallS) return;
 		if (A->IsDown()) { M.bDone = true; UE_LOG(LogTemp, Display, TEXT("TAG plan dropped #%d: down at his start"), M.Num); return; }
 		// started where the plan has the capture at this clip time, the body eased onto it from where it stands
-		const double C0 = FMath::Min(M.ClipS + (Now - M.WallS), M.ClipK - 0.05);
+		const double C0 = FMath::Min(M.ClipS + (Now - M.WallS) * M.Rate, M.ClipK - 0.05);
 		const FClipGeo G(Seq, M.Crel, M.CrelFull, M.ClipS);
 		const FTransform X0 = (C0 > M.ClipS + 1e-4 ? G.Actor(C0) : FTransform::Identity) * SceneXf(M.Anchor, M.Yaw);
 		FVector At(X0.GetLocation().X, X0.GetLocation().Y, 0.0);
 		const float AtYaw = static_cast<float>(X0.Rotator().Yaw);
 		FVector W0 = Flat(A->GetActorLocation() - At);
-		// (his body is not where the plan had it: the capture is chosen again from where it is - one that fits rather than a
-		// body moved onto one; once only, a one-man play)
-		if (W0.Size() > 30.f && !M.bRepicked && M.Kind != 6 && !Men.ContainsByPredicate([](const FMan& O) { return O.Kind == 6 && !O.bReleased; }) && M.WallK - Now >= kMinRun)
+		// (his body is not where the plan had it - a plan made before its run-in reads his body at its start off the sim's
+		// run: the capture is chosen and solved again from where it is, starting now - one that fits rather than a body moved
+		// onto one; once only, a one-man play)
+		if (W0.Size() > kStartTol && !M.bRepicked && M.Kind != 6 && !Men.ContainsByPredicate([](const FMan& O) { return O.Kind == 6 && !O.bReleased; }) && M.WallK - Now >= kMinRun)
 		{
 			const FWant Want = M.W;
 			const float WasCm = static_cast<float>(W0.Size());
 			const int32 Before = Men.Num();
-			if (Plan(D, Want) && Men.Num() > Before)
+			if (Plan(D, Want, true) && Men.Num() > Before)
 			{
 				FMan& Old = Men[Mi];
 				Old.bReleased = true;
@@ -588,7 +762,7 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 			W0 -= Sh;
 		}
 		const float WDeg = FMath::Abs(DYaw(AtYaw, static_cast<float>(A->GetActorRotation().Yaw)));
-		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(Mm.ClipK), static_cast<float>(Mm.ClipK - C0), Mm.Kind == 2 || Mm.Kind == 3);
+		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(Mm.ClipK), static_cast<float>(FMath::Max(0.05, Mm.WallK - Now)), Mm.R0, Mm.Kind == 2 || Mm.Kind == 3);
 		Mm.bStarted = true;
 		UE_LOG(LogTemp, Display, TEXT("TAG plan start #%d %s: %s from %.2f (contact %.2f, %.2f s to it), warp %.0f cm %.0f deg%s"), Mm.Num,
 			Mm.Kind == 6 ? TEXT("int receiver") : Mm.Kind == 4 ? TEXT("int") : Mm.Kind == 3 ? TEXT("breakup") : Mm.Kind == 2 ? TEXT("drop") : TEXT("catch"), *Mm.Name, C0, Mm.ClipK,

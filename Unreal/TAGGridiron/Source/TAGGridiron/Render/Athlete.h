@@ -376,11 +376,13 @@ public:
 	void BeginScene(class UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start = 0.f, bool bLoop = false);
 	bool InScene() const { return bScene; }
 	/** A play on the ball planned from the release (Game/PassPlan.h): his capture from clip time Start, its root carrying the
-	 *  body from AnchorW / YawW as a scene does, whatever the sim's anim says, until the planner hands him back. Where he
-	 *  stands off the capture's start (and how he faces off it) eases out over EaseSecs - the run-in to its contact frame -
-	 *  so the capture's contact hand is where the plan put it at Key. bDrop: the capture is a drop (the follower's cut rules
-	 *  after the hand-back). */
-	void BeginPlanScene(class UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float EaseSecs, bool bDrop);
+	 *  body from AnchorW / YawW as a scene does, whatever the sim's anim says, until the planner hands him back. The run-in
+	 *  takes RunSecs (s to the contact): the clip goes from Start to Key over it, at StartRate at first and its own rate at
+	 *  the contact (a smooth time map - the planner picks the clip span that puts the capture's start on the body), its own
+	 *  rate after. Where he stands off the capture's start (and how he faces off it) eases out over the run-in, so the
+	 *  capture's contact hand is where the plan put it at Key. bDrop: the capture is a drop (the follower's cut rules after
+	 *  the hand-back). */
+	void BeginPlanScene(class UAnimSequence* Clip, const FVector& AnchorW, float YawW, float Start, float Key, float RunSecs, float StartRate, bool bDrop);
 	bool InPlanScene() const { return bScene && bPlanScene; }
 	/** The plan moved (a re-solve before its freeze): the scene's anchor goes by DeltaW and the body stays where it is, the
 	 *  ease taking the difference out by the contact. False when too little of the ease is left to take it. */
@@ -624,12 +626,14 @@ private:
 	TObjectPtr<class UAnimSequence> SceneClip;
 	float SceneT = 0.f, SceneStart = 0.f, SceneYaw = 0.f;
 	float SceneRate = 1.f;  // (SetSceneRate: the clip's seconds per real second)
-	// a planned play on the ball (BeginPlanScene): its own clock (PlanClipT, the capture's own rate), the ease's length, the capture's
-	// contact frame and whether it is a drop
+	// a planned play on the ball (BeginPlanScene): its own clock (PlanClipT: the run-in's time map, then the capture's own rate),
+	// the run-in's length (the ease's too), the rate the run-in starts at, the capture's contact frame and whether it is a drop
 	bool bPlanScene = false, bPlanDrop = false;
-	float PlanClipT = 0.f, PlanEaseDur = 0.3f, PlanKey = -1.f;
+	float PlanClipT = 0.f, PlanEaseDur = 0.3f, PlanR0 = 1.f, PlanKey = -1.f;
 	/** Something else takes him (another one-shot, a fall, a scene, the next play): the planned scene ends where his body is. */
 	void DropPlanScene();
+	/** The crossfade into a new clip back at its default once a plan scene ends (BeginPlanScene shortens it to its run-in). */
+	void PlanBlendDefault();
 	FVector SceneAnchor = FVector::ZeroVector;
 	FVector SceneEaseOff = FVector::ZeroVector; // where he stood off the capture's start, eased out over 0.3 s
 	float SceneEaseYaw = 0.f;                   // and how far he faced off its start heading (deg)

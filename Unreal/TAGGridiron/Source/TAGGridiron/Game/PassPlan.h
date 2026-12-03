@@ -5,8 +5,11 @@
 // lineman's bat, a diving breakup, an interception (one man, or both men of a two-man capture), a layout, and the tipped
 // ball's second play (fc2*) - gets its capture chosen when its run-in comes (0.9 s out; 0.5 s for a man a human drives):
 // one of the class's captures whose own contact hand, on its own contact frame, is put on the sim's hand point at fcT, its
-// root on the sim's man, facing his way. It plays at its own rate from where the body stands (eased onto it, 75 cm at
-// most, before the contact; past 30 cm off at its start it is chosen again from there), and after the contact it is
+// root on the sim's man, facing his way - and fitted to where his body is: the run-in's clip span (its mean rate, 0.75-1.4
+// of its own: the captures run slower than the sim's men) and a turn about the sim's hand point (25 deg at most) put the
+// capture's start on the body, so it starts where the body is and plays to its contact on the sim's moment, at its own
+// rate there. What is left over is eased out over the run-in (75 cm at most; past kStartTol off at its start it is chosen
+// and fitted again from there), and after the contact it is
 // handed back to the follower, the same clip played on, at the frame the body is nearest the sim's man on his path. A
 // re-commit (Ball::fcCommits: a human's man moving or pressing for the ball before fcFreezeT, a tip) re-reads all of it.
 // The drawn ball is the sim's ball - only the first 0.15-0.3 s carry the hand's offset off the sim's launch point - and on
@@ -65,7 +68,8 @@ private:
 
 	void Reset();
 	void Wants(const AMatchDirector& D, TArray<FWant>& Out) const;
-	bool Plan(AMatchDirector& D, const FWant& W);
+	/** bNow: the run-in starts now (chosen again at its start, from where the body is). */
+	bool Plan(AMatchDirector& D, const FWant& W, bool bNow = false);
 	void Release(FMan& M, const TCHAR* Why, double Now);
 	void TickMan(AMatchDirector& D, int32 Mi);
 	FVector HandsPoint(const AAthlete* A, const FVector& Near) const;
