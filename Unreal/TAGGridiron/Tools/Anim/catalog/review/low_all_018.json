@@ -1,0 +1,4086 @@
+{
+ "batch": "low_all_018",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_018.json",
+ "items": [
+  {
+   "capture": "FBJUN06_0733_1_13",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBJUN06_0733_1_13.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.63,
+   "n_men": 1,
+   "auto_title": "Turns 70 deg left in place",
+   "auto_desc": "P01 (receiver): turns 70 deg left, holds an arm out straight at 0.20 s, leap at 0.53 s, secures the ball at 1.00 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0733_1_13__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.12,
+     "travel_dir_deg": null,
+     "turn_deg": 70.0,
+     "peak_speed": 0.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.0,
+       "hands_together_t": 0.57,
+       "hands_gap": 0.2
+      },
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.37,
+       "low_foot_max": 0.59,
+       "speed": 0.4
+      },
+      "arm_extended": {
+       "t": 0.2,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.09,
+      "spin": {
+       "hips_turn": 78.0,
+       "shoulders_turn": 89.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.62
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": -0.09
+      },
+      "air": {
+       "lower_foot_max": 0.59,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Jump catch high, lands crouched",
+    "desc": "P01 crouches, leaps straight up reaching both arms overhead, secures the ball at the top and lands in a deep crouch holding it at the chest.",
+    "verdict": "usable",
+    "use": "high-point catch in traffic / jump ball / contested catch landing",
+    "notes": "ends crouched at the landing (truncated), needs a get-up or run-out after",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBJUN06_0780_1_8",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBJUN06_0780_1_8.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 4.8 m forward and right, turns 110 deg right, down at 0.47 s, up at 1.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0780_1_8__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.78,
+     "travel_dir_deg": -41.0,
+     "turn_deg": -110.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      0.47
+     ],
+     "getups_s": [
+      1.43
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.47,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.16,
+      "spin": {
+       "hips_turn": -115.0,
+       "shoulders_turn": -124.0,
+       "over_s": 1.07,
+       "path_turn": 79.0,
+       "low_pelvis": 0.26
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.8,
+       "net_m": -3.16
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.7,
+       "head_ahead": 0.28,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.27,
+       "contact_first": false,
+       "hands_past_head": 0.21,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Stumble, roll to the ground and pop back up",
+    "desc": "P01 runs forward, cuts hard to his right and goes down into a shoulder roll, then gets back to his feet facing his new direction at about 1.4 s.",
+    "verdict": "usable",
+    "use": "stumble and recover / slip and get up while running, loose-ball scramble",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBJUN06_0923_2_8",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBJUN06_0923_2_8.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.13,
+   "n_men": 1,
+   "auto_title": "Dive by the QB",
+   "auto_desc": "P01 (QB): moves 7.4 m forward, turns 209 deg right, holds an arm out straight at 2.73 s, dive at 0.50 s, throw at 2.73 s, down at 0.73 s, up at 2.33 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.73,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0923_2_8__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.42,
+     "travel_dir_deg": 10.0,
+     "turn_deg": -209.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [
+      2.33
+     ],
+     "tags": {
+      "throw": {
+       "t": 2.73,
+       "hand": "L",
+       "ball_speed": 8.3,
+       "over_shoulder": 0.28,
+       "had_ball": true
+      },
+      "dive": {
+       "t": 0.5,
+       "speed": 5.3,
+       "head_ahead": 0.53,
+       "fall_s": 0.23,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 2.73,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.73,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.33,
+      "spin": {
+       "hips_turn": -226.0,
+       "shoulders_turn": -223.0,
+       "over_s": 1.47,
+       "path_turn": 6.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 5.5,
+       "peak_right_ms": 0.1,
+       "net_m": 1.33
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.3,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.21,
+       "fall_s": 0.23,
+       "contact_first": false,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB dives to the ground, gets up and throws",
+    "desc": "P01 (QB) holding the ball dives forward onto his front, rolls on the ground, gets back up around 2.3 s and makes a throwing motion at 2.7 s.",
+    "verdict": "usable",
+    "use": "loose-ball dive / QB on the ground getting up; the get-up-and-throw part can serve a QB escape from a sack attempt",
+    "notes": "two separate pieces: dive and roll 0-2.3 s, get up and throw 2.3-4.1 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBJUN06_0924_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBJUN06_0924_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.3,
+   "n_men": 1,
+   "auto_title": "Dive by the player, lands on back",
+   "auto_desc": "P01 (player): moves 7.3 m forward, turns 178 deg left, dive at 0.57 s, secures the ball at 0.83 s, down at 0.73 s, ends on back.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBJUN06_0924_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 7.35,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 178.0,
+     "peak_speed": 5.4,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.83,
+       "hands_together_t": 0.67,
+       "hands_gap": 0.49
+      },
+      "dive": {
+       "t": 0.57,
+       "speed": 5.3,
+       "head_ahead": 0.58,
+       "fall_s": 0.17,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.45,
+      "spin": {
+       "hips_turn": 201.0,
+       "shoulders_turn": -133.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.8,
+       "net_m": 0.45
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.3,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.12,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": 0.27,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Full-length dive, ball secured, rolls onto back",
+    "desc": "P01 runs and dives full length forward, secures the ball at the ground at 0.8 s, then rolls onto his back and lies still until the end.",
+    "verdict": "usable",
+    "use": "diving catch or dive on a loose ball (fumble recovery)",
+    "notes": "usable window: 0.0-3.0 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_0982_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_0982_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 3,
+   "auto_title": "3 men: in place, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 0.9 m to his right, ends standing. P02 (player): moves 1.0 m back and left, ends crouched. P03 (player): moves 1.4 m forward and right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0982_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.87,
+     "travel_dir_deg": -93.0,
+     "turn_deg": -30.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.87,
+      "spin": {
+       "hips_turn": -36.0,
+       "shoulders_turn": -46.0,
+       "over_s": 0.4,
+       "path_turn": 9.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.1,
+       "net_m": -0.87
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.942,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0982_2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.0,
+     "travel_dir_deg": 126.0,
+     "turn_deg": -7.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.81,
+      "spin": {
+       "hips_turn": 15.0,
+       "shoulders_turn": 8.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.81
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0982_2__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.43,
+     "travel_dir_deg": -31.0,
+     "turn_deg": 38.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.73,
+      "spin": {
+       "hips_turn": 42.0,
+       "shoulders_turn": 47.0,
+       "over_s": 0.8,
+       "path_turn": 2.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.5,
+       "net_m": -0.73
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Double team, one blocker peels off",
+    "desc": "P01 and P03 double-team P02 at the snap; after about 0.4 s P01 slides off the block to his right while P03 keeps P02 engaged.",
+    "verdict": "usable",
+    "use": "OL combo block (double team, one man climbs to the second level)",
+    "notes": "the ball dot on P01 after 0.6 s is wrong; nobody carries",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_0983_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_0983_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.2,
+   "n_men": 3,
+   "auto_title": "3 men: jog to his right 2.2 m, turns 95 deg right",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 2.2 m to his right, turns 95 deg right, ends crouched. P02 (player): moves 1.3 m to his left, ends crouched. P03 (player): moves 1.5 m forward and right, gets past P01 on his left at 0.50 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "beats man",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0983_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.16,
+     "travel_dir_deg": -101.0,
+     "turn_deg": -95.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.12,
+      "spin": {
+       "hips_turn": -97.0,
+       "shoulders_turn": -107.0,
+       "over_s": 0.73,
+       "path_turn": 16.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.5,
+       "net_m": -2.12
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0983_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.3,
+     "travel_dir_deg": 111.0,
+     "turn_deg": -15.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.21,
+      "spin": {
+       "hips_turn": -15.0,
+       "shoulders_turn": -12.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 1.21
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0983_1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.53,
+     "travel_dir_deg": -51.0,
+     "turn_deg": 25.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.5,
+       "man": "P01",
+       "side": "left",
+       "lateral": 1.25,
+       "past": 0.68
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.18,
+      "spin": {
+       "hips_turn": 25.0,
+       "shoulders_turn": 21.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.8,
+       "net_m": -1.18
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Double team, one blocker releases and turns",
+    "desc": "P01 and P03 start on P02; P01 releases off the block, turns about 90 deg right and moves away while P03 stays engaged with P02.",
+    "verdict": "usable",
+    "use": "OL combo block release / blocker climbing to a linebacker",
+    "notes": "",
+    "detector_wrong": [
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "FBOCT06_0998_2_3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_0998_2_3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.6,
+   "n_men": 1,
+   "auto_title": "Jog backward 3.0 m",
+   "auto_desc": "P01 (player): moves 3.0 m backward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_0998_2_3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.01,
+     "travel_dir_deg": -162.0,
+     "turn_deg": -30.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.01
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.93,
+      "spin": {
+       "hips_turn": -30.0,
+       "shoulders_turn": -22.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.93
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched pass-set retreat backward",
+    "desc": "P01 in a low crouch with hands up in front kick-steps straight back about 3 m, staying square.",
+    "verdict": "usable",
+    "use": "OL pass set / vertical set retreat; also a low defensive retreat",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_1004_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_1004_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Run forward and left 6.1 m",
+   "auto_desc": "P01 (player): moves 6.1 m forward and left, holds an arm out straight at 0.27 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_1004_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.06,
+     "travel_dir_deg": 45.0,
+     "turn_deg": 38.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.25,
+      "spin": {
+       "hips_turn": 41.0,
+       "shoulders_turn": 29.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.4,
+       "net_m": 4.25
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Burst out of stance, run diagonal left",
+    "desc": "P01 explodes out of a crouched stance, turns about 45 deg to his left and runs about 6 m on that angle.",
+    "verdict": "usable",
+    "use": "release off the line into a route or pursuit angle, pulling lineman",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_1518_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_1518_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.97,
+   "n_men": 1,
+   "auto_title": "Turns 165 deg right in place",
+   "auto_desc": "P01 (player): turns 165 deg right, holds an arm out straight at 5.63 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 5.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_1518_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.23,
+     "travel_dir_deg": null,
+     "turn_deg": -165.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 5.63,
+       "arm": "L",
+       "hold_s": 2.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.12,
+      "spin": {
+       "hips_turn": -212.0,
+       "shoulders_turn": -224.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.6,
+       "net_m": 0.12
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk out, dip, gesture and walk back",
+    "desc": "P01 walks forward slowly, dips at the knees around 3-4 s, extends an arm to gesture at 5.6 s, then turns around and walks back to where he started.",
+    "verdict": "usable",
+    "use": "post-play walk / dead-ball idle, walking back to the huddle with a point",
+    "notes": "ball dot only at the very start; he carries nothing visible after",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_1524_1_9",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_1524_1_9.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.93,
+   "n_men": 1,
+   "auto_title": "Turns 178 deg right in place",
+   "auto_desc": "P01 (carrier): moves 0.8 m to his right, turns 178 deg right, holds an arm out straight at 0.47 s, secures the ball at 1.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_1524_1_9__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.78,
+     "travel_dir_deg": -100.0,
+     "turn_deg": -178.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 1.03,
+       "hands_gap": 0.08
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "L",
+       "hold_s": 0.53
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.77,
+      "spin": {
+       "hips_turn": -165.0,
+       "shoulders_turn": -162.0,
+       "over_s": 1.97,
+       "path_turn": 127.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.8,
+       "net_m": -0.77
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk with the ball held up, turn and walk back",
+    "desc": "P01 walks forward, brings the ball up to head height at 1.2 s and holds it there, then turns 180 deg and walks back with it.",
+    "verdict": "usable",
+    "use": "post-play: carrying the ball back / showing the ball to the official after a recovery or score",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBOCT06_1550_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBOCT06_1550_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 10.5,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 0.9 m back and left, turns 574 deg left, spin at 9.07 s, holds an arm out straight at 5.27 s, leap at 0.93 s, secures the ball at 2.77 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.93,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.77,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 9.07,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBOCT06_1550_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.95,
+     "travel_dir_deg": 147.0,
+     "turn_deg": 574.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.77,
+       "hands_together_t": 2.7,
+       "hands_gap": 0.62
+      },
+      "spin": {
+       "t": 9.07,
+       "turn": 395.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 1.1
+      },
+      "leap": {
+       "t": 0.93,
+       "air_s": 0.17,
+       "low_foot_max": 0.31,
+       "speed": 2.5
+      },
+      "arm_extended": {
+       "t": 5.27,
+       "arm": "L",
+       "hold_s": 1.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.51,
+      "spin": {
+       "hips_turn": 395.0,
+       "shoulders_turn": 394.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.9,
+       "net_m": 0.51
+      },
+      "air": {
+       "lower_foot_max": 0.31,
+       "frames_both_up": 5
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leap, kneel, then jumping celebration",
+    "desc": "P01 leaps up, drops to one knee with the ball around 2.3-3.5 s, gets up, walks, then hops repeatedly and turns around near the end.",
+    "verdict": "usable",
+    "use": "touchdown or big-play celebration (kneel, jumps)",
+    "notes": "the late 'spin' is a turn while hopping, not a spin move",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "FBSEP07_0114_1_4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0114_1_4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.33 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0114_1_4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.23,
+     "travel_dir_deg": null,
+     "turn_deg": 23.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.2,
+      "spin": {
+       "hips_turn": 23.0,
+       "shoulders_turn": 42.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.0,
+       "net_m": 0.2
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, forward-left",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0115_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0115_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0115_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.41,
+     "travel_dir_deg": 53.0,
+     "turn_deg": 6.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.33,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": 31.0,
+       "over_s": 0.4,
+       "path_turn": 1.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.33
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, forward-left",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0116_2_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0116_2_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0116_2_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.37,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 13.0,
+     "peak_speed": 1.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.02,
+      "spin": {
+       "hips_turn": 13.0,
+       "shoulders_turn": 13.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.3,
+       "net_m": 0.02
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, straight forward",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0117_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0117_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0117_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.38,
+     "travel_dir_deg": -36.0,
+     "turn_deg": 8.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.22,
+      "spin": {
+       "hips_turn": 8.0,
+       "shoulders_turn": -14.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.0,
+       "net_m": -0.22
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, forward-right",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0118_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0118_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0118_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.38,
+     "travel_dir_deg": -57.0,
+     "turn_deg": -16.0,
+     "peak_speed": 1.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.32,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": -73.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.0,
+       "net_m": -0.32
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, to his right on a diagonal",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right on a diagonal, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right on a diagonal; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0121_2_4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0121_2_4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (player): ends unclear.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0121_2_4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.29,
+     "travel_dir_deg": null,
+     "turn_deg": -14.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -14.0,
+       "shoulders_turn": -7.0,
+       "over_s": 0.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, straight forward",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0122_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0122_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): moves 0.5 m forward and right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0122_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.51,
+     "travel_dir_deg": -48.0,
+     "turn_deg": -7.0,
+     "peak_speed": 1.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.38,
+      "spin": {
+       "hips_turn": -8.0,
+       "shoulders_turn": -25.0,
+       "over_s": 0.23,
+       "path_turn": 4.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.0,
+       "net_m": -0.38
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, forward-right",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0123_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0123_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0123_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.38,
+     "travel_dir_deg": -66.0,
+     "turn_deg": -17.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.34,
+      "spin": {
+       "hips_turn": -17.0,
+       "shoulders_turn": -43.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.1,
+       "net_m": -0.34
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, to his right",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0124_1_4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0124_1_4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.30 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0124_1_4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.33,
+     "travel_dir_deg": 67.0,
+     "turn_deg": 20.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.31,
+      "spin": {
+       "hips_turn": 20.0,
+       "shoulders_turn": 45.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.31
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, forward-left",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0125_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0125_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0125_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.43,
+     "travel_dir_deg": 54.0,
+     "turn_deg": 8.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.35,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": 24.0,
+       "over_s": 0.27,
+       "path_turn": 10.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.35
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, forward-left",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-left, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-left; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0126_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0126_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0126_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.43,
+     "travel_dir_deg": -3.0,
+     "turn_deg": 6.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.02,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": -18.0,
+       "over_s": 0.27,
+       "path_turn": 2.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.2,
+       "net_m": -0.02
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.916,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, straight forward",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step straight forward, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving straight forward; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0127_2_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0127_2_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0127_2_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.32,
+     "travel_dir_deg": -50.0,
+     "turn_deg": -7.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.25,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": -43.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.8,
+       "net_m": -0.25
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, forward-right",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step forward-right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving forward-right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0128_1_4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0128_1_4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.13 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0128_1_4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.4,
+     "travel_dir_deg": -72.0,
+     "turn_deg": -32.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.38,
+      "spin": {
+       "hips_turn": -32.0,
+       "shoulders_turn": -66.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.2,
+       "net_m": -0.38
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, to his right",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0130_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0130_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.7,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): moves 0.6 m to his right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0130_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.6,
+     "travel_dir_deg": -75.0,
+     "turn_deg": -42.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.58,
+      "spin": {
+       "hips_turn": -42.0,
+       "shoulders_turn": -66.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.3,
+       "net_m": -0.58
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 3-point stance, to his right",
+    "desc": "P01 starts set in a 3-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0135_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0135_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.30 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0135_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.22,
+     "travel_dir_deg": null,
+     "turn_deg": 27.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.22,
+      "spin": {
+       "hips_turn": 27.0,
+       "shoulders_turn": 42.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.22
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, to his left",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his left, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his left; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0136_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0136_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "Turns 52 deg left in place",
+   "auto_desc": "P01 (player): turns 52 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0136_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.27,
+     "travel_dir_deg": null,
+     "turn_deg": 52.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.16,
+      "spin": {
+       "hips_turn": 52.0,
+       "shoulders_turn": 72.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.0,
+       "net_m": 0.16
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.941,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Open-hip drop step left out of 2-point stance",
+    "desc": "P01 in a 2-point stance opens his hips about 50 deg to the left and drop-steps back and left.",
+    "verdict": "usable",
+    "use": "linebacker/DB zone drop start, open step to the left",
+    "notes": "very short (0.43 s) transition clip",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0137_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0137_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0137_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.2,
+     "travel_dir_deg": null,
+     "turn_deg": -42.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.18,
+      "spin": {
+       "hips_turn": -42.0,
+       "shoulders_turn": -86.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.9,
+       "net_m": -0.18
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.943,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, to his right",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0138_1_5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0138_1_5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.7,
+   "n_men": 1,
+   "auto_title": "Turns 54 deg right in place",
+   "auto_desc": "P01 (player): turns 54 deg right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0138_1_5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.28,
+     "travel_dir_deg": null,
+     "turn_deg": -54.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.28,
+      "spin": {
+       "hips_turn": -54.0,
+       "shoulders_turn": -93.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.7,
+       "net_m": -0.28
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.914,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "First step out of a 2-point stance, to his right",
+    "desc": "P01 starts set in a 2-point stance and takes the first explosive step to his right, rising slightly with the arms starting to pump. He turns about 50 deg right as he goes.",
+    "verdict": "usable",
+    "use": "snap get-off / first step for linemen or linebackers moving to his right; blend into run, pull or pass set",
+    "notes": "very short (under 0.7 s); a transition clip, needs a follow-on locomotion",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0143_1_4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0143_1_4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0143_1_4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.2,
+     "travel_dir_deg": null,
+     "turn_deg": 5.0,
+     "peak_speed": 0.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.12,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.12
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.936,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Rise out of 3-point stance into a set",
+    "desc": "P01 in a 3-point stance rises up in place, bringing his hands up in front; he barely moves his feet.",
+    "verdict": "usable",
+    "use": "OL pass-set start out of a 3-point stance",
+    "notes": "very short (0.43 s) transition clip",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0261_1_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0261_1_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.93,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 437 deg counter-clockwise, ends 1.8 m to his right",
+   "auto_desc": "P01 (carrier): moves 6.7 m forward, turns 436 deg left, spin at 0.87 s, holds an arm out straight at 1.30 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.87,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0261_1_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.72,
+     "travel_dir_deg": -16.0,
+     "turn_deg": 436.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.87,
+       "turn": 437.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.9
+      },
+      "arm_extended": {
+       "t": 1.3,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.82,
+      "spin": {
+       "hips_turn": 437.0,
+       "shoulders_turn": 458.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 4.6,
+       "net_m": -1.82
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier full spin counter-clockwise",
+    "desc": "P01 runs with the ball, plants and spins a full turn counter-clockwise, then keeps running forward and slightly right.",
+    "verdict": "usable",
+    "use": "ball-carrier spin move (open field)",
+    "notes": "the ball dot drops off after 0.9 s; judge from his arms, he keeps running as the carrier",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0261_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0261_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 320 deg clockwise, ends 2.8 m to his left",
+   "auto_desc": "P01 (carrier): moves 3.3 m forward and left, turns 317 deg right, spin at 0.63 s, holds an arm out straight at 0.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0261_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.33,
+     "travel_dir_deg": 57.0,
+     "turn_deg": -317.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.63,
+       "turn": -320.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.4
+      },
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.81,
+      "spin": {
+       "hips_turn": -320.0,
+       "shoulders_turn": -313.0,
+       "over_s": 1.27,
+       "path_turn": 19.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 2.4,
+       "net_m": 2.81
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier spin clockwise out of a crouch",
+    "desc": "P01 starts low with the ball, spins clockwise almost a full turn and accelerates away to his left on a diagonal.",
+    "verdict": "usable",
+    "use": "ball-carrier spin move, spin out of a pile or after a handoff",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FBSEP07_0262_2_3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FBSEP07_0262_2_3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Run forward 2.6 m",
+   "auto_desc": "P01 (carrier): moves 2.6 m forward, secures the ball at 0.37 s, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FBSEP07_0262_2_3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 2.56,
+     "travel_dir_deg": 4.0,
+     "turn_deg": 25.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.37,
+       "hands_together_t": 0.33,
+       "hands_gap": 0.58
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.19,
+      "spin": {
+       "hips_turn": 39.0,
+       "shoulders_turn": 51.0,
+       "over_s": 0.67,
+       "path_turn": 13.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.5,
+       "net_m": 0.19
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.942,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Take the ball low and burst forward",
+    "desc": "P01 crouches as he secures the ball at his belly around 0.4 s and drives forward low for about 2.6 m.",
+    "verdict": "usable",
+    "use": "RB taking a handoff into the line / short-yardage burst",
+    "notes": "he ends running forward, low",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "FB_InitialMove_2pt_Counter_Left_v01",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FB_InitialMove_2pt_Counter_Left_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.1 m",
+   "auto_desc": "P01 (player): moves 1.1 m forward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FB_InitialMove_2pt_Counter_Left_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.06,
+     "travel_dir_deg": -20.0,
+     "turn_deg": 42.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.36,
+      "spin": {
+       "hips_turn": 59.0,
+       "shoulders_turn": 40.0,
+       "over_s": 0.37,
+       "path_turn": 40.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.9,
+       "net_m": -0.36
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Counter step out of 2-point, then go left",
+    "desc": "P01 in a 2-point stance jab-steps to his right, then plants and goes forward-left.",
+    "verdict": "usable",
+    "use": "RB/LB counter step, misdirection start going left",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FOOTBALLAUG05_0441_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLAUG05_0441_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.3 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 5.8 m forward and right, turns 175 deg left, juke at 1.07 s, holds an arm out straight at 0.83 s, down at 1.33 s, ends on back. P02 (tackler): moves 4.1 m forward and right, turns 311 deg right, gets past P01 on his left at 0.53 s, down at 0.57 s, ends on back.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLAUG05_0441_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 5.79,
+     "travel_dir_deg": -31.0,
+     "turn_deg": 175.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      1.33
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.07,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.3,
+       "forward_speed": 2.9,
+       "speed": 3.7,
+       "net_lateral_m": -3.02
+      },
+      "arm_extended": {
+       "t": 0.83,
+       "arm": "L",
+       "hold_s": 0.27
+      },
+      "goes_down": {
+       "t": 1.33,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.02,
+      "spin": {
+       "hips_turn": 215.0,
+       "shoulders_turn": 213.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 3.2,
+       "net_m": -3.02
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.7,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.2,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.02,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLAUG05_0441_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.09,
+     "travel_dir_deg": -43.0,
+     "turn_deg": -311.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.53,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.57,
+       "past": 1.87
+      },
+      "goes_down": {
+       "t": 0.57,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.77,
+      "spin": {
+       "hips_turn": -314.0,
+       "shoulders_turn": -328.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 1.2,
+       "net_m": -2.77
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.3,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.35,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.2,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low dive tackle at the legs",
+    "desc": "P02 dives low at P01's legs at the start and lands on the ground; P01 (carrier) stumbles over him, staggers and falls onto his back at about 1.3 s.",
+    "verdict": "usable",
+    "use": "dive tackle / ankle tackle that trips the carrier",
+    "notes": "P01's 'juke' is the stagger as he trips; P02 does not beat anyone",
+    "detector_wrong": [
+     "juke",
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "FOOTBALLNOV05_0787_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLNOV05_0787_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.37,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.10 s. P01 (player): pancake at 0.57 s, down at 0.57 s, up at 3.27 s, ends standing. P02 (player): moves 4.5 m forward and right, turns 187 deg right, leap at 1.10 s, gets past P01 on his right at 1.10 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.1,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.27,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_0787_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.04,
+     "travel_dir_deg": null,
+     "turn_deg": 4.0,
+     "peak_speed": 2.6,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [
+      3.27
+     ],
+     "tags": {
+      "pancake": {
+       "t": 0.57,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -0.85,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 0.57,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.03,
+      "spin": {
+       "hips_turn": 152.0,
+       "shoulders_turn": 150.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.58
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.9,
+       "net_m": -0.03
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.5,
+       "head_ahead": 0.12,
+       "head_over_pelvis": 0.53,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.49,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_0787_2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.46,
+     "travel_dir_deg": -32.0,
+     "turn_deg": -187.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 1.1,
+       "air_s": 0.07,
+       "low_foot_max": 0.28,
+       "speed": 4.1
+      },
+      "beats_man": {
+       "t": 1.1,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.83,
+       "past": 1.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.35,
+      "spin": {
+       "hips_turn": -163.0,
+       "shoulders_turn": -161.0,
+       "over_s": 1.97,
+       "path_turn": 162.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.0,
+       "net_m": -2.35
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Man knocked onto his back, other runs over him",
+    "desc": "P01 and P02 meet; P01 is driven back onto his back at about 0.5 s and P02 leaps over him and runs on; P01 lies there and gets up at about 3.2 s.",
+    "verdict": "usable",
+    "use": "pancake / truck: a blocker leveling a defender, or a rusher running over a blocker",
+    "notes": "usable window: 0.0-4.3 s",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FOOTBALLNOV05_1008_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLNOV05_1008_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.47,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.5 s by the tackler from his left, ends on all fours",
+   "auto_desc": "First contact at 0.43 s. P01 (carrier): moves 4.3 m backward, turns 381 deg left, down at 1.47 s, ends on all fours. P02 (tackler): moves 5.1 m forward, turns 317 deg left, spin at 0.93 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.43,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1008_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.3,
+     "travel_dir_deg": -151.0,
+     "turn_deg": 381.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      1.47
+     ],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.3
+      },
+      "goes_down": {
+       "t": 1.47,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.09,
+      "spin": {
+       "hips_turn": 367.0,
+       "shoulders_turn": 375.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.11
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 4.3,
+       "net_m": -2.09
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.4,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.18,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": -0.07,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1008_2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.1,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 317.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.93,
+       "turn": 338.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.25,
+      "spin": {
+       "hips_turn": 338.0,
+       "shoulders_turn": 327.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 4.4,
+       "net_m": 1.25
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackler swings carrier down, stays up",
+    "desc": "P02 meets P01 (carrier) head on, wraps him and spins round with him, slinging P01 down onto his front at about 1.5 s; P02 stays on his feet and walks off while P01 stays on hands and knees with the ball.",
+    "verdict": "usable",
+    "use": "sling / swing-down tackle with the tackler staying up",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FOOTBALLNOV05_1009_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLNOV05_1009_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.87,
+   "n_men": 1,
+   "auto_title": "Walk back and right 1.1 m, turns 139 deg right",
+   "auto_desc": "P02 (player): moves 1.1 m back and right, turns 139 deg right, holds an arm out straight at 2.03 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.03,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1009_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.15,
+     "travel_dir_deg": -139.0,
+     "turn_deg": -139.0,
+     "peak_speed": 0.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.03,
+       "arm": "L",
+       "hold_s": 1.47
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.75,
+      "spin": {
+       "hips_turn": -137.0,
+       "shoulders_turn": -133.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.6,
+       "net_m": -0.75
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Walk, turn and gesture",
+    "desc": "The one man (labelled P02) walks a few steps, turns about 140 deg right, gestures with an arm and walks back.",
+    "verdict": "usable",
+    "use": "post-play idle walk / dead-ball",
+    "notes": "the man is labelled P02 although he is alone",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FOOTBALLNOV05_1015_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLNOV05_1015_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.73,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.5 s by the tackler from his right, ends on all fours",
+   "auto_desc": "First contact at 0.37 s. P01 (carrier): moves 4.9 m forward and left, turns 218 deg left, down at 1.53 s, ends on all fours. P02 (tackler): moves 5.5 m forward, turns 326 deg left, spin at 1.17 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.37,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1015_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.93,
+     "travel_dir_deg": 50.0,
+     "turn_deg": 218.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      1.53
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.53,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.76,
+      "spin": {
+       "hips_turn": 302.0,
+       "shoulders_turn": 391.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 4.4,
+       "net_m": 3.76
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.41,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1015_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.55,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 326.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.17,
+       "turn": 310.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 2.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.2,
+      "spin": {
+       "hips_turn": 310.0,
+       "shoulders_turn": 287.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 3.9,
+       "net_m": 1.2
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.956,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackler swings carrier down, stays up",
+    "desc": "P02 meets P01 (carrier) from the front, wraps and turns him, and P01 is thrown down onto his hands and knees at about 1.5 s; P02 stays up and steps away.",
+    "verdict": "usable",
+    "use": "sling / swing-down tackle with the tackler staying up",
+    "notes": "the ball dot jumps to P02 at the end; P01 keeps the ball",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FOOTBALLNOV05_1061_1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\FOOTBALLNOV05_1061_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 2,
+   "auto_title": "Stumble: the defender lurches forward 1.5 m, goes onto front, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.7 m backward, turns 179 deg left, holds an arm out straight at 1.63 s, ends standing. P02 (defender): moves 1.8 m forward, turns 165 deg left, stumble at 0.63 s, down at 0.63 s, ends on all fours.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "stumble",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1061_1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.71,
+     "travel_dir_deg": 153.0,
+     "turn_deg": 179.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.63,
+       "arm": "L",
+       "hold_s": 0.43
+      },
+      "backpedal": {
+       "dist": 3.71
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.69,
+      "spin": {
+       "hips_turn": 195.0,
+       "shoulders_turn": 207.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 1.7,
+       "net_m": 1.69
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FOOTBALLNOV05_1061_1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 1.83,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 165.0,
+     "peak_speed": 3.2,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "stumble": {
+       "t": 0.63,
+       "fwd_before_down": 1.49,
+       "lands": "on front",
+       "ends": "on all fours",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.1,
+      "spin": {
+       "hips_turn": 171.0,
+       "shoulders_turn": 183.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 2.9,
+       "net_m": 0.1
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.6,
+       "head_ahead": 0.62,
+       "head_over_pelvis": 0.04,
+       "fall_s": 0.5,
+       "contact_first": true,
+       "hands_past_head": 0.2,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Missed tackle, defender falls, carrier runs off",
+    "desc": "P02 tries to tackle P01 (carrier), slips off and falls onto his front; P01 stays up, turns away to his left and runs off.",
+    "verdict": "usable",
+    "use": "whiff / missed tackle: defender falls, carrier escapes and reverses field",
+    "notes": "",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  }
+ ]
+}

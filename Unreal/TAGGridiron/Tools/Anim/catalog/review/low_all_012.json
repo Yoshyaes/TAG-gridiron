@@ -1,0 +1,5385 @@
+{
+ "batch": "low_all_012",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_012.json",
+ "items": [
+  {
+   "capture": "PostPlay_16_2Man_Getup_Positive_from_Sit_D8_v01",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PostPlay_16_2Man_Getup_Positive_from_Sit_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.23,
+   "n_men": 2,
+   "auto_title": "2 men: gets up from the turf",
+   "auto_desc": "First contact at 0.50 s. P01 (player): moves 4.7 m forward and left, down at 0.00 s, up at 1.57 s, ends standing. P02 (player): moves 3.9 m backward, turns 167 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.5,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Positive_from_Sit_D8_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.73,
+     "travel_dir_deg": 33.0,
+     "turn_deg": 43.0,
+     "peak_speed": 2.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.57
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.55,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": 55.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.24
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.9,
+       "net_m": 2.55
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Positive_from_Sit_D8_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.91,
+     "travel_dir_deg": 169.0,
+     "turn_deg": 167.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.91
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.73,
+      "spin": {
+       "hips_turn": 126.0,
+       "shoulders_turn": 121.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.2,
+       "net_m": 0.73
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammate pulls a seated player up, both walk off happy",
+    "desc": "P01 sits on the turf; P02 walks over, grabs him at about 0.5 s and pulls him up by about 1.6 s, and the two walk off side by side.",
+    "verdict": "usable",
+    "use": "positive help-up of a teammate after a play",
+    "notes": "Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_16_2Man_Getup_Positive_from_sit_D7_v02",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PostPlay_16_2Man_Getup_Positive_from_sit_D7_v02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.1,
+   "n_men": 2,
+   "auto_title": "2 men: walk to his left 4.1 m, turns 76 deg left",
+   "auto_desc": "First contact at 1.30 s. P01 (player): moves 4.1 m to his left, turns 76 deg left, ends standing. P02 (player): moves 4.3 m forward, down at 0.00 s, up at 3.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 1.3,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Positive_from_sit_D7_v02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.06,
+     "travel_dir_deg": 72.0,
+     "turn_deg": 76.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.86,
+      "spin": {
+       "hips_turn": 118.0,
+       "shoulders_turn": 105.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.4,
+       "net_m": 3.86
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Positive_from_sit_D7_v02__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.34,
+     "travel_dir_deg": -24.0,
+     "turn_deg": -3.0,
+     "peak_speed": 2.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.17
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.76,
+      "spin": {
+       "hips_turn": -137.0,
+       "shoulders_turn": -116.0,
+       "over_s": 1.87,
+       "path_turn": 50.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.5,
+       "net_m": -1.76
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammate pulls a seated player up (v2)",
+    "desc": "P02 sits on the turf; P01 comes over, takes his hand at about 1.3 s and pulls him up at about 3.2 s, then they walk apart.",
+    "verdict": "usable",
+    "use": "positive help-up of a teammate after a play",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_12_3223_Madn_GetUp_Excited_v2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_12_3223_Madn_GetUp_Excited_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.53,
+   "n_men": 1,
+   "auto_title": "Jog forward 5.8 m",
+   "auto_desc": "P01 (player): moves 5.8 m forward, holds an arm out straight at 4.10 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 4.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3223_Madn_GetUp_Excited_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.79,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -16.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 4.1,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.14,
+      "spin": {
+       "hips_turn": 105.0,
+       "shoulders_turn": 139.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.3,
+       "net_m": -0.14
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Excited get-up from all fours (copy of the fist-pump get-up)",
+    "desc": "P01 gets up from all fours at about 0.5-1 s, jogs forward and pumps his fist.",
+    "verdict": "duplicate",
+    "use": "defender get-up with a celebration after a stop",
+    "notes": "Duplicate of Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3: identical frames and pelvis curve.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_12_3282_Madn__DivingSwat_GetUp_celebrate",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_12_3282_Madn__DivingSwat_GetUp_celebrate.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.17,
+   "n_men": 1,
+   "auto_title": "Walk forward 1.4 m",
+   "auto_desc": "P01_DeleteME (player): moves 1.4 m forward, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01_DeleteME"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01_DeleteME": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Postplay_12_3282_Madn__DivingSwat_GetUp_celebrate__P01_DeleteME",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.43,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -14.0,
+     "peak_speed": 0.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.22,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": -23.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.6,
+       "net_m": -0.22
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing celebration only (no dive, no get-up)",
+    "desc": "The only track (P01_DeleteME) stands and walks slowly about 1.4 m with small arm gestures; there is no diving swat and no get-up.",
+    "verdict": "mislabelled",
+    "use": "at most a mild standing celebration after a pass breakup",
+    "notes": "The skeleton is named 'DeleteME', so this looks like a leftover track; the dive and get-up the name promises are not in the clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_Backsplat__BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_Backsplat__BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends on back",
+   "auto_desc": "First contact at 0.00 s. P02 (receiver): secures the ball at 0.33 s, down at 0.00 s, ends on back. P02_REVPLAY (receiver): secures the ball at 0.33 s, down at 0.00 s, ends on back.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P02_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "ball secured",
+     "men": [
+      "P02_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Backsplat__BC__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 0.06,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.33,
+       "hands_together_t": 0.33,
+       "hands_gap": 0.87
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": -1.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02_REVPLAY": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Backsplat__BC__P02_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 0.06,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.33,
+       "hands_together_t": 0.33,
+       "hands_gap": 0.87
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": -1.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.938,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: lying on the back with the ball",
+    "desc": "P02 lies flat on his back holding the ball, breathing and shifting slightly; the second track P02_REVPLAY is the same body played in reverse.",
+    "verdict": "usable",
+    "use": "idle loop for a downed carrier on his back before the get-up",
+    "notes": "'_REVPLAY' is a reversed copy of the same man, not a second player.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_Frontsplat_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_Frontsplat_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.23,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends on knees",
+   "auto_desc": "First contact at 0.00 s. P01 (player): down at 0.00 s, ends on knees. P01_REVPLAY (player): down at 0.00 s, ends on front.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Frontsplat_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 0.07,
+     "travel_dir_deg": null,
+     "turn_deg": -8.0,
+     "peak_speed": 0.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.04,
+      "spin": {
+       "hips_turn": -22.0,
+       "shoulders_turn": 10.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.47
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": -0.04
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P01_REVPLAY": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Frontsplat_v1__P01_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 0.1,
+     "travel_dir_deg": null,
+     "turn_deg": 2.0,
+     "peak_speed": 0.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.09,
+      "spin": {
+       "hips_turn": 8.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.07
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.09
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.793,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up: lying face down, then pushes up to the knees",
+    "desc": "P01 lies face down until about 6 s, then pushes up onto his knees by the end.",
+    "verdict": "usable",
+    "use": "idle loop for a man face down before the get-up",
+    "notes": "'P01_REVPLAY' is a reversed copy of the same man.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_Frontsplat_v3_BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_Frontsplat_v3_BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.2,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (player): down at 0.00 s, ends on front. P01_REVPLAY (player): down at 0.00 s, ends on front.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Frontsplat_v3_BC__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 0.09,
+     "travel_dir_deg": null,
+     "turn_deg": 7.0,
+     "peak_speed": 0.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.09,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.1,
+       "net_m": -0.09
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.813,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P01_REVPLAY": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Frontsplat_v3_BC__P01_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 0.07,
+     "travel_dir_deg": null,
+     "turn_deg": 6.0,
+     "peak_speed": 0.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.07,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": 16.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.08
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.1,
+       "net_m": -0.07
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.809,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: carrier face down",
+    "desc": "P01 lies face down with the ball, lifting his head and shoulders slightly around 2.5 s and settling again.",
+    "verdict": "usable",
+    "use": "idle loop for a downed carrier on his front",
+    "notes": "'P01_REVPLAY' is a reversed copy of the same man.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_SideSplatR_BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_SideSplatR_BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 10.23,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends on side",
+   "auto_desc": "First contact at 0.00 s. P02 (player): down at 0.00 s, ends on side. P02_REVPLAY (player): down at 0.00 s, ends on side.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P02_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_SideSplatR_BC__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on side",
+     "travel_m": 0.05,
+     "travel_dir_deg": null,
+     "turn_deg": 11.0,
+     "peak_speed": 0.2,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on side"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.05,
+      "spin": {
+       "hips_turn": 23.0,
+       "shoulders_turn": 9.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.05
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02_REVPLAY": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_SideSplatR_BC__P02_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on side",
+     "travel_m": 0.04,
+     "travel_dir_deg": null,
+     "turn_deg": 5.0,
+     "peak_speed": 0.2,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on side"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.03,
+      "spin": {
+       "hips_turn": 23.0,
+       "shoulders_turn": 9.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.2,
+       "net_m": 0.03
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: carrier on his right side",
+    "desc": "P02 lies on his side holding the ball, propping up on an elbow at times over 10 s.",
+    "verdict": "usable",
+    "use": "idle loop for a downed carrier on his side",
+    "notes": "'P02_REVPLAY' is a reversed copy of the same man.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_SidesplatL_BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_SidesplatL_BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 2,
+   "auto_title": "2 men: turns 105 deg right in place",
+   "auto_desc": "First contact at 0.00 s. P01 (player): turns 105 deg right, down at 0.00 s, ends on side. P01_REVPLAY (player): turns 103 deg right, down at 0.00 s, ends on side.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_SidesplatL_BC__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on side",
+     "travel_m": 0.07,
+     "travel_dir_deg": null,
+     "turn_deg": -105.0,
+     "peak_speed": 0.2,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on side"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.03,
+      "spin": {
+       "hips_turn": -115.0,
+       "shoulders_turn": -46.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.03
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P01_REVPLAY": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_SidesplatL_BC__P01_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on side",
+     "travel_m": 0.07,
+     "travel_dir_deg": null,
+     "turn_deg": -103.0,
+     "peak_speed": 0.2,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on side"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.03,
+      "spin": {
+       "hips_turn": -115.0,
+       "shoulders_turn": -46.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.03
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: carrier on his left side",
+    "desc": "P01 lies on his side with the ball, shifting slightly.",
+    "verdict": "usable",
+    "use": "idle loop for a downed carrier on his side",
+    "notes": "'P01_REVPLAY' is a reversed copy of the same man. Short (2.4 s).",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_Sit_BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_Sit_BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.67,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends sitting",
+   "auto_desc": "First contact at 0.00 s. P02 (receiver): secures the ball at 0.43 s, down at 0.00 s, ends sitting. P02_REVPLAY (receiver): secures the ball at 0.43 s, down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P02",
+      "P02_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02_REVPLAY"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "ball secured",
+     "men": [
+      "P02_REVPLAY"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Sit_BC__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.43,
+       "hands_together_t": 0.43,
+       "hands_gap": 0.53
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 2.0,
+       "shoulders_turn": 10.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02_REVPLAY": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_Sit_BC__P02_REVPLAY",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.43,
+       "hands_together_t": 0.43,
+       "hands_gap": 0.53
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 2.0,
+       "shoulders_turn": 10.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: carrier sitting",
+    "desc": "P02 sits on the turf with the ball in his lap, legs out, small movements.",
+    "verdict": "usable",
+    "use": "idle loop for a carrier sitting after the play",
+    "notes": "'P02_REVPLAY' is a reversed copy of the same man.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_WaitForGetup_TwoKnees_BC",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Postplay_WaitForGetup_TwoKnees_BC.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 1,
+   "auto_title": "Goes down, ends sitting",
+   "auto_desc": "P01 (carrier): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Postplay_WaitForGetup_TwoKnees_BC__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -1.0,
+       "shoulders_turn": -5.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.37
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.866,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up loop: carrier on both knees",
+    "desc": "P01 kneels upright on both knees holding the ball, small movements.",
+    "verdict": "usable",
+    "use": "idle loop for a kneeling carrier",
+    "notes": "Short (2.9 s).",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "SEQ_Postplay_WaitForGetup_TwoKnees_BC_exportedfromMB",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\SEQ_Postplay_WaitForGetup_TwoKnees_BC_exportedfromMB.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.7,
+   "n_men": 1,
+   "auto_title": "Goes down, ends sitting",
+   "auto_desc": "P01 (carrier): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_SEQ_Postplay_WaitForGetup_TwoKnees_BC_exportedfromMB__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": 5.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 9.0,
+       "shoulders_turn": 7.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.37
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.859,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wait-for-get-up: carrier on both knees (long sequence)",
+    "desc": "P01 kneels on both knees with the ball for 8.7 s, shifting and looking around.",
+    "verdict": "usable",
+    "use": "idle loop for a kneeling carrier",
+    "notes": "Longer export of the same idea as Postplay_WaitForGetup_TwoKnees_BC; not a frame-for-frame copy.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Bench_Var1",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\2013_FE_Injury_Bench_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Bench_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.54
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.632,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: injured player sitting hunched on the bench",
+    "desc": "Single pose: P01 sits hunched forward, arms on his knees.",
+    "verdict": "usable",
+    "use": "front-end / menu injury pose",
+    "notes": "Single frame (0.07 s); a pose, not a motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Cart_Var1",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\2013_FE_Injury_Cart_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: sitting",
+   "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Cart_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.782,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: injured player sitting on the cart",
+    "desc": "Single pose: P01 sits leaning back with legs out.",
+    "verdict": "usable",
+    "use": "front-end / menu injury pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Concussion_Var1",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\2013_FE_Injury_Concussion_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: sitting",
+   "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Concussion_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.722,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: concussed player sitting",
+    "desc": "Single pose: P01 sits on the turf leaning back on his arms, legs out.",
+    "verdict": "usable",
+    "use": "front-end / menu injury pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Knee_Var1",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\2013_FE_Injury_Knee_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: sitting",
+   "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Knee_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.939,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: knee injury, sitting",
+    "desc": "Single pose: P01 sits on the turf with one knee bent, leaning back.",
+    "verdict": "usable",
+    "use": "front-end / menu injury pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Knee_Var2",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\2013_FE_Injury_Knee_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: sitting",
+   "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Knee_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: knee injury, holding the knee",
+    "desc": "Single pose: P01 sits with a knee drawn up and his hands on it.",
+    "verdict": "usable",
+    "use": "front-end / menu injury pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "injury_all_fours_to_back",
+   "category": "Injuries",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Injuries\\injury_all_fours_to_back.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Goes down, ends on back",
+   "auto_desc": "P01 (player): moves 0.6 m to his left, turns 177 deg right, down at 0.13 s, ends on back.",
+   "review_reasons": [
+    "quality: P01 below ground"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_injury_all_fours_to_back__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 0.59,
+     "travel_dir_deg": 91.0,
+     "turn_deg": -177.0,
+     "peak_speed": 1.3,
+     "falls_s": [
+      0.13
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.13,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.59,
+      "spin": {
+       "hips_turn": -180.0,
+       "shoulders_turn": -187.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.2,
+       "net_m": 0.59
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "below_ground"
+     ]
+    }
+   },
+   "result": {
+    "title": "Injured man rolls from all fours onto his back",
+    "desc": "P01 is on all fours, sinks and rolls over onto his back by about 0.8 s and lies there.",
+    "verdict": "usable",
+    "use": "injury: player collapses onto his back",
+    "notes": "Below-ground flag not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2010_PostPlay_KickerTeamCelebration_V2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2010_PostPlay_KickerTeamCelebration_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.7,
+   "n_men": 2,
+   "auto_title": "Catch on the move, ball secured at 1.23 s",
+   "auto_desc": "First contact at 0.77 s. P01 (player): moves 1.6 m forward and left, ends standing. P02 (player): moves 1.3 m to his right, secures the ball at 1.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": 0.77,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 6.67,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.67,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.67,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 6.67,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2010_PostPlay_KickerTeamCelebration_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.55,
+     "travel_dir_deg": 52.0,
+     "turn_deg": 22.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.21,
+      "spin": {
+       "hips_turn": 135.0,
+       "shoulders_turn": 113.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.6,
+       "net_m": 1.21
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "truncated"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2010_PostPlay_KickerTeamCelebration_V2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.32,
+     "travel_dir_deg": -104.0,
+     "turn_deg": -1.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.23,
+       "hands_together_t": 1.23,
+       "hands_gap": 0.55
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.28,
+      "spin": {
+       "hips_turn": 86.0,
+       "shoulders_turn": 73.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.9,
+       "net_m": -1.28
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Kicker and teammate celebrate a made kick",
+    "desc": "P01 and P02 meet, hug and slap hands at about 0.8-1.5 s, then walk round together.",
+    "verdict": "usable",
+    "use": "kicker celebration after a made FG",
+    "notes": "No ball is caught. Flagged truncated: ends mid-move.",
+    "detector_wrong": [
+     "secures_ball",
+     "P02 role receiver"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Player_KickReturn_Catch_Var1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Player_KickReturn_Catch_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_Player_KickReturn_Catch_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.66
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.659,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: returner crouched to field a kick",
+    "desc": "Single pose: P01 crouches with hands out to receive the ball.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_KickReturn_Catch_Var2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Player_KickReturn_Catch_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_Player_KickReturn_Catch_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.659,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: returner set to catch",
+    "desc": "Single pose: P01 stands with arms up to catch the ball.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_KickReturn_Catch_Var3",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Player_KickReturn_Catch_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_2013_FE_Player_KickReturn_Catch_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.647,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: returner taking off with the ball",
+    "desc": "Single pose: P01 in a running stride holding the ball.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Kick_FollowThru_Var1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Player_Kick_FollowThru_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Kick_FollowThru_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: kicker follow-through",
+    "desc": "Single pose: P01 on one leg with the kicking leg extended forward and arms out.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Kick_FollowThru_Var2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Player_Kick_FollowThru_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Kick_FollowThru_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: kicker high follow-through",
+    "desc": "Single pose: P01 with the kicking leg swung high and arms out.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s). Looks very close to 2013_FE_Victory_Kicker_Var1.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Victory_Kicker_Var1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\2013_FE_Victory_Kicker_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.03,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "kicker",
+     "asset": "A_TAG_Pack_2013_FE_Victory_Kicker_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: kicker high follow-through (victory)",
+    "desc": "Single pose: P01 with the kicking leg swung high and arms out.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame (0.07 s). Looks very close to 2013_FE_Player_Kick_FollowThru_Var2; check the numbers before treating as a duplicate.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "DirectSnap_to_Upback_Pass_LH_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\DirectSnap_to_Upback_Pass_LH_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P02 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P02"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Pass_LH_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.04,
+     "travel_dir_deg": null,
+     "turn_deg": -3.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.04,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": -2.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.04
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Snapper only: long snap from the stance",
+    "desc": "Only P02 (the snapper) is in the take: he stays bent over the ball and snaps it back at about 0.1-0.2 s, then holds his stance.",
+    "verdict": "mislabelled",
+    "use": "long snapper's snap (direct snap / punt / FG)",
+    "notes": "The upback who should take the snap and pass left-handed is missing from the capture.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "DirectSnap_to_Upback_Pass_RH_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\DirectSnap_to_Upback_Pass_RH_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 2,
+   "auto_title": "Catch standing, ball secured at 1.17 s",
+   "auto_desc": "P01 (receiver): turns 94 deg right, secures the ball at 1.17 s, ends standing. P02 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P02"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Pass_RH_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.46,
+     "travel_dir_deg": 50.0,
+     "turn_deg": -94.0,
+     "peak_speed": 0.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 0.83,
+       "hands_gap": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.35,
+      "spin": {
+       "hips_turn": -104.0,
+       "shoulders_turn": -121.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.0,
+       "net_m": 0.35
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Pass_RH_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.05,
+     "travel_dir_deg": null,
+     "turn_deg": 6.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": 7.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Upback takes the direct snap and sets to pass",
+    "desc": "P02 (snapper) snaps the ball back; P01 (upback) takes it at about 1.17 s and sets with it at his chest as if to pass.",
+    "verdict": "usable",
+    "use": "fake punt: direct snap to the upback (start of the pass)",
+    "notes": "Ends at 1.7 s before any throw; the pass itself is not in the clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "DirectSnap_to_Upback_Run_Backside_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\DirectSnap_to_Upback_Run_Backside_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.10 s",
+   "auto_desc": "P01 (receiver): moves 3.0 m to his left, turns 60 deg left, juke at 1.47 s, secures the ball at 1.10 s, ends standing. P02 (player): ends unclear.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "ambiguous end state: P02"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Run_Backside_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.02,
+     "travel_dir_deg": 82.0,
+     "turn_deg": 60.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.1,
+       "hands_together_t": 0.8,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 1.47,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.5,
+       "speed": 3.9,
+       "net_lateral_m": 2.98
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.98,
+      "spin": {
+       "hips_turn": 81.0,
+       "shoulders_turn": 53.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.98
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.926,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Run_Backside_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": 0.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Upback takes the direct snap and runs backside",
+    "desc": "P02 (snapper) snaps; P01 (upback) catches it at about 1.1 s and runs off to the backside.",
+    "verdict": "usable",
+    "use": "fake punt: direct snap to the upback, run",
+    "notes": "The 'juke' is his first cut. Bone pop not visible.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "DirectSnap_to_Upback_Run_Outside_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\DirectSnap_to_Upback_Run_Outside_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.07 s",
+   "auto_desc": "P01 (receiver): moves 2.9 m forward and right, turns 53 deg right, secures the ball at 1.07 s, ends standing. P02 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Run_Outside_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.9,
+     "travel_dir_deg": -56.0,
+     "turn_deg": -53.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.07,
+       "hands_together_t": 0.73,
+       "hands_gap": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.4,
+      "spin": {
+       "hips_turn": -61.0,
+       "shoulders_turn": -60.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.7,
+       "net_m": -2.4
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.859,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_DirectSnap_to_Upback_Run_Outside_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.03,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": -16.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Upback takes the direct snap and runs outside",
+    "desc": "P02 (snapper) snaps; P01 (upback) catches it at about 1.07 s and runs off outside.",
+    "verdict": "usable",
+    "use": "fake punt: direct snap to the upback, run",
+    "notes": "Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.83,
+   "n_men": 3,
+   "auto_title": "Spin move by the player, does not get past",
+   "auto_desc": "First contact at 0.93 s. P04 (player): moves 8.5 m backward, turns 253 deg right, spin at 1.53 s, ends standing. P05 (player): moves 14.0 m forward, gets past P04 on his left at 2.30 s, ends standing. P06 (player): moves 11.9 m forward, turns 428 deg right, down at 1.60 s, up at 3.57 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.93,
+   "key_moments": [
+    {
+     "t": 0.93,
+     "what": "first contact",
+     "men": [
+      "P04",
+      "P06"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "spin",
+     "men": [
+      "P04"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "down",
+     "men": [
+      "P06"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "beats man",
+     "men": [
+      "P05"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "index release",
+     "men": [
+      "P06"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "index foot contact",
+     "men": [
+      "P06"
+     ]
+    },
+    {
+     "t": 3.57,
+     "what": "up",
+     "men": [
+      "P06"
+     ]
+    },
+    {
+     "t": 4.8,
+     "what": "index release",
+     "men": [
+      "P04"
+     ]
+    },
+    {
+     "t": 4.8,
+     "what": "index foot contact",
+     "men": [
+      "P04"
+     ]
+    },
+    {
+     "t": 4.8,
+     "what": "index release",
+     "men": [
+      "P05"
+     ]
+    },
+    {
+     "t": 4.8,
+     "what": "index foot contact",
+     "men": [
+      "P05"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P04": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1__P04",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.52,
+     "travel_dir_deg": 173.0,
+     "turn_deg": -253.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.53,
+       "turn": -294.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 1.3
+      },
+      "backpedal": {
+       "dist": 8.52
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.01,
+      "spin": {
+       "hips_turn": -294.0,
+       "shoulders_turn": -272.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 1.4,
+       "net_m": 1.01
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P05": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1__P05",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.98,
+     "travel_dir_deg": -12.0,
+     "turn_deg": 25.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 2.3,
+       "man": "P04",
+       "side": "left",
+       "lateral": 1.87,
+       "past": 1.93
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.91,
+      "spin": {
+       "hips_turn": 114.0,
+       "shoulders_turn": 118.0,
+       "over_s": 1.4,
+       "path_turn": 123.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 1.1,
+       "net_m": -2.91
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P06": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FG_Block_LeftSide_Far_Edge_Block_HighSnap_v1__P06",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.9,
+     "travel_dir_deg": -26.0,
+     "turn_deg": -428.0,
+     "peak_speed": 6.9,
+     "falls_s": [
+      1.6
+     ],
+     "getups_s": [
+      3.57
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.6,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.13,
+      "spin": {
+       "hips_turn": -357.0,
+       "shoulders_turn": -362.0,
+       "over_s": 1.97,
+       "path_turn": 20.0,
+       "low_pelvis": 0.08
+      },
+      "lateral": {
+       "peak_left_ms": 5.6,
+       "peak_right_ms": 3.5,
+       "net_m": -5.13
+      },
+      "air": {
+       "lower_foot_max": 0.64,
+       "frames_both_up": 8
+      },
+      "dive": {
+       "speed": 6.2,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.1,
+       "contact_first": true,
+       "hands_past_head": 0.26,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "FG block from the far left edge: rusher lays out",
+    "desc": "P06 rushes off the edge and dives to the turf at about 1.6 s trying to block the kick, getting up at about 3.6 s; P04 and P05 engage near the line and turn to watch.",
+    "verdict": "usable",
+    "use": "edge rush on a field goal with a diving block attempt",
+    "notes": "The 'spin' is P04 turning to follow the kick.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "FakeFG_DirectSnap_tol_Kicker_Run_Left_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\FakeFG_DirectSnap_tol_Kicker_Run_Left_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.1,
+   "n_men": 3,
+   "auto_title": "Catch running, ball secured at 1.37 s",
+   "auto_desc": "P01 (player): turns 55 deg right, down at 0.10 s, up at 2.90 s, ends standing. P02 (receiver): moves 3.0 m to his left, turns 69 deg left, secures the ball at 1.37 s, ends crouched. P03 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakeFG_DirectSnap_tol_Kicker_Run_Left_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.3,
+     "travel_dir_deg": null,
+     "turn_deg": -55.0,
+     "peak_speed": 0.6,
+     "falls_s": [
+      0.1
+     ],
+     "getups_s": [
+      2.9
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.28,
+      "spin": {
+       "hips_turn": -34.0,
+       "shoulders_turn": -27.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.37
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.5,
+       "net_m": -0.28
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakeFG_DirectSnap_tol_Kicker_Run_Left_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.03,
+     "travel_dir_deg": 74.0,
+     "turn_deg": 69.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 0.87,
+       "hands_gap": 0.26
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.91,
+      "spin": {
+       "hips_turn": 97.0,
+       "shoulders_turn": 60.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.3,
+       "net_m": 2.91
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakeFG_DirectSnap_tol_Kicker_Run_Left_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.19,
+     "travel_dir_deg": null,
+     "turn_deg": -8.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.19,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -18.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.6,
+       "net_m": -0.19
+      },
+      "air": {
+       "lower_foot_max": 0.02,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.93,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake FG: direct snap to the kicker, holder stays down",
+    "desc": "P01 (holder) kneels as if to hold and stands up at about 2.9 s; P02 (kicker) takes the direct snap at about 1.4 s and runs off; P03 (snapper) stays bent over.",
+    "verdict": "usable",
+    "use": "fake field goal, direct snap to the kicker",
+    "notes": "P03 is drawn with a stray floating piece above him (looks like a marker). The kicker leaves the frame early.",
+    "detector_wrong": [
+     "P02 role receiver"
+    ]
+   }
+  },
+  {
+   "capture": "FakePunt_Punter_Shovels_to_Upback_Short_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\FakePunt_Punter_Shovels_to_Upback_Short_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 3,
+   "auto_title": "Catch running, ball secured at 1.50 s",
+   "auto_desc": "P01 (receiver): moves 3.4 m to his left, turns 89 deg left, juke at 0.33 s, secures the ball at 1.50 s, ends standing. P02 (player): ends unclear. P03 (player): ends standing.",
+   "review_reasons": [
+    "ambiguous end state: P02"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_Short_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.38,
+     "travel_dir_deg": 72.0,
+     "turn_deg": 89.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.5,
+       "hands_together_t": 1.2,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.33,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.7,
+       "forward_speed": 0.4,
+       "speed": 1.7,
+       "net_lateral_m": 3.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.22,
+      "spin": {
+       "hips_turn": 167.0,
+       "shoulders_turn": 178.0,
+       "over_s": 0.73,
+       "path_turn": 14.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 2.5,
+       "net_m": 3.22
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_Short_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": 0.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_Short_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.16,
+     "travel_dir_deg": null,
+     "turn_deg": 8.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.16,
+      "spin": {
+       "hips_turn": 50.0,
+       "shoulders_turn": 41.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.16
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake punt: punter shovels to the upback (short)",
+    "desc": "P02 (punter) shovels the ball to P01 (upback), who turns, takes it at about 1.5 s and tucks it.",
+    "verdict": "usable",
+    "use": "fake punt shovel pass to the upback (gap: pitches / shovel passes)",
+    "notes": "P03 is the snapper far off. The upback barely moves after the catch.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "FakePunt_Punter_Shovels_to_Upback_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\FakePunt_Punter_Shovels_to_Upback_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.2,
+   "n_men": 3,
+   "auto_title": "Catch running, ball secured at 1.93 s",
+   "auto_desc": "P01 (receiver): moves 3.4 m to his left, turns 90 deg left, juke at 0.67 s, secures the ball at 1.93 s, ends standing. P02 (player): ends unclear. P03 (player): ends standing.",
+   "review_reasons": [
+    "ambiguous end state: P02"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.41,
+     "travel_dir_deg": 73.0,
+     "turn_deg": 90.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.93,
+       "hands_together_t": 1.6,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.67,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.6,
+       "forward_speed": 0.4,
+       "speed": 1.6,
+       "net_lateral_m": 3.26
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.26,
+      "spin": {
+       "hips_turn": 170.0,
+       "shoulders_turn": 179.0,
+       "over_s": 0.53,
+       "path_turn": 16.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 2.9,
+       "net_m": 3.26
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": -0.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FakePunt_Punter_Shovels_to_Upback_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.24,
+     "travel_dir_deg": null,
+     "turn_deg": 6.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.22,
+      "spin": {
+       "hips_turn": 51.0,
+       "shoulders_turn": 45.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.1,
+       "net_m": 0.22
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake punt: punter shovels to the upback",
+    "desc": "P02 (punter) shovels the ball to P01 (upback), who turns back, takes it at about 1.9 s and holds it.",
+    "verdict": "usable",
+    "use": "fake punt shovel pass to the upback (gap: pitches / shovel passes)",
+    "notes": "Longer take of the short version.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Fake_FG_Holder_Pitch_Outside_to_Kicker_Run_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Fake_FG_Holder_Pitch_Outside_to_Kicker_Run_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.13,
+   "n_men": 3,
+   "auto_title": "3 men: jog forward and right 2.5 m, turns 68 deg right",
+   "auto_desc": "P01 (player): moves 2.5 m forward and right, turns 68 deg right, down at 0.10 s, up at 1.80 s, ends standing. P02 (player): moves 2.6 m to his left, turns 78 deg left, ends crouched. P03 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Pitch_Outside_to_Kicker_Run_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.48,
+     "travel_dir_deg": -41.0,
+     "turn_deg": -68.0,
+     "peak_speed": 3.6,
+     "falls_s": [
+      0.1
+     ],
+     "getups_s": [
+      1.8
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.63,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -32.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.38
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.8,
+       "net_m": -1.63
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Pitch_Outside_to_Kicker_Run_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.63,
+     "travel_dir_deg": 99.0,
+     "turn_deg": 78.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.6,
+      "spin": {
+       "hips_turn": 87.0,
+       "shoulders_turn": 56.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.4,
+       "net_m": 2.6
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Pitch_Outside_to_Kicker_Run_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.19,
+     "travel_dir_deg": null,
+     "turn_deg": -8.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.19,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -18.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.6,
+       "net_m": -0.19
+      },
+      "air": {
+       "lower_foot_max": 0.02,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.929,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake FG: holder pitches outside to the kicker",
+    "desc": "P01 (holder) rises from his kneel and pitches the ball outside at about 1.1 s to P02 (kicker), who runs past; P03 (snapper) stays bent over.",
+    "verdict": "usable",
+    "use": "fake field goal pitch from the holder to the kicker (gap: pitches)",
+    "notes": "Short (2.1 s). Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Fake_FG_Holder_Rollout_Pass_Outside_RH_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Fake_FG_Holder_Rollout_Pass_Outside_RH_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.2,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the kicker closes on the receiver and misses (1.0 m)",
+   "auto_desc": "P01 (receiver): moves 3.4 m forward and left, turns 137 deg left, secures the ball at 1.33 s, down at 0.10 s, up at 1.40 s, ends standing. P02 (kicker): moves 4.2 m forward, turns 106 deg left, misses P01 at 1.20 s, kick at 1.43 s, ends standing. P03 (player): ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "kick",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Rollout_Pass_Outside_RH_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.35,
+     "travel_dir_deg": 57.0,
+     "turn_deg": 137.0,
+     "peak_speed": 3.5,
+     "falls_s": [
+      0.1
+     ],
+     "getups_s": [
+      1.4
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.27,
+       "hands_gap": 0.3
+      },
+      "goes_down": {
+       "t": 0.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.82,
+      "spin": {
+       "hips_turn": 170.0,
+       "shoulders_turn": 219.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.52
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 2.0,
+       "net_m": 2.82
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "kicker",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Rollout_Pass_Outside_RH_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.15,
+     "travel_dir_deg": 29.0,
+     "turn_deg": 106.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 1.43,
+       "foot": "R",
+       "foot_speed": 10.5,
+       "foot_height": 1.03
+      },
+      "whiff": {
+       "t": 1.2,
+       "on": "P01",
+       "closest": 0.97,
+       "closest_reach": 0.49,
+       "closing_speed": 4.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.0,
+      "spin": {
+       "hips_turn": 110.0,
+       "shoulders_turn": 78.0,
+       "over_s": 1.9,
+       "path_turn": 73.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.6,
+       "net_m": 2.0
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Rollout_Pass_Outside_RH_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.19,
+     "travel_dir_deg": null,
+     "turn_deg": -8.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.19,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -18.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.6,
+       "net_m": -0.19
+      },
+      "air": {
+       "lower_foot_max": 0.02,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.929,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake FG: holder rolls out and throws right-handed",
+    "desc": "P01 (holder) takes the snap, rises and rolls out at about 1.3 s while P02 (kicker) runs past him as a lead blocker; P01 throws at about 2.0 s.",
+    "verdict": "usable",
+    "use": "fake field goal, holder rollout pass",
+    "notes": "Not a missed tackle and no kick: P02 is his teammate crossing.",
+    "detector_wrong": [
+     "whiff",
+     "tag the name does not mention: whiff",
+     "kick"
+    ]
+   }
+  },
+  {
+   "capture": "Fake_FG_Holder_Set_Pass_LH_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Fake_FG_Holder_Set_Pass_LH_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.6,
+   "n_men": 2,
+   "auto_title": "Catch standing, ball secured at 1.07 s",
+   "auto_desc": "P01 (receiver): secures the ball at 1.07 s, down at 0.10 s, up at 1.07 s, ends standing. P03 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P03"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "index foot contact",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Set_Pass_LH_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.36,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -13.0,
+     "peak_speed": 0.7,
+     "falls_s": [
+      0.1
+     ],
+     "getups_s": [
+      1.07
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.07,
+       "hands_together_t": 0.67,
+       "hands_gap": 0.21
+      },
+      "goes_down": {
+       "t": 0.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.18,
+      "spin": {
+       "hips_turn": -32.0,
+       "shoulders_turn": -39.0,
+       "over_s": 0.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.37
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.4,
+       "net_m": -0.18
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Fake_FG_Holder_Set_Pass_LH_v1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.02,
+      "spin": {
+       "hips_turn": -2.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.2,
+       "net_m": -0.02
+      },
+      "air": {
+       "lower_foot_max": 0.01,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.929,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fake FG: holder stands and sets to pass left-handed",
+    "desc": "P01 (holder) kneels, takes the snap and stands up with the ball at about 1.07 s, cocking it to throw; P03 (snapper) stays down.",
+    "verdict": "usable",
+    "use": "fake field goal, holder set-up to pass",
+    "notes": "Ends at 1.6 s with the ball cocked; the release is not in the clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "KickCatch_Run_Helmet_90_v2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\KickCatch_Run_Helmet_90_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Run forward 6.1 m, turns 70 deg left",
+   "auto_desc": "P01 (player): moves 6.1 m forward, turns 70 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_KickCatch_Run_Helmet_90_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 6.07,
+     "travel_dir_deg": 21.0,
+     "turn_deg": 70.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.18,
+      "spin": {
+       "hips_turn": 77.0,
+       "shoulders_turn": 83.0,
+       "over_s": 0.8,
+       "path_turn": 53.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.5,
+       "net_m": 2.18
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.953,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Returner on the run catches a helmet-high kick",
+    "desc": "P01 runs forward and to his left, reaches up and takes the ball at about helmet height around 1.0-1.3 s, tucking it as he runs.",
+    "verdict": "usable",
+    "use": "kick/punt return catch on the run",
+    "notes": "Short (1.5 s). Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "KickCatch_Run_Knees_90_SlowReach",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\KickCatch_Run_Knees_90_SlowReach.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Catch running, ball secured at 0.73 s",
+   "auto_desc": "P01 (carrier): moves 5.3 m forward, juke at 0.70 s, secures the ball at 0.73 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_KickCatch_Run_Knees_90_SlowReach__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.32,
+     "travel_dir_deg": 13.0,
+     "turn_deg": 39.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.73,
+       "hands_together_t": 0.43,
+       "hands_gap": 0.19
+      },
+      "juke": {
+       "t": 0.7,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.4,
+       "forward_speed": 3.9,
+       "speed": 4.6,
+       "net_lateral_m": 1.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.19,
+      "spin": {
+       "hips_turn": 57.0,
+       "shoulders_turn": 53.0,
+       "over_s": 0.6,
+       "path_turn": 38.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 1.4,
+       "net_m": 1.19
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.923,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Returner on the run scoops a knee-high kick",
+    "desc": "P01 runs and reaches down for a knee-high ball, securing it at about 0.73 s, and runs on.",
+    "verdict": "usable",
+    "use": "low kick/punt return catch on the run",
+    "notes": "The 'juke' is the dip to reach low. Short (1.3 s).",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "KickkJumpBlock_TwoHand_v3",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\KickkJumpBlock_TwoHand_v3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "Run forward 9.2 m",
+   "auto_desc": "P01 (player): moves 9.2 m forward, holds an arm out straight at 0.27 s, leap at 0.53 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_KickkJumpBlock_TwoHand_v3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.15,
+     "travel_dir_deg": -16.0,
+     "turn_deg": 7.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.37,
+       "low_foot_max": 0.49,
+       "speed": 4.6
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.59,
+      "spin": {
+       "hips_turn": 38.0,
+       "shoulders_turn": -1.0,
+       "over_s": 0.97,
+       "path_turn": 17.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.2,
+       "net_m": -2.59
+      },
+      "air": {
+       "lower_foot_max": 0.49,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Rusher leaps with both hands up to block a kick",
+    "desc": "P01 runs forward, leaps at about 0.5 s with both arms straight up to block the kick, lands and runs on.",
+    "verdict": "usable",
+    "use": "FG/punt block attempt (gap: batted balls / blocked kicks)",
+    "notes": "Pelvis plot clipped at the top during the leap.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "P_C_PreSnap_3pt_stance_loop",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\P_C_PreSnap_3pt_stance_loop.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.97,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.2,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_P_C_PreSnap_3pt_stance_loop__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 2.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Snapper pre-snap stance loop",
+    "desc": "P01 stays bent over the ball in his snapping stance with small movements for 4 s.",
+    "verdict": "usable",
+    "use": "center / long snapper pre-snap idle loop",
+    "notes": "",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

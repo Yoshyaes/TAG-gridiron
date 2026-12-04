@@ -1,0 +1,4819 @@
+{
+ "batch": "low_all_022",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_022.json",
+ "items": [
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Negative_D5_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Negative_D5_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.7,
+   "n_men": 2,
+   "auto_title": "2 men: walk forward 5.0 m",
+   "auto_desc": "First contact at 1.60 s. P01 (player): moves 5.0 m forward, ends standing. P02 (player): moves 5.7 m forward, turns 380 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P02 foot slide"
+   ],
+   "first_contact_s": 1.6,
+   "key_moments": [
+    {
+     "t": 1.6,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Negative_D5_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.97,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -12.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.73,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": -7.0,
+       "over_s": 0.53,
+       "path_turn": 15.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.9,
+       "net_m": -0.73
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Negative_D5_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.66,
+     "travel_dir_deg": 23.0,
+     "turn_deg": 380.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.18,
+      "spin": {
+       "hips_turn": 199.0,
+       "shoulders_turn": 194.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 1.2,
+       "net_m": 2.18
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammates console each other walking off",
+    "desc": "P01 and P02 walk in side by side, come together at 1.6 s for a consoling exchange (heads down, a pat and a brief face-to-face), then walk off apart in the same direction.",
+    "verdict": "usable",
+    "use": "after a turnover, failed 3rd/4th down or big gain allowed; two teammates walking back to the huddle or sideline dejected",
+    "notes": "P02 foot slide flag is minor (walking turn while facing P01).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Positive_D3_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Positive_D3_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.63,
+   "n_men": 2,
+   "auto_title": "2 men: in place, ends standing",
+   "auto_desc": "First contact at 1.13 s. P01 (player): moves 0.8 m forward, ends standing. P02 (player): moves 1.7 m forward and right, turns 49 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 1.13,
+   "key_moments": [
+    {
+     "t": 1.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D3_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.78,
+     "travel_dir_deg": 11.0,
+     "turn_deg": 5.0,
+     "peak_speed": 0.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.14,
+      "spin": {
+       "hips_turn": -44.0,
+       "shoulders_turn": -49.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.4,
+       "net_m": 0.14
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D3_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.67,
+     "travel_dir_deg": -42.0,
+     "turn_deg": 49.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.11,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 52.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.9,
+       "net_m": -1.11
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammates meet and celebrate briefly",
+    "desc": "P02 walks over to P01, they meet at 1.1 s and share a short hug/dap with arms around each other through about 2.8 s, then step apart standing.",
+    "verdict": "usable",
+    "use": "after a good play: two teammates congratulating each other between plays",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Positive_D3_v02",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Positive_D3_v02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.83,
+   "n_men": 2,
+   "auto_title": "2 men: jog forward 5.6 m",
+   "auto_desc": "First contact at 0.47 s. P01 (player): moves 5.6 m forward, secures the ball at 2.03 s, gets past P02 on his left at 2.83 s, ends standing. P02 (player): moves 4.8 m forward, turns 65 deg right, secures the ball at 2.03 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.47,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.83,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D3_v02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.63,
+     "travel_dir_deg": 29.0,
+     "turn_deg": 23.0,
+     "peak_speed": 3.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.03,
+       "hands_together_t": 1.93,
+       "hands_gap": 0.67
+      },
+      "beats_man": {
+       "t": 2.83,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.5,
+       "past": 0.81
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.7,
+      "spin": {
+       "hips_turn": 100.0,
+       "shoulders_turn": 92.0,
+       "over_s": 1.53,
+       "path_turn": 169.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.2,
+       "net_m": 2.7
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D3_v02__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.78,
+     "travel_dir_deg": -29.0,
+     "turn_deg": -65.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.03,
+       "hands_together_t": 1.77,
+       "hands_gap": 0.42
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.3,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -96.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.2,
+       "net_m": -2.3
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.956,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Teammates jog together and chest-bump",
+    "desc": "P01 and P02 jog in from different angles, meet and do an arms-up celebration/chest bump around 2.0-2.8 s, then jog off apart.",
+    "verdict": "usable",
+    "use": "after a big play or score: two teammates celebrating on the way back",
+    "notes": "The 'ball secured' and 'beats man' tags come from the hands meeting in the celebration; nobody carries a ball.",
+    "detector_wrong": [
+     "secures_ball",
+     "beats_man"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Positive_D7_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Positive_D7_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.2,
+   "n_men": 2,
+   "auto_title": "2 men: jog forward 8.0 m",
+   "auto_desc": "First contact at 0.53 s. P01 (player): moves 8.0 m forward, ends standing. P02 (player): moves 7.7 m forward and left, turns 61 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.53,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.96,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -29.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.33,
+      "spin": {
+       "hips_turn": -118.0,
+       "shoulders_turn": -109.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 2.2,
+       "net_m": -1.33
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.74,
+     "travel_dir_deg": 40.0,
+     "turn_deg": 61.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.95,
+      "spin": {
+       "hips_turn": 99.0,
+       "shoulders_turn": 79.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 0.0,
+       "net_m": 4.95
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammates converge and walk together celebrating",
+    "desc": "P02 angles in to P01 and they jog together with arms around/high-fiving from about 0.5 s to 3.4 s, then split apart and jog on.",
+    "verdict": "usable",
+    "use": "after a good play: two teammates celebrating while heading back to the huddle",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Positive_D7_v02",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Positive_D7_v02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.7,
+   "n_men": 2,
+   "auto_title": "2 men: jog forward 9.7 m",
+   "auto_desc": "P01 (player): moves 9.7 m forward, ends standing. P02 (player): moves 8.6 m forward and left, turns 57 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.68,
+     "travel_dir_deg": 6.0,
+     "turn_deg": -10.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.06,
+      "spin": {
+       "hips_turn": -122.0,
+       "shoulders_turn": -106.0,
+       "over_s": 0.87,
+       "path_turn": 12.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 2.4,
+       "net_m": 1.06
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v02__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.62,
+     "travel_dir_deg": 46.0,
+     "turn_deg": 57.0,
+     "peak_speed": 2.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 6.18,
+      "spin": {
+       "hips_turn": 190.0,
+       "shoulders_turn": 182.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.2,
+       "net_m": 6.18
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Teammates celebrate apart then rejoin",
+    "desc": "P01 and P02 jog several yards apart; P01 stops and celebrates/points toward P02 around 3 s while P02 drifts, and they come back together at the end (6.7 s) without real contact.",
+    "verdict": "usable",
+    "use": "after a good play: two teammates acknowledging each other at a distance on the way back",
+    "notes": "Little physical contact; mostly two separate celebration jogs that converge at the end.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_2Man_16_Interaction_Team_Positive_D7_v03",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_2Man_16_Interaction_Team_Positive_D7_v03.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.8,
+   "n_men": 2,
+   "auto_title": "2 men: jog forward 7.8 m",
+   "auto_desc": "First contact at 0.23 s. P01 (player): moves 7.8 m forward, ends standing. P02 (player): moves 8.4 m forward and left, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.23,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v03__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.81,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -33.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.85,
+      "spin": {
+       "hips_turn": -162.0,
+       "shoulders_turn": -128.0,
+       "over_s": 1.8,
+       "path_turn": 31.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.4,
+       "net_m": -3.85
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_2Man_16_Interaction_Team_Positive_D7_v03__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.39,
+     "travel_dir_deg": 40.0,
+     "turn_deg": 25.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.43,
+      "spin": {
+       "hips_turn": 159.0,
+       "shoulders_turn": 176.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.9,
+       "net_m": 5.43
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Teammates embrace then jog off together",
+    "desc": "P01 and P02 run into each other at 0.2 s, hug/celebrate with arms wrapped through about 2.6 s, then jog off side by side, P01 drifting away at the end.",
+    "verdict": "usable",
+    "use": "after a big play or touchdown: two teammates celebrating as they leave the spot",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_Avoid_D1_to_D1_v3",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_Avoid_D1_to_D1_v3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.57,
+   "n_men": 2,
+   "auto_title": "2 men: walk forward 3.4 m",
+   "auto_desc": "First contact at 0.30 s. P01 (player): moves 3.4 m forward, ends standing. P02 (player): moves 4.2 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": 0.3,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Avoid_D1_to_D1_v3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.37,
+     "travel_dir_deg": 1.0,
+     "turn_deg": -3.0,
+     "peak_speed": 1.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.07,
+      "spin": {
+       "hips_turn": -155.0,
+       "shoulders_turn": -144.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.2,
+       "net_m": 0.07
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Avoid_D1_to_D1_v3__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.21,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -2.0,
+     "peak_speed": 1.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.63,
+      "spin": {
+       "hips_turn": -172.0,
+       "shoulders_turn": -146.0,
+       "over_s": 1.37,
+       "path_turn": 25.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.6,
+       "net_m": -0.63
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Two players meet face to face, then part ways",
+    "desc": "P01 and P02 walk straight at each other, stop face to face from 0.3 s to about 3.6 s (a brief exchange, chests close), then P02 walks off left and P01 walks off right.",
+    "verdict": "usable",
+    "use": "post-play opponents (or teammates) brushing up against each other and separating; jawing after the whistle",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_Defense_Big_Play_Walk_v03",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_Defense_Big_Play_Walk_v03.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.9,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.0 m",
+   "auto_desc": "P01 (player): moves 1.0 m forward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Defense_Big_Play_Walk_v03__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.04,
+     "travel_dir_deg": -9.0,
+     "turn_deg": -15.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.16,
+      "spin": {
+       "hips_turn": -23.0,
+       "shoulders_turn": -21.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.5,
+       "net_m": -0.16
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender swagger strut after a big play",
+    "desc": "P01 struts nearly in place in a hunched, bouncing posture with arms flexed in front (pumped-up celebration), then leans forward into a jog at the end.",
+    "verdict": "usable",
+    "use": "defender reaction after a sack, stop or turnover; short hype loop before jogging off",
+    "notes": "Travels only 1 m; it is more a pumped-up strut than a walk. Ends leaning into a jog stride.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_FirstDown_BC_Jog_D1_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_FirstDown_BC_Jog_D1_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.97,
+   "n_men": 1,
+   "auto_title": "Jog forward 2.1 m, turns 166 deg left",
+   "auto_desc": "P01 (player): moves 2.1 m forward, turns 166 deg left, holds an arm out straight at 3.93 s, secures the ball at 1.80 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['PostPlay_FirstDown_NonBC_Jog_D1_v01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.8,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.93,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "PostPlay_FirstDown_NonBC_Jog_D1_v01"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_FirstDown_BC_Jog_D1_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.07,
+     "travel_dir_deg": -13.0,
+     "turn_deg": 166.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.8,
+       "hands_together_t": 1.4,
+       "hands_gap": 0.59
+      },
+      "arm_extended": {
+       "t": 3.93,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.46,
+      "spin": {
+       "hips_turn": 240.0,
+       "shoulders_turn": 215.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.5,
+       "net_m": -0.46
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier stops, raises the ball and signals first down",
+    "desc": "P01 jogs in, slows, raises his right hand overhead around 1.8-2.3 s, turns back and points the first-down signal (arm out at 3.9 s), then walks back toward where he came from.",
+    "verdict": "usable",
+    "use": "ball carrier after converting a first down: celebrate and signal, then return to the huddle",
+    "notes": "Same data as PostPlay_FirstDown_NonBC_Jog_D1_v01 (keep this one).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_FirstDown_NonBC_Jog_D1_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_FirstDown_NonBC_Jog_D1_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.97,
+   "n_men": 1,
+   "auto_title": "Jog forward 2.1 m, turns 166 deg left",
+   "auto_desc": "P01 (player): moves 2.1 m forward, turns 166 deg left, holds an arm out straight at 3.93 s, secures the ball at 1.80 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['PostPlay_FirstDown_BC_Jog_D1_v01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.8,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.93,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "PostPlay_FirstDown_BC_Jog_D1_v01"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlay_FirstDown_NonBC_Jog_D1_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.07,
+     "travel_dir_deg": -13.0,
+     "turn_deg": 166.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.8,
+       "hands_together_t": 1.4,
+       "hands_gap": 0.59
+      },
+      "arm_extended": {
+       "t": 3.93,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.46,
+      "spin": {
+       "hips_turn": 240.0,
+       "shoulders_turn": 215.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.5,
+       "net_m": -0.46
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "First-down signal jog (copy of BC version)",
+    "desc": "Same motion as the BC version: P01 jogs in, raises a hand overhead, turns and points the first-down signal, then walks back.",
+    "verdict": "duplicate",
+    "use": "same as PostPlay_FirstDown_BC_Jog_D1_v01",
+    "notes": "duplicate of PostPlay_FirstDown_BC_Jog_D1_v01 (identical sheet and measures).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_RallyIdle_BC_WaveOver_180_V2",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_RallyIdle_BC_WaveOver_180_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.77,
+   "n_men": 1,
+   "auto_title": "Throw from a set stance (left hand)",
+   "auto_desc": "P01 (QB): holds an arm out straight at 3.80 s, throw at 1.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.77,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.8,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PostPlay_RallyIdle_BC_WaveOver_180_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.08,
+     "travel_dir_deg": null,
+     "turn_deg": 5.0,
+     "peak_speed": 0.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 1.77,
+       "hand": "L",
+       "ball_speed": 6.7,
+       "over_shoulder": 0.33,
+       "had_ball": true
+      },
+      "arm_extended": {
+       "t": 3.8,
+       "arm": "L",
+       "hold_s": 0.47
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.02,
+      "spin": {
+       "hips_turn": 93.0,
+       "shoulders_turn": 107.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.4,
+       "net_m": -0.02
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier waves teammates over, ball in hand",
+    "desc": "P01 stands in place holding the ball at his chest and waves teammates over with big left-arm sweeps (around 1 s, 1.8 s, 3.8 s and 5-6 s), then settles with the ball tucked.",
+    "verdict": "usable",
+    "use": "ball carrier rallying teammates after the play / waiting for the huddle; standing idle with ball",
+    "notes": "No throw happens; the 'throw' tag is the waving arm.",
+    "detector_wrong": [
+     "throw",
+     "auto: Throw from a set stance (left hand)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_Saftey_From_Jog_v01",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_Saftey_From_Jog_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.2,
+   "n_men": 1,
+   "auto_title": "Run forward 4.6 m",
+   "auto_desc": "P01 (carrier): moves 4.6 m forward, secures the ball at 0.57 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['PostPlay_Saftey_From_Jog_v02']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "PostPlay_Saftey_From_Jog_v02"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Saftey_From_Jog_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.63,
+     "travel_dir_deg": -7.0,
+     "turn_deg": -12.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.57,
+       "hands_together_t": 0.53,
+       "hands_gap": 0.09
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.59,
+      "spin": {
+       "hips_turn": 38.0,
+       "shoulders_turn": 30.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.5,
+       "net_m": -0.59
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.914,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Player signals safety from a jog",
+    "desc": "P01 jogs in, stops and puts both hands together above his head (the safety signal) at 0.6 s, holding it to the end.",
+    "verdict": "usable",
+    "use": "defender signalling a safety after tackling a carrier in the end zone",
+    "notes": "Nobody carries a ball; the ball tag is the hands meeting overhead. Same data as PostPlay_Saftey_From_Jog_v02.",
+    "detector_wrong": [
+     "secures_ball",
+     "role: carrier"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_Saftey_From_Jog_v02",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_Saftey_From_Jog_v02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.17,
+   "n_men": 1,
+   "auto_title": "Run forward 4.6 m",
+   "auto_desc": "P01 (carrier): moves 4.6 m forward, secures the ball at 0.57 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['PostPlay_Saftey_From_Jog_v01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "PostPlay_Saftey_From_Jog_v01"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Saftey_From_Jog_v02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.63,
+     "travel_dir_deg": -7.0,
+     "turn_deg": -11.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.57,
+       "hands_together_t": 0.57,
+       "hands_gap": 0.09
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.6,
+      "spin": {
+       "hips_turn": 38.0,
+       "shoulders_turn": 29.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.5,
+       "net_m": -0.6
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.914,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Safety signal from a jog (copy of v01)",
+    "desc": "Same motion as v01: P01 jogs in, stops and holds both hands together overhead.",
+    "verdict": "duplicate",
+    "use": "same as PostPlay_Saftey_From_Jog_v01",
+    "notes": "duplicate of PostPlay_Saftey_From_Jog_v01 (identical apart from one trailing frame).",
+    "detector_wrong": [
+     "secures_ball",
+     "role: carrier"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_Small_Moment_Pos_Jog_v06",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlay_Small_Moment_Pos_Jog_v06.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.13,
+   "n_men": 1,
+   "auto_title": "Jog forward 5.6 m",
+   "auto_desc": "P01 (player): moves 5.6 m forward, leap at 0.90 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.9,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_Small_Moment_Pos_Jog_v06__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.61,
+     "travel_dir_deg": -2.0,
+     "turn_deg": 5.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.9,
+       "air_s": 0.1,
+       "low_foot_max": 0.27,
+       "speed": 1.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.16,
+      "spin": {
+       "hips_turn": 32.0,
+       "shoulders_turn": 46.0,
+       "over_s": 1.17,
+       "path_turn": 17.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.3,
+       "net_m": -0.16
+      },
+      "air": {
+       "lower_foot_max": 0.27,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Bouncy celebratory jog",
+    "desc": "P01 jogs forward with a few excited bounding steps and small hops around 0.9-2.1 s, an arm pump, then settles back into a jog.",
+    "verdict": "usable",
+    "use": "minor positive reaction while jogging back after a good play",
+    "notes": "The 'leap' is a celebratory hop, not a hurdle.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_12_3349_NCAA_Happy_AllFours_BC_BallSpin",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_12_3349_NCAA_Happy_AllFours_BC_BallSpin.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.53,
+   "n_men": 1,
+   "auto_title": "Jog forward 3.9 m, turns 178 deg left",
+   "auto_desc": "P01 (player): moves 3.9 m forward, turns 178 deg left, holds an arm out straight at 4.10 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 235 deg in 1.8 s (shoulders 225, path turns 32)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 4.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Postplay_12_3349_NCAA_Happy_AllFours_BC_BallSpin__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.87,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 178.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 4.1,
+       "arm": "L",
+       "hold_s": 0.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.22,
+      "spin": {
+       "hips_turn": 235.0,
+       "shoulders_turn": 225.0,
+       "over_s": 1.8,
+       "path_turn": 32.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.4,
+       "net_m": -1.22
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier pops up from all fours and celebrates",
+    "desc": "P01 starts on hands and knees (after spinning the ball on the turf), pops up by 0.7 s, bounces in celebration, then turns around and walks back pointing at 4.1 s.",
+    "verdict": "usable",
+    "use": "ball carrier celebrating after a score or big run that ended on the ground; ends walking back",
+    "notes": "Starts on all fours, so it needs a down/dive pose before it. 'BallSpin' means spinning the football, not a spin move.",
+    "detector_wrong": [
+     "name vs motion: named a spin, the most his hips turn is 235 deg in 1.8 s (shoulders 225, path turns 32)"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_12_3359_Madn_Happy_Run_Hyped",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_12_3359_Madn_Happy_Run_Hyped.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.4,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P02 (player): moves 7.2 m forward, turns 386 deg left, spin at 1.67 s, holds an arm out straight at 0.93 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.93,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3359_Madn_Happy_Run_Hyped__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.16,
+     "travel_dir_deg": 23.0,
+     "turn_deg": 386.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.67,
+       "turn": 410.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 1.5
+      },
+      "arm_extended": {
+       "t": 0.93,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.77,
+      "spin": {
+       "hips_turn": 410.0,
+       "shoulders_turn": 426.0,
+       "over_s": 1.93,
+       "path_turn": 37.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.9,
+       "net_m": 2.77
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Hyped celebration run with a twirl",
+    "desc": "P02 runs forward hyped, does a full celebratory twirl around 1.4-2.1 s, then jogs on with animated arms.",
+    "verdict": "usable",
+    "use": "celebration run after a touchdown or big play",
+    "notes": "The spin tag is a celebration twirl; don't use it as a ball-carrier spin move.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_12_3361_Madn_Happy_AllFours_PointBackJersey",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_12_3361_Madn_Happy_AllFours_PointBackJersey.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.03,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 7.0 m forward, turns 395 deg left, spin at 1.17 s, holds an arm out straight at 3.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.17,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3361_Madn_Happy_AllFours_PointBackJersey__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.96,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 395.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.17,
+       "turn": 404.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 2.1
+      },
+      "arm_extended": {
+       "t": 3.33,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.43,
+      "spin": {
+       "hips_turn": 404.0,
+       "shoulders_turn": 382.0,
+       "over_s": 1.97,
+       "path_turn": 13.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 2.7,
+       "net_m": 1.43
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pops up, twirls and points to the name on his back",
+    "desc": "P01 starts low/bent over, pops up, twirls around at 1.2 s, then reaches back with both thumbs to point at the name on his jersey (2.2-2.8 s) and walks off.",
+    "verdict": "usable",
+    "use": "player celebration after a score or big play, from a low/ground start",
+    "notes": "The spin tag is a celebration twirl, not a juke spin.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_12_3370_Madn_OnGround_Endzone_AfterDive",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_12_3370_Madn_OnGround_Endzone_AfterDive.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.43,
+   "n_men": 3,
+   "auto_title": "3 men: gets up from the turf",
+   "auto_desc": "P01 (player): moves 1.1 m to his left, turns 176 deg left, down at 0.00 s, up at 4.30 s, ends standing. P02 (player): moves 1.3 m forward, down at 0.00 s, up at 5.10 s, ends standing. P03 (player): moves 2.5 m forward, down at 0.00 s, up at 5.97 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a dive, but nobody goes down"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 4.3,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.1,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 5.97,
+     "what": "up",
+     "men": [
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3370_Madn_OnGround_Endzone_AfterDive__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.15,
+     "travel_dir_deg": 68.0,
+     "turn_deg": 176.0,
+     "peak_speed": 1.3,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.3
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.07,
+      "spin": {
+       "hips_turn": 164.0,
+       "shoulders_turn": 18.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.3,
+       "net_m": 1.07
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3370_Madn_OnGround_Endzone_AfterDive__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.27,
+     "travel_dir_deg": -11.0,
+     "turn_deg": -16.0,
+     "peak_speed": 1.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      5.1
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.25,
+      "spin": {
+       "hips_turn": -56.0,
+       "shoulders_turn": -63.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.2,
+       "net_m": -0.25
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_12_3370_Madn_OnGround_Endzone_AfterDive__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.45,
+     "travel_dir_deg": 0.0,
+     "turn_deg": 6.0,
+     "peak_speed": 1.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      5.97
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.02,
+      "spin": {
+       "hips_turn": 107.0,
+       "shoulders_turn": 87.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.3,
+       "net_m": 0.02
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Three players get up after an end-zone dive",
+    "desc": "P01, P02 and P03 all start lying on the turf after a dive; P01 is up first (4.3 s), then P02 (5.1 s) and P03 (6.0 s), each standing up slowly.",
+    "verdict": "usable",
+    "use": "pile in the end zone after a diving score or goal-line play; staggered get-ups",
+    "notes": "The dive itself isn't in the clip; it starts already down, as the name says ('AfterDive').",
+    "detector_wrong": [
+     "name vs motion: named a dive, but nobody goes down"
+    ]
+   }
+  },
+  {
+   "capture": "Postplay_15_Pass_Breakup_11",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_15_Pass_Breakup_11.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.13,
+   "n_men": 1,
+   "auto_title": "Jog forward 2.8 m, turns 192 deg right",
+   "auto_desc": "P01 (player): moves 2.8 m forward, turns 192 deg right, holds an arm out straight at 2.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Postplay_15_Pass_Breakup_11",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.81,
+     "travel_dir_deg": -23.0,
+     "turn_deg": -192.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.43,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.11,
+      "spin": {
+       "hips_turn": -149.0,
+       "shoulders_turn": -144.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.5,
+       "net_m": -1.11
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender reacts after breaking up a pass",
+    "desc": "P01 jogs forward, gestures emphatically (arms out, a lunging 'no' wave at 3.2 s) and loops around to walk back the way he came.",
+    "verdict": "usable",
+    "use": "defender reaction after an incompletion / pass broken up",
+    "notes": "Post-play reaction only; the breakup swat is not in the clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Postplay_16_OTF_BC_First_Down_Reaction_v05",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Postplay_16_OTF_BC_First_Down_Reaction_v05.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.33,
+   "n_men": 1,
+   "auto_title": "Jog forward 10.6 m",
+   "auto_desc": "P01 (carrier): moves 10.6 m forward, holds an arm out straight at 1.57 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.57,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Postplay_16_OTF_BC_First_Down_Reaction_v05__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.6,
+     "travel_dir_deg": -17.0,
+     "turn_deg": -29.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.57,
+       "arm": "L",
+       "hold_s": 1.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.08,
+      "spin": {
+       "hips_turn": -152.0,
+       "shoulders_turn": -162.0,
+       "over_s": 1.97,
+       "path_turn": 5.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": -3.08
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier jogs and points first down",
+    "desc": "P01 jogs forward with the ball tucked in his right arm and points the first-down signal with his left arm from about 1 s to 2.9 s, then keeps jogging.",
+    "verdict": "usable",
+    "use": "ball carrier after a first-down gain, on the run",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_Sideline_10_D4",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\Tackle_Sideline_10_D4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 2,
+   "auto_title": "Spin: the carrier turns 292 deg counter-clockwise, keeps his line",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 6.5 m forward, turns 291 deg left, spin at 0.87 s, ends standing. P02 (defender): moves 4.0 m forward and right, turns 450 deg right, spin at 0.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Tackle_Sideline_10_D4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.53,
+     "travel_dir_deg": -0.0,
+     "turn_deg": 291.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.87,
+       "turn": 292.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 3.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.04,
+      "spin": {
+       "hips_turn": 292.0,
+       "shoulders_turn": 313.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 4.2,
+       "net_m": -0.04
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.935,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Tackle_Sideline_10_D4__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.96,
+     "travel_dir_deg": -50.0,
+     "turn_deg": -450.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.87,
+       "turn": -450.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 2.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.06,
+      "spin": {
+       "hips_turn": -450.0,
+       "shoulders_turn": -462.0,
+       "over_s": 1.73,
+       "path_turn": 76.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 1.7,
+       "net_m": -3.06
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier shoved at the sideline, both stay up",
+    "desc": "Starts at contact: P02 shoves P01 (carrier, ball in arms) out of bounds at 0.0-0.2 s; P01 stumbles and spins around from the push while P02 pulls up and turns back; nobody goes down.",
+    "verdict": "usable",
+    "use": "sideline push-out / run out of bounds finish (follow-through after the shove)",
+    "notes": "Short (1.8 s) and starts in contact, so it needs a lead-in. P01's turn is from the shove, not a spin move.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Defense_Stance_Var1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\2013_FE_Defense_Stance_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defense_Stance_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defensive two-point stance pose",
+    "desc": "Single-frame pose: P01 in a defensive two-point stance, knees bent, hands near his thighs, slight stagger.",
+    "verdict": "usable",
+    "use": "held pre-snap pose for a defender (linebacker/DB) before the snap",
+    "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Stance_Var1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\2013_FE_LB_Stance_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Stance_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.827,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Linebacker stance pose (deep)",
+    "desc": "Single-frame pose: P01 in a deep linebacker squat, hands in front of his knees.",
+    "verdict": "usable",
+    "use": "held pre-snap linebacker stance",
+    "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Stance_Var2",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\2013_FE_LB_Stance_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Stance_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.822,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Linebacker stance pose (deep, arms loose)",
+    "desc": "Single-frame pose: P01 in a deep linebacker squat with arms hanging loose in front.",
+    "verdict": "usable",
+    "use": "held pre-snap linebacker stance (variant)",
+    "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Stance_Var3",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\2013_FE_LB_Stance_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Stance_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.924,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Linebacker stance pose (staggered)",
+    "desc": "Single-frame pose: P01 in a taller staggered stance, one foot back, leaning forward with hands near his front knee.",
+    "verdict": "usable",
+    "use": "held pre-snap linebacker stance (variant)",
+    "notes": "Pose only (0.1 s); use as a held stance or blend target.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the player closes on the carrier and misses (1.0 m)",
+   "auto_desc": "P01 (carrier): moves 6.1 m back and left, turns 67 deg left, holds an arm out straight at 2.13 s, ends standing. P02 (player): moves 13.5 m to his right, turns 76 deg right, misses P01 at 2.27 s, secures the ball at 2.30 s, ends standing. P03 (receiver): moves 8.2 m forward, secures the ball at 1.23 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.14,
+     "travel_dir_deg": 147.0,
+     "turn_deg": 67.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.13,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "backpedal": {
+       "dist": 6.14
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.37,
+      "spin": {
+       "hips_turn": 174.0,
+       "shoulders_turn": 174.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.7,
+       "net_m": 3.37
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.49,
+     "travel_dir_deg": -117.0,
+     "turn_deg": -76.0,
+     "peak_speed": 6.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.3,
+       "hands_together_t": 2.2,
+       "hands_gap": 0.25
+      },
+      "whiff": {
+       "t": 2.27,
+       "on": "P01",
+       "closest": 0.98,
+       "closest_reach": 0.38,
+       "closing_speed": 5.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -11.99,
+      "spin": {
+       "hips_turn": -150.0,
+       "shoulders_turn": -129.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.9,
+       "net_m": -11.99
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Lt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.23,
+     "travel_dir_deg": 20.0,
+     "turn_deg": -7.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.23,
+       "hands_together_t": 0.93,
+       "hands_gap": 0.49
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.82,
+      "spin": {
+       "hips_turn": -52.0,
+       "shoulders_turn": -12.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.4,
+       "net_m": 2.82
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB fakes to two backs then boots out",
+    "desc": "P01 (QB) takes the snap, fakes to P03 crossing at about 1.2 s, then fakes the end-around to P02 at about 2.3 s, and keeps going on the bootleg; P02 and P03 carry out their fakes.",
+    "verdict": "usable",
+    "use": "play-action / end-around fake with QB bootleg; backfield carry-out fakes for the RB and WR",
+    "notes": "Ball dot jumps between men during the fakes; judge by the name (QB keeps it). P02 and P03 'ball secured' tags are the fake meshes.",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Missed tackle"
+    ]
+   }
+  },
+  {
+   "capture": "End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.87,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.8 m)",
+   "auto_desc": "P01 (player): moves 8.1 m back and right, turns 76 deg right, misses P02 at 2.43 s, ends standing. P02 (receiver): moves 13.3 m back and left, turns 72 deg left, juke at 1.67 s, secures the ball at 2.43 s, ends standing. P03 (receiver): moves 6.8 m forward, juke at 0.97 s, secures the ball at 1.37 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.97,
+     "what": "juke",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.43,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.43,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.05,
+     "travel_dir_deg": -139.0,
+     "turn_deg": -76.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 2.43,
+       "on": "P02",
+       "closest": 0.79,
+       "closest_reach": 0.34,
+       "closing_speed": 5.8
+      },
+      "backpedal": {
+       "dist": 8.05
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.31,
+      "spin": {
+       "hips_turn": -172.0,
+       "shoulders_turn": -137.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.6,
+       "net_m": -5.31
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.31,
+     "travel_dir_deg": 122.0,
+     "turn_deg": 72.0,
+     "peak_speed": 6.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.43,
+       "hands_together_t": 2.33,
+       "hands_gap": 0.33
+      },
+      "juke": {
+       "t": 1.67,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.1,
+       "forward_speed": 5.4,
+       "speed": 5.8,
+       "net_lateral_m": 11.26
+      }
+     },
+     "measures": {
+      "net_lateral_m": 11.26,
+      "spin": {
+       "hips_turn": 147.0,
+       "shoulders_turn": 115.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 0.6,
+       "net_m": 11.26
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.83,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 4.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.97,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.9,
+       "speed": 4.2,
+       "net_lateral_m": -2.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.13,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 21.0,
+       "over_s": 0.83,
+       "path_turn": 42.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.6,
+       "net_m": -2.13
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB fakes to two backs then boots out right",
+    "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.3 s, fakes the end-around to P02 at about 2.4 s, then runs the bootleg away; P02 and P03 carry out the fakes.",
+    "verdict": "usable",
+    "use": "play-action / end-around fake with QB bootleg; backfield carry-out fakes",
+    "notes": "First ~2.5 s matches End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt; they differ after the mesh (here the QB runs the boot). P01 is the QB, not a defender.",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Missed tackle",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "End_Arounds_Bunch_NoMotion_Handoff_to_HB_Rt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\End_Arounds_Bunch_NoMotion_Handoff_to_HB_Rt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.2,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (1.0 m)",
+   "auto_desc": "First contact at 1.33 s. P01 (player): moves 6.0 m backward, turns 90 deg right, misses P02 at 2.33 s, ends standing. P02 (receiver): moves 13.9 m back and left, turns 77 deg left, juke at 2.13 s, secures the ball at 2.03 s, ends standing. P03 (receiver): moves 8.2 m forward, secures the ball at 1.40 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 1.33,
+   "key_moments": [
+    {
+     "t": 1.33,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P03"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_HB_Rt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.0,
+     "travel_dir_deg": -179.0,
+     "turn_deg": -90.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 2.33,
+       "on": "P02",
+       "closest": 0.99,
+       "closest_reach": 0.51,
+       "closing_speed": 5.8
+      },
+      "backpedal": {
+       "dist": 6.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.07,
+      "spin": {
+       "hips_turn": -178.0,
+       "shoulders_turn": -159.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 2.3,
+       "net_m": -0.07
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_HB_Rt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.9,
+     "travel_dir_deg": 127.0,
+     "turn_deg": 77.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.03,
+       "hands_together_t": 1.77,
+       "hands_gap": 0.58
+      },
+      "juke": {
+       "t": 2.13,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.9,
+       "forward_speed": 6.3,
+       "speed": 6.5,
+       "net_lateral_m": 11.09
+      }
+     },
+     "measures": {
+      "net_lateral_m": 11.09,
+      "spin": {
+       "hips_turn": 157.0,
+       "shoulders_turn": 141.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.6,
+       "net_m": 11.09
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_HB_Rt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.22,
+     "travel_dir_deg": -14.0,
+     "turn_deg": -12.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.05,
+      "spin": {
+       "hips_turn": 50.0,
+       "shoulders_turn": 20.0,
+       "over_s": 1.23,
+       "path_turn": 40.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.2,
+       "net_m": -2.05
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB handoff to HB with end-around fake",
+    "desc": "P01 (QB) takes the snap and meshes with P03 (HB) crossing at about 1.3-1.4 s, then shows the end-around fake to P02 at about 2.0-2.3 s and finishes standing with hands at his chest.",
+    "verdict": "usable",
+    "use": "run play handoff to the HB with an end-around/jet fake carry-out; QB carry-out after handoff",
+    "notes": "Ball dot is unreliable through the meshes. P01 is the QB, not a would-be tackler.",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Missed tackle",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.87,
+   "n_men": 3,
+   "auto_title": "Contested catch: the receiver secures the ball at 2.8 s, the defender stays up",
+   "auto_desc": "First contact at 2.13 s. P01 (receiver): moves 6.4 m backward, turns 267 deg left, juke at 2.93 s, secures the ball at 2.80 s, ends standing. P02 (defender): moves 16.3 m to his right, turns 63 deg right, ends standing. P03 (receiver): moves 8.2 m forward, secures the ball at 1.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P02 truncated"
+   ],
+   "first_contact_s": 2.13,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.8,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.93,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.36,
+     "travel_dir_deg": 170.0,
+     "turn_deg": 267.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.8,
+       "hands_together_t": 2.67,
+       "hands_gap": 0.29
+      },
+      "juke": {
+       "t": 2.93,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 2.9,
+       "forward_speed": 0.6,
+       "speed": 2.9,
+       "net_lateral_m": 1.13
+      },
+      "backpedal": {
+       "dist": 6.36
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.13,
+      "spin": {
+       "hips_turn": 182.0,
+       "shoulders_turn": 196.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.9,
+       "net_m": 1.13
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 16.32,
+     "travel_dir_deg": -105.0,
+     "turn_deg": -63.0,
+     "peak_speed": 7.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -15.79,
+      "spin": {
+       "hips_turn": -150.0,
+       "shoulders_turn": -129.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.9,
+       "net_m": -15.79
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "truncated"
+     ]
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Lt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.23,
+     "travel_dir_deg": 20.0,
+     "turn_deg": -7.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.23,
+       "hands_together_t": 0.93,
+       "hands_gap": 0.49
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.82,
+      "spin": {
+       "hips_turn": -52.0,
+       "shoulders_turn": -12.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.4,
+       "net_m": 2.82
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB end-around handoff to WR (left)",
+    "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.2 s, then hands off to P02 (end-around WR) at about 2.1-2.8 s; P02's data stops shortly after the exchange.",
+    "verdict": "usable",
+    "use": "end-around / reverse handoff from the QB to a WR, with a fake to the back first",
+    "notes": "usable window: 0.0-2.9 s",
+    "detector_wrong": [
+     "auto: Contested catch",
+     "role: P01 receiver (he is the QB)",
+     "role: P02 defender (he is the end-around WR)"
+    ]
+   }
+  },
+  {
+   "capture": "End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.87,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (1.1 m)",
+   "auto_desc": "P01 (player): moves 5.9 m backward, turns 85 deg right, misses P02 at 2.40 s, ends standing. P02 (receiver): moves 13.3 m back and left, turns 72 deg left, juke at 1.67 s, secures the ball at 2.43 s, ends standing. P03 (receiver): moves 6.8 m forward, juke at 0.97 s, secures the ball at 1.37 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.97,
+     "what": "juke",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.43,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.91,
+     "travel_dir_deg": -177.0,
+     "turn_deg": -85.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 2.4,
+       "on": "P02",
+       "closest": 1.09,
+       "closest_reach": 0.32,
+       "closing_speed": 5.8
+      },
+      "backpedal": {
+       "dist": 5.91
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.33,
+      "spin": {
+       "hips_turn": -170.0,
+       "shoulders_turn": -132.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.9,
+       "net_m": -0.33
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.31,
+     "travel_dir_deg": 122.0,
+     "turn_deg": 72.0,
+     "peak_speed": 6.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.43,
+       "hands_together_t": 2.33,
+       "hands_gap": 0.33
+      },
+      "juke": {
+       "t": 1.67,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.1,
+       "forward_speed": 5.4,
+       "speed": 5.8,
+       "net_lateral_m": 11.26
+      }
+     },
+     "measures": {
+      "net_lateral_m": 11.26,
+      "spin": {
+       "hips_turn": 147.0,
+       "shoulders_turn": 115.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 0.6,
+       "net_m": 11.26
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_End_Arounds_Bunch_NoMotion_Handoff_to_WR_Rt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.83,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 4.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.97,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.9,
+       "speed": 4.2,
+       "net_lateral_m": -2.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.13,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 21.0,
+       "over_s": 0.83,
+       "path_turn": 42.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.6,
+       "net_m": -2.13
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB end-around handoff to WR (right)",
+    "desc": "P01 (QB) takes the snap, fakes to P03 at about 1.3 s, then hands to P02 (end-around WR) at about 2.4 s; P02 runs off with it and P01 settles.",
+    "verdict": "usable",
+    "use": "end-around / reverse handoff from the QB to a WR, with a fake to the back first",
+    "notes": "First ~2.5 s matches End_Arounds_Bunch_NoMotion_Fake_to_Both_Boot_Exit_Rt; differs after the mesh (QB stays home here).",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Missed tackle",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "FATIGUED_STANCE_CENTER",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\FATIGUED_STANCE_CENTER.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.97,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_FATIGUED_STANCE_CENTER__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -0.0,
+       "shoulders_turn": -1.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tired center over the ball",
+    "desc": "P01 (center) crouches over the ball with hands on it, breathing heavily with small body heaves, without moving.",
+    "verdict": "usable",
+    "use": "center pre-snap idle late in a drive / fatigued state",
+    "notes": "Ends in the same crouched snap stance it starts in (loops).",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_HB_Rt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_HB_Rt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.23,
+   "n_men": 3,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.9 m)",
+   "auto_desc": "First contact at 1.93 s. P01 (player): moves 6.7 m backward, turns 103 deg right, misses P03 at 1.30 s, ends standing. P02 (player): moves 16.5 m forward, cut at 0.63 s, ends standing. P03 (receiver): moves 10.4 m forward, secures the ball at 1.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 1.93,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_HB_Rt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.68,
+     "travel_dir_deg": 168.0,
+     "turn_deg": -103.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.3,
+       "on": "P03",
+       "closest": 0.88,
+       "closest_reach": 0.29,
+       "closing_speed": 7.6
+      },
+      "backpedal": {
+       "dist": 6.68
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.42,
+      "spin": {
+       "hips_turn": -194.0,
+       "shoulders_turn": -200.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 2.7,
+       "net_m": 1.42
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_HB_Rt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 16.52,
+     "travel_dir_deg": 12.0,
+     "turn_deg": -35.0,
+     "peak_speed": 6.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.63,
+       "path_turn": 37.0,
+       "body_turn": 39.0,
+       "side": "left",
+       "speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.3,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -69.0,
+       "over_s": 1.9,
+       "path_turn": 56.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.3,
+       "net_m": 3.3
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.934,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_HB_Rt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.41,
+     "travel_dir_deg": -8.0,
+     "turn_deg": 10.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.39,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": 38.0,
+       "over_s": 1.27,
+       "path_turn": 50.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.4,
+       "net_m": -1.39
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "I-form handoff to HB with motion-man fake",
+    "desc": "P01 (QB) takes the snap, turns and hands to P03 (HB) at about 1.3 s, then shows the end-around fake to P02 (motion WR) at about 1.9 s and finishes holding the fake at his chest.",
+    "verdict": "usable",
+    "use": "I-formation run handoff to the HB with a jet/end-around fake carry-out",
+    "notes": "P01 is the QB; his 'miss' of P03 is the handoff mesh.",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Missed tackle"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.8,
+   "n_men": 3,
+   "auto_title": "Contested catch: the receiver secures the ball at 2.1 s, the defender stays up",
+   "auto_desc": "First contact at 1.97 s. P01 (defender): moves 6.8 m backward, turns 262 deg left, misses P03 at 1.33 s, ends standing. P02 (receiver): moves 16.9 m forward, juke at 3.17 s, secures the ball at 2.10 s, ends standing. P03 (receiver): moves 8.8 m forward, secures the ball at 1.37 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": 1.97,
+   "key_moments": [
+    {
+     "t": 1.33,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P03"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.1,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.84,
+     "travel_dir_deg": 159.0,
+     "turn_deg": 262.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.33,
+       "on": "P03",
+       "closest": 0.9,
+       "closest_reach": 0.61,
+       "closing_speed": 6.8
+      },
+      "backpedal": {
+       "dist": 6.84
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.42,
+      "spin": {
+       "hips_turn": 190.0,
+       "shoulders_turn": 208.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.7,
+       "net_m": 2.42
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 16.91,
+     "travel_dir_deg": -19.0,
+     "turn_deg": 37.0,
+     "peak_speed": 6.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.1,
+       "hands_together_t": 1.97,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 3.17,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 6.7,
+       "speed": 6.8,
+       "net_lateral_m": -5.38
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.38,
+      "spin": {
+       "hips_turn": 92.0,
+       "shoulders_turn": 79.0,
+       "over_s": 1.87,
+       "path_turn": 69.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.6,
+       "net_m": -5.38
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Handoff_End_Arounds_I_Form_AutoMotion_Handoff_to_WR_Lt__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.83,
+     "travel_dir_deg": 22.0,
+     "turn_deg": 4.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.37,
+      "spin": {
+       "hips_turn": 50.0,
+       "shoulders_turn": 44.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.4,
+       "net_m": 3.37
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "I-form end-around handoff to WR",
+    "desc": "P01 (QB) takes the snap, fakes to P03 (HB) at about 1.3 s, then hands to P02 (motion WR) on the end-around at about 2.0-2.1 s; P02 runs off with the ball.",
+    "verdict": "usable",
+    "use": "I-formation end-around / jet handoff to a WR with a fake to the HB first",
+    "notes": "Roles are off: P01 is the QB, not a defender.",
+    "detector_wrong": [
+     "whiff (QB's handoff/fake mesh, not a missed tackle)",
+     "auto: Contested catch",
+     "role: P01 defender (he is the QB)"
+    ]
+   }
+  },
+  {
+   "capture": "Idle_Preplay_Master_LB",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Idle_Preplay_Master_LB.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Idle_PrePlay_LB']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Idle_PrePlay_LB"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Idle_Preplay_Master_LB__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 5.0,
+       "shoulders_turn": 3.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.888,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Linebacker pre-snap idle (copy)",
+    "desc": "P01 holds a crouched linebacker stance with small idle sway for 2.9 s.",
+    "verdict": "duplicate",
+    "use": "same as Idle_PrePlay_LB",
+    "notes": "duplicate of Idle_PrePlay_LB (same path and poses, pelvis about 3 cm lower; Idle_PrePlay_LB is the loaded one).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNMAY04_1402_1_7_stance2release",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MADNMAY04_1402_1_7_stance2release.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.5 m, turns 65 deg right",
+   "auto_desc": "P01 (player): moves 1.5 m to his right, turns 65 deg right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNMAY04_1402_1_7_stance2release__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.5,
+     "travel_dir_deg": -72.0,
+     "turn_deg": -65.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.42,
+      "spin": {
+       "hips_turn": -87.0,
+       "shoulders_turn": -83.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.5,
+       "net_m": -1.42
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.823,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Receiver release off the line",
+    "desc": "P01 starts from an upright two-point stance and releases off the line, dropping his hips and stepping to his right with an arm swipe, ending low in his first strides.",
+    "verdict": "usable",
+    "use": "WR/TE release off the line of scrimmage at the snap (outside release vs press)",
+    "notes": "Short (1 s); ends mid-stride, so blend into a route run.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNOCT04_0052_1_3_Pre_Play_Transition_Jog_D4_To_FB_Stance",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MADNOCT04_0052_1_3_Pre_Play_Transition_Jog_D4_To_FB_Stance.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.13,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.8 m, turns 107 deg left",
+   "auto_desc": "P01 (player): moves 1.8 m forward, turns 107 deg left, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_MADNOCT04_0052_1_3_Pre_Play_Transition_Jog_D4_To_FB_Stance__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 1.83,
+     "travel_dir_deg": -28.0,
+     "turn_deg": 107.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.85,
+      "spin": {
+       "hips_turn": 111.0,
+       "shoulders_turn": 121.0,
+       "over_s": 0.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.0,
+       "net_m": -0.85
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog into fullback three-point stance",
+    "desc": "P01 jogs in, turns about 107 deg to his left and drops into a fullback three-point stance with one hand down, ending set.",
+    "verdict": "usable",
+    "use": "fullback breaking the huddle and getting set in the I-formation",
+    "notes": "Ends set in the three-point stance (hand down); the ball dot at the end is his down hand.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_DB_Jog_D3",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_DB_Jog_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.17,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.7 m",
+   "auto_desc": "P01 (player): moves 2.7 m to his left, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_DB_Jog_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.67,
+     "travel_dir_deg": 67.0,
+     "turn_deg": -8.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.67,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -9.0,
+       "over_s": 0.83,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.0,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.839,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap lateral jog (copy)",
+    "desc": "P01 in a slight crouch moves 2.7 m to his left with shuffle/jog steps while still facing forward.",
+    "verdict": "duplicate",
+    "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3",
+    "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3 (identical sheet and measures).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_DB_Jog_D5",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_DB_Jog_D5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Jog backward 2.4 m",
+   "auto_desc": "P01 (player): moves 2.4 m backward, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_DB_Jog_D5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.37,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -0.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.18,
+      "spin": {
+       "hips_turn": 4.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.33,
+       "path_turn": 1.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.18
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.839,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap backpedal jog (copy)",
+    "desc": "P01 backpedals 2.4 m in a crouched DB posture, still facing forward.",
+    "verdict": "duplicate",
+    "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5",
+    "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5 (same path and poses, pelvis about 3 cm lower).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_DB_Run_D3",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_DB_Run_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Run to his left 4.8 m",
+   "auto_desc": "P01 (player): moves 4.8 m to his left, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_DB_Run_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.75,
+     "travel_dir_deg": 61.0,
+     "turn_deg": -1.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 4.75,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.14,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -8.0,
+       "over_s": 0.77,
+       "path_turn": 1.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 0.0,
+       "net_m": 4.14
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.77,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap fast lateral move (copy)",
+    "desc": "P01 moves 4.8 m to his left quickly in a slight crouch while facing forward.",
+    "verdict": "duplicate",
+    "use": "same as MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3",
+    "notes": "duplicate of MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3 (same path and poses, pelvis about 3 cm lower).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_DB_Walk_D5",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_DB_Walk_D5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.5 m",
+   "auto_desc": "P01 (player): moves 1.5 m backward, holds an arm out straight at 0.60 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_DB_Walk_D5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.47,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -5.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.6,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.09,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": -4.0,
+       "over_s": 0.67,
+       "path_turn": 9.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.09
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap backpedal walk (copy)",
+    "desc": "P01 walks backward 1.5 m in a slight crouch, facing forward.",
+    "verdict": "duplicate",
+    "use": "same as MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5",
+    "notes": "duplicate of MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5 (identical sheet and measures). The 'arm extended' tag is just an arm swing.",
+    "detector_wrong": [
+     "arm_extended"
+    ]
+   }
+  }
+ ]
+}

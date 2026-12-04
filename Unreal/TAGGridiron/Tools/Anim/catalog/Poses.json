@@ -1,0 +1,1873 @@
+{
+ "NonBC_OFP_TacklePose_wHandGrab": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_NonBC_OFP_TacklePose_wHandGrab__P01",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 1.02,
+     "head": 1.45,
+     "chest": 1.36,
+     "chest_up": -0.71,
+     "knee": 0.68,
+     "hand": 1.21
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "leap": {
+      "t": 0.03,
+      "air_s": 0.07,
+      "low_foot_max": 0.65,
+      "speed": 0.0
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 1.02
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.65,
+      "frames_both_up": 2
+     },
+     "arm_straightest": {
+      "ratio": 0.923,
+      "arm": "L"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.03,
+    "what": "leap",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: standing",
+  "auto_desc": "P01 (carrier): leap at 0.03 s, ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_BC_CoverBallCurledUp_Pose": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_BC_CoverBallCurledUp_Pose__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.2,
+     "head": 0.34,
+     "chest": 0.25,
+     "chest_up": 0.55,
+     "knee": 0.07,
+     "hand": 0.3
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "carrier",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.2
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.785,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_BackSplatOnGround": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_BackSplatOnGround",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.2,
+     "chest": 0.11,
+     "chest_up": 0.98,
+     "knee": 0.21,
+     "hand": 0.04
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.7,
+     "pre_score": 0.7
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.933,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on back",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_FaceDownFalling": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_FaceDownFalling",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "unclear",
+    "end_heights": {
+     "pelvis": 0.79,
+     "head": 0.79,
+     "chest": 0.87,
+     "chest_up": -0.97,
+     "knee": 0.3,
+     "hand": 0.32
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.68,
+     "pre_score": 0.68
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.79
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.06,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.94,
+      "arm": "L"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: unclear",
+  "auto_desc": "P01 (player): ends unclear.",
+  "review": [
+   "ambiguous end state: P01"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Pose: pitching forward to fall face-down",
+   "desc": "Single pose of P01 bent sharply forward with his arms reaching toward the ground, the start of a face-down fall.",
+   "verdict": "usable",
+   "use": "pose key for a non-carrier falling face-first (blend target for falls)",
+   "notes": "Single pose (0.07 s).",
+   "batch": "low_all_020"
+  }
+ },
+ "OFP_NonBC_FrontSplatOnGround": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_FrontSplatOnGround",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.21,
+     "chest": 0.28,
+     "chest_up": -0.91,
+     "knee": 0.07,
+     "hand": 0.02
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.39,
+     "pre_score": 0.39
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.15
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.556,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_LeftSideFalling": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_LeftSideFalling",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.47,
+     "head": 0.38,
+     "chest": 0.45,
+     "chest_up": -0.69,
+     "knee": 0.04,
+     "hand": 0.04
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.55,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.47
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.896,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on all fours",
+  "auto_desc": "P01 (player): ends on all fours.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_OnBackFalling": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_OnBackFalling",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.36,
+     "head": 0.8,
+     "chest": 0.65,
+     "chest_up": 0.6,
+     "knee": 0.26,
+     "hand": 0.12
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.69,
+     "pre_score": 0.69
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.36
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.922,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_RightSideFalling": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_RightSideFalling",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.39,
+     "head": 0.64,
+     "chest": 0.62,
+     "chest_up": -0.35,
+     "knee": 0.01,
+     "hand": 0.06
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.57,
+     "pre_score": 0.57
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on all fours"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.39
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.779,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on all fours",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on all fours.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_RollPose": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_RollPose__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.29,
+     "chest": 0.14,
+     "chest_up": 1.0,
+     "knee": 0.59,
+     "hand": 0.5
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.5,
+     "pre_score": 0.5
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.737,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on back",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_RollSidePose": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_RollSidePose",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.2,
+     "head": 0.32,
+     "chest": 0.24,
+     "chest_up": 0.45,
+     "knee": 0.33,
+     "hand": 0.26
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.2
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.755,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_NonBC_UprightFalling": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_NonBC_UprightFalling",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 0.9,
+     "head": 1.45,
+     "chest": 1.36,
+     "chest_up": -0.05,
+     "knee": 0.55,
+     "hand": 0.86
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.7,
+     "pre_score": 0.7
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "player",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.9
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.05,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.831,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: standing",
+  "auto_desc": "P01 (player): ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_OnGround_LeftSide_v2": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_OnGround_LeftSide_v2",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.27,
+     "head": 0.15,
+     "chest": 0.26,
+     "chest_up": -0.73,
+     "knee": 0.07,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.29,
+     "pre_score": 0.29
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.27
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.666,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [],
+  "priority": null
+ },
+ "OFP_OnGround_RightSide": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_OFP_OnGround_RightSide",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "on side",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.35,
+     "chest": 0.27,
+     "chest_up": 0.34,
+     "knee": 0.09,
+     "hand": 0.07
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.55,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on side"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.998,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: on side",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on side.",
+  "review": [],
+  "priority": null
+ },
+ "org_tackle_Tackle_Neu_12_D6_HeadRight_V1": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P02": {
+    "asset": "A_TAG_Pack_org_tackle_Tackle_Neu_12_D6_HeadRight_V1__P02",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "crouched",
+    "end_heights": {
+     "pelvis": 0.77,
+     "head": 1.16,
+     "chest": 1.12,
+     "chest_up": -0.63,
+     "knee": 0.39,
+     "hand": 0.93
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.47,
+     "pre_score": 0.47
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": {
+     "role": "tackler",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.77
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.05,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.878,
+      "arm": "R"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: crouched",
+  "auto_desc": "P02 (player): ends crouched.",
+  "review": [],
+  "priority": null
+ },
+ "org_tackle_Thud_Tackle_D1_HeadLeft_v1": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P02": {
+    "asset": "A_TAG_Pack_org_tackle_Thud_Tackle_D1_HeadLeft_v1__P02",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 0.85,
+     "head": 1.38,
+     "chest": 1.28,
+     "chest_up": -0.25,
+     "knee": 0.4,
+     "hand": 1.26
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.43,
+     "pre_score": 0.43
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "tackler",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.85
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.06,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.881,
+      "arm": "L"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: standing",
+  "auto_desc": "P02 (carrier): ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "org_tackle_Thud_Tackle_D5_v2": {
+  "category": "Poses",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_org_tackle_Thud_Tackle_D5_v2__P01",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 0.91,
+     "head": 1.48,
+     "chest": 1.37,
+     "chest_up": -0.13,
+     "knee": 0.46,
+     "hand": 1.22
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.29,
+     "pre_score": 0.29
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": {
+     "role": "tackler",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.91
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.05,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.747,
+      "arm": "L"
+     }
+    },
+    "loop": {
+     "pose_diff_m": 0.0,
+     "vel_diff": 0.0,
+     "clean": true
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: standing",
+  "auto_desc": "P01 (carrier): ends standing.",
+  "review": [],
+  "priority": null
+ }
+}

@@ -1,0 +1,3031 @@
+{
+ "batch": "low_all_015",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_015.json",
+ "items": [
+  {
+   "capture": "Turn_NonBC_Agile_Bkpd_to_Fwd_90_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_Bkpd_to_Fwd_90_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Run to his left 5.2 m, turns 111 deg left",
+   "auto_desc": "P01 (player): moves 5.2 m to his left, turns 111 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_Bkpd_to_Fwd_90_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.24,
+     "travel_dir_deg": 107.0,
+     "turn_deg": 111.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.01,
+      "spin": {
+       "hips_turn": 113.0,
+       "shoulders_turn": 99.0,
+       "over_s": 1.2,
+       "path_turn": 87.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 0.9,
+       "net_m": 5.01
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, turn left, run forward",
+    "desc": "P01 starts in a low backpedal facing right, drifts back, then opens to his left and runs upfield (about 90-110 deg turn), rising to full height by 0.6 s.",
+    "verdict": "usable",
+    "use": "DB/LB backpedal breaking on a ball or route to his left; defender transition from bail to pursuit.",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_Crouch_to_Fwd_0_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_Crouch_to_Fwd_0_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): moves 0.7 m forward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_Crouch_to_Fwd_0_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.68,
+     "travel_dir_deg": -20.0,
+     "turn_deg": -20.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.23,
+      "spin": {
+       "hips_turn": -31.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.3,
+       "net_m": -0.23
+      },
+      "air": {
+       "lower_foot_max": 0.33,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouch, first drive step forward",
+    "desc": "P01 fires out of a crouch straight ahead with a long first drive step, staying low (pelvis about 0.7 m) through the end of the 0.47 s clip.",
+    "verdict": "usable",
+    "use": "First step out of a two-point crouch going straight ahead (defender or blocker get-off); needs a run to follow.",
+    "notes": "Short transition clip; moves about half a metre, so 'in place' is loose but harmless.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_Crouch_to_Fwd_90_L2L",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_Crouch_to_Fwd_90_L2L.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "Turns 70 deg right in place",
+   "auto_desc": "P01 (player): turns 70 deg right, ends crouched.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_Crouch_to_Fwd_90_L2L__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.48,
+     "travel_dir_deg": -86.0,
+     "turn_deg": -70.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.48,
+      "spin": {
+       "hips_turn": -75.0,
+       "shoulders_turn": -62.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.6,
+       "net_m": -0.48
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouch, open 90 to his right",
+    "desc": "P01 starts in a low crouch facing right and turns roughly 70-90 deg to his right while staying low, ending in a crouch facing the new way.",
+    "verdict": "usable",
+    "use": "Low-to-low 90 deg reorientation from a ready crouch (LB/DL redirect to his right).",
+    "notes": "Short (0.57 s) and truncated; plays as a transition only.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_Fwd_to_Bkpd_180_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_Fwd_to_Bkpd_180_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): moves 0.7 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_Fwd_to_Bkpd_180_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.73,
+     "travel_dir_deg": -14.0,
+     "turn_deg": -2.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.17,
+      "spin": {
+       "hips_turn": -13.0,
+       "shoulders_turn": -5.0,
+       "over_s": 0.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.5,
+       "net_m": -0.17
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.944,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Forward steps, plant, backpedal",
+    "desc": "P01 takes a short step forward facing right, plants, and reverses into a backpedal while still facing right, ending near where he started.",
+    "verdict": "usable",
+    "use": "DB/LB coming forward then retreating into a backpedal (read play-action, bail).",
+    "notes": "The 180 is a change of travel direction, not a body turn.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_SSR_to_Bkpd_135_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_SSR_to_Bkpd_135_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.93,
+   "n_men": 1,
+   "auto_title": "Cut to his right at 2.7 m/s (path turns 68 deg)",
+   "auto_desc": "P01 (player): moves 3.9 m back and left, turns 93 deg left, cut at 0.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_SSR_to_Bkpd_135_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.93,
+     "travel_dir_deg": 137.0,
+     "turn_deg": 93.0,
+     "peak_speed": 6.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.2,
+       "path_turn": -68.0,
+       "body_turn": 72.0,
+       "side": "right",
+       "speed": 2.7
+      },
+      "backpedal": {
+       "dist": 3.93
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.67,
+      "spin": {
+       "hips_turn": 93.0,
+       "shoulders_turn": 100.0,
+       "over_s": 0.9,
+       "path_turn": 80.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 5.2,
+       "peak_right_ms": 0.0,
+       "net_m": 2.67
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.931,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shuffle start, turn and run back-left",
+    "desc": "P01 starts mid-stride facing right, turns about 90 deg to his left and runs diagonally back and to his left, facing his path.",
+    "verdict": "usable",
+    "use": "Defender turning to run deep at 135 deg from his facing (zone drop, carrying a vertical).",
+    "notes": "He turns and runs; he does not backpedal. Very close in path to Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H but starts from a stride instead of a stand.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_SSR_to_Fwd_270_L2L",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_SSR_to_Fwd_270_L2L.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.6 m, turns 174 deg right",
+   "auto_desc": "P01 (player): moves 1.6 m to his right, turns 174 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_SSR_to_Fwd_270_L2L__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.56,
+     "travel_dir_deg": -120.0,
+     "turn_deg": -174.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.35,
+      "spin": {
+       "hips_turn": -174.0,
+       "shoulders_turn": -178.0,
+       "over_s": 0.93,
+       "path_turn": 66.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.5,
+       "net_m": -1.35
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shuffle right, swing round, run back",
+    "desc": "P01 starts facing right, steps toward his right, then keeps turning to his right until he faces left and runs that way, about 175 deg of body turn over 1 s.",
+    "verdict": "usable",
+    "use": "Defender reversing direction through a long turn (chasing a carrier who cut back behind him).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_SSR_to_Fwd_90_L2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_SSR_to_Fwd_90_L2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Run forward 2.5 m",
+   "auto_desc": "P01 (player): moves 2.5 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_SSR_to_Fwd_90_L2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.47,
+     "travel_dir_deg": -11.0,
+     "turn_deg": -8.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.45,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.3,
+       "path_turn": 40.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 2.2,
+       "net_m": -0.45
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shuffle right, break forward",
+    "desc": "P01 drifts a step to his right (down the frame) while facing right, then breaks forward and runs straight ahead, rising from low to high.",
+    "verdict": "usable",
+    "use": "Defender shuffling laterally then driving downhill on the ball (LB fill, DB break forward).",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Sprint back and left 3.8 m, turns 90 deg left",
+   "auto_desc": "P01 (player): moves 3.8 m back and left, turns 90 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.82,
+     "travel_dir_deg": 139.0,
+     "turn_deg": 90.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.82
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.48,
+      "spin": {
+       "hips_turn": 105.0,
+       "shoulders_turn": 62.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 4.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.48
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Stand, turn left and run back-left",
+    "desc": "P01 starts standing facing right, opens to his left and runs diagonally back and left, facing his path, about 3.8 m in 1 s.",
+    "verdict": "usable",
+    "use": "Defender opening his hips left to turn and run deep (zone drop, chasing a deep route).",
+    "notes": "Turns and runs rather than backpedalling.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Turn_NonBC_BigGuy_Stand_to_Fwd_180_Low",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_BigGuy_Stand_to_Fwd_180_Low.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Jog backward 3.2 m, turns 163 deg right",
+   "auto_desc": "P01 (player): moves 3.2 m backward, turns 163 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_BigGuy_Stand_to_Fwd_180_Low__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.17,
+     "travel_dir_deg": -170.0,
+     "turn_deg": -163.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.57,
+      "spin": {
+       "hips_turn": -163.0,
+       "shoulders_turn": -176.0,
+       "over_s": 1.23,
+       "path_turn": 17.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.2,
+       "net_m": -0.57
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.843,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Big man turns around and jogs",
+    "desc": "P01 (big-man style) starts standing facing right, turns about 165 deg to his right and jogs off the other way, facing where he goes.",
+    "verdict": "usable",
+    "use": "Lineman turning to chase back the other way (pursuit after a reverse, jogging back).",
+    "notes": "He faces his travel after the turn; 'jog backward' means opposite his start facing, not a backpedal.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Bruiser_SSL_to_SSR_180_L2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Bruiser_SSL_to_SSR_180_L2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Sprint to his right 5.0 m, turns 76 deg right",
+   "auto_desc": "P01 (player): moves 5.0 m to his right, turns 76 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Bruiser_SSL_to_SSR_180_L2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.99,
+     "travel_dir_deg": -112.0,
+     "turn_deg": -76.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.64,
+      "spin": {
+       "hips_turn": -95.0,
+       "shoulders_turn": -57.0,
+       "over_s": 1.17,
+       "path_turn": 178.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 4.5,
+       "net_m": -4.64
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Big man redirects, runs to his right",
+    "desc": "P01 starts low facing right with a small step to his left, then reverses and turns about 80 deg to his right, running 5 m toward his original right and rising to full height.",
+    "verdict": "usable",
+    "use": "Heavy defender reversing from a step left to pursue to his right.",
+    "notes": "After the reverse he turns and runs rather than staying square in a side shuffle, so it suits pursuit better than a pure shuffle reversal.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Bruiser_Stand_to_Bkpd_135_H2H",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Bruiser_Stand_to_Bkpd_135_H2H.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.97,
+   "n_men": 1,
+   "auto_title": "Sprint back and right 3.6 m, turns 91 deg right",
+   "auto_desc": "P01 (player): moves 3.6 m back and right, turns 91 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Bruiser_Stand_to_Bkpd_135_H2H__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.6,
+     "travel_dir_deg": -142.0,
+     "turn_deg": -91.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.23,
+      "spin": {
+       "hips_turn": -106.0,
+       "shoulders_turn": -60.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 5.0,
+       "net_m": -2.23
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Big man turn and run back-right",
+    "desc": "P01 (bruiser style) starts in a low stand facing right, opens to his right and runs diagonally back and right, facing his path.",
+    "verdict": "usable",
+    "use": "Heavy LB/DL turning to chase back and to his right (screen pursuit, dropping into a zone).",
+    "notes": "Mirror path of Turn_NonBC_Agile_Stand_to_Bkpd_135L_H2H in a heavier style. Turns and runs, no backpedal.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "Turn_NonBC_Crouch_to_SSL_90",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\Turn_NonBC_Crouch_to_SSL_90.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.8 m, turns 57 deg left",
+   "auto_desc": "P01 (player): moves 2.8 m to his left, turns 57 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Turn_NonBC_Crouch_to_SSL_90__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.76,
+     "travel_dir_deg": 96.0,
+     "turn_deg": 57.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.76,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.74,
+      "spin": {
+       "hips_turn": 69.0,
+       "shoulders_turn": 41.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.58
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.6,
+       "net_m": 2.74
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.9,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouch, rise, move to his left",
+    "desc": "P01 dips from a crouch, rises and moves about 2.8 m to his left, turning his body roughly 45-60 deg left as he goes.",
+    "verdict": "usable",
+    "use": "Defender coming out of a stance to flow laterally to his left (LB scrape, DL stunt step).",
+    "notes": "Ball dot at the hand on the first frame is spurious; no ball in this clip.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "15b86b36f1a46adb",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\15b86b36f1a46adb.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.8,
+   "n_men": 1,
+   "auto_title": "Walk to his left 2.8 m, turns 67 deg right",
+   "auto_desc": "P01 (player): moves 2.8 m to his left, turns 67 deg right, holds an arm out straight at 6.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 6.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_15b86b36f1a46adb",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.78,
+     "travel_dir_deg": 84.0,
+     "turn_deg": -67.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 6.2,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.77,
+      "spin": {
+       "hips_turn": -141.0,
+       "shoulders_turn": -122.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.7,
+       "net_m": 2.77
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Idle pacing walk with gestures",
+    "desc": "P01 walks slowly in a loop for 6.8 s, turning back on himself and gesturing with his arms, ending with a left arm reach at 6.2 s.",
+    "verdict": "usable",
+    "use": "Sideline or between-play idle walking and milling about.",
+    "notes": "Foot slide flagged; check feet if used close to camera.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_BigLoss_Player_Sit_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_BigLoss_Player_Sit_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: sitting",
+   "auto_desc": "P01 (carrier): down at 0.00 s, ends sitting.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigLoss_Player_Sit_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.718,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sitting on the ground, leaning back",
+    "desc": "P01 sits on the turf with legs stretched out and leans back on his hands.",
+    "verdict": "usable",
+    "use": "Static pose: dejected player sitting on the field after a big loss.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. No ball; the carrier role and ball dot are wrong.",
+    "detector_wrong": [
+     "role: carrier"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_BigLoss_Player_Sit_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_BigLoss_Player_Sit_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigLoss_Player_Sit_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.52
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.618,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Seated, head down",
+    "desc": "P01 sits with thighs level and head bowed toward his hands, as if on a bench.",
+    "verdict": "usable",
+    "use": "Static pose: dejected player seated on the bench (needs a bench under him).",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. No ball; the carrier role and ball dot are wrong.",
+    "detector_wrong": [
+     "role: carrier",
+     "Single pose: crouched"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_BigWin_Coach_Var1_FP__MG01",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_BigWin_Coach_Var1_FP__MG01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2', '2013_FE_Player_Stand_Neutral_Var4_FP']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Coach_Walk_Neutral_Var1_FP__MG01",
+    "2013_FE_Injury_Bench_Var1__X01_2",
+    "2013_FE_Player_Stand_Neutral_Var4_FP"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigWin_Coach_Var1_FP__MG01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing coach, arm out",
+    "desc": "P01 stands upright with one arm held out to his left side.",
+    "verdict": "usable",
+    "use": "Static sideline coach pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Same pose as 2013_FE_Coach_Walk_Neutral_Var1_FP__MG01 and 2013_FE_Injury_Bench_Var1__X01_2 (kept this one).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_BigWin_Player_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_BigWin_Player_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigWin_Player_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.05
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, arm raised",
+    "desc": "P01 stands upright with one arm raised above his head.",
+    "verdict": "usable",
+    "use": "Static celebration pose (front end / win screen).",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_ClassicPose_RB_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_ClassicPose_RB_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_2013_FE_ClassicPose_RB_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.923,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB running pose, ball tucked",
+    "desc": "P01 is caught mid-stride with the ball tucked high and the free arm swung back.",
+    "verdict": "usable",
+    "use": "Static RB action pose for menus/loading screens.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_ClassicPose_RB_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_ClassicPose_RB_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_2013_FE_ClassicPose_RB_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.603,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "RB stiff-arm pose",
+    "desc": "P01 is low in a running stride with the ball tucked on one side and the other arm thrust straight out in front, a stiff-arm pose.",
+    "verdict": "usable",
+    "use": "Static stiff-arm pose for menus/loading screens; could serve as a key pose reference for a stiff arm.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Coach_Walk_Neutral_Var1_FP__MG01",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Coach_Walk_Neutral_Var1_FP__MG01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Injury_Bench_Var1__X01_2', '2013_FE_Player_Stand_Neutral_Var4_FP']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_BigWin_Coach_Var1_FP__MG01",
+    "2013_FE_Injury_Bench_Var1__X01_2",
+    "2013_FE_Player_Stand_Neutral_Var4_FP"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Coach_Walk_Neutral_Var1_FP__MG01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing coach, arm out (copy)",
+    "desc": "P01 stands upright with one arm held out to his left side; no walking stride.",
+    "verdict": "duplicate",
+    "use": "Static sideline coach pose.",
+    "notes": "Duplicate of 2013_FE_BigWin_Coach_Var1_FP__MG01 (identical pose). Also no stride, so it is not a walk.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Defeat_Player_HandsHips_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Defeat_Player_HandsHips_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Defeat_Player_HandsHips_Var2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Defeat_Player_HandsHips_Var2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defeat_Player_HandsHips_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.58,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, hands on hips",
+    "desc": "P01 stands upright with hands on his hips, elbows out.",
+    "verdict": "usable",
+    "use": "Static dejection pose (defeat screen, sideline after a loss).",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Very close to Var2; small arm and leg differences, so kept as a variant.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Defeat_Player_HandsHips_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Defeat_Player_HandsHips_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Defeat_Player_HandsHips_Var1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Defeat_Player_HandsHips_Var1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defeat_Player_HandsHips_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.659,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, hands on hips (variant)",
+    "desc": "P01 stands upright with hands on his hips, weight shifted slightly differently from Var1.",
+    "verdict": "usable",
+    "use": "Static dejection pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Very close to Var1; small differences, kept as a variant.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Defense_CloseUp_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Defense_CloseUp_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defense_CloseUp_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.54
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender bent-over ready crouch",
+    "desc": "P01 is bent over with torso near horizontal and arms hanging toward the ground, a defender's ready crouch.",
+    "verdict": "usable",
+    "use": "Static defender stance pose for close-ups.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. Hands do not reach the turf.",
+    "detector_wrong": [
+     "Single pose: on all fours"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Defense_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Defense_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defense_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender athletic stance",
+    "desc": "P01 stands in an athletic stance with knees bent and hands at hip height.",
+    "verdict": "usable",
+    "use": "Static defender ready pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Generic_Dejection_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Generic_Dejection_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Generic_Dejection_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.909,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Slumped standing",
+    "desc": "P01 stands slumped with arms hanging and knees slightly bent.",
+    "verdict": "usable",
+    "use": "Static dejection pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Generic_Dejection_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Generic_Dejection_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Generic_Dejection_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Dejected walk stride",
+    "desc": "P01 is caught mid-stride with his head down and hands low, walking off.",
+    "verdict": "usable",
+    "use": "Static dejection pose (walking off after a loss).",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Generic_Positive_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Generic_Positive_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Generic_Positive_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.81,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, arm forward",
+    "desc": "P01 stands upright with one forearm raised in front of him and the other arm out to the side.",
+    "verdict": "usable",
+    "use": "Static positive/celebration pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Generic_Talking_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Generic_Talking_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Generic_Talking_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, talking gesture",
+    "desc": "P01 stands with both forearms out in front, mid-gesture as if talking.",
+    "verdict": "usable",
+    "use": "Static conversation pose (sideline, huddle filler).",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Injury_Bench_Var1__X01_2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Injury_Bench_Var1__X01_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_BigWin_Coach_Var1_FP__MG01', '2013_FE_Coach_Walk_Neutral_Var1_FP__MG01', '2013_FE_Player_Stand_Neutral_Var4_FP']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_BigWin_Coach_Var1_FP__MG01",
+    "2013_FE_Coach_Walk_Neutral_Var1_FP__MG01",
+    "2013_FE_Player_Stand_Neutral_Var4_FP"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Injury_Bench_Var1__X01_2",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.04
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, arm out (copy)",
+    "desc": "P01 stands upright with one arm held out to his left side; he is not seated.",
+    "verdict": "duplicate",
+    "use": "Static standing pose.",
+    "notes": "Duplicate of 2013_FE_BigWin_Coach_Var1_FP__MG01 (identical pose). Not a bench/injury pose despite the name.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Action_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LB_Action_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Action_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.934,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "LB pursuit stride pose",
+    "desc": "P01 is caught mid-stride running, leaning forward with arms pumping.",
+    "verdict": "usable",
+    "use": "Static LB action pose for menus.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Action_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LB_Action_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Action_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "LB lunging stride pose",
+    "desc": "P01 is in a long forward stride, low, with one arm reaching forward and down as if closing on a tackle.",
+    "verdict": "usable",
+    "use": "Static LB action/tackle-approach pose for menus.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LinemanPose_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LinemanPose_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LinemanPose_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.53
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman bent-over crouch",
+    "desc": "P01 is bent over in a low crouch with one hand reaching toward the turf.",
+    "verdict": "usable",
+    "use": "Static lineman stance pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LinemanPose_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LinemanPose_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LinemanPose_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.91,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman two-point crouch",
+    "desc": "P01 is in a two-point crouch with knees bent and hands near his thighs.",
+    "verdict": "usable",
+    "use": "Static lineman two-point stance pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LinemanPose_Var3",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LinemanPose_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: unclear",
+   "auto_desc": "P01 (player): ends unclear.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LinemanPose_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.55
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman low stance, hand down",
+    "desc": "P01 is in a low lineman stance with torso forward and one hand reaching down in front.",
+    "verdict": "usable",
+    "use": "Static lineman stance pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_LinemanPose_Var4",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LinemanPose_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LinemanPose_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.885,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman firing out, arms punching",
+    "desc": "P01 is in a long forward drive stride with both arms out in front, firing off the ball.",
+    "verdict": "usable",
+    "use": "Static lineman get-off / drive-block pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": [
+     "Single pose: standing"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_LinemanPose_Var5",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_LinemanPose_Var5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LinemanPose_Var5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.66
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman three-point stance",
+    "desc": "P01 is in a three-point stance with one hand on the turf and his back flat.",
+    "verdict": "usable",
+    "use": "Static three-point stance pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Misc_Lineman_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Misc_Lineman_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Misc_Lineman_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.801,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman squat, hands up",
+    "desc": "P01 squats in a pass-set crouch with his hands up in front of his chest.",
+    "verdict": "usable",
+    "use": "Static lineman pass-set pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Misc_Lineman_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Misc_Lineman_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): holds an arm out straight at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Misc_Lineman_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Lineman lunging stride",
+    "desc": "P01 is in a forward lunging stride with one arm raised in front of his face and the other swung back.",
+    "verdict": "usable",
+    "use": "Static lineman action pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Angry_Var1",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Angry_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Angry_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.934,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, angry arms",
+    "desc": "P01 stands with forearms raised in front of his chest and one arm out to the side, an angry gesture.",
+    "verdict": "usable",
+    "use": "Static angry/frustrated pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Angry_Var2",
+   "category": "Misc",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Misc\\2013_FE_Player_Angry_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P02 (player): ends standing.",
+   "review_reasons": [
+    "quality: P02 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Angry_Var2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.849,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing, angry arms low",
+    "desc": "P02 (the only man) stands upright with forearms held out in front at waist height.",
+    "verdict": "usable",
+    "use": "Static angry/frustrated pose.",
+    "notes": "Single held frame (0.07-0.1 s), a front-end/menu pose, not motion; the very-short flag is expected. The only man is labelled P02.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

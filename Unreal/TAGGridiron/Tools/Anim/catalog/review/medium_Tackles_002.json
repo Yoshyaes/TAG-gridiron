@@ -1,0 +1,7862 @@
+{
+ "batch": "medium_Tackles_002",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Tackles_002.json",
+ "items": [
+  {
+   "capture": "Tackle_BCstumble_D7",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_BCstumble_D7.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 2,
+   "auto_title": "Tackle: the receiver is brought down at 0.2 s by the tackler from his left, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (receiver): moves 2.8 m forward and right, turns 209 deg left, secures the ball at 0.50 s, down at 0.23 s, ends on back. P02 (tackler): moves 2.4 m forward and left, turns 69 deg right, gets past P01 on his right at 0.23 s, down at 0.50 s, ends on back.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_BCstumble_D7__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.75,
+     "travel_dir_deg": -41.0,
+     "turn_deg": 209.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.23
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.5,
+       "hands_together_t": 0.0,
+       "hands_gap": 0.21
+      },
+      "goes_down": {
+       "t": 0.23,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.79,
+      "spin": {
+       "hips_turn": 209.0,
+       "shoulders_turn": 251.0,
+       "over_s": 1.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 3.8,
+       "net_m": -1.79
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.5,
+       "head_ahead": 0.56,
+       "head_over_pelvis": -0.03,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": -0.12,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_BCstumble_D7__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.42,
+     "travel_dir_deg": 33.0,
+     "turn_deg": -69.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.23,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.91,
+       "past": 1.86
+      },
+      "goes_down": {
+       "t": 0.5,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.32,
+      "spin": {
+       "hips_turn": -173.0,
+       "shoulders_turn": 119.0,
+       "over_s": 0.07,
+       "path_turn": 9.0,
+       "low_pelvis": 0.25
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 2.3,
+       "net_m": 1.32
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.8,
+       "head_ahead": 0.6,
+       "head_over_pelvis": -0.04,
+       "fall_s": 0.43,
+       "contact_first": false,
+       "hands_past_head": -0.08,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier and tackler tangle and both fall, carrier ends on his back",
+    "desc": "Already in contact at the start, P02 (tackler) comes in from the carrier's left and the carrier (P01, ball) stumbles and falls at ~0.2 s, ending on his back with his knees up. P02 goes past and down too at ~0.5 s and ends lying flat a couple of metres away; neither gets up in the 1.5 s clip.",
+    "verdict": "usable",
+    "use": "Short ugly trip-up tackle where the carrier stumbles over contact and lands on his back; tackle-set 'on back' entry for a glancing tackle.",
+    "notes": "Very short (1.5 s) and both men are already overlapping at 0.0 s. P01 is drawn holding the ball the whole time; 'ball secured' at 0.5 s is just him tucking it on the ground.",
+    "detector_wrong": [
+     "receiver role (P01 is a ball carrier, not a receiver)",
+     "beats man (P02 is the tackler falling past the carrier, not beating him)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Breakdown_D8_4Y_Right_v01",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Breakdown_D8_4Y_Right_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.77,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from the front with a dive, gets back up",
+   "auto_desc": "First contact at 0.17 s. P01 (carrier): moves 3.1 m forward, turns 158 deg left, down at 0.83 s, up at 4.50 s, ends standing. P02 (tackler): moves 7.0 m back and left, turns 287 deg left, cut at 0.37 s, leap at 2.13 s, dive at 0.10 s, down at 0.83 s, up at 2.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.17,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "dive",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.5,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Breakdown_D8_4Y_Right_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.07,
+     "travel_dir_deg": 21.0,
+     "turn_deg": 158.0,
+     "peak_speed": 7.9,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [
+      4.5
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.09,
+      "spin": {
+       "hips_turn": 250.0,
+       "shoulders_turn": 214.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 4.1,
+       "net_m": 1.09
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.3,
+       "head_ahead": 0.6,
+       "head_over_pelvis": -0.12,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.1,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Breakdown_D8_4Y_Right_v01__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.95,
+     "travel_dir_deg": 123.0,
+     "turn_deg": 287.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [
+      2.03
+     ],
+     "tags": {
+      "cut": {
+       "t": 0.37,
+       "path_turn": 50.0,
+       "body_turn": 89.0,
+       "side": "left",
+       "speed": 2.7
+      },
+      "leap": {
+       "t": 2.13,
+       "air_s": 0.07,
+       "low_foot_max": 0.32,
+       "speed": 1.4
+      },
+      "dive": {
+       "t": 0.1,
+       "speed": 3.0,
+       "head_ahead": 0.61,
+       "fall_s": 0.73,
+       "reaches_man": true
+      },
+      "goes_down": {
+       "t": 0.83,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.85,
+      "spin": {
+       "hips_turn": 161.0,
+       "shoulders_turn": 159.0,
+       "over_s": 1.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 1.8,
+       "net_m": 5.85
+      },
+      "air": {
+       "lower_foot_max": 0.32,
+       "frames_both_up": 2
+      },
+      "dive": {
+       "speed": 3.0,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.16,
+       "fall_s": 0.73,
+       "contact_first": false,
+       "hands_past_head": 0.35,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackler meets carrier head-on, both go down, carrier sits then gets up",
+    "desc": "P02 (tackler) meets the carrier (P01, ball) from the front at ~0.2 s, wraps him and drives him back and down; both are on the ground by ~0.8 s. P02 gets up at ~2.0 s and walks off; P01 sits/kneels on the turf holding the ball until ~3.8 s and is standing by ~4.5 s.",
+    "verdict": "usable",
+    "use": "Head-on wrap tackle where the carrier is driven back onto his seat and gets up slowly; tackle-into-get-up sequences.",
+    "notes": "Carrier's resting pose is low sitting/kneeling (pelvis ~0.3-0.5 m), not flat on his back. The 'dive' at 0.10 s and 'cut' at 0.37 s are the tackler lunging into the wrap; the 'leap' at 2.13 s is him standing up.",
+    "detector_wrong": [
+     "dive (P02 lunges into a wrap tackle, no dive)",
+     "cut (P02 is driving the carrier back)",
+     "leap (P02 is standing up after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_D_Win_12_D7_HeadBehind_V1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_D_Win_12_D7_HeadBehind_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.63,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.0 s by the tackler from his left, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 5.4 m to his right, down at 1.03 s, ends on back. P02 (tackler): moves 4.8 m forward, turns 63 deg right, down at 0.93 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_D_Win_12_D7_HeadBehind_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 5.41,
+     "travel_dir_deg": -79.0,
+     "turn_deg": -7.0,
+     "peak_speed": 5.0,
+     "falls_s": [
+      1.03
+     ],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 5.41,
+       "side": "right"
+      },
+      "goes_down": {
+       "t": 1.03,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.3,
+      "spin": {
+       "hips_turn": 78.0,
+       "shoulders_turn": 59.0,
+       "over_s": 0.97,
+       "path_turn": 50.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.9,
+       "net_m": -5.3
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.22,
+       "head_over_pelvis": 0.52,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.02,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_D_Win_12_D7_HeadBehind_V1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 4.79,
+     "travel_dir_deg": 6.0,
+     "turn_deg": -63.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.93
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.93,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.52,
+      "spin": {
+       "hips_turn": -121.0,
+       "shoulders_turn": -146.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 3.5,
+       "net_m": 0.52
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.8,
+       "head_ahead": 0.47,
+       "head_over_pelvis": 0.35,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle from the left, carrier falls on his back",
+    "desc": "P02 (tackler) is wrapped on the carrier (P01, ball) from his left at the start and drags him sideways; both go down at ~1.0 s and the carrier lands on his back with his legs up. P02 rises to his knees by ~2.0 s next to him.",
+    "verdict": "usable",
+    "use": "Side wrap tackle where the carrier ends on his back; tackle-set 'on back' entries.",
+    "notes": "P01's track stops at ~2.0 s (drawn faded after), so the carrier's lying pose is held from there.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_D_Win_12_D7_HeadFront_V2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_D_Win_12_D7_HeadFront_V2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.17,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from his left, ends on knees",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.7 m forward and right, down at 0.67 s, ends on knees. P02 (tackler): moves 3.1 m forward, down at 0.47 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_D_Win_12_D7_HeadFront_V2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 3.73,
+     "travel_dir_deg": -59.0,
+     "turn_deg": 5.0,
+     "peak_speed": 5.1,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.67,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.2,
+      "spin": {
+       "hips_turn": 187.0,
+       "shoulders_turn": -71.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 2.5,
+       "net_m": -3.2
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.6,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.11,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_D_Win_12_D7_HeadFront_V2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 3.09,
+     "travel_dir_deg": 16.0,
+     "turn_deg": 31.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.47
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.47,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.86,
+      "spin": {
+       "hips_turn": 62.0,
+       "shoulders_turn": 49.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.4,
+       "net_m": 0.86
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.8,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.19,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.1,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle, both sprawl, carrier pushes up to his knees",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left at the start; P02 goes down at ~0.5 s and pulls the carrier down at ~0.7 s, both sprawling flat. The carrier lies low until ~2.4 s and pushes himself up to his knees by ~3.1 s.",
+    "verdict": "usable",
+    "use": "Wrap tackle where the carrier ends low and starts to get up (on knees); good lead-in to a get-up from knees.",
+    "notes": "Whether the carrier is face-down or on his side while flat can't be settled from the sheet. P02's track stops at ~2.1 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_D_Win_D3_FBOCT_0010_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_D_Win_D3_FBOCT_0010_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.53,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.4 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.1 m forward and left, turns 121 deg right, down at 0.40 s, ends on back. P02 (tackler): moves 3.4 m forward and right, down at 0.57 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D3_FBOCT_0010_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 3.07,
+     "travel_dir_deg": 55.0,
+     "turn_deg": -121.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.4
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.4,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.53,
+      "spin": {
+       "hips_turn": -176.0,
+       "shoulders_turn": -170.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 0.5,
+       "net_m": 2.53
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.3,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.01,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D3_FBOCT_0010_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 3.44,
+     "travel_dir_deg": -52.0,
+     "turn_deg": -16.0,
+     "peak_speed": 4.4,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.57,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.69,
+      "spin": {
+       "hips_turn": -51.0,
+       "shoulders_turn": -63.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 3.2,
+       "net_m": -2.69
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.3,
+       "head_ahead": 0.6,
+       "head_over_pelvis": 0.06,
+       "fall_s": 0.47,
+       "contact_first": true,
+       "hands_past_head": 0.24,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Hit from the right knocks carrier down flat, tackler gets up",
+    "desc": "P02 (tackler) hits the carrier (P01, ball) from his right at the start; the carrier spins down at ~0.4 s and lies sprawled flat, staying down. P02 falls with him at ~0.6 s and is back on his feet by ~2.2 s.",
+    "verdict": "usable",
+    "use": "Side hit where the carrier is spun and laid flat while the tackler gets up; tackle-set 'on back' entry.",
+    "notes": "The auto read is 'on back'; the sheet shows him flat with limbs spread, consistent with that but face direction is not certain. P01's track stops at ~2.0 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_D_Win_D5_FBOCT_0011_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_D_Win_D5_FBOCT_0011_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.27,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.5 s by the tackler from behind, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.0 m forward, turns 287 deg right, juke at 0.27 s, secures the ball at 0.63 s, down at 0.50 s, ends on all fours. P02 (tackler): moves 3.9 m forward, down at 0.33 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D5_FBOCT_0011_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.05,
+     "travel_dir_deg": 26.0,
+     "turn_deg": -287.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.13,
+       "hands_gap": 0.32
+      },
+      "juke": {
+       "t": 0.27,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.5,
+       "forward_speed": 5.0,
+       "speed": 5.2,
+       "net_lateral_m": 1.79
+      },
+      "goes_down": {
+       "t": 0.5,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.79,
+      "spin": {
+       "hips_turn": -203.0,
+       "shoulders_turn": -216.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 5.1,
+       "peak_right_ms": 0.5,
+       "net_m": 1.79
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.5,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.29,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.33,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D5_FBOCT_0011_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 3.92,
+     "travel_dir_deg": 16.0,
+     "turn_deg": 36.0,
+     "peak_speed": 6.0,
+     "falls_s": [
+      0.33
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.33,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": 79.0,
+       "shoulders_turn": 108.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.5,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.7,
+       "head_ahead": 0.39,
+       "head_over_pelvis": 0.42,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from behind, carrier falls forward onto hands and knees",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind; the carrier twists and both go down at ~0.3-0.5 s, the carrier landing forward on his front/hands. He stays down until ~2.6 s and pushes up to his knees by ~3.2 s.",
+    "verdict": "usable",
+    "use": "Tackle from behind with the carrier going down forward; carrier ends on all fours ready for a get-up.",
+    "notes": "P02's track stops at ~1.5 s (drawn faded after). The 'juke' at 0.27 s is the carrier twisting in the tackler's arms.",
+    "detector_wrong": [
+     "juke (P01 is twisting in the tackler's arms, not making a move)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_D_Win_D7_FBOCT_0012_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_D_Win_D7_FBOCT_0012_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.13,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.4 s by the tackler from his left, ends on side",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 1.8 m to his right, turns 69 deg left, cut at 0.20 s, down at 0.40 s, ends on side. P02 (tackler): moves 3.4 m forward, gets past P01 on his left at 0.63 s, down at 0.60 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D7_FBOCT_0012_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on side",
+     "travel_m": 1.76,
+     "travel_dir_deg": -63.0,
+     "turn_deg": 69.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      0.4
+     ],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.2,
+       "path_turn": -49.0,
+       "body_turn": -1.0,
+       "side": "right",
+       "speed": 3.1
+      },
+      "goes_down": {
+       "t": 0.4,
+       "ends": "on side"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.57,
+      "spin": {
+       "hips_turn": 198.0,
+       "shoulders_turn": 160.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.2,
+       "net_m": -1.57
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.06,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.923,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_D_Win_D7_FBOCT_0012_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 3.36,
+     "travel_dir_deg": 27.0,
+     "turn_deg": -34.0,
+     "peak_speed": 6.0,
+     "falls_s": [
+      0.6
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.63,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.59,
+       "past": 0.69
+      },
+      "goes_down": {
+       "t": 0.6,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.53,
+      "spin": {
+       "hips_turn": -40.0,
+       "shoulders_turn": -43.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 0.0,
+       "net_m": 1.53
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.21,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.25,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from the left drops carrier onto his side, tackler gets up",
+    "desc": "P02 (tackler) hits the carrier (P01, ball) from his left at the start; the carrier buckles and goes down at ~0.4 s onto his side/seat and stays down, ending propped up. P02 goes down past him at ~0.6 s and gets up by ~1.7 s.",
+    "verdict": "usable",
+    "use": "Side tackle where the carrier ends on his side; tackle-set 'on side' entry.",
+    "notes": "P02's track stops at ~1.9 s.",
+    "detector_wrong": [
+     "cut (P01's 0.20 s 'cut' is him buckling under the hit)",
+     "beats man (P02 is falling past after making the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Dive_Low_from_D3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Dive_Low_from_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.3,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.3 s by the tackler from his right with a dive, gets back up",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 4.7 m forward, dive at 0.00 s, down at 0.10 s, up at 1.20 s, ends standing. P02 (carrier): moves 1.1 m to his left, turns 149 deg right, holds an arm out straight at 2.40 s, down at 0.33 s, up at 2.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Dive_Low_from_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.73,
+     "travel_dir_deg": 14.0,
+     "turn_deg": -15.0,
+     "peak_speed": 5.4,
+     "falls_s": [
+      0.1
+     ],
+     "getups_s": [
+      1.2
+     ],
+     "tags": {
+      "dive": {
+       "t": 0.0,
+       "speed": 5.4,
+       "head_ahead": 0.61,
+       "fall_s": 0.1,
+       "reaches_man": true
+      },
+      "goes_down": {
+       "t": 0.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.18,
+      "spin": {
+       "hips_turn": -184.0,
+       "shoulders_turn": -111.0,
+       "over_s": 0.57,
+       "path_turn": 18.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 4.4,
+       "net_m": 1.18
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.4,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.1,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": 0.13,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Dive_Low_from_D3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.1,
+     "travel_dir_deg": 73.0,
+     "turn_deg": -149.0,
+     "peak_speed": 5.2,
+     "falls_s": [
+      0.33
+     ],
+     "getups_s": [
+      2.33
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 2.4,
+       "arm": "R",
+       "hold_s": 0.23
+      },
+      "goes_down": {
+       "t": 0.33,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": -163.0,
+       "shoulders_turn": -227.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 0.2,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.3,
+       "head_ahead": 0.43,
+       "head_over_pelvis": 0.3,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving low tackle trips the carrier, both get up",
+    "desc": "P01 (tackler) dives low into the carrier's (P02, ball) legs at the start; the carrier goes down at ~0.3 s and lies on the ground. P01 bounces up by ~1.2 s and walks away; the carrier gets up at ~2.3 s and stands holding the ball.",
+    "verdict": "usable",
+    "use": "Dive tackle at the legs (gap-filler: dive tackles); carrier down then up for the next play.",
+    "notes": "P01's track stops at ~1.9 s. How the carrier lies (front or back) can't be settled. The 'arm extended' at 2.40 s is the carrier standing up.",
+    "detector_wrong": [
+     "arm extended (P02 is just standing up after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Dive_Low_from_D4",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Dive_Low_from_D4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.3 s by the tackler from his right with a dive, gets back up",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 2.4 m forward, dive at 0.00 s, down at 0.07 s, up at 1.53 s, ends standing. P02 (carrier): moves 5.9 m forward, juke at 1.53 s, down at 0.27 s, up at 1.60 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.0,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.07,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Dive_Low_from_D4__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.39,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -43.0,
+     "peak_speed": 6.3,
+     "falls_s": [
+      0.07
+     ],
+     "getups_s": [
+      1.53
+     ],
+     "tags": {
+      "dive": {
+       "t": 0.0,
+       "speed": 6.1,
+       "head_ahead": 0.57,
+       "fall_s": 0.07,
+       "reaches_man": true
+      },
+      "goes_down": {
+       "t": 0.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.79,
+      "spin": {
+       "hips_turn": -80.0,
+       "shoulders_turn": -93.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.25
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 2.9,
+       "net_m": -0.79
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 6.1,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.24,
+       "fall_s": 0.07,
+       "contact_first": false,
+       "hands_past_head": 0.33,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Dive_Low_from_D4__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.92,
+     "travel_dir_deg": 29.0,
+     "turn_deg": 14.0,
+     "peak_speed": 7.9,
+     "falls_s": [
+      0.27
+     ],
+     "getups_s": [
+      1.6
+     ],
+     "tags": {
+      "juke": {
+       "t": 1.53,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.1,
+       "forward_speed": 0.2,
+       "speed": 2.1,
+       "net_lateral_m": 2.91
+      },
+      "goes_down": {
+       "t": 0.27,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.91,
+      "spin": {
+       "hips_turn": 201.0,
+       "shoulders_turn": 207.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.34
+      },
+      "lateral": {
+       "peak_left_ms": 6.2,
+       "peak_right_ms": 0.0,
+       "net_m": 2.91
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 7.2,
+       "head_ahead": 0.47,
+       "head_over_pelvis": 0.3,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.09,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving tackle at the legs, carrier stumbles to the turf and gets up running",
+    "desc": "P01 (tackler) dives at the carrier's (P02, ball) legs at the start and lands on the ground. The carrier stumbles and goes down to a hand/knee at ~0.3-1.1 s, then gets up at ~1.6 s and keeps going with the ball; P01 gets up to his feet by ~1.5 s.",
+    "verdict": "usable",
+    "use": "Dive tackle where the carrier is tripped to the ground (down by contact) or a stumble-and-recover after a diving miss; gap-filler: dive tackle.",
+    "notes": "The carrier never lies flat: pelvis only drops to ~0.3 m, so it reads as a trip to a knee/hand. P01's track stops at ~2.0 s. The 'juke' at 1.53 s is the carrier getting up.",
+    "detector_wrong": [
+     "juke (P02 is getting up off the ground)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Dive_Trip_Low_D3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Dive_Trip_Low_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 0.7 s, the defender ends on back",
+   "auto_desc": "P01 (receiver): moves 4.2 m forward and left, turns 286 deg right, juke at 0.33 s, dive at 0.27 s, secures the ball at 0.67 s, gets past P02 on his right at 0.07 s, down at 0.37 s, ends on back. P02 (defender): moves 1.5 m forward and right, turns 174 deg left, down at 0.00 s, ends on back.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.07,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Dive_Trip_Low_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.17,
+     "travel_dir_deg": 35.0,
+     "turn_deg": -286.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      0.37
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.67,
+       "hands_together_t": 0.6,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 0.33,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 3.9,
+       "forward_speed": 1.9,
+       "speed": 4.3,
+       "net_lateral_m": 2.4
+      },
+      "dive": {
+       "t": 0.27,
+       "speed": 4.4,
+       "head_ahead": 0.55,
+       "fall_s": 0.1,
+       "reaches_man": false
+      },
+      "beats_man": {
+       "t": 0.07,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.38,
+       "past": 3.83
+      },
+      "goes_down": {
+       "t": 0.37,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.4,
+      "spin": {
+       "hips_turn": -402.0,
+       "shoulders_turn": -411.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.1
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 4.2,
+       "net_m": 2.4
+      },
+      "air": {
+       "lower_foot_max": 0.71,
+       "frames_both_up": 7
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": -0.15,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Dive_Trip_Low_D3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 1.46,
+     "travel_dir_deg": -34.0,
+     "turn_deg": 174.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.82,
+      "spin": {
+       "hips_turn": 182.0,
+       "shoulders_turn": 149.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": -0.82
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier trips over a diving tackler already on the ground",
+    "desc": "P02 (tackler) is already down low at the start, having dived at the carrier's (P01, ball) feet; the carrier trips over him at ~0.3 s and falls forward, landing and rolling to lie on his back/side with the ball. P02 lies on the ground where he dived.",
+    "verdict": "usable",
+    "use": "Diving shoestring trip tackle (gap-filler: dive tackle); carrier ends down.",
+    "notes": "The clip starts after the dive (P02 already on the ground). The carrier's final orientation looks like on his side/back with knees up but is not certain.",
+    "detector_wrong": [
+     "contested catch (no catch: P01 is a ball carrier tripped by a diver)",
+     "receiver/defender roles (P01 is the carrier, P02 the tackler)",
+     "juke (P01 is falling)",
+     "dive (P01 is tripping, not diving)",
+     "beats man (P01 is tripped, not beating anyone)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Dive_Trip_Low_D7",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Dive_Trip_Low_D7.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 0.7 s, the defender ends on back",
+   "auto_desc": "P01 (receiver): moves 4.2 m forward and left, turns 286 deg right, juke at 0.33 s, dive at 0.27 s, secures the ball at 0.67 s, down at 0.37 s, ends on back. P02 (defender): moves 1.5 m forward and right, turns 174 deg left, down at 0.00 s, ends on back.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Dive_Trip_Low_D7__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.17,
+     "travel_dir_deg": 35.0,
+     "turn_deg": -286.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      0.37
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.67,
+       "hands_together_t": 0.6,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 0.33,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 3.9,
+       "forward_speed": 1.9,
+       "speed": 4.3,
+       "net_lateral_m": 2.4
+      },
+      "dive": {
+       "t": 0.27,
+       "speed": 4.4,
+       "head_ahead": 0.55,
+       "fall_s": 0.1,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 0.37,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.4,
+      "spin": {
+       "hips_turn": -402.0,
+       "shoulders_turn": -411.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.1
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 4.2,
+       "net_m": 2.4
+      },
+      "air": {
+       "lower_foot_max": 0.71,
+       "frames_both_up": 7
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": -0.15,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Dive_Trip_Low_D7__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 1.46,
+     "travel_dir_deg": -34.0,
+     "turn_deg": 174.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.82,
+      "spin": {
+       "hips_turn": 182.0,
+       "shoulders_turn": 148.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": -0.82
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier trips over a diving tackler already on the ground (other angle)",
+    "desc": "P02 (tackler) is already down low at the start under the carrier's (P01, ball) feet; the carrier trips over him at ~0.3 s, falls forward and rolls to lie on his side/back with the ball. P02 lies where he dived, facing a different way than in the D3 version.",
+    "verdict": "usable",
+    "use": "Diving shoestring trip tackle from the other side (gap-filler: dive tackle); carrier ends down.",
+    "notes": "The carrier's (P01) motion is the same as Tackle_Dive_Trip_Low_D3; only the diver's placement/angle differs, so it is the same fall seen against a dive from another direction. The clip starts after the dive.",
+    "detector_wrong": [
+     "contested catch (no catch: P01 is a ball carrier tripped by a diver)",
+     "receiver/defender roles (P01 is the carrier, P02 the tackler)",
+     "juke (P01 is falling)",
+     "dive (P01 is tripping, not diving)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Hitstick_12_3197_Def_D8",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Hitstick_12_3197_Def_D8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.73,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.9 s by the tackler from the front, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.4 m backward, turns 253 deg left, down at 0.93 s, ends on front. P02 (tackler): moves 4.1 m forward, turns 445 deg left, gets past P01 on his right at 1.10 s, down at 1.07 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Hitstick_12_3197_Def_D8__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.44,
+     "travel_dir_deg": -150.0,
+     "turn_deg": 253.0,
+     "peak_speed": 2.6,
+     "falls_s": [
+      0.93
+     ],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.44
+      },
+      "goes_down": {
+       "t": 0.93,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.22,
+      "spin": {
+       "hips_turn": 257.0,
+       "shoulders_turn": -97.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.1
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.1,
+       "net_m": -1.22
+      },
+      "air": {
+       "lower_foot_max": 0.27,
+       "frames_both_up": 9
+      },
+      "dive": {
+       "speed": 2.3,
+       "head_ahead": 0.34,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.33,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.931,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Hitstick_12_3197_Def_D8__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 4.13,
+     "travel_dir_deg": -5.0,
+     "turn_deg": 445.0,
+     "peak_speed": 3.5,
+     "falls_s": [
+      1.07
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.1,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.84,
+       "past": 0.83
+      },
+      "goes_down": {
+       "t": 1.07,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.33,
+      "spin": {
+       "hips_turn": 443.0,
+       "shoulders_turn": 432.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 2.6,
+       "net_m": -0.33
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.59,
+       "head_over_pelvis": -0.07,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Head-on wrap, both twist and fall, carrier ends face-down",
+    "desc": "P02 (tackler) meets the carrier (P01, ball) head-on and they grapple, the carrier being turned and pushed back ~2 m; both twist to the ground at ~0.9-1.1 s. They end lying side by side, the carrier on his front holding the ball and P02 flat.",
+    "verdict": "usable",
+    "use": "Head-on wrap-and-twist tackle with the carrier ending face-down; tackle-set 'on front' entry.",
+    "notes": "Despite 'Hitstick' in the name there is no blow-up hit: it is a grapple and twist-down over ~1 s. P02's track stops at ~2.5 s.",
+    "detector_wrong": [
+     "beats man (P02 is falling with the carrier after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_LongTackleEngaged_D1_FBOCT_0095_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_LongTackleEngaged_D1_FBOCT_0095_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.47,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.5 s by the tackler from the front, gets back up",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 7.2 m forward, down at 1.53 s, up at 3.53 s, ends standing. P02 (tackler): moves 6.7 m backward, turns 64 deg left, down at 1.63 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.53,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D1_FBOCT_0095_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.21,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -8.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      1.53
+     ],
+     "getups_s": [
+      3.53
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.53,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.65,
+      "spin": {
+       "hips_turn": -245.0,
+       "shoulders_turn": -252.0,
+       "over_s": 1.47,
+       "path_turn": 41.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 0.9,
+       "net_m": -3.65
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.7,
+       "head_ahead": 0.43,
+       "head_over_pelvis": 0.34,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.14,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D1_FBOCT_0095_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 6.72,
+     "travel_dir_deg": -179.0,
+     "turn_deg": 64.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      1.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 6.72
+      },
+      "goes_down": {
+       "t": 1.63,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.07,
+      "spin": {
+       "hips_turn": 313.0,
+       "shoulders_turn": -278.0,
+       "over_s": 0.5,
+       "path_turn": 26.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 2.0,
+       "net_m": -0.07
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.8,
+       "head_ahead": 0.61,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.03,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long engaged tackle, carrier driven ~7 m then dragged down, gets up",
+    "desc": "Carrier (P01, ball) and tackler (P02) are locked together from the start; the carrier drives forward ~1.5 s with P02 backing up, then both go down at ~1.5 s with the carrier on his front. P02 gets to his knees by ~2.5 s; the carrier gets up at ~3.5 s and stands.",
+    "verdict": "usable",
+    "use": "Second-effort / 'fighting for yards' tackle where the carrier pushes the tackler back before going down face-first; good after a hit on a power back.",
+    "notes": "P02's track stops at ~3.5 s (kneeling). 'toe pop' flag on P01 not visible on the sheet.",
+    "detector_wrong": [
+     "backpedal (P02 is being driven back by the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_LongTackleEngaged_D3_FBOCT_0096_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_LongTackleEngaged_D3_FBOCT_0096_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.93,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.5 s by the tackler from his right, gets back up",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 7.3 m forward, turns 235 deg right, juke at 0.27 s, down at 1.50 s, up at 3.47 s, ends standing. P02 (tackler): moves 5.3 m forward and right, turns 434 deg right, gets past P01 on his left at 0.83 s, down at 1.37 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.47,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D3_FBOCT_0096_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.33,
+     "travel_dir_deg": 0.0,
+     "turn_deg": -235.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      1.5
+     ],
+     "getups_s": [
+      3.47
+     ],
+     "tags": {
+      "juke": {
+       "t": 0.27,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.5,
+       "forward_speed": 3.4,
+       "speed": 4.2,
+       "net_lateral_m": 0.01
+      },
+      "goes_down": {
+       "t": 1.5,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -339.0,
+       "shoulders_turn": -15.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 1.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.3,
+       "head_ahead": 0.51,
+       "head_over_pelvis": 0.21,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.24,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D3_FBOCT_0096_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 5.31,
+     "travel_dir_deg": -58.0,
+     "turn_deg": -434.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.83,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.38,
+       "past": 1.01
+      },
+      "goes_down": {
+       "t": 1.37,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.51,
+      "spin": {
+       "hips_turn": -405.0,
+       "shoulders_turn": -81.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 3.1,
+       "net_m": -4.51
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.37,
+       "contact_first": true,
+       "hands_past_head": 0.16,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long engaged tackle, carrier dragged down sideways and gets up",
+    "desc": "Carrier (P01, ball) and tackler (P02) are locked from the start and turn together while the carrier keeps driving; P02 swings him round and both go down at ~1.4-1.5 s, the carrier on his side. The carrier rolls, sits up and is standing by ~3.5 s; P02 stays on the ground.",
+    "verdict": "usable",
+    "use": "Second-effort tackle where the tackler swings the carrier down to his side; carrier gets up for the next play.",
+    "notes": "P02's track stops at ~2.6 s (lying flat). The second pelvis bump around 2.1 s is the carrier rolling before getting up.",
+    "detector_wrong": [
+     "juke (P01 is engaged with the tackler)",
+     "beats man (P02 is wrapped on the carrier, not beating him)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_LongTackleEngaged_D7_FBOCT_0098_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_LongTackleEngaged_D7_FBOCT_0098_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.1 s by the tackler from his left, ends on knees",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 7.6 m forward, turns 301 deg right, down at 1.10 s, ends on knees. P02 (tackler): moves 6.2 m to his left, turns 182 deg left, gets past P01 on his right at 1.03 s, down at 0.97 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D7_FBOCT_0098_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 7.59,
+     "travel_dir_deg": 5.0,
+     "turn_deg": -301.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      1.1
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.1,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.6,
+      "spin": {
+       "hips_turn": -313.0,
+       "shoulders_turn": -301.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 2.4,
+       "net_m": 0.6
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.9,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.34,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.14,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_LongTackleEngaged_D7_FBOCT_0098_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 6.18,
+     "travel_dir_deg": 62.0,
+     "turn_deg": 182.0,
+     "peak_speed": 5.3,
+     "falls_s": [
+      0.97
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.03,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.63,
+       "past": 0.54
+      },
+      "goes_down": {
+       "t": 0.97,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.47,
+      "spin": {
+       "hips_turn": 200.0,
+       "shoulders_turn": 244.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 2.3,
+       "net_m": 5.47
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.6,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.13,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.01,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long engaged tackle from the left, carrier dragged to hands and knees",
+    "desc": "The tackler (P02) is wrapped on the carrier (P01, ball) from his left and is dragged ~6 m; P02 goes down at ~1.0 s and pulls the carrier down to his hands and knees at ~1.1 s. The carrier stays low and is rising to a crouch by ~2.4-2.7 s; P02 rises to his knees.",
+    "verdict": "usable",
+    "use": "Second-effort tackle where the carrier drags a tackler and is pulled down to his knees; lead-in to a get-up from knees.",
+    "notes": "P01's track stops at ~2.5 s.",
+    "detector_wrong": [
+     "beats man (P02 is going down with the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D1_HeadLeft_V1_1225_1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D1_HeadLeft_V1_1225_1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.7 m forward, turns 121 deg right, down at 0.77 s, ends on back. P02 (tackler): moves 6.0 m forward, turns 392 deg right, gets past P01 on his left at 1.53 s, down at 0.80 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D1_HeadLeft_V1_1225_1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.71,
+     "travel_dir_deg": 24.0,
+     "turn_deg": -121.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      0.77
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.77,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.95,
+      "spin": {
+       "hips_turn": -139.0,
+       "shoulders_turn": -152.0,
+       "over_s": 1.07,
+       "path_turn": 44.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 0.0,
+       "net_m": 1.95
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.21,
+       "head_over_pelvis": 0.49,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.23,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D1_HeadLeft_V1_1225_1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 5.98,
+     "travel_dir_deg": 14.0,
+     "turn_deg": -392.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.53,
+       "man": "P01",
+       "side": "left",
+       "lateral": 1.21,
+       "past": 0.67
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.43,
+      "spin": {
+       "hips_turn": -394.0,
+       "shoulders_turn": -49.0,
+       "over_s": 1.87,
+       "path_turn": 20.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 2.1,
+       "net_m": 1.43
+      },
+      "air": {
+       "lower_foot_max": 0.31,
+       "frames_both_up": 2
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.2,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": -0.03,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle, carrier lands on his back, tackler kneels over him",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right; both go down at ~0.8 s and the carrier lands on his back with knees up, holding the ball. P02 rises to his hands and knees over him by ~1.5 s and stays there.",
+    "verdict": "usable",
+    "use": "Wrap tackle ending with the carrier on his back; tackle-set 'on back' entries.",
+    "notes": "P01's track stops at ~2.8 s.",
+    "detector_wrong": [
+     "beats man (P02 is getting up beside the carrier after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D2_HeadRight_V3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D2_HeadRight_V3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.37,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.5 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 5.8 m to his left, turns 325 deg left, down at 1.53 s, ends on back. P02 (tackler): moves 8.0 m forward and right, turns 421 deg left, gets past P01 on his right at 1.60 s, down at 1.73 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D2_HeadRight_V3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 5.79,
+     "travel_dir_deg": 83.0,
+     "turn_deg": 325.0,
+     "peak_speed": 3.7,
+     "falls_s": [
+      1.53
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.53,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.75,
+      "spin": {
+       "hips_turn": 288.0,
+       "shoulders_turn": 308.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.7,
+       "net_m": 5.75
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.2,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.42,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D2_HeadRight_V3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 8.03,
+     "travel_dir_deg": -31.0,
+     "turn_deg": 421.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      1.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.6,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.75,
+       "past": 1.3
+      },
+      "goes_down": {
+       "t": 1.73,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.19,
+      "spin": {
+       "hips_turn": 424.0,
+       "shoulders_turn": 32.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.1
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 3.8,
+       "net_m": -4.19
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.6,
+       "head_over_pelvis": -0.04,
+       "fall_s": 0.37,
+       "contact_first": true,
+       "hands_past_head": -0.1,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long wrestle, tackler twists carrier to the ground, both lie flat",
+    "desc": "Tackler (P02) and carrier (P01, ball) wrestle for ~1.5 s with the carrier being turned; P02 twists him down at ~1.5 s and falls on him. Both lie flat, the carrier on his back with the ball and P02 on his front beside him.",
+    "verdict": "usable",
+    "use": "Slow grind tackle where the tackler wrestles the carrier down; carrier ends on his back.",
+    "notes": "P01's track stops at ~2.9 s. No visible move by either man despite the 'beats man' tag.",
+    "detector_wrong": [
+     "beats man (P02 is falling with the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D3_HeadFront_V1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D3_HeadFront_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his right, ends sitting",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.5 m forward, turns 385 deg left, down at 0.77 s, ends sitting. P02 (tackler): moves 1.8 m to his right, turns 76 deg left, down at 0.47 s, up at 2.50 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.5,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadFront_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "sitting",
+     "travel_m": 3.47,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 385.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.77
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.77,
+       "ends": "sitting"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.72,
+      "spin": {
+       "hips_turn": 395.0,
+       "shoulders_turn": 352.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 2.4,
+       "net_m": 0.72
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.8,
+       "head_ahead": 0.51,
+       "head_over_pelvis": -0.25,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": -0.2,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.87,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadFront_V1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.75,
+     "travel_dir_deg": -76.0,
+     "turn_deg": 76.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.47
+     ],
+     "getups_s": [
+      2.5
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.47,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.69,
+      "spin": {
+       "hips_turn": -176.0,
+       "shoulders_turn": 189.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 4.2,
+       "net_m": -1.69
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.24,
+       "head_over_pelvis": 0.5,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.23,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Wrap and twist-down, carrier ends sitting, tackler gets up",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right and twists him to the ground at ~0.8 s; the carrier ends on his seat/back propped up with the ball. P02 gets back up at ~2.5 s and walks away.",
+    "verdict": "usable",
+    "use": "Wrap tackle with the carrier ending sitting; tackle-set 'sitting' entry.",
+    "notes": "P01's track stops at ~2.6 s. 'toe pop' flag on P02 not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D3_HeadLeft_V4",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D3_HeadLeft_V4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.2,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.3 s by the tackler from his right, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.6 m forward, turns 574 deg right, down at 1.27 s, ends on all fours. P02 (tackler): moves 3.0 m forward, turns 536 deg right, cut at 0.20 s, gets past P01 on his left at 0.27 s, down at 1.10 s, up at 3.27 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.27,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V4__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.6,
+     "travel_dir_deg": 12.0,
+     "turn_deg": -574.0,
+     "peak_speed": 3.7,
+     "falls_s": [
+      1.27
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.27,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.56,
+      "spin": {
+       "hips_turn": -553.0,
+       "shoulders_turn": -500.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.29
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.6,
+       "net_m": 0.56
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.5,
+       "head_ahead": 0.54,
+       "head_over_pelvis": -0.25,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.16,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V4__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.02,
+     "travel_dir_deg": -16.0,
+     "turn_deg": -536.0,
+     "peak_speed": 3.9,
+     "falls_s": [
+      1.1
+     ],
+     "getups_s": [
+      3.27
+     ],
+     "tags": {
+      "cut": {
+       "t": 0.2,
+       "path_turn": -39.0,
+       "body_turn": -107.0,
+       "side": "right",
+       "speed": 3.4
+      },
+      "beats_man": {
+       "t": 0.27,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.51,
+       "past": 0.84
+      },
+      "goes_down": {
+       "t": 1.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.85,
+      "spin": {
+       "hips_turn": -537.0,
+       "shoulders_turn": -545.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 3.4,
+       "peak_right_ms": 0.6,
+       "net_m": -0.85
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.9,
+       "head_ahead": 0.45,
+       "head_over_pelvis": 0.35,
+       "fall_s": 0.57,
+       "contact_first": true,
+       "hands_past_head": -0.22,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Long spinning wrestle, carrier dragged down on his side, tackler stands over him",
+    "desc": "Tackler (P02) and carrier (P01, ball) wrestle and spin together for ~1.2 s; both go down at ~1.1-1.3 s with the carrier on his side. P02 gets up at ~3.3 s and stands over the carrier, who lies propped on an elbow.",
+    "verdict": "usable",
+    "use": "Long wrestle-down tackle ending with the carrier on his side; tackler stands over him.",
+    "notes": "P01's track stops at ~3.3 s, propped up. The 'cut' and 'beats man' at ~0.2 s are the two spinning while locked together.",
+    "detector_wrong": [
+     "cut (P02 is wrestling with the carrier)",
+     "beats man (P02 is still wrapped on the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D3_HeadLeft_V5",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D3_HeadLeft_V5.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.47,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his right, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.3 m forward, turns 138 deg right, juke at 0.50 s, cut at 0.60 s, down at 0.80 s, ends on front. P02 (tackler): moves 2.8 m forward and right, turns 140 deg right, cut at 0.70 s, gets past P01 on his left at 0.63 s, down at 0.63 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V5__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 2.33,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -138.0,
+     "peak_speed": 3.2,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.5,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.9,
+       "forward_speed": 1.5,
+       "speed": 2.4,
+       "net_lateral_m": -0.33
+      },
+      "cut": {
+       "t": 0.6,
+       "path_turn": -52.0,
+       "body_turn": -4.0,
+       "side": "right",
+       "speed": 2.6
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.33,
+      "spin": {
+       "hips_turn": -131.0,
+       "shoulders_turn": -128.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 1.5,
+       "net_m": -0.33
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.6,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.14,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": -0.22,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.906,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V5__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 2.8,
+     "travel_dir_deg": -44.0,
+     "turn_deg": -140.0,
+     "peak_speed": 3.5,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.7,
+       "path_turn": -37.0,
+       "body_turn": -96.0,
+       "side": "right",
+       "speed": 2.5
+      },
+      "beats_man": {
+       "t": 0.63,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.59,
+       "past": 1.21
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.96,
+      "spin": {
+       "hips_turn": -189.0,
+       "shoulders_turn": -203.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 0.7,
+       "net_m": -1.96
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.0,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": 0.14,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from the right, carrier goes down onto his knees curled up",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right and pulls him down at ~0.8 s; the carrier folds down onto his knees/front, curled over the ball. P02 kneels over him by ~1.6 s.",
+    "verdict": "usable",
+    "use": "Wrap tackle where the carrier ends on his knees/front protecting the ball.",
+    "notes": "P02's track stops at ~1.9 s. The carrier starts lifting at the very end (~2.4 s).",
+    "detector_wrong": [
+     "juke (P01 is being turned by the tackler)",
+     "cut (both 'cuts' are the two going down together)",
+     "beats man (P02 is still on the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D3_HeadLeft_V7",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D3_HeadLeft_V7.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 4.1 m forward, turns 114 deg right, gets past P02 on his left at 0.30 s, down at 0.40 s, ends on front. P02 (carrier): moves 3.9 m forward and left, turns 143 deg right, down at 0.73 s, ends on back.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V7__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 4.11,
+     "travel_dir_deg": -24.0,
+     "turn_deg": -114.0,
+     "peak_speed": 5.1,
+     "falls_s": [
+      0.4
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.3,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.87,
+       "past": 0.71
+      },
+      "goes_down": {
+       "t": 0.4,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.7,
+      "spin": {
+       "hips_turn": -271.0,
+       "shoulders_turn": -280.0,
+       "over_s": 0.67,
+       "path_turn": 30.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 4.8,
+       "peak_right_ms": 0.0,
+       "net_m": -1.7
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.6,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.4,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.25,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D3_HeadLeft_V7__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 3.85,
+     "travel_dir_deg": 39.0,
+     "turn_deg": -143.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.43,
+      "spin": {
+       "hips_turn": -280.0,
+       "shoulders_turn": -301.0,
+       "over_s": 1.0,
+       "path_turn": 32.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 3.4,
+       "net_m": 2.43
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.39,
+       "head_over_pelvis": 0.42,
+       "fall_s": 0.37,
+       "contact_first": true,
+       "hands_past_head": 0.26,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackler wraps carrier low, both go down, carrier on his back",
+    "desc": "P01 (tackler) wraps the carrier (P02, ball) low from his right; P01 goes down at ~0.4 s and pulls the carrier down at ~0.7 s onto his back. Both stay down tangled, P01 on his front.",
+    "verdict": "usable",
+    "use": "Low wrap tackle with the carrier ending on his back.",
+    "notes": "P01's track stops at ~1.9 s.",
+    "detector_wrong": [
+     "beats man (P01 is wrapping the carrier, not beating him)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D5_HeadRight_V1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D5_HeadRight_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.07,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.9 s by the tackler from behind, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.9 m forward, juke at 0.80 s, down at 0.90 s, ends on all fours. P02 (tackler): moves 3.8 m forward, turns 51 deg left, down at 0.57 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D5_HeadRight_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.88,
+     "travel_dir_deg": 9.0,
+     "turn_deg": 44.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.9
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.8,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.2,
+       "forward_speed": 3.9,
+       "speed": 4.5,
+       "net_lateral_m": 0.74
+      },
+      "goes_down": {
+       "t": 0.9,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.74,
+      "spin": {
+       "hips_turn": 92.0,
+       "shoulders_turn": 138.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.11
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 1.2,
+       "net_m": 0.74
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.54,
+       "head_over_pelvis": 0.22,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.09,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D5_HeadRight_V1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 3.76,
+     "travel_dir_deg": 8.0,
+     "turn_deg": 51.0,
+     "peak_speed": 5.0,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.57,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.55,
+      "spin": {
+       "hips_turn": 53.0,
+       "shoulders_turn": 28.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.4,
+       "net_m": 0.55
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.34,
+       "head_over_pelvis": 0.48,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.29,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from behind, carrier falls face-down then pushes up",
+    "desc": "P02 (tackler) comes from behind and takes the carrier's (P01, ball) legs; P02 goes down at ~0.6 s and the carrier falls forward onto his front at ~0.9 s. The carrier lies face-down and pushes up to hands and knees by ~3.0 s; P02 rises to his knees.",
+    "verdict": "usable",
+    "use": "Tackle from behind with the carrier falling face-first; tackle-set 'on front' entries.",
+    "notes": "P02's track stops at ~2.5 s.",
+    "detector_wrong": [
+     "juke (P01 is falling forward)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D7_HeadLeft_V2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D7_HeadLeft_V2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.8,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from his left, gets back up",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.3 m forward, turns 159 deg right, down at 0.70 s, up at 2.33 s, ends standing. P02 (tackler): moves 2.8 m forward and left, down at 0.33 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadLeft_V2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.31,
+     "travel_dir_deg": -18.0,
+     "turn_deg": -159.0,
+     "peak_speed": 3.7,
+     "falls_s": [
+      0.7
+     ],
+     "getups_s": [
+      2.33
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.7,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.3,
+      "spin": {
+       "hips_turn": -243.0,
+       "shoulders_turn": -288.0,
+       "over_s": 1.17,
+       "path_turn": 5.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": -1.3
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.2,
+       "head_ahead": 0.09,
+       "head_over_pelvis": 0.5,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.04,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.944,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadLeft_V2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 2.83,
+     "travel_dir_deg": 43.0,
+     "turn_deg": -23.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.33
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.33,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.91,
+      "spin": {
+       "hips_turn": -212.0,
+       "shoulders_turn": -210.0,
+       "over_s": 0.6,
+       "path_turn": 10.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 4.7,
+       "peak_right_ms": 0.4,
+       "net_m": 1.91
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.31,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.1,
+       "contact_first": true,
+       "hands_past_head": 0.12,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Low tackle from the left, carrier falls over and pops back up",
+    "desc": "P02 (tackler) goes low into the carrier (P01, ball) from his left at the start; P02 drops at ~0.3 s and the carrier falls over him at ~0.7 s. Both get up quickly: the carrier stands with the ball by ~2.3 s and P02 rises to a crouch.",
+    "verdict": "usable",
+    "use": "Low cut-down tackle where the carrier goes down and gets straight back up.",
+    "notes": "How the carrier lands (side/front) is unclear; he is only down ~1 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D7_HeadRight_V3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D7_HeadRight_V3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his left, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 3.9 m forward and left, turns 168 deg left, juke at 0.80 s, down at 0.80 s, ends on front. P02 (tackler): moves 2.7 m to his left, turns 163 deg left, down at 0.57 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadRight_V3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 3.87,
+     "travel_dir_deg": 31.0,
+     "turn_deg": 168.0,
+     "peak_speed": 4.2,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.8,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.4,
+       "forward_speed": 1.9,
+       "speed": 3.1,
+       "net_lateral_m": 2.01
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.01,
+      "spin": {
+       "hips_turn": 191.0,
+       "shoulders_turn": -142.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.1
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 1.5,
+       "net_m": 2.01
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.5,
+       "head_ahead": 0.47,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.01,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadRight_V3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.72,
+     "travel_dir_deg": 79.0,
+     "turn_deg": 163.0,
+     "peak_speed": 3.1,
+     "falls_s": [
+      0.57
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.57,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.67,
+      "spin": {
+       "hips_turn": 162.0,
+       "shoulders_turn": 159.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 1.3,
+       "net_m": 2.67
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.31,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle, carrier falls face-down",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left; P02 goes down at ~0.6 s and the carrier falls on top/forward at ~0.8 s, ending lying flat face-down with the ball. P02 rises to his knees by ~1.8 s.",
+    "verdict": "usable",
+    "use": "Wrap tackle ending with the carrier on his front.",
+    "notes": "P02's track stops at ~2.2 s.",
+    "detector_wrong": [
+     "juke (P01 is going down)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D7_HeadRight_V4",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D7_HeadRight_V4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.93,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.4 s by the tackler from his left, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 3.1 m forward, turns 308 deg left, gets past P02 on his right at 0.47 s, down at 0.43 s, ends on back. P02 (carrier): moves 2.2 m forward and right, turns 185 deg left, down at 0.43 s, ends on back.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadRight_V4__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 3.06,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 308.0,
+     "peak_speed": 4.4,
+     "falls_s": [
+      0.43
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.47,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.55,
+       "past": 0.97
+      },
+      "goes_down": {
+       "t": 0.43,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.75,
+      "spin": {
+       "hips_turn": 316.0,
+       "shoulders_turn": 325.0,
+       "over_s": 1.1,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 4.2,
+       "net_m": 0.75
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.28,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D7_HeadRight_V4__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.25,
+     "travel_dir_deg": -33.0,
+     "turn_deg": 185.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      0.43
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.43,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.21,
+      "spin": {
+       "hips_turn": 194.0,
+       "shoulders_turn": 187.0,
+       "over_s": 0.63,
+       "path_turn": 2.0,
+       "low_pelvis": 0.21
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 3.6,
+       "net_m": -1.21
+      },
+      "air": {
+       "lower_foot_max": 0.22,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.9,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.28,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.1,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle, both fall, carrier on his back with the ball held out",
+    "desc": "P01 (tackler) wraps the carrier (P02, ball) and both fall at ~0.4 s. The carrier lands on his back with the ball held off to the side near his head; P01 lies on his back beside him with his knees up.",
+    "verdict": "usable",
+    "use": "Wrap tackle ending with the carrier on his back; tackle-set 'on back' entries.",
+    "notes": "Ball looks held out at arm's length after landing, not loose.",
+    "detector_wrong": [
+     "beats man (P01 is falling with the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D8_HeadRight_V1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D8_HeadRight_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from his left, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 2.5 m forward, turns 85 deg left, gets past P02 on his right at 0.33 s, down at 0.70 s, ends on all fours. P02 (tackler): moves 1.1 m back and left, turns 134 deg left, down at 0.63 s, up at 2.47 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.47,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D8_HeadRight_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.51,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 85.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.7
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.33,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.55,
+       "past": 0.89
+      },
+      "goes_down": {
+       "t": 0.7,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.12,
+      "spin": {
+       "hips_turn": 244.0,
+       "shoulders_turn": -154.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.2
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.7,
+       "net_m": 0.12
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.9,
+       "head_ahead": 0.56,
+       "head_over_pelvis": -0.18,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": -0.31,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D8_HeadRight_V1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.05,
+     "travel_dir_deg": 129.0,
+     "turn_deg": 134.0,
+     "peak_speed": 2.7,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.47
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.82,
+      "spin": {
+       "hips_turn": 195.0,
+       "shoulders_turn": 222.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.29
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.9,
+       "net_m": 0.82
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.9,
+       "head_ahead": 0.51,
+       "head_over_pelvis": 0.33,
+       "fall_s": 0.37,
+       "contact_first": true,
+       "hands_past_head": 0.22,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle drops carrier to his knees, tackler stands over him",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left; both sink at ~0.6-0.7 s and the carrier ends kneeling, hunched over the ball. P02 gets up at ~2.5 s and stands beside him.",
+    "verdict": "usable",
+    "use": "Wrap tackle where the carrier is brought down to his knees; tackle-set 'on knees' entry.",
+    "notes": "The carrier stays kneeling (pelvis ~0.3-0.5 m) to the end, not flat.",
+    "detector_wrong": [
+     "beats man (P01 is wrapped up, not beating the tackler)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_12_D8_HeadRight_V2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_12_D8_HeadRight_V2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from the front, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.3 m forward and right, turns 242 deg right, gets past P02 on his right at 0.60 s, down at 0.83 s, ends on back. P02 (tackler): moves 2.4 m to his left, turns 88 deg left, gets past P01 on his right at 1.13 s, down at 0.43 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D8_HeadRight_V2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.29,
+     "travel_dir_deg": -31.0,
+     "turn_deg": -242.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.6,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.58,
+       "past": 1.69
+      },
+      "goes_down": {
+       "t": 0.83,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.2,
+      "spin": {
+       "hips_turn": -242.0,
+       "shoulders_turn": -237.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 1.8,
+       "net_m": -2.2
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.9,
+       "head_ahead": 0.26,
+       "head_over_pelvis": 0.53,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.42,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_12_D8_HeadRight_V2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.42,
+     "travel_dir_deg": 61.0,
+     "turn_deg": 88.0,
+     "peak_speed": 3.8,
+     "falls_s": [
+      0.43
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.13,
+       "man": "P01",
+       "side": "right",
+       "lateral": -1.68,
+       "past": 0.59
+      },
+      "goes_down": {
+       "t": 0.43,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.11,
+      "spin": {
+       "hips_turn": 224.0,
+       "shoulders_turn": 102.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.7,
+       "net_m": 2.11
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.5,
+       "head_ahead": 0.36,
+       "head_over_pelvis": 0.48,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.32,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Low tackle upends the carrier onto his back",
+    "desc": "P02 (tackler) goes low into the carrier's (P01, ball) legs and is down by ~0.4 s; the carrier goes over the top and lands on his back at ~0.8-1.1 s with his legs up, ball held up in one hand. P02 rises to his knees by ~2.4 s.",
+    "verdict": "usable",
+    "use": "Low cut tackle that flips the carrier onto his back (gap-filler: carrier-on-back tackle).",
+    "notes": "P01's track stops at ~1.8 s.",
+    "detector_wrong": [
+     "beats man (P01 is being upended, P02 is making the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_Battle_D3_v1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_Battle_D3_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.2,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 2.0 s by the tackler from his right, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 6.9 m forward, juke at 2.17 s, holds an arm out straight at 1.33 s, gets past P02 on his left at 1.07 s, down at 2.00 s, ends on all fours. P02 (tackler): moves 3.2 m to his right, turns 75 deg right, down at 1.67 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.17,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_Battle_D3_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 6.88,
+     "travel_dir_deg": 17.0,
+     "turn_deg": -8.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      2.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 2.17,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 3.5,
+       "speed": 3.8,
+       "net_lateral_m": 2.05
+      },
+      "arm_extended": {
+       "t": 1.33,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "beats_man": {
+       "t": 1.07,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.58,
+       "past": 3.87
+      },
+      "goes_down": {
+       "t": 2.0,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.05,
+      "spin": {
+       "hips_turn": -130.0,
+       "shoulders_turn": -24.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 2.5,
+       "peak_right_ms": 2.0,
+       "net_m": 2.05
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.7,
+       "head_ahead": 0.62,
+       "head_over_pelvis": -0.01,
+       "fall_s": 0.27,
+       "contact_first": true,
+       "hands_past_head": -0.04,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_Battle_D3_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 3.17,
+     "travel_dir_deg": -73.0,
+     "turn_deg": -75.0,
+     "peak_speed": 2.9,
+     "falls_s": [
+      1.67
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.67,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.03,
+      "spin": {
+       "hips_turn": -100.0,
+       "shoulders_turn": -38.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 1.8,
+       "net_m": -3.03
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.2,
+       "fall_s": 0.43,
+       "contact_first": true,
+       "hands_past_head": 0.05,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Stand-up battle, then tackler drags carrier down face-first",
+    "desc": "Carrier (P01, ball) and tackler (P02) battle upright and locked for ~1.5 s; P02 goes to the ground at ~1.6 s hanging on and the carrier is pulled down forward onto his front at ~2.0 s. The carrier lies face-down and pushes up to hands and knees by ~4.2 s; P02 lies flat.",
+    "verdict": "usable",
+    "use": "Long standing struggle ending with the carrier dragged down face-first; power-back second-effort tackles.",
+    "notes": "The 'arm extended' at 1.33 s and 'juke' at 2.17 s are the carrier fighting and then falling.",
+    "detector_wrong": [
+     "beats man (P01 is still held by the tackler)",
+     "arm extended (P01 is fighting in the tackle)",
+     "juke (P01 is falling)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_D3_FBOCT_0014_1_M",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_D3_FBOCT_0014_1_M.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.67,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.5 s by the tackler from his right, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 5.2 m forward, turns 82 deg right, down at 0.53 s, ends on front. P02 (tackler): moves 5.9 m forward and right, turns 162 deg right, gets past P01 on his right at 0.93 s, down at 0.60 s, up at 2.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.33,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_D3_FBOCT_0014_1_M__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 5.2,
+     "travel_dir_deg": 4.0,
+     "turn_deg": -82.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      0.53
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.53,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.32,
+      "spin": {
+       "hips_turn": -219.0,
+       "shoulders_turn": -226.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 2.5,
+       "net_m": 0.32
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.6,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.16,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.07,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_D3_FBOCT_0014_1_M__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.88,
+     "travel_dir_deg": -41.0,
+     "turn_deg": -162.0,
+     "peak_speed": 5.4,
+     "falls_s": [
+      0.6
+     ],
+     "getups_s": [
+      2.33
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 0.93,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.15,
+       "past": 1.1
+      },
+      "goes_down": {
+       "t": 0.6,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.82,
+      "spin": {
+       "hips_turn": -264.0,
+       "shoulders_turn": -237.0,
+       "over_s": 1.97,
+       "path_turn": 122.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 3.1,
+       "net_m": -3.82
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.3,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.26,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.02,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from the right, carrier lands face-down and rises to his knees",
+    "desc": "P02 (tackler) hits the carrier (P01, ball) from his right and both go down at ~0.5-0.6 s, the carrier on his front. The carrier pushes up to his knees by ~2.0 s; P02 gets up at ~2.3 s and stands.",
+    "verdict": "usable",
+    "use": "Side tackle with the carrier on his front then kneeling; good into a get-up.",
+    "notes": "P01's track stops at ~2.6 s (kneeling). The ball drawn on the standing P02 at ~3.6 s is a false read of his hands.",
+    "detector_wrong": [
+     "beats man (P02 is getting up after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_Def_D4_HeadBehind_BC_v2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_Def_D4_HeadBehind_BC_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from his right, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.5 m forward and left, turns 124 deg right, down at 0.73 s, ends on back. P02 (tackler): moves 5.5 m forward, turns 377 deg right, down at 0.77 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_Def_D4_HeadBehind_BC_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.53,
+     "travel_dir_deg": 36.0,
+     "turn_deg": -124.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.69,
+      "spin": {
+       "hips_turn": -128.0,
+       "shoulders_turn": -135.0,
+       "over_s": 1.03,
+       "path_turn": 42.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 0.0,
+       "net_m": 2.69
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.21,
+       "head_over_pelvis": 0.49,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.22,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_Def_D4_HeadBehind_BC_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 5.54,
+     "travel_dir_deg": 28.0,
+     "turn_deg": -377.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      0.77
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.77,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.61,
+      "spin": {
+       "hips_turn": -377.0,
+       "shoulders_turn": -27.0,
+       "over_s": 1.97,
+       "path_turn": 56.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 2.1,
+       "net_m": 2.61
+      },
+      "air": {
+       "lower_foot_max": 0.31,
+       "frames_both_up": 2
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.19,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": -0.03,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle from behind-right, both fall flat",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his right/behind and both go down together at ~0.7 s, lying stretched out side by side. P02 rises to his knees by ~2.0 s.",
+    "verdict": "usable",
+    "use": "Wrap tackle from behind where the carrier is laid out flat.",
+    "notes": "P01's track stops at ~1.5 s. The auto read is 'on back'; the sheet can't confirm front or back while he lies flat.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Tackle_Neu_Def_D4_HeadFront_BC_v1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_Def_D4_HeadFront_BC_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from behind, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.5 m forward, juke at 0.70 s, down at 0.80 s, ends on all fours. P02 (tackler): moves 6.4 m forward, turns 50 deg right, gets past P01 on his left at 1.37 s, down at 0.63 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_Def_D4_HeadFront_BC_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.48,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 38.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.7,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 3.2,
+       "forward_speed": 2.5,
+       "speed": 4.1,
+       "net_lateral_m": 0.58
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.58,
+      "spin": {
+       "hips_turn": 106.0,
+       "shoulders_turn": -49.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.26
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.2,
+       "net_m": 0.58
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.0,
+       "head_ahead": 0.5,
+       "head_over_pelvis": 0.3,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_Def_D4_HeadFront_BC_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 6.36,
+     "travel_dir_deg": 20.0,
+     "turn_deg": -50.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.37,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.37,
+       "past": 1.01
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.18,
+      "spin": {
+       "hips_turn": -206.0,
+       "shoulders_turn": -176.0,
+       "over_s": 0.97,
+       "path_turn": 51.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.0,
+       "net_m": 2.18
+      },
+      "air": {
+       "lower_foot_max": 0.32,
+       "frames_both_up": 1
+      },
+      "dive": {
+       "speed": 4.5,
+       "head_ahead": 0.37,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.24,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackle from behind, carrier falls forward and pushes up to hands and knees",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind/left and both fall forward at ~0.6-0.8 s, the carrier on his front. Both lie briefly, then the carrier pushes up to hands and knees by ~2.5 s and P02 rises to his knees.",
+    "verdict": "usable",
+    "use": "Tackle from behind with the carrier going down face-first and starting to get up.",
+    "notes": "Tackle_OverPursuit_D4_contact_D3 is the same take.",
+    "detector_wrong": [
+     "juke (P01 is falling forward)",
+     "beats man (P02 is getting up beside the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_Momen_Def_Bkpd_BC_Run_D8_v01",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_Momen_Def_Bkpd_BC_Run_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 6.27,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.9 s by the tackler from the front, gets back up",
+   "auto_desc": "First contact at 0.03 s. P01 (carrier): moves 4.4 m forward, turns 112 deg right, holds an arm out straight at 5.27 s, down at 0.93 s, up at 4.90 s, ends standing. P02 (tackler): moves 8.1 m backward, turns 125 deg left, down at 0.97 s, up at 2.70 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.03,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.7,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.9,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_Momen_Def_Bkpd_BC_Run_D8_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.38,
+     "travel_dir_deg": 23.0,
+     "turn_deg": -112.0,
+     "peak_speed": 6.0,
+     "falls_s": [
+      0.93
+     ],
+     "getups_s": [
+      4.9
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 5.27,
+       "arm": "L",
+       "hold_s": 0.2
+      },
+      "goes_down": {
+       "t": 0.93,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.69,
+      "spin": {
+       "hips_turn": -165.0,
+       "shoulders_turn": -158.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.53
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 1.4,
+       "net_m": 1.69
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.5,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.23,
+       "fall_s": 0.4,
+       "contact_first": true,
+       "hands_past_head": 0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_Momen_Def_Bkpd_BC_Run_D8_v01__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.09,
+     "travel_dir_deg": 163.0,
+     "turn_deg": 125.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      0.97
+     ],
+     "getups_s": [
+      2.7
+     ],
+     "tags": {
+      "backpedal": {
+       "dist": 8.09
+      },
+      "goes_down": {
+       "t": 0.97,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.38,
+      "spin": {
+       "hips_turn": 171.0,
+       "shoulders_turn": 172.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.33
+      },
+      "lateral": {
+       "peak_left_ms": 4.0,
+       "peak_right_ms": 0.9,
+       "net_m": 2.38
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.6,
+       "head_ahead": 0.42,
+       "head_over_pelvis": 0.4,
+       "fall_s": 0.3,
+       "contact_first": true,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier runs into a backpedalling tackler and is driven down, gets up slowly",
+    "desc": "The tackler (P02), backpedalling, meets the running carrier (P01, ball) and both go down together at ~0.9 s, P02 on top. P02 gets up at ~2.7 s and walks away; the carrier lies until ~4 s and is standing by ~4.9 s.",
+    "verdict": "usable",
+    "use": "Head-on tackle by a backpedalling defender (e.g. safety meeting a runner) with a slow get-up.",
+    "notes": "The carrier's lying pose is low/flat; face up or down can't be settled. The 'arm extended' at 5.27 s is him standing.",
+    "detector_wrong": [
+     "arm extended (P01 is standing after getting up)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_Neu_Momen_Def_Stand_BC_Run_D8_v01",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_Neu_Momen_Def_Stand_BC_Run_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.03,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 1.4 s by the tackler from the front, gets back up",
+   "auto_desc": "First contact at 0.10 s. P01 (carrier): moves 10.3 m forward, turns 736 deg left, gets past P02 on his right at 1.37 s, down at 1.43 s, up at 2.93 s, ends standing. P02 (tackler): moves 5.1 m back and left, turns 118 deg left, down at 1.27 s, up at 3.70 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.1,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.7,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_Neu_Momen_Def_Stand_BC_Run_D8_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.34,
+     "travel_dir_deg": 1.0,
+     "turn_deg": 736.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      1.43
+     ],
+     "getups_s": [
+      2.93
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 1.37,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.77,
+       "past": 4.13
+      },
+      "goes_down": {
+       "t": 1.43,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.09,
+      "spin": {
+       "hips_turn": 610.0,
+       "shoulders_turn": 595.0,
+       "over_s": 1.97,
+       "path_turn": 49.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 3.5,
+       "net_m": 0.09
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.9,
+       "head_ahead": 0.6,
+       "head_over_pelvis": -0.1,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": -0.02,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.97,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_Neu_Momen_Def_Stand_BC_Run_D8_v01__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.09,
+     "travel_dir_deg": 141.0,
+     "turn_deg": 118.0,
+     "peak_speed": 3.1,
+     "falls_s": [
+      1.27
+     ],
+     "getups_s": [
+      3.7
+     ],
+     "tags": {
+      "backpedal": {
+       "dist": 5.09
+      },
+      "goes_down": {
+       "t": 1.27,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.21,
+      "spin": {
+       "hips_turn": 155.0,
+       "shoulders_turn": 159.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.7,
+       "net_m": 3.21
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.5,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.22,
+       "fall_s": 0.47,
+       "contact_first": true,
+       "hands_past_head": 0.2,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier runs into a standing tackler, both go down, carrier pops up first",
+    "desc": "The tackler (P02) stands and meets the running carrier (P01, ball) head-on; they drive together and both go flat at ~1.3-1.4 s. The carrier gets up at ~2.9 s and walks on ~4 m; P02 gets up at ~3.7 s.",
+    "verdict": "usable",
+    "use": "Head-on tackle by a stationary defender; both down then up, carrier first.",
+    "notes": "The large turn on P01 comes from him rolling and turning as he gets up.",
+    "detector_wrong": [
+     "beats man (P01 is going down with the tackler)",
+     "backpedal (P02 is being driven back)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_O_Win_12_D6_HeadRight_V1",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_O_Win_12_D6_HeadRight_V1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.5 s by the tackler from his left, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.9 m forward, turns 198 deg right, down at 0.53 s, ends on back. P02 (tackler): moves 5.2 m forward, turns 109 deg left, gets past P01 on his right at 1.03 s, down at 0.50 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D6_HeadRight_V1__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 4.86,
+     "travel_dir_deg": -26.0,
+     "turn_deg": -198.0,
+     "peak_speed": 6.6,
+     "falls_s": [
+      0.53
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.53,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.13,
+      "spin": {
+       "hips_turn": -217.0,
+       "shoulders_turn": 143.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 3.7,
+       "net_m": -2.13
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.6,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.09,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.07,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D6_HeadRight_V1__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 5.17,
+     "travel_dir_deg": 16.0,
+     "turn_deg": 109.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.03,
+       "man": "P01",
+       "side": "right",
+       "lateral": -1.37,
+       "past": 0.65
+      },
+      "goes_down": {
+       "t": 0.5,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.47,
+      "spin": {
+       "hips_turn": 237.0,
+       "shoulders_turn": 220.0,
+       "over_s": 0.8,
+       "path_turn": 6.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 5.7,
+       "net_m": 1.47
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.6,
+       "head_ahead": 0.47,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier falls forward through the tackle for extra yards",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from his left and goes down at ~0.5 s, but the carrier lunges forward and lands stretched out flat ~2 m on, holding the ball. P02 rises briefly and lies back down behind him.",
+    "verdict": "usable",
+    "use": "Carrier falling forward for extra yardage as he is tackled (offense wins the collision).",
+    "notes": "P02's track stops at ~1.6 s. The auto reads the carrier as on his back; on the sheet he lies stretched flat and the facing can't be settled.",
+    "detector_wrong": [
+     "beats man (P02 is falling after the tackle)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_O_Win_12_D7_HeadRight_V3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_O_Win_12_D7_HeadRight_V3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.2,
+   "n_men": 2,
+   "auto_title": "Stumble: the player lurches forward 1.9 m, goes onto front",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 5.6 m forward, turns 130 deg right, down at 0.73 s, ends on back. P02 (player): moves 4.5 m forward, turns 488 deg left, stumble at 0.50 s, gets past P01 on his right at 0.47 s, down at 0.50 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "stumble",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D7_HeadRight_V3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 5.63,
+     "travel_dir_deg": -21.0,
+     "turn_deg": -130.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.99,
+      "spin": {
+       "hips_turn": -167.0,
+       "shoulders_turn": 206.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 4.3,
+       "net_m": -1.99
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 5.0,
+       "head_ahead": 0.58,
+       "head_over_pelvis": -0.06,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.06,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D7_HeadRight_V3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 4.55,
+     "travel_dir_deg": 19.0,
+     "turn_deg": 488.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.47,
+       "man": "P01",
+       "side": "right",
+       "lateral": -1.38,
+       "past": 1.23
+      },
+      "stumble": {
+       "t": 0.5,
+       "fwd_before_down": 1.87,
+       "lands": "on front",
+       "ends": "on front",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 0.5,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.48,
+      "spin": {
+       "hips_turn": 488.0,
+       "shoulders_turn": 492.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 3.5,
+       "net_m": 1.48
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.3,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.0,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": 0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving tackler trips the carrier, who falls forward for extra yards",
+    "desc": "P02 (tackler) dives at the carrier's (P01, ball) legs at the start and lands flat at ~0.5 s; the carrier is tripped and falls forward ~2 m, landing on his front at ~0.7 s with the ball under him, and stays down.",
+    "verdict": "usable",
+    "use": "Diving trip tackle where the carrier falls forward for extra yardage (gap-filler: dive tackle).",
+    "notes": "P02's track stops at ~1.8 s.",
+    "detector_wrong": [
+     "stumble (this is a tackle: P02 dives and trips the carrier)",
+     "player roles (P01 is the carrier with the ball, P02 the tackler)",
+     "beats man (P02 is diving at the carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_O_Win_12_D8_HeadLeft_V2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_O_Win_12_D8_HeadLeft_V2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.47,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.7 s by the tackler from the front, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.0 m forward, gets past P02 on his right at 0.27 s, down at 0.73 s, ends on all fours. P02 (tackler): moves 1.6 m back and left, turns 181 deg right, down at 0.67 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D8_HeadLeft_V2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 3.99,
+     "travel_dir_deg": -8.0,
+     "turn_deg": 8.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.27,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.62,
+       "past": 1.62
+      },
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.53,
+      "spin": {
+       "hips_turn": 42.0,
+       "shoulders_turn": 16.0,
+       "over_s": 1.1,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 1.6,
+       "net_m": -0.53
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.05,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.14,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_O_Win_12_D8_HeadLeft_V2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 1.61,
+     "travel_dir_deg": 129.0,
+     "turn_deg": -181.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.67,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.26,
+      "spin": {
+       "hips_turn": -358.0,
+       "shoulders_turn": -348.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.7,
+       "net_m": 1.26
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.6,
+       "head_ahead": 0.62,
+       "head_over_pelvis": 0.06,
+       "fall_s": 0.6,
+       "contact_first": false,
+       "hands_past_head": 0.12,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Head-on tackle, carrier falls forward over the tackler then rises to all fours",
+    "desc": "P02 (tackler) grabs the carrier (P01, ball) from the front and slides down at ~0.7 s; the carrier falls forward over him onto his front, gaining a little ground. Both lie briefly, then the carrier pushes up onto hands and knees by ~2.7 s and P02 gets up to a crouch.",
+    "verdict": "usable",
+    "use": "Head-on tackle where the carrier falls forward for extra yards; leads into a get-up.",
+    "notes": "P02's track stops at ~3.2 s.",
+    "detector_wrong": [
+     "beats man (P01 is wrapped by the tackler)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_OverPursuit_12_D3_contact_D2_v2",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_OverPursuit_12_D3_contact_D2_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.9 s by the tackler from his right, ends on front",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 2.4 m to his right, turns 171 deg left, down at 0.33 s, ends on back. P02 (carrier): moves 4.4 m forward, turns 466 deg left, gets past P01 on his left at 0.60 s, down at 0.90 s, ends on front.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_12_D3_contact_D2_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 2.44,
+     "travel_dir_deg": -62.0,
+     "turn_deg": 171.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      0.33
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.33,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.16,
+      "spin": {
+       "hips_turn": 192.0,
+       "shoulders_turn": 246.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 4.2,
+       "net_m": -2.16
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.52,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": -0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_12_D3_contact_D2_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 4.36,
+     "travel_dir_deg": 5.0,
+     "turn_deg": 466.0,
+     "peak_speed": 4.6,
+     "falls_s": [
+      0.9
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.6,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.16,
+       "past": 1.58
+      },
+      "goes_down": {
+       "t": 0.9,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.38,
+      "spin": {
+       "hips_turn": 469.0,
+       "shoulders_turn": 103.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 3.9,
+       "net_m": 0.38
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.12,
+       "fall_s": 0.5,
+       "contact_first": true,
+       "hands_past_head": -0.12,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Side tackle at the legs, both go down, carrier on his front",
+    "desc": "P01 (tackler) grabs the carrier (P02, ball) from the side and goes down first at ~0.3 s, hanging on; the carrier is dragged down at ~0.9 s and lands on his front/side holding the ball. Both lie side by side.",
+    "verdict": "usable",
+    "use": "Drag-down tackle from the side where the tackler goes low first.",
+    "notes": "No over-pursuit visible: the tackler makes contact at the start. P02's track stops at ~1.8 s.",
+    "detector_wrong": [
+     "beats man (P02 is being dragged down)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_OverPursuit_D1_contact_D8",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_OverPursuit_D1_contact_D8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.53,
+   "n_men": 2,
+   "auto_title": "Tackle: the receiver is brought down at 0.9 s by the tackler from the front, ends on back",
+   "auto_desc": "First contact at 0.00 s. P01 (receiver): moves 3.2 m forward, turns 232 deg left, stiff-arms P02 at 0.43 s, secures the ball at 1.33 s, gets past P02 on his right at 0.17 s, down at 0.90 s, ends on back. P02 (tackler): moves 2.8 m to his left, turns 225 deg left, down at 0.73 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "stiff arm",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D1_contact_D8__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on back",
+     "travel_m": 3.23,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 232.0,
+     "peak_speed": 3.6,
+     "falls_s": [
+      0.9
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.07,
+       "hands_gap": 0.62
+      },
+      "stiff_arm": {
+       "t": 0.43,
+       "arm": "L",
+       "on": "P02",
+       "hold_s": 0.23
+      },
+      "beats_man": {
+       "t": 0.17,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.92,
+       "past": 0.56
+      },
+      "goes_down": {
+       "t": 0.9,
+       "ends": "on back"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.41,
+      "spin": {
+       "hips_turn": 231.0,
+       "shoulders_turn": 232.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 3.0,
+       "net_m": 0.41
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.1,
+       "head_ahead": 0.49,
+       "head_over_pelvis": 0.31,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D1_contact_D8__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 2.78,
+     "travel_dir_deg": 115.0,
+     "turn_deg": 225.0,
+     "peak_speed": 2.7,
+     "falls_s": [
+      0.73
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.73,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.52,
+      "spin": {
+       "hips_turn": 363.0,
+       "shoulders_turn": 354.0,
+       "over_s": 1.13,
+       "path_turn": 132.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.5,
+       "net_m": 2.52
+      },
+      "air": {
+       "lower_foot_max": 0.27,
+       "frames_both_up": 1
+      },
+      "dive": {
+       "speed": 2.3,
+       "head_ahead": 0.6,
+       "head_over_pelvis": 0.13,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Tackler goes low from the front, carrier falls over him",
+    "desc": "P02 (tackler) comes in from the front and goes low at the carrier's (P01, ball) legs, going down at ~0.7 s; the carrier falls over him at ~0.9 s and lies flat. P02 gets up to his knees over the carrier by ~1.7 s.",
+    "verdict": "usable",
+    "use": "Head-on low tackle where the carrier tumbles over the tackler.",
+    "notes": "P01's track stops at ~2.1 s. The 'stiff arm' at 0.43 s can't be confirmed (his arm is down on the side view). The ball isn't drawn until 1.33 s, likely carried low.",
+    "detector_wrong": [
+     "receiver role (P01 is the ball carrier)",
+     "beats man (P01 is tackled)",
+     "stiff arm (not visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_OverPursuit_D3_contact_D2_v04",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_OverPursuit_D3_contact_D2_v04.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.87,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his right, ends on knees",
+   "auto_desc": "First contact at 0.00 s. P01 (tackler): moves 4.4 m forward and right, turns 426 deg left, down at 0.60 s, ends on all fours. P02 (carrier): moves 4.9 m to his left, turns 171 deg left, cut at 0.20 s, down at 0.83 s, ends on knees.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.2,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D3_contact_D2_v04__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.39,
+     "travel_dir_deg": -47.0,
+     "turn_deg": 426.0,
+     "peak_speed": 4.1,
+     "falls_s": [
+      0.6
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.6,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.23,
+      "spin": {
+       "hips_turn": 412.0,
+       "shoulders_turn": 53.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 3.2,
+       "net_m": -3.23
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 3
+      },
+      "dive": {
+       "speed": 3.4,
+       "head_ahead": 0.6,
+       "head_over_pelvis": 0.17,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": 0.14,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D3_contact_D2_v04__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 4.92,
+     "travel_dir_deg": 76.0,
+     "turn_deg": 171.0,
+     "peak_speed": 4.2,
+     "falls_s": [
+      0.83
+     ],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.2,
+       "path_turn": 43.0,
+       "body_turn": 92.0,
+       "side": "left",
+       "speed": 2.8
+      },
+      "goes_down": {
+       "t": 0.83,
+       "ends": "on knees"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.77,
+      "spin": {
+       "hips_turn": 340.0,
+       "shoulders_turn": 1.0,
+       "over_s": 1.07,
+       "path_turn": 54.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 3.5,
+       "net_m": 4.77
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.02,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Wrap tackle, both go down, carrier ends kneeling over the ball",
+    "desc": "P01 (tackler) wraps the carrier (P02, ball) and both go down at ~0.6-0.8 s, ending a couple of metres apart. The carrier is up on his knees hunched over the ball by ~1.3 s and stays kneeling; P01 pushes up to hands and knees by ~2.5 s.",
+    "verdict": "usable",
+    "use": "Wrap tackle where the carrier ends kneeling; tackle-set 'on knees' entry.",
+    "notes": "No over-pursuit visible. P02's track stops at ~2.6 s.",
+    "detector_wrong": [
+     "cut (P02 is being wrapped, not cutting)"
+    ]
+   }
+  },
+  {
+   "capture": "Tackle_OverPursuit_D4_contact_D3",
+   "category": "Tackles",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Tackles\\Tackle_OverPursuit_D4_contact_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 2,
+   "auto_title": "Tackle: the carrier is brought down at 0.8 s by the tackler from his right, ends on all fours",
+   "auto_desc": "First contact at 0.00 s. P01 (carrier): moves 4.5 m forward, juke at 0.70 s, down at 0.80 s, ends on all fours. P02 (tackler): moves 6.2 m forward, turns 56 deg right, gets past P01 on his left at 1.33 s, down at 0.63 s, ends on all fours.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D4_contact_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 4.48,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 38.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      0.8
+     ],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.7,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 3.2,
+       "forward_speed": 2.5,
+       "speed": 4.1,
+       "net_lateral_m": 0.58
+      },
+      "goes_down": {
+       "t": 0.8,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.58,
+      "spin": {
+       "hips_turn": 106.0,
+       "shoulders_turn": -49.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.26
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 0.2,
+       "net_m": 0.58
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.0,
+       "head_ahead": 0.5,
+       "head_over_pelvis": 0.3,
+       "fall_s": 0.33,
+       "contact_first": true,
+       "hands_past_head": 0.15,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "tackler",
+     "named_role": "tackler",
+     "asset": "A_TAG_Pack_Tackle_OverPursuit_D4_contact_D3__P02",
+     "loaded": true,
+     "load_via": [
+      "tackle_set"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 6.15,
+     "travel_dir_deg": 16.0,
+     "turn_deg": -56.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.33,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.35,
+       "past": 1.22
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "on all fours"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.68,
+      "spin": {
+       "hips_turn": -210.0,
+       "shoulders_turn": -235.0,
+       "over_s": 1.77,
+       "path_turn": 38.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 0.0,
+       "net_m": 1.68
+      },
+      "air": {
+       "lower_foot_max": 0.32,
+       "frames_both_up": 1
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.38,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.24,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Same take as Tackle_Neu_Def_D4_HeadFront_BC_v1",
+    "desc": "P02 (tackler) wraps the carrier (P01, ball) from behind and both fall forward at ~0.6-0.8 s; the carrier pushes up to hands and knees by ~2.5 s. Every frame matches Tackle_Neu_Def_D4_HeadFront_BC_v1.",
+    "verdict": "duplicate",
+    "use": "Use Tackle_Neu_Def_D4_HeadFront_BC_v1 instead.",
+    "notes": "Same motion frame for frame as Tackle_Neu_Def_D4_HeadFront_BC_v1 (2.83 s vs 2.87 s). No over-pursuit happens.",
+    "detector_wrong": [
+     "juke (P01 is falling forward)",
+     "beats man (P02 is getting up beside the carrier)"
+    ]
+   }
+  }
+ ]
+}

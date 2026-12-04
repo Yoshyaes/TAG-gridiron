@@ -1,0 +1,1077 @@
+{
+ "batch": "medium_BallCarrier_005",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_BallCarrier_005.json",
+ "items": [
+  {
+   "capture": "WR_Cut_90_L_Curl_90_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Curl_90_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 1,
+   "auto_title": "Run to his left 6.9 m, turns 199 deg left",
+   "auto_desc": "P01 (player): moves 6.9 m to his left, turns 199 deg left, holds an arm out straight at 0.80 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.8,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Curl_90_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.93,
+     "travel_dir_deg": 81.0,
+     "turn_deg": 199.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.8,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.85,
+      "spin": {
+       "hips_turn": 175.0,
+       "shoulders_turn": 179.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.65
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 2.0,
+       "net_m": 6.85
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver breaks left across the field, then curls back to face the QB",
+    "desc": "With no ball, the receiver runs forward, bends hard to his left and runs across about 6 m, then plants at about 1.6-2.0 s and turns left all the way round to settle facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver crossing-curl or sit-down route: break inside, then turn back to the QB in a window.",
+    "notes": "A route-running clip, not a ball-carrier move. The 'arm extended' at 0.80 s is an arm swing in the break, not a stiff arm.",
+    "detector_wrong": [
+     "arm extended P01 at 0.80 s (arm swing in the cut)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Curl_90_Elite_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Curl_90_Elite_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.77,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 3.3 m/s (path turns 46 deg)",
+   "auto_desc": "P01 (player): moves 7.2 m to his left, turns 166 deg left, cut at 0.43 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Curl_90_Elite_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.16,
+     "travel_dir_deg": 65.0,
+     "turn_deg": 166.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.43,
+       "path_turn": 46.0,
+       "body_turn": 43.0,
+       "side": "left",
+       "speed": 3.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.5,
+      "spin": {
+       "hips_turn": 183.0,
+       "shoulders_turn": 192.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 2.8,
+       "net_m": 6.5
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver cuts sharply left, runs across, then curls back to the QB",
+    "desc": "With no ball, the receiver runs forward about 1.5 m, makes a sharp 90 deg cut to his left at about 0.4-0.6 s and runs across about 6 m, then plants at about 1.5-1.9 s and turns left to face back toward the QB with his hands up.",
+    "verdict": "usable",
+    "use": "Receiver in-cut then sit/curl route for a quick receiver.",
+    "notes": "The cut is a full 90 deg, sharper than the 46 deg the detector measured over its window. The ball dot at 2.43-2.73 s sits at his hands as if a catch is coming; there is no thrown ball on the sheet, so can't tell.",
+    "detector_wrong": [
+     "auto title 'Cut to his left ... path turns 46 deg' (the cut is about 90 deg, then a curl back)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Curl_90_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Curl_90_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.03,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 38 deg)",
+   "auto_desc": "P01 (player): moves 6.8 m to his left, turns 192 deg left, cut at 0.70 s, holds an arm out straight at 1.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Curl_90_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.82,
+     "travel_dir_deg": 62.0,
+     "turn_deg": 192.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.7,
+       "path_turn": 38.0,
+       "body_turn": 35.0,
+       "side": "left",
+       "speed": 2.9
+      },
+      "arm_extended": {
+       "t": 1.03,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.01,
+      "spin": {
+       "hips_turn": 176.0,
+       "shoulders_turn": 181.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.59
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 2.4,
+       "net_m": 6.01
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver cuts left, runs across, then curls back to the QB",
+    "desc": "With no ball, the receiver runs forward about 3 m, cuts 90 deg to his left at about 0.7-1.0 s and runs across about 5 m, then plants at about 1.9-2.1 s and turns left to face back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver in-cut then sit/curl route.",
+    "notes": "The 'arm extended' at 1.03 s is an arm swing after the cut.",
+    "detector_wrong": [
+     "auto title 'Cut to his left ... path turns 38 deg' (the cut is about 90 deg, then a curl back)",
+     "arm extended P01 at 1.03 s (arm swing)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Post_R_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Post_R_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.93,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 58 deg)",
+   "auto_desc": "P01 (player): moves 8.3 m forward and right, turns 56 deg right, cut at 0.40 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Post_R_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.29,
+     "travel_dir_deg": -37.0,
+     "turn_deg": -56.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.4,
+       "path_turn": 58.0,
+       "body_turn": 48.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.01,
+      "spin": {
+       "hips_turn": -158.0,
+       "shoulders_turn": -142.0,
+       "over_s": 1.17,
+       "path_turn": 125.0,
+       "low_pelvis": 0.53
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 1.3,
+       "net_m": -5.01
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.95,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver fakes left, then breaks on a diagonal to the right",
+    "desc": "With no ball, the receiver steps forward and cuts about 1.5 m to his left, then plants at about 0.9-1.3 s, turns clockwise and runs hard on a diagonal about 55 deg to his right for about 7 m.",
+    "verdict": "usable",
+    "use": "Receiver double move: inside fake, then a post or corner break to the right.",
+    "notes": "The detector caught only the first cut left; the real break is the plant and turn right at about 1.0 s.",
+    "detector_wrong": [
+     "auto title 'Cut to his left ... path turns 58 deg' (the main break goes right)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Post_R_Elite_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Post_R_Elite_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.17,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 5.3 m/s (1.6 m/s sideways)",
+   "auto_desc": "P01 (player): moves 4.9 m forward, juke at 1.97 s, cut at 0.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Post_R_Elite_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.92,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -44.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.97,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 5.0,
+       "speed": 5.3,
+       "net_lateral_m": -0.66
+      },
+      "cut": {
+       "t": 0.33,
+       "path_turn": 53.0,
+       "body_turn": 55.0,
+       "side": "left",
+       "speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.66,
+      "spin": {
+       "hips_turn": -148.0,
+       "shoulders_turn": -108.0,
+       "over_s": 1.17,
+       "path_turn": 108.0,
+       "low_pelvis": 0.62
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.6,
+       "net_m": -0.66
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver fakes left, then breaks on a diagonal to the right",
+    "desc": "With no ball, the receiver steps forward and cuts about 1.5 m to his left, then at about 0.7-1.0 s turns clockwise and runs on a diagonal about 45 deg to his right, ending back near his start line.",
+    "verdict": "usable",
+    "use": "Receiver double move: quick inside fake, then a post-style break to the right.",
+    "notes": "Shortest take (2.17 s). There is no juke at 1.97 s; he is just running the diagonal.",
+    "detector_wrong": [
+     "juke P01 at 1.97 s (normal stride on the diagonal)",
+     "auto title 'Juke to his right'"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Post_R_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Post_R_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 4.9 m/s (2.3 m/s sideways)",
+   "auto_desc": "P01 (player): moves 5.1 m forward and right, turns 78 deg right, juke at 1.83 s, cut at 0.27 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Post_R_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.13,
+     "travel_dir_deg": -46.0,
+     "turn_deg": -78.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.83,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.3,
+       "forward_speed": 4.3,
+       "speed": 4.9,
+       "net_lateral_m": -3.71
+      },
+      "cut": {
+       "t": 0.27,
+       "path_turn": 50.0,
+       "body_turn": 50.0,
+       "side": "left",
+       "speed": 3.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.71,
+      "spin": {
+       "hips_turn": -139.0,
+       "shoulders_turn": -115.0,
+       "over_s": 1.17,
+       "path_turn": 104.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.3,
+       "net_m": -3.71
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.909,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Receiver fakes left, then breaks hard right",
+    "desc": "With no ball, the receiver steps forward and drifts about 1.5 m to his left, then plants at about 0.9-1.1 s, turns clockwise and runs almost straight to his right, about 80 deg off his original line, for about 6 m.",
+    "verdict": "usable",
+    "use": "Receiver double move breaking outside: inside fake, then an out-breaking cut to the right.",
+    "notes": "Breaks much flatter than a post (close to square to his right); for a true post angle prefer the Average or Elite take. There is no juke at 1.83 s.",
+    "detector_wrong": [
+     "juke P01 at 1.83 s (normal stride after the break)",
+     "auto title 'Juke to his right'"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_Comeback_L_from_D1_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Comeback_L_from_D1_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.67,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 3.2 m/s (1.6 m/s sideways)",
+   "auto_desc": "P01 (player): moves 3.6 m to his left, turns 171 deg left, juke at 1.90 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.9,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Comeback_L_from_D1_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.61,
+     "travel_dir_deg": 91.0,
+     "turn_deg": 171.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.9,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 2.8,
+       "speed": 3.2,
+       "net_lateral_m": 3.61
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.61,
+      "spin": {
+       "hips_turn": 182.0,
+       "shoulders_turn": 178.0,
+       "over_s": 1.97,
+       "path_turn": 152.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.0,
+       "net_m": 3.61
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.937,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver runs upfield, then comes back toward the line on his left",
+    "desc": "With no ball, the receiver runs forward about 4 m, plants at about 0.8-1.2 s, turns left and runs back on a diagonal toward the line of scrimmage and to his left, then slows and settles facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver comeback route breaking to his left (toward a left sideline).",
+    "notes": "Ends about 3.6 m left of his start and level with it, facing the QB. There is no juke at 1.90 s; it is the settling step.",
+    "detector_wrong": [
+     "juke P01 at 1.90 s (settling step)",
+     "auto title 'Juke to his left'"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_Comeback_L_from_D1_Elite_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Comeback_L_from_D1_Elite_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Run to his left 3.2 m, turns 176 deg left",
+   "auto_desc": "P01 (player): moves 3.2 m to his left, turns 176 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Comeback_L_from_D1_Elite_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.17,
+     "travel_dir_deg": 106.0,
+     "turn_deg": 176.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.04,
+      "spin": {
+       "hips_turn": 179.0,
+       "shoulders_turn": 170.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.4,
+       "net_m": 3.04
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver runs upfield, then comes back toward the line on his left",
+    "desc": "With no ball, the receiver runs forward about 3.5 m, plants at about 0.6-0.9 s, turns left and runs back on a diagonal toward the line and to his left, then settles facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver comeback route breaking to his left, quick receiver.",
+    "notes": "Quickest of the three comeback takes.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_Comeback_L_from_D1_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Comeback_L_from_D1_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 1,
+   "auto_title": "Run to his left 3.5 m, turns 191 deg left",
+   "auto_desc": "P01 (player): moves 3.5 m to his left, turns 191 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Comeback_L_from_D1_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.5,
+     "travel_dir_deg": 82.0,
+     "turn_deg": 191.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.46,
+      "spin": {
+       "hips_turn": 185.0,
+       "shoulders_turn": 183.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.57
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.1,
+       "net_m": 3.46
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.953,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver runs upfield, then comes back toward the line on his left",
+    "desc": "With no ball, the receiver runs forward about 5 m, plants at about 0.8-1.1 s, turns left and runs back on a diagonal toward the line and to his left, then settles facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver comeback route breaking to his left.",
+    "notes": "Between the Average and Elite takes in sharpness.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_Right_from_D8_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Right_from_D8_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.8,
+   "n_men": 1,
+   "auto_title": "Run to his right 4.4 m, turns 225 deg left",
+   "auto_desc": "P01 (player): moves 4.4 m to his right, turns 225 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Right_from_D8_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.4,
+     "travel_dir_deg": -108.0,
+     "turn_deg": 225.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.18,
+      "spin": {
+       "hips_turn": 233.0,
+       "shoulders_turn": 230.0,
+       "over_s": 1.97,
+       "path_turn": 133.0,
+       "low_pelvis": 0.64
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.4,
+       "net_m": -4.18
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+    "desc": "With no ball, the receiver runs forward and a little right about 4 m, plants at about 0.9-1.3 s, turns counter-clockwise about 225 deg and runs back on a diagonal behind his start, ending about 4 m to his right.",
+    "verdict": "usable",
+    "use": "Receiver comeback breaking to his right after a stem upfield; also a whip back toward the QB.",
+    "notes": "He turns the long way, over his left shoulder, to head back and to the right. Ends behind his start line.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_Right_from_D8_Elite_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Right_from_D8_Elite_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 1,
+   "auto_title": "Run to his right 6.9 m, turns 223 deg left",
+   "auto_desc": "P01 (player): moves 6.9 m to his right, turns 223 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Right_from_D8_Elite_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.91,
+     "travel_dir_deg": -115.0,
+     "turn_deg": 223.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -6.24,
+      "spin": {
+       "hips_turn": 241.0,
+       "shoulders_turn": 234.0,
+       "over_s": 1.5,
+       "path_turn": 126.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 2.9,
+       "net_m": -6.24
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+    "desc": "With no ball, the receiver runs forward about 3 m, plants at about 0.6-0.9 s, turns counter-clockwise about 225 deg and runs hard on a diagonal back and to his right, ending about 7 m to his right.",
+    "verdict": "usable",
+    "use": "Receiver comeback/whip breaking back to his right, quick receiver.",
+    "notes": "Turns the long way, over his left shoulder. Ends well behind his start line.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_Right_from_D8_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_Right_from_D8_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 1,
+   "auto_title": "Run to his right 5.0 m, turns 226 deg left",
+   "auto_desc": "P01 (player): moves 5.0 m to his right, turns 226 deg left, holds an arm out straight at 1.20 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_Right_from_D8_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.0,
+     "travel_dir_deg": -104.0,
+     "turn_deg": 226.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "R",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.85,
+      "spin": {
+       "hips_turn": 222.0,
+       "shoulders_turn": 199.0,
+       "over_s": 1.87,
+       "path_turn": 133.0,
+       "low_pelvis": 0.58
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 1.9,
+       "net_m": -4.85
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver plants, spins round over his left shoulder and runs back to the right",
+    "desc": "With no ball, the receiver runs forward about 4 m, plants at about 0.9-1.3 s, turns counter-clockwise about 225 deg and runs on a diagonal back and to his right, ending about 5 m to his right.",
+    "verdict": "usable",
+    "use": "Receiver comeback/whip breaking back to his right.",
+    "notes": "The 'arm extended' at 1.20 s is an arm swing during the turn. The ball dot at 2.67 s is spurious.",
+    "detector_wrong": [
+     "arm extended P01 at 1.20 s (arm swing in the turn)"
+    ]
+   }
+  }
+ ]
+}

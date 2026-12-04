@@ -1,0 +1,3257 @@
+{
+ "batch": "medium_BallCarrier_004",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_BallCarrier_004.json",
+ "items": [
+  {
+   "capture": "MG_BC_BLOS_MC_Run_D8",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Run_D8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.63,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.8 m/s (path turns 179 deg)",
+   "auto_desc": "P01 (player): moves 8.2 m forward, cut at 1.40 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.4,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Run_D8__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Run_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.15,
+     "travel_dir_deg": 25.0,
+     "turn_deg": -1.0,
+     "peak_speed": 9.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 1.4,
+       "path_turn": 179.0,
+       "body_turn": -7.0,
+       "side": "left",
+       "speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.49,
+      "spin": {
+       "hips_turn": -17.0,
+       "shoulders_turn": -15.0,
+       "over_s": 0.8,
+       "path_turn": 179.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 2.8,
+       "peak_right_ms": 0.0,
+       "net_m": 3.49
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Low run forward and to the left",
+    "desc": "The carrier runs in a forward lean, shoulders square, on a straight line about 25 deg to his left for 8 m. There is no cut.",
+    "verdict": "usable",
+    "use": "Locomotion loop for a carrier angling left behind the line (PSD_TAG_BC_Run_Loops).",
+    "notes": "The 'cut' at 1.40 s with a 179 deg path turn is the end snap: the last frame or two hook back. Trim the last ~0.1 s. The ball is drawn only at the very end, so the carry arm is away from the chest most of the clip.",
+    "detector_wrong": [
+     "cut P01 at 1.40 s (end snap, path is straight)",
+     "auto title 'Cut to his left ... path turns 179 deg'",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 290,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 12.7 m",
+   "auto_desc": "P01 (carrier): moves 12.7 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 290,
+     "positions_seen": {
+      "RB": 154,
+      "WR": 86,
+      "CB": 38,
+      "TE": 9,
+      "S": 2,
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 12.65,
+     "travel_dir_deg": -8.0,
+     "turn_deg": -4.0,
+     "peak_speed": 8.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.84,
+      "spin": {
+       "hips_turn": -12.0,
+       "shoulders_turn": 8.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.5,
+       "net_m": -1.84
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward, ball at chest",
+    "desc": "The carrier sprints almost straight ahead, a touch to his right, for 12.7 m with the ball at his chest.",
+    "verdict": "usable",
+    "use": "Straight-ahead sprint loop for a ball carrier (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Played 290 times already. No bone pop is visible on the sheet.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D1_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D1_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 11.1 m/s (1.7 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 14.5 m forward, juke at 1.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.0,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D1_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 14.47,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -2.0,
+     "peak_speed": 11.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 1.0,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.7,
+       "forward_speed": 11.0,
+       "speed": 11.1,
+       "net_lateral_m": -2.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.4,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": 12.0,
+       "over_s": 0.2,
+       "path_turn": 1.0,
+       "low_pelvis": 0.98
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.0,
+       "net_m": -2.4
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast sprint forward, ball at chest",
+    "desc": "The carrier sprints almost straight ahead, a touch to his right, for 14.5 m in 1.5 s with the ball at his chest. There is no juke.",
+    "verdict": "usable",
+    "use": "Top-speed straight sprint loop for a fast carrier (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Same body motion as Sprint_D1, sped up (peak 11.1 m/s, above real NFL top speed); use only for the fastest carriers or scale down. The 'juke' at 1.00 s is a normal stride; the path is straight.",
+    "detector_wrong": [
+     "juke P01 at 1.00 s (normal stride, path is straight)",
+     "auto title 'Juke to his right'"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D2",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 46,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 11.6 m",
+   "auto_desc": "P01 (player): moves 11.6 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D2__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 46,
+     "positions_seen": {
+      "WR": 25,
+      "RB": 20,
+      "TE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 11.61,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -9.0,
+     "peak_speed": 8.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -3.79,
+      "spin": {
+       "hips_turn": -13.0,
+       "shoulders_turn": 13.0,
+       "over_s": 0.73,
+       "path_turn": 2.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.9,
+       "net_m": -3.79
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.944,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward and slightly right",
+    "desc": "The carrier sprints on a straight line about 19 deg to his right for 11.6 m.",
+    "verdict": "usable",
+    "use": "Sprint loop angling slightly right (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "The ball is drawn only on the last frame, so the carry arm is mostly away from the chest. Played 46 times. No bone pop is visible.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)",
+     "role: player (he is the ball carrier)",
+     "auto title 'Sprint forward' (he angles about 19 deg right)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D2_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D2_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 13.9 m",
+   "auto_desc": "P01 (player): moves 13.9 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D2_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.88,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -3.0,
+     "peak_speed": 10.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -4.56,
+      "spin": {
+       "hips_turn": -12.0,
+       "shoulders_turn": 14.0,
+       "over_s": 0.67,
+       "path_turn": 1.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.7,
+       "net_m": -4.56
+      },
+      "air": {
+       "lower_foot_max": 0.26,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.945,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast sprint forward and slightly right",
+    "desc": "The carrier sprints on a straight line about 19 deg to his right for 13.9 m in 1.5 s.",
+    "verdict": "usable",
+    "use": "Top-speed sprint loop angling slightly right (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Sped-up version of Sprint_D2 (peak 10.8 m/s). Ball drawn only now and then.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)",
+     "auto title 'Sprint forward' (he angles about 19 deg right)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D3",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D3.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward and right 11.3 m",
+   "auto_desc": "P01 (carrier): moves 11.3 m forward and right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D3__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 11.35,
+     "travel_dir_deg": -38.0,
+     "turn_deg": -8.0,
+     "peak_speed": 7.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -6.95,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.3,
+       "path_turn": 1.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 5.3,
+       "net_m": -6.95
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward and to the right, ball at chest",
+    "desc": "The carrier sprints on a straight line about 38 deg to his right for 11.3 m, shoulders mostly square, ball at his chest.",
+    "verdict": "usable",
+    "use": "Sprint loop angling right, e.g. bouncing a run toward the sideline (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Legs and path are the same as Sprint_D4 (11.35 m, 38 deg, same poses); only the ball arm differs.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D3_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D3_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward and right 12.7 m",
+   "auto_desc": "P01 (carrier): moves 12.7 m forward and right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D3_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.71,
+     "travel_dir_deg": -36.0,
+     "turn_deg": -3.0,
+     "peak_speed": 9.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -7.49,
+      "spin": {
+       "hips_turn": -18.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.23,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 6.1,
+       "net_m": -7.49
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast sprint forward and to the right",
+    "desc": "The carrier sprints on a straight line about 36 deg to his right for 12.7 m in 1.5 s, ball at his chest.",
+    "verdict": "usable",
+    "use": "Top-speed sprint loop angling right (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Sped-up version of the D3 sprint (peak 9.8 m/s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D4",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward and right 11.3 m",
+   "auto_desc": "P01 (receiver): moves 11.3 m forward and right, secures the ball at 1.03 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.03,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D4__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.35,
+     "travel_dir_deg": -38.0,
+     "turn_deg": -9.0,
+     "peak_speed": 7.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.03,
+       "hands_together_t": 0.63,
+       "hands_gap": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.96,
+      "spin": {
+       "hips_turn": 19.0,
+       "shoulders_turn": -1.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 5.2,
+       "net_m": -6.96
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward and to the right, ball held high",
+    "desc": "The carrier sprints on a straight line about 38 deg to his right for 11.3 m; the ball shows up near his shoulder now and then rather than tucked at the chest.",
+    "verdict": "usable",
+    "use": "Sprint loop angling right (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Legs, path and timing match Sprint_D3 frame for frame; only the ball arm differs, so it is effectively a duplicate for locomotion. Nothing is caught: 'ball secured' at 1.03 s is the ball dot reappearing.",
+    "detector_wrong": [
+     "role: receiver (he is the ball carrier)",
+     "ball secured P01 at 1.03 s (no catch)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D6",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D6.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward and left 10.7 m",
+   "auto_desc": "P01 (carrier): moves 10.7 m forward and left, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D6__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 10.68,
+     "travel_dir_deg": 33.0,
+     "turn_deg": -5.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.84,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": -11.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 5.3,
+       "peak_right_ms": 0.0,
+       "net_m": 5.84
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward and to the left",
+    "desc": "The carrier sprints on a straight line about 33 deg to his left for 10.7 m, shoulders square.",
+    "verdict": "usable",
+    "use": "Sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Same stride as Sprint_D7 but a steeper angle (33 vs 25 deg). The ball is drawn only at the start and end.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D7",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D7.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 10.7 m",
+   "auto_desc": "P01 (carrier): moves 10.7 m forward, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D7__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "WR": 1,
+      "RB": 1
+     },
+     "end_state": "crouched",
+     "travel_m": 10.68,
+     "travel_dir_deg": 25.0,
+     "turn_deg": -5.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.49,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": -8.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 0.0,
+       "net_m": 4.49
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward and slightly left",
+    "desc": "The carrier sprints on a straight line about 25 deg to his left for 10.7 m.",
+    "verdict": "usable",
+    "use": "Sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Played twice. No bone pop is visible. Same strides as Sprint_D6 at a flatter angle.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)",
+     "auto title 'Sprint forward' (he angles about 25 deg left)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D7_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D7_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.33,
+   "n_men": 1,
+   "auto_title": "Sprint forward 13.1 m",
+   "auto_desc": "P01 (player): moves 13.1 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D7_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.12,
+     "travel_dir_deg": 24.0,
+     "turn_deg": -1.0,
+     "peak_speed": 10.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.39,
+      "spin": {
+       "hips_turn": 16.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 5.9,
+       "peak_right_ms": 0.0,
+       "net_m": 5.39
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fast sprint forward and slightly left",
+    "desc": "The carrier sprints on a straight line about 24 deg to his left for 13.1 m in 1.3 s.",
+    "verdict": "usable",
+    "use": "Top-speed sprint loop angling left (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Sped-up version of Sprint_D7 (peak 10.1 m/s).",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)",
+     "auto title 'Sprint forward' (he angles about 24 deg left)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D8",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 26,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 11.8 m",
+   "auto_desc": "P01 (carrier): moves 11.8 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D8__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 26,
+     "positions_seen": {
+      "RB": 13,
+      "WR": 8,
+      "TE": 5
+     },
+     "end_state": "standing",
+     "travel_m": 11.8,
+     "travel_dir_deg": 10.0,
+     "turn_deg": -8.0,
+     "peak_speed": 8.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.09,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": -5.0,
+       "over_s": 0.73,
+       "path_turn": 1.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.09
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprint forward, slightly left",
+    "desc": "The carrier sprints on a straight line about 10 deg to his left for 11.8 m.",
+    "verdict": "usable",
+    "use": "Near-straight sprint loop with a slight left drift (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Played 26 times. No bone pop is visible. Ball drawn only in the first 0.4 s.",
+    "detector_wrong": [
+     "quality: P01 bone pop (nothing visible on the sheet)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Sprint_D8_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Sprint_D8_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.33,
+   "n_men": 1,
+   "auto_title": "Sprint forward 13.7 m",
+   "auto_desc": "P01 (carrier): moves 13.7 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Sprint_D8_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.74,
+     "travel_dir_deg": 10.0,
+     "turn_deg": -3.0,
+     "peak_speed": 10.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 2.38,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": -14.0,
+       "over_s": 0.7,
+       "path_turn": 1.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": 2.38
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fast sprint forward, slightly left",
+    "desc": "The carrier sprints on a straight line about 10 deg to his left for 13.7 m in 1.3 s.",
+    "verdict": "usable",
+    "use": "Top-speed near-straight sprint loop (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Sped-up version of Sprint_D8 (peak 10.6 m/s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Walk_D4",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Walk_D4.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "Jog forward and right 3.4 m",
+   "auto_desc": "P01 (carrier): moves 3.4 m forward and right, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Walk_D4",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.44,
+     "travel_dir_deg": -46.0,
+     "turn_deg": -1.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -2.46,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.97,
+       "path_turn": 1.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.5,
+       "net_m": -2.46
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched walk forward and to the right",
+    "desc": "The carrier walks slowly in a low crouch, shoulders square, on a line about 45 deg to his right for 3.4 m, ball at his chest.",
+    "verdict": "usable",
+    "use": "Slow approach behind the line, e.g. a back waiting on blocks and drifting right (PSD_TAG_BC_Walk_Loops).",
+    "notes": "About 2 m/s, a walk, not a jog.",
+    "detector_wrong": [
+     "auto title 'Jog' (it is a walk, about 2 m/s)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Walk_D6",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Walk_D6.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "Walk to his left 3.1 m",
+   "auto_desc": "P01 (player): moves 3.1 m to his left, holds an arm out straight at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Walk_D6",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.15,
+     "travel_dir_deg": 70.0,
+     "turn_deg": 4.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "lateral": {
+       "dist": 3.15,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.95,
+      "spin": {
+       "hips_turn": 22.0,
+       "shoulders_turn": -0.0,
+       "over_s": 1.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.95
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched walk to the left",
+    "desc": "The carrier walks slowly in a low crouch, body facing forward, moving about 70 deg to his left for 3.1 m.",
+    "verdict": "usable",
+    "use": "Slow sideways drift behind the line to the left while facing it (PSD_TAG_BC_Walk_Loops).",
+    "notes": "The 'arm extended' at 0 s is the first frame's arm pose. The ball is drawn only at the start and end.",
+    "detector_wrong": [
+     "arm extended P01 at 0.00 s",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_BLOS_MC_Walk_D8",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_BLOS_MC_Walk_D8.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "Walk forward and left 3.2 m",
+   "auto_desc": "P01 (carrier): moves 3.2 m forward and left, secures the ball at 0.60 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_BLOS_MC_Walk_D8__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 3.25,
+     "travel_dir_deg": 36.0,
+     "turn_deg": -4.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.6,
+       "hands_together_t": 0.17,
+       "hands_gap": 0.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.9,
+      "spin": {
+       "hips_turn": 9.0,
+       "shoulders_turn": -7.0,
+       "over_s": 0.53,
+       "path_turn": 1.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.0,
+       "net_m": 1.9
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.855,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched walk forward and to the left",
+    "desc": "The carrier walks slowly in a low crouch, shoulders square, on a line about 36 deg to his left for 3.2 m.",
+    "verdict": "usable",
+    "use": "Slow approach behind the line drifting left (PSD_TAG_BC_Walk_Loops).",
+    "notes": "'ball secured' at 0.60 s is the ball dot appearing; there is no catch.",
+    "detector_wrong": [
+     "ball secured P01 at 0.60 s (no catch)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Coverball_Idle",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Coverball_Idle.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Coverball_Idle__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/Athlete.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 3.0,
+       "shoulders_turn": 5.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.771,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing pose covering the ball with both arms",
+    "desc": "The carrier stands still in a slight crouch with both arms wrapped over the ball at his chest. Nothing moves for the whole 2.9 s.",
+    "verdict": "usable",
+    "use": "Upper-body ball-security pose layer (two hands over the ball) for traffic or contact, as keyed in Render/Athlete.cpp.",
+    "notes": "A held pose rather than a motion: the pelvis line is flat. Fine as a pose or additive source, not as a standalone animation.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_Coverball_Jog_D1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Coverball_Jog_D1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (carrier): moves 0.9 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Coverball_Jog_D1__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/Athlete.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.93,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 1.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.04,
+      "spin": {
+       "hips_turn": 7.0,
+       "shoulders_turn": 23.0,
+       "over_s": 0.23,
+       "path_turn": 179.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.0,
+       "net_m": 0.04
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.769,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog stride covering the ball with both arms",
+    "desc": "One short jog stride cycle forward with both arms wrapped over the ball at the chest.",
+    "verdict": "usable",
+    "use": "Two-hand ball-cover upper-body layer at jog speed (Render/Athlete.cpp).",
+    "notes": "Only 0.57 s and 0.9 m of root travel, a loop cycle. He does move forward, so 'in place' is wrong.",
+    "detector_wrong": [
+     "auto title 'In place' (he jogs forward about 0.9 m)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Coverball_Run_D1_s50",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Coverball_Run_D1_s50.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.53,
+   "n_men": 1,
+   "auto_title": "Run forward 3.0 m",
+   "auto_desc": "P01 (carrier): moves 3.0 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Coverball_Run_D1_s50__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/Athlete.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.95,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 1.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.1,
+      "spin": {
+       "hips_turn": 6.0,
+       "shoulders_turn": 29.0,
+       "over_s": 0.3,
+       "path_turn": 3.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.0,
+       "net_m": 0.1
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.772,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Run stride covering the ball with both arms",
+    "desc": "One run stride cycle forward, 3 m in 0.53 s, with both arms wrapped over the ball at the chest.",
+    "verdict": "usable",
+    "use": "Two-hand ball-cover upper-body layer at run speed (Render/Athlete.cpp).",
+    "notes": "Loop cycle.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_Coverball_Sprint_D1_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Coverball_Sprint_D1_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.53,
+   "n_men": 1,
+   "auto_title": "Sprint forward 3.6 m",
+   "auto_desc": "P01 (carrier): moves 3.6 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Coverball_Sprint_D1_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/Athlete.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.65,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 2.0,
+     "peak_speed": 8.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.14,
+      "spin": {
+       "hips_turn": 7.0,
+       "shoulders_turn": 30.0,
+       "over_s": 0.33,
+       "path_turn": 2.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.0,
+       "net_m": 0.14
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.771,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint stride covering the ball with both arms",
+    "desc": "One sprint stride cycle forward, 3.6 m in 0.53 s, with both arms wrapped over the ball at the chest.",
+    "verdict": "usable",
+    "use": "Two-hand ball-cover upper-body layer at sprint speed (Render/Athlete.cpp).",
+    "notes": "Loop cycle; near twin of the Run_D1_s50 cycle at higher speed.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_Jog_135",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Jog_135.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.53,
+   "n_men": 1,
+   "auto_title": "Jog to his right 1.8 m",
+   "auto_desc": "P01 (player): moves 1.8 m to his right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Jog_135__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Run_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.84,
+     "travel_dir_deg": -77.0,
+     "turn_deg": 3.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.79,
+      "spin": {
+       "hips_turn": 14.0,
+       "shoulders_turn": 20.0,
+       "over_s": 0.33,
+       "path_turn": 4.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.8,
+       "net_m": -1.79
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.799,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Short jog step to the right, facing forward",
+    "desc": "One short cycle where the carrier, still facing forward, moves almost straight to his right about 1.8 m.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a carrier sliding right while facing upfield (PSD_TAG_BC_Run_Loops).",
+    "notes": "The angle in the name is not a bearing: '135' goes to his right (about 77 deg off forward). The ball is drawn only at the end.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Jog_225",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Jog_225.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.53,
+   "n_men": 1,
+   "auto_title": "Run to his left 1.8 m",
+   "auto_desc": "P01 (player): moves 1.8 m to his left, holds an arm out straight at 0.00 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Jog_225__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Run_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.84,
+     "travel_dir_deg": 65.0,
+     "turn_deg": -1.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.67,
+      "spin": {
+       "hips_turn": -14.0,
+       "shoulders_turn": -22.0,
+       "over_s": 0.3,
+       "path_turn": 3.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 0.0,
+       "net_m": 1.67
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Short jog step to the left, facing forward",
+    "desc": "One short cycle where the carrier, still facing forward, moves to his left and a little forward about 1.8 m.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a carrier sliding left while facing upfield (PSD_TAG_BC_Run_Loops).",
+    "notes": "'225' goes to his left (about 65 deg off forward). It is a jog (about 3.5 m/s), not a run. 'arm extended' at 0 s is the first frame's arm pose.",
+    "detector_wrong": [
+     "arm extended P01 at 0.00 s",
+     "auto title 'Run' (it is a jog)",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Jog_270",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Jog_270.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.8,
+   "n_men": 1,
+   "auto_title": "Jog forward and left 2.7 m",
+   "auto_desc": "P01 (player): moves 2.7 m forward and left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Jog_270__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Run_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.71,
+     "travel_dir_deg": 37.0,
+     "turn_deg": -1.0,
+     "peak_speed": 3.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.65,
+      "spin": {
+       "hips_turn": -5.0,
+       "shoulders_turn": 26.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 0.0,
+       "net_m": 1.65
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.81,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog forward and to the left",
+    "desc": "The carrier jogs on a line about 37 deg to his left for 2.7 m, body facing forward.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a carrier jogging at a left angle (PSD_TAG_BC_Run_Loops).",
+    "notes": "'270' is a forward-left diagonal here, not straight left. Ball drawn only at the end.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Jog_90",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Jog_90.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.8,
+   "n_men": 1,
+   "auto_title": "Jog forward and right 2.7 m",
+   "auto_desc": "P01 (carrier): moves 2.7 m forward and right, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Jog_90__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Run_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.71,
+     "travel_dir_deg": -34.0,
+     "turn_deg": -1.0,
+     "peak_speed": 3.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.53,
+      "spin": {
+       "hips_turn": -5.0,
+       "shoulders_turn": 27.0,
+       "over_s": 0.4,
+       "path_turn": 1.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.2,
+       "net_m": -1.53
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.81,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Jog forward and to the right",
+    "desc": "The carrier jogs on a line about 34 deg to his right for 2.7 m, body facing forward, ball at his chest.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a carrier jogging at a right angle (PSD_TAG_BC_Run_Loops).",
+    "notes": "'90' is a forward-right diagonal here, not straight right. Mirror of Jog_270.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_135_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_135_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "Sprint to his right 2.6 m",
+   "auto_desc": "P01 (player): moves 2.6 m to his right, holds an arm out straight at 0.13 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_135_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.59,
+     "travel_dir_deg": -70.0,
+     "turn_deg": -1.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.3
+      },
+      "lateral": {
+       "dist": 2.59,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.43,
+      "spin": {
+       "hips_turn": -10.0,
+       "shoulders_turn": -12.0,
+       "over_s": 0.2,
+       "path_turn": 4.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 6.7,
+       "net_m": -2.43
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast slide to the right, facing forward",
+    "desc": "In under half a second the carrier, still facing forward and upright, moves to his right and slightly forward about 2.6 m.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a fast lateral move to the right (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "About 5.5 m/s sideways while facing forward, which is very fast for a lateral move; the sheet can't show whether the feet cross over or slide. Check foot contact in the editor. 'arm extended' at 0.13 s is an arm swing.",
+    "detector_wrong": [
+     "arm extended P01 at 0.13 s (arm swing)",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_180_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_180_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.53,
+   "n_men": 1,
+   "auto_title": "Sprint backward 3.5 m",
+   "auto_desc": "P01 (player): moves 3.5 m backward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_180_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.54,
+     "travel_dir_deg": -173.0,
+     "turn_deg": 2.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.41,
+      "spin": {
+       "hips_turn": 9.0,
+       "shoulders_turn": 31.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.41
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fast backward move, facing forward",
+    "desc": "The carrier, upright and facing forward, travels straight backward about 3.5 m in half a second.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for backward travel (PSD_TAG_BC_Sprint_Loops); rare in play.",
+    "notes": "About 6.7 m/s backward is faster than any real backpedal, and the strides look like forward running. The sheet can't settle whether the feet push backward or slide; check in the editor before relying on it.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_225_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_225_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.47,
+   "n_men": 1,
+   "auto_title": "Sprint to his left 2.6 m",
+   "auto_desc": "P01 (player): moves 2.6 m to his left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_225_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.6,
+     "travel_dir_deg": 60.0,
+     "turn_deg": -8.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.6,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.25,
+      "spin": {
+       "hips_turn": -12.0,
+       "shoulders_turn": -17.0,
+       "over_s": 0.27,
+       "path_turn": 2.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 6.5,
+       "peak_right_ms": 0.0,
+       "net_m": 2.25
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.892,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast slide to the left, facing forward",
+    "desc": "In under half a second the carrier, still facing forward and upright, moves to his left and forward about 2.6 m.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a fast lateral move to the left (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Mirror of Sprint_135_s99 (about 60 deg left of forward). Same caution about foot contact at this lateral speed.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_270_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_270_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.5,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 7.7 m/s (1.6 m/s sideways)",
+   "auto_desc": "P01 (player): moves 3.9 m forward, juke at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_270_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.88,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -0.0,
+     "peak_speed": 9.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.23,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 7.5,
+       "speed": 7.7,
+       "net_lateral_m": 0.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.54,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": 51.0,
+       "over_s": 0.23,
+       "path_turn": 1.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 1.6,
+       "net_m": 0.54
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint stride forward, slight left drift",
+    "desc": "One sprint cycle almost straight ahead, 3.9 m in half a second, drifting about 8 deg to his left. There is no juke.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a near-straight sprint (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "Sprint_90_s99 has the same path and legs. The 'juke' at 0.23 s is a normal stride sway.",
+    "detector_wrong": [
+     "juke P01 at 0.23 s (stride sway, path is straight)",
+     "auto title 'Juke to his left'",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_90_s70",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_90_s70.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.5,
+   "n_men": 1,
+   "auto_title": "Juke to his right at 5.9 m/s (2.4 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 3.0 m forward, juke at 0.20 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_90_s70__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.04,
+     "travel_dir_deg": 0.0,
+     "turn_deg": -10.0,
+     "peak_speed": 7.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.2,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.4,
+       "forward_speed": 5.5,
+       "speed": 5.9,
+       "net_lateral_m": 0.01
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -32.0,
+       "shoulders_turn": 48.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 2.4,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.954,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint stride straight forward, small weave",
+    "desc": "One sprint cycle straight ahead, 3 m in half a second, with a small sway of the body to the right and back. He ends on his start line.",
+    "verdict": "usable",
+    "use": "Motion-matching sample for a straight sprint at moderate speed (PSD_TAG_BC_Sprint_Loops).",
+    "notes": "There is no juke: net sideways movement is 0 m. Unlike Jog_90 it goes straight ahead, not at a right angle.",
+    "detector_wrong": [
+     "juke P01 at 0.20 s (stride sway, no sideways step)",
+     "auto title 'Juke to his right'"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Sprint_90_s99",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Sprint_90_s99.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.5,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 7.7 m/s (1.6 m/s sideways)",
+   "auto_desc": "P01 (player): moves 3.9 m forward, juke at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Sprint_90_s99__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Sprint_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.88,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -0.0,
+     "peak_speed": 9.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "juke": {
+       "t": 0.23,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 1.6,
+       "forward_speed": 7.5,
+       "speed": 7.7,
+       "net_lateral_m": 0.54
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.54,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": 48.0,
+       "over_s": 0.23,
+       "path_turn": 1.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 1.6,
+       "net_m": 0.54
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprint stride forward, slight left drift (copy of 270_s99)",
+    "desc": "One sprint cycle almost straight ahead, 3.9 m in half a second, drifting about 8 deg to his left, the same as Sprint_270_s99.",
+    "verdict": "duplicate",
+    "use": "Same as MG_BC_Sprint_270_s99.",
+    "notes": "Path, distance, speed and leg poses match Sprint_270_s99 frame for frame (only the arms differ slightly). A '90' take should mirror '270' and go right; this one goes left, so it adds nothing as a right-side sample.",
+    "detector_wrong": [
+     "juke P01 at 0.23 s (stride sway, path is straight)",
+     "auto title 'Juke to his left'",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Walk_0",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Walk_0.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.7 m",
+   "auto_desc": "P01 (player): moves 1.7 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Walk_0__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.72,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -4.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.03,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.53,
+       "path_turn": 4.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.2,
+       "net_m": -0.03
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.86,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Crouched walk forward",
+    "desc": "The carrier walks straight ahead in a low crouch, 1.7 m in about 1 s, ball tucked.",
+    "verdict": "usable",
+    "use": "Slow forward walk for a carrier behind the line (PSD_TAG_BC_Walk_Loops).",
+    "notes": "A walk (about 1.7 m/s), not a jog. Ball drawn only on the first frame.",
+    "detector_wrong": [
+     "auto title 'Jog' (it is a walk)",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Walk_180",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Walk_180.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 36,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.4 m",
+   "auto_desc": "P01 (player): moves 1.4 m backward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Walk_180__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 36,
+     "positions_seen": {
+      "RB": 29,
+      "LB": 4,
+      "QB": 1,
+      "WR": 1,
+      "CB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 1.4,
+     "travel_dir_deg": 173.0,
+     "turn_deg": -2.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.17,
+      "spin": {
+       "hips_turn": -15.0,
+       "shoulders_turn": -3.0,
+       "over_s": 0.53,
+       "path_turn": 22.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.17
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.78,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Crouched walk backward, facing forward",
+    "desc": "The carrier, facing forward in a low crouch, walks backward about 1.4 m in 1 s, curving slightly.",
+    "verdict": "usable",
+    "use": "Slow backward step for a carrier giving ground behind the line (PSD_TAG_BC_Walk_Loops).",
+    "notes": "Played 36 times. The foot-slide flag can't be confirmed or ruled out from the sheet; worth a look in the editor since backward walks slide easily.",
+    "detector_wrong": [
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Walk_270",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Walk_270.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Jog to his left 1.7 m",
+   "auto_desc": "P01 (player): moves 1.7 m to his left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Walk_270__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.72,
+     "travel_dir_deg": 63.0,
+     "turn_deg": 1.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.52,
+      "spin": {
+       "hips_turn": 11.0,
+       "shoulders_turn": -10.0,
+       "over_s": 0.57,
+       "path_turn": 9.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.0,
+       "net_m": 1.52
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.773,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Crouched walk to the left",
+    "desc": "The carrier, facing forward in a crouch, walks to his left and slightly forward about 1.7 m in 1 s.",
+    "verdict": "usable",
+    "use": "Slow sideways drift to the left behind the line (PSD_TAG_BC_Walk_Loops).",
+    "notes": "A walk, about 1.7 m/s. Ball drawn only in the first 0.1 s.",
+    "detector_wrong": [
+     "auto title 'Jog' (it is a walk)",
+     "role: player (he is the ball carrier)"
+    ]
+   }
+  },
+  {
+   "capture": "MG_BC_Walk_D1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\MG_BC_Walk_D1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Jog forward 1.4 m",
+   "auto_desc": "P01 (carrier): moves 1.4 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MG_BC_Walk_D1__P01",
+     "loaded": true,
+     "load_via": [
+      "mm:PSD_TAG_BC_Walk_Loops"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.37,
+     "travel_dir_deg": -7.0,
+     "turn_deg": -1.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.16,
+      "spin": {
+       "hips_turn": -5.0,
+       "shoulders_turn": -16.0,
+       "over_s": 0.3,
+       "path_turn": 10.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.3,
+       "net_m": -0.16
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Upright walk forward, ball carried low",
+    "desc": "The carrier walks forward and very slightly right, upright, 1.4 m in 1.1 s, with the ball held loosely at his hip.",
+    "verdict": "usable",
+    "use": "Casual walk with the ball, e.g. after the whistle or walking back to the huddle (PSD_TAG_BC_Walk_Loops).",
+    "notes": "Upright, unlike the crouched BLOS walks. A walk, not a jog.",
+    "detector_wrong": [
+     "auto title 'Jog' (it is a walk)"
+    ]
+   }
+  },
+  {
+   "capture": "SPIN_RIGHT_ELITE",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\SPIN_RIGHT_ELITE.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 322 deg counter-clockwise, ends 5.1 m to his right",
+   "auto_desc": "P01 (carrier): moves 7.4 m forward and right, turns 320 deg left, spin at 0.67 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_SPIN_RIGHT_ELITE__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSpinsR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.44,
+     "travel_dir_deg": -43.0,
+     "turn_deg": 320.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.67,
+       "turn": 322.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 5.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.1,
+      "spin": {
+       "hips_turn": 322.0,
+       "shoulders_turn": 295.0,
+       "over_s": 1.33,
+       "path_turn": 33.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 5.4,
+       "peak_right_ms": 5.0,
+       "net_m": -5.1
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.888,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Quick spin counter-clockwise, steep exit right",
+    "desc": "The carrier dips, spins counter-clockwise quickly between about 0.1 and 0.8 s and comes out running on a diagonal about 50 deg to his right, ending about 5 m right of his line with the ball tucked.",
+    "verdict": "usable",
+    "use": "User spin right for an elite-agility carrier (PackSpinsR).",
+    "notes": "Fastest of the right spins. Final heading stays well to his right; steer him back upfield after the exit.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_45_L_Curl_135_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_45_L_Curl_135_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.8,
+   "n_men": 1,
+   "auto_title": "Run to his left 6.8 m, turns 191 deg left",
+   "auto_desc": "P01 (player): moves 6.8 m to his left, turns 191 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_45_L_Curl_135_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.85,
+     "travel_dir_deg": 62.0,
+     "turn_deg": 191.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 6.08,
+      "spin": {
+       "hips_turn": 186.0,
+       "shoulders_turn": 183.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.5,
+       "net_m": 6.08
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.93,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver bends left then curls back to face the QB",
+    "desc": "With no ball, the receiver runs forward and bends left until he is running straight to his left, then plants at about 1.5 s and turns all the way round to face back toward where he started, settling there.",
+    "verdict": "usable",
+    "use": "Receiver route break: bend in, then curl back to the QB (curl or hook route, slower receiver).",
+    "notes": "A route-running clip, not a ball-carrier move. The ball dot at 2.77 s is spurious or the start of a catch; can't tell from the sheet. Plant and turn about 1.4-1.9 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_45_L_Curl_135_Elite_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_45_L_Curl_135_Elite_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 1,
+   "auto_title": "Run forward and left 6.9 m, turns 170 deg left",
+   "auto_desc": "P01 (player): moves 6.9 m forward and left, turns 170 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_45_L_Curl_135_Elite_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.91,
+     "travel_dir_deg": 33.0,
+     "turn_deg": 170.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.75,
+      "spin": {
+       "hips_turn": 175.0,
+       "shoulders_turn": 191.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.62
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.0,
+       "net_m": 3.75
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver angles left then curls back to face the QB",
+    "desc": "With no ball, the receiver runs forward on a diagonal about 35 deg to his left, plants at about 1.1-1.4 s, turns left all the way round and settles facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver curl or hook route break for a quick receiver.",
+    "notes": "Sharper and quicker break than the Average take. The ball dot at 2.47 s may be a late catch pose; can't tell from the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_45_L_Curl_135_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_45_L_Curl_135_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 1,
+   "auto_title": "Run forward and left 5.5 m, turns 190 deg left",
+   "auto_desc": "P01 (player): moves 5.5 m forward and left, turns 190 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_45_L_Curl_135_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.47,
+     "travel_dir_deg": 40.0,
+     "turn_deg": 190.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 3.52,
+      "spin": {
+       "hips_turn": 194.0,
+       "shoulders_turn": 191.0,
+       "over_s": 1.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.59
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.6,
+       "net_m": 3.52
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.941,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver angles left then curls back to face the QB",
+    "desc": "With no ball, the receiver runs forward on a diagonal to his left, plants at about 1.0-1.3 s, turns left all the way round and settles facing back toward the QB.",
+    "verdict": "usable",
+    "use": "Receiver curl or hook route break.",
+    "notes": "Between the Average and Elite takes in sharpness.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Comeback_R_Average_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Comeback_R_Average_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.07,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 58 deg)",
+   "auto_desc": "P01 (player): moves 4.2 m forward and right, turns 285 deg left, cut at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Comeback_R_Average_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.22,
+     "travel_dir_deg": -36.0,
+     "turn_deg": 285.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.53,
+       "path_turn": 58.0,
+       "body_turn": 48.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.46,
+      "spin": {
+       "hips_turn": 259.0,
+       "shoulders_turn": 262.0,
+       "over_s": 1.97,
+       "path_turn": 81.0,
+       "low_pelvis": 0.56
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 3.1,
+       "net_m": -2.46
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.933,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver cuts left, then whips round and runs back to the right",
+    "desc": "With no ball, the receiver runs forward, cuts hard to his left and runs about 4 m that way, then at about 1.0-1.5 s turns counter-clockwise all the way round and sprints back across to his right about 7 m.",
+    "verdict": "usable",
+    "use": "Receiver double-move route (in-and-out or whip): fake inside, break back outside.",
+    "notes": "The detector only caught the first cut (at 0.53 s); the big reversal comes at about 1.0-1.5 s.",
+    "detector_wrong": [
+     "auto title 'Cut to his left ... path turns 58 deg' (the main move is the reversal back to the right)"
+    ]
+   }
+  },
+  {
+   "capture": "WR_Cut_90_L_Comeback_R_Good_v1",
+   "category": "BallCarrier",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\BallCarrier\\WR_Cut_90_L_Comeback_R_Good_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.13,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 48 deg)",
+   "auto_desc": "P01 (player): moves 5.6 m to his right, turns 272 deg left, cut at 0.43 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games (a user-move family: expected)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_WR_Cut_90_L_Comeback_R_Good_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackJukesL",
+      "timed:PackJukesR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.62,
+     "travel_dir_deg": -69.0,
+     "turn_deg": 272.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.43,
+       "path_turn": 48.0,
+       "body_turn": 49.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.25,
+      "spin": {
+       "hips_turn": 282.0,
+       "shoulders_turn": 264.0,
+       "over_s": 1.93,
+       "path_turn": 87.0,
+       "low_pelvis": 0.54
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.0,
+       "net_m": -5.25
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.909,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver cuts left, then whips round and runs back to the right",
+    "desc": "With no ball, the receiver steps forward, cuts to his left about 2.5 m, then at about 0.9-1.4 s turns counter-clockwise all the way round and runs back straight to his right about 7 m.",
+    "verdict": "usable",
+    "use": "Receiver double-move route (whip or in-and-out).",
+    "notes": "Quicker version of the Average take. The ball dot at 0 s is spurious.",
+    "detector_wrong": [
+     "auto title 'Cut to his left ... path turns 48 deg' (the main move is the reversal back to the right)"
+    ]
+   }
+  }
+ ]
+}

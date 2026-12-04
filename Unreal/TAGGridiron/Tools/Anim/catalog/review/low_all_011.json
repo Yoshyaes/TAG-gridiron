@@ -1,0 +1,4906 @@
+{
+ "batch": "low_all_011",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_011.json",
+ "items": [
+  {
+   "capture": "Catch_Run_Helmet_90_SecureBall_Fall_Getup_TurnUpField",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Catch_Run_Helmet_90_SecureBall_Fall_Getup_TurnUpField.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.6,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward and right (left hand)",
+   "auto_desc": "P01 (carrier): moves 9.2 m forward and right, turns 257 deg left, juke at 0.93 s, throw at 1.07 s, down at 0.87 s, up at 1.63 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.87,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Helmet_90_SecureBall_Fall_Getup_TurnUpField__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 9.24,
+     "travel_dir_deg": -56.0,
+     "turn_deg": 257.0,
+     "peak_speed": 5.9,
+     "falls_s": [
+      0.87
+     ],
+     "getups_s": [
+      1.63
+     ],
+     "tags": {
+      "throw": {
+       "t": 1.07,
+       "hand": "L",
+       "ball_speed": 10.0,
+       "over_shoulder": 0.15,
+       "had_ball": true
+      },
+      "juke": {
+       "t": 0.93,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 4.2,
+       "forward_speed": 1.2,
+       "speed": 4.4,
+       "net_lateral_m": -7.65
+      },
+      "goes_down": {
+       "t": 0.87,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.65,
+      "spin": {
+       "hips_turn": 402.0,
+       "shoulders_turn": 383.0,
+       "over_s": 1.3,
+       "path_turn": 67.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 4.8,
+       "net_m": -7.65
+      },
+      "air": {
+       "lower_foot_max": 0.31,
+       "frames_both_up": 3
+      },
+      "dive": {
+       "speed": 5.7,
+       "head_ahead": 0.56,
+       "head_over_pelvis": -0.17,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": -0.18,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "High catch, falls, gets up and turns up-field",
+    "desc": "P01 (receiver) reaches up for a helmet-high ball, goes down with it at about 0.87 s, gets up at about 1.6 s and turns up-field to run.",
+    "verdict": "usable",
+    "use": "high catch that ends on the ground untouched, then get up and run",
+    "notes": "The 'throw' is the arm swinging as he rises.",
+    "detector_wrong": [
+     "throw",
+     "juke",
+     "quality: P01 release off",
+     "quality: P01 release at end"
+    ]
+   }
+  },
+  {
+   "capture": "Catch_Run_Waist_90_SecureBall_Fall_Getup_TurnUpField",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Catch_Run_Waist_90_SecureBall_Fall_Getup_TurnUpField.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.3,
+   "n_men": 1,
+   "auto_title": "Juke to his left at 2.2 m/s (2.0 m/s sideways)",
+   "auto_desc": "P01 (carrier): moves 8.1 m to his left, turns 145 deg left, juke at 1.70 s, cut at 2.27 s, secures the ball at 0.63 s, down at 0.50 s, up at 3.03 s, ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.03,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_Catch_Run_Waist_90_SecureBall_Fall_Getup_TurnUpField__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 8.09,
+     "travel_dir_deg": 72.0,
+     "turn_deg": 145.0,
+     "peak_speed": 6.7,
+     "falls_s": [
+      0.5
+     ],
+     "getups_s": [
+      3.03
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.37,
+       "hands_gap": 0.23
+      },
+      "juke": {
+       "t": 1.7,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.0,
+       "forward_speed": 0.7,
+       "speed": 2.2,
+       "net_lateral_m": 7.69
+      },
+      "cut": {
+       "t": 2.27,
+       "path_turn": 46.0,
+       "body_turn": 35.0,
+       "side": "left",
+       "speed": 2.6
+      },
+      "goes_down": {
+       "t": 0.5,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 7.69,
+      "spin": {
+       "hips_turn": 187.0,
+       "shoulders_turn": 183.0,
+       "over_s": 1.57,
+       "path_turn": 96.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 3.8,
+       "peak_right_ms": 2.4,
+       "net_m": 7.69
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.22,
+       "head_over_pelvis": 0.57,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": 0.09,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Catch, fall, get up and turn up-field (same take as the chest version)",
+    "desc": "P01 (receiver) takes the ball low, goes down at about 0.5 s, gets up by about 3.0 s and turns up-field.",
+    "verdict": "duplicate",
+    "use": "catch that ends on the ground untouched, then get up and run",
+    "notes": "Duplicate of Catch_Run_Chest_90_SecureBall_Fall_Getup_TurnUpField: every frame and the pelvis curve match; only the 'ball secured' moment differs (0.63 vs 0.70 s).",
+    "detector_wrong": [
+     "juke",
+     "cut"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_BC_15_AllFours_D5_HighIntensity_V2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_BC_15_AllFours_D5_HighIntensity_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.97,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 8.1 m backward, turns 201 deg left, spin at 1.43 s, holds an arm out straight at 1.73 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.43,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_GetUp_BC_15_AllFours_D5_HighIntensity_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.1,
+     "travel_dir_deg": -169.0,
+     "turn_deg": 201.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.43,
+       "turn": 286.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 1.3
+      },
+      "arm_extended": {
+       "t": 1.73,
+       "arm": "L",
+       "hold_s": 0.27
+      },
+      "backpedal": {
+       "dist": 8.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.49,
+      "spin": {
+       "hips_turn": 286.0,
+       "shoulders_turn": 276.0,
+       "over_s": 1.2,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.6,
+       "net_m": -1.49
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Quick get-up from all fours, walks off",
+    "desc": "P01 (carrier) pushes up from all fours at about 0.8 s, stands by 1.4 s and walks away, turning round.",
+    "verdict": "usable",
+    "use": "carrier get-up after a tackle, energetic",
+    "notes": "The 'spin' is turning to walk away.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_BC_15_BackSplat_D1_HighIntensity_V1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_BC_15_BackSplat_D1_HighIntensity_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.47,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 359 deg counter-clockwise, keeps his line",
+   "auto_desc": "P01 (carrier): moves 11.4 m forward, turns 375 deg left, spin at 4.47 s, holds an arm out straight at 3.23 s, down at 0.00 s, up at 1.97 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.47,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_GetUp_BC_15_BackSplat_D1_HighIntensity_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.45,
+     "travel_dir_deg": -2.0,
+     "turn_deg": 375.0,
+     "peak_speed": 2.9,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.97
+     ],
+     "tags": {
+      "spin": {
+       "t": 4.47,
+       "turn": 359.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 2.4
+      },
+      "arm_extended": {
+       "t": 3.23,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.36,
+      "spin": {
+       "hips_turn": 359.0,
+       "shoulders_turn": 337.0,
+       "over_s": 1.97,
+       "path_turn": 9.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 2.5,
+       "net_m": -0.36
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Quick get-up from flat on the back, walks off",
+    "desc": "P01 (carrier) lies flat on his back with the ball, sits up and gets to his feet by about 2 s, then walks away.",
+    "verdict": "usable",
+    "use": "carrier get-up from his back after a tackle",
+    "notes": "",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_BC_15_Splat_D7_HighIntensity_V2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_BC_15_Splat_D7_HighIntensity_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 8.2,
+   "n_men": 1,
+   "auto_title": "Spin: the carrier turns 458 deg counter-clockwise, ends 8.6 m to his left",
+   "auto_desc": "P01 (carrier): moves 8.7 m to his left, turns 437 deg left, spin at 4.73 s, holds an arm out straight at 5.13 s, down at 0.00 s, up at 1.03 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.73,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_GetUp_BC_15_Splat_D7_HighIntensity_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.67,
+     "travel_dir_deg": 98.0,
+     "turn_deg": 437.0,
+     "peak_speed": 2.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.03
+     ],
+     "tags": {
+      "spin": {
+       "t": 4.73,
+       "turn": 458.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "left",
+       "speed": 1.4
+      },
+      "arm_extended": {
+       "t": 5.13,
+       "arm": "R",
+       "hold_s": 0.4
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 8.59,
+      "spin": {
+       "hips_turn": 458.0,
+       "shoulders_turn": 468.0,
+       "over_s": 1.97,
+       "path_turn": 7.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.4,
+       "net_m": 8.59
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Quick get-up from face down, long walk away",
+    "desc": "P01 (carrier) lies face down, pushes up and is on his feet by about 1 s, then walks a long curving path back.",
+    "verdict": "usable",
+    "use": "carrier get-up from his front after a tackle",
+    "notes": "The 'spin' is the walk turning.",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_AllFours_D7_HighIntensity_V2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_AllFours_D7_HighIntensity_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.97,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 15.4 m to his left, turns 284 deg right, spin at 3.00 s, holds an arm out straight at 2.67 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.0,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_AllFours_D7_HighIntensity_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 15.44,
+     "travel_dir_deg": 85.0,
+     "turn_deg": -284.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 3.0,
+       "turn": -363.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.7
+      },
+      "arm_extended": {
+       "t": 2.67,
+       "arm": "R",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": 15.39,
+      "spin": {
+       "hips_turn": -363.0,
+       "shoulders_turn": -355.0,
+       "over_s": 1.97,
+       "path_turn": 5.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 2.4,
+       "net_m": 15.39
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Non-carrier quick get-up from all fours, jogs off",
+    "desc": "P01 springs up from all fours at about 0.8 s and jogs away.",
+    "verdict": "usable",
+    "use": "non-carrier get-up after a pile, energetic",
+    "notes": "",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_Sitting_D7_HighIntensity_V4",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_Sitting_D7_HighIntensity_V4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.93,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 8.9 m to his left, turns 188 deg left, holds an arm out straight at 1.20 s, down at 0.00 s, up at 0.97 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_Sitting_D7_HighIntensity_V4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.95,
+     "travel_dir_deg": 105.0,
+     "turn_deg": 188.0,
+     "peak_speed": 3.9,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      0.97
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 8.66,
+      "spin": {
+       "hips_turn": 150.0,
+       "shoulders_turn": 155.0,
+       "over_s": 1.1,
+       "path_turn": 13.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 1.9,
+       "net_m": 8.66
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Get-up from sitting, walks off",
+    "desc": "P01 sits on the turf, rolls forward and stands at about 1.0 s, then walks away.",
+    "verdict": "usable",
+    "use": "non-carrier get-up from a seated position",
+    "notes": "Flagged truncated: the clip ends mid-walk.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_TwoMan_Knees_D1_HighIntensity_V1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_TwoMan_Knees_D1_HighIntensity_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.7,
+   "n_men": 2,
+   "auto_title": "2 men: jog backward 9.1 m, turns 187 deg right",
+   "auto_desc": "First contact at 0.30 s. P01 (player): moves 9.1 m backward, turns 187 deg right, ends standing. P03 (player): moves 9.8 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P03 bone pop"
+   ],
+   "first_contact_s": 0.3,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P03"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_TwoMan_Knees_D1_HighIntensity_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.09,
+     "travel_dir_deg": -173.0,
+     "turn_deg": -187.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 9.09
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.14,
+      "spin": {
+       "hips_turn": -178.0,
+       "shoulders_turn": -156.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.3,
+       "net_m": -1.14
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P03": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_TwoMan_Knees_D1_HighIntensity_V1__P03",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.83,
+     "travel_dir_deg": 11.0,
+     "turn_deg": 0.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.85,
+      "spin": {
+       "hips_turn": -36.0,
+       "shoulders_turn": -47.0,
+       "over_s": 1.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.56
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.6,
+       "net_m": 1.85
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammate helps a kneeling player up",
+    "desc": "P03 is on his knees; P01 comes over, grabs him at about 0.3 s and pulls him up by about 1.9 s, then both jog off together.",
+    "verdict": "usable",
+    "use": "help-up of a teammate after a play",
+    "notes": "The sheet labels the men P01 and P03. Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_TwoMan_Knees_D7_HighIntensity_V1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_TwoMan_Knees_D7_HighIntensity_V1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.5,
+   "n_men": 2,
+   "auto_title": "2 men: run to his left 11.8 m, turns 115 deg left",
+   "auto_desc": "First contact at 0.23 s. P01 (player): moves 11.8 m to his left, turns 115 deg left, ends standing. P02 (player): moves 9.6 m backward, turns 184 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 0.23,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_TwoMan_Knees_D7_HighIntensity_V1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.81,
+     "travel_dir_deg": 111.0,
+     "turn_deg": 115.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 11.05,
+      "spin": {
+       "hips_turn": 105.0,
+       "shoulders_turn": 111.0,
+       "over_s": 1.4,
+       "path_turn": 10.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 0.6,
+       "net_m": 11.05
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_TwoMan_Knees_D7_HighIntensity_V1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.64,
+     "travel_dir_deg": -179.0,
+     "turn_deg": 184.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 9.64
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.23,
+      "spin": {
+       "hips_turn": 216.0,
+       "shoulders_turn": 209.0,
+       "over_s": 1.7,
+       "path_turn": 22.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.1,
+       "net_m": -0.23
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammate helps a kneeling player up (D7)",
+    "desc": "P01 is on his knees; P02 grabs him at about 0.2 s and pulls him up by about 1.2 s, then both walk away.",
+    "verdict": "usable",
+    "use": "help-up of a teammate after a play",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "GetUp_NonBC_15_TwoMan_Sit_D5_HighIntensity_V2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\GetUp_NonBC_15_TwoMan_Sit_D5_HighIntensity_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.77,
+   "n_men": 1,
+   "auto_title": "Jog to his left 10.4 m, turns 123 deg left",
+   "auto_desc": "P02 (player): moves 10.4 m to his left, turns 123 deg left, holds an arm out straight at 1.73 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.73,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_GetUp_NonBC_15_TwoMan_Sit_D5_HighIntensity_V2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.37,
+     "travel_dir_deg": 119.0,
+     "turn_deg": 123.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.73,
+       "arm": "L",
+       "hold_s": 0.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": 9.05,
+      "spin": {
+       "hips_turn": 168.0,
+       "shoulders_turn": 172.0,
+       "over_s": 1.93,
+       "path_turn": 6.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 2.7,
+       "net_m": 9.05
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Helper's half of a help-up: reaches down, pulls, walks off",
+    "desc": "Only P02 is in the take: standing, he reaches forward with his arms as if pulling a seated man up (0.4-1.7 s), then walks away.",
+    "verdict": "usable",
+    "use": "the helper's side of a help-up, paired with a seated get-up",
+    "notes": "The seated man is not in the capture.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_BC_15_Allfours_D3_HighIntensitiy_Var1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_15_Allfours_D3_HighIntensitiy_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.9,
+   "n_men": 1,
+   "auto_title": "Jog to his right 11.6 m, turns 124 deg right",
+   "auto_desc": "P01 (player): moves 11.6 m to his right, turns 124 deg right, holds an arm out straight at 3.80 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.8,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_15_Allfours_D3_HighIntensitiy_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.62,
+     "travel_dir_deg": -100.0,
+     "turn_deg": -124.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 3.8,
+       "arm": "L",
+       "hold_s": 0.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -11.45,
+      "spin": {
+       "hips_turn": -122.0,
+       "shoulders_turn": -99.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.51
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 1.3,
+       "net_m": -11.45
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier quick get-up from all fours, jogs off",
+    "desc": "P01 (carrier) pushes up from all fours, is standing by about 1.5 s and jogs away to his right.",
+    "verdict": "usable",
+    "use": "carrier get-up after a tackle, energetic",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_BC_15_Allfours_D7_Dejected_Var1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_15_Allfours_D7_Dejected_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.77,
+   "n_men": 1,
+   "auto_title": "Jog to his left 4.3 m, turns 83 deg left",
+   "auto_desc": "P01 (player): moves 4.3 m to his left, turns 83 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_15_Allfours_D7_Dejected_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.28,
+     "travel_dir_deg": 95.0,
+     "turn_deg": 83.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.26,
+      "spin": {
+       "hips_turn": 97.0,
+       "shoulders_turn": 122.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.5
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.2,
+       "net_m": 4.26
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Dejected slow get-up from all fours",
+    "desc": "P01 stays on all fours, slowly comes up to his knees, stands at about 1.9 s and walks off slowly.",
+    "verdict": "usable",
+    "use": "slow, dejected get-up after a loss or a big hit",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_BC_15_BackSplat_D3_Dejected_Var1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_15_BackSplat_D3_Dejected_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.63,
+   "n_men": 1,
+   "auto_title": "Throw on the move to his right (left hand)",
+   "auto_desc": "P01 (player): moves 8.9 m to his right, turns 96 deg right, throw at 1.13 s, down at 0.00 s, up at 2.80 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.8,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_15_BackSplat_D3_Dejected_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.86,
+     "travel_dir_deg": -83.0,
+     "turn_deg": -96.0,
+     "peak_speed": 3.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.8
+     ],
+     "tags": {
+      "throw": {
+       "t": 1.13,
+       "hand": "L",
+       "ball_speed": 8.2,
+       "over_shoulder": 0.43,
+       "had_ball": true
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -8.79,
+      "spin": {
+       "hips_turn": -121.0,
+       "shoulders_turn": -99.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 0.5,
+       "net_m": -8.79
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "Dejected get-up from the back",
+    "desc": "P01 lies on his back, slowly sits up and gets to his feet at about 2.8 s, then walks away slowly.",
+    "verdict": "usable",
+    "use": "slow get-up from the back after a big hit",
+    "notes": "The 'throw' is the arm swing as he sits up.",
+    "detector_wrong": [
+     "throw",
+     "quality: P01 release off"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_BC_AllFours_SpinBall",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_AllFours_SpinBall.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.87,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 2.6 m forward, holds an arm out straight at 2.27 s, down at 0.00 s, up at 3.17 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 45 deg in 0.7 s (shoulders 27, path turns 30)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_AllFours_SpinBall__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.58,
+     "travel_dir_deg": 7.0,
+     "turn_deg": -8.0,
+     "peak_speed": 1.7,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      3.17
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 2.27,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.31,
+      "spin": {
+       "hips_turn": 45.0,
+       "shoulders_turn": 27.0,
+       "over_s": 0.73,
+       "path_turn": 30.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.5,
+       "net_m": 0.31
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Spins the ball on the ground, then gets up",
+    "desc": "P01 kneels and spins the ball on the turf (about 0.5-2.2 s), then gets up at about 3.2 s and walks off.",
+    "verdict": "usable",
+    "use": "carrier get-up with a ball spin (showboat)",
+    "notes": "'Spin' is the ball, not the body.",
+    "detector_wrong": [
+     "name vs motion: named a spin, the most his hips turn is 45 deg in 0.7 s (shoulders 27, path turns 30)"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_BC_HelpUp_Back_Initial_m0_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_HelpUp_Back_Initial_m0_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.73,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 2.5 m forward, holds an arm out straight at 4.93 s, down at 0.00 s, up at 4.93 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_NonBC_HelpUp_Back_Initial_m0_D1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_NonBC_HelpUp_Back_Initial_m0_D1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_HelpUp_Back_Initial_m0_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.48,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 7.0,
+     "peak_speed": 1.6,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.93
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 4.93,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.13,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": 62.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.41
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.4,
+       "net_m": 0.13
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Lying on the back, reaches up to be helped up",
+    "desc": "P01 lies on his back, props up and waits reaching up a hand, is pulled up at about 4.9 s and walks forward.",
+    "verdict": "usable",
+    "use": "the downed man's side of a help-up from the back",
+    "notes": "The helper is not in the capture. Getup_NonBC_HelpUp_Back_Initial_m0_D1 is the same motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_BC_HelpUp_Front_Initial_m0_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_BC_HelpUp_Front_Initial_m0_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.67,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 2.9 m forward, down at 0.07 s, up at 5.10 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_NonBC_HelpUp_Front_Initial_m0_D1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.1,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_NonBC_HelpUp_Front_Initial_m0_D1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_Getup_BC_HelpUp_Front_Initial_m0_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.93,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 2.0,
+     "peak_speed": 2.0,
+     "falls_s": [
+      0.07
+     ],
+     "getups_s": [
+      5.1
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.71,
+      "spin": {
+       "hips_turn": 23.0,
+       "shoulders_turn": 9.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.41
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.2,
+       "net_m": 0.71
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Kneeling, waits to be helped up",
+    "desc": "P01 comes up from his front to kneel, waits on his knees and is pulled up at about 5.1 s, then walks forward.",
+    "verdict": "usable",
+    "use": "the downed man's side of a help-up from the front",
+    "notes": "The helper is not in the capture. Getup_NonBC_HelpUp_Front_Initial_m0_D1 is the same motion.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_AllFours_Celeb_SmackDance_Var1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_AllFours_Celeb_SmackDance_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 9.1,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 5.7 m backward, turns 192 deg right, spin at 7.73 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 7.73,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_AllFours_Celeb_SmackDance_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.69,
+     "travel_dir_deg": 170.0,
+     "turn_deg": -192.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 7.73,
+       "turn": -347.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.5
+      },
+      "backpedal": {
+       "dist": 5.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.02,
+      "spin": {
+       "hips_turn": -347.0,
+       "shoulders_turn": -343.0,
+       "over_s": 1.97,
+       "path_turn": 5.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 4.0,
+       "peak_right_ms": 3.9,
+       "net_m": 1.02
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Gets up from all fours into a dance",
+    "desc": "P01 gets up from all fours by about 1 s, then dances (squats and arm smacks) and turns round at about 7.7 s.",
+    "verdict": "usable",
+    "use": "defender get-up with a celebration after a stop",
+    "notes": "",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.53,
+   "n_men": 1,
+   "auto_title": "Jog forward 5.8 m",
+   "auto_desc": "P01 (player): moves 5.8 m forward, holds an arm out straight at 4.10 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Postplay_12_3223_Madn_GetUp_Excited_v2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 4.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Postplay_12_3223_Madn_GetUp_Excited_v2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_AllFours_D1_Celeb_FistPump_v3",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.79,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -16.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 4.1,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.14,
+      "spin": {
+       "hips_turn": 105.0,
+       "shoulders_turn": 139.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 1.3,
+       "net_m": -0.14
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Gets up from all fours, jogs off pumping a fist",
+    "desc": "P01 gets up from all fours at about 0.5-1 s, jogs forward and pumps his fist.",
+    "verdict": "usable",
+    "use": "defender get-up with a celebration after a stop",
+    "notes": "Postplay_12_3223_Madn_GetUp_Excited_v2 (low_all_012) is the same take and is marked duplicate of this one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_Allfours_D1_Celeb_RaiseArms_V17",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_Allfours_D1_Celeb_RaiseArms_V17.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.97,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 9.6 m backward, turns 203 deg right, spin at 6.73 s, holds an arm out straight at 2.03 s, leap at 5.63 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.03,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.63,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.73,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_Allfours_D1_Celeb_RaiseArms_V17__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.61,
+     "travel_dir_deg": 168.0,
+     "turn_deg": -203.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 6.73,
+       "turn": -381.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.8
+      },
+      "leap": {
+       "t": 5.63,
+       "air_s": 0.37,
+       "low_foot_max": 0.48,
+       "speed": 2.5
+      },
+      "arm_extended": {
+       "t": 2.03,
+       "arm": "R",
+       "hold_s": 0.27
+      },
+      "backpedal": {
+       "dist": 9.61
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.92,
+      "spin": {
+       "hips_turn": -381.0,
+       "shoulders_turn": -387.0,
+       "over_s": 1.97,
+       "path_turn": 31.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 2.5,
+       "net_m": 1.92
+      },
+      "air": {
+       "lower_foot_max": 0.48,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Gets up from all fours, raises arms and jumps",
+    "desc": "P01 gets up from all fours by about 1.5 s, raises both arms, jumps at about 5.6 s and turns away.",
+    "verdict": "usable",
+    "use": "defender get-up with a celebration after a stop",
+    "notes": "",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_BackSplat_D1_Celeb_FlipBackwards_V11",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_BackSplat_D1_Celeb_FlipBackwards_V11.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 10.6,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 3.7 m forward and right, holds an arm out straight at 3.77 s, down at 0.00 s, up at 4.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 truncated"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.77,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.17,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_BackSplat_D1_Celeb_FlipBackwards_V11__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.69,
+     "travel_dir_deg": -44.0,
+     "turn_deg": 21.0,
+     "peak_speed": 3.5,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.17
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 3.77,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.58,
+      "spin": {
+       "hips_turn": 131.0,
+       "shoulders_turn": 114.0,
+       "over_s": 1.77,
+       "path_turn": 39.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 1.0,
+       "net_m": -2.58
+      },
+      "air": {
+       "lower_foot_max": 0.5,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop",
+      "truncated"
+     ]
+    }
+   },
+   "result": {
+    "title": "Gets up from the back, then celebrates",
+    "desc": "P01 lies on his back, sits up and stands at about 4.2 s, then walks round celebrating with arm gestures and a crouch.",
+    "verdict": "usable",
+    "use": "defender get-up from the back with a celebration",
+    "notes": "No backflip is visible on the sheet. Flagged truncated: ends mid-move.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_HelpUp_Knees_D3_Dejected_Var2",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_HelpUp_Knees_D3_Dejected_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 9.5,
+   "n_men": 2,
+   "auto_title": "2 men: jog backward 1.8 m, turns 175 deg right",
+   "auto_desc": "First contact at 3.90 s. P01 (player): moves 1.8 m backward, turns 175 deg right, ends standing. P02 (player): moves 7.7 m to his right, turns 100 deg right, down at 0.00 s, up at 5.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": 3.9,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 3.9,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 5.23,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Getup_NonBC_15_HelpUp_Knees_D3_Dejected_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.79,
+     "travel_dir_deg": -165.0,
+     "turn_deg": -175.0,
+     "peak_speed": 2.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.45,
+      "spin": {
+       "hips_turn": -133.0,
+       "shoulders_turn": -94.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 1.1,
+       "net_m": -0.45
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Getup_NonBC_15_HelpUp_Knees_D3_Dejected_Var2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.72,
+     "travel_dir_deg": -95.0,
+     "turn_deg": -100.0,
+     "peak_speed": 3.1,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      5.23
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.7,
+      "spin": {
+       "hips_turn": -100.0,
+       "shoulders_turn": -52.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.55
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.4,
+       "net_m": -7.7
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Teammate helps a kneeling, dejected player up",
+    "desc": "P02 is on his knees; P01 walks over, reaches him at about 3.9 s and pulls him up at about 5.2 s, then the two walk off together.",
+    "verdict": "usable",
+    "use": "help-up of a dejected teammate",
+    "notes": "Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_Knees_D3_Neutral",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_Knees_D3_Neutral.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.7,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 1.9 m to his right, turns 103 deg right, holds an arm out straight at 2.27 s, down at 0.00 s, up at 2.00 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_Knees_D3_Neutral__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.92,
+     "travel_dir_deg": -77.0,
+     "turn_deg": -103.0,
+     "peak_speed": 1.4,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      2.0
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 2.27,
+       "arm": "L",
+       "hold_s": 0.23
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.87,
+      "spin": {
+       "hips_turn": -96.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.42
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.2,
+       "net_m": -1.87
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Get-up from the knees, neutral",
+    "desc": "P01 kneels, then rises to his feet at about 2.0 s and stands.",
+    "verdict": "usable",
+    "use": "neutral get-up from the knees",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_15_Splat_D5_HighIntensitiy_02",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_15_Splat_D5_HighIntensitiy_02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Goes down, ends crouched",
+   "auto_desc": "P01 (player): moves 1.3 m backward, turns 167 deg right, down at 0.00 s, ends crouched.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_15_Splat_D5_HighIntensitiy_02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.33,
+     "travel_dir_deg": -170.0,
+     "turn_deg": -167.0,
+     "peak_speed": 3.2,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.23,
+      "spin": {
+       "hips_turn": -175.0,
+       "shoulders_turn": -158.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.13
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.8,
+       "net_m": -0.23
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fast pop-up from face down into a run",
+    "desc": "P01 lies face down, pushes up and comes up into a running crouch by about 1.5 s.",
+    "verdict": "usable",
+    "use": "fast get-up from the front back into the play",
+    "notes": "Short (1.5 s); he does rise (pelvis ~0.8 m at the end).",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_HelpUp_Back_Initial_m0_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_HelpUp_Back_Initial_m0_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.73,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 2.5 m forward, holds an arm out straight at 4.93 s, down at 0.00 s, up at 4.93 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_BC_HelpUp_Back_Initial_m0_D1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.93,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_BC_HelpUp_Back_Initial_m0_D1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_HelpUp_Back_Initial_m0_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.48,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 7.0,
+     "peak_speed": 1.6,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.93
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 4.93,
+       "arm": "L",
+       "hold_s": 0.1
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.14,
+      "spin": {
+       "hips_turn": 33.0,
+       "shoulders_turn": 62.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.41
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.4,
+       "net_m": 0.14
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Lying on the back, reaches up to be helped up (copy)",
+    "desc": "P01 lies on his back, props up reaching up a hand, is pulled up at about 4.9 s and walks forward.",
+    "verdict": "duplicate",
+    "use": "the downed man's side of a help-up from the back",
+    "notes": "Duplicate of Getup_BC_HelpUp_Back_Initial_m0_D1: identical frames and pelvis curve.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Getup_NonBC_HelpUp_Front_D1_m0_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_HelpUp_Front_D1_m0_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.73,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.1 m, turns 191 deg left",
+   "auto_desc": "P02 (player): moves 1.1 m backward, turns 191 deg left, holds an arm out straight at 2.33 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.33,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P02": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_HelpUp_Front_D1_m0_D1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.07,
+     "travel_dir_deg": -166.0,
+     "turn_deg": 191.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 2.33,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.26,
+      "spin": {
+       "hips_turn": 186.0,
+       "shoulders_turn": 165.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.4,
+       "net_m": -0.26
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Helper's half of a help-up: bends, pulls a man up, walks off",
+    "desc": "Only P02 is in the take: he walks up, bends and reaches down with a hand at about 1.5-2.3 s as if pulling a man up from the front, straightens and walks away.",
+    "verdict": "usable",
+    "use": "the helper's side of a help-up (pairs with Getup_BC_HelpUp_Front_Initial_m0_D1)",
+    "notes": "The downed man is not in the capture.",
+    "detector_wrong": [
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "Getup_NonBC_HelpUp_Front_Initial_m0_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\Getup_NonBC_HelpUp_Front_Initial_m0_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.67,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (player): moves 2.9 m forward, down at 0.07 s, up at 5.10 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_BC_HelpUp_Front_Initial_m0_D1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.1,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_BC_HelpUp_Front_Initial_m0_D1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_Getup_NonBC_HelpUp_Front_Initial_m0_D1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.93,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 2.0,
+     "peak_speed": 2.0,
+     "falls_s": [
+      0.07
+     ],
+     "getups_s": [
+      5.1
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.71,
+      "spin": {
+       "hips_turn": 23.0,
+       "shoulders_turn": 9.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.41
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.2,
+       "net_m": 0.71
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Kneeling, waits to be helped up (copy)",
+    "desc": "P01 comes up to kneel, waits on his knees and is pulled up at about 5.1 s, then walks forward.",
+    "verdict": "duplicate",
+    "use": "the downed man's side of a help-up from the front",
+    "notes": "Duplicate of Getup_BC_HelpUp_Front_Initial_m0_D1: identical frames and pelvis curve.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "JD_G5BQR4G1_Getup_FromBack_Run_D4_1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\JD_G5BQR4G1_Getup_FromBack_Run_D4_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.73,
+   "n_men": 1,
+   "auto_title": "Goes down, ends crouched",
+   "auto_desc": "P01 (player): moves 2.2 m back and right, turns 145 deg right, down at 0.00 s, up at 1.13 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_JD_G5BQR4G1_Getup_FromBack_Run_D4_1",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.2,
+     "travel_dir_deg": -131.0,
+     "turn_deg": -145.0,
+     "peak_speed": 3.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.13
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.67,
+      "spin": {
+       "hips_turn": -158.0,
+       "shoulders_turn": -135.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.7,
+       "net_m": -1.67
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast get-up from the back into a run",
+    "desc": "P01 lies on his back, rolls over and up, and is moving off in a running crouch by about 1.1-1.7 s.",
+    "verdict": "usable",
+    "use": "fast get-up from the back back into the play",
+    "notes": "Short (1.7 s). Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "JD_G5SQR5G2_Getup_FromFront_Run_D5_1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\JD_G5SQR5G2_Getup_FromFront_Run_D5_1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.73,
+   "n_men": 1,
+   "auto_title": "Goes down, ends crouched",
+   "auto_desc": "P01 (player): moves 1.2 m backward, turns 158 deg right, holds an arm out straight at 1.20 s, down at 0.00 s, up at 1.27 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_JD_G5SQR5G2_Getup_FromFront_Run_D5_1",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.21,
+     "travel_dir_deg": -159.0,
+     "turn_deg": -158.0,
+     "peak_speed": 3.0,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      1.27
+     ],
+     "tags": {
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 0.0,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.44,
+      "spin": {
+       "hips_turn": -167.0,
+       "shoulders_turn": -197.0,
+       "over_s": 1.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.32
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.7,
+       "net_m": -0.44
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "Fast get-up from the front into a run",
+    "desc": "P01 lies face down, pushes up and is moving off in a running crouch by about 1.3 s.",
+    "verdict": "usable",
+    "use": "fast get-up from the front back into the play",
+    "notes": "Short (1.7 s). Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.97,
+   "n_men": 1,
+   "auto_title": "Gets up from the turf",
+   "auto_desc": "P01 (player): moves 0.6 m to his left, turns 172 deg left, down at 0.00 s, up at 4.30 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Getup_NonBC_15_BackSplat_D5_LowIntensity']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.3,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Getup_NonBC_15_BackSplat_D5_LowIntensity"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_MADNMAR05_0181_1_7_NON_BC_Neutral_from_back_splat_get_up_slowly__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.61,
+     "travel_dir_deg": 85.0,
+     "turn_deg": 172.0,
+     "peak_speed": 0.8,
+     "falls_s": [
+      0.0
+     ],
+     "getups_s": [
+      4.3
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 0.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.6,
+      "spin": {
+       "hips_turn": 190.0,
+       "shoulders_turn": 170.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.8,
+       "net_m": 0.6
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Slow get-up from the back",
+    "desc": "P01 lies on his back, sits up, rolls to a knee and stands at about 4.3 s.",
+    "verdict": "usable",
+    "use": "slow, neutral get-up from the back",
+    "notes": "Flagged near-duplicate of Getup_NonBC_15_BackSplat_D5_LowIntensity, which is not in this batch to compare.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_BC_LH_Running_D1_Fall_D5_to_Jog_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_BC_LH_Running_D1_Fall_D5_to_Jog_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.03,
+   "n_men": 1,
+   "auto_title": "Dive by the carrier, lands crouched",
+   "auto_desc": "P01 (carrier): moves 7.2 m forward, turns 65 deg left, dive at 2.33 s, down at 2.53 s, ends crouched.",
+   "review_reasons": [
+    "name vs motion: a get-up where nobody rises from the turf"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.33,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.53,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PTM_Getup_BC_LH_Running_D1_Fall_D5_to_Jog_D1",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 7.25,
+     "travel_dir_deg": 11.0,
+     "turn_deg": 65.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      2.53
+     ],
+     "getups_s": [],
+     "tags": {
+      "dive": {
+       "t": 2.33,
+       "speed": 4.4,
+       "head_ahead": 0.41,
+       "fall_s": 0.2,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 2.53,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.34,
+      "spin": {
+       "hips_turn": 223.0,
+       "shoulders_turn": 222.0,
+       "over_s": 1.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 4.4,
+       "net_m": 1.34
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.41,
+       "head_over_pelvis": 0.33,
+       "fall_s": 0.2,
+       "contact_first": false,
+       "hands_past_head": 0.21,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Carrier (ball left hand) falls forward, gets up to jog",
+    "desc": "P01 (carrier) moves slowly forward with the ball in his left arm, falls forward to the turf at about 2.3-2.5 s, lies briefly and comes up into a jog by about 5 s.",
+    "verdict": "usable",
+    "use": "carrier stumbles to the ground untouched and gets back up",
+    "notes": "The approach is slow, almost in place. It is a fall, not a dive. He is rising at the end.",
+    "detector_wrong": [
+     "dive",
+     "name vs motion: a get-up where nobody rises from the turf"
+    ]
+   }
+  },
+  {
+   "capture": "PTM_Getup_BC_LH_Running_D1_Fall_D7_to_Jog_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_BC_LH_Running_D1_Fall_D7_to_Jog_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.03,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (carrier): moves 8.2 m forward, down at 2.13 s, up at 4.37 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.13,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.37,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PTM_Getup_BC_LH_Running_D1_Fall_D7_to_Jog_D1",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.15,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 7.0,
+     "peak_speed": 4.2,
+     "falls_s": [
+      2.13
+     ],
+     "getups_s": [
+      4.37
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 2.13,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.25,
+      "spin": {
+       "hips_turn": -199.0,
+       "shoulders_turn": -154.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 1.0,
+       "net_m": 0.25
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.6,
+       "head_ahead": 0.48,
+       "head_over_pelvis": 0.18,
+       "fall_s": 0.3,
+       "contact_first": false,
+       "hands_past_head": 0.05,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier (ball left hand) falls, gets up to jog (D7)",
+    "desc": "P01 (carrier) moves forward slowly, falls to the turf at about 2.1 s, lies, and gets up at about 4.4 s to jog.",
+    "verdict": "usable",
+    "use": "carrier falls untouched and gets back up",
+    "notes": "Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_BC_RH_Running_D1_Fall_D5_to_Run_D1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_BC_RH_Running_D1_Fall_D5_to_Run_D1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.97,
+   "n_men": 1,
+   "auto_title": "Goes down and gets back up",
+   "auto_desc": "P01 (carrier): moves 13.2 m forward, down at 3.47 s, up at 5.77 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.47,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.77,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "carrier",
+     "asset": "A_TAG_Pack_PTM_Getup_BC_RH_Running_D1_Fall_D5_to_Run_D1",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.18,
+     "travel_dir_deg": -5.0,
+     "turn_deg": 1.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      3.47
+     ],
+     "getups_s": [
+      5.77
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 3.47,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.19,
+      "spin": {
+       "hips_turn": 251.0,
+       "shoulders_turn": 214.0,
+       "over_s": 1.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 3.1,
+       "net_m": -1.19
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 3.6,
+       "head_ahead": 0.51,
+       "head_over_pelvis": 0.24,
+       "fall_s": 0.23,
+       "contact_first": false,
+       "hands_past_head": 0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Carrier (ball right hand) falls, gets up to run",
+    "desc": "P01 (carrier) moves forward slowly, goes down at about 3.5 s, and gets up at about 5.8 s into a run.",
+    "verdict": "usable",
+    "use": "carrier falls untouched and gets back up",
+    "notes": "Bone pop not visible.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_Running_D1_Fall_D7_to_Run_D7_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Running_D1_Fall_D7_to_Run_D7_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.77,
+   "n_men": 1,
+   "auto_title": "Stumble: the player lurches forward 1.8 m, goes onto front, ends standing",
+   "auto_desc": "P01 (player): moves 5.5 m to his left, turns 99 deg left, stumble at 0.67 s, down at 0.67 s, up at 1.93 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Running_D1_Fall_D7_to_Run_D7_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.54,
+     "travel_dir_deg": 73.0,
+     "turn_deg": 99.0,
+     "peak_speed": 4.4,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [
+      1.93
+     ],
+     "tags": {
+      "stumble": {
+       "t": 0.67,
+       "fwd_before_down": 1.79,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": false
+      },
+      "goes_down": {
+       "t": 0.67,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.3,
+      "spin": {
+       "hips_turn": 136.0,
+       "shoulders_turn": 125.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 1.7,
+       "net_m": 5.3
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.9,
+       "head_ahead": 0.5,
+       "head_over_pelvis": 0.32,
+       "fall_s": 0.27,
+       "contact_first": false,
+       "hands_past_head": 0.32,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running fall onto the front, quick get-up into a run",
+    "desc": "P01 falls forward onto his front at about 0.67 s, pushes up at about 1.9 s and runs off to the side.",
+    "verdict": "usable",
+    "use": "untouched fall and quick recovery",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_Running_D5_Fall_D5_to_Run_D7_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Running_D5_Fall_D5_to_Run_D7_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.57,
+   "n_men": 1,
+   "auto_title": "Goes down, ends crouched",
+   "auto_desc": "P01 (player): moves 5.0 m back and left, turns 82 deg left, down at 0.60 s, up at 2.63 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.63,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Running_D5_Fall_D5_to_Run_D7_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.05,
+     "travel_dir_deg": 141.0,
+     "turn_deg": 82.0,
+     "peak_speed": 4.7,
+     "falls_s": [
+      0.6
+     ],
+     "getups_s": [
+      2.63
+     ],
+     "tags": {
+      "backpedal": {
+       "dist": 5.05
+      },
+      "goes_down": {
+       "t": 0.6,
+       "ends": "crouched"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.16,
+      "spin": {
+       "hips_turn": 107.0,
+       "shoulders_turn": 98.0,
+       "over_s": 1.87,
+       "path_turn": 101.0,
+       "low_pelvis": 0.38
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.1,
+       "net_m": 3.16
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.0,
+       "head_ahead": 0.3,
+       "head_over_pelvis": 0.47,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": -0.21,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Falls back, rolls, gets up and runs off",
+    "desc": "P01 falls back onto his seat at about 0.6 s, rolls over, gets up at about 2.6 s and runs off to his right.",
+    "verdict": "usable",
+    "use": "untouched fall backward and recovery",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_Standing_Fall_D1_to_Jog_D3_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Standing_Fall_D1_to_Jog_D3_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.83,
+   "n_men": 2,
+   "auto_title": "Stumble: the player lurches forward 1.1 m, goes onto front, ends standing",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 4.1 m to his right, turns 103 deg right, stumble at 1.37 s, down at 1.37 s, up at 2.83 s, ends standing. P01_extraTagging (player): moves 4.1 m to his right, turns 103 deg right, stumble at 1.37 s, down at 1.37 s, up at 2.83 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "quality: P01_extraTagging bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "stumble",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 2.83,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.83,
+     "what": "up",
+     "men": [
+      "P01_extraTagging"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D1_to_Jog_D3_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.07,
+     "travel_dir_deg": -75.0,
+     "turn_deg": -103.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [
+      2.83
+     ],
+     "tags": {
+      "stumble": {
+       "t": 1.37,
+       "fwd_before_down": 1.08,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 1.37,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.93,
+      "spin": {
+       "hips_turn": -109.0,
+       "shoulders_turn": -109.0,
+       "over_s": 1.9,
+       "path_turn": 80.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.1,
+       "net_m": -3.93
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.12,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.16,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P01_extraTagging": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D1_to_Jog_D3_v1__P01_extraTagging",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.07,
+     "travel_dir_deg": -75.0,
+     "turn_deg": -103.0,
+     "peak_speed": 3.4,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [
+      2.83
+     ],
+     "tags": {
+      "stumble": {
+       "t": 1.37,
+       "fwd_before_down": 1.08,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 1.37,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.93,
+      "spin": {
+       "hips_turn": -109.0,
+       "shoulders_turn": -109.0,
+       "over_s": 1.9,
+       "path_turn": 80.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.1,
+       "net_m": -3.93
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.12,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.16,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing man falls forward, gets up and jogs",
+    "desc": "P01 falls forward to the turf at about 1.4 s, gets up at about 2.8 s and jogs off.",
+    "verdict": "usable",
+    "use": "fall from standing and get-up into a jog",
+    "notes": "'P01_extraTagging' is a second copy of the same skeleton drawn over P01, not a second man.",
+    "detector_wrong": [
+     "stumble"
+    ]
+   }
+  },
+  {
+   "capture": "PTM_Getup_Standing_Fall_D3_to_Jog_D1_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Standing_Fall_D3_to_Jog_D1_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.37,
+   "n_men": 2,
+   "auto_title": "2 men: run forward 6.5 m, turns 354 deg left",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 6.5 m forward, turns 354 deg left, down at 1.07 s, up at 3.17 s, ends standing. P01_extraTagging (player): moves 6.5 m forward, turns 354 deg left, down at 1.07 s, up at 3.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "quality: P01_extraTagging bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "down",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.17,
+     "what": "up",
+     "men": [
+      "P01_extraTagging"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D1_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.47,
+     "travel_dir_deg": -13.0,
+     "turn_deg": 354.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      1.07
+     ],
+     "getups_s": [
+      3.17
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.49,
+      "spin": {
+       "hips_turn": 341.0,
+       "shoulders_turn": 335.0,
+       "over_s": 1.97,
+       "path_turn": 61.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.1,
+       "net_m": -1.49
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.2,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.39,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P01_extraTagging": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D1_v1__P01_extraTagging",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.47,
+     "travel_dir_deg": -13.0,
+     "turn_deg": 354.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      1.07
+     ],
+     "getups_s": [
+      3.17
+     ],
+     "tags": {
+      "goes_down": {
+       "t": 1.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.49,
+      "spin": {
+       "hips_turn": 341.0,
+       "shoulders_turn": 335.0,
+       "over_s": 1.97,
+       "path_turn": 61.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.1,
+       "net_m": -1.49
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.2,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.39,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.04,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing man falls sideways, gets up and jogs",
+    "desc": "P01 falls to the turf at about 1.1 s, gets up at about 3.2 s and jogs forward.",
+    "verdict": "usable",
+    "use": "fall from standing and get-up into a jog",
+    "notes": "'P01_extraTagging' is a copy of P01's skeleton, not a second man.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PTM_Getup_Standing_Fall_D3_to_Jog_D5_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Standing_Fall_D3_to_Jog_D5_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.6,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 4.6 m backward, turns 174 deg left, pancake at 0.67 s, down at 0.67 s, up at 2.87 s, ends standing. P01_extraTagging (player): moves 4.6 m backward, turns 174 deg left, pancake at 0.67 s, down at 0.67 s, up at 2.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "down",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "pancake",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 2.87,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.87,
+     "what": "up",
+     "men": [
+      "P01_extraTagging"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D5_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.59,
+     "travel_dir_deg": -158.0,
+     "turn_deg": 174.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [
+      2.87
+     ],
+     "tags": {
+      "pancake": {
+       "t": 0.67,
+       "by": [
+        "P01_extraTagging"
+       ],
+       "fwd_before_down": -0.11,
+       "lands": "on back"
+      },
+      "backpedal": {
+       "dist": 4.59
+      },
+      "goes_down": {
+       "t": 0.67,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.72,
+      "spin": {
+       "hips_turn": 339.0,
+       "shoulders_turn": 314.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.5,
+       "net_m": -1.72
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.3,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.27,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P01_extraTagging": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D5_v1__P01_extraTagging",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.59,
+     "travel_dir_deg": -158.0,
+     "turn_deg": 174.0,
+     "peak_speed": 4.0,
+     "falls_s": [
+      0.67
+     ],
+     "getups_s": [
+      2.87
+     ],
+     "tags": {
+      "pancake": {
+       "t": 0.67,
+       "by": [
+        "P01"
+       ],
+       "fwd_before_down": -0.11,
+       "lands": "on back"
+      },
+      "backpedal": {
+       "dist": 4.59
+      },
+      "goes_down": {
+       "t": 0.67,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.72,
+      "spin": {
+       "hips_turn": 339.0,
+       "shoulders_turn": 314.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.15
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 2.5,
+       "net_m": -1.72
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 1.3,
+       "head_ahead": 0.53,
+       "head_over_pelvis": 0.27,
+       "fall_s": 0.23,
+       "contact_first": true,
+       "hands_past_head": 0.03,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing man sits back to the turf, gets up and jogs back",
+    "desc": "P01 drops back onto the turf at about 0.7 s, rolls, gets up at about 2.9 s and jogs off behind him.",
+    "verdict": "usable",
+    "use": "fall from standing and get-up into a jog",
+    "notes": "'P01_extraTagging' is a copy of P01's skeleton. Nobody drives him down.",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  },
+  {
+   "capture": "PTM_Getup_Standing_Fall_D3_to_Jog_D7_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Standing_Fall_D3_to_Jog_D7_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.37,
+   "n_men": 2,
+   "auto_title": "2 men: run to his left 4.0 m, turns 97 deg left",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 4.0 m to his left, turns 97 deg left, secures the ball at 1.17 s, down at 0.63 s, up at 2.90 s, ends standing. P01_extraTagging (player): moves 4.0 m to his left, turns 97 deg left, secures the ball at 1.17 s, down at 0.63 s, up at 2.90 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "quality: P01_extraTagging bone pop"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.9,
+     "what": "up",
+     "men": [
+      "P01_extraTagging"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D7_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.97,
+     "travel_dir_deg": 88.0,
+     "turn_deg": 97.0,
+     "peak_speed": 4.1,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.9
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 1.17,
+       "hands_gap": 0.55
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.96,
+      "spin": {
+       "hips_turn": -143.0,
+       "shoulders_turn": -65.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 2.0,
+       "net_m": 3.96
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.7,
+       "head_ahead": 0.46,
+       "head_over_pelvis": 0.37,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.0,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P01_extraTagging": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D3_to_Jog_D7_v1__P01_extraTagging",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.97,
+     "travel_dir_deg": 88.0,
+     "turn_deg": 97.0,
+     "peak_speed": 4.1,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.9
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 1.17,
+       "hands_gap": 0.55
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.96,
+      "spin": {
+       "hips_turn": -143.0,
+       "shoulders_turn": -65.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.17
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 2.0,
+       "net_m": 3.96
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.7,
+       "head_ahead": 0.46,
+       "head_over_pelvis": 0.37,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": -0.0,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing man falls, gets up and jogs left",
+    "desc": "P01 goes down at about 0.6 s, lies on his side, gets up at about 2.9 s and jogs away.",
+    "verdict": "usable",
+    "use": "fall from standing and get-up into a jog",
+    "notes": "'P01_extraTagging' is a copy of P01's skeleton.",
+    "detector_wrong": [
+     "secures_ball"
+    ]
+   }
+  },
+  {
+   "capture": "PTM_Getup_Standing_Fall_D5_to_Jog_D1_v1",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PTM_Getup_Standing_Fall_D5_to_Jog_D1_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.97,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.00 s. P01 (player): moves 3.5 m forward, pancake at 0.63 s, down at 0.63 s, up at 2.97 s, ends standing. P01_extraTagging (player): moves 3.5 m forward, pancake at 0.63 s, down at 0.63 s, up at 2.97 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "down",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "pancake",
+     "men": [
+      "P01_extraTagging"
+     ]
+    },
+    {
+     "t": 2.97,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.97,
+     "what": "up",
+     "men": [
+      "P01_extraTagging"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D5_to_Jog_D1_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.46,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 8.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.97
+     ],
+     "tags": {
+      "pancake": {
+       "t": 0.63,
+       "by": [
+        "P01_extraTagging"
+       ],
+       "fwd_before_down": -0.21,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.43,
+      "spin": {
+       "hips_turn": 66.0,
+       "shoulders_turn": 68.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.22
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.9,
+       "net_m": 0.43
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.3,
+       "head_ahead": 0.33,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P01_extraTagging": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PTM_Getup_Standing_Fall_D5_to_Jog_D1_v1__P01_extraTagging",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.46,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 8.0,
+     "peak_speed": 4.5,
+     "falls_s": [
+      0.63
+     ],
+     "getups_s": [
+      2.97
+     ],
+     "tags": {
+      "pancake": {
+       "t": 0.63,
+       "by": [
+        "P01"
+       ],
+       "fwd_before_down": -0.21,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 0.63,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.43,
+      "spin": {
+       "hips_turn": 66.0,
+       "shoulders_turn": 69.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.22
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.9,
+       "net_m": 0.43
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 0.3,
+       "head_ahead": 0.33,
+       "head_over_pelvis": 0.43,
+       "fall_s": 0.17,
+       "contact_first": true,
+       "hands_past_head": -0.2,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Standing man sits back, gets up and jogs forward",
+    "desc": "P01 sits back to the turf at about 0.6 s, gets up at about 3.0 s and jogs forward.",
+    "verdict": "usable",
+    "use": "fall from standing and get-up into a jog",
+    "notes": "'P01_extraTagging' is a copy of P01's skeleton. Nobody drives him down.",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlay_16_2Man_Getup_Negative_from_2_Knees_D7_v01",
+   "category": "GetUps",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\GetUps\\PostPlay_16_2Man_Getup_Negative_from_2_Knees_D7_v01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.23,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.83 s. P01 (player): moves 1.8 m forward, pancake at 2.30 s, down at 2.30 s, up at 5.93 s, ends standing. P02 (player): moves 5.8 m to his left, turns 94 deg left, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.83,
+   "key_moments": [
+    {
+     "t": 0.83,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Negative_from_2_Knees_D7_v01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.78,
+     "travel_dir_deg": 0.0,
+     "turn_deg": -14.0,
+     "peak_speed": 2.1,
+     "falls_s": [
+      2.3
+     ],
+     "getups_s": [
+      5.93
+     ],
+     "tags": {
+      "pancake": {
+       "t": 2.3,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -0.13,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 2.3,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -157.0,
+       "shoulders_turn": -130.0,
+       "over_s": 1.27,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 2.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_16_2Man_Getup_Negative_from_2_Knees_D7_v01__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.79,
+     "travel_dir_deg": 84.0,
+     "turn_deg": 94.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 5.76,
+      "spin": {
+       "hips_turn": 77.0,
+       "shoulders_turn": 73.0,
+       "over_s": 1.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.2,
+       "net_m": 5.76
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Frustrated player on his knees flops back, teammate walks off",
+    "desc": "P01 kneels next to P02, falls back onto his back in frustration at about 2.3 s, lies there and gets up at about 5.9 s; P02 stands by, then walks away.",
+    "verdict": "usable",
+    "use": "negative post-play reaction from the knees",
+    "notes": "Nobody pushes him; it is a flop.",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  }
+ ]
+}

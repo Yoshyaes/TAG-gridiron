@@ -1,0 +1,7226 @@
+{
+ "15_FLD_PLYR_Injury_Back_Arm_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Arm_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 5.43,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.02,
+     -0.03,
+     2.0
+    ],
+    "travel": 0.03,
+    "travel_dir": null,
+    "motion": 0.58,
+    "path_len": 1.88,
+    "turn": 2.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.17,
+     "head": 0.23,
+     "chest": 0.13,
+     "chest_up": 0.96,
+     "knee": 0.47,
+     "hand": 0.3
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 3.17,
+     "contact": 6.83,
+     "pelvis_min": 7.23,
+     "hands_up": 5.6
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.03,
+     "spin": {
+      "hips_turn": 24.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.8,
+      "path_turn": 0.0,
+      "low_pelvis": 0.17
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.3,
+      "net_m": -0.03
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.711,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "duplicate_of": [
+   "15_FLD_PLYR_Injury_Back_Hand_V1"
+  ],
+  "duplicate_kind": [
+   "same"
+  ],
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "near-duplicate of ['15_FLD_PLYR_Injury_Back_Hand_V1']",
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player lies on his back, hands at his middle, legs shifting",
+   "desc": "One man already lying face-up at the start, head to one side, hands held together at his chest/stomach (clutching the arm). He stays on his back the full 10 s, bending and straightening his knees; he never gets up.",
+   "verdict": "usable",
+   "use": "Injury lie-down loop on the back (arm injury) while the trainer comes out; whole 10 s is usable and loops.",
+   "notes": "Same capture frame for frame as 15_FLD_PLYR_Injury_Back_Hand_V1; keep this one. The 'ball' dot is his hands at his chest. Which arm he holds can't be told from the sheet.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands clutching his arm)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Arm_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Arm_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.2,
+    "peak_speed_t": 7.73,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.05,
+     0.08,
+     1.0
+    ],
+    "travel": 0.1,
+    "travel_dir": null,
+    "motion": 1.03,
+    "path_len": 0.72,
+    "turn": 1.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.13,
+     "head": 0.18,
+     "chest": 0.09,
+     "chest_up": 0.98,
+     "knee": 0.11,
+     "hand": 0.24
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.97,
+     "min_score": 0.3,
+     "pre_score": 0.34
+    },
+    "index": {
+     "release": 0.27,
+     "contact": 10.0,
+     "pelvis_min": 4.57,
+     "hands_up": 0.27
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.33,
+      "hands_together_t": 0.33,
+      "hands_gap": 0.16
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.08,
+     "spin": {
+      "hips_turn": 19.0,
+      "shoulders_turn": -6.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.1
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.08
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.825,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.33,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): secures the ball at 0.33 s, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, knees up, hands clutching his middle",
+   "desc": "One man lies face-up with both knees bent up and his hands held at his stomach/forearm for the whole 10 s, shifting slightly. Near the very end he lifts one leg high; he never gets up.",
+   "verdict": "usable",
+   "use": "Injury lie-down on the back (arm injury) for the trainer presentation; 0-9.5 s loops well.",
+   "notes": "The leg kicked up straight at ~10 s is a poor loop/blend point; cut before ~9.5 s. 15_FLD_PLYR_Injury_Back_Hand_V2 has the same body motion with the hands placed slightly differently.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands at his midsection)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Arm_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Arm_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 0.27,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.05,
+     0.09,
+     9.0
+    ],
+    "travel": 0.1,
+    "travel_dir": null,
+    "motion": 1.06,
+    "path_len": 1.91,
+    "turn": 9.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.19,
+     "head": 0.28,
+     "chest": 0.17,
+     "chest_up": 0.78,
+     "knee": 0.44,
+     "hand": 0.38
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.29,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 5.73,
+     "contact": 0.17,
+     "pelvis_min": 4.27,
+     "hands_up": 2.03
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.09,
+     "spin": {
+      "hips_turn": 35.0,
+      "shoulders_turn": 43.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.5,
+      "net_m": 0.09
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.819,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back curls up holding his arm, lies back down",
+   "desc": "One man lies face-up, then curls up into a half sit-up holding his arm against his chest at ~2-5.5 s, and lies back down from ~6.5 s with a knee up. He stays down for the whole 10 s.",
+   "verdict": "usable",
+   "use": "Injury on the back with a curl-up clutching the arm; trainer presentation.",
+   "notes": "Ends lying on his back, so a back get-up follows. 15_FLD_PLYR_Injury_Back_Hand_V3 has the same body motion.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands at his chest)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Back_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Back_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.2,
+    "peak_speed_t": 3.67,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.02,
+     0.03,
+     -1.0
+    ],
+    "travel": 0.04,
+    "travel_dir": null,
+    "motion": 0.54,
+    "path_len": 0.79,
+    "turn": -1.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.14,
+     "head": 0.17,
+     "chest": 0.09,
+     "chest_up": 0.99,
+     "knee": 0.1,
+     "hand": 0.27
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.96,
+     "min_score": 0.17,
+     "pre_score": 0.2
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 1.97,
+     "pelvis_min": 5.33,
+     "hands_up": 0.03
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.43,
+      "hands_together_t": 0.43,
+      "hands_gap": 0.25
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.03,
+     "spin": {
+      "hips_turn": 8.0,
+      "shoulders_turn": -1.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.15
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.03
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.796,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.43,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): secures the ball at 0.43 s, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player flat on his back, hands on his chest, legs stretching",
+   "desc": "One man lies face-up for the whole 10 s with his hands on his chest/stomach, alternately bending and straightening his legs; by the end both legs are stretched out flat. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lie-down while play stops and the trainer comes out; whole clip usable.",
+   "notes": "Hands stay at the chest/stomach; he never reaches under to his back that the sheet shows.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands on his chest)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Back_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Back_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.3,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.03,
+     0.1,
+     15.0
+    ],
+    "travel": 0.1,
+    "travel_dir": null,
+    "motion": 0.58,
+    "path_len": 1.22,
+    "turn": 15.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.18,
+     "chest": 0.1,
+     "chest_up": 0.99,
+     "knee": 0.17,
+     "hand": 0.32
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.16,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.73,
+     "contact": 0.37,
+     "pelvis_min": 4.23,
+     "hands_up": 1.87
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.1,
+     "spin": {
+      "hips_turn": 26.0,
+      "shoulders_turn": -1.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.13
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.1
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.831,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back with knees up, hands at his chest",
+   "desc": "One man lies face-up with both knees bent up and his hands at his chest/stomach for the whole 10 s, rocking slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lie-down loop for the trainer presentation.",
+   "notes": "Very little movement; loops easily.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Foot_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Foot_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 0.87,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.2,
+     0.24,
+     -57.0
+    ],
+    "travel": 0.31,
+    "travel_dir": 130.0,
+    "motion": 1.74,
+    "path_len": 1.36,
+    "turn": -57.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.24,
+     "chest": 0.12,
+     "chest_up": 0.99,
+     "knee": 0.13,
+     "hand": 0.12
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.46,
+     "pre_score": 0.74
+    },
+    "index": {
+     "release": 3.0,
+     "contact": 4.7,
+     "pelvis_min": 0.0,
+     "hands_up": 4.27
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.24,
+     "spin": {
+      "hips_turn": -90.0,
+      "shoulders_turn": -86.0,
+      "over_s": 1.23,
+      "path_turn": 0.0,
+      "low_pelvis": 0.14
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.24
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.999,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): turns 57 deg right, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player rocks between curled up and lying back, clutching his foot",
+   "desc": "One man starts curled up on the ground pulling a knee in to grab his foot, rolls back onto his back at ~2-3.5 s, curls up again at ~4.5-7 s, rolls back again and is curling once more at the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot/ankle injury writhing on the ground for the trainer presentation.",
+   "notes": "Pose at the end is curled on his back/side, so a get-up needs a blend from a curled pose. Hands at the foot are inferred from the pulled-in knee.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Foot_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Foot_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.3,
+    "peak_speed_t": 2.6,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.17,
+     -0.02,
+     -18.0
+    ],
+    "travel": 0.17,
+    "travel_dir": null,
+    "motion": 1.09,
+    "path_len": 0.79,
+    "turn": -18.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.66,
+     "chest": 0.58,
+     "chest_up": -0.08,
+     "knee": 0.17,
+     "hand": 0.14
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.39,
+     "min_score": 0.38,
+     "pre_score": 0.58
+    },
+    "index": {
+     "release": 0.73,
+     "contact": 3.3,
+     "pelvis_min": 1.53,
+     "hands_up": 6.43
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 3.83,
+      "hands_together_t": 3.83,
+      "hands_gap": 0.34
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.02,
+     "spin": {
+      "hips_turn": -31.0,
+      "shoulders_turn": -15.0,
+      "over_s": 1.63,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.1,
+      "peak_right_ms": 0.0,
+      "net_m": -0.02
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.965,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 3.83,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends sitting",
+  "auto_desc": "P01 (player): secures the ball at 3.83 s, down at 0.00 s, ends sitting.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player lies back, then sits up reaching for his leg",
+   "desc": "One man lies face-up for ~2.5 s, then sits up at ~3 s and stays sitting with one leg out, leaning forward with his hands at his knee/shin to the end of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot/leg injury where the player sits up holding the leg while the trainer arrives; the sitting part (3-10 s) loops.",
+   "notes": "Ends sitting, so the follow-on get-up must start from sitting.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands at his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Foot_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Foot_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.2,
+    "peak_speed_t": 4.13,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.0,
+     -0.05,
+     -33.0
+    ],
+    "travel": 0.05,
+    "travel_dir": null,
+    "motion": 0.75,
+    "path_len": 0.91,
+    "turn": -33.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.22,
+     "head": 0.7,
+     "chest": 0.63,
+     "chest_up": -0.19,
+     "knee": 0.21,
+     "hand": 0.09
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.61,
+     "pre_score": 0.74
+    },
+    "index": {
+     "release": 5.6,
+     "contact": 10.0,
+     "pelvis_min": 5.83,
+     "hands_up": 5.53
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.05,
+     "spin": {
+      "hips_turn": -29.0,
+      "shoulders_turn": -38.0,
+      "over_s": 1.77,
+      "path_turn": 0.0,
+      "low_pelvis": 0.17
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": -0.05
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.996,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player sits on the ground holding his leg",
+   "desc": "One man sits on the turf for the whole 10 s, propped on his hands or leaning forward over a bent knee, with the other leg out. He never lies down or gets up.",
+   "verdict": "usable",
+   "use": "Seated foot/ankle injury pose for the trainer presentation; whole clip loops.",
+   "notes": "He is sitting the whole time, not lying on his back despite the 'Back' family name.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Hand_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Hand_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 5.43,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.02,
+     -0.03,
+     2.0
+    ],
+    "travel": 0.03,
+    "travel_dir": null,
+    "motion": 0.58,
+    "path_len": 1.88,
+    "turn": 2.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.17,
+     "head": 0.23,
+     "chest": 0.13,
+     "chest_up": 0.96,
+     "knee": 0.47,
+     "hand": 0.3
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 3.17,
+     "contact": 6.83,
+     "pelvis_min": 7.23,
+     "hands_up": 5.6
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.03,
+     "spin": {
+      "hips_turn": 24.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.8,
+      "path_turn": 0.0,
+      "low_pelvis": 0.17
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.3,
+      "net_m": -0.03
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.711,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "duplicate_of": [
+   "15_FLD_PLYR_Injury_Back_Arm_V1"
+  ],
+  "duplicate_kind": [
+   "same"
+  ],
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "near-duplicate of ['15_FLD_PLYR_Injury_Back_Arm_V1']",
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Same take as 15_FLD_PLYR_Injury_Back_Arm_V1",
+   "desc": "One man lies face-up with his hands together at his chest, shifting his knees, for the full 10 s; every frame matches 15_FLD_PLYR_Injury_Back_Arm_V1.",
+   "verdict": "duplicate",
+   "use": "Use 15_FLD_PLYR_Injury_Back_Arm_V1 instead.",
+   "notes": "Frame-for-frame identical to 15_FLD_PLYR_Injury_Back_Arm_V1 on the sheet, including the hand positions.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Hand_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Hand_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.2,
+    "peak_speed_t": 7.73,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.05,
+     0.08,
+     1.0
+    ],
+    "travel": 0.1,
+    "travel_dir": null,
+    "motion": 0.93,
+    "path_len": 0.72,
+    "turn": 1.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.13,
+     "head": 0.18,
+     "chest": 0.09,
+     "chest_up": 0.98,
+     "knee": 0.11,
+     "hand": 0.28
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.94,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 10.0,
+     "pelvis_min": 4.6,
+     "hands_up": 0.3
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.6,
+      "hands_together_t": 0.6,
+      "hands_gap": 0.18
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.08,
+     "spin": {
+      "hips_turn": 19.0,
+      "shoulders_turn": -7.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.1
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.08
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.887,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.6,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): secures the ball at 0.60 s, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, knees up, holding his hand at his middle",
+   "desc": "One man lies face-up with knees bent and his hands at his stomach for the whole 10 s, lifting one leg high at the very end; he never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lie-down on the back for the trainer presentation; 0-9.5 s loops.",
+   "notes": "Body motion is the same as 15_FLD_PLYR_Injury_Back_Arm_V2; only the hand position differs slightly (a few cm), so it is close to a duplicate. Cut before the leg kick at ~10 s.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Hand_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Hand_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.7,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.07,
+     0.11,
+     10.0
+    ],
+    "travel": 0.13,
+    "travel_dir": null,
+    "motion": 1.11,
+    "path_len": 1.89,
+    "turn": 10.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.19,
+     "head": 0.27,
+     "chest": 0.14,
+     "chest_up": 0.89,
+     "knee": 0.49,
+     "hand": 0.19
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.2,
+     "pre_score": 0.27
+    },
+    "index": {
+     "release": 5.5,
+     "contact": 0.03,
+     "pelvis_min": 4.03,
+     "hands_up": 2.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "below_ground": {
+      "z": -0.12,
+      "joint": "LeftForeArm",
+      "t": 9.1
+     }
+    },
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.11,
+     "spin": {
+      "hips_turn": 34.0,
+      "shoulders_turn": 40.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.7,
+      "net_m": 0.11
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.76,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "quality: P01 below ground",
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back curls up holding his hand, lies back down",
+   "desc": "One man lies face-up, curls into a half sit-up clutching his hand to his chest at ~2-5.5 s, then lies back down with a knee up and stays down to 10 s.",
+   "verdict": "usable",
+   "use": "Hand injury on the back with a curl-up; trainer presentation.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Back_Arm_V3 with slightly different hand placement. The 'below ground' flag fits the far leg dipping just under the turf at ~8.9-10 s on the side view; minor.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Knee_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Knee_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 0.37,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.12,
+     -0.16,
+     16.0
+    ],
+    "travel": 0.2,
+    "travel_dir": null,
+    "motion": 0.97,
+    "path_len": 1.79,
+    "turn": 16.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.2,
+     "chest": 0.1,
+     "chest_up": 0.99,
+     "knee": 0.18,
+     "hand": 0.3
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.16,
+     "min_score": 0.27,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 8.13,
+     "contact": 5.1,
+     "pelvis_min": 2.7,
+     "hands_up": 9.5
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.16,
+     "spin": {
+      "hips_turn": 113.0,
+      "shoulders_turn": 139.0,
+      "over_s": 1.77,
+      "path_turn": 0.0,
+      "low_pelvis": 0.14
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.4,
+      "net_m": -0.16
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 1.0,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back, propping up on his elbows now and then",
+   "desc": "One man lies face-up, lifts his head and shoulders onto his elbows at ~1 s and again at ~7.5 s, pulls a knee up in places, and lies back flat with legs out by the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lie-down on the back for the trainer presentation.",
+   "notes": "Hands rarely show at the knee on the sheet; the knee is inferred from the leg movement.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Knee_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Knee_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 0.4,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.02,
+     0.13,
+     -10.0
+    ],
+    "travel": 0.13,
+    "travel_dir": null,
+    "motion": 0.94,
+    "path_len": 1.51,
+    "turn": -10.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.17,
+     "head": 0.39,
+     "chest": 0.26,
+     "chest_up": 0.72,
+     "knee": 0.26,
+     "hand": 0.08
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.05,
+     "min_score": 0.35,
+     "pre_score": 0.7
+    },
+    "index": {
+     "release": 2.33,
+     "contact": 10.0,
+     "pelvis_min": 7.73,
+     "hands_up": 7.17
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 9.5,
+      "hands_together_t": 9.5,
+      "hands_gap": 0.8
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "receiver",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.13,
+     "spin": {
+      "hips_turn": -71.0,
+      "shoulders_turn": -137.0,
+      "over_s": 1.23,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.5,
+      "peak_right_ms": 0.1,
+      "net_m": 0.13
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.999,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 9.5,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (receiver): secures the ball at 9.50 s, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back half sits up reaching for his knee",
+   "desc": "One man lies face-up, rises onto his elbows/half sits up reaching toward his leg at ~4.5-6.5 s, lies back down and ends with his hands at his chest at ~9.5-10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury on the back with a reach toward the knee; trainer presentation.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 9.5 s is his hands at his chest)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Knee_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Knee_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.04,
+     0.25,
+     0.0
+    ],
+    "travel": 0.26,
+    "travel_dir": null,
+    "motion": 1.29,
+    "path_len": 1.3,
+    "turn": 360.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.14,
+     "head": 0.19,
+     "chest": 0.11,
+     "chest_up": 0.92,
+     "knee": 0.08,
+     "hand": 0.19
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.02,
+     "min_score": 0.3,
+     "pre_score": 0.58
+    },
+    "index": {
+     "release": 10.0,
+     "contact": 0.03,
+     "pelvis_min": 0.73,
+     "hands_up": 3.57
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.25,
+     "spin": {
+      "hips_turn": 355.0,
+      "shoulders_turn": -10.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.3,
+      "net_m": 0.25
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.998,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): turns 360 deg left, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back with one leg held up, writhing",
+   "desc": "One man lies face-up holding one leg raised with the knee bent up in the air for most of the 10 s, twisting his upper body side to side. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury writhing on the back (leg held up) for the trainer presentation.",
+   "notes": "The 360-degree 'turn' is the upper body twisting while lying, not him spinning round.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Leg_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Leg_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 3.5,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.03,
+     -0.0,
+     -2.0
+    ],
+    "travel": 0.03,
+    "travel_dir": null,
+    "motion": 0.73,
+    "path_len": 1.33,
+    "turn": -2.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.14,
+     "head": 0.18,
+     "chest": 0.1,
+     "chest_up": 0.99,
+     "knee": 0.32,
+     "hand": 0.04
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.7,
+     "min_score": 0.34,
+     "pre_score": 0.39
+    },
+    "index": {
+     "release": 3.43,
+     "contact": 3.4,
+     "pelvis_min": 9.97,
+     "hands_up": 3.13
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.43,
+      "hands_together_t": 0.43,
+      "hands_gap": 0.35
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": -11.0,
+      "shoulders_turn": -8.0,
+      "over_s": 1.57,
+      "path_turn": 0.0,
+      "low_pelvis": 0.15
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.3,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.974,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.43,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): secures the ball at 0.43 s, down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player still on his back with one knee up",
+   "desc": "One man lies face-up with one knee bent up and his hands at his stomach/thigh for the whole 10 s, moving very little. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lie-down on the back; quiet loop for the trainer presentation.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hands)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Leg_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Leg_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 7.5,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.05,
+     0.19,
+     -19.0
+    ],
+    "travel": 0.2,
+    "travel_dir": null,
+    "motion": 0.81,
+    "path_len": 1.05,
+    "turn": -19.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.22,
+     "chest": 0.13,
+     "chest_up": 0.99,
+     "knee": 0.22,
+     "hand": 0.08
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 0.74,
+     "min_score": 0.3,
+     "pre_score": 0.36
+    },
+    "index": {
+     "release": 7.47,
+     "contact": 7.6,
+     "pelvis_min": 9.97,
+     "hands_up": 3.37
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.19,
+     "spin": {
+      "hips_turn": -40.0,
+      "shoulders_turn": -65.0,
+      "over_s": 1.83,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.1,
+      "net_m": 0.19
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.888,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back lifts his shoulders holding his leg",
+   "desc": "One man lies face-up and twice lifts his head and shoulders off the ground (~2-3.5 s and ~5.5-7 s) with his hands at his hip/thigh, lying back in between and at the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hands)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Shoulder_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Shoulder_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 7.9,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.41,
+     -0.02,
+     -26.0
+    ],
+    "travel": 0.41,
+    "travel_dir": -177.0,
+    "motion": 1.03,
+    "path_len": 2.4,
+    "turn": -26.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.22,
+     "chest": 0.13,
+     "chest_up": 0.85,
+     "knee": 0.41,
+     "hand": 0.29
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.15,
+     "pre_score": 0.17
+    },
+    "index": {
+     "release": 0.47,
+     "contact": 6.37,
+     "pelvis_min": 6.37,
+     "hands_up": 0.43
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.02,
+     "spin": {
+      "hips_turn": -49.0,
+      "shoulders_turn": -33.0,
+      "over_s": 1.93,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.4,
+      "net_m": -0.02
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.96,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back holding his shoulder, legs kicking",
+   "desc": "One man lies face-up with a hand up at his shoulder/neck for the whole 10 s, rolling slightly and bending and kicking his legs. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury lie-down on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Shoulder_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Shoulder_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 1.27,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.19,
+     -0.21,
+     -30.0
+    ],
+    "travel": 0.29,
+    "travel_dir": null,
+    "motion": 1.93,
+    "path_len": 2.18,
+    "turn": -30.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.21,
+     "chest": 0.13,
+     "chest_up": 0.85,
+     "knee": 0.11,
+     "hand": 0.33
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.11,
+     "pre_score": 0.16
+    },
+    "index": {
+     "release": 10.0,
+     "contact": 10.0,
+     "pelvis_min": 2.37,
+     "hands_up": 7.3
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.21,
+     "spin": {
+      "hips_turn": -147.0,
+      "shoulders_turn": -176.0,
+      "over_s": 1.93,
+      "path_turn": 0.0,
+      "low_pelvis": 0.14
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.4,
+      "net_m": -0.21
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 1.0,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on back.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back clutching his shoulder",
+   "desc": "One man lies face-up with a hand at his shoulder for the whole 10 s, rolling a little and drawing one knee up at times. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury lie-down on the back for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Back_Shoulder_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Back_Shoulder_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 1.27,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.01,
+     -0.26,
+     -48.0
+    ],
+    "travel": 0.26,
+    "travel_dir": null,
+    "motion": 0.9,
+    "path_len": 2.16,
+    "turn": -48.0,
+    "end_state": "on side",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.24,
+     "chest": 0.21,
+     "chest_up": 0.21,
+     "knee": 0.07,
+     "hand": 0.16
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.95,
+     "min_score": 0.16,
+     "pre_score": 0.2
+    },
+    "index": {
+     "release": 0.43,
+     "contact": 9.57,
+     "pelvis_min": 8.23,
+     "hands_up": 0.5
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.5,
+      "hands_together_t": 0.5,
+      "hands_gap": 0.42
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on side"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.26,
+     "spin": {
+      "hips_turn": 111.0,
+      "shoulders_turn": 95.0,
+      "over_s": 1.6,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.3,
+      "net_m": -0.26
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.996,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.5,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on side",
+  "auto_desc": "P01 (carrier): turns 48 deg right, secures the ball at 0.50 s, down at 0.00 s, ends on side.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on his back rolls partly to his side holding his shoulder",
+   "desc": "One man lies face-up holding his shoulder, rolls partly onto his side with the arm up by his head at ~6.5-9 s, and is back on his back/side at 10 s with a knee up. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury on the back with some rolling; trainer presentation.",
+   "notes": "Ends between back and side; the get-up should be one from the back or side.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Arm_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Arm_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.6,
+    "peak_speed_t": 9.6,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.36,
+     0.01,
+     -39.0
+    ],
+    "travel": 0.36,
+    "travel_dir": 1.0,
+    "motion": 0.92,
+    "path_len": 1.89,
+    "turn": -39.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.4,
+     "head": 0.33,
+     "chest": 0.47,
+     "chest_up": -0.98,
+     "knee": -0.01,
+     "hand": 0.12
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 0.78,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 9.9,
+     "contact": 7.87,
+     "pelvis_min": 6.13,
+     "hands_up": 9.17
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.01,
+     "spin": {
+      "hips_turn": -25.0,
+      "shoulders_turn": -14.0,
+      "over_s": 1.83,
+      "path_turn": 0.0,
+      "low_pelvis": 0.37
+     },
+     "lateral": {
+      "peak_left_ms": 0.3,
+      "peak_right_ms": 0.4,
+      "net_m": 0.01
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.997,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees cradling his arm",
+   "desc": "One man is down on his knees, head low, with one arm tucked to his chest and the other hand on the turf, for the whole 10 s; he rises to kneel upright briefly at ~5.5 s and goes back down to all fours. He never gets up.",
+   "verdict": "usable",
+   "use": "Arm injury on hands and knees for the trainer presentation; get-up from all fours follows.",
+   "notes": "He is on his knees/all fours (pelvis ~0.45 m) the whole time, not lying on his front.",
+   "detector_wrong": [
+    "ends on front (he is on his hands and knees)",
+    "carrier role (no ball: the dot is his tucked arm)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Back_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Back_V1__P01",
+    "len": 10.03,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.7,
+    "peak_speed_t": 4.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.6,
+     0.26,
+     -42.0
+    ],
+    "travel": 0.65,
+    "travel_dir": 24.0,
+    "motion": 0.9,
+    "path_len": 2.71,
+    "turn": -42.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.49,
+     "head": 0.27,
+     "chest": 0.44,
+     "chest_up": -0.99,
+     "knee": 0.03,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.74,
+     "min_score": 0.41,
+     "pre_score": 0.45
+    },
+    "index": {
+     "release": 1.27,
+     "contact": 1.27,
+     "pelvis_min": 6.9,
+     "hands_up": 3.87
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 1.9,
+      "hands_together_t": 1.5,
+      "hands_gap": 0.76
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.26,
+     "spin": {
+      "hips_turn": -41.0,
+      "shoulders_turn": -35.0,
+      "over_s": 1.7,
+      "path_turn": 0.0,
+      "low_pelvis": 0.48
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.6,
+      "net_m": 0.26
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.793,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 1.9,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "In place, ends on all fours",
+  "auto_desc": "P01 (carrier): moves 0.7 m forward, secures the ball at 1.90 s, ends on all fours.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees with a hand on his lower back",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s; from ~1.9 s he reaches one hand back onto his lower back and keeps it there while rocking slightly. He never gets up or lies down.",
+   "verdict": "usable",
+   "use": "Back injury on all fours for the trainer presentation; get-up from all fours follows.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Fours_Shoulder_V1; only the free arm differs (hand on back here, hand at shoulder there).",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand on his back)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Foot_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Foot_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 0.73,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.1,
+     -0.01,
+     -35.0
+    ],
+    "travel": 0.1,
+    "travel_dir": null,
+    "motion": 0.91,
+    "path_len": 1.75,
+    "turn": -35.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.46,
+     "head": 0.19,
+     "chest": 0.35,
+     "chest_up": -0.95,
+     "knee": 0.02,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.61,
+     "pre_score": 0.77
+    },
+    "index": {
+     "release": 0.8,
+     "contact": 0.97,
+     "pelvis_min": 1.7,
+     "hands_up": 1.43
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on all fours"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.01,
+     "spin": {
+      "hips_turn": -96.0,
+      "shoulders_turn": -105.0,
+      "over_s": 1.73,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.5,
+      "peak_right_ms": 0.3,
+      "net_m": -0.01
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.996,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on all fours",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on all fours.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on all fours sinks down reaching for his foot, comes back up",
+   "desc": "One man is on his hands and knees; at ~0.7-1.5 s he sinks low onto his side/elbow reaching back toward his foot, then pushes back onto hands and knees by ~2 s and stays there, head down, to the end.",
+   "verdict": "usable",
+   "use": "Foot injury on all fours for the trainer presentation; 2-10 s is a steady all-fours loop.",
+   "notes": "The 'down' at 0.0 s is the dip at ~1 s; he is never standing.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Hand_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Hand_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 1.2,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.54,
+     -0.04,
+     32.0
+    ],
+    "travel": 0.54,
+    "travel_dir": -4.0,
+    "motion": 0.92,
+    "path_len": 1.56,
+    "turn": 32.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.46,
+     "head": 0.41,
+     "chest": 0.55,
+     "chest_up": -0.94,
+     "knee": 0.01,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.24,
+     "pre_score": 0.29
+    },
+    "index": {
+     "release": 6.53,
+     "contact": 8.37,
+     "pelvis_min": 0.13,
+     "hands_up": 1.03
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on all fours"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.04,
+     "spin": {
+      "hips_turn": 33.0,
+      "shoulders_turn": 39.0,
+      "over_s": 1.3,
+      "path_turn": 0.0,
+      "low_pelvis": 0.42
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.5,
+      "net_m": -0.04
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.995,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on all fours",
+  "auto_desc": "P01 (carrier): moves 0.5 m forward, down at 0.00 s, ends on all fours.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player kneeling on all fours with his hand tucked in",
+   "desc": "One man kneels, starting fairly upright, then goes to hands and knees with one hand tucked under his chest, head down, for the rest of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury on knees/all fours for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his tucked hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Knee_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Knee_V1__P01",
+    "len": 10.03,
+    "falls": [
+     9.8
+    ],
+    "getups": [],
+    "peak_speed": 0.3,
+    "peak_speed_t": 9.83,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.2,
+     -0.05,
+     0.0
+    ],
+    "travel": 0.21,
+    "travel_dir": null,
+    "motion": 0.92,
+    "path_len": 1.22,
+    "turn": 0.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.42,
+     "head": 0.48,
+     "chest": 0.6,
+     "chest_up": -0.89,
+     "knee": 0.01,
+     "hand": 0.11
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.51,
+     "pre_score": 0.66
+    },
+    "index": {
+     "release": 4.8,
+     "contact": 5.17,
+     "pelvis_min": 9.93,
+     "hands_up": 1.93
+    },
+    "tags": {
+     "goes_down": {
+      "t": 9.8,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.05,
+     "spin": {
+      "hips_turn": 40.0,
+      "shoulders_turn": 77.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.47
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.3,
+      "net_m": -0.05
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 1.0,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 9.8,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (player): down at 9.80 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees, one leg stretched back",
+   "desc": "One man stays on his hands and knees, head down, for the whole 10 s, now and then stretching one leg out behind him. He never lies down or gets up.",
+   "verdict": "usable",
+   "use": "Knee injury on all fours for the trainer presentation; get-up from all fours follows.",
+   "notes": "Pelvis stays ~0.45 m throughout; the 'down' at 9.8 s is a small dip.",
+   "detector_wrong": [
+    "down at 9.8 s (only a small dip; he is on all fours throughout)",
+    "ends on front (he ends on hands and knees)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Leg_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Leg_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.3,
+    "peak_speed_t": 9.63,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.07,
+     0.16,
+     14.0
+    ],
+    "travel": 0.17,
+    "travel_dir": null,
+    "motion": 0.72,
+    "path_len": 1.11,
+    "turn": 14.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.43,
+     "head": 0.31,
+     "chest": 0.44,
+     "chest_up": -0.87,
+     "knee": -0.0,
+     "hand": 0.06
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.48,
+     "min_score": 0.29,
+     "pre_score": 0.48
+    },
+    "index": {
+     "release": 5.13,
+     "contact": 3.9,
+     "pelvis_min": 9.0,
+     "hands_up": 0.83
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.16,
+     "spin": {
+      "hips_turn": 24.0,
+      "shoulders_turn": 15.0,
+      "over_s": 1.3,
+      "path_turn": 0.0,
+      "low_pelvis": 0.41
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.1,
+      "net_m": 0.16
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.971,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on all fours reaching back to his leg",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s; from ~6.5 s one hand reaches back onto the back of his hip/thigh. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg (hamstring) injury on all fours for the trainer presentation.",
+   "detector_wrong": [
+    "ends on front (he is on hands and knees)",
+    "carrier role (no ball: the dot is his hand on his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Fours_Shoulder_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Fours_Shoulder_V1__P01",
+    "len": 10.03,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.7,
+    "peak_speed_t": 4.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.63,
+     0.19,
+     -42.0
+    ],
+    "travel": 0.66,
+    "travel_dir": 17.0,
+    "motion": 0.9,
+    "path_len": 2.72,
+    "turn": -42.0,
+    "end_state": "on all fours",
+    "end_heights": {
+     "pelvis": 0.49,
+     "head": 0.29,
+     "chest": 0.43,
+     "chest_up": -0.99,
+     "knee": 0.03,
+     "hand": 0.06
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.2,
+     "pre_score": 0.22
+    },
+    "index": {
+     "release": 4.23,
+     "contact": 5.27,
+     "pelvis_min": 6.9,
+     "hands_up": 3.2
+    },
+    "tags": {},
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.19,
+     "spin": {
+      "hips_turn": -41.0,
+      "shoulders_turn": -35.0,
+      "over_s": 1.73,
+      "path_turn": 0.0,
+      "low_pelvis": 0.48
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.7,
+      "net_m": 0.19
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.756,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "In place, ends on all fours",
+  "auto_desc": "P01 (carrier): moves 0.7 m forward, ends on all fours.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player on hands and knees holding his shoulder",
+   "desc": "One man is on his hands and knees, head down, for the whole 10 s with one hand held up at his shoulder, rocking slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury on all fours for the trainer presentation.",
+   "notes": "Same body motion as 15_FLD_PLYR_Injury_Fours_Back_V1 with the free hand at the shoulder instead of the back.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand at his shoulder)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Arm_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Arm_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 1.53,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.17,
+     0.13,
+     -64.0
+    ],
+    "travel": 0.21,
+    "travel_dir": null,
+    "motion": 0.69,
+    "path_len": 1.23,
+    "turn": -64.0,
+    "end_state": "on side",
+    "end_heights": {
+     "pelvis": 0.11,
+     "head": 0.27,
+     "chest": 0.27,
+     "chest_up": -0.38,
+     "knee": 0.04,
+     "hand": 0.11
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.91,
+     "min_score": 0.19,
+     "pre_score": 0.34
+    },
+    "index": {
+     "release": 1.33,
+     "contact": 1.33,
+     "pelvis_min": 0.33,
+     "hands_up": 4.7
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.97,
+      "hands_together_t": 0.97,
+      "hands_gap": 0.27
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on side"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.13,
+     "spin": {
+      "hips_turn": -107.0,
+      "shoulders_turn": -7.0,
+      "over_s": 1.63,
+      "path_turn": 0.0,
+      "low_pelvis": 0.12
+     },
+     "lateral": {
+      "peak_left_ms": 0.5,
+      "peak_right_ms": 0.1,
+      "net_m": 0.13
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.831,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.97,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on side",
+  "auto_desc": "P01 (carrier): turns 64 deg right, secures the ball at 0.97 s, down at 0.00 s, ends on side.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down draws his knees up, curled over his arm",
+   "desc": "One man lies flat face-down at the start, then draws his knees up and curls over onto his side/knees with the arm tucked under his body from ~2 s, staying curled face-down to the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Arm injury face-down/curled for the trainer presentation.",
+   "notes": "End pose is curled face-down, partly on his side (auto 'on side'). The hand dot under the turf at 0.0 s is a slight below-ground hand on the first frame.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his tucked arm)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Arm_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Arm_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.6,
+    "peak_speed_t": 0.63,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.09,
+     -0.32,
+     -105.0
+    ],
+    "travel": 0.34,
+    "travel_dir": -74.0,
+    "motion": 0.91,
+    "path_len": 1.07,
+    "turn": -105.0,
+    "end_state": "on side",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.27,
+     "chest": 0.19,
+     "chest_up": 0.39,
+     "knee": 0.05,
+     "hand": 0.28
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.92,
+     "min_score": 0.25,
+     "pre_score": 0.39
+    },
+    "index": {
+     "release": 0.5,
+     "contact": 0.53,
+     "pelvis_min": 0.0,
+     "hands_up": 8.43
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on side"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.32,
+     "spin": {
+      "hips_turn": -134.0,
+      "shoulders_turn": 106.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.15
+     },
+     "lateral": {
+      "peak_left_ms": 0.1,
+      "peak_right_ms": 0.6,
+      "net_m": -0.32
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.944,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 1,
+    "positions_seen": {
+     "DE": 1
+    },
+    "play_modes": {
+     "getup": 1
+    }
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 1,
+  "auto_title": "Goes down, ends on side",
+  "auto_desc": "P01 (carrier): turns 105 deg right, down at 0.00 s, ends on side.",
+  "review": [],
+  "priority": null
+ },
+ "15_FLD_PLYR_Injury_Front_Back_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Back_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.6,
+    "peak_speed_t": 2.73,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.12,
+     -0.09,
+     -12.0
+    ],
+    "travel": 0.15,
+    "travel_dir": null,
+    "motion": 0.64,
+    "path_len": 1.91,
+    "turn": -12.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.43,
+     "head": 0.21,
+     "chest": 0.34,
+     "chest_up": -0.93,
+     "knee": 0.01,
+     "hand": 0.07
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.9,
+     "min_score": 0.3,
+     "pre_score": 0.37
+    },
+    "index": {
+     "release": 0.77,
+     "contact": 2.7,
+     "pelvis_min": 0.03,
+     "hands_up": 1.13
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.97,
+      "hands_together_t": 0.83,
+      "hands_gap": 0.42
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.09,
+     "spin": {
+      "hips_turn": 17.0,
+      "shoulders_turn": 43.0,
+      "over_s": 1.57,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.4,
+      "net_m": -0.09
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.893,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.97,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): secures the ball at 0.97 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down pushes up to all fours holding his lower back",
+   "desc": "One man starts flat face-down, pushes up to hands and knees by ~1 s with a hand on his lower back, sags back down at ~2.5-3.5 s, then pushes up to all fours again by ~4 s and stays there to the end. He never stands.",
+   "verdict": "usable",
+   "use": "Back injury from face-down to all fours; trainer presentation, then a get-up from all fours.",
+   "notes": "Ends on hands and knees, not flat on his front.",
+   "detector_wrong": [
+    "ends on front (he ends on hands and knees)",
+    "ball secured (no ball: the dot is his hand on his back)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Back_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Back_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 7.57,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.27,
+     -0.05,
+     -3.0
+    ],
+    "travel": 0.28,
+    "travel_dir": null,
+    "motion": 0.97,
+    "path_len": 1.34,
+    "turn": -3.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.12,
+     "head": 0.12,
+     "chest": 0.17,
+     "chest_up": -0.99,
+     "knee": 0.07,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.24,
+     "min_score": 0.33,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 7.27,
+     "contact": 7.3,
+     "pelvis_min": 0.0,
+     "hands_up": 5.43
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 7.6,
+      "hands_together_t": 7.6,
+      "hands_gap": 0.58
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "receiver",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.05,
+     "spin": {
+      "hips_turn": -16.0,
+      "shoulders_turn": -55.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.31
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.5,
+      "net_m": -0.05
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.998,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 7.6,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (receiver): secures the ball at 7.60 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player pushes up to his knees then sinks flat face-down holding his back",
+   "desc": "One man starts face-down, pushes up to his knees at ~1-3.5 s, then sinks back down flat on his front at ~4 s and stays there, reaching a hand onto his lower back from ~7.5 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Back injury lying face-down for the trainer presentation; 4.5-10 s loops face-down.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 7.6 s is his hand on his back)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Foot_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Foot_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.9,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.04,
+     0.1,
+     -6.0
+    ],
+    "travel": 0.11,
+    "travel_dir": null,
+    "motion": 0.63,
+    "path_len": 1.36,
+    "turn": -6.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.19,
+     "head": 0.17,
+     "chest": 0.24,
+     "chest_up": -0.51,
+     "knee": 0.07,
+     "hand": 0.01
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.09,
+     "min_score": 0.3,
+     "pre_score": 0.54
+    },
+    "index": {
+     "release": 5.83,
+     "contact": 0.03,
+     "pelvis_min": 0.03,
+     "hands_up": 0.5
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 9.13,
+      "hands_together_t": 9.13,
+      "hands_gap": 0.2
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "receiver",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.1,
+     "spin": {
+      "hips_turn": 50.0,
+      "shoulders_turn": 55.0,
+      "over_s": 1.53,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.9,
+      "peak_right_ms": 0.4,
+      "net_m": 0.1
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.992,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 9.13,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (receiver): secures the ball at 9.13 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, legs out, writhing",
+   "desc": "One man lies face-down propped on his forearms with his legs stretched out for the whole 10 s, hips rocking and one knee bending, reaching back toward his leg near the end. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot injury lying face-down for the trainer presentation.",
+   "detector_wrong": [
+    "receiver role (injured player, no ball)",
+    "ball secured (the dot at 9.1 s is his hand reaching to his leg)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Foot_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Foot_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 2.47,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.16,
+     0.01,
+     15.0
+    ],
+    "travel": 0.16,
+    "travel_dir": null,
+    "motion": 0.5,
+    "path_len": 1.11,
+    "turn": 15.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.12,
+     "head": 0.17,
+     "chest": 0.25,
+     "chest_up": -0.89,
+     "knee": 0.01,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.06,
+     "min_score": 0.35,
+     "pre_score": 0.61
+    },
+    "index": {
+     "release": 8.13,
+     "contact": 0.4,
+     "pelvis_min": 5.77,
+     "hands_up": 6.33
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 5.73,
+      "hands_together_t": 5.73,
+      "hands_gap": 0.95
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.01,
+     "spin": {
+      "hips_turn": -32.0,
+      "shoulders_turn": -41.0,
+      "over_s": 1.67,
+      "path_turn": 0.0,
+      "low_pelvis": 0.1
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.4,
+      "net_m": 0.01
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.957,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 5.73,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (player): secures the ball at 5.73 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down, chest up on his hands, then flat with a knee out",
+   "desc": "One man lies face-down with his chest pushed up on his hands for ~2 s, then lowers flat on his front from ~3 s with one knee bent out to the side, and stays there to 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Foot injury lying face-down for the trainer presentation; 3-10 s loops.",
+   "detector_wrong": [
+    "ball secured (the dot at 5.7 s is his hand by his head)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Hand_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Hand_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.7,
+    "peak_speed_t": 0.8,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.22,
+     0.23,
+     16.0
+    ],
+    "travel": 0.31,
+    "travel_dir": 46.0,
+    "motion": 0.77,
+    "path_len": 1.53,
+    "turn": 16.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.14,
+     "chest": 0.24,
+     "chest_up": -0.64,
+     "knee": 0.04,
+     "hand": 0.11
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.95,
+     "min_score": 0.29,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.53,
+     "contact": 0.5,
+     "pelvis_min": 0.0,
+     "hands_up": 5.0
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.63,
+      "hands_together_t": 0.63,
+      "hands_gap": 0.26
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.23,
+     "spin": {
+      "hips_turn": -99.0,
+      "shoulders_turn": 156.0,
+      "over_s": 1.7,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.2,
+      "net_m": 0.23
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.902,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.63,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): secures the ball at 0.63 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on an elbow, cradling his hand",
+   "desc": "One man lies face-down propped on one elbow with a knee bent out to the side and his hand held in by his face/chest for the whole 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down for the trainer presentation.",
+   "notes": "On the first frame the hand is drawn just under the turf; check for clipping if the clip starts at 0.0 s.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his cradled hand)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Hand_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Hand_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.8,
+    "peak_speed_t": 2.8,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.41,
+     -0.06,
+     -35.0
+    ],
+    "travel": 0.42,
+    "travel_dir": -8.0,
+    "motion": 0.97,
+    "path_len": 1.66,
+    "turn": -35.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.1,
+     "head": 0.28,
+     "chest": 0.33,
+     "chest_up": -0.88,
+     "knee": 0.08,
+     "hand": 0.08
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.88,
+     "min_score": 0.26,
+     "pre_score": 0.37
+    },
+    "index": {
+     "release": 1.73,
+     "contact": 1.7,
+     "pelvis_min": 0.07,
+     "hands_up": 4.87
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.06,
+     "spin": {
+      "hips_turn": -51.0,
+      "shoulders_turn": -40.0,
+      "over_s": 1.77,
+      "path_turn": 0.0,
+      "low_pelvis": 0.09
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.5,
+      "net_m": -0.06
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.863,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on an elbow, hand tucked under him",
+   "desc": "One man lies face-down propped on an elbow, one leg bent out, with his hand tucked under his chest for the whole 10 s, turning slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down for the trainer presentation.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his tucked hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Hand_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Hand_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.3,
+    "peak_speed_t": 9.1,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.07,
+     0.28,
+     -4.0
+    ],
+    "travel": 0.29,
+    "travel_dir": null,
+    "motion": 0.49,
+    "path_len": 1.63,
+    "turn": -4.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.4,
+     "head": 0.23,
+     "chest": 0.36,
+     "chest_up": -1.0,
+     "knee": 0.02,
+     "hand": 0.06
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.23,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 9.07,
+     "contact": 9.07,
+     "pelvis_min": 6.53,
+     "hands_up": 4.7
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.28,
+     "spin": {
+      "hips_turn": 191.0,
+      "shoulders_turn": -102.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.11
+     },
+     "lateral": {
+      "peak_left_ms": 0.3,
+      "peak_right_ms": 0.2,
+      "net_m": 0.28
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.765,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down holding his hand up by his face, starts to rise at the end",
+   "desc": "One man lies face-down/partly on his side holding his hand up by his face for ~9.5 s, then at the very end draws his knees under him and starts pushing up (pelvis rises to ~0.4 m).",
+   "verdict": "usable",
+   "use": "Hand injury lying face-down; the last ~0.5 s can hand off into a get-up from all fours.",
+   "notes": "Steady lying window 0-9.5 s; the rise starts at ~9.5 s.",
+   "detector_wrong": [
+    "carrier role (no ball: the dot is his hand)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Knee_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Knee_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 5.07,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.13,
+     7.0
+    ],
+    "travel": 0.13,
+    "travel_dir": null,
+    "motion": 0.72,
+    "path_len": 1.22,
+    "turn": 7.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.11,
+     "head": 0.19,
+     "chest": 0.24,
+     "chest_up": -0.96,
+     "knee": 0.0,
+     "hand": 0.03
+    },
+    "hold": {
+     "start": true,
+     "end": false,
+     "frac": 0.07,
+     "min_score": 0.43,
+     "pre_score": 0.54
+    },
+    "index": {
+     "release": 0.53,
+     "contact": 5.1,
+     "pelvis_min": 0.0,
+     "hands_up": 4.27
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.13,
+     "spin": {
+      "hips_turn": 61.0,
+      "shoulders_turn": -57.0,
+      "over_s": 1.5,
+      "path_turn": 0.0,
+      "low_pelvis": 0.11
+     },
+     "lateral": {
+      "peak_left_ms": 0.3,
+      "peak_right_ms": 0.4,
+      "net_m": 0.13
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 1.0,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player flat face-down, lifts onto his elbows, knee drawn up",
+   "desc": "One man lies flat face-down, lifts onto his elbows with one knee drawn up at ~3-4.5 s, then lies flat face-down with his head down for the rest of the 10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "notes": "A hand is drawn just under the turf at 0.0 s and 10.0 s (small clipping).",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Knee_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Knee_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.2,
+    "peak_speed_t": 0.83,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.21,
+     0.04,
+     -1.0
+    ],
+    "travel": 0.21,
+    "travel_dir": null,
+    "motion": 1.08,
+    "path_len": 1.24,
+    "turn": -1.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.17,
+     "chest": 0.23,
+     "chest_up": -0.98,
+     "knee": -0.04,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.78,
+     "min_score": 0.27,
+     "pre_score": 0.46
+    },
+    "index": {
+     "release": 0.8,
+     "contact": 4.5,
+     "pelvis_min": 4.27,
+     "hands_up": 0.1
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.04,
+     "spin": {
+      "hips_turn": 17.0,
+      "shoulders_turn": 42.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.11
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.2,
+      "net_m": 0.04
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.985,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, chest raised",
+   "desc": "One man lies face-down propped on his forearms with his chest raised for the whole 10 s, shifting a little. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "notes": "A hand dips just below the turf at times (e.g. ~1.1 s, ~3.3 s) on the side view; small clipping.",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Knee_V3": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Knee_V3__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.3,
+    "peak_speed_t": 3.13,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.02,
+     0.0,
+     -10.0
+    ],
+    "travel": 0.02,
+    "travel_dir": null,
+    "motion": 0.58,
+    "path_len": 1.09,
+    "turn": -10.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.18,
+     "chest": 0.26,
+     "chest_up": -0.54,
+     "knee": 0.05,
+     "hand": 0.05
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.53,
+     "pre_score": 0.59
+    },
+    "index": {
+     "release": 6.77,
+     "contact": 0.4,
+     "pelvis_min": 8.27,
+     "hands_up": 6.67
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": -36.0,
+      "shoulders_turn": -18.0,
+      "over_s": 1.9,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.3,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.974,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down on his forearms, knee drawn up, hips rocking",
+   "desc": "One man lies face-down on his forearms with one knee drawn up to the side for the whole 10 s, hips rocking up and down. He never gets up.",
+   "verdict": "usable",
+   "use": "Knee injury lying face-down for the trainer presentation.",
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Leg_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Leg_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.5,
+    "peak_speed_t": 5.33,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.23,
+     0.16,
+     13.0
+    ],
+    "travel": 0.28,
+    "travel_dir": null,
+    "motion": 0.81,
+    "path_len": 1.55,
+    "turn": 13.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.12,
+     "head": 0.19,
+     "chest": 0.26,
+     "chest_up": -0.94,
+     "knee": 0.05,
+     "hand": 0.03
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 0.49,
+     "min_score": 0.33,
+     "pre_score": 0.53
+    },
+    "index": {
+     "release": 7.4,
+     "contact": 8.37,
+     "pelvis_min": 0.0,
+     "hands_up": 3.3
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.16,
+     "spin": {
+      "hips_turn": 23.0,
+      "shoulders_turn": 16.0,
+      "over_s": 1.77,
+      "path_turn": 0.0,
+      "low_pelvis": 0.12
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.4,
+      "net_m": 0.16
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.897,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down pushes up on his hands, lowers back down",
+   "desc": "One man lies face-down, pushes his chest up on straight arms at ~1-4.5 s, then lowers back down onto his forearms and stays face-down to 10 s, a hand reaching toward his leg. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lying face-down for the trainer presentation; 5.5-10 s loops.",
+   "notes": "Hand dot under the turf on the first frame (small clipping).",
+   "detector_wrong": [
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Leg_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Leg_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 0.77,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.19,
+     -0.2,
+     -22.0
+    ],
+    "travel": 0.27,
+    "travel_dir": null,
+    "motion": 0.9,
+    "path_len": 1.49,
+    "turn": -22.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.2,
+     "chest": 0.25,
+     "chest_up": -0.68,
+     "knee": 0.04,
+     "hand": 0.01
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.48,
+     "min_score": 0.33,
+     "pre_score": 0.43
+    },
+    "index": {
+     "release": 4.5,
+     "contact": 4.5,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.63,
+      "hands_together_t": 0.63,
+      "hands_gap": 0.45
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.2,
+     "spin": {
+      "hips_turn": -27.0,
+      "shoulders_turn": 8.0,
+      "over_s": 1.7,
+      "path_turn": 0.0,
+      "low_pelvis": 0.12
+     },
+     "lateral": {
+      "peak_left_ms": 0.3,
+      "peak_right_ms": 0.4,
+      "net_m": -0.2
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.96,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.63,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): secures the ball at 0.63 s, down at 0.00 s, ends on front.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down with one lower leg raised",
+   "desc": "One man lies face-down for the whole 10 s with one lower leg bent up off the ground and a hand under his body/at his hip, shifting slightly. He never gets up.",
+   "verdict": "usable",
+   "use": "Leg injury lying face-down for the trainer presentation.",
+   "notes": "The hand is drawn slightly under the turf at ~0.6-4.4 s on the side view (small clipping).",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand under him)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "15_FLD_PLYR_Injury_Front_Shoulder_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Shoulder_V1__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.7,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.02,
+     0.21,
+     15.0
+    ],
+    "travel": 0.22,
+    "travel_dir": null,
+    "motion": 0.74,
+    "path_len": 2.37,
+    "turn": 15.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.24,
+     "head": 0.21,
+     "chest": 0.26,
+     "chest_up": -0.47,
+     "knee": 0.08,
+     "hand": 0.16
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.94,
+     "min_score": 0.16,
+     "pre_score": 0.17
+    },
+    "index": {
+     "release": 0.47,
+     "contact": 0.47,
+     "pelvis_min": 3.9,
+     "hands_up": 1.07
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.57,
+      "hands_together_t": 0.47,
+      "hands_gap": 0.25
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.21,
+     "spin": {
+      "hips_turn": -50.0,
+      "shoulders_turn": -47.0,
+      "over_s": 1.43,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.5,
+      "net_m": 0.21
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.966,
+      "arm": "R"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 1,
+    "positions_seen": {
+     "LB": 1
+    },
+    "play_modes": {
+     "getup": 1
+    }
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.57,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 1,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (carrier): secures the ball at 0.57 s, down at 0.00 s, ends on front.",
+  "review": [],
+  "priority": null
+ },
+ "15_FLD_PLYR_Injury_Front_Shoulder_V2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 10.03,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_15_FLD_PLYR_Injury_Front_Shoulder_V2__P01",
+    "len": 10.03,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.4,
+    "peak_speed_t": 1.3,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.22,
+     -0.3,
+     -168.0
+    ],
+    "travel": 0.37,
+    "travel_dir": -54.0,
+    "motion": 0.84,
+    "path_len": 1.51,
+    "turn": -168.0,
+    "end_state": "on side",
+    "end_heights": {
+     "pelvis": 0.15,
+     "head": 0.3,
+     "chest": 0.25,
+     "chest_up": 0.12,
+     "knee": 0.08,
+     "hand": 0.2
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.78,
+     "min_score": 0.19,
+     "pre_score": 0.28
+    },
+    "index": {
+     "release": 10.0,
+     "contact": 1.23,
+     "pelvis_min": 0.33,
+     "hands_up": 8.67
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.77,
+      "hands_together_t": 0.47,
+      "hands_gap": 0.54
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on side"
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.3,
+     "spin": {
+      "hips_turn": -141.0,
+      "shoulders_turn": 93.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.15
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.3,
+      "net_m": -0.3
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.991,
+      "arm": "L"
+     }
+    },
+    "loaded": true,
+    "load_via": [
+     "family:PackInjuries"
+    ],
+    "family_drawn_in_test_seeds": 58,
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 0.77,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": true,
+  "played": 0,
+  "auto_title": "Goes down, ends on side",
+  "auto_desc": "P01 (carrier): turns 168 deg right, secures the ball at 0.77 s, down at 0.00 s, ends on side.",
+  "review": [
+   "loaded, never played in the 14 CPU games"
+  ],
+  "priority": "medium",
+  "review_result": {
+   "title": "Hurt player face-down holding his shoulder, rolls onto his side",
+   "desc": "One man lies face-down holding his shoulder for ~7 s, then rolls over onto his side/back at ~7.5-10 s. He never gets up.",
+   "verdict": "usable",
+   "use": "Shoulder injury face-down that rolls to the side; trainer presentation.",
+   "notes": "End pose is on his side, not his front; the get-up after must start from the side, or cut at ~7 s for a face-down hold.",
+   "detector_wrong": [
+    "ball secured (no ball: the dot is his hand at his shoulder)",
+    "carrier role (injured player, no ball)"
+   ],
+   "batch": "medium_Injuries_001"
+  }
+ },
+ "2013_FE_Injury_Bench_Var1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_2013_FE_Injury_Bench_Var1__P01",
+    "len": 0.07,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "crouched",
+    "end_heights": {
+     "pelvis": 0.54,
+     "head": 1.0,
+     "chest": 0.97,
+     "chest_up": -0.26,
+     "knee": 0.55,
+     "hand": 0.83
+    },
+    "hold": {
+     "start": true,
+     "end": true,
+     "frac": 1.0,
+     "min_score": 0.3,
+     "pre_score": 0.3
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {},
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.54
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.632,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: crouched",
+  "auto_desc": "P01 (carrier): ends crouched.",
+  "review": [
+   "quality: P01 very short"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: injured player sitting hunched on the bench",
+   "desc": "Single pose: P01 sits hunched forward, arms on his knees.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s); a pose, not a motion.",
+   "batch": "low_all_012"
+  }
+ },
+ "2013_FE_Injury_Cart_Var1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_2013_FE_Injury_Cart_Var1__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.73,
+     "chest": 0.57,
+     "chest_up": 0.4,
+     "knee": 0.17,
+     "hand": 0.42
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 2.61,
+     "pre_score": 2.61
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.782,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [
+   "quality: P01 very short"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: injured player sitting on the cart",
+   "desc": "Single pose: P01 sits leaning back with legs out.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
+ },
+ "2013_FE_Injury_Concussion_Var1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_2013_FE_Injury_Concussion_Var1__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.7,
+     "chest": 0.56,
+     "chest_up": 0.44,
+     "knee": 0.31,
+     "hand": 0.49
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 2.6,
+     "pre_score": 2.6
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.722,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [
+   "quality: P01 very short"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: concussed player sitting",
+   "desc": "Single pose: P01 sits on the turf leaning back on his arms, legs out.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
+ },
+ "2013_FE_Injury_Knee_Var1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_2013_FE_Injury_Knee_Var1__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.16,
+     "head": 0.73,
+     "chest": 0.57,
+     "chest_up": 0.38,
+     "knee": 0.25,
+     "hand": 0.35
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 2.61,
+     "pre_score": 2.61
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.16
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.939,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [
+   "quality: P01 very short"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: knee injury, sitting",
+   "desc": "Single pose: P01 sits on the turf with one knee bent, leaning back.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
+ },
+ "2013_FE_Injury_Knee_Var2": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 0.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_2013_FE_Injury_Knee_Var2__P01",
+    "len": 0.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.0,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.0,
+    "path_len": 0.0,
+    "turn": 0.0,
+    "end_state": "sitting",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.66,
+     "chest": 0.59,
+     "chest_up": -0.14,
+     "knee": 0.04,
+     "hand": 0.12
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 2.63,
+     "pre_score": 2.63
+    },
+    "index": {
+     "release": 0.03,
+     "contact": 0.03,
+     "pelvis_min": 0.0,
+     "hands_up": 0.0
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "sitting"
+     }
+    },
+    "flags": {
+     "very_short": {
+      "frames": 2
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": 0.0,
+      "shoulders_turn": 0.0,
+      "over_s": 0.0,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.978,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Single pose: sitting",
+  "auto_desc": "P01 (player): down at 0.00 s, ends sitting.",
+  "review": [
+   "quality: P01 very short"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Menu pose: knee injury, holding the knee",
+   "desc": "Single pose: P01 sits with a knee drawn up and his hands on it.",
+   "verdict": "usable",
+   "use": "front-end / menu injury pose",
+   "notes": "Single frame (0.07 s).",
+   "batch": "low_all_012"
+  }
+ },
+ "Injury_pose_Sidesplatleft_to_back": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 5.53,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_Injury_pose_Sidesplatleft_to_back__P01",
+    "len": 5.53,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 0.33,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.0,
+     -0.0,
+     -7.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.88,
+    "path_len": 0.02,
+    "turn": -7.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.17,
+     "head": 0.17,
+     "chest": 0.09,
+     "chest_up": 0.98,
+     "knee": 0.28,
+     "hand": 0.06
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.05,
+     "min_score": 0.43,
+     "pre_score": 0.48
+    },
+    "index": {
+     "release": 0.1,
+     "contact": 0.1,
+     "pelvis_min": 0.67,
+     "hands_up": 0.3
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": -17.0,
+      "shoulders_turn": -33.0,
+      "over_s": 1.73,
+      "path_turn": 0.0,
+      "low_pelvis": 0.17
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.999,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ },
+ "Injury_pose_Splat": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 4.0,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_Injury_pose_Splat__P01",
+    "len": 4.0,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.0,
+    "peak_speed_t": 3.9,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "travel": 0.0,
+    "travel_dir": null,
+    "motion": 0.13,
+    "path_len": 0.05,
+    "turn": -0.0,
+    "end_state": "on front",
+    "end_heights": {
+     "pelvis": 0.13,
+     "head": 0.19,
+     "chest": 0.25,
+     "chest_up": -0.97,
+     "knee": 0.04,
+     "hand": 0.03
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.32,
+     "min_score": 0.43,
+     "pre_score": 0.46
+    },
+    "index": {
+     "release": 3.87,
+     "contact": 2.67,
+     "pelvis_min": 3.97,
+     "hands_up": 0.7
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 2.37,
+      "hands_together_t": 1.97,
+      "hands_gap": 0.74
+     },
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on front"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.0,
+     "spin": {
+      "hips_turn": -3.0,
+      "shoulders_turn": -11.0,
+      "over_s": 1.07,
+      "path_turn": 0.0,
+      "low_pelvis": 0.13
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.0,
+      "net_m": 0.0
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.679,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 2.37,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Goes down, ends on front",
+  "auto_desc": "P01 (player): secures the ball at 2.37 s, down at 0.00 s, ends on front.",
+  "review": [],
+  "priority": null
+ },
+ "PostPlay_16_OTF_Celeb_Jump_Knee_Hurt_D1_V1": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 6.63,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_PostPlay_16_OTF_Celeb_Jump_Knee_Hurt_D1_V1__P01",
+    "len": 6.63,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 3.9,
+    "peak_speed_t": 0.03,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     6.17,
+     1.59,
+     59.0
+    ],
+    "travel": 6.37,
+    "travel_dir": 14.0,
+    "motion": 6.78,
+    "path_len": 7.51,
+    "turn": 59.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 1.04,
+     "head": 1.63,
+     "chest": 1.5,
+     "chest_up": 0.02,
+     "knee": 0.56,
+     "hand": 1.0
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.05,
+     "min_score": 0.3,
+     "pre_score": 0.61
+    },
+    "index": {
+     "release": 0.23,
+     "contact": 0.03,
+     "pelvis_min": 0.97,
+     "hands_up": 0.6
+    },
+    "tags": {
+     "hurdle": {
+      "t": 0.6,
+      "air_s": 0.4,
+      "low_foot_max": 0.56,
+      "speed": 3.2
+     },
+     "arm_extended": {
+      "t": 1.33,
+      "arm": "L",
+      "hold_s": 0.23
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 1.59,
+     "spin": {
+      "hips_turn": 58.0,
+      "shoulders_turn": 56.0,
+      "over_s": 1.67,
+      "path_turn": 0.0,
+      "low_pelvis": 0.89
+     },
+     "lateral": {
+      "peak_left_ms": 1.1,
+      "peak_right_ms": 0.6,
+      "net_m": 1.59
+     },
+     "air": {
+      "lower_foot_max": 0.56,
+      "frames_both_up": 12
+     },
+     "arm_straightest": {
+      "ratio": 0.972,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.6,
+    "what": "hurdle",
+    "men": [
+     "P01"
+    ]
+   },
+   {
+    "t": 1.33,
+    "what": "arm extended",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Hurdle at 3.2 m/s",
+  "auto_desc": "P01 (player): moves 6.4 m forward, turns 59 deg left, holds an arm out straight at 1.33 s, hurdle at 0.60 s, ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v01": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 13.77,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v01__P01",
+    "len": 13.77,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.7,
+    "peak_speed_t": 0.7,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.21,
+     -0.19,
+     10.0
+    ],
+    "travel": 0.28,
+    "travel_dir": null,
+    "motion": 1.01,
+    "path_len": 1.55,
+    "turn": 10.0,
+    "end_state": "on knees",
+    "end_heights": {
+     "pelvis": 0.54,
+     "head": 0.93,
+     "chest": 0.9,
+     "chest_up": -0.58,
+     "knee": 0.06,
+     "hand": 0.45
+    },
+    "hold": {
+     "start": false,
+     "end": true,
+     "frac": 0.72,
+     "min_score": 0.37,
+     "pre_score": 0.47
+    },
+    "index": {
+     "release": 2.53,
+     "contact": 0.37,
+     "pelvis_min": 13.5,
+     "hands_up": 2.2
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 3.1,
+      "hands_together_t": 2.63,
+      "hands_gap": 0.22
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.19,
+     "spin": {
+      "hips_turn": 23.0,
+      "shoulders_turn": 7.0,
+      "over_s": 1.97,
+      "path_turn": 0.0,
+      "low_pelvis": 0.87
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.5,
+      "net_m": -0.19
+     },
+     "air": {
+      "lower_foot_max": 0.07,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.968,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 3.1,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "In place, ends on knees",
+  "auto_desc": "P01 (carrier): secures the ball at 3.10 s, ends on knees.",
+  "review": [],
+  "priority": null
+ },
+ "PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v02": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 12.9,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v02__P01",
+    "len": 12.9,
+    "falls": [],
+    "getups": [],
+    "rises": 10.9,
+    "peak_speed": 1.3,
+    "peak_speed_t": 1.03,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.43,
+     -0.16,
+     -11.0
+    ],
+    "travel": 0.46,
+    "travel_dir": -21.0,
+    "motion": 1.62,
+    "path_len": 2.95,
+    "turn": -11.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 1.03,
+     "head": 1.63,
+     "chest": 1.49,
+     "chest_up": 0.01,
+     "knee": 0.55,
+     "hand": 0.95
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.27,
+     "min_score": 0.37,
+     "pre_score": 0.5
+    },
+    "index": {
+     "release": 2.93,
+     "contact": 12.83,
+     "pelvis_min": 10.17,
+     "hands_up": 12.77
+    },
+    "tags": {
+     "arm_extended": {
+      "t": 11.43,
+      "arm": "L",
+      "hold_s": 0.2
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.16,
+     "spin": {
+      "hips_turn": -33.0,
+      "shoulders_turn": -29.0,
+      "over_s": 0.9,
+      "path_turn": 0.0,
+      "low_pelvis": 0.77
+     },
+     "lateral": {
+      "peak_left_ms": 0.7,
+      "peak_right_ms": 0.4,
+      "net_m": -0.16
+     },
+     "air": {
+      "lower_foot_max": 0.08,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.979,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 11.43,
+    "what": "arm extended",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "In place, ends standing",
+  "auto_desc": "P01 (player): holds an arm out straight at 11.43 s, ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v03": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 12.37,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v03__P01",
+    "len": 12.37,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.7,
+    "peak_speed_t": 0.9,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     0.73,
+     -0.05,
+     -2.0
+    ],
+    "travel": 0.73,
+    "travel_dir": -4.0,
+    "motion": 1.11,
+    "path_len": 1.2,
+    "turn": -2.0,
+    "end_state": "on knees",
+    "end_heights": {
+     "pelvis": 0.55,
+     "head": 1.06,
+     "chest": 0.98,
+     "chest_up": -0.21,
+     "knee": 0.05,
+     "hand": 0.38
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.16,
+     "min_score": 0.42,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 0.97,
+     "contact": 0.7,
+     "pelvis_min": 1.93,
+     "hands_up": 0.73
+    },
+    "tags": {},
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": -0.05,
+     "spin": {
+      "hips_turn": 15.0,
+      "shoulders_turn": 11.0,
+      "over_s": 0.43,
+      "path_turn": 0.0,
+      "low_pelvis": 0.86
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.4,
+      "net_m": -0.05
+     },
+     "air": {
+      "lower_foot_max": 0.05,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.958,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "In place, ends on knees",
+  "auto_desc": "P01 (player): moves 0.7 m forward, ends on knees.",
+  "review": [],
+  "priority": null
+ },
+ "PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v04": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 12.37,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_PostPlay_16_Reaction_to_Injured_Plyr_Take_Knee_v04__P01",
+    "len": 12.37,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 1.1,
+    "peak_speed_t": 1.5,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     2.74,
+     0.64,
+     13.0
+    ],
+    "travel": 2.82,
+    "travel_dir": 13.0,
+    "motion": 3.22,
+    "path_len": 3.35,
+    "turn": 13.0,
+    "end_state": "on knees",
+    "end_heights": {
+     "pelvis": 0.51,
+     "head": 1.0,
+     "chest": 0.93,
+     "chest_up": -0.31,
+     "knee": 0.07,
+     "hand": 0.63
+    },
+    "hold": {
+     "start": true,
+     "end": false,
+     "frac": 0.7,
+     "min_score": 0.23,
+     "pre_score": 0.41
+    },
+    "index": {
+     "release": 5.8,
+     "contact": 0.6,
+     "pelvis_min": 4.07,
+     "hands_up": 0.33
+    },
+    "tags": {},
+    "flags": {},
+    "role": "carrier",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.64,
+     "spin": {
+      "hips_turn": 25.0,
+      "shoulders_turn": 10.0,
+      "over_s": 0.77,
+      "path_turn": 0.0,
+      "low_pelvis": 0.98
+     },
+     "lateral": {
+      "peak_left_ms": 0.4,
+      "peak_right_ms": 0.4,
+      "net_m": 0.64
+     },
+     "air": {
+      "lower_foot_max": 0.05,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.975,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Walk forward 2.8 m",
+  "auto_desc": "P01 (carrier): moves 2.8 m forward, ends on knees.",
+  "review": [],
+  "priority": null
+ },
+ "QB_Injured_Audible_Fail": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 3.4,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_QB_Injured_Audible_Fail__P01",
+    "len": 3.4,
+    "falls": [],
+    "getups": [],
+    "peak_speed": 0.3,
+    "peak_speed_t": 0.2,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.01,
+     0.01,
+     0.0
+    ],
+    "travel": 0.01,
+    "travel_dir": null,
+    "motion": 0.76,
+    "path_len": 0.46,
+    "turn": 0.0,
+    "end_state": "standing",
+    "end_heights": {
+     "pelvis": 0.97,
+     "head": 1.48,
+     "chest": 1.37,
+     "chest_up": -0.42,
+     "knee": 0.51,
+     "hand": 0.98
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.7,
+     "min_score": 0.35,
+     "pre_score": 0.43
+    },
+    "index": {
+     "release": 2.93,
+     "contact": 0.2,
+     "pelvis_min": 3.37,
+     "hands_up": 2.2
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.63,
+      "hands_together_t": 0.13,
+      "hands_gap": 0.32
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": {
+     "role": "QB",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": 0.01,
+     "spin": {
+      "hips_turn": 40.0,
+      "shoulders_turn": 47.0,
+      "over_s": 1.67,
+      "path_turn": 0.0,
+      "low_pelvis": 0.97
+     },
+     "lateral": {
+      "peak_left_ms": 0.1,
+      "peak_right_ms": 0.1,
+      "net_m": 0.01
+     },
+     "air": {
+      "lower_foot_max": 0.04,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.952,
+      "arm": "L"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.63,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "In place, ends standing",
+  "auto_desc": "P01 (carrier): secures the ball at 0.63 s, ends standing.",
+  "review": [],
+  "priority": null
+ },
+ "QB_UnderCenter_Injured_Audible_Fail": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 3.4,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_QB_UnderCenter_Injured_Audible_Fail__P01",
+    "len": 3.4,
+    "falls": [],
+    "getups": [],
+    "rises": 0.23,
+    "peak_speed": 0.3,
+    "peak_speed_t": 0.2,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.01,
+     -0.0,
+     3.0
+    ],
+    "travel": 0.01,
+    "travel_dir": null,
+    "motion": 0.94,
+    "path_len": 0.42,
+    "turn": 3.0,
+    "end_state": "crouched",
+    "end_heights": {
+     "pelvis": 0.75,
+     "head": 1.27,
+     "chest": 1.15,
+     "chest_up": -0.46,
+     "knee": 0.47,
+     "hand": 0.69
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.63,
+     "min_score": 0.35,
+     "pre_score": 0.52
+    },
+    "index": {
+     "release": 3.23,
+     "contact": 0.3,
+     "pelvis_min": 0.0,
+     "hands_up": 2.67
+    },
+    "tags": {
+     "secures_ball": {
+      "t": 0.77,
+      "hands_together_t": 0.27,
+      "hands_gap": 0.31
+     }
+    },
+    "flags": {},
+    "role": "carrier",
+    "named_role": {
+     "role": "QB",
+     "from": [
+      "name"
+     ]
+    },
+    "measures": {
+     "net_lateral_m": -0.0,
+     "spin": {
+      "hips_turn": -27.0,
+      "shoulders_turn": -46.0,
+      "over_s": 0.87,
+      "path_turn": 0.0,
+      "low_pelvis": 0.86
+     },
+     "lateral": {
+      "peak_left_ms": 0.2,
+      "peak_right_ms": 0.1,
+      "net_m": -0.0
+     },
+     "air": {
+      "lower_foot_max": 0.02,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.978,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.77,
+    "what": "ball secured",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "In place, ends crouched",
+  "auto_desc": "P01 (carrier): secures the ball at 0.77 s, ends crouched.",
+  "review": [],
+  "priority": null
+ },
+ "injury_all_fours_to_back": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 1.43,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_injury_all_fours_to_back__P01",
+    "len": 1.43,
+    "falls": [
+     0.13
+    ],
+    "getups": [],
+    "peak_speed": 1.3,
+    "peak_speed_t": 0.43,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.01,
+     0.59,
+     -177.0
+    ],
+    "travel": 0.59,
+    "travel_dir": 91.0,
+    "motion": 1.68,
+    "path_len": 0.73,
+    "turn": -177.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.17,
+     "head": 0.18,
+     "chest": 0.09,
+     "chest_up": 0.98,
+     "knee": 0.28,
+     "hand": 0.11
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.0,
+     "min_score": 0.5,
+     "pre_score": 0.66
+    },
+    "index": {
+     "release": 0.2,
+     "contact": 0.23,
+     "pelvis_min": 1.07,
+     "hands_up": 0.8
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.13,
+      "ends": "on back"
+     }
+    },
+    "flags": {
+     "below_ground": {
+      "z": -0.1,
+      "joint": "LeftForeArm",
+      "t": 0.43
+     }
+    },
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.59,
+     "spin": {
+      "hips_turn": -180.0,
+      "shoulders_turn": -187.0,
+      "over_s": 0.87,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.0,
+      "peak_right_ms": 0.2,
+      "net_m": 0.59
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.999,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.13,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): moves 0.6 m to his left, turns 177 deg right, down at 0.13 s, ends on back.",
+  "review": [
+   "quality: P01 below ground"
+  ],
+  "priority": "low",
+  "review_result": {
+   "title": "Injured man rolls from all fours onto his back",
+   "desc": "P01 is on all fours, sinks and rolls over onto his back by about 0.8 s and lies there.",
+   "verdict": "usable",
+   "use": "injury: player collapses onto his back",
+   "notes": "Below-ground flag not visible on the sheet.",
+   "batch": "low_all_012"
+  }
+ },
+ "injury_sidesplat_r_to_back": {
+  "category": "Injuries",
+  "error": null,
+  "n_men": 1,
+  "len": 2.07,
+  "men": {
+   "P01": {
+    "asset": "A_TAG_Pack_injury_sidesplat_r_to_back__P01",
+    "len": 2.07,
+    "falls": [
+     0.0
+    ],
+    "getups": [],
+    "starts_down": true,
+    "peak_speed": 0.1,
+    "peak_speed_t": 0.23,
+    "start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end": [
+     -0.01,
+     0.06,
+     7.0
+    ],
+    "travel": 0.06,
+    "travel_dir": null,
+    "motion": 0.82,
+    "path_len": 0.06,
+    "turn": 7.0,
+    "end_state": "on back",
+    "end_heights": {
+     "pelvis": 0.18,
+     "head": 0.21,
+     "chest": 0.11,
+     "chest_up": 0.99,
+     "knee": 0.34,
+     "hand": 0.09
+    },
+    "hold": {
+     "start": false,
+     "end": false,
+     "frac": 0.11,
+     "min_score": 0.44,
+     "pre_score": 0.55
+    },
+    "index": {
+     "release": 0.37,
+     "contact": 0.33,
+     "pelvis_min": 1.23,
+     "hands_up": 1.57
+    },
+    "tags": {
+     "goes_down": {
+      "t": 0.0,
+      "ends": "on back"
+     }
+    },
+    "flags": {},
+    "role": "player",
+    "named_role": null,
+    "measures": {
+     "net_lateral_m": 0.06,
+     "spin": {
+      "hips_turn": 11.0,
+      "shoulders_turn": 63.0,
+      "over_s": 0.4,
+      "path_turn": 0.0,
+      "low_pelvis": 0.18
+     },
+     "lateral": {
+      "peak_left_ms": 0.1,
+      "peak_right_ms": 0.0,
+      "net_m": 0.06
+     },
+     "air": {
+      "lower_foot_max": 0.0,
+      "frames_both_up": 0
+     },
+     "arm_straightest": {
+      "ratio": 0.994,
+      "arm": "R"
+     }
+    },
+    "loaded": false,
+    "load_via": [],
+    "played": 0,
+    "positions_seen": {}
+   }
+  },
+  "key_moments": [
+   {
+    "t": 0.0,
+    "what": "down",
+    "men": [
+     "P01"
+    ]
+   }
+  ],
+  "swapped": [],
+  "first_contact": null,
+  "loaded": false,
+  "played": 0,
+  "auto_title": "Goes down, ends on back",
+  "auto_desc": "P01 (player): down at 0.00 s, ends on back.",
+  "review": [],
+  "priority": null
+ }
+}

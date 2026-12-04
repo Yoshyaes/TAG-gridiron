@@ -1,0 +1,3589 @@
+{
+ "batch": "low_all_023",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_023.json",
+ "items": [
+  {
+   "capture": "MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Run to his left 4.8 m",
+   "auto_desc": "P01 (player): moves 4.8 m to his left, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_DB_Run_D3']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_DB_Run_D3"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_Fast_SlightLean_Jog_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.75,
+     "travel_dir_deg": 61.0,
+     "turn_deg": -1.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 4.75,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.14,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -8.0,
+       "over_s": 0.77,
+       "path_turn": 1.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 0.0,
+       "net_m": 4.14
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.77,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap shuffle-run to his left",
+    "desc": "P01 in a low DB crouch, facing the line, runs sideways to his left about 4.8 m while staying square, a looping 1 s cycle.",
+    "verdict": "usable",
+    "use": "DB/LB pre-snap shift or motion-follow to his left (fast)",
+    "notes": "Kept copy: MG_NonBC_PrePlay_DB_Run_D3 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.17,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.7 m",
+   "auto_desc": "P01 (player): moves 2.7 m to his left, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_DB_Jog_D3']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_DB_Jog_D3"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_Slow_SlightLean_Jog_D3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.67,
+     "travel_dir_deg": 67.0,
+     "turn_deg": -8.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "lateral": {
+       "dist": 2.67,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": -9.0,
+       "shoulders_turn": -9.0,
+       "over_s": 0.83,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.0,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.763,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap shuffle-jog to his left",
+    "desc": "P01 in a DB crouch shuffles sideways to his left about 2.7 m at a jog, staying square to the line; a 1.2 s loop.",
+    "verdict": "usable",
+    "use": "DB/LB pre-snap shift to his left (slow)",
+    "notes": "Kept copy: MG_NonBC_PrePlay_DB_Jog_D3 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "Jog backward 2.4 m",
+   "auto_desc": "P01 (player): moves 2.4 m backward, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_DB_Jog_D5']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_DB_Jog_D5"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_Slow_SlightLean_Jog_D5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.37,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -0.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.18,
+      "spin": {
+       "hips_turn": 4.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.33,
+       "path_turn": 1.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.18
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.839,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap backpedal jog",
+    "desc": "P01 in a DB crouch backpedals about 2.4 m straight back at a jog, facing the line; a 1 s loop.",
+    "verdict": "usable",
+    "use": "DB pre-snap bail / backing off before the snap",
+    "notes": "Kept copy: MG_NonBC_PrePlay_DB_Jog_D5 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Walk backward 1.5 m",
+   "auto_desc": "P01 (player): moves 1.5 m backward, holds an arm out straight at 0.60 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['MG_NonBC_PrePlay_DB_Walk_D5']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "MG_NonBC_PrePlay_DB_Walk_D5"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_MG_NonBC_PrePlay_Slow_SlightLean_Walk_D5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.47,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -5.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.6,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.09,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": -4.0,
+       "over_s": 0.67,
+       "path_turn": 9.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.09
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DB pre-snap backpedal walk",
+    "desc": "P01 in a DB crouch walks backward about 1.5 m facing the line; the 'arm out' at 0.60 s is just the back-swinging arm in the stride.",
+    "verdict": "usable",
+    "use": "DB pre-snap creep back / disguise",
+    "notes": "Kept copy: MG_NonBC_PrePlay_DB_Walk_D5 (low_all_022) is marked the duplicate of this one; same path and timing, this take's torso is slightly more upright.",
+    "detector_wrong": [
+     "arm_extended"
+    ]
+   }
+  },
+  {
+   "capture": "P_DL_4POINT_AINIM_LOOPING_STANCE",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\P_DL_4POINT_AINIM_LOOPING_STANCE.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 1,
+   "auto_title": "In place, ends on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "near-duplicate of ['PrePlay_Def_4pt_cycle', 'Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "PrePlay_Def_4pt_cycle",
+    "Preplay_Fidgets_DL_4pt_Back_Foot_Reset_01"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_P_DL_4POINT_AINIM_LOOPING_STANCE__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -0.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.73,
+       "path_turn": 0.0,
+       "low_pelvis": 0.65
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DL 4-point stance hold",
+    "desc": "P01 holds a still 4-point defensive line stance for 2.5 s with almost no movement.",
+    "verdict": "duplicate",
+    "use": "DL 4-point stance idle (goal line / short yardage)",
+    "notes": "Matches PrePlay_Def_4pt_cycle (played 103) on every frame of the sheet; pelvis ~4 cm lower is the only difference. Keep PrePlay_Def_4pt_cycle.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PrePlay_Def_3pt_BalkMove_version01",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\PrePlay_Def_3pt_BalkMove_version01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.7,
+   "n_men": 1,
+   "auto_title": "In place, ends on all fours",
+   "auto_desc": "P01 (player): ends on all fours.",
+   "review_reasons": [
+    "near-duplicate of ['Stance_DL_3pt']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Stance_DL_3pt"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PrePlay_Def_3pt_BalkMove_version01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on all fours",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -5.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "DL 3-point stance with a balk flinch",
+    "desc": "P01 is in a 3-point stance, at about 0.3-0.6 s pops up and lunges forward off his hand (a flinch at a hard count), then settles back into the same 3-point hold for the rest of the clip.",
+    "verdict": "usable",
+    "use": "DL hard-count flinch / encroachment or offsides reaction, then a normal 3-point stance idle",
+    "notes": "Only the first ~0.8 s differs from Stance_DL_3pt; the rest is the same hold. The flinch is the useful part.",
+    "detector_wrong": [
+     "near-duplicate of ['Stance_DL_3pt']"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_19_Fidget_QBUC_DakPrescott_v2",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_19_Fidget_QBUC_DakPrescott_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.8,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (carrier): secures the ball at 0.33 s, ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBUC_DakPrescott_v1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBUC_DakPrescott_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_19_Fidget_QBUC_DakPrescott_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.03,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.33,
+       "hands_together_t": 0.33,
+       "hands_gap": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 2.0,
+       "shoulders_turn": 5.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB under center fidget (hands settle on the ball)",
+    "desc": "P01 stands bent under center, brings his hands in under the center's ball by 0.33 s and holds the under-center stance with small shifts.",
+    "verdict": "usable",
+    "use": "QB under-center pre-snap idle / settling into the snap",
+    "notes": "Not a copy of Preplay_19_Idle_QBUC_DakPrescott_v1: the first 0.3 s is the hands going in under center. Small motion overall.",
+    "detector_wrong": [
+     "near-duplicate of ['Preplay_19_Idle_QBUC_DakPrescott_v1']"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_19_Fidget_QBUC_TomBrady_v1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_19_Fidget_QBUC_TomBrady_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBUC_TomBrady_v1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBUC_TomBrady_v1"
+   ],
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_19_Fidget_QBUC_TomBrady_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.02,
+     "travel_dir_deg": null,
+     "turn_deg": -3.0,
+     "peak_speed": 0.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.02,
+      "spin": {
+       "hips_turn": -16.0,
+       "shoulders_turn": -20.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.3,
+       "net_m": 0.02
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB under center fidget (hands off and back)",
+    "desc": "P01 is under center, lifts his hands off the ball around 1.2 s to adjust, then puts them back and settles.",
+    "verdict": "usable",
+    "use": "QB under-center pre-snap fidget for variety between idles",
+    "notes": "Differs from Preplay_19_Idle_QBUC_TomBrady_v1 by the hands-off adjust in the middle; ends in the same stance so it can blend back to the idle.",
+    "detector_wrong": [
+     "near-duplicate of ['Preplay_19_Idle_QBUC_TomBrady_v1']"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_19_Jog_D4_5_to_OLCenter_v1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_19_Jog_D4_5_to_OLCenter_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.9,
+   "n_men": 1,
+   "auto_title": "Jog forward 6.3 m, turns 56 deg right",
+   "auto_desc": "P01 (player): moves 6.3 m forward, turns 56 deg right, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_19_Jog_D4_5_to_OLCenter_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 6.3,
+     "travel_dir_deg": 2.0,
+     "turn_deg": -56.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.18,
+      "spin": {
+       "hips_turn": -62.0,
+       "shoulders_turn": -52.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 0.3,
+       "net_m": 0.18
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center jogs to the ball and sets",
+    "desc": "P01 jogs forward about 6 m from the huddle, slows, turns right about 56 deg to square up, then bends down, grips the ball and settles into the center stance.",
+    "verdict": "usable",
+    "use": "center breaking the huddle and setting over the ball",
+    "notes": "Ends in the center stance with a hand on the ball (end state is crouched center stance, not unclear).",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_19_Stand_to_OLCenter_v1",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_19_Stand_to_OLCenter_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.37,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): holds an arm out straight at 0.63 s, secures the ball at 1.47 s, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_19_Stand_to_OLCenter_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.08,
+     "travel_dir_deg": null,
+     "turn_deg": -2.0,
+     "peak_speed": 0.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.47,
+       "hands_together_t": 0.97,
+       "hands_gap": 0.41
+      },
+      "arm_extended": {
+       "t": 0.63,
+       "arm": "R",
+       "hold_s": 0.47
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -3.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center stand to stance",
+    "desc": "P01 stands at the ball, bends down over about 1.5 s, grips the ball and holds the center stance.",
+    "verdict": "usable",
+    "use": "center getting set over the ball after walking up",
+    "notes": "Ends in center stance with the ball under him; 'carrier' role is just the center's hand on the ball.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_DEF_2pt_Look_R_01",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_DEF_2pt_Look_R_01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.43,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_02']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_Fidgets_DEF_2pt_Look_R_02"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_DEF_2pt_Look_R_01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": 14.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.817,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender 2-point stance, looks right",
+    "desc": "P01 holds a crouched 2-point stance, turns his head to his right around 1 s, rises a little and looks back.",
+    "verdict": "usable",
+    "use": "LB/DE 2-point pre-snap idle fidget (reading the offense)",
+    "notes": "A separate take from _02, not a copy: this one has a small rise of the hips mid-clip.",
+    "detector_wrong": [
+     "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_02']"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_DEF_2pt_Look_R_02",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_DEF_2pt_Look_R_02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_01']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_Fidgets_DEF_2pt_Look_R_01"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Preplay_Fidgets_DEF_2pt_Look_R_02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -10.0,
+       "shoulders_turn": -17.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.822,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender 2-point stance, looks right (take 2)",
+    "desc": "P01 holds a crouched 2-point stance and glances to his right around 1 s, then back, with no hip rise.",
+    "verdict": "usable",
+    "use": "LB/DE 2-point pre-snap idle fidget",
+    "notes": "Second take of the same fidget; very close to _01 but not identical. Use both for variety.",
+    "detector_wrong": [
+     "near-duplicate of ['Preplay_Fidgets_DEF_2pt_Look_R_01']"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_3pt_C_Point_D1_01",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_OL_3pt_C_Point_D1_01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_3pt_C_Point_D1_01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -10.0,
+       "shoulders_turn": -31.0,
+       "over_s": 1.03,
+       "path_turn": 0.0,
+       "low_pelvis": 0.65
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center points out the defense (forward)",
+    "desc": "P01 is in the center stance over the ball, lifts one arm and points forward-left to make a line call around 0.8-1.3 s, then puts the hand back on the ball.",
+    "verdict": "usable",
+    "use": "center making the Mike/line call before the snap",
+    "notes": "Ends back in center stance gripping the ball (not unclear).",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_3pt_C_Point_D1_02",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_OL_3pt_C_Point_D1_02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_3pt_C_Point_D1_02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -6.0,
+       "shoulders_turn": -13.0,
+       "over_s": 0.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.66
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center points out the defense (forward, take 2)",
+    "desc": "P01 in the center stance points forward with one arm from about 0.6-1.4 s, then returns the hand to the ball.",
+    "verdict": "usable",
+    "use": "center line call before the snap",
+    "notes": "Second take of the D1 point; ends in center stance with the ball.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_3pt_C_Point_D3_01",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_OL_3pt_C_Point_D3_01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (player): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_3pt_C_Point_D3_01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 1.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 12.0,
+       "shoulders_turn": 36.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.6
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.1,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center points out the defense (to his right)",
+    "desc": "P01 in the center stance turns his head and shoulders to his right and points that way around 0.6-1.3 s, then squares back up on the ball.",
+    "verdict": "usable",
+    "use": "center line call to the right side",
+    "notes": "Ends in center stance with the ball.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_3pt_C_Point_D7_01",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Preplay_Fidgets_OL_3pt_C_Point_D7_01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (player): holds an arm out straight at 1.07 s, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_3pt_C_Point_D7_01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.07,
+       "arm": "L",
+       "hold_s": 1.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -27.0,
+       "shoulders_turn": -47.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.69
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center points out the defense (to his left)",
+    "desc": "P01 in the center stance rises a bit, turns to his left and points with a raised arm from about 0.7-2 s, then returns his hand to the ball.",
+    "verdict": "usable",
+    "use": "center line call to the left side",
+    "notes": "Ends in center stance with the ball.",
+    "detector_wrong": [
+     "ambiguous end state: P01"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Loco_InPocket_Start_Cycle_Stop_Normal_Stance",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\QB_Loco_InPocket_Start_Cycle_Stop_Normal_Stance.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.53,
+   "n_men": 1,
+   "auto_title": "Jog forward 5.7 m",
+   "auto_desc": "P01 (carrier): moves 5.7 m forward, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Loco_InPocket_Start_Cycle_Stop_Normal_Stance__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.74,
+     "travel_dir_deg": -12.0,
+     "turn_deg": -9.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -1.17,
+      "spin": {
+       "hips_turn": -13.0,
+       "shoulders_turn": -13.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.8,
+       "net_m": -1.17
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.665,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB pocket step-up with ball high",
+    "desc": "P01 holds the ball high at the chest in a throwing-ready posture, starts walking forward, steps up about 5.7 m with a slight drift to his right, and stops back in a set stance.",
+    "verdict": "usable",
+    "use": "QB stepping up / climbing the pocket, pocket movement start-cycle-stop",
+    "notes": "Distance is long for a pocket climb; trim or use the cycle part. Foot slide flag not visible on the sheet; check in game.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Stance_Shotgun_CarsonPalmer",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Stance_Shotgun_CarsonPalmer.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBSG_OffsetR_v1', 'Stance_Shotgun_TomBrady']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBSG_OffsetR_v1",
+    "Stance_Shotgun_TomBrady"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Stance_Shotgun_CarsonPalmer__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.811,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun stance hold (lower crouch)",
+    "desc": "P01 stands in a shotgun stance, knees bent, hands out in front ready for the snap, essentially still for 1 s.",
+    "verdict": "usable",
+    "use": "QB shotgun pre-snap idle (style variant)",
+    "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Preplay_19_Idle_QBSG_OffsetR_v1, but about 5 cm lower in the hips; worth keeping only for QB stance variety.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Stance_Shotgun_EliManning",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Stance_Shotgun_EliManning.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBSG_AaronRodgers_v2', 'Stance_Shotgun_Flacco']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBSG_AaronRodgers_v2",
+    "Stance_Shotgun_Flacco"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Stance_Shotgun_EliManning__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -0.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.784,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun stance hold",
+    "desc": "P01 stands in a shotgun stance with his right foot back and hands out in front, still for 1 s.",
+    "verdict": "usable",
+    "use": "QB shotgun pre-snap idle (style variant)",
+    "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Stance_Shotgun_Flacco; Preplay_19_Idle_QBSG_AaronRodgers_v2 has the other foot back; worth keeping only for QB stance variety.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Stance_Shotgun_Flacco",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Stance_Shotgun_Flacco.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBSG_AaronRodgers_v2', 'Stance_Shotgun_EliManning']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBSG_AaronRodgers_v2",
+    "Stance_Shotgun_EliManning"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Stance_Shotgun_Flacco__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.713,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun stance hold",
+    "desc": "P01 stands in a shotgun stance with his right foot back and hands low in front, still for 1 s.",
+    "verdict": "usable",
+    "use": "QB shotgun pre-snap idle (style variant)",
+    "notes": "Near-static shotgun stance hold (no travel, almost no fidget). A per-QB signature variant: very close to Stance_Shotgun_EliManning (hands a little lower here); worth keeping only for QB stance variety.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Stance_Shotgun_TomBrady",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Stance_Shotgun_TomBrady.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.03,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Preplay_19_Idle_QBSG_OffsetR_v1', 'Stance_Shotgun_CarsonPalmer']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "Preplay_19_Idle_QBSG_OffsetR_v1",
+    "Stance_Shotgun_CarsonPalmer"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Stance_Shotgun_TomBrady__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": -0.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.809,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun stance hold (upright)",
+    "desc": "P01 stands fairly upright in a shotgun stance, hands out in front, still for 1 s.",
+    "verdict": "duplicate",
+    "use": "QB shotgun pre-snap idle",
+    "notes": "Same pose and stagger as Preplay_19_Idle_QBSG_OffsetR_v1 (played 105) within ~1 cm; keep that one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Transition_D1_to_Center_stance",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Transition_D1_to_Center_stance.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.8,
+   "n_men": 1,
+   "auto_title": "Jog forward 4.0 m",
+   "auto_desc": "P01 (receiver): moves 4.0 m forward, holds an arm out straight at 0.00 s, secures the ball at 3.13 s, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.13,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Transition_D1_to_Center_stance__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 4.04,
+     "travel_dir_deg": 9.0,
+     "turn_deg": 10.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 3.13,
+       "hands_together_t": 2.83,
+       "hands_gap": 0.52
+      },
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.67,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": 13.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.61
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.2,
+       "net_m": 0.67
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center walks up and sets",
+    "desc": "P01 starts standing, walks/jogs forward about 4 m, then squats into the center stance and grips the ball at about 3.1 s.",
+    "verdict": "usable",
+    "use": "center walking up to the ball and getting set (no-huddle or after the huddle)",
+    "notes": "P01 is the center, not a receiver; the 'arm out' at 0 s is just his standing arm. Ends in center stance.",
+    "detector_wrong": [
+     "ambiguous end state: P01",
+     "role receiver",
+     "arm_extended"
+    ]
+   }
+  },
+  {
+   "capture": "Transition_Stand_to_Center_stance",
+   "category": "PrePlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PrePlay\\Transition_Stand_to_Center_stance.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): holds an arm out straight at 0.03 s, secures the ball at 0.87 s, ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Transition_Stand_to_Center_stance__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.13,
+     "travel_dir_deg": null,
+     "turn_deg": -3.0,
+     "peak_speed": 0.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.87,
+       "hands_together_t": 0.47,
+       "hands_gap": 0.53
+      },
+      "arm_extended": {
+       "t": 0.03,
+       "arm": "L",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -8.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.02,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Center quick stand to stance",
+    "desc": "P01 standing at the ball squats down quickly into the center stance and grips the ball by 0.9 s, then holds.",
+    "verdict": "usable",
+    "use": "center getting set over the ball (short transition)",
+    "notes": "Ends in center stance; shorter version of Preplay_19_Stand_to_OLCenter_v1.",
+    "detector_wrong": [
+     "ambiguous end state: P01",
+     "arm_extended"
+    ]
+   }
+  },
+  {
+   "capture": "2012_CoinToss_WalkBack",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2012_CoinToss_WalkBack.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 10.0,
+   "n_men": 3,
+   "auto_title": "3 men: jog backward 4.2 m, turns 182 deg left",
+   "auto_desc": "P05 (player): moves 4.2 m backward, turns 182 deg left, ends standing. P07 (player): moves 5.0 m backward, turns 184 deg right, ends standing. P08 (player): moves 5.3 m backward, turns 194 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P07 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 9.87,
+     "what": "index release",
+     "men": [
+      "P05"
+     ]
+    },
+    {
+     "t": 9.87,
+     "what": "index release",
+     "men": [
+      "P07"
+     ]
+    },
+    {
+     "t": 9.87,
+     "what": "index release",
+     "men": [
+      "P08"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P05": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2012_CoinToss_WalkBack__P05",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.2,
+     "travel_dir_deg": 171.0,
+     "turn_deg": 182.0,
+     "peak_speed": 2.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.67,
+      "spin": {
+       "hips_turn": 146.0,
+       "shoulders_turn": 158.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 1.7,
+       "net_m": 0.67
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P07": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2012_CoinToss_WalkBack__P07",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.99,
+     "travel_dir_deg": 168.0,
+     "turn_deg": -184.0,
+     "peak_speed": 2.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.99
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.01,
+      "spin": {
+       "hips_turn": -151.0,
+       "shoulders_turn": -144.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 1.01
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 1.1,
+       "net_m": 1.01
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "foot_slide"
+     ]
+    },
+    "P08": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2012_CoinToss_WalkBack__P08",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.27,
+     "travel_dir_deg": -173.0,
+     "turn_deg": 194.0,
+     "peak_speed": 2.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.61,
+      "spin": {
+       "hips_turn": 169.0,
+       "shoulders_turn": 167.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.6,
+       "net_m": -0.61
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Coin toss handshake and walk back",
+    "desc": "P05, P07 and P08 stand at midfield for the toss; around 5-6 s P07 and P08 shake hands with arms out, then all three turn around and walk away toward their sidelines (P05 and P07 one way, P08 the other).",
+    "verdict": "usable",
+    "use": "pre-game coin toss presentation: captains/referee after the call, walking back",
+    "notes": "They turn about 180 deg and walk forward away from the spot, not backpedal. The ball dot on P07 at the end is wrong. P05 stands apart and looks like the referee.",
+    "detector_wrong": [
+     "backpedal"
+    ]
+   }
+  },
+  {
+   "capture": "2013_FE_Player_FistPump_Neutral_Var1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_Player_FistPump_Neutral_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_FistPump_Neutral_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.734,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: fist pump",
+    "desc": "P01 stands with one arm bent up in front of the chest in a fist-pump pose.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_FistPump_Neutral_Var2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_Player_FistPump_Neutral_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_FistPump_Neutral_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.851,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: fist pump (arm out)",
+    "desc": "P01 stands with one bent arm held out in front, a fist-pump pose.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QB_Action_Var1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_QB_Action_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (QB): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_2013_FE_QB_Action_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.719,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: QB in full stride with ball",
+    "desc": "P01 is caught low in a long running stride, ball carried out in front.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QB_Action_Var2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_QB_Action_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_2013_FE_QB_Action_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.05
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.797,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: QB throwing stride",
+    "desc": "P01 stands on one leg with the other knee up and arms set as in a throwing motion.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QB_Action_Var3",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_QB_Action_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (QB): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_2013_FE_QB_Action_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.592,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: QB running with ball",
+    "desc": "P01 is caught mid-stride running with the ball held high at the chest.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_QB_Action_Var4",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_QB_Action_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_2013_FE_QB_Action_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.619,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: QB low rollout",
+    "desc": "P01 is in a low, lunging stride with arms forward, as on a rollout.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Victory_QB_Var1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\2013_FE_Victory_QB_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_2013_FE_Victory_QB_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Front-end pose: QB victory",
+    "desc": "P01 stands in a walking stance with one arm raised.",
+    "verdict": "usable",
+    "use": "front-end / menu static pose only (team select, player cards, loading screens); not for on-field play",
+    "notes": "Front-end ('FE') pose, not motion: a few identical frames. Use as a held pose.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "BOPHMAF3_Receive_pitch_Hi_mid",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\BOPHMAF3_Receive_pitch_Hi_mid.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 6.3 m forward, turns 58 deg left, holds an arm out straight at 0.73 s, throw at 0.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_BOPHMAF3_Receive_pitch_Hi_mid__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.27,
+     "travel_dir_deg": 26.0,
+     "turn_deg": 58.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.2,
+       "hand": "R",
+       "ball_speed": 6.5,
+       "over_shoulder": 0.15,
+       "had_ball": false
+      },
+      "arm_extended": {
+       "t": 0.73,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.78,
+      "spin": {
+       "hips_turn": 62.0,
+       "shoulders_turn": 54.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.0,
+       "net_m": 2.78
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.995,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "Back catches a high pitch and turns upfield",
+    "desc": "P01 runs forward, reaches both hands up high at about 0.3-0.4 s to catch a high pitch, pulls the ball in by 0.6 s, then turns about 60 deg left and runs upfield with it.",
+    "verdict": "usable",
+    "use": "PITCH receiver: toss/option pitch caught high on the run (fills the pitch gap)",
+    "notes": "This is the catch side of a pitch, not a throw; P01 is the back, not the QB. Pair with a QB pitch capture.",
+    "detector_wrong": [
+     "throw",
+     "quality: P01 release off",
+     "role QB"
+    ]
+   }
+  },
+  {
+   "capture": "Def_Fakeout_D2_Recover_D7_v2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_D2_Recover_D7_v2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 1,
+   "auto_title": "Jog forward and left 4.6 m, turns 77 deg left",
+   "auto_desc": "P01 (player): moves 4.6 m forward and left, turns 77 deg left, holds an arm out straight at 0.53 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_D2_Recover_D7_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.64,
+     "travel_dir_deg": 57.0,
+     "turn_deg": 77.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.53,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.89,
+      "spin": {
+       "hips_turn": 101.0,
+       "shoulders_turn": 81.0,
+       "over_s": 1.43,
+       "path_turn": 100.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.7,
+       "net_m": 3.89
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender faked out, plants and recovers",
+    "desc": "P01 pursues forward drifting right, gets fooled and sinks hard at about 0.5-0.8 s, then cuts back about 90 deg to his left and runs after the ball.",
+    "verdict": "usable",
+    "use": "pursuer fooled by a QB juke or pump fake and recovering; WHIFF reaction",
+    "notes": "Bone pop flag not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_135_v04",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_135_v04.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.63,
+   "n_men": 1,
+   "auto_title": "Dive by the player",
+   "auto_desc": "P01 (player): moves 12.7 m forward and right, turns 304 deg left, holds an arm out straight at 1.13 s, dive at 1.27 s, down at 1.50 s, up at 2.93 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.93,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_135_v04__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.66,
+     "travel_dir_deg": -38.0,
+     "turn_deg": 304.0,
+     "peak_speed": 5.9,
+     "falls_s": [
+      1.5
+     ],
+     "getups_s": [
+      2.93
+     ],
+     "tags": {
+      "dive": {
+       "t": 1.27,
+       "speed": 4.7,
+       "head_ahead": 0.51,
+       "fall_s": 0.23,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 1.13,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 1.5,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.74,
+      "spin": {
+       "hips_turn": 360.0,
+       "shoulders_turn": 306.0,
+       "over_s": 1.7,
+       "path_turn": 38.0,
+       "low_pelvis": 0.09
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 4.1,
+       "net_m": -7.74
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "dive": {
+       "speed": 4.7,
+       "head_ahead": 0.51,
+       "head_over_pelvis": 0.24,
+       "fall_s": 0.23,
+       "contact_first": false,
+       "hands_past_head": 0.12,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Over-pursuing defender dives and misses",
+    "desc": "P01 runs at the QB, reaches out at 1.1 s and dives at 1.3 s, misses and hits the ground at 1.5 s, rolls and gets up by 2.9 s, then turns and runs back to his right.",
+    "verdict": "usable",
+    "use": "WHIFF / missed DIVE TACKLE on a scrambling QB who escapes; dive-and-miss then recover",
+    "notes": "Good miss-and-get-up clip. Bone pop flag not visible on the sheet; check the roll at 2.0-3.1 s in game.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_135_v05",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_135_v05.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.4,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 13.4 m forward, turns 245 deg left, spin at 1.07 s, holds an arm out straight at 0.50 s, leap at 0.93 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.77,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_135_v05__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 13.44,
+     "travel_dir_deg": -18.0,
+     "turn_deg": 245.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.07,
+       "turn": 422.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 5.0
+      },
+      "leap": {
+       "t": 0.93,
+       "air_s": 0.07,
+       "low_foot_max": 0.34,
+       "speed": 5.6
+      },
+      "arm_extended": {
+       "t": 0.5,
+       "arm": "L",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.05,
+      "spin": {
+       "hips_turn": 422.0,
+       "shoulders_turn": 422.0,
+       "over_s": 1.97,
+       "path_turn": 8.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 4.3,
+       "peak_right_ms": 5.6,
+       "net_m": -4.05
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Over-pursuing defender lunges, misses, turns back",
+    "desc": "P01 runs forward drifting left, lunges with arms out at about 0.9 s and grabs air, then whirls around about 245 deg and chases back the other way.",
+    "verdict": "usable",
+    "use": "WHIFF: pursuer grabs at a QB who sidesteps / spins away, then turns to chase",
+    "notes": "The 'spin' is the defender turning around after the miss, not a spin move. Foot slide flag not visible on the sheet.",
+    "detector_wrong": [
+     "spin",
+     "leap"
+    ]
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_135_v16",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_135_v16.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.2,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 14.2 m forward and right, turns 263 deg left, spin at 1.30 s, holds an arm out straight at 2.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.3,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.93,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_135_v16__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 14.15,
+     "travel_dir_deg": -47.0,
+     "turn_deg": 263.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.3,
+       "turn": 383.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 4.5
+      },
+      "arm_extended": {
+       "t": 2.43,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -10.31,
+      "spin": {
+       "hips_turn": 383.0,
+       "shoulders_turn": 393.0,
+       "over_s": 1.93,
+       "path_turn": 33.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 5.0,
+       "net_m": -10.31
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Over-pursuing defender plants and turns back",
+    "desc": "P01 runs forward drifting right, reaches low at about 0.9 s, plants at 1.3 s and turns sharply back to his right, then runs back the way the QB went.",
+    "verdict": "usable",
+    "use": "WHIFF / over-pursuit: pass rusher or spy overruns a scrambling QB and recovers",
+    "notes": "The 'spin' is a turnaround after over-running, not a spin move.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_135_v17",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_135_v17.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.97,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 12.7 m forward, turns 264 deg left, spin at 1.27 s, holds an arm out straight at 0.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_135_v17__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.72,
+     "travel_dir_deg": -23.0,
+     "turn_deg": 264.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.27,
+       "turn": 350.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 4.4
+      },
+      "arm_extended": {
+       "t": 0.87,
+       "arm": "L",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.93,
+      "spin": {
+       "hips_turn": 350.0,
+       "shoulders_turn": 347.0,
+       "over_s": 1.83,
+       "path_turn": 18.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 5.4,
+       "net_m": -4.93
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Over-pursuing defender grabs air and recovers",
+    "desc": "P01 runs straight ahead, reaches at 0.9 s, flings both arms wide at 1.3 s as he misses, then turns hard to his right and runs back.",
+    "verdict": "usable",
+    "use": "WHIFF on a QB escape: arm grab misses, defender turns to chase",
+    "notes": "The 'spin' is the recovery turn, not a spin move.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_90_v05",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_90_v05.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.9,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 9.9 m to his right, turns 229 deg left, spin at 1.03 s, holds an arm out straight at 0.67 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_90_v05__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.9,
+     "travel_dir_deg": -60.0,
+     "turn_deg": 229.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.03,
+       "turn": 356.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 4.1
+      },
+      "arm_extended": {
+       "t": 0.67,
+       "arm": "L",
+       "hold_s": 0.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": -8.57,
+      "spin": {
+       "hips_turn": 356.0,
+       "shoulders_turn": 355.0,
+       "over_s": 1.73,
+       "path_turn": 53.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 5.0,
+       "net_m": -8.57
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender misses a grab and loops back",
+    "desc": "P01 runs forward, reaches at 0.7 s, arms fly wide on the miss at about 1.0 s, then he loops around and runs back diagonally to his right.",
+    "verdict": "usable",
+    "use": "WHIFF: missed arm tackle on a QB who steps away, then pursuit",
+    "notes": "The 'spin' is the loop back after the miss, not a spin move.",
+    "detector_wrong": [
+     "spin"
+    ]
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_90_v09",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_90_v09.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.5,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 9.0 m forward and left, turns 655 deg right, spin at 2.03 s, holds an arm out straight at 0.67 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.03,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_90_v09__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.01,
+     "travel_dir_deg": 37.0,
+     "turn_deg": -655.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 2.03,
+       "turn": -624.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.8
+      },
+      "arm_extended": {
+       "t": 0.67,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.42,
+      "spin": {
+       "hips_turn": -624.0,
+       "shoulders_turn": -592.0,
+       "over_s": 1.97,
+       "path_turn": 107.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 1.4,
+       "net_m": 5.42
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Defender faked, twirls and reverses",
+    "desc": "P01 runs forward-right, gets fooled around 1.0-1.3 s and twists nearly a full turn, sinks low at 2.0 s, then reverses and runs off to his left.",
+    "verdict": "usable",
+    "use": "ankle-broken pursuer reacting to a QB juke/spin-away; WHIFF",
+    "notes": "The measured 655 deg turn is mostly the fooled twirl; it is a defender being faked, not a spin move. Check the 1.0-1.5 s twist in game.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Def_Fakeout_OverPursue_HeadsUp_v15",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Def_Fakeout_OverPursue_HeadsUp_v15.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.07,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 6.3 m forward, turns 536 deg right, spin at 1.70 s, cut at 2.40 s, holds an arm out straight at 0.60 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Def_Fakeout_OverPursue_HeadsUp_v15__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.28,
+     "travel_dir_deg": 2.0,
+     "turn_deg": -536.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.7,
+       "turn": -446.0,
+       "dir": "clockwise (turning right)",
+       "side": null,
+       "speed": 3.5
+      },
+      "cut": {
+       "t": 2.4,
+       "path_turn": -35.0,
+       "body_turn": -40.0,
+       "side": "right",
+       "speed": 2.5
+      },
+      "arm_extended": {
+       "t": 0.6,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.19,
+      "spin": {
+       "hips_turn": -446.0,
+       "shoulders_turn": -429.0,
+       "over_s": 1.97,
+       "path_turn": 111.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 4.4,
+       "peak_right_ms": 2.6,
+       "net_m": 0.19
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender faked head-up, twirls and recovers",
+    "desc": "P01 runs forward, reaches at 0.6 s, is turned around by the fake at about 1.1 s, comes back around, sinks and cuts at 2.4 s, then runs back the way he came.",
+    "verdict": "usable",
+    "use": "ankle-broken defender reacting to a QB fake/juke in the open field; WHIFF",
+    "notes": "The 'spin' and 'cut' are the defender getting turned around, not an offensive spin move.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,4129 @@
+{
+ "batch": "low_all_013",
+ "priority": "low",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\low_all_013.json",
+ "items": [
+  {
+   "capture": "PassBlock_OL_InitialMove_lateral_3pt_KickSlideRight_ArmPostLeft",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\PassBlock_OL_InitialMove_lateral_3pt_KickSlideRight_ArmPostLeft.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Walk to his right 1.0 m",
+   "auto_desc": "P01 (player): moves 1.0 m to his right, holds an arm out straight at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_OL_InitialMove_lateral_3pt_KickSlideRight_ArmPostLeft__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.01,
+     "travel_dir_deg": -111.0,
+     "turn_deg": -0.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "L",
+       "hold_s": 1.03
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.94,
+      "spin": {
+       "hips_turn": -7.0,
+       "shoulders_turn": -10.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.68
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 0.0,
+       "net_m": -0.94
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "OL kick-slide right out of a 3-point stance, left arm punch",
+    "desc": "P01 (lineman) rises from a 3-point stance, kick-slides to his right and shoots his left arm out at about 0.47 s, settling in a pass-set.",
+    "verdict": "usable",
+    "use": "pass protection first step (tackle/guard kick-slide right)",
+    "notes": "Filed under Kicking but it is a pass-block set. Short (1.5 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PassBlock_OL_InitialMove_lateral_center_KickSlideLeft_ArmPostLeft",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\PassBlock_OL_InitialMove_lateral_center_KickSlideLeft_ArmPostLeft.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 1.0,
+   "n_men": 1,
+   "auto_title": "In place, ends crouched",
+   "auto_desc": "P01 (player): moves 0.7 m back and left, holds an arm out straight at 0.43 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "blocker",
+     "asset": "A_TAG_Pack_PassBlock_OL_InitialMove_lateral_center_KickSlideLeft_ArmPostLeft__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.66,
+     "travel_dir_deg": 124.0,
+     "turn_deg": 8.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.55,
+      "spin": {
+       "hips_turn": 13.0,
+       "shoulders_turn": 7.0,
+       "over_s": 0.33,
+       "path_turn": 0.0,
+       "low_pelvis": 0.56
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.55
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Center kick-slide left, left arm punch",
+    "desc": "P01 (center) rises from his stance, slides to his left and punches with his left arm at about 0.43 s, ending in a pass-set crouch.",
+    "verdict": "usable",
+    "use": "pass protection first step for the center",
+    "notes": "Filed under Kicking but it is a pass-block set. Short (1.0 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "PostPlay_NonBC_15_TwoMan_FG_Celeb_Happy_2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\PostPlay_NonBC_15_TwoMan_FG_Celeb_Happy_2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.53,
+   "n_men": 2,
+   "auto_title": "Spin move by the player, does not get past",
+   "auto_desc": "First contact at 0.60 s. P01 (player): moves 6.6 m backward, turns 192 deg left, spin at 2.40 s, ends standing. P02 (player): moves 4.5 m back and left, turns 122 deg left, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 0.6,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.07,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.27,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_TwoMan_FG_Celeb_Happy_2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.56,
+     "travel_dir_deg": -178.0,
+     "turn_deg": 192.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 2.4,
+       "turn": 277.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 1.8
+      },
+      "backpedal": {
+       "dist": 6.56
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.27,
+      "spin": {
+       "hips_turn": 277.0,
+       "shoulders_turn": 269.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.0,
+       "net_m": -0.27
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_PostPlay_NonBC_15_TwoMan_FG_Celeb_Happy_2__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.45,
+     "travel_dir_deg": 138.0,
+     "turn_deg": 122.0,
+     "peak_speed": 2.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 4.45
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.99,
+      "spin": {
+       "hips_turn": 148.0,
+       "shoulders_turn": 129.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 0.7,
+       "net_m": 2.99
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Two teammates celebrate a made field goal",
+    "desc": "P01 and P02 come together, slap hands and bump at about 0.6-1.5 s, then walk apart.",
+    "verdict": "usable",
+    "use": "2-man celebration after a made FG",
+    "notes": "",
+    "detector_wrong": [
+     "spin",
+     "tag the name does not mention: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_01",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.63,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 2.8,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_01__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -0.0,
+     "peak_speed": 0.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -13.0,
+       "shoulders_turn": -14.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.1,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.986,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Snapper over the ball looks back between his legs, head up",
+    "desc": "P01 (snapper) is bent over the ball, looks back between his legs at the target, then lifts his head, with small weight shifts.",
+    "verdict": "usable",
+    "use": "long snapper pre-snap idle on punts and kicks",
+    "notes": "",
+    "detector_wrong": [
+     "P01 role carrier"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_02",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_02.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.8,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.57,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_02__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": -47.0,
+       "shoulders_turn": -48.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.4,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Snapper looks back and up (var 2)",
+    "desc": "P01 (snapper) stays bent over the ball, rises slightly early on, then looks back between his legs and lifts his head again.",
+    "verdict": "usable",
+    "use": "long snapper pre-snap idle",
+    "notes": "",
+    "detector_wrong": [
+     "P01 role carrier"
+    ]
+   }
+  },
+  {
+   "capture": "Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_03",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_03.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.1,
+   "n_men": 1,
+   "auto_title": "In place, ends unclear",
+   "auto_desc": "P01 (carrier): ends unclear.",
+   "review_reasons": [
+    "ambiguous end state: P01"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.37,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Preplay_Fidgets_OL_DL_3pt_C_Look_Back_Snap_Head_Up_03__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "unclear",
+     "travel_m": 0.01,
+     "travel_dir_deg": null,
+     "turn_deg": -1.0,
+     "peak_speed": 0.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.01,
+      "spin": {
+       "hips_turn": -27.0,
+       "shoulders_turn": -28.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.63
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 0.4,
+       "net_m": 0.01
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Snapper looks back and up (var 3)",
+    "desc": "P01 (snapper) settles over the ball, rises a little in the middle, looks back and lifts his head.",
+    "verdict": "usable",
+    "use": "long snapper pre-snap idle",
+    "notes": "",
+    "detector_wrong": [
+     "P01 role carrier"
+    ]
+   }
+  },
+  {
+   "capture": "RecSnap_QB_OffTarg_Low_V2",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\RecSnap_QB_OffTarg_Low_V2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.9,
+   "n_men": 1,
+   "auto_title": "Turns 93 deg right in place",
+   "auto_desc": "P01 (player): turns 93 deg right, holds an arm out straight at 0.13 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_RecSnap_QB_OffTarg_Low_V2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.21,
+     "travel_dir_deg": null,
+     "turn_deg": -93.0,
+     "peak_speed": 0.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.06,
+      "spin": {
+       "hips_turn": -93.0,
+       "shoulders_turn": -90.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.5,
+       "net_m": 0.06
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shotgun QB reaches for a low, off-target snap",
+    "desc": "P01 (QB) in the shotgun reaches down and to his side for a low snap around 0.2-0.4 s and turns with it.",
+    "verdict": "usable",
+    "use": "bad (low, wide) shotgun snap",
+    "notes": "Short (0.9 s); no ball drawn.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "RecSnap_QB_OffTarg_VeryLow",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\RecSnap_QB_OffTarg_VeryLow.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Catch standing, ball secured at 1.17 s",
+   "auto_desc": "P01 (carrier): moves 1.0 m backward, turns 86 deg right, holds an arm out straight at 0.07 s, secures the ball at 1.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_RecSnap_QB_OffTarg_VeryLow__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.97,
+     "travel_dir_deg": 169.0,
+     "turn_deg": -86.0,
+     "peak_speed": 1.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 0.9,
+       "hands_gap": 0.26
+      },
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.19,
+      "spin": {
+       "hips_turn": -101.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.23,
+       "path_turn": 0.0,
+       "low_pelvis": 0.56
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.1,
+       "net_m": 0.19
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Shotgun QB crouches to dig out a very low snap",
+    "desc": "P01 (QB) drops low to scoop a very low snap at about 0.3-0.6 s, rises with the ball and has it at his chest by about 1.2 s, turning to set.",
+    "verdict": "usable",
+    "use": "bad (very low) shotgun snap fielded cleanly",
+    "notes": "",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2012_RunOut_02__MG01",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2012_RunOut_02__MG01.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 3.87,
+   "n_men": 1,
+   "auto_title": "Turns 134 deg right in place",
+   "auto_desc": "P01 (player): turns 134 deg right, holds an arm out straight at 0.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2012_RunOut_02__MG01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.12,
+     "travel_dir_deg": null,
+     "turn_deg": -134.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.5,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.08,
+      "spin": {
+       "hips_turn": -104.0,
+       "shoulders_turn": -97.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.6,
+       "net_m": -0.08
+      },
+      "air": {
+       "lower_foot_max": 0.03,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Jogs out and circles (team run-out)",
+    "desc": "P01 jogs forward, loops round in a small circle and turns back.",
+    "verdict": "usable",
+    "use": "pre-game run-out / warm-up jog",
+    "notes": "Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_BigLoss_Player_Stand_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_BigLoss_Player_Stand_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigLoss_Player_Stand_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.02
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: hunched over after a big loss",
+    "desc": "Single pose: P01 stands bent forward with hands on his knees area.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (big loss)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_BigLoss_Player_Stand_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_BigLoss_Player_Stand_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Player_Stand_Defeat_Var1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Player_Stand_Defeat_Var1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_BigLoss_Player_Stand_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.673,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: standing, hands to the helmet after a big loss",
+    "desc": "Single pose: P01 stands upright with his hands up by his helmet.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (big loss)",
+    "notes": "Single frame. 2013_FE_Player_Stand_Defeat_Var1 looks the same and is marked duplicate of this one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Defense_Pursuit_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Defense_Pursuit_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Defense_Pursuit_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.951,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defender in pursuit stride",
+    "desc": "Single pose: P01 in a running stride, leaning forward.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_LB_Run_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_LB_Run_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.1,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_LB_Run_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.922,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: linebacker running",
+    "desc": "Single pose: P01 in a running stride, arm forward.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_NoBall_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_NoBall_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (player): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_NoBall_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.892,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running without the ball",
+    "desc": "Single pose: P01 in a low running stride.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_NoBall_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_NoBall_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_NoBall_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running without the ball (var 2)",
+    "desc": "Single pose: P01 in a long running stride, arms swinging.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_WithBall_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_WithBall_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_WithBall_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running with the ball",
+    "desc": "Single pose: P01 in a running stride with the ball held out in front.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_WithBall_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_WithBall_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_WithBall_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.07,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.792,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running with the ball tucked (var 2)",
+    "desc": "Single pose: P01 in a crouched running stride, ball tucked.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_WithBall_Var3",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_WithBall_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: crouched",
+   "auto_desc": "P01 (carrier): ends crouched.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_WithBall_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.638,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running with the ball (var 3)",
+    "desc": "Single pose: P01 in a long low stride with the ball at his side.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_WithBall_Var4",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_WithBall_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_WithBall_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.898,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running stride (var 4)",
+    "desc": "Single pose: P01 in a running stride.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame; no ball drawn.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Run_WithBall_Var5",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Run_WithBall_Var5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Run_WithBall_Var5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.879,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: running with the ball (var 5)",
+    "desc": "Single pose: P01 in a running stride with the ball in one arm.",
+    "verdict": "usable",
+    "use": "front-end / menu pose",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_BigLoss_Player_Stand_Var2']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_BigLoss_Player_Stand_Var2"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.673,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: standing, hands to the helmet (defeat)",
+    "desc": "Single pose: P01 stands upright with his hands up by his helmet.",
+    "verdict": "duplicate",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Duplicate of 2013_FE_BigLoss_Player_Stand_Var2: the single-frame poses look the same (detector also flagged the pair).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, standing slumped",
+    "desc": "Single pose: P01 stands with shoulders slumped, arms down.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var3",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.944,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, hands on hips",
+    "desc": "Single pose: P01 stands with his arms out at his sides.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var4",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var4.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, standing (var 4)",
+    "desc": "Single pose: P01 stands with arms bent at his sides, head down.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var5",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var5.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Player_Stand_Dismay_Var1']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Player_Stand_Dismay_Var1"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var5__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.344,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, both hands on the helmet",
+    "desc": "Single pose: P01 stands with both hands on top of his helmet.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame. 2013_FE_Player_Stand_Dismay_Var1 looks the same and is marked duplicate of this one.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var6",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var6.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var6__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.662,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, one hand to the helmet",
+    "desc": "Single pose: P01 stands with one hand raised to his helmet.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Defeat_Var7",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Defeat_Var7.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: on knees",
+   "auto_desc": "P01 (player): ends on knees.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Defeat_Var7__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on knees",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.53
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.0,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: defeated, kneeling",
+    "desc": "Single pose: P01 on one knee, head down.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (defeat)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Dismay_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Dismay_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short",
+    "near-duplicate of ['2013_FE_Player_Stand_Defeat_Var5']"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": [
+    "2013_FE_Player_Stand_Defeat_Var5"
+   ],
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Dismay_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.435,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: dismay, both hands on the helmet",
+    "desc": "Single pose: P01 stands with both hands on top of his helmet.",
+    "verdict": "duplicate",
+    "use": "front-end / menu pose (dismay)",
+    "notes": "Duplicate of 2013_FE_Player_Stand_Defeat_Var5: the single-frame poses look the same (detector also flagged the pair).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Dismay_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Dismay_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Dismay_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.956,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: dismay, hand to the face mask",
+    "desc": "Single pose: P01 stands with one hand up at his face mask.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (dismay)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Frustrated_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Frustrated_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Frustrated_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.825,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: frustrated, arms raised",
+    "desc": "Single pose: P01 stands with both arms raised forward in frustration.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (frustrated)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Neutral_Var1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Neutral_Var1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Neutral_Var1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.04,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.672,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: neutral stand",
+    "desc": "Single pose: P01 stands relaxed, arms down.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (neutral)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Neutral_Var2",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Neutral_Var2.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (player): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Neutral_Var2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.03
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: neutral stand (var 2)",
+    "desc": "Single pose: P01 stands relaxed, weight on one leg.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (neutral)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2013_FE_Player_Stand_Neutral_Var3",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2013_FE_Player_Stand_Neutral_Var3.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 0.07,
+   "n_men": 1,
+   "auto_title": "Single pose: standing",
+   "auto_desc": "P01 (carrier): ends standing.",
+   "review_reasons": [
+    "quality: P01 very short"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2013_FE_Player_Stand_Neutral_Var3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.0,
+     "travel_dir_deg": null,
+     "turn_deg": 0.0,
+     "peak_speed": 0.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.0,
+      "spin": {
+       "hips_turn": 0.0,
+       "shoulders_turn": 0.0,
+       "over_s": 0.0,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.0
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.546,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "very_short"
+     ]
+    }
+   },
+   "result": {
+    "title": "Menu pose: neutral stand holding the ball",
+    "desc": "Single pose: P01 stands holding the ball out in one hand.",
+    "verdict": "usable",
+    "use": "front-end / menu pose (neutral, with ball)",
+    "notes": "Single frame.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump135_Def_RunIn_D1_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump135_Def_RunIn_D1_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.17,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.57 s. P01 (player): moves 3.6 m forward, turns 153 deg left, gets past P02 on his right at 1.70 s, down at 1.07 s, up at 6.00 s, ends standing. P02 (player): moves 2.0 m forward, turns 604 deg left, pancake at 1.00 s, down at 1.00 s, up at 3.83 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.57,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "pancake",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.83,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 6.0,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D1_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.64,
+     "travel_dir_deg": -10.0,
+     "turn_deg": 153.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      1.07
+     ],
+     "getups_s": [
+      6.0
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 1.7,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.38,
+       "past": 1.61
+      },
+      "goes_down": {
+       "t": 1.07,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.63,
+      "spin": {
+       "hips_turn": 216.0,
+       "shoulders_turn": 217.0,
+       "over_s": 1.37,
+       "path_turn": 16.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 3.4,
+       "net_m": -0.63
+      },
+      "air": {
+       "lower_foot_max": 0.74,
+       "frames_both_up": 14
+      },
+      "dive": {
+       "speed": 1.2,
+       "head_ahead": 0.19,
+       "head_over_pelvis": 0.55,
+       "fall_s": 0.07,
+       "contact_first": true,
+       "hands_past_head": 0.31,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D1_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.99,
+     "travel_dir_deg": -14.0,
+     "turn_deg": 604.0,
+     "peak_speed": 4.3,
+     "falls_s": [
+      1.0
+     ],
+     "getups_s": [
+      3.83
+     ],
+     "tags": {
+      "pancake": {
+       "t": 1.0,
+       "by": [
+        "P01"
+       ],
+       "fwd_before_down": -0.42,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.47,
+      "spin": {
+       "hips_turn": 369.0,
+       "shoulders_turn": 359.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.12
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 1.7,
+       "net_m": -0.47
+      },
+      "air": {
+       "lower_foot_max": 0.71,
+       "frames_both_up": 12
+      },
+      "dive": {
+       "speed": 1.1,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.34,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.19,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender knocks a leaping receiver out of the air",
+    "desc": "P01 (receiver) leaps for the ball and P02 (defender) runs in and hits him in the air at about 0.6 s; both crash down by about 1.0 s, P02 gets up at about 3.8 s and P01 at about 6.0 s.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air that breaks up the pass (gap: swats / jarring hits)",
+    "notes": "Not a pancake block; it is a mid-air hit.",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump135_Def_RunIn_D3_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump135_Def_RunIn_D3_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.17,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.43 s. P01 (player): moves 4.7 m forward, turns 409 deg left, pancake at 1.27 s, down at 1.27 s, up at 5.40 s, ends standing. P02 (player): moves 4.6 m forward, leap at 0.50 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.43,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 5.4,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D3_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.74,
+     "travel_dir_deg": -16.0,
+     "turn_deg": 409.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      1.27
+     ],
+     "getups_s": [
+      5.4
+     ],
+     "tags": {
+      "pancake": {
+       "t": 1.27,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": 0.07,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.27,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.27,
+      "spin": {
+       "hips_turn": 417.0,
+       "shoulders_turn": 387.0,
+       "over_s": 1.97,
+       "path_turn": 16.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 3.8,
+       "net_m": -1.27
+      },
+      "air": {
+       "lower_foot_max": 0.68,
+       "frames_both_up": 14
+      },
+      "dive": {
+       "speed": 2.6,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.05,
+       "fall_s": 0.2,
+       "contact_first": true,
+       "hands_past_head": 0.21,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D3_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.64,
+     "travel_dir_deg": -5.0,
+     "turn_deg": -37.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.5,
+       "air_s": 0.37,
+       "low_foot_max": 0.77,
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.44,
+      "spin": {
+       "hips_turn": -139.0,
+       "shoulders_turn": -118.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.62
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.3,
+       "net_m": -0.44
+      },
+      "air": {
+       "lower_foot_max": 0.77,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender hits a leaping receiver in the air (D3)",
+    "desc": "P01 (receiver) jumps and P02 (defender) leaps into him at about 0.45-0.5 s; P01 is knocked to the turf at about 1.3 s and gets up at about 5.4 s while P02 lands on his feet.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air (pass breakup)",
+    "notes": "",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump135_Def_RunIn_D4_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump135_Def_RunIn_D4_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.3,
+   "n_men": 2,
+   "auto_title": "Stumble: the player lurches forward 1.1 m, goes onto front",
+   "auto_desc": "First contact at 0.23 s. P01 (player): moves 5.4 m forward, turns 277 deg left, stumble at 1.13 s, secures the ball at 1.67 s, down at 1.13 s, ends on front. P02 (player): moves 0.8 m to his right, turns 121 deg left, leap at 0.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 below ground"
+   ],
+   "first_contact_s": 0.23,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "stumble",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D4_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 5.36,
+     "travel_dir_deg": -12.0,
+     "turn_deg": 277.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      1.13
+     ],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.67,
+       "hands_together_t": 1.67,
+       "hands_gap": 0.34
+      },
+      "stumble": {
+       "t": 1.13,
+       "fwd_before_down": 1.12,
+       "lands": "on front",
+       "ends": "on front",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 1.13,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.09,
+      "spin": {
+       "hips_turn": 281.0,
+       "shoulders_turn": 237.0,
+       "over_s": 1.63,
+       "path_turn": 37.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 3.6,
+       "net_m": -1.09
+      },
+      "air": {
+       "lower_foot_max": 0.76,
+       "frames_both_up": 17
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.4,
+       "head_over_pelvis": 0.42,
+       "fall_s": 0.1,
+       "contact_first": true,
+       "hands_past_head": 0.2,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "below_ground"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D4_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.76,
+     "travel_dir_deg": -65.0,
+     "turn_deg": 121.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.5,
+       "air_s": 0.2,
+       "low_foot_max": 0.37,
+       "speed": 2.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.69,
+      "spin": {
+       "hips_turn": 153.0,
+       "shoulders_turn": 167.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.9,
+       "net_m": -0.69
+      },
+      "air": {
+       "lower_foot_max": 0.37,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender knocks a leaping receiver flat, receiver stays down",
+    "desc": "P01 (receiver) leaps and P02 (defender) hits him in the air at about 0.25-0.5 s; P01 is thrown to the turf at about 1.1 s and lies there to the end while P02 stays up.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air; receiver left down (injury lead-in)",
+    "notes": "P01 never gets up (4.3 s). Below-ground flag not obvious on the sheet.",
+    "detector_wrong": [
+     "stumble",
+     "secures_ball"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump135_Def_RunIn_D6_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump135_Def_RunIn_D6_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.63,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.30 s. P01 (player): moves 6.5 m forward and right, turns 362 deg left, pancake at 1.17 s, gets past P02 on his right at 0.93 s, down at 1.17 s, up at 6.40 s, ends standing. P02 (player): moves 1.8 m forward and left, turns 208 deg left, leap at 0.50 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.3,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 6.4,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D6_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.47,
+     "travel_dir_deg": -33.0,
+     "turn_deg": 362.0,
+     "peak_speed": 4.9,
+     "falls_s": [
+      1.17
+     ],
+     "getups_s": [
+      6.4
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 0.93,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.46,
+       "past": 2.81
+      },
+      "pancake": {
+       "t": 1.17,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -0.57,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.17,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.57,
+      "spin": {
+       "hips_turn": 261.0,
+       "shoulders_turn": 243.0,
+       "over_s": 1.1,
+       "path_turn": 11.0,
+       "low_pelvis": 0.56
+      },
+      "lateral": {
+       "peak_left_ms": 4.1,
+       "peak_right_ms": 3.7,
+       "net_m": -3.57
+      },
+      "air": {
+       "lower_foot_max": 0.65,
+       "frames_both_up": 15
+      },
+      "dive": {
+       "speed": 4.1,
+       "head_ahead": 0.54,
+       "head_over_pelvis": 0.25,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.18,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_RunIn_D6_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.75,
+     "travel_dir_deg": 39.0,
+     "turn_deg": 208.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.5,
+       "air_s": 0.13,
+       "low_foot_max": 0.45,
+       "speed": 2.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.1,
+      "spin": {
+       "hips_turn": 167.0,
+       "shoulders_turn": 179.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 1.0,
+       "net_m": 1.1
+      },
+      "air": {
+       "lower_foot_max": 0.45,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender hits a leaping receiver in the air (D6)",
+    "desc": "P01 (receiver) jumps and P02 (defender) leaps into him at about 0.3-0.5 s; P01 drops to the turf at about 1.2 s and gets up at about 6.4 s while P02 stays up.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air (pass breakup)",
+    "notes": "",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump135_Def_Stand_D4_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump135_Def_Stand_D4_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.17,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.67 s. P01 (player): moves 4.2 m forward, pancake at 1.23 s, gets past P02 on his left at 0.23 s, down at 1.23 s, up at 6.57 s, ends standing. P02 (player): moves 2.0 m forward, stumble at 1.33 s, down at 1.33 s, up at 4.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.67,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "stumble",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 4.33,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 6.57,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_Stand_D4_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.16,
+     "travel_dir_deg": 26.0,
+     "turn_deg": 28.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      1.23
+     ],
+     "getups_s": [
+      6.57
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 0.23,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.98,
+       "past": 1.32
+      },
+      "pancake": {
+       "t": 1.23,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -0.72,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.23,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.83,
+      "spin": {
+       "hips_turn": 234.0,
+       "shoulders_turn": 209.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.18
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.7,
+       "net_m": 1.83
+      },
+      "air": {
+       "lower_foot_max": 0.59,
+       "frames_both_up": 15
+      },
+      "dive": {
+       "speed": 2.7,
+       "head_ahead": 0.44,
+       "head_over_pelvis": 0.34,
+       "fall_s": 0.1,
+       "contact_first": true,
+       "hands_past_head": 0.22,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump135_Def_Stand_D4_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.96,
+     "travel_dir_deg": -21.0,
+     "turn_deg": 40.0,
+     "peak_speed": 3.8,
+     "falls_s": [
+      1.33
+     ],
+     "getups_s": [
+      4.33
+     ],
+     "tags": {
+      "stumble": {
+       "t": 1.33,
+       "fwd_before_down": 1.42,
+       "lands": "on front",
+       "ends": "standing",
+       "after_contact": true
+      },
+      "goes_down": {
+       "t": 1.33,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.69,
+      "spin": {
+       "hips_turn": 179.0,
+       "shoulders_turn": 174.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.35
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 1.5,
+       "net_m": -0.69
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 5
+      },
+      "dive": {
+       "speed": 2.9,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.05,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.17,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.969,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Standing defender meets a leaping receiver, both go down",
+    "desc": "P01 (receiver) leaps and P02 (defender) rises into him at about 0.67 s; both fall at about 1.2-1.3 s, P02 gets up at about 4.3 s and P01 at about 6.6 s.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air, both players down",
+    "notes": "",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake",
+     "stumble"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump90_Def_RunIn_D3_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump90_Def_RunIn_D3_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.13,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the carrier and misses (0.6 m)",
+   "auto_desc": "P01 (carrier): moves 7.2 m forward, turns 45 deg left, down at 1.37 s, ends on front. P02 (player): moves 6.5 m forward and right, turns 51 deg right, cut at 0.43 s, dive at 0.93 s, misses P01 at 0.77 s, down at 1.10 s, up at 3.40 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "dive",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "down",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.4,
+     "what": "up",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump90_Def_RunIn_D3_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "on front",
+     "travel_m": 7.18,
+     "travel_dir_deg": -6.0,
+     "turn_deg": 45.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      1.37
+     ],
+     "getups_s": [],
+     "tags": {
+      "goes_down": {
+       "t": 1.37,
+       "ends": "on front"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.79,
+      "spin": {
+       "hips_turn": -200.0,
+       "shoulders_turn": -88.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 5.3,
+       "net_m": -0.79
+      },
+      "air": {
+       "lower_foot_max": 0.57,
+       "frames_both_up": 12
+      },
+      "dive": {
+       "speed": 5.2,
+       "head_ahead": 0.53,
+       "head_over_pelvis": -0.12,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": -0.16,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump90_Def_RunIn_D3_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.46,
+     "travel_dir_deg": -46.0,
+     "turn_deg": -51.0,
+     "peak_speed": 5.0,
+     "falls_s": [
+      1.1
+     ],
+     "getups_s": [
+      3.4
+     ],
+     "tags": {
+      "cut": {
+       "t": 0.43,
+       "path_turn": -37.0,
+       "body_turn": 19.0,
+       "side": "right",
+       "speed": 2.5
+      },
+      "dive": {
+       "t": 0.93,
+       "speed": 4.2,
+       "head_ahead": 0.55,
+       "fall_s": 0.17,
+       "reaches_man": false
+      },
+      "whiff": {
+       "t": 0.77,
+       "on": "P01",
+       "closest": 0.59,
+       "closest_reach": 0.74,
+       "closing_speed": 6.7
+      },
+      "goes_down": {
+       "t": 1.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.66,
+      "spin": {
+       "hips_turn": -232.0,
+       "shoulders_turn": -236.0,
+       "over_s": 1.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 1.7,
+       "net_m": -4.66
+      },
+      "air": {
+       "lower_foot_max": 0.64,
+       "frames_both_up": 6
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.29,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": 0.12,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender dives low into a leaping receiver's legs",
+    "desc": "P01 (receiver) jumps and P02 (defender) dives in low at his legs at about 0.8-0.9 s; P01 is flipped down at about 1.4 s and stays down while P02 gets up at about 3.4 s.",
+    "verdict": "usable",
+    "use": "low diving hit on a receiver in the air (gap: dive tackles)",
+    "notes": "It is a hit, not a miss. P01 does not get up before the end.",
+    "detector_wrong": [
+     "whiff",
+     "tag the name does not mention: whiff",
+     "P01 role carrier"
+    ]
+   }
+  },
+  {
+   "capture": "2man_MidAir_Knockout_Jump90_Def_RunIn_D7_v1",
+   "category": "Locomotion",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Locomotion\\2man_MidAir_Knockout_Jump90_Def_RunIn_D7_v1.png",
+   "sheet_exists": true,
+   "priority": "low",
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.6,
+   "n_men": 2,
+   "auto_title": "Pancake: the player is driven back onto his back",
+   "auto_desc": "First contact at 0.93 s. P01 (player): moves 6.5 m forward and right, turns 268 deg left, pancake at 1.20 s, gets past P02 on his left at 0.87 s, down at 1.20 s, up at 4.87 s, ends standing. P02 (player): moves 8.5 m forward and left, leap at 0.47 s, gets past P01 on his left at 0.73 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: pancake"
+   ],
+   "first_contact_s": 0.93,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "pancake",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.87,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump90_Def_RunIn_D7_v1__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.45,
+     "travel_dir_deg": -39.0,
+     "turn_deg": 268.0,
+     "peak_speed": 5.5,
+     "falls_s": [
+      1.2
+     ],
+     "getups_s": [
+      4.87
+     ],
+     "tags": {
+      "beats_man": {
+       "t": 0.87,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.4,
+       "past": 1.3
+      },
+      "pancake": {
+       "t": 1.2,
+       "by": [
+        "P02"
+       ],
+       "fwd_before_down": -1.05,
+       "lands": "on back"
+      },
+      "goes_down": {
+       "t": 1.2,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -4.04,
+      "spin": {
+       "hips_turn": 440.0,
+       "shoulders_turn": 41.0,
+       "over_s": 1.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 4.6,
+       "net_m": -4.04
+      },
+      "air": {
+       "lower_foot_max": 0.65,
+       "frames_both_up": 13
+      },
+      "dive": {
+       "speed": 4.4,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.07,
+       "fall_s": 0.13,
+       "contact_first": true,
+       "hands_past_head": 0.08,
+       "feet_off": false
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_2man_MidAir_Knockout_Jump90_Def_RunIn_D7_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.48,
+     "travel_dir_deg": 49.0,
+     "turn_deg": 17.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.3,
+       "low_foot_max": 0.55,
+       "speed": 2.2
+      },
+      "beats_man": {
+       "t": 0.73,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.37,
+       "past": 3.76
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.39,
+      "spin": {
+       "hips_turn": 122.0,
+       "shoulders_turn": 122.0,
+       "over_s": 1.97,
+       "path_turn": 45.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.4,
+       "net_m": 6.39
+      },
+      "air": {
+       "lower_foot_max": 0.55,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 0.994,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Defender knocks a leaping receiver down (D7)",
+    "desc": "P01 (receiver) leaps and P02 (defender) hits him at about 0.9 s; P01 falls to the turf at about 1.2 s and gets up at about 4.9 s while P02 stays up.",
+    "verdict": "usable",
+    "use": "big hit on a receiver in the air (pass breakup)",
+    "notes": "",
+    "detector_wrong": [
+     "pancake",
+     "tag the name does not mention: pancake"
+    ]
+   }
+  }
+ ]
+}

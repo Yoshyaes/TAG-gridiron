@@ -1,0 +1,167 @@
+{
+ "batch": "medium_PostPlay_001",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_PostPlay_001.json",
+ "items": [
+  {
+   "capture": "PostPlayFidget_NonBC_15_AdjustWrists_v2__SequenceLayer",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlayFidget_NonBC_15_AdjustWrists_v2__SequenceLayer.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 1,
+   "auto_title": "Walk forward 3.4 m",
+   "auto_desc": "P01 (carrier): moves 3.4 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlayFidget_NonBC_15_AdjustWrists_v2__SequenceLayer",
+     "loaded": true,
+     "load_via": [
+      "family:PackPostPlayIdles"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.42,
+     "travel_dir_deg": 3.0,
+     "turn_deg": -10.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.15,
+      "spin": {
+       "hips_turn": 21.0,
+       "shoulders_turn": 4.0,
+       "over_s": 0.57,
+       "path_turn": 14.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.2,
+       "net_m": 0.15
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Slow walk forward adjusting wrist tape",
+    "desc": "Walks slowly straight ahead about 3.4 m at a steady pace while working on one wrist with the other hand in front of his chest, then lets the arms hang.",
+    "verdict": "usable",
+    "use": "post-play fidget for a non-carrier walking back to the huddle or between plays",
+    "notes": "No ball in this capture: the 'ball' drawn at his chest at 0.67, 1.70 and 2.03 s is just his hands together adjusting the wrist. 'SequenceLayer' suggests it was built to be layered on the upper body; the legs are a plain slow walk.",
+    "detector_wrong": [
+     "role: carrier (he has no ball; the chest ball is his hands fiddling with the wrist)"
+    ]
+   }
+  },
+  {
+   "capture": "PostPlayFidget_NonBC_15_HipRest_v1",
+   "category": "PostPlay",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\PostPlay\\PostPlayFidget_NonBC_15_HipRest_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 5.03,
+   "n_men": 1,
+   "auto_title": "Walk backward 3.7 m, turns 167 deg left",
+   "auto_desc": "P01 (player): moves 3.7 m backward, turns 167 deg left, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "player",
+     "asset": "A_TAG_Pack_PostPlayFidget_NonBC_15_HipRest_v1",
+     "loaded": true,
+     "load_via": [
+      "family:PackPostPlayIdles"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.69,
+     "travel_dir_deg": -167.0,
+     "turn_deg": 167.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 3.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.81,
+      "spin": {
+       "hips_turn": 212.0,
+       "shoulders_turn": 221.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 1.0
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.1,
+       "net_m": -0.81
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Stand, turn away left and walk off with hand on hip",
+    "desc": "Stands still for about 1.5 s, then turns about 170 degrees to his left and walks slowly away (about 3.7 m) with one hand resting on his hip.",
+    "verdict": "usable",
+    "use": "post-play idle for a non-carrier: tired/disappointed turn back to the huddle",
+    "notes": "The path is a walk away after the turn, not a backpedal: he faces the way he walks from ~2.2 s on. 2012_NCAA_Celebration_MidTensity_V9 (Celebrations) is the same take 0.43 s shorter; keep this one.",
+    "detector_wrong": [
+     "backpedal 3.69 m (he turns and walks forward the other way)"
+    ]
+   }
+  }
+ ]
+}

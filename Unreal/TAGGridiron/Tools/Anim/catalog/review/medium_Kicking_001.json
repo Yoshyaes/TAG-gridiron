@@ -1,0 +1,679 @@
+{
+ "batch": "medium_Kicking_001",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Kicking_001.json",
+ "items": [
+  {
+   "capture": "FG_Kick_New",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\FG_Kick_New.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 1,
+   "auto_title": "Kick (right foot), with a run-up",
+   "auto_desc": "P01 (kicker): moves 4.8 m forward, turns 54 deg left, holds an arm out straight at 0.43 s, kick at 1.17 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "kicker",
+     "named_role": "kicker",
+     "asset": "A_TAG_Pack_FG_Kick_New__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackFieldGoals"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.78,
+     "travel_dir_deg": 26.0,
+     "turn_deg": 54.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 1.17,
+       "foot": "R",
+       "foot_speed": 16.6,
+       "foot_height": 1.29
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.07,
+      "spin": {
+       "hips_turn": 126.0,
+       "shoulders_turn": 127.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.6,
+       "net_m": 2.07
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Soccer-style field goal kick, no holder",
+    "desc": "Takes a short curved approach of a few steps, plants and kicks with the right foot at about 1.17 s (high follow-through by 1.37 s), then drifts off to his left watching the ball.",
+    "verdict": "usable",
+    "use": "field goal / PAT kicker (holder animated separately)",
+    "notes": "Kick contact ~1.17 s. One-man capture: no holder or ball on the sheet. The 'arm extended' at 0.43 s is his balance arm on the approach.",
+    "detector_wrong": [
+     "index release 1.17 s (no throw; it is the kick)"
+    ]
+   }
+  },
+  {
+   "capture": "KickCatch_Run_0_Chest_InStride",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\KickCatch_Run_0_Chest_InStride.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.07,
+   "n_men": 1,
+   "auto_title": "Run forward 4.8 m",
+   "auto_desc": "P01 (player): moves 4.8 m forward, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_KickCatch_Run_0_Chest_InStride__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackKickCatchRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.76,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 5.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 1.12,
+      "spin": {
+       "hips_turn": 11.0,
+       "shoulders_turn": -28.0,
+       "over_s": 0.9,
+       "path_turn": 6.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.0,
+       "net_m": 1.12
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Return man catches kick at chest in stride",
+    "desc": "Runs straight ahead, brings his hands up in front of his chest from ~0.3 s and has the ball at his chest from ~0.9 s while still running forward.",
+    "verdict": "usable",
+    "use": "kick or punt returner catching the ball on the run straight upfield",
+    "notes": "Catch ~0.85-0.9 s. Short clip (1.07 s) that ends right after the secure, so blend straight into a ball-carrier run.",
+    "detector_wrong": [
+     "index release 0.03 s (no throw)"
+    ]
+   }
+  },
+  {
+   "capture": "Punt_Normal_Kick_Short_v1",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\Punt_Normal_Kick_Short_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.7,
+   "n_men": 2,
+   "auto_title": "Kick (right foot), with a run-up",
+   "auto_desc": "P01 (kicker): moves 5.3 m forward, kick at 1.67 s, ends standing. P02 (player): ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "index foot contact",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "kicker",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Punt_Normal_Kick_Short_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackPunts"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.32,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -15.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 1.67,
+       "foot": "R",
+       "foot_speed": 14.6,
+       "foot_height": 1.53
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.92,
+      "spin": {
+       "hips_turn": 39.0,
+       "shoulders_turn": 9.0,
+       "over_s": 0.77,
+       "path_turn": 16.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 0.8,
+       "net_m": -0.92
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Punt_Normal_Kick_Short_v1__P02",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 0.08,
+     "travel_dir_deg": null,
+     "turn_deg": 13.0,
+     "peak_speed": 0.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.07,
+      "spin": {
+       "hips_turn": 15.0,
+       "shoulders_turn": 21.0,
+       "over_s": 1.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 0.1,
+       "net_m": 0.07
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Punter takes snap, two steps and short punt; snapper ahead",
+    "desc": "P01 stands with hands out for the snap until ~0.8 s, takes two steps and punts with the right leg at ~1.67 s, swinging only to about hip height (a short, controlled punt), then walks forward. P02 stands bent over well ahead of him, facing away, rising slightly at the start like the long snapper after the snap.",
+    "verdict": "usable",
+    "use": "short / pooch punt (punt near midfield, coffin-corner)",
+    "notes": "Kick ~1.67 s. The ball is not drawn on the punter at any point (sheet only draws a ball held at the chest). P02 is barely visible in the cells (only from 3.27 s) because he stands far ahead; his role as snapper is a guess from his bent-over pose and facing.",
+    "detector_wrong": [
+     "index release P02 0.20 s and index foot contact P02 0.23 s (that is the snap, not a pass)",
+     "index release P01 1.80 s (follow-through of the punt)"
+    ]
+   }
+  },
+  {
+   "capture": "cfairabx_FairKickCatch",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\cfairabx_FairKickCatch.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.33,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): moves 0.6 m to his right, holds an arm out straight at 0.57 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_cfairabx_FairKickCatch__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/Athlete.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.61,
+     "travel_dir_deg": -92.0,
+     "turn_deg": 1.0,
+     "peak_speed": 1.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.57,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.61,
+      "spin": {
+       "hips_turn": -10.0,
+       "shoulders_turn": -11.0,
+       "over_s": 0.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.67
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.7,
+       "net_m": -0.61
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Fair catch signal, catch at chest, set ball down",
+    "desc": "Stands under the ball waving his right arm above his head for the fair-catch signal (~0.2-1.1 s), catches at his chest around 1.4 s, then crouches down at ~2.5 s to put the ball on the ground and stands back up.",
+    "verdict": "usable",
+    "use": "punt/kick returner calling a fair catch (also usable cut at ~2.3 s as signal-and-catch only)",
+    "notes": "Catch ~1.4 s. Ball last drawn ~2.6 s at the bottom of the crouch, so he puts it down (or drops it) there; the sheet cannot tell set-down from a muff. Almost no travel (0.6 m).",
+    "detector_wrong": [
+     "index release 0.23 s (it is the arm going up for the signal)",
+     "arm extended 0.57 s (fair-catch wave, not a reach)"
+    ]
+   }
+  },
+  {
+   "capture": "madnoct04_0796_2_13_P_Moving_Punt",
+   "category": "Kicking",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Kicking\\madnoct04_0796_2_13_P_Moving_Punt.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 4.73,
+   "n_men": 2,
+   "auto_title": "Kick (right foot), standing",
+   "auto_desc": "First contact at 0.00 s. P01 (kicker): kick at 0.77 s, ends standing. P01_2 (kicker): kick at 1.57 s, gets past P01 on his left at 1.83 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_2"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "kick",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "index foot contact",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "kick",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "index release",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.57,
+     "what": "index foot contact",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.83,
+     "what": "beats man",
+     "men": [
+      "P01_2"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "kicker",
+     "named_role": null,
+     "asset": "A_TAG_Pack_madnoct04_0796_2_13_P_Moving_Punt__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackPunts"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.38,
+     "travel_dir_deg": -101.0,
+     "turn_deg": 8.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 0.77,
+       "foot": "R",
+       "foot_speed": 13.7,
+       "foot_height": 1.62
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.37,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": 39.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.7,
+       "net_m": -0.37
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P01_2": {
+     "role": "kicker",
+     "named_role": null,
+     "asset": "A_TAG_Pack_madnoct04_0796_2_13_P_Moving_Punt__P01_2",
+     "loaded": true,
+     "load_via": [
+      "timed:PackPunts"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.4,
+     "travel_dir_deg": -72.0,
+     "turn_deg": 1.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "kick": {
+       "t": 1.57,
+       "foot": "R",
+       "foot_speed": 13.7,
+       "foot_height": 1.62
+      },
+      "beats_man": {
+       "t": 1.83,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.11,
+       "past": 0.45
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.38,
+      "spin": {
+       "hips_turn": 55.0,
+       "shoulders_turn": 36.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 0.7,
+       "net_m": -0.38
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Moving punt, same punter recorded twice 0.8 s apart",
+    "desc": "A punter steps forward with the ball held out and punts with the right foot at ~0.77 s, then backpedals back to his start. P01_2 is the same man and motion again, started about 0.8 s later and a little behind (kick at 1.57 s); by the end the two overlap exactly.",
+    "verdict": "usable",
+    "use": "punter's punt on the move (P01 track only)",
+    "notes": "P01 and P01_2 have identical kick numbers (foot speed 13.7, height 1.62) and match pose for pose with a 0.8 s offset, so P01_2 is a copy, not a second player: use P01 alone. The capture starts mid-approach (ball already held out at 0.00); usable window ~0-1.4 s, after that he walks backwards to the start.",
+    "detector_wrong": [
+     "first contact 0.00 s (the two tracks are copies of one man overlapping)",
+     "beats man P01_2 1.83 s",
+     "two men (P01_2 is a duplicate track of P01)"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1848 @@
+{
+ "batch": "medium_Catching_007",
+ "priority": "medium",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\medium_Catching_007.json",
+ "items": [
+  {
+   "capture": "Swat_Strafe_135_Jump_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Jump_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.37,
+   "n_men": 1,
+   "auto_title": "Run forward and left 5.5 m, turns 119 deg right",
+   "auto_desc": "P01 (player): moves 5.5 m forward and left, turns 119 deg right, holds an arm out straight at 0.30 s, leap at 0.50 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Jump_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.54,
+     "travel_dir_deg": 36.0,
+     "turn_deg": -119.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.5,
+       "air_s": 0.3,
+       "low_foot_max": 0.33,
+       "speed": 3.4
+      },
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.24,
+      "spin": {
+       "hips_turn": -122.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.73,
+       "path_turn": 22.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 3.5,
+       "peak_right_ms": 0.0,
+       "net_m": 3.24
+      },
+      "air": {
+       "lower_foot_max": 0.33,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, leaping swat with the arm straight up, then turns right (take 2)",
+    "desc": "Drifting diagonally forward-left, he leaps (pelvis high ~0.15-0.55 s) with one arm straight up well above his head through the top of the leap (0.3-0.5 s), lands about 0.75 s, then turns about 120 deg to his right and walks/jogs on.",
+    "verdict": "usable",
+    "use": "Zone defender leaping to tip a high ball going over him, then turning to chase.",
+    "notes": "Swat at the top of the leap ~0.3-0.5 s; hand well above the head. Same footwork as Swat_Strafe_135_Jump_v1 shifted by one frame (0.03 s) and 0.07 s shorter; the only visible difference is the arm, which stays straight up through the leap here but swings back by ~0.53 s in v1. Low value as a separate variant; keep it only if the higher hold matters. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.20 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_Waist_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Waist_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Jog forward and left 1.0 m, turns 81 deg right",
+   "auto_desc": "P01 (player): moves 1.0 m forward and left, turns 81 deg right, holds an arm out straight at 0.07 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Waist_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.02,
+     "travel_dir_deg": 49.0,
+     "turn_deg": -81.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.07,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.77,
+      "spin": {
+       "hips_turn": -81.0,
+       "shoulders_turn": -65.0,
+       "over_s": 1.03,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 0.0,
+       "net_m": 0.77
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffle and low swipe back to his left at waist/thigh height, turning right",
+    "desc": "Shuffling a metre forward-left while turning about 80 deg to his right, he bends forward and swipes an arm low, from about waist down toward thigh height, back across to his left around 0.45-0.65 s, then straightens up standing.",
+    "verdict": "usable",
+    "use": "Short-zone defender knocking away a low ball thrown behind him as he turns.",
+    "notes": "Swipe ~0.45-0.65 s; the 'arm extended' mark at 0.07 s is noise. The hand goes at least as low as the waist, possibly lower (thigh); the sheet can't pin the exact contact frame. Poses from ~0.47 s match Swat_Strafe_90_Waist_Behind_v1 at ~0.57 s frame-for-frame (same path and pelvis curve); the sheet can't tell whether the arm swing before that differs, so they may be one take trimmed two ways. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.07 s (the swipe is ~0.45-0.65 s)",
+     "auto: jog forward and left (it is a turning swat)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_135_Waist_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_135_Waist_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.97,
+   "n_men": 1,
+   "auto_title": "Run forward and left 6.1 m",
+   "auto_desc": "P01 (player): moves 6.1 m forward and left, holds an arm out straight at 0.47 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_135_Waist_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.09,
+     "travel_dir_deg": 49.0,
+     "turn_deg": -2.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "L",
+       "hold_s": 0.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.61,
+      "spin": {
+       "hips_turn": 45.0,
+       "shoulders_turn": 46.0,
+       "over_s": 0.6,
+       "path_turn": 3.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 0.0,
+       "net_m": 4.61
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-left, arm swept out to his left from waist to chest height",
+    "desc": "Running diagonally forward-left with his chest turned to his right, he sweeps an arm out to his left-back from about waist height up toward chest height around 0.4-0.65 s, then keeps running and turns square again.",
+    "verdict": "usable",
+    "use": "Defender drifting in zone, knocking down a low ball thrown behind him.",
+    "notes": "Swat ~0.4-0.6 s ('arm extended' 0.47 s is about right). The arm is out sideways, so it is foreshortened in the side view; the hand is about waist height at ~0.47 s and rises to chest height by ~0.63 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.33 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_AboveHead_Behind",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_AboveHead_Behind.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.77,
+   "n_men": 1,
+   "auto_title": "Sprint forward 8.3 m, turns 251 deg right",
+   "auto_desc": "P01 (player): moves 8.3 m forward, turns 251 deg right, holds an arm out straight at 0.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_AboveHead_Behind__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.26,
+     "travel_dir_deg": 24.0,
+     "turn_deg": -251.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.31,
+      "spin": {
+       "hips_turn": -251.0,
+       "shoulders_turn": -251.0,
+       "over_s": 1.73,
+       "path_turn": 14.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 6.1,
+       "peak_right_ms": 2.2,
+       "net_m": 3.31
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprinting swat up and back above the head, then spins round to face back",
+    "desc": "Sprinting forward, he throws one arm up and back above his head around 0.25-0.4 s, then keeps carrying forward while turning to his right all the way round (about 250 deg) to end facing back the way he came.",
+    "verdict": "usable",
+    "use": "Deep defender in trail position batting a ball over his head from behind, then turning to find the ball/receiver.",
+    "notes": "Swat ~0.25-0.4 s ('arm extended' 0.33 s); hand above the head and behind. The long turn-round takes ~0.6-1.7 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.23 s",
+     "auto: sprint forward (the swat and turn-round are the point)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_AboveHead_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_AboveHead_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Run forward 6.5 m",
+   "auto_desc": "P01 (player): moves 6.5 m forward, holds an arm out straight at 0.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_AboveHead_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.54,
+     "travel_dir_deg": -22.0,
+     "turn_deg": -29.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.43,
+      "spin": {
+       "hips_turn": -57.0,
+       "shoulders_turn": -40.0,
+       "over_s": 1.1,
+       "path_turn": 1.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 3.3,
+       "net_m": -2.43
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-right, arm up above the head in front",
+    "desc": "Running diagonally forward-right, he reaches one arm up above his head and forward at about 0.3-0.5 s without jumping, then keeps running.",
+    "verdict": "usable",
+    "use": "Defender running to undercut a high ball, batting it above his head in front.",
+    "notes": "Swat ~0.33-0.5 s ('arm extended' 0.33 s); hand clearly above the head and in front. Keeper over Swat_Strafe_135_AboveHead_v3, which is the same take 0.07 s shorter. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.70 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_Chest_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_Chest_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward and right 5.8 m",
+   "auto_desc": "P01 (player): moves 5.8 m forward and right, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_Chest_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.83,
+     "travel_dir_deg": -33.0,
+     "turn_deg": -35.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "R",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.15,
+      "spin": {
+       "hips_turn": -45.0,
+       "shoulders_turn": -39.0,
+       "over_s": 0.53,
+       "path_turn": 5.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 3.3,
+       "net_m": -3.15
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-right, arm punched out ahead at shoulder height",
+    "desc": "Running diagonally forward-right, he punches one arm straight out ahead at about shoulder height around 0.17-0.25 s, letting it drop to chest height by ~0.45 s, and keeps running.",
+    "verdict": "usable",
+    "use": "Defender breaking on a ball thrown in front of him at chest/shoulder height.",
+    "notes": "At the 'arm extended' mark (0.23 s) the hand is at about shoulder height (roughly 1.5-1.6 m), above the 'Chest' band; it is at chest height only on the way down (~0.4-0.45 s). Time a chest-height contact at ~0.4 s, or treat the 0.23 s reach as a shoulder-height swat. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.17 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_Helmet_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_Helmet_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.8 m",
+   "auto_desc": "P01 (player): moves 2.8 m to his left, holds an arm out straight at 0.43 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_Helmet_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.8,
+     "travel_dir_deg": 75.0,
+     "turn_deg": -19.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.17
+      },
+      "lateral": {
+       "dist": 2.8,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.7,
+      "spin": {
+       "hips_turn": -32.0,
+       "shoulders_turn": -24.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 3.4,
+       "peak_right_ms": 0.0,
+       "net_m": 2.7
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffling left, arm reaching back to his left at head height",
+    "desc": "Shuffling mostly to his left, he reaches one arm back and out to his left around 0.4-0.75 s (hand about head height), then rises and settles standing facing forward.",
+    "verdict": "usable",
+    "use": "Zone defender sliding sideways, deflecting a head-high ball from behind him.",
+    "notes": "Swat ~0.45-0.7 s ('arm extended' 0.43 s is the start). The arm is out to the side and foreshortened in the side view, so the exact hand height is hard to read; it looks about head height. Similar drill to Swat_Strafe_135/90_Helmet_Behind_v1 but a different take (different pelvis timing). The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.20 s",
+     "auto: jog to his left (it is a swat)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_Jump_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_Jump_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.83,
+   "n_men": 1,
+   "auto_title": "Run forward 9.0 m, turns 182 deg right",
+   "auto_desc": "P01 (player): moves 9.0 m forward, turns 182 deg right, holds an arm out straight at 0.43 s, leap at 0.47 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_Jump_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.02,
+     "travel_dir_deg": 15.0,
+     "turn_deg": -182.0,
+     "peak_speed": 6.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.2,
+       "low_foot_max": 0.66,
+       "speed": 6.0
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.43
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.28,
+      "spin": {
+       "hips_turn": -188.0,
+       "shoulders_turn": -131.0,
+       "over_s": 1.2,
+       "path_turn": 1.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 5.7,
+       "peak_right_ms": 0.0,
+       "net_m": 2.28
+      },
+      "air": {
+       "lower_foot_max": 0.66,
+       "frames_both_up": 6
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running leap with the arm up and back above the head, then turns all the way round",
+    "desc": "Running forward, he leaps (pelvis high ~0.35-0.5 s) and reaches one arm up and back above his head (0.43-0.5 s), lands and then turns about 180 deg to his right to face back the way he came while still drifting on.",
+    "verdict": "usable",
+    "use": "Deep defender leaping to tip a ball over his head from behind, then turning to find it.",
+    "notes": "Swat at the top of the leap ~0.43-0.5 s; hand above and behind the head. Turn-round ~0.8-1.4 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.37 s",
+     "auto: run forward (the leap swat and turn are the point)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_Jump_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_Jump_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.0,
+   "n_men": 1,
+   "auto_title": "Jog to his right 5.3 m, turns 98 deg right",
+   "auto_desc": "P01 (player): moves 5.3 m to his right, turns 98 deg right, holds an arm out straight at 0.67 s, leap at 0.53 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_Jump_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.31,
+     "travel_dir_deg": -80.0,
+     "turn_deg": -98.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.53,
+       "air_s": 0.33,
+       "low_foot_max": 0.4,
+       "speed": 2.6
+      },
+      "arm_extended": {
+       "t": 0.67,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -5.24,
+      "spin": {
+       "hips_turn": -98.0,
+       "shoulders_turn": -91.0,
+       "over_s": 1.97,
+       "path_turn": 6.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": -5.24
+      },
+      "air": {
+       "lower_foot_max": 0.4,
+       "frames_both_up": 10
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping swat above the head while drifting right, then turns right",
+    "desc": "Drifting to his right, he leaps (pelvis high ~0.2-0.6 s) with one arm straight up above his head, angled to his left (0.45-0.6 s), lands about 0.7 s, then turns about 100 deg to his right and runs on that way.",
+    "verdict": "usable",
+    "use": "Defender sliding with a receiver, leaping to bat a high pass, then turning to run with the play.",
+    "notes": "Swat at the top of the leap ~0.5-0.6 s ('leap' 0.53 s); the 'arm extended' mark at 0.67 s is on the way down. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.67 s (swat ~0.55 s)",
+     "auto: jog to his right (it is a jump swat)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_45_Waist_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_45_Waist_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.47,
+   "n_men": 1,
+   "auto_title": "Sprint forward and left 7.4 m",
+   "auto_desc": "P01 (player): moves 7.4 m forward and left, holds an arm out straight at 0.37 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_45_Waist_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.38,
+     "travel_dir_deg": 41.0,
+     "turn_deg": -13.0,
+     "peak_speed": 6.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.87,
+      "spin": {
+       "hips_turn": -37.0,
+       "shoulders_turn": -43.0,
+       "over_s": 0.43,
+       "path_turn": 2.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 5.8,
+       "peak_right_ms": 0.0,
+       "net_m": 4.87
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Sprinting forward-left, low reach back to his left",
+    "desc": "Sprinting diagonally forward-left and bent forward, he reaches one arm out back to his left at about waist height around 0.35-0.5 s, then keeps sprinting.",
+    "verdict": "usable",
+    "use": "Defender trailing a receiver, knocking away a low ball thrown behind him.",
+    "notes": "Swat ~0.35-0.5 s ('arm extended' 0.37 s). The reach is out to the side and foreshortened in the side view; the arm stays below his shoulders, so waist-to-chest height, but the sheet can't pin the exact hand height. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 1.33 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_AboveHead_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_AboveHead_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Jog to his left 3.1 m",
+   "auto_desc": "P01 (player): moves 3.1 m to his left, holds an arm out straight at 0.13 s, leap at 0.30 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_AboveHead_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.14,
+     "travel_dir_deg": 71.0,
+     "turn_deg": -1.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.3,
+       "air_s": 0.1,
+       "low_foot_max": 0.29,
+       "speed": 2.0
+      },
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.47
+      },
+      "lateral": {
+       "dist": 3.14,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.98,
+      "spin": {
+       "hips_turn": -11.0,
+       "shoulders_turn": -12.0,
+       "over_s": 1.17,
+       "path_turn": 15.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.0,
+       "net_m": 2.98
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping swat above the head at the start, then drifts left and settles",
+    "desc": "He leaps almost at once (pelvis high ~0.05-0.3 s) with an arm up above his head and slightly behind (0.13-0.35 s), lands and drifts about 3 m to his left, settling standing by ~1.5 s.",
+    "verdict": "usable",
+    "use": "Zone defender leaping to tip a ball over his head, then sliding back to his area.",
+    "notes": "Swat ~0.15-0.35 s; there is almost no lead-in (the leap starts at the first frame), so blend in from a crouch. Same footwork as Swat_Strafe_90_Helmet_Behind_v2 (legs alike) but here the hand goes above the head while v2 stays at head height, so a separate variant. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.83 s",
+     "auto: jog to his left (the leap swat is the point)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Chest_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Chest_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Jog to his left 1.6 m",
+   "auto_desc": "P01 (player): moves 1.6 m to his left, holds an arm out straight at 0.20 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Chest_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.64,
+     "travel_dir_deg": 76.0,
+     "turn_deg": -38.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.2,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.59,
+      "spin": {
+       "hips_turn": -62.0,
+       "shoulders_turn": -35.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 0.2,
+       "net_m": 1.59
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffling left, arm swept back to his left at chest height, then turns right",
+    "desc": "Shuffling a short way to his left, he sweeps one arm out back to his left at about chest height around 0.35-0.6 s, then turns about 40 deg to his right and stands.",
+    "verdict": "usable",
+    "use": "Short-zone defender knocking away a chest-high ball thrown behind him.",
+    "notes": "Swat ~0.4-0.6 s; the 'arm extended' mark at 0.20 s is a lead-in arm swing. The arm is out to the side, so its height is foreshortened in the side view; it looks about chest height. Ends standing ~1.0-1.57 s. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.20 s (swat ~0.4-0.6 s)",
+     "auto: jog to his left (it is a swat)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Helmet_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Helmet_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.7 m",
+   "auto_desc": "P01 (player): moves 2.7 m to his left, holds an arm out straight at 1.07 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Helmet_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.74,
+     "travel_dir_deg": 66.0,
+     "turn_deg": -28.0,
+     "peak_speed": 3.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.07,
+       "arm": "L",
+       "hold_s": 0.33
+      },
+      "lateral": {
+       "dist": 2.74,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.51,
+      "spin": {
+       "hips_turn": -40.0,
+       "shoulders_turn": -22.0,
+       "over_s": 0.37,
+       "path_turn": 5.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 3.3,
+       "peak_right_ms": 0.0,
+       "net_m": 2.51
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffling left, head-high swat beside and behind his head",
+    "desc": "Shuffling mostly to his left with a small rise (~0.3 s), he lifts one arm up beside his head and reaches back to his left at about helmet height around 0.3-0.6 s, then settles standing facing forward.",
+    "verdict": "usable",
+    "use": "Zone defender sliding sideways, deflecting a head-high ball from behind him.",
+    "notes": "Swat ~0.33-0.55 s; the 'arm extended' mark at 1.07 s is late. Same footwork as Swat_Strafe_135_Helmet_Behind_v1 but the arm reaches a different way, so a variant, not a copy. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 1.07 s (swat ~0.35-0.55 s)",
+     "auto: jog to his left (it is a swat)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Helmet_Behind_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Helmet_Behind_v2.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.53,
+   "n_men": 1,
+   "auto_title": "Jog to his left 2.5 m",
+   "auto_desc": "P01 (player): moves 2.5 m to his left, holds an arm out straight at 0.17 s, leap at 0.33 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.33,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Helmet_Behind_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.46,
+     "travel_dir_deg": 69.0,
+     "turn_deg": -6.0,
+     "peak_speed": 2.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.33,
+       "air_s": 0.1,
+       "low_foot_max": 0.29,
+       "speed": 1.5
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "L",
+       "hold_s": 0.43
+      },
+      "lateral": {
+       "dist": 2.46,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.29,
+      "spin": {
+       "hips_turn": -15.0,
+       "shoulders_turn": 21.0,
+       "over_s": 0.63,
+       "path_turn": 20.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 2.4,
+       "peak_right_ms": 0.0,
+       "net_m": 2.29
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 0.982,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Leaping swat at head height at the start, then drifts left",
+    "desc": "He leaps almost at once (pelvis high ~0.05-0.3 s) with one arm bent up beside his head (head height, 0.17-0.35 s), lands and drifts about 2.5 m to his left, settling by ~1.2 s.",
+    "verdict": "usable",
+    "use": "Zone defender hopping to deflect a head-high ball, then sliding back to his area.",
+    "notes": "Swat ~0.17-0.35 s at helmet height; almost no lead-in (the leap starts at the first frame). Same footwork as Swat_Strafe_90_AboveHead_Behind_v1 (that one reaches above the head and is 0.7 s longer). The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.03 s",
+     "auto: jog to his left (the leap swat is the point)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Helmet_WayBehind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Helmet_WayBehind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.8 m, turns 99 deg right",
+   "auto_desc": "P01 (player): moves 4.8 m forward and left, turns 99 deg right, holds an arm out straight at 0.27 s, leap at 0.47 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Helmet_WayBehind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.82,
+     "travel_dir_deg": 44.0,
+     "turn_deg": -99.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.33,
+       "low_foot_max": 0.36,
+       "speed": 3.6
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "L",
+       "hold_s": 0.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.35,
+      "spin": {
+       "hips_turn": -99.0,
+       "shoulders_turn": -77.0,
+       "over_s": 1.53,
+       "path_turn": 2.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": 3.35
+      },
+      "air": {
+       "lower_foot_max": 0.36,
+       "frames_both_up": 10
+      },
+      "arm_straightest": {
+       "ratio": 0.988,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Drifting forward-left, leaping swat reaching far back at head height, then turns right",
+    "desc": "Drifting diagonally forward-left, he leaps (pelvis high ~0.15-0.55 s) and reaches one arm far back behind him at about head height (0.27 s), dropping to shoulder height by 0.47 s, lands and turns about 100 deg to his right.",
+    "verdict": "usable",
+    "use": "Zone defender leaping to get a hand on a ball thrown well behind him at head height.",
+    "notes": "Swat ~0.25-0.4 s. Same footwork as Swat_Strafe_135_Jump_v1/v2 and Swat_Strafe_135_AboveHead_Behind (legs alike) but this arm goes straight back at head height rather than up, so a separate reach variant. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.13 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Helmet_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Helmet_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.3,
+   "n_men": 1,
+   "auto_title": "Run forward 5.5 m",
+   "auto_desc": "P01 (player): moves 5.5 m forward, holds an arm out straight at 0.30 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Helmet_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.55,
+     "travel_dir_deg": -30.0,
+     "turn_deg": -28.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.78,
+      "spin": {
+       "hips_turn": -45.0,
+       "shoulders_turn": -35.0,
+       "over_s": 1.0,
+       "path_turn": 5.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 3.4,
+       "net_m": -2.78
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.987,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Running forward-right, arm reaches out ahead at head height",
+    "desc": "Running diagonally forward-right, he reaches one arm forward and up to about helmet height around 0.25-0.4 s, then keeps running.",
+    "verdict": "usable",
+    "use": "Defender closing on a ball at head height in front of him, e.g. undercutting a route.",
+    "notes": "Swat ~0.25-0.4 s ('arm extended' 0.30 s is right); hand at head height in front, matching the name. Close in look to Swat_Strafe_45_Helmet_v1 (high_Catching_004) but a different take (different speed and path). The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.30 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_JumpHigh_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_JumpHigh_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Run forward and left 6.0 m",
+   "auto_desc": "P01 (player): moves 6.0 m forward and left, holds an arm out straight at 0.43 s, leap at 0.47 s, ends crouched.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_JumpHigh_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.96,
+     "travel_dir_deg": 33.0,
+     "turn_deg": 19.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.43,
+       "low_foot_max": 0.72,
+       "speed": 5.2
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.22,
+      "spin": {
+       "hips_turn": 31.0,
+       "shoulders_turn": 11.0,
+       "over_s": 0.23,
+       "path_turn": 4.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 2.6,
+       "peak_right_ms": 0.0,
+       "net_m": 3.22
+      },
+      "air": {
+       "lower_foot_max": 0.72,
+       "frames_both_up": 13
+      },
+      "arm_straightest": {
+       "ratio": 0.996,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running forward-left, high leap with the arm straight up",
+    "desc": "Running diagonally forward-left, he leaps high (pelvis high ~0.2-0.75 s) with one arm straight up above his head (0.4-0.7 s), lands about 0.85 s into a crouch and stays low.",
+    "verdict": "usable",
+    "use": "Defender leaping to bat a high ball over him while running with a receiver.",
+    "notes": "Swat at the top of the leap ~0.45-0.65 s; hand well above the head. Long hang time. Ends in a low crouch, so blend out early if he must keep running. Similar to Swat_Strafe_135_JumpHigh_v1 but a different take. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "index release 0.27 s"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Strafe_90_Waist_Behind_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Strafe_90_Waist_Behind_v1.png",
+   "sheet_exists": true,
+   "priority": "medium",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "Jog forward and left 1.1 m, turns 74 deg right",
+   "auto_desc": "P01 (player): moves 1.1 m forward and left, turns 74 deg right, holds an arm out straight at 0.13 s, ends standing.",
+   "review_reasons": [
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Strafe_90_Waist_Behind_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatStrafe"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.12,
+     "travel_dir_deg": 50.0,
+     "turn_deg": -74.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.85,
+      "spin": {
+       "hips_turn": -80.0,
+       "shoulders_turn": -63.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.85
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shuffle and low swipe back to his left at waist height, turning right",
+    "desc": "Shuffling a metre forward-left while turning about 75 deg to his right, he bends forward with an arm low, swiping at about waist height back to his left around 0.45-0.75 s, then straightens up and stands.",
+    "verdict": "usable",
+    "use": "Short-zone defender knocking away a low ball thrown behind him as he turns.",
+    "notes": "Swipe ~0.45-0.75 s; the 'arm extended' mark at 0.13 s is an early arm lift at chest height. From ~0.57 s on the poses match Swat_Strafe_135_Waist_Behind_v1 (~0.47 s there) frame-for-frame, with the same path and pelvis curve; this clip is 0.27 s longer. The sheet can't tell whether the arm swing differs before that, so they may be the same take trimmed two ways; cross-check in the editor before keeping both. The swat is drawn only as an arm reach (no ball on the sheet).",
+    "detector_wrong": [
+     "arm extended 0.13 s (swipe ~0.45-0.75 s)",
+     "auto: jog forward and left (it is a turning swat)"
+    ]
+   }
+  }
+ ]
+}

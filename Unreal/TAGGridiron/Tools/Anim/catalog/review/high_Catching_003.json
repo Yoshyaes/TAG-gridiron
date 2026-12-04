@@ -1,0 +1,5329 @@
+{
+ "batch": "high_Catching_003",
+ "priority": "high",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\high_Catching_003.json",
+ "items": [
+  {
+   "capture": "EvenRight_SG_HB_Counter_RH8_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\EvenRight_SG_HB_Counter_RH8_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "P01 (receiver): moves 4.0 m forward, turns 48 deg right, secures the ball at 1.33 s, gets past P02 on his right at 0.97 s, ends standing. P02 (defender): moves 1.5 m backward, turns 87 deg right, misses P01 at 1.23 s, secures the ball at 0.57 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.9,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Counter_RH8_TR_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.99,
+     "travel_dir_deg": -7.0,
+     "turn_deg": -48.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.17,
+       "hands_gap": 0.26
+      },
+      "beats_man": {
+       "t": 0.97,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.42,
+       "past": 4.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.5,
+      "spin": {
+       "hips_turn": -144.0,
+       "shoulders_turn": -108.0,
+       "over_s": 1.4,
+       "path_turn": 124.0,
+       "low_pelvis": 0.65
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.9,
+       "net_m": -0.5
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_EvenRight_SG_HB_Counter_RH8_TR_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.47,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -87.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.57,
+       "hands_together_t": 0.53,
+       "hands_gap": 0.14
+      },
+      "whiff": {
+       "t": 1.23,
+       "on": "P01",
+       "closest": 0.9,
+       "closest_reach": 0.33,
+       "closing_speed": 3.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.1,
+      "spin": {
+       "hips_turn": -95.0,
+       "shoulders_turn": -77.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 2.5,
+       "net_m": 0.1
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.953,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun counter handoff, back takes it on the move",
+    "desc": "The QB (P02) holds the ball at his chest from about 0.5 s; the back (P01) starts beside him, arcs up toward him and takes the ball at the mesh about 0.95-1.0 s, then curves away forward-right and runs on with the ball tucked. The QB turns away and steps back about 1.5 m.",
+    "verdict": "usable",
+    "use": "Shotgun HB counter / run play handoff (QB side), back cutting right.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Real handoff is ~0.95-1.0 s (ball already at P01's belly in the 0.97 s cell), not 'ball secured 1.33 s'. P01 dips at ~1.3 s as he cuts. P01's track fades at ~2.7 s.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 defender (back and QB)",
+     "whiff (P02 at 1.23 s is the QB turning away after the handoff)",
+     "beats man (0.97 s is the mesh, not beating a man)",
+     "ball secured P01 1.33 s (handoff is ~0.97 s)",
+     "ball secured P02 0.57 s (QB just holding the ball before the handoff)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Counter_RH3or5_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Normal_UC_HB_Counter_RH3or5_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.70 s",
+   "auto_desc": "First contact at 1.53 s. P01 (receiver): moves 5.0 m forward, secures the ball at 1.70 s, ends standing. P02 (receiver): moves 6.7 m backward, turns 84 deg right, secures the ball at 2.07 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.53,
+   "key_moments": [
+    {
+     "t": 1.37,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Counter_RH3or5_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.05,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 10.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.7,
+       "hands_together_t": 1.63,
+       "hands_gap": 0.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": 43.0,
+       "shoulders_turn": 24.0,
+       "over_s": 0.57,
+       "path_turn": 100.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 1.3,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.958,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Counter_RH3or5_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.7,
+     "travel_dir_deg": -178.0,
+     "turn_deg": -84.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.07,
+       "hands_together_t": 2.07,
+       "hands_gap": 0.28
+      },
+      "backpedal": {
+       "dist": 6.7
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.24,
+      "spin": {
+       "hips_turn": -187.0,
+       "shoulders_turn": -164.0,
+       "over_s": 1.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.1,
+       "net_m": -0.24
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center counter handoff, back jab-steps then takes it",
+    "desc": "The back (P01) stands, takes a counter jab/crouch step at about 0.6-1.0 s, then runs forward and takes the handoff from the QB (P02) at about 1.5 s, ball at his belly by 1.7 s, and runs on forward-left. The QB comes back toward him from the right and keeps backing away after the mesh.",
+    "verdict": "usable",
+    "use": "Under-center HB counter handoff, back side; run left.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.53 s (first contact), ball secured 1.70 s is close. The QB is outside the zoomed cells before 1.37 s so his ball is not drawn early. 'ball secured P02 2.07 s' is the QB's empty-hand fake. P01 bone pop: the 0.97 s top view shows a leg flung out to his back-left that may be it; cannot confirm on the sheet.",
+    "detector_wrong": [
+     "role: P02 receiver (QB)",
+     "ball secured P02 2.07 s (QB fake after handoff)",
+     "auto: catch running"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Inside_Zone_RH2or4_TR_Dropback_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Normal_UC_HB_Inside_Zone_RH2or4_TR_Dropback_v2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 3.17,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.5 s, the defender stays up",
+   "auto_desc": "P01 (receiver): moves 5.9 m forward, secures the ball at 1.53 s, ends standing. P02 (defender): moves 7.1 m backward, turns 83 deg right, misses P01 at 1.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.43,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_Dropback_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "RB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.87,
+     "travel_dir_deg": 25.0,
+     "turn_deg": 16.0,
+     "peak_speed": 6.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.53,
+       "hands_together_t": 1.43,
+       "hands_gap": 0.21
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.45,
+      "spin": {
+       "hips_turn": 34.0,
+       "shoulders_turn": 18.0,
+       "over_s": 0.53,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.3,
+       "net_m": 2.45
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Inside_Zone_RH2or4_TR_Dropback_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 7.13,
+     "travel_dir_deg": 164.0,
+     "turn_deg": -83.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.43,
+       "on": "P01",
+       "closest": 0.86,
+       "closest_reach": 0.33,
+       "closing_speed": 8.1
+      },
+      "backpedal": {
+       "dist": 7.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.01,
+      "spin": {
+       "hips_turn": -229.0,
+       "shoulders_turn": -226.0,
+       "over_s": 1.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 2.7,
+       "net_m": 2.01
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center inside zone handoff, back runs forward-left",
+    "desc": "The back (P01) stands, then runs forward and slightly left; the QB (P02) comes back from the right, turns, and hands the ball off at about 1.43-1.5 s, ball tucked at P01's belly by 1.53 s. P01 runs on; the QB keeps going back with a fake.",
+    "verdict": "usable",
+    "use": "Under-center HB inside zone handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Ball secured 1.53 s matches the mesh. The QB's 'whiff' at 1.43 s is the handoff itself.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 defender (back and QB)",
+     "whiff (P02 at 1.43 s is the handoff)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Power_RH2_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Normal_UC_HB_Power_RH2_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.4 s, the defender stays up",
+   "auto_desc": "First contact at 1.27 s. P01 (receiver): moves 5.9 m forward, secures the ball at 1.40 s, ends standing. P02 (defender): moves 6.2 m backward, turns 289 deg left, spin at 1.03 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.27,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.0,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH2_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.94,
+     "travel_dir_deg": -10.0,
+     "turn_deg": -1.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.24
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.03,
+      "spin": {
+       "hips_turn": -29.0,
+       "shoulders_turn": -10.0,
+       "over_s": 0.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.5,
+       "net_m": -1.03
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH2_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.19,
+     "travel_dir_deg": -173.0,
+     "turn_deg": 289.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.03,
+       "turn": 294.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.1
+      },
+      "backpedal": {
+       "dist": 6.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.78,
+      "spin": {
+       "hips_turn": 294.0,
+       "shoulders_turn": 302.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.7
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 3.8,
+       "net_m": -0.78
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center power handoff, back runs forward",
+    "desc": "The back (P01) starts upright, drives forward from about 0.7 s and takes the handoff from the QB (P02) at about 1.27-1.4 s, ball at his belly at 1.4 s, then runs straight on. The QB turns back to meet him (a reverse pivot) and backs away after the mesh.",
+    "verdict": "usable",
+    "use": "Under-center HB power handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.27-1.4 s; 'ball secured 1.40 s' is right. The QB's 'spin' is his pivot to hand off and turn away, not a spin move.",
+    "detector_wrong": [
+     "role: P02 defender (QB)",
+     "spin (QB's handoff pivot)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Power_RH3_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Normal_UC_HB_Power_RH3_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.77,
+   "n_men": 2,
+   "auto_title": "Spin: the receiver turns 388 deg clockwise, ends 1.2 m to his left",
+   "auto_desc": "First contact at 1.30 s. P01 (receiver): moves 9.6 m forward, secures the ball at 1.43 s, ends standing. P02 (receiver): moves 6.5 m backward, turns 441 deg right, spin at 1.17 s, secures the ball at 1.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.3,
+   "key_moments": [
+    {
+     "t": 0.83,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH3_TR_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.56,
+     "travel_dir_deg": 9.0,
+     "turn_deg": 5.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.43,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.53,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": 11.0,
+       "over_s": 0.83,
+       "path_turn": 10.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.1,
+       "net_m": 1.53
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.947,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Power_RH3_TR_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.53,
+     "travel_dir_deg": 169.0,
+     "turn_deg": -441.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.87,
+       "hands_together_t": 1.87,
+       "hands_gap": 0.27
+      },
+      "spin": {
+       "t": 1.17,
+       "turn": -388.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 3.2
+      },
+      "backpedal": {
+       "dist": 6.53
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.22,
+      "spin": {
+       "hips_turn": -388.0,
+       "shoulders_turn": -381.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 1.9,
+       "net_m": 1.22
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center power handoff, back runs 9 m forward",
+    "desc": "The back (P01) starts upright, drives forward from about 0.6 s, meets the QB (P02) at 1.3 s and has the ball at his belly by 1.43 s, then runs straight on about 9 m. The QB pivots back to him and goes back after the mesh.",
+    "verdict": "usable",
+    "use": "Under-center HB power handoff, long run-out.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.3-1.43 s. 'ball secured P02 1.87 s' is not a real event (the QB is already gone from the cells; the marker drawn from 1.87 s on is P01's tucked ball). QB 'spin' is his handoff pivot.",
+    "detector_wrong": [
+     "role: P02 receiver (QB)",
+     "spin (QB's handoff pivot)",
+     "ball secured P02 1.87 s",
+     "auto: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Normal_UC_HB_Pump_Draw_RH1_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Normal_UC_HB_Pump_Draw_RH1_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.23,
+   "n_men": 2,
+   "auto_title": "Spin: the carrier turns 327 deg clockwise, ends 0.9 m to his left",
+   "auto_desc": "First contact at 1.80 s. P01 (receiver): moves 5.9 m forward, secures the ball at 1.97 s, ends standing. P02 (carrier): moves 6.7 m backward, turns 429 deg right, spin at 1.87 s, holds an arm out straight at 1.53 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.8,
+   "key_moments": [
+    {
+     "t": 1.53,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.67,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Pump_Draw_RH1_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.9,
+     "travel_dir_deg": 7.0,
+     "turn_deg": -1.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.97,
+       "hands_together_t": 1.93,
+       "hands_gap": 0.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.69,
+      "spin": {
+       "hips_turn": -25.0,
+       "shoulders_turn": -4.0,
+       "over_s": 0.5,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.8,
+       "net_m": 0.69
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Normal_UC_HB_Pump_Draw_RH1_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.65,
+     "travel_dir_deg": 172.0,
+     "turn_deg": -429.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.87,
+       "turn": -327.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.9
+      },
+      "arm_extended": {
+       "t": 1.53,
+       "arm": "R",
+       "hold_s": 0.17
+      },
+      "backpedal": {
+       "dist": 6.65
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.94,
+      "spin": {
+       "hips_turn": -327.0,
+       "shoulders_turn": -321.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 2.3,
+       "net_m": 0.94
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-center draw handoff after a QB fake",
+    "desc": "The back (P01) stays put in his stance until about 1.1 s, then runs forward; the QB (P02) comes back holding the ball at his chest with an arm out (pump/show pass at ~1.5 s), then hands off at about 1.8-1.9 s. P01 has the ball at his belly by 1.97 s and runs on; the QB turns and backs away.",
+    "verdict": "usable",
+    "use": "Under-center HB draw (delayed handoff after showing pass).",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.8-1.9 s; 'ball secured 1.97 s' is close. The QB's 'spin' at 1.87 s is his turn away after handing off. The pump itself is small on the sheet (arm out at 1.53 s).",
+    "detector_wrong": [
+     "role: P01 receiver / P02 carrier (back and QB)",
+     "spin (QB turning away after the handoff)",
+     "auto: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Counter_RH4or6_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Counter_RH4or6_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 2,
+   "auto_title": "Spin: the receiver turns 272 deg counter-clockwise, keeps his line",
+   "auto_desc": "First contact at 1.37 s. P01 (receiver): moves 2.9 m forward, secures the ball at 1.47 s, ends crouched. P02 (receiver): moves 4.0 m backward, turns 286 deg left, spin at 1.17 s, secures the ball at 2.13 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.37,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Counter_RH4or6_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.91,
+     "travel_dir_deg": -15.0,
+     "turn_deg": -20.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.47,
+       "hands_together_t": 1.47,
+       "hands_gap": 0.24
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.77,
+      "spin": {
+       "hips_turn": -33.0,
+       "shoulders_turn": -27.0,
+       "over_s": 0.67,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.7,
+       "net_m": -0.77
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.939,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Counter_RH4or6_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.03,
+     "travel_dir_deg": 175.0,
+     "turn_deg": 286.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.13,
+       "hands_together_t": 2.13,
+       "hands_gap": 0.25
+      },
+      "spin": {
+       "t": 1.17,
+       "turn": 272.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 1.9
+      },
+      "backpedal": {
+       "dist": 4.03
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.39,
+      "spin": {
+       "hips_turn": 272.0,
+       "shoulders_turn": 287.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.1,
+       "net_m": 0.39
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.961,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol counter handoff, back runs forward-right",
+    "desc": "The QB (P02) holds the ball at his chest from about 0.6 s and turns back toward the back (P01), who jab-steps and then comes forward; the handoff is at about 1.37-1.47 s and P01 runs on forward-right with the ball tucked. The QB turns away and backs off carrying out a fake.",
+    "verdict": "usable",
+    "use": "Pistol HB counter handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. After the mesh the QB keeps his hands together at his chest and backs away (the 'Dropback' fake), so a second ball marker is drawn on him; there is only one ball. Mesh ~1.37-1.47 s; 'ball secured P01 1.47 s' is right. 'ball secured P02 2.13 s' is the QB's fake. QB 'spin' is his turn to hand off.",
+    "detector_wrong": [
+     "role: P02 receiver (QB)",
+     "spin (QB's handoff turn)",
+     "ball secured P02 2.13 s (QB fake)",
+     "auto: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Dive_RH1_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Dive_RH1_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.2,
+   "n_men": 2,
+   "auto_title": "Catch running, ball secured at 1.50 s",
+   "auto_desc": "First contact at 1.43 s. P01 (receiver): moves 4.3 m forward, secures the ball at 1.50 s, ends standing. P02 (carrier): moves 5.0 m backward, turns 80 deg right, holds an arm out straight at 1.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.43,
+   "key_moments": [
+    {
+     "t": 1.17,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Dive_RH1_TR_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.31,
+     "travel_dir_deg": 11.0,
+     "turn_deg": 4.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.5,
+       "hands_together_t": 1.5,
+       "hands_gap": 0.19
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.79,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 25.0,
+       "over_s": 0.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.1,
+       "net_m": 0.79
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.9,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Dive_RH1_TR_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.97,
+     "travel_dir_deg": 180.0,
+     "turn_deg": -80.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.17,
+       "arm": "R",
+       "hold_s": 0.23
+      },
+      "backpedal": {
+       "dist": 4.97
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.02,
+      "spin": {
+       "hips_turn": -178.0,
+       "shoulders_turn": -181.0,
+       "over_s": 1.37,
+       "path_turn": 0.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 3.1,
+       "net_m": 0.02
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol dive handoff, back runs straight ahead",
+    "desc": "The QB (P02) holds the ball at his chest from 0.7 s and turns to present it; the back (P01) runs straight forward and takes it at about 1.43-1.5 s, then runs on with the ball tucked. The QB turns away and backs off.",
+    "verdict": "usable",
+    "use": "Pistol HB dive handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.43-1.5 s; 'ball secured 1.50 s' is right (both men show the ball at 1.43-1.50 s, the exchange). The QB's 'arm extended' 1.17 s is him holding the ball out for the mesh. P01 bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 carrier (back and QB)",
+     "auto: catch running"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Draw_RH0_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Draw_RH0_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 4,
+   "len_s": 3.23,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 2.3 s, the defender stays up",
+   "auto_desc": "P01 (defender): moves 3.3 m forward, misses P02 at 1.80 s, ends standing. P02 (receiver): moves 3.4 m backward, turns 102 deg right, secures the ball at 2.30 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.3,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Draw_RH0_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "RB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 3.32,
+     "travel_dir_deg": -13.0,
+     "turn_deg": -13.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.8,
+       "on": "P02",
+       "closest": 0.79,
+       "closest_reach": 0.34,
+       "closing_speed": 4.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.74,
+      "spin": {
+       "hips_turn": -19.0,
+       "shoulders_turn": 3.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 1.2,
+       "net_m": -0.74
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Draw_RH0_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "QB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 3.36,
+     "travel_dir_deg": 173.0,
+     "turn_deg": -102.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.3,
+       "hands_together_t": 2.2,
+       "hands_gap": 0.24
+      },
+      "backpedal": {
+       "dist": 3.36
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.44,
+      "spin": {
+       "hips_turn": -146.0,
+       "shoulders_turn": -143.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": 0.44
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.953,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol draw handoff (take 1)",
+    "desc": "The QB (P02) holds the ball from about 0.7 s and turns to his right; the back (P01) steps right, waits, then runs forward under the QB and takes the ball at about 1.8-1.9 s, running on with it tucked. The QB turns away and backs off with an empty-hand fake.",
+    "verdict": "usable",
+    "use": "Pistol HB draw handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. After the mesh the QB keeps his hands together at his chest and backs away (the 'Dropback' fake), so a second ball marker is drawn on him; there is only one ball. Mesh ~1.8-1.9 s (the 'whiff' at 1.80 s is the exchange); ball at P01 by 2.13 s. 'ball secured P02 2.30 s' is the QB's fake. Very close to Pistol_HB_Draw_RH0_Dropback_v2 (same play, mesh ~0.1 s earlier there); this is the one already played in CPU games.",
+    "detector_wrong": [
+     "role: P01 defender / P02 receiver (back and QB)",
+     "whiff (P01 at 1.80 s is the handoff)",
+     "ball secured P02 2.30 s (QB fake; handoff ~1.85 s)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Draw_RH0_Dropback_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Draw_RH0_Dropback_v2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.23,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.8 s, the defender stays up",
+   "auto_desc": "P01 (receiver): moves 3.9 m forward, secures the ball at 1.80 s, ends standing. P02 (defender): moves 4.4 m backward, turns 96 deg right, misses P01 at 1.70 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.7,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Draw_RH0_Dropback_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.94,
+     "travel_dir_deg": -12.0,
+     "turn_deg": -13.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.8,
+       "hands_together_t": 1.73,
+       "hands_gap": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.79,
+      "spin": {
+       "hips_turn": -22.0,
+       "shoulders_turn": 5.0,
+       "over_s": 0.83,
+       "path_turn": 24.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.8,
+       "net_m": -0.79
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.94,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Draw_RH0_Dropback_v2__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.41,
+     "travel_dir_deg": 176.0,
+     "turn_deg": -96.0,
+     "peak_speed": 3.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.7,
+       "on": "P01",
+       "closest": 0.82,
+       "closest_reach": 0.33,
+       "closing_speed": 5.0
+      },
+      "backpedal": {
+       "dist": 4.41
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.29,
+      "spin": {
+       "hips_turn": -148.0,
+       "shoulders_turn": -157.0,
+       "over_s": 1.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.3,
+       "peak_right_ms": 2.9,
+       "net_m": 0.29
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.959,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol draw handoff (take 2)",
+    "desc": "Same play as take 1: the QB (P02) holds the ball and turns right; the back (P01) steps right, then runs forward and takes the ball at about 1.7-1.8 s and runs on. The QB turns away and backs off.",
+    "verdict": "usable",
+    "use": "Pistol HB draw handoff (variation of v1).",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.7-1.8 s; 'ball secured 1.80 s' is right. Near-identical to v1; keep as a variation, not needed if only one draw is wanted.",
+    "detector_wrong": [
+     "role: P01 receiver / P02 defender (back and QB)",
+     "whiff (P02 at 1.70 s is the handoff)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Power_RH3_TR_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Power_RH3_TR_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "First contact at 1.23 s. P01 (receiver): moves 5.1 m forward, secures the ball at 1.30 s, gets past P02 on his left at 1.43 s, ends standing. P02 (defender): moves 2.7 m backward, turns 88 deg right, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.23,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Power_RH3_TR_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.1,
+     "travel_dir_deg": 8.0,
+     "turn_deg": 24.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.3,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.24
+      },
+      "beats_man": {
+       "t": 1.43,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.75,
+       "past": 3.78
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.72,
+      "spin": {
+       "hips_turn": 60.0,
+       "shoulders_turn": 42.0,
+       "over_s": 0.8,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.4,
+       "net_m": 0.72
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.979,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Power_RH3_TR_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.68,
+     "travel_dir_deg": 179.0,
+     "turn_deg": -88.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.68
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.06,
+      "spin": {
+       "hips_turn": -210.0,
+       "shoulders_turn": -206.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 2.9,
+       "net_m": 0.06
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.946,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol power handoff, back runs forward",
+    "desc": "The QB (P02) holds the ball at his chest from about 1.0 s and turns to the back; the back (P01) runs forward, takes the ball at about 1.23-1.3 s and runs on with it tucked. The QB turns away and backs off with a fake.",
+    "verdict": "usable",
+    "use": "Pistol HB power handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. After the mesh the QB keeps his hands together at his chest and backs away (the 'Dropback' fake), so a second ball marker is drawn on him; there is only one ball. Mesh ~1.23-1.3 s; 'ball secured 1.30 s' is right. 'beats man' 1.43 s is just P01 running past the QB after the mesh. P01 bone pop not visible on the sheet.",
+    "detector_wrong": [
+     "role: P02 defender (QB)",
+     "beats man (running past his own QB after the handoff)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Power_RH4_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_HB_Power_RH4_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.77,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.9 s, the defender stays up",
+   "auto_desc": "First contact at 1.20 s. P01 (defender): moves 3.5 m forward, gets past P02 on his right at 1.37 s, ends standing. P02 (receiver): moves 3.9 m backward, turns 308 deg left, spin at 1.13 s, secures the ball at 1.87 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.2,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Power_RH4_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.55,
+     "travel_dir_deg": -16.0,
+     "turn_deg": -4.0,
+     "peak_speed": 4.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 1.37,
+       "man": "P02",
+       "side": "right",
+       "lateral": -0.64,
+       "past": 2.5
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.0,
+      "spin": {
+       "hips_turn": -57.0,
+       "shoulders_turn": -57.0,
+       "over_s": 0.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.0,
+       "net_m": -1.0
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.935,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Power_RH4_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.88,
+     "travel_dir_deg": 178.0,
+     "turn_deg": 308.0,
+     "peak_speed": 3.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.87,
+       "hands_together_t": 1.87,
+       "hands_gap": 0.31
+      },
+      "spin": {
+       "t": 1.13,
+       "turn": 281.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 1.8
+      },
+      "backpedal": {
+       "dist": 3.88
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.15,
+      "spin": {
+       "hips_turn": 281.0,
+       "shoulders_turn": 295.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 3.2,
+       "net_m": 0.15
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol power handoff, back runs forward-right",
+    "desc": "The back (P01) dips into a quick start at about 0.6 s, runs forward and takes the handoff from the QB (P02) at about 1.2-1.37 s, then runs on forward-right with the ball tucked. The QB turns to hand off and backs away with a fake.",
+    "verdict": "usable",
+    "use": "Pistol HB power handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. After the mesh the QB keeps his hands together at his chest and backs away (the 'Dropback' fake), so a second ball marker is drawn on him; there is only one ball. Mesh ~1.2-1.37 s; ball first drawn at P01 at 1.37 s. 'ball secured P02 1.87 s' is the QB's fake. 'beats man' is P01 running past his own QB.",
+    "detector_wrong": [
+     "role: P01 defender / P02 receiver (back and QB)",
+     "spin (QB's handoff turn)",
+     "beats man",
+     "ball secured P02 1.87 s (QB fake; handoff ~1.3 s)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_Inside_Zone_RH3or5_TL_Dropback_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_Inside_Zone_RH3or5_TL_Dropback_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 6,
+   "len_s": 3.13,
+   "n_men": 2,
+   "auto_title": "Spin: the receiver turns 274 deg counter-clockwise, keeps his line",
+   "auto_desc": "First contact at 1.27 s. P01 (receiver): moves 5.5 m forward and left, juke at 1.67 s, secures the ball at 1.33 s, gets past P02 on his left at 1.40 s, ends standing. P02 (receiver): moves 3.2 m backward, turns 291 deg left, spin at 1.23 s, secures the ball at 2.20 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": 1.27,
+   "key_moments": [
+    {
+     "t": 1.23,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.2,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_Inside_Zone_RH3or5_TL_Dropback_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 3,
+     "positions_seen": {
+      "RB": 3
+     },
+     "end_state": "standing",
+     "travel_m": 5.51,
+     "travel_dir_deg": 33.0,
+     "turn_deg": 10.0,
+     "peak_speed": 5.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 1.67,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.5,
+       "forward_speed": 5.4,
+       "speed": 5.6,
+       "net_lateral_m": 3.01
+      },
+      "beats_man": {
+       "t": 1.4,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.91,
+       "past": 3.25
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.01,
+      "spin": {
+       "hips_turn": 46.0,
+       "shoulders_turn": 28.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.5,
+       "net_m": 3.01
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.948,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_Inside_Zone_RH3or5_TL_Dropback_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 3,
+     "positions_seen": {
+      "QB": 3
+     },
+     "end_state": "standing",
+     "travel_m": 3.21,
+     "travel_dir_deg": 176.0,
+     "turn_deg": 291.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 2.2,
+       "hands_together_t": 2.03,
+       "hands_gap": 0.25
+      },
+      "spin": {
+       "t": 1.23,
+       "turn": 274.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": null,
+       "speed": 1.6
+      },
+      "backpedal": {
+       "dist": 3.21
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.22,
+      "spin": {
+       "hips_turn": 274.0,
+       "shoulders_turn": 283.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 2.5,
+       "net_m": 0.22
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol inside zone handoff, back bends it forward-left",
+    "desc": "The QB (P02) has the ball from about 0.7 s and turns back to the back (P01), who runs forward-left and takes it at about 1.27-1.33 s, then presses and bends his run upfield to his left. The QB turns away and backs off with a fake.",
+    "verdict": "usable",
+    "use": "Pistol HB inside zone handoff.",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. After the mesh the QB keeps his hands together at his chest and backs away (the 'Dropback' fake), so a second ball marker is drawn on him; there is only one ball. Mesh ~1.27-1.33 s; 'ball secured P01 1.33 s' is right. The 1.67 s 'juke' is at most a small cut upfield after the mesh. 'ball secured P02 2.20 s' is the QB's fake.",
+    "detector_wrong": [
+     "role: P02 receiver (QB)",
+     "spin (QB's handoff turn)",
+     "beats man",
+     "ball secured P02 2.20 s (QB fake)",
+     "auto: spin"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_Strong_PowerLt_Dropback_RB_Inside_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Pistol_Strong_PowerLt_Dropback_RB_Inside_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.0,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.3 s, the defender stays up",
+   "auto_desc": "First contact at 1.30 s. P01 (receiver): moves 4.2 m forward, secures the ball at 1.33 s, ends crouched. P02 (defender): moves 4.2 m backward, turns 439 deg right, spin at 1.50 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.3,
+   "key_moments": [
+    {
+     "t": 1.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.5,
+     "what": "spin",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_Strong_PowerLt_Dropback_RB_Inside_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.15,
+     "travel_dir_deg": 11.0,
+     "turn_deg": 1.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.33,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.32
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.77,
+      "spin": {
+       "hips_turn": -20.0,
+       "shoulders_turn": -20.0,
+       "over_s": 0.4,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 0.0,
+       "net_m": 0.77
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.967,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_Strong_PowerLt_Dropback_RB_Inside_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.16,
+     "travel_dir_deg": 172.0,
+     "turn_deg": -439.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.5,
+       "turn": -399.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 2.1
+      },
+      "backpedal": {
+       "dist": 4.16
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.57,
+      "spin": {
+       "hips_turn": -399.0,
+       "shoulders_turn": -392.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 2.9,
+       "peak_right_ms": 1.0,
+       "net_m": 0.57
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.853,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol strong power handoff, back runs forward",
+    "desc": "The back (P01) steps up, then runs forward and takes the ball from the QB (P02) at about 1.3 s; he runs on straight with the ball tucked. The QB turns away after the mesh and backs off.",
+    "verdict": "usable",
+    "use": "Pistol HB power handoff (strong side).",
+    "notes": "Not a catch: this is a QB-to-HB handoff filed under Catching. P01 is the running back (named back), P02 the quarterback (named QB); the detector's receiver/defender roles are wrong. Mesh ~1.3 s; 'ball secured 1.33 s' is right. The QB's 'spin' at 1.5 s is him turning away after handing off.",
+    "detector_wrong": [
+     "role: P02 defender (QB)",
+     "spin (QB turning away)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "SPCI_AboveHead_Spin180_Catch_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SPCI_AboveHead_Spin180_Catch_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Turns 188 deg left in place",
+   "auto_desc": "P01 (player): moves 0.6 m forward, turns 188 deg left, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 199 deg in 0.9 s (shoulders 200, path turns 0)",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_SPCI_AboveHead_Spin180_Catch_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackCatchHigh"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.6,
+     "travel_dir_deg": 4.0,
+     "turn_deg": 188.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 0.04,
+      "spin": {
+       "hips_turn": 199.0,
+       "shoulders_turn": 200.0,
+       "over_s": 0.9,
+       "path_turn": 0.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.7,
+       "net_m": 0.04
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.965,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Turn-around catch above the head, in place",
+    "desc": "Standing with his back to the passer, he turns about 180 degrees to his left in place (0.3-0.75 s), raises both hands above his head as he comes round, catches it above his head at about 0.6-0.75 s and brings it down to his chest by about 1.0-1.2 s, ending crouched facing the passer.",
+    "verdict": "usable",
+    "use": "Receiver turning around to catch a high ball (comeback/hitch/back-shoulder throw arriving above the head).",
+    "notes": "Name matches: 'Spin180' is the 180 turn-around, hands meet the ball above the head. Real catch ~0.6-0.75 s; no 'ball secured' moment is marked and the ball is first drawn at the chest at 1.20 s. Hardly moves (0.6 m).",
+    "detector_wrong": [
+     "name vs motion: named a spin (the 180-degree turn-around is what the name means)"
+    ]
+   }
+  },
+  {
+   "capture": "SPCI_Waist_Spin180_Catch_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\SPCI_Waist_Spin180_Catch_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 10,
+   "len_s": 2.37,
+   "n_men": 1,
+   "auto_title": "In place, ends standing",
+   "auto_desc": "P01 (player): holds an arm out straight at 1.27 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 199 deg in 1.6 s (shoulders 195, path turns 0)"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "receiver",
+     "asset": "A_TAG_Pack_SPCI_Waist_Spin180_Catch_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackCatchLow"
+     ],
+     "played": 10,
+     "positions_seen": {
+      "RB": 9,
+      "WR": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.16,
+     "travel_dir_deg": null,
+     "turn_deg": -12.0,
+     "peak_speed": 1.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.27,
+       "arm": "L",
+       "hold_s": 0.17
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.0,
+      "spin": {
+       "hips_turn": -199.0,
+       "shoulders_turn": -195.0,
+       "over_s": 1.57,
+       "path_turn": 0.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.6,
+       "net_m": -0.0
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Turn-around catch at the waist, then turn back upfield",
+    "desc": "Facing away from the passer, he turns about 180 degrees to his right (0.27-0.77 s), crouches and catches it low in front at waist height at about 0.8-1.0 s, then turns back round 180 degrees (1.3-2.0 s) and tucks the ball at his waist facing his original direction.",
+    "verdict": "usable",
+    "use": "Receiver with his back to the QB turning to catch a low ball, then turning back upfield (curl / hitch on a low throw).",
+    "notes": "Hands meet the ball at about waist height, matching the name. Real catch ~0.8-1.0 s; there is no 'ball secured' moment and the ball is first drawn at his waist at 2.07 s. A ball marker is drawn alone about half a metre behind him at chest height in the 0.00 s cell (not in his hands) - probably the capture's ball prop; ignore it. Net facing change is ~0 (turns round and back).",
+    "detector_wrong": [
+     "name vs motion: named a spin (the 180 turn-around and back is what the name means)",
+     "auto: in place, nothing happens"
+    ]
+   }
+  },
+  {
+   "capture": "Split_Pro_3pt_Draw_Rt_PA_Dropback",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Split_Pro_3pt_Draw_Rt_PA_Dropback.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 3.2,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.7 s, the defender stays up",
+   "auto_desc": "P01 (defender): moves 5.7 m backward, turns 88 deg right, misses P02 at 1.80 s, ends standing. P02 (receiver): moves 5.9 m forward, juke at 0.83 s, secures the ball at 1.73 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.67,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.73,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.8,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_Draw_Rt_PA_Dropback__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.69,
+     "travel_dir_deg": -179.0,
+     "turn_deg": -88.0,
+     "peak_speed": 3.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.8,
+       "on": "P02",
+       "closest": 0.69,
+       "closest_reach": 0.34,
+       "closing_speed": 4.3
+      },
+      "backpedal": {
+       "dist": 5.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.13,
+      "spin": {
+       "hips_turn": -128.0,
+       "shoulders_turn": -110.0,
+       "over_s": 1.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.71
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.0,
+       "net_m": -0.13
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Split_Pro_3pt_Draw_Rt_PA_Dropback__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "RB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.89,
+     "travel_dir_deg": 21.0,
+     "turn_deg": -10.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.73,
+       "hands_together_t": 1.73,
+       "hands_gap": 0.24
+      },
+      "juke": {
+       "t": 0.83,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.2,
+       "forward_speed": 1.1,
+       "speed": 2.4,
+       "net_lateral_m": 2.12
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.12,
+      "spin": {
+       "hips_turn": -24.0,
+       "shoulders_turn": -2.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.82
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.0,
+       "net_m": 2.12
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Split-back draw handoff from a three-point stance",
+    "desc": "Here P01 is the QB: he holds the ball from the snap and drops back facing the back while P02 (back) comes out of a three-point stance, runs up and then forward; the handoff is at about 1.73-1.8 s and P02 runs on forward with the ball. The QB keeps backing away with his hands at his chest (play-action fake).",
+    "verdict": "usable",
+    "use": "Pro/split-back HB draw handoff, QB side with a play-action fake after.",
+    "notes": "Not a catch: QB-to-HB handoff filed under Catching. Roles here are P01 = QB, P02 = back (the names in the legend are right; the detector's defender/receiver are wrong). Mesh ~1.73-1.8 s; 'ball secured P02 1.73 s' is right. The QB keeps a ball marker after the mesh because his hands stay together at his chest (fake). The 0.83 s 'juke' is the back turning out of his stance.",
+    "detector_wrong": [
+     "role: P01 defender / P02 receiver (QB and back)",
+     "whiff (P01 at 1.80 s is the handoff)",
+     "juke (back coming out of his stance)",
+     "auto: contested catch"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_0_AboveHead_ReachSide",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_0_AboveHead_ReachSide.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.67,
+   "n_men": 1,
+   "auto_title": "Jog backward 3.3 m",
+   "auto_desc": "P01 (player): moves 3.3 m backward, holds an arm out straight at 0.20 s, leap at 0.37 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_0_AboveHead_ReachSide__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "LB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 3.31,
+     "travel_dir_deg": -156.0,
+     "turn_deg": -1.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.37,
+       "air_s": 0.1,
+       "low_foot_max": 0.36,
+       "speed": 2.4
+      },
+      "arm_extended": {
+       "t": 0.2,
+       "arm": "L",
+       "hold_s": 0.33
+      },
+      "backpedal": {
+       "dist": 3.31
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.35,
+      "spin": {
+       "hips_turn": -47.0,
+       "shoulders_turn": -47.0,
+       "over_s": 0.8,
+       "path_turn": 8.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.0,
+       "net_m": -1.35
+      },
+      "air": {
+       "lower_foot_max": 0.36,
+       "frames_both_up": 3
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, hop and one-arm swat above the head",
+    "desc": "Backpedalling, the defender hops (pelvis up to ~1.1 m) at about 0.2-0.4 s and reaches one arm up above his head and out in front/to the side to bat the ball; he lands and keeps backpedalling, hips turned slightly right, then squares up again.",
+    "verdict": "usable",
+    "use": "Off-coverage defender breaking up a throw in front of him at head height while backpedalling.",
+    "notes": "Swat moment ~0.35-0.4 s (the 'leap'). Quality flag 'release at end' not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_45_AboveHead",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_45_AboveHead.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 1,
+   "auto_title": "Jog back and right 2.8 m, turns 66 deg left",
+   "auto_desc": "P01 (player): moves 2.8 m back and right, turns 66 deg left, holds an arm out straight at 0.43 s, leap at 0.37 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_45_AboveHead__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.75,
+     "travel_dir_deg": -132.0,
+     "turn_deg": 66.0,
+     "peak_speed": 2.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.37,
+       "air_s": 0.17,
+       "low_foot_max": 0.35,
+       "speed": 2.1
+      },
+      "arm_extended": {
+       "t": 0.43,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.02,
+      "spin": {
+       "hips_turn": 81.0,
+       "shoulders_turn": 66.0,
+       "over_s": 1.13,
+       "path_turn": 58.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.1,
+       "net_m": -2.02
+      },
+      "air": {
+       "lower_foot_max": 0.35,
+       "frames_both_up": 5
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, jump and swat above the head to his front-left",
+    "desc": "Backpedalling back and to his right, he jumps at about 0.15-0.45 s and stretches one arm high above his head toward his front-left to bat the ball, lands by 0.7 s and turns about 66 degrees to his left, drifting back.",
+    "verdict": "usable",
+    "use": "Backpedalling defender deflecting a high throw coming in at an angle on his left.",
+    "notes": "Swat moment ~0.37-0.45 s. Ends turned 66 degrees left of his start facing.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_45_AboveHead_ReachSide",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_45_AboveHead_ReachSide.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Jog backward 2.5 m",
+   "auto_desc": "P01 (player): moves 2.5 m backward, holds an arm out straight at 0.27 s, leap at 0.37 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_45_AboveHead_ReachSide__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "LB": 2
+     },
+     "end_state": "crouched",
+     "travel_m": 2.48,
+     "travel_dir_deg": -159.0,
+     "turn_deg": 14.0,
+     "peak_speed": 3.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.37,
+       "air_s": 0.17,
+       "low_foot_max": 0.34,
+       "speed": 2.5
+      },
+      "arm_extended": {
+       "t": 0.27,
+       "arm": "R",
+       "hold_s": 0.17
+      },
+      "backpedal": {
+       "dist": 2.48
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.9,
+      "spin": {
+       "hips_turn": 27.0,
+       "shoulders_turn": 6.0,
+       "over_s": 0.37,
+       "path_turn": 8.0,
+       "low_pelvis": 1.07
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.2,
+       "net_m": -0.9
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 5
+      },
+      "arm_straightest": {
+       "ratio": 0.976,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, hop and reach-up swat, lands in stance",
+    "desc": "Backpedalling straight back, he hops up at about 0.1-0.4 s with one arm straight up and then reaching up and out to his front-left (0.27-0.6 s), lands crouched in a backpedal stance and keeps backpedalling.",
+    "verdict": "usable",
+    "use": "Backpedalling defender deflecting a high ball slightly to his side.",
+    "notes": "Swat moment ~0.3-0.4 s. Similar to Swat_Backpedal_45_AboveHead but stays square and ends crouched.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Backpedal_45_Jump_ReachSide",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Backpedal_45_Jump_ReachSide.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Jog backward 4.3 m",
+   "auto_desc": "P01 (player): moves 4.3 m backward, holds an arm out straight at 0.47 s, leap at 0.57 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Backpedal_45_Jump_ReachSide__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatBack"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "LB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 4.35,
+     "travel_dir_deg": -166.0,
+     "turn_deg": 5.0,
+     "peak_speed": 2.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.3,
+       "low_foot_max": 0.55,
+       "speed": 2.4
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "R",
+       "hold_s": 0.4
+      },
+      "backpedal": {
+       "dist": 4.35
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.05,
+      "spin": {
+       "hips_turn": 27.0,
+       "shoulders_turn": 5.0,
+       "over_s": 0.37,
+       "path_turn": 5.0,
+       "low_pelvis": 1.14
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 0.0,
+       "net_m": -1.05
+      },
+      "air": {
+       "lower_foot_max": 0.55,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Backpedal, full jump and swat above the head",
+    "desc": "Backpedalling, he takes off at about 0.35 s into a full jump (pelvis above 1.2 m for ~0.3 s), arm straight up above his head at 0.47-0.57 s then reaching out to his front-left, lands by 0.8 s and keeps backpedalling to 2.2 s.",
+    "verdict": "usable",
+    "use": "Backpedalling defender leaping to deflect a high throw over him.",
+    "notes": "Swat at the top of the jump ~0.5-0.57 s. Long backpedal tail after landing.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_0_Above_Head_Side_v02",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_0_Above_Head_Side_v02.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 3,
+   "len_s": 1.4,
+   "n_men": 1,
+   "auto_title": "Run forward 6.2 m",
+   "auto_desc": "P01 (player): moves 6.2 m forward, holds an arm out straight at 0.30 s, leap at 0.40 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_0_Above_Head_Side_v02__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 3,
+     "positions_seen": {
+      "LB": 2,
+      "DT": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.21,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 2.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.4,
+       "air_s": 0.07,
+       "low_foot_max": 0.29,
+       "speed": 5.5
+      },
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.78,
+      "spin": {
+       "hips_turn": -32.0,
+       "shoulders_turn": 17.0,
+       "over_s": 0.27,
+       "path_turn": 6.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 2.3,
+       "peak_right_ms": 0.4,
+       "net_m": 0.78
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.975,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap",
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat above the head, arm swept to his side",
+    "desc": "Running forward, he lifts one arm straight up above his head at about 0.3 s with a small hop and then sweeps it out and back to his left side (0.4-0.6 s), then keeps running.",
+    "verdict": "usable",
+    "use": "Defender running at the ball (ball coming toward him) batting a high throw to the side.",
+    "notes": "Swat ~0.3-0.4 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_0_Above_Head_v02",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_0_Above_Head_v02.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Sprint forward 4.3 m",
+   "auto_desc": "P01 (player): moves 4.3 m forward, holds an arm out straight at 0.13 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.13,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_0_Above_Head_v02__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "DE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.3,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 15.0,
+     "peak_speed": 8.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.13,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.16,
+      "spin": {
+       "hips_turn": 42.0,
+       "shoulders_turn": 11.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 3.2,
+       "net_m": 0.16
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Quick running swat straight above the head",
+    "desc": "Sprinting forward, he flicks one arm straight up above his head at about 0.13-0.23 s, brings it forward and down by 0.37 s and is back to sprinting by 0.47 s.",
+    "verdict": "usable",
+    "use": "Defender running at a throw, quick high deflection in stride.",
+    "notes": "Swat ~0.15-0.25 s, very early in the clip; short (1.1 s).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_135_Chest_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_135_Chest_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 10,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 180 deg)",
+   "auto_desc": "P01 (player): moves 5.6 m forward, cut at 0.87 s, holds an arm out straight at 0.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_135_Chest_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 10,
+     "positions_seen": {
+      "CB": 5,
+      "LB": 4,
+      "S": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.58,
+     "travel_dir_deg": 25.0,
+     "turn_deg": 21.0,
+     "peak_speed": 10.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.87,
+       "path_turn": 180.0,
+       "body_turn": 5.0,
+       "side": "left",
+       "speed": 2.9
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.4,
+      "spin": {
+       "hips_turn": 34.0,
+       "shoulders_turn": 1.0,
+       "over_s": 0.43,
+       "path_turn": 3.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 0.6,
+       "net_m": 2.4
+      },
+      "air": {
+       "lower_foot_max": 0.24,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat at chest height reaching forward",
+    "desc": "Running forward and to his left in a straight line, he reaches one arm forward and across at chest/shoulder height at about 0.17-0.47 s to knock the ball down, then keeps running.",
+    "verdict": "usable",
+    "use": "Trailing defender knocking away a throw at chest height as it arrives from behind his shoulder.",
+    "notes": "Swat ~0.2-0.4 s. The path is straight; there is no cut at 0.87 s and the path does not turn 180 degrees.",
+    "detector_wrong": [
+     "cut at 0.87 s (path is straight)",
+     "auto: cut to his left, path turns 180 deg"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_180_AboveHead_Turn2Hand",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_AboveHead_Turn2Hand.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.7,
+   "n_men": 1,
+   "auto_title": "Sprint to his left 6.1 m",
+   "auto_desc": "P01 (player): moves 6.1 m to his left, holds an arm out straight at 0.80 s, leap at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.27,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_AboveHead_Turn2Hand__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "LB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 6.12,
+     "travel_dir_deg": 60.0,
+     "turn_deg": 44.0,
+     "peak_speed": 7.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.47,
+       "air_s": 0.3,
+       "low_foot_max": 0.46,
+       "speed": 4.1
+      },
+      "arm_extended": {
+       "t": 0.8,
+       "arm": "L",
+       "hold_s": 0.13
+      },
+      "lateral": {
+       "dist": 6.12,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.3,
+      "spin": {
+       "hips_turn": 199.0,
+       "shoulders_turn": 178.0,
+       "over_s": 1.0,
+       "path_turn": 11.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 6.0,
+       "peak_right_ms": 0.0,
+       "net_m": 5.3
+      },
+      "air": {
+       "lower_foot_max": 0.46,
+       "frames_both_up": 9
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Turn back and two-hand leaping swat above the head",
+    "desc": "Running to his left, he turns round to face back the way the ball comes (0.27-0.47 s), leaps high (pelvis above 1.2 m, 0.3-0.75 s) with both hands above his head to bat it, lands by 0.8 s with arms out and turns back to run on by about 1.5 s.",
+    "verdict": "usable",
+    "use": "Trailing defender turning to find a deep ball over his head and leaping to bat it with two hands.",
+    "notes": "Real swat at the top of the jump ~0.47-0.6 s; the 'arm extended' 0.80 s is the landing. While facing back his momentum still carries him along his run (he is moving backward in the air). Bone pop not visible; the arm in the 0.80 s top view is sharply bent and may be it.",
+    "detector_wrong": [
+     "arm extended 0.80 s (swat is ~0.5 s at the top of the jump)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Above_Head_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Above_Head_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Run forward and left 5.4 m, turns 45 deg left",
+   "auto_desc": "P01 (player): moves 5.4 m forward and left, turns 45 deg left, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Above_Head_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "DT": 2
+     },
+     "end_state": "standing",
+     "travel_m": 5.42,
+     "travel_dir_deg": 55.0,
+     "turn_deg": 45.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": 4.46,
+      "spin": {
+       "hips_turn": 63.0,
+       "shoulders_turn": 122.0,
+       "over_s": 1.0,
+       "path_turn": 1.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 0.0,
+       "net_m": 4.46
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.981,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat reaching back over his head",
+    "desc": "Running forward-left, he reaches one arm up and back behind his head at about 0.27-0.4 s to bat a ball coming from behind, then keeps running and turns his hips to his path by about 1.1 s.",
+    "verdict": "usable",
+    "use": "Trailing defender batting a deep ball over his head from behind in stride.",
+    "notes": "Swat ~0.3-0.4 s. Bone pop not visible on the sheet.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Above_Head_v02",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Above_Head_v02.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 12,
+   "len_s": 2.17,
+   "n_men": 1,
+   "auto_title": "Sprint forward 9.7 m, turns 424 deg right",
+   "auto_desc": "P01 (player): moves 9.7 m forward, turns 424 deg right, holds an arm out straight at 0.93 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.93,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Above_Head_v02__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 12,
+     "positions_seen": {
+      "LB": 6,
+      "CB": 5,
+      "S": 1
+     },
+     "end_state": "standing",
+     "travel_m": 9.66,
+     "travel_dir_deg": 4.0,
+     "turn_deg": -424.0,
+     "peak_speed": 7.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.93,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.64,
+      "spin": {
+       "hips_turn": -427.0,
+       "shoulders_turn": -423.0,
+       "over_s": 1.97,
+       "path_turn": 180.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 5.7,
+       "peak_right_ms": 4.7,
+       "net_m": 0.64
+      },
+      "air": {
+       "lower_foot_max": 0.28,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running full turn with an above-head swat behind him",
+    "desc": "Running forward, he turns clockwise until he faces back (about 0.9 s), hops and swats with one arm up and back above his head at about 0.93 s, then keeps turning the same way round to face forward again by 1.43 s and runs on, hooking right at the end.",
+    "verdict": "usable",
+    "use": "Trailing defender turning round to play a deep ball from behind and spinning back upfield.",
+    "notes": "Swat ~0.9-1.0 s. The turn is a full ~420 degrees (continues round rather than unwinding). Long run (9.7 m).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Chest_v02",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Chest_v02.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 17,
+   "len_s": 2.33,
+   "n_men": 1,
+   "auto_title": "Spin move, clockwise (turning right)",
+   "auto_desc": "P01 (player): moves 8.4 m forward and left, turns 293 deg right, spin at 0.97 s, holds an arm out straight at 0.30 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Chest_v02__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 17,
+     "positions_seen": {
+      "LB": 7,
+      "CB": 6,
+      "S": 4
+     },
+     "end_state": "standing",
+     "travel_m": 8.39,
+     "travel_dir_deg": 47.0,
+     "turn_deg": -293.0,
+     "peak_speed": 6.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.97,
+       "turn": -304.0,
+       "dir": "clockwise (turning right)",
+       "side": "left",
+       "speed": 4.1
+      },
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 6.15,
+      "spin": {
+       "hips_turn": -304.0,
+       "shoulders_turn": -285.0,
+       "over_s": 1.93,
+       "path_turn": 33.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 5.4,
+       "peak_right_ms": 3.1,
+       "net_m": 6.15
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat at chest height behind him, then turns round",
+    "desc": "Running forward-left, he reaches an arm out behind/to his side at chest height at about 0.3-0.5 s, keeps turning to his right until he faces back (about 1.0-1.3 s) and comes round to face his run again by about 1.8 s, still moving forward-left.",
+    "verdict": "usable",
+    "use": "Trailing defender knocking away a chest-high ball from behind and turning to look for it.",
+    "notes": "Swat ~0.3-0.5 s at chest height. The 'spin' is this ~300-degree turn-around while drifting along his path, not a ball-carrier spin move.",
+    "detector_wrong": [
+     "spin (a turn-around after the swat, not a spin move)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Helmet_Over_Shoulder_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Helmet_Over_Shoulder_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Run to his left 6.2 m",
+   "auto_desc": "P01 (player): moves 6.2 m to his left, holds an arm out straight at 1.10 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Helmet_Over_Shoulder_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.22,
+     "travel_dir_deg": 60.0,
+     "turn_deg": 40.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.1,
+       "arm": "L",
+       "hold_s": 0.33
+      },
+      "lateral": {
+       "dist": 6.22,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 5.36,
+      "spin": {
+       "hips_turn": 71.0,
+       "shoulders_turn": 69.0,
+       "over_s": 0.87,
+       "path_turn": 9.0,
+       "low_pelvis": 0.97
+      },
+      "lateral": {
+       "peak_left_ms": 4.8,
+       "peak_right_ms": 0.1,
+       "net_m": 5.36
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat reaching back over the shoulder at helmet height",
+    "desc": "Running to his left with his hips still turned toward his start, he squares to his path and at about 1.1-1.3 s reaches one arm back over his right shoulder at helmet height to bat the ball, and the clip ends at 1.43 s.",
+    "verdict": "usable",
+    "use": "Trailing defender in phase with a receiver, batting a ball arriving over his shoulder at head height.",
+    "notes": "Swat ~1.1-1.3 s, right at the end of the clip, so it needs a quick blend out. For the first ~0.6 s his hips face about 60 degrees right of where he is running (looking back), which may look sideways.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_180_Helmet_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_180_Helmet_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.4,
+   "n_men": 1,
+   "auto_title": "Run forward 5.7 m",
+   "auto_desc": "P01 (player): moves 5.7 m forward, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_180_Helmet_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.69,
+     "travel_dir_deg": 27.0,
+     "turn_deg": 7.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.62,
+      "spin": {
+       "hips_turn": 67.0,
+       "shoulders_turn": 82.0,
+       "over_s": 0.7,
+       "path_turn": 19.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 5.1,
+       "peak_right_ms": 0.1,
+       "net_m": 2.62
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.96,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat reaching back at helmet height",
+    "desc": "Running forward-left, he turns his hips right and reaches one arm up and back behind his head at helmet height at about 0.23-0.47 s, then keeps running along a slight curve.",
+    "verdict": "usable",
+    "use": "Trailing defender batting a ball from behind at head height in stride.",
+    "notes": "Swat ~0.25-0.45 s. A ball marker is drawn at his chest at 1.33 s (hands together at the end); there is no catch, ignore it.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_45_Jump_v1",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_45_Jump_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 1.4,
+   "n_men": 1,
+   "auto_title": "Run forward 7.5 m",
+   "auto_desc": "P01 (player): moves 7.5 m forward, holds an arm out straight at 0.37 s, leap at 0.57 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_45_Jump_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 7.51,
+     "travel_dir_deg": 17.0,
+     "turn_deg": 30.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.37,
+       "low_foot_max": 0.42,
+       "speed": 5.9
+      },
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.2,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 49.0,
+       "over_s": 1.07,
+       "path_turn": 2.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 2.0,
+       "peak_right_ms": 1.9,
+       "net_m": 2.2
+      },
+      "air": {
+       "lower_foot_max": 0.42,
+       "frames_both_up": 11
+      },
+      "arm_straightest": {
+       "ratio": 0.991,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running leap and swat above the head",
+    "desc": "Running forward, he takes off at about 0.3 s into a full leap (pelvis above 1.2 m until 0.75 s), one arm straight up above his head at 0.55-0.6 s, lands by 0.8 s and keeps running.",
+    "verdict": "usable",
+    "use": "Defender closing on a throw and leaping to deflect it over his head.",
+    "notes": "Swat at the top of the jump ~0.57-0.6 s; 'arm extended' 0.37 s is the take-off.",
+    "detector_wrong": [
+     "arm extended 0.37 s (peak reach ~0.57 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_90_AboveHead_InStride",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_AboveHead_InStride.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 5,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Run forward and right 6.1 m",
+   "auto_desc": "P01 (player): moves 6.1 m forward and right, holds an arm out straight at 0.30 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_AboveHead_InStride__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 5,
+     "positions_seen": {
+      "LB": 2,
+      "CB": 2,
+      "DE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.09,
+     "travel_dir_deg": -34.0,
+     "turn_deg": -43.0,
+     "peak_speed": 6.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.45,
+      "spin": {
+       "hips_turn": -44.0,
+       "shoulders_turn": -77.0,
+       "over_s": 0.73,
+       "path_turn": 2.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 3.5,
+       "net_m": -3.45
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat straight above the head in stride",
+    "desc": "Running forward and to his right, he lifts one arm straight up above his head at about 0.3-0.37 s without really jumping, drops it by 0.47 s and keeps running.",
+    "verdict": "usable",
+    "use": "Defender running across a receiver's path, batting a high throw in stride.",
+    "notes": "Swat ~0.3-0.37 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_AboveHead_WayBehind",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_AboveHead_WayBehind.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 1.13,
+   "n_men": 1,
+   "auto_title": "Run forward and left 4.8 m",
+   "auto_desc": "P01 (player): moves 4.8 m forward and left, holds an arm out straight at 0.17 s, leap at 0.37 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_AboveHead_WayBehind__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.75,
+     "travel_dir_deg": 44.0,
+     "turn_deg": 22.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "leap": {
+       "t": 0.37,
+       "air_s": 0.33,
+       "low_foot_max": 0.64,
+       "speed": 4.5
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "L",
+       "hold_s": 0.37
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.31,
+      "spin": {
+       "hips_turn": 35.0,
+       "shoulders_turn": 27.0,
+       "over_s": 0.7,
+       "path_turn": 2.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": 3.31
+      },
+      "air": {
+       "lower_foot_max": 0.64,
+       "frames_both_up": 10
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running leap with an arm straight up",
+    "desc": "Running forward-left, he leaps early (pelvis above 1.2 m from about 0.15 to 0.6 s) with one arm straight up above his head at 0.17-0.37 s, lands and keeps running.",
+    "verdict": "usable",
+    "use": "Defender leaping to deflect a high ball as he runs across.",
+    "notes": "Swat ~0.2-0.35 s. The sheet shows the arm straight up, at most slightly back; it cannot confirm a reach 'way behind' him.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Chest_InFront",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Chest_InFront.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 34,
+   "len_s": 1.57,
+   "n_men": 1,
+   "auto_title": "Sprint forward 8.4 m",
+   "auto_desc": "P01 (player): moves 8.4 m forward, holds an arm out straight at 0.30 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Chest_InFront__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 34,
+     "positions_seen": {
+      "LB": 14,
+      "CB": 11,
+      "S": 6,
+      "DE": 3
+     },
+     "end_state": "standing",
+     "travel_m": 8.39,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -19.0,
+     "peak_speed": 6.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.3,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.16,
+      "spin": {
+       "hips_turn": -47.0,
+       "shoulders_turn": -7.0,
+       "over_s": 0.4,
+       "path_turn": 7.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 3.2,
+       "peak_right_ms": 2.2,
+       "net_m": 1.16
+      },
+      "air": {
+       "lower_foot_max": 0.3,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Sprinting lunge swat at chest height in front",
+    "desc": "Sprinting forward, he reaches forward at about 0.3 s and lunges into a long stretched stride at 0.5-0.67 s, reaching low in front at about chest-to-waist height to knock the ball down, then recovers and sprints on.",
+    "verdict": "usable",
+    "use": "Defender undercutting a throw in front of the receiver at chest height.",
+    "notes": "Swat reach ~0.5-0.67 s (the lunge), later than the 'arm extended' 0.30 s mark.",
+    "detector_wrong": [
+     "arm extended 0.30 s (reach is ~0.6 s in the lunge)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Chest_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Chest_v2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 35,
+   "len_s": 1.23,
+   "n_men": 1,
+   "auto_title": "Run forward and right 5.2 m",
+   "auto_desc": "P01 (player): moves 5.2 m forward and right, holds an arm out straight at 0.17 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Chest_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 35,
+     "positions_seen": {
+      "LB": 15,
+      "S": 10,
+      "CB": 10
+     },
+     "end_state": "standing",
+     "travel_m": 5.15,
+     "travel_dir_deg": -34.0,
+     "turn_deg": -38.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.85,
+      "spin": {
+       "hips_turn": -49.0,
+       "shoulders_turn": -23.0,
+       "over_s": 0.93,
+       "path_turn": 0.0,
+       "low_pelvis": 0.91
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 3.4,
+       "net_m": -2.85
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.983,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat at chest height in front",
+    "desc": "Running forward and to his right, he pushes his arms forward at chest height at about 0.17-0.53 s to knock the ball away, then keeps running.",
+    "verdict": "usable",
+    "use": "Defender breaking on a throw across him at chest height.",
+    "notes": "Swat ~0.2-0.5 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Helmet_Behind_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Helmet_Behind_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Run forward and left 7.0 m, turns 199 deg right",
+   "auto_desc": "P01 (player): moves 7.0 m forward and left, turns 199 deg right, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Helmet_Behind_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.96,
+     "travel_dir_deg": 33.0,
+     "turn_deg": -199.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.78,
+      "spin": {
+       "hips_turn": -199.0,
+       "shoulders_turn": -216.0,
+       "over_s": 1.47,
+       "path_turn": 2.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 5.7,
+       "peak_right_ms": 0.0,
+       "net_m": 3.78
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat behind at helmet height, then turns round",
+    "desc": "Running forward-left, he reaches one arm back behind him at helmet height at about 0.23-0.5 s, then turns to his right through about 200 degrees (0.67-1.33 s) and ends facing back the way he came.",
+    "verdict": "usable",
+    "use": "Trailing defender batting a ball behind him at head height and turning back toward the play.",
+    "notes": "Swat ~0.25-0.5 s. Unlike v3 he ends turned round facing back while still drifting forward; use v3 to keep running. Bone pop not visible on the sheet (arms look odd at 0.97-1.13 s during the turn).",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Helmet_Behind_v3",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Helmet_Behind_v3.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 76,
+   "len_s": 1.5,
+   "n_men": 1,
+   "auto_title": "Run forward and left 5.2 m",
+   "auto_desc": "P01 (player): moves 5.2 m forward and left, holds an arm out straight at 0.23 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Helmet_Behind_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 76,
+     "positions_seen": {
+      "CB": 42,
+      "LB": 18,
+      "S": 12,
+      "DT": 3,
+      "DE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.17,
+     "travel_dir_deg": 46.0,
+     "turn_deg": 26.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.23,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.71,
+      "spin": {
+       "hips_turn": 64.0,
+       "shoulders_turn": 75.0,
+       "over_s": 0.77,
+       "path_turn": 3.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 3.9,
+       "peak_right_ms": 0.0,
+       "net_m": 3.71
+      },
+      "air": {
+       "lower_foot_max": 0.23,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.99,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat behind at helmet height, keeps running",
+    "desc": "Running forward-left, he reaches one arm back behind him at helmet height at about 0.23-0.5 s to bat the ball, then keeps running on his line.",
+    "verdict": "usable",
+    "use": "Trailing defender batting a ball just behind him at head height in stride.",
+    "notes": "Swat ~0.25-0.5 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Helmet_InFront",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Helmet_InFront.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 3,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Run forward 6.4 m",
+   "auto_desc": "P01 (player): moves 6.4 m forward, holds an arm out straight at 1.30 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.3,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Helmet_InFront__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 3,
+     "positions_seen": {
+      "S": 1,
+      "DE": 1,
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 6.38,
+     "travel_dir_deg": -16.0,
+     "turn_deg": -14.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 1.3,
+       "arm": "L",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.75,
+      "spin": {
+       "hips_turn": -42.0,
+       "shoulders_turn": -35.0,
+       "over_s": 0.43,
+       "path_turn": 0.0,
+       "low_pelvis": 0.9
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 3.3,
+       "net_m": -1.75
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.999,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat at helmet height in front",
+    "desc": "Running forward and slightly right, he reaches one arm forward and up to helmet height at about 0.3-0.5 s to bat the ball, keeps running and slows at the end.",
+    "verdict": "usable",
+    "use": "Defender breaking in front of a receiver on a head-high throw.",
+    "notes": "Swat ~0.3-0.47 s; the 'arm extended' mark at 1.30 s is at the end of the clip, not the swat.",
+    "detector_wrong": [
+     "arm extended 1.30 s (swat is ~0.3-0.45 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Helmet_InFront_v3",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Helmet_InFront_v3.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.37,
+   "n_men": 1,
+   "auto_title": "Run forward 5.4 m",
+   "auto_desc": "P01 (player): moves 5.4 m forward, holds an arm out straight at 0.33 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Helmet_InFront_v3__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "CB": 1,
+      "LB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.38,
+     "travel_dir_deg": -19.0,
+     "turn_deg": -23.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.33,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.78,
+      "spin": {
+       "hips_turn": -47.0,
+       "shoulders_turn": -37.0,
+       "over_s": 1.03,
+       "path_turn": 179.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 3.1,
+       "net_m": -1.78
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running swat at helmet height in front",
+    "desc": "Running forward and slightly right, he reaches one arm forward at helmet height at about 0.33-0.6 s to bat the ball, then keeps running.",
+    "verdict": "usable",
+    "use": "Defender breaking in front of a receiver on a head-high throw.",
+    "notes": "Swat ~0.35-0.5 s.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Swat_Run_90_Waist_Behind_v01",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Swat_Run_90_Waist_Behind_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 17,
+   "len_s": 3.5,
+   "n_men": 1,
+   "auto_title": "Run forward and left 10.5 m",
+   "auto_desc": "P01 (player): moves 10.5 m forward and left, holds an arm out straight at 3.10 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release at end"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 3.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.47,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "defender",
+     "asset": "A_TAG_Pack_Swat_Run_90_Waist_Behind_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackSwatRun"
+     ],
+     "played": 17,
+     "positions_seen": {
+      "S": 7,
+      "LB": 5,
+      "CB": 4,
+      "DE": 1
+     },
+     "end_state": "standing",
+     "travel_m": 10.5,
+     "travel_dir_deg": 47.0,
+     "turn_deg": 42.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 3.1,
+       "arm": "L",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": 7.65,
+      "spin": {
+       "hips_turn": 241.0,
+       "shoulders_turn": 231.0,
+       "over_s": 1.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 5.4,
+       "peak_right_ms": 0.4,
+       "net_m": 7.65
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.998,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end"
+     ]
+    }
+   },
+   "result": {
+    "title": "Running, turns back to play the ball, turns upfield again",
+    "desc": "Running forward-left, he turns to his right from about 0.4 s until he faces back (about 1.2-1.5 s), his arms low around his hips at about 0.8 s, then turns back round to face his run by about 3.1 s, drifting about 10 m in all.",
+    "verdict": "usable",
+    "use": "Trailing defender turning back to knock down a low ball behind him (only if a long turn-around is wanted).",
+    "notes": "Unclear swat: the sheet shows his hands low near his hips at ~0.77 s while turned round, which may be the waist-high swat behind, but it cannot settle the exact moment. 'arm extended' 3.10 s is at the end of the clip, not the swat. He spends ~1.5 s facing back while still moving forward at ~3 m/s, which may look like running backward.",
+    "detector_wrong": [
+     "arm extended 3.10 s (swat, if any, is ~0.5-0.8 s)"
+    ]
+   }
+  }
+ ]
+}

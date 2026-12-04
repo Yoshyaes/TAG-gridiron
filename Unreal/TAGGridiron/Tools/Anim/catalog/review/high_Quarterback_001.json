@@ -1,0 +1,5570 @@
+{
+ "batch": "high_Quarterback_001",
+ "priority": "high",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "C:\\Users\\soon2\\Documents\\Madden TAG\\Unreal\\TAGGridiron\\Tools\\Anim\\catalog\\review\\high_Quarterback_001.json",
+ "items": [
+  {
+   "capture": "Handoff_Op_SpinGive",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_Op_SpinGive.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 4,
+   "len_s": 1.33,
+   "n_men": 2,
+   "auto_title": "Stiff arm: the carrier straight-arms the defender",
+   "auto_desc": "First contact at 0.40 s. P01 (defender): moves 4.8 m forward, gets past P02 on his left at 0.50 s, ends standing. P02 (carrier): moves 2.0 m forward, stiff-arms P01 at 0.47 s, holds an arm out straight at 0.47 s, ends standing.",
+   "review_reasons": [
+    "name vs motion: named a spin, the most his hips turn is 53 deg in 0.5 s (shoulders 63, path turns 15)"
+   ],
+   "first_contact_s": 0.4,
+   "key_moments": [
+    {
+     "t": 0.03,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "stiff arm",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_Op_SpinGive__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "RB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 4.77,
+     "travel_dir_deg": 4.0,
+     "turn_deg": 3.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "beats_man": {
+       "t": 0.5,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.67,
+       "past": 2.32
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.33,
+      "spin": {
+       "hips_turn": 24.0,
+       "shoulders_turn": 6.0,
+       "over_s": 0.33,
+       "path_turn": 1.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 0.6,
+       "peak_right_ms": 1.0,
+       "net_m": 0.33
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.882,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_Op_SpinGive__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "QB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 2.0,
+     "travel_dir_deg": -8.0,
+     "turn_deg": 2.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "stiff_arm": {
+       "t": 0.47,
+       "arm": "L",
+       "on": "P01",
+       "hold_s": 0.13
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.26,
+      "spin": {
+       "hips_turn": 53.0,
+       "shoulders_turn": 63.0,
+       "over_s": 0.5,
+       "path_turn": 15.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.3,
+       "net_m": -0.26
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB, already turned sideways, hands off to a back crossing in front of him",
+    "desc": "P02 (QB) stands side-on holding the ball while P01 (the back) runs across in front of him from the left; the ball passes to P01 at about 0.40-0.50 s and P01 runs on with it to the right. The QB turns only about 50 deg as he gives; there is no spin in the clip.",
+    "verdict": "mislabelled",
+    "use": "Plain inside handoff where the QB has already turned his back/side to the line (end of a reverse pivot); back runs across the QB's face.",
+    "notes": "Named a spin give, but the QB's spin (if any) happened before the clip starts: hips turn 53 deg. Roles in the pack naming are right (P02 QB, P01 back); the auto roles defender/carrier are wrong. Both men are drawn holding the ball at 0.03-0.47 s: the mesh, not two balls.",
+    "detector_wrong": [
+     "stiff arm",
+     "arm extended",
+     "beats man",
+     "P01 defender / P02 carrier roles",
+     "first contact (it is the mesh, not a hit)"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_PA_Inside_Bootleg_L_FBOCT08_0341",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_PA_Inside_Bootleg_L_FBOCT08_0341.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 1.73,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.7 m)",
+   "auto_desc": "P01 (player): moves 5.7 m forward, turns 86 deg left, misses P02 at 0.40 s, ends standing. P02 (receiver): moves 4.1 m forward, secures the ball at 0.33 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "quality: P02 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_PA_Inside_Bootleg_L_FBOCT08_0341__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 5.67,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 86.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 0.4,
+       "on": "P02",
+       "closest": 0.66,
+       "closest_reach": 0.41,
+       "closing_speed": 7.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.39,
+      "spin": {
+       "hips_turn": 123.0,
+       "shoulders_turn": 134.0,
+       "over_s": 1.1,
+       "path_turn": 65.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 2.2,
+       "peak_right_ms": 1.7,
+       "net_m": 1.39
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_PA_Inside_Bootleg_L_FBOCT08_0341__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "RB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 4.1,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 8.0,
+     "peak_speed": 5.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.33,
+       "hands_together_t": 0.23,
+       "hands_gap": 0.44
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.89,
+      "spin": {
+       "hips_turn": 17.0,
+       "shoulders_turn": 2.0,
+       "over_s": 0.23,
+       "path_turn": 8.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 0.0,
+       "net_m": 0.89
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Play-action fake to the back, QB keeps and boots out to his left",
+    "desc": "P01 (QB) keeps the ball at his chest throughout while P02 (the back) runs past him and clutches a fake at about 0.33-0.80 s; the QB then rolls away to his left (curving away from the back's path) still holding the ball.",
+    "verdict": "usable",
+    "use": "Play-action bootleg left (QB keeper after a fake handoff); the back's track suits a fake carry-out.",
+    "notes": "P02's track ends early (about 0.8 s). The 'ball secured P02' moment is the back's empty-arm fake; the ball never leaves P01.",
+    "detector_wrong": [
+     "whiff",
+     "missed tackle",
+     "ball secured P02 (it is a fake)"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_PA_Outside_Bootleg_R_FBOCT08_0344",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_PA_Outside_Bootleg_R_FBOCT08_0344.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.33,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 0.7 s, the defender stays up",
+   "auto_desc": "First contact at 0.57 s. P01 (defender): moves 6.8 m to his right, turns 177 deg right, ends standing. P02 (receiver): moves 5.0 m forward, secures the ball at 0.70 s, gets past P01 on his right at 0.60 s, ends standing.",
+   "review_reasons": [
+    "role swap: P01 is named QB but never holds the ball; P02 does",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.57,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_PA_Outside_Bootleg_R_FBOCT08_0344__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.78,
+     "travel_dir_deg": -93.0,
+     "turn_deg": -177.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {},
+     "measures": {
+      "net_lateral_m": -6.77,
+      "spin": {
+       "hips_turn": -150.0,
+       "shoulders_turn": -156.0,
+       "over_s": 1.97,
+       "path_turn": 127.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 1.0,
+       "peak_right_ms": 1.3,
+       "net_m": -6.77
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_PA_Outside_Bootleg_R_FBOCT08_0344__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.98,
+     "travel_dir_deg": 3.0,
+     "turn_deg": 16.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.7,
+       "hands_together_t": 0.7,
+       "hands_gap": 0.25
+      },
+      "beats_man": {
+       "t": 0.6,
+       "man": "P01",
+       "side": "right",
+       "lateral": -0.81,
+       "past": 4.67
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.22,
+      "spin": {
+       "hips_turn": 41.0,
+       "shoulders_turn": 12.0,
+       "over_s": 0.3,
+       "path_turn": 19.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.4,
+       "net_m": 0.22
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.925,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB reverse-pivots, fakes to the back, and bootlegs the other way",
+    "desc": "P01 (QB) opens away from the line, swings round toward P02 (the back) who runs through the mesh at about 0.6-0.7 s, then P01 curls back round the other way (about 180 deg) and runs off holding the ball at his chest from about 1.5 s to the end.",
+    "verdict": "usable",
+    "use": "Play-action bootleg (QB keeps after a fake) after a reverse pivot.",
+    "notes": "Role-swap flag is wrong: the sheet shows the ball at P01's chest from 1.53 s to the end; at the mesh the ball is drawn on P02 only because the back clutches for the fake. P01 is the QB, P02 the back, as named. P02's track ends at about 1.1 s.",
+    "detector_wrong": [
+     "role swap: P01 named QB never holds the ball",
+     "contested catch",
+     "P01 defender role",
+     "beats man"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_Pistol_Toss_Left_QB_Setup_Quick",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_Pistol_Toss_Left_QB_Setup_Quick.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.83,
+   "n_men": 2,
+   "auto_title": "2 men: jog backward 2.7 m, turns 94 deg right",
+   "auto_desc": "P01 (player): moves 2.7 m backward, turns 94 deg right, ends standing. P02 (receiver): moves 7.7 m to his left, secures the ball at 1.20 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 2.2,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_Pistol_Toss_Left_QB_Setup_Quick__P01",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 2.73,
+     "travel_dir_deg": 171.0,
+     "turn_deg": -94.0,
+     "peak_speed": 3.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 2.73
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.43,
+      "spin": {
+       "hips_turn": -230.0,
+       "shoulders_turn": -226.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.81
+      },
+      "lateral": {
+       "peak_left_ms": 3.0,
+       "peak_right_ms": 1.2,
+       "net_m": 0.43
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_Pistol_Toss_Left_QB_Setup_Quick__P02",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.66,
+     "travel_dir_deg": 71.0,
+     "turn_deg": 39.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.2,
+       "hands_together_t": 1.07,
+       "hands_gap": 0.2
+      },
+      "lateral": {
+       "dist": 7.66,
+       "side": "left"
+      }
+     },
+     "measures": {
+      "net_lateral_m": 7.22,
+      "spin": {
+       "hips_turn": 80.0,
+       "shoulders_turn": 44.0,
+       "over_s": 0.83,
+       "path_turn": 0.0,
+       "low_pelvis": 0.78
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.2,
+       "net_m": 7.22
+      },
+      "air": {
+       "lower_foot_max": 0.19,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol QB turns and pitches to the back sweeping to his left",
+    "desc": "P01 (QB) takes the ball, opens to his right and pitches it at about 0.7-0.9 s; P02 (the back) sweeps wide in a long arc and gathers the pitch at about 1.2 s. P01 then settles facing the play with his hands together at his chest.",
+    "verdict": "usable",
+    "use": "Toss/pitch sweep from pistol or shotgun, back sweeping wide.",
+    "notes": "The ball drawn at P01's chest after 1.87 s is his hands held together after the pitch, not the ball. Foot slide flag not visible at this scale.",
+    "detector_wrong": [
+     "ball drawn at P01's chest after the pitch"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_Shotgun_Counter_FBSEP07_0048",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_Shotgun_Counter_FBSEP07_0048.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.67,
+   "n_men": 2,
+   "auto_title": "Stiff arm: the carrier straight-arms the receiver",
+   "auto_desc": "First contact at 0.40 s. P01 (carrier): moves 1.7 m to his left, turns 72 deg left, stiff-arms P02 at 0.53 s, holds an arm out straight at 0.17 s, secures the ball at 1.17 s, ends crouched. P02 (receiver): moves 2.2 m to his right, turns 138 deg right, cut at 0.37 s, secures the ball at 0.63 s, ends crouched.",
+   "review_reasons": [
+    "quality: P01 root jump",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.4,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.37,
+     "what": "cut",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "stiff arm",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_Shotgun_Counter_FBSEP07_0048__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 1.66,
+     "travel_dir_deg": 82.0,
+     "turn_deg": 72.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.17,
+       "hands_together_t": 0.97,
+       "hands_gap": 0.25
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "L",
+       "hold_s": 0.2
+      },
+      "stiff_arm": {
+       "t": 0.53,
+       "arm": "R",
+       "on": "P02",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.65,
+      "spin": {
+       "hips_turn": 94.0,
+       "shoulders_turn": 70.0,
+       "over_s": 0.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 0.0,
+       "net_m": 1.65
+      },
+      "air": {
+       "lower_foot_max": 0.08,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "root_jump"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_Shotgun_Counter_FBSEP07_0048__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 2.23,
+     "travel_dir_deg": -83.0,
+     "turn_deg": -138.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.63,
+       "hands_together_t": 0.63,
+       "hands_gap": 0.16
+      },
+      "cut": {
+       "t": 0.37,
+       "path_turn": -41.0,
+       "body_turn": -35.0,
+       "side": "right",
+       "speed": 2.8
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.21,
+      "spin": {
+       "hips_turn": -139.0,
+       "shoulders_turn": -153.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.73
+      },
+      "lateral": {
+       "peak_left_ms": 0.2,
+       "peak_right_ms": 1.6,
+       "net_m": -2.21
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.913,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun counter handoff: back steps across and takes the ball from the QB",
+    "desc": "P02 (the back) comes up from beside P01 (QB), takes a counter step and meets the QB at about 0.4-0.6 s; the ball goes to P02, who runs off to the right. P01 carries out a fake running the other way with his hands at his chest.",
+    "verdict": "usable",
+    "use": "Shotgun counter / inside handoff with the QB carrying out a fake.",
+    "notes": "Not a stiff arm: the 'stiff arm' and 'arm extended' at 0.17-0.53 s are the QB presenting the ball at the mesh. 'Ball secured P01' at 1.17 s is the QB's empty-handed fake. Root jump flag can't be seen on the sheet.",
+    "detector_wrong": [
+     "stiff arm",
+     "arm extended",
+     "ball secured P01 at 1.17 s (fake)",
+     "P01 carrier / P02 receiver roles"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_Shotgun_Normal_Rt_Toss_Right_QB_Setup_Quick",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_Shotgun_Normal_Rt_Toss_Right_QB_Setup_Quick.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.3,
+   "n_men": 2,
+   "auto_title": "Throw from a set stance (right hand)",
+   "auto_desc": "P01 (QB): turns 96 deg right, throw at 0.80 s, ends standing. P02 (receiver): moves 7.2 m forward and right, juke at 0.73 s, secures the ball at 1.03 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.73,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.03,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_Shotgun_Normal_Rt_Toss_Right_QB_Setup_Quick__P01",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 0.44,
+     "travel_dir_deg": -173.0,
+     "turn_deg": -96.0,
+     "peak_speed": 1.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.8,
+       "hand": "R",
+       "ball_speed": 10.7,
+       "over_shoulder": 0.15,
+       "had_ball": true
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.05,
+      "spin": {
+       "hips_turn": -98.0,
+       "shoulders_turn": -96.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.72
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.2,
+       "net_m": -0.05
+      },
+      "air": {
+       "lower_foot_max": 0.1,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_Shotgun_Normal_Rt_Toss_Right_QB_Setup_Quick__P02",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.2,
+     "travel_dir_deg": -58.0,
+     "turn_deg": -26.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.03,
+       "hands_together_t": 1.03,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 0.73,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.5,
+       "forward_speed": 1.6,
+       "speed": 3.0,
+       "net_lateral_m": -6.11
+      }
+     },
+     "measures": {
+      "net_lateral_m": -6.11,
+      "spin": {
+       "hips_turn": -46.0,
+       "shoulders_turn": -41.0,
+       "over_s": 1.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.4,
+       "net_m": -6.11
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Shotgun QB takes the snap and pitches to the back sweeping right",
+    "desc": "P01 (QB) catches the snap at about 0.4-0.5 s, turns to his right and pitches at about 0.75-0.8 s; P02 (the back) sweeps wide and gathers the pitch at about 1.0 s. P01 then stands watching with his hands together at his chest.",
+    "verdict": "usable",
+    "use": "Toss/pitch sweep right from shotgun.",
+    "notes": "The pitch leaves the QB at about 0.75-0.8 s (measured 0.80 s is right); the pack index (0.40 s) is when the snap arrives. P02's skeleton shows a doubled pose about 1.5 s in the side view (likely a pop). The ball drawn at P01's chest after 1.5 s is his hands, not the ball.",
+    "detector_wrong": [
+     "juke P02 (it is the sweep path)",
+     "release at 0.40 s (index)"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 3.1,
+   "n_men": 2,
+   "auto_title": "Juke to his left at 4.6 m/s (2.5 m/s sideways)",
+   "auto_desc": "P01 (QB): moves 5.7 m backward, turns 91 deg right, ends standing. P02 (receiver): moves 10.2 m forward and left, juke at 1.10 s, secures the ball at 1.40 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Handoff_SingleBack_I_Form_QB_Toss_Left_PA_Setup_Quick']",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.7,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Handoff_SingleBack_I_Form_QB_Toss_Left_PA_Setup_Quick"
+   ],
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick__P01",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.69,
+     "travel_dir_deg": 172.0,
+     "turn_deg": -91.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.69
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.77,
+      "spin": {
+       "hips_turn": -215.0,
+       "shoulders_turn": -213.0,
+       "over_s": 1.07,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 2.2,
+       "net_m": 0.77
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_SingleBack_I_Form_QB_Toss_Left_Setup_Quick__P02",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.17,
+     "travel_dir_deg": 56.0,
+     "turn_deg": 19.0,
+     "peak_speed": 5.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.29
+      },
+      "juke": {
+       "t": 1.1,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 2.5,
+       "forward_speed": 3.9,
+       "speed": 4.6,
+       "net_lateral_m": 8.39
+      }
+     },
+     "measures": {
+      "net_lateral_m": 8.39,
+      "spin": {
+       "hips_turn": 70.0,
+       "shoulders_turn": 42.0,
+       "over_s": 0.6,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 0.5,
+       "net_m": 8.39
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.984,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-centre QB reverse-pivots and tosses to the back sweeping left",
+    "desc": "P01 (QB) takes the snap, pivots and tosses the ball at about 0.6-0.7 s; P02 (the back) sweeps in a wide arc and gathers it at about 1.4 s. P01 then turns back toward the line with his hands at his chest.",
+    "verdict": "usable",
+    "use": "Toss sweep from under centre (I-form / single back).",
+    "notes": "Same motion frame for frame as Handoff_SingleBack_I_Form_QB_Toss_Left_PA_Setup_Quick (checked that sheet too); keep this loaded one and treat the PA copy as the duplicate. Ball drawn at P01's chest after the toss is his hands.",
+    "detector_wrong": [
+     "juke P02 (it is the sweep path)"
+    ]
+   }
+  },
+  {
+   "capture": "Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.5,
+   "n_men": 2,
+   "auto_title": "Juke to his left at 3.9 m/s (3.4 m/s sideways)",
+   "auto_desc": "P01 (receiver): moves 5.2 m backward, turns 265 deg left, juke at 1.40 s, secures the ball at 1.70 s, ends standing. P02 (receiver): moves 8.7 m to his right, juke at 0.87 s, secures the ball at 1.40 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['Handoff_SingleBack_I_Form_QB_Toss_Right_PA_Setup_Quick']",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.77,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "juke",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.4,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.7,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "Handoff_SingleBack_I_Form_QB_Toss_Right_PA_Setup_Quick"
+   ],
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick__P01",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.21,
+     "travel_dir_deg": 167.0,
+     "turn_deg": 265.0,
+     "peak_speed": 4.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.7,
+       "hands_together_t": 1.6,
+       "hands_gap": 0.3
+      },
+      "juke": {
+       "t": 1.4,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 3.4,
+       "forward_speed": 2.0,
+       "speed": 3.9,
+       "net_lateral_m": 1.15
+      },
+      "backpedal": {
+       "dist": 5.21
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.15,
+      "spin": {
+       "hips_turn": 247.0,
+       "shoulders_turn": 263.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 4.0,
+       "net_m": 1.15
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.997,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Handoff_SingleBack_I_Form_QB_Toss_Right_Setup_Quick__P02",
+     "loaded": true,
+     "load_via": [
+      "tosses"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.74,
+     "travel_dir_deg": -66.0,
+     "turn_deg": -31.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.4,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.28
+      },
+      "juke": {
+       "t": 0.87,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.0,
+       "forward_speed": 3.2,
+       "speed": 3.8,
+       "net_lateral_m": -7.97
+      },
+      "lateral": {
+       "dist": 8.74,
+       "side": "right"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -7.97,
+      "spin": {
+       "hips_turn": -66.0,
+       "shoulders_turn": -32.0,
+       "over_s": 0.77,
+       "path_turn": 0.0,
+       "low_pelvis": 0.76
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.7,
+       "net_m": -7.97
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Under-centre QB reverse-pivots and tosses to the back sweeping right",
+    "desc": "P01 (QB) takes the snap, spins round and pitches with an arm out at about 0.8-0.9 s; P02 (the back) sweeps wide to the right and gathers it at about 1.4 s. P01 ends standing with his hands at his chest.",
+    "verdict": "usable",
+    "use": "Toss sweep right from under centre.",
+    "notes": "Likely the same take as ..._Toss_Right_PA_Setup_Quick (detector says near-duplicate; I did not open that sheet). P02's side view shows a doubled skeleton at 1.93-2.20 s (pose pop). 'Ball secured P01' at 1.7 s is the QB's hands after the pitch. P01 is the QB as named (auto role 'receiver' is wrong).",
+    "detector_wrong": [
+     "juke P01",
+     "ball secured P01",
+     "P01 receiver role"
+    ]
+   }
+  },
+  {
+   "capture": "MADNMAY04_0393_2_RB_Moving_D8_Handoff_RH",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\MADNMAY04_0393_2_RB_Moving_D8_Handoff_RH.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.5,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.8 m)",
+   "auto_desc": "P01 (player): moves 5.2 m forward, turns 249 deg right, misses P02 at 0.47 s, ends standing. P02 (receiver): moves 8.1 m forward, secures the ball at 0.47 s, gets past P01 on his left at 0.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "beats man",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_MADNMAY04_0393_2_RB_Moving_D8_Handoff_RH__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.19,
+     "travel_dir_deg": -15.0,
+     "turn_deg": -249.0,
+     "peak_speed": 5.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 0.47,
+       "on": "P02",
+       "closest": 0.8,
+       "closest_reach": 0.27,
+       "closing_speed": 8.6
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.32,
+      "spin": {
+       "hips_turn": -250.0,
+       "shoulders_turn": -286.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 1.3,
+       "net_m": -1.32
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.992,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_MADNMAY04_0393_2_RB_Moving_D8_Handoff_RH__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.14,
+     "travel_dir_deg": 2.0,
+     "turn_deg": 0.0,
+     "peak_speed": 6.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.47,
+       "hands_together_t": 0.43,
+       "hands_gap": 0.27
+      },
+      "beats_man": {
+       "t": 0.43,
+       "man": "P01",
+       "side": "left",
+       "lateral": 0.85,
+       "past": 6.65
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.3,
+      "spin": {
+       "hips_turn": 13.0,
+       "shoulders_turn": 30.0,
+       "over_s": 0.27,
+       "path_turn": 1.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 1.1,
+       "peak_right_ms": 0.2,
+       "net_m": 0.3
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.816,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Moving handoff: QB gives right-handed to a back running across",
+    "desc": "P01 (QB) jogs to his right while P02 (the back) runs diagonally across his path; the ball passes at about 0.43-0.47 s and P02 carries on with it. P01 turns away after the give.",
+    "verdict": "usable",
+    "use": "Handoff on the move (option/zone read give, or a back crossing the QB's face).",
+    "notes": "Not a missed tackle: the 'whiff' is the mesh. Ball drawn at P01's chest after 1.1 s is his hands.",
+    "detector_wrong": [
+     "whiff",
+     "missed tackle",
+     "beats man"
+    ]
+   }
+  },
+  {
+   "capture": "MADNMAY04_0406_1_QB_LookingD1_RB_MovingD1_Handoff",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\MADNMAY04_0406_1_QB_LookingD1_RB_MovingD1_Handoff.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 4,
+   "len_s": 2.1,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.9 m)",
+   "auto_desc": "P01 (player): moves 4.6 m forward, turns 110 deg left, misses P02 at 0.53 s, ends standing. P02 (receiver): moves 6.7 m forward, secures the ball at 1.43 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: whiff"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "whiff",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "ball secured",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_MADNMAY04_0406_1_QB_LookingD1_RB_MovingD1_Handoff__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "QB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 4.63,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 110.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 0.53,
+       "on": "P02",
+       "closest": 0.9,
+       "closest_reach": 0.4,
+       "closing_speed": 12.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.95,
+      "spin": {
+       "hips_turn": 123.0,
+       "shoulders_turn": 136.0,
+       "over_s": 1.17,
+       "path_turn": 7.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 1.7,
+       "peak_right_ms": 2.9,
+       "net_m": 0.95
+      },
+      "air": {
+       "lower_foot_max": 0.09,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.993,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_MADNMAY04_0406_1_QB_LookingD1_RB_MovingD1_Handoff__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "RB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 6.67,
+     "travel_dir_deg": -1.0,
+     "turn_deg": -2.0,
+     "peak_speed": 6.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.43,
+       "hands_together_t": 1.13,
+       "hands_gap": 0.74
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.14,
+      "spin": {
+       "hips_turn": 10.0,
+       "shoulders_turn": 36.0,
+       "over_s": 0.3,
+       "path_turn": 1.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.5,
+       "peak_right_ms": 0.3,
+       "net_m": -0.14
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.88,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB drops back and hands to a back running toward him",
+    "desc": "P01 (QB) drifts back while P02 (the back) runs at him from the other side; they meet at about 0.43-0.53 s for the handoff. P02's track ends at about 1 s; P01 settles facing upfield.",
+    "verdict": "usable",
+    "use": "Delayed/draw-type handoff where the back runs toward the QB.",
+    "notes": "Not a missed tackle. The sheet never draws the ball at either man's chest during the mesh, so who ends with it isn't shown; P02's track ends at about 1 s, so 'ball secured P02 at 1.43 s' is after his data stops. The ball drawn at P01's chest at 1.83-2.07 s is likely his hands.",
+    "detector_wrong": [
+     "whiff",
+     "missed tackle"
+    ]
+   }
+  },
+  {
+   "capture": "Madnnov04_0445_3_11_WR_run_D3_ball_thrown_way_behind_above_head_arms_extended",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Madnnov04_0445_3_11_WR_run_D3_ball_thrown_way_behind_above_head_arms_extended.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.63,
+   "n_men": 1,
+   "auto_title": "Hurdle at 3.8 m/s",
+   "auto_desc": "P01 (player): moves 4.5 m forward and left, turns 334 deg right, holds an arm out straight at 0.10 s, hurdle at 0.40 s, secures the ball at 0.80 s, ends crouched.",
+   "review_reasons": [
+    "tag the name does not mention: hurdle",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.1,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "hurdle",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Madnnov04_0445_3_11_WR_run_D3_ball_thrown_way_behind_above_head_arms_extended__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.51,
+     "travel_dir_deg": 46.0,
+     "turn_deg": -334.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 0.8,
+       "hands_together_t": 0.4,
+       "hands_gap": 0.2
+      },
+      "hurdle": {
+       "t": 0.4,
+       "air_s": 0.23,
+       "low_foot_max": 0.5,
+       "speed": 3.8
+      },
+      "arm_extended": {
+       "t": 0.1,
+       "arm": "L",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.25,
+      "spin": {
+       "hips_turn": -337.0,
+       "shoulders_turn": -318.0,
+       "over_s": 1.5,
+       "path_turn": 164.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 2.1,
+       "net_m": 3.25
+      },
+      "air": {
+       "lower_foot_max": 0.5,
+       "frames_both_up": 7
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Receiver leaps and turns back to catch a ball thrown behind him overhead",
+    "desc": "P01 (a receiver) runs, jumps with arms reaching up and back at about 0.3-0.5 s, twists round and gathers the ball at about 0.8 s low at his chest, then turns back upfield and runs on.",
+    "verdict": "usable",
+    "use": "Catch of a pass thrown behind the receiver (bad throw/high-behind catch).",
+    "notes": "A receiver catch filed under Quarterback; it belongs with catches. The pelvis peaks at 1.2 m: a jump to reach, not a hurdle.",
+    "detector_wrong": [
+     "hurdle"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Rollout_L_Long_D1_Oct11_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Rollout_L_Long_D1_Oct11_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.93,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 7.4 m forward, turns 148 deg right, holds an arm out straight at 0.37 s, leap at 0.80 s, throw at 0.67 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.37,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.8,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Rollout_L_Long_D1_Oct11_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.44,
+     "travel_dir_deg": 5.0,
+     "turn_deg": -148.0,
+     "peak_speed": 5.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.67,
+       "hand": "R",
+       "ball_speed": 11.8,
+       "over_shoulder": 0.43,
+       "had_ball": false
+      },
+      "leap": {
+       "t": 0.8,
+       "air_s": 0.07,
+       "low_foot_max": 0.29,
+       "speed": 4.8
+      },
+      "arm_extended": {
+       "t": 0.37,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.65,
+      "spin": {
+       "hips_turn": -151.0,
+       "shoulders_turn": -118.0,
+       "over_s": 1.57,
+       "path_turn": 18.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 4.6,
+       "peak_right_ms": 0.4,
+       "net_m": 0.65
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.974,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns his shoulders and throws long",
+    "desc": "P01 (QB) runs forward with the ball, turns his upper body to his right, cocks the arm at about 0.4 s and releases high at about 0.67-0.75 s, then keeps turning and jogs on.",
+    "verdict": "usable",
+    "use": "Long throw on the run/rollout.",
+    "notes": "Release: sheet supports the measured 0.67 s (arm high and coming forward); pack index 1.87 s is at the clip end, after the follow-through. The pack-index release sits near the clip end, after the follow-through, so it is wrong; use the measured time.",
+    "detector_wrong": [
+     "release at end (index 1.87 s)",
+     "leap (just the stride after the throw)"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Rollout_R_Med_Long_D8_Oct_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Rollout_R_Med_Long_D8_Oct_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.73,
+   "n_men": 1,
+   "auto_title": "Spin: the QB turns 345 deg counter-clockwise, ends 2.3 m to his right",
+   "auto_desc": "P01 (QB): moves 6.0 m forward, turns 345 deg left, spin at 0.83 s, holds an arm out straight at 1.47 s, leap at 0.67 s, throw at 0.53 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.67,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Rollout_R_Med_Long_D8_Oct_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollR",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.03,
+     "travel_dir_deg": -23.0,
+     "turn_deg": 345.0,
+     "peak_speed": 5.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.53,
+       "hand": "R",
+       "ball_speed": 10.6,
+       "over_shoulder": 0.51,
+       "had_ball": false
+      },
+      "spin": {
+       "t": 0.83,
+       "turn": 345.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.6
+      },
+      "leap": {
+       "t": 0.67,
+       "air_s": 0.23,
+       "low_foot_max": 0.61,
+       "speed": 4.2
+      },
+      "arm_extended": {
+       "t": 1.47,
+       "arm": "R",
+       "hold_s": 0.27
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.33,
+      "spin": {
+       "hips_turn": 345.0,
+       "shoulders_turn": 332.0,
+       "over_s": 1.7,
+       "path_turn": 36.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.4,
+       "peak_right_ms": 4.9,
+       "net_m": -2.33
+      },
+      "air": {
+       "lower_foot_max": 0.61,
+       "frames_both_up": 7
+      },
+      "arm_straightest": {
+       "ratio": 0.972,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB rolling right leaps, throws back across his body and spins round",
+    "desc": "P01 (QB) runs forward, jumps at about 0.4-0.6 s while turning to his left and throws overhead at about 0.53 s facing back across his body, then keeps rotating a full turn on landing and ends facing forward again.",
+    "verdict": "usable",
+    "use": "Jump throw across the body while rolling; follow-through carries the QB all the way round.",
+    "notes": "Release: the sheet supports the measured 0.53 s (arm straight up at the top of the jump); pack index 1.60 s is wrong. The spin is real (345 deg) but is the follow-through of the throw, not an evasion move.",
+    "detector_wrong": [
+     "release at end (index 1.60 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Rollout_R_Med_Long_D8_Oct_v2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Rollout_R_Med_Long_D8_Oct_v2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.0,
+   "n_men": 1,
+   "auto_title": "Spin: the QB turns 407 deg counter-clockwise, ends 2.0 m to his right",
+   "auto_desc": "P01 (QB): moves 8.5 m forward, turns 407 deg left, spin at 0.97 s, holds an arm out straight at 0.00 s, leap at 0.57 s, throw at 0.50 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Rollout_R_Med_Long_D8_Oct_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollR",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.54,
+     "travel_dir_deg": -14.0,
+     "turn_deg": 407.0,
+     "peak_speed": 5.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.5,
+       "hand": "R",
+       "ball_speed": 11.3,
+       "over_shoulder": 0.51,
+       "had_ball": false
+      },
+      "spin": {
+       "t": 0.97,
+       "turn": 407.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 4.3
+      },
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.17,
+       "low_foot_max": 0.44,
+       "speed": 5.0
+      },
+      "arm_extended": {
+       "t": 0.0,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.03,
+      "spin": {
+       "hips_turn": 407.0,
+       "shoulders_turn": 399.0,
+       "over_s": 1.97,
+       "path_turn": 1.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 4.5,
+       "peak_right_ms": 5.6,
+       "net_m": -2.03
+      },
+      "air": {
+       "lower_foot_max": 0.44,
+       "frames_both_up": 5
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB rolling right leaps, throws back across his body and spins round (take 2)",
+    "desc": "P01 (QB) runs forward, jumps and throws overhead at about 0.50 s while turning to his left, then keeps turning more than a full circle (about 400 deg) and jogs on.",
+    "verdict": "usable",
+    "use": "Jump throw across the body on the run; alternate take of Oct_v1.",
+    "notes": "Release: the sheet supports the measured 0.50 s; pack index 1.87 s is wrong. The spin is real, a follow-through, not an avoid move.",
+    "detector_wrong": [
+     "release at end (index 1.87 s)",
+     "arm extended at 0.00 s"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Run_Med_D1_FBDEC09_0795",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Run_Med_D1_FBDEC09_0795.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.8,
+   "n_men": 2,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "First contact at 0.00 s. P01 (QB): moves 4.0 m forward, throw at 0.40 s, ends standing. P01_2 (QB): moves 5.3 m forward, juke at 1.27 s, throw at 0.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 0.0,
+   "key_moments": [
+    {
+     "t": 0.0,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P01_2"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.4,
+     "what": "index release",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "throw",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.27,
+     "what": "juke",
+     "men": [
+      "P01_2"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Run_Med_D1_FBDEC09_0795__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.99,
+     "travel_dir_deg": 8.0,
+     "turn_deg": -8.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.4,
+       "hand": "R",
+       "ball_speed": 11.1,
+       "over_shoulder": 0.53,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.56,
+      "spin": {
+       "hips_turn": 24.0,
+       "shoulders_turn": 76.0,
+       "over_s": 0.23,
+       "path_turn": 5.0,
+       "low_pelvis": 0.99
+      },
+      "lateral": {
+       "peak_left_ms": 1.5,
+       "peak_right_ms": 0.2,
+       "net_m": 0.56
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    },
+    "P01_2": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Run_Med_D1_FBDEC09_0795__P01_2",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.26,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 10.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.43,
+       "hand": "R",
+       "ball_speed": 11.2,
+       "over_shoulder": 0.46,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 1.27,
+       "side": "left",
+       "burst_side": "left",
+       "lateral_speed": 1.6,
+       "forward_speed": 2.2,
+       "speed": 2.8,
+       "net_lateral_m": 1.05
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": 24.0,
+       "shoulders_turn": 51.0,
+       "over_s": 1.57,
+       "path_turn": 4.0,
+       "low_pelvis": 0.96
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 0.2,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.29,
+       "frames_both_up": 1
+      },
+      "arm_straightest": {
+       "ratio": 0.977,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB throws on the run going straight ahead (second track is a broken copy)",
+    "desc": "P01_2 (QB) runs forward, jumps slightly and releases overhead at about 0.40-0.43 s, follows through and jogs on. A second skeleton (P01) overlaps him early, vanishes and reappears trailing behind him at about 1.33 s.",
+    "verdict": "usable",
+    "use": "Medium throw on the run straight ahead; use the P01_2 track.",
+    "notes": "P01 is a broken stray copy of the same man: overlaps P01_2 to about 0.4 s, then jumps to a spot behind him at 1.33 s and fades. Don't use P01. Release: the sheet supports about 0.40-0.43 s (P01_2 index 0.40 agrees); P01's index 1.33 s is wrong.",
+    "detector_wrong": [
+     "first contact P01,P01_2 (same man)",
+     "juke P01_2",
+     "P01 release at end (index 1.33 s)"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Run_Med_D7_FBDEC09_0801",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Run_Med_D7_FBDEC09_0801.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 6.4 m forward, turns 133 deg left, holds an arm out straight at 0.47 s, leap at 0.57 s, throw at 0.43 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.43,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.57,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Run_Med_D7_FBDEC09_0801__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.38,
+     "travel_dir_deg": -21.0,
+     "turn_deg": 133.0,
+     "peak_speed": 4.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.43,
+       "hand": "R",
+       "ball_speed": 11.4,
+       "over_shoulder": 0.55,
+       "had_ball": false
+      },
+      "leap": {
+       "t": 0.57,
+       "air_s": 0.13,
+       "low_foot_max": 0.34,
+       "speed": 3.7
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.28,
+      "spin": {
+       "hips_turn": 133.0,
+       "shoulders_turn": 138.0,
+       "over_s": 1.53,
+       "path_turn": 21.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.9,
+       "net_m": -2.28
+      },
+      "air": {
+       "lower_foot_max": 0.34,
+       "frames_both_up": 4
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB jumps and throws on the run, then drifts left",
+    "desc": "P01 (QB) runs forward, jumps and releases overhead at about 0.43 s, lands and turns his body to his left, jogging off at an angle.",
+    "verdict": "usable",
+    "use": "Medium jump throw on the run.",
+    "notes": "Release 0.43 s: measured and pack index agree, and the sheet supports it.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Pass_Set_McNabb_Bullet_D2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Set_McNabb_Bullet_D2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 2,
+   "len_s": 2.5,
+   "n_men": 1,
+   "auto_title": "Throw from a set stance (right hand)",
+   "auto_desc": "P01 (QB): holds an arm out straight at 1.63 s, throw at 0.53 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.53,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.63,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Set_McNabb_Bullet_D2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsSet"
+     ],
+     "played": 2,
+     "positions_seen": {
+      "QB": 2
+     },
+     "end_state": "standing",
+     "travel_m": 0.4,
+     "travel_dir_deg": 29.0,
+     "turn_deg": 33.0,
+     "peak_speed": 1.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.53,
+       "hand": "R",
+       "ball_speed": 15.8,
+       "over_shoulder": 0.4,
+       "had_ball": false
+      },
+      "arm_extended": {
+       "t": 1.63,
+       "arm": "R",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.19,
+      "spin": {
+       "hips_turn": 113.0,
+       "shoulders_turn": 135.0,
+       "over_s": 0.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 0.2,
+       "net_m": 0.19
+      },
+      "air": {
+       "lower_foot_max": 0.05,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Set QB fires a quick bullet pass",
+    "desc": "P01 (QB) stands set with the ball, steps and cocks at about 0.27 s, releases at about 0.53 s and follows through, then settles in place.",
+    "verdict": "usable",
+    "use": "Quick bullet throw from the pocket.",
+    "notes": "Release 0.53 s: measured and index agree; sheet supports it. Only a small step forward; foot slide not visible at this scale.",
+    "detector_wrong": [
+     "arm extended at 1.63 s (just his recovery)"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Set_Palmer_Bullet_D2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Set_Palmer_Bullet_D2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 1,
+   "len_s": 2.6,
+   "n_men": 1,
+   "auto_title": "Throw from a set stance (right hand)",
+   "auto_desc": "P01 (QB): juke at 1.00 s, holds an arm out straight at 0.53 s, throw at 0.50 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 foot slide"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.5,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Set_Palmer_Bullet_D2__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsSet"
+     ],
+     "played": 1,
+     "positions_seen": {
+      "QB": 1
+     },
+     "end_state": "standing",
+     "travel_m": 0.27,
+     "travel_dir_deg": null,
+     "turn_deg": 38.0,
+     "peak_speed": 1.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.5,
+       "hand": "R",
+       "ball_speed": 13.0,
+       "over_shoulder": 0.52,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 1.0,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.5,
+       "forward_speed": 0.6,
+       "speed": 1.7,
+       "net_lateral_m": -0.25
+      },
+      "arm_extended": {
+       "t": 0.53,
+       "arm": "R",
+       "hold_s": 0.3
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.25,
+      "spin": {
+       "hips_turn": 139.0,
+       "shoulders_turn": 146.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 1.4,
+       "peak_right_ms": 1.6,
+       "net_m": -0.25
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 1.0,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "foot_slide"
+     ]
+    }
+   },
+   "result": {
+    "title": "Set QB fires a quick bullet pass, then walks a few steps",
+    "desc": "P01 (QB) steps into a throw and releases at about 0.50 s, follows through, then walks a couple of steps forward and drifts back.",
+    "verdict": "usable",
+    "use": "Quick bullet throw from the pocket; can trim after about 1.0 s.",
+    "notes": "Release 0.50 s: measured and index agree; sheet supports it. The 'juke' at 1.00 s is just the post-throw walk.",
+    "detector_wrong": [
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "Pass_Shovel_Scramble_Left_D3_RightHand",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pass_Shovel_Scramble_Left_D3_RightHand.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.67,
+   "n_men": 1,
+   "auto_title": "Spin move, counter-clockwise (turning left)",
+   "auto_desc": "P01 (player): moves 6.9 m forward, turns 511 deg left, spin at 0.97 s, holds an arm out straight at 1.20 s, leap at 0.63 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.63,
+     "what": "leap",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Pass_Shovel_Scramble_Left_D3_RightHand__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackShovelMove"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.92,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 511.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.97,
+       "turn": 477.0,
+       "dir": "counter-clockwise (turning left)",
+       "side": "right",
+       "speed": 3.5
+      },
+      "leap": {
+       "t": 0.63,
+       "air_s": 0.07,
+       "low_foot_max": 0.25,
+       "speed": 4.0
+      },
+      "arm_extended": {
+       "t": 1.2,
+       "arm": "L",
+       "hold_s": 0.23
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.33,
+      "spin": {
+       "hips_turn": 477.0,
+       "shoulders_turn": 460.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.88
+      },
+      "lateral": {
+       "peak_left_ms": 3.9,
+       "peak_right_ms": 5.0,
+       "net_m": -1.33
+      },
+      "air": {
+       "lower_foot_max": 0.25,
+       "frames_both_up": 2
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB on the run flips the ball and keeps spinning round",
+    "desc": "P01 (QB) runs forward, turns to his left and appears to flip the ball underhand at about 0.3 s, then keeps turning counter-clockwise more than a full circle (about 500 deg) while still drifting forward, ending facing his left side.",
+    "verdict": "usable",
+    "use": "Shovel pass on the run; the after-motion is a spin-away.",
+    "notes": "The sheet can't settle the shovel release: no throw is detected and the ball is never drawn; the arm is low and forward at about 0.33 s (the pack index), so that's the best guess. The spin is real (477 deg hips). Named 'Left' but he ends 1.3 m to his right.",
+    "detector_wrong": [
+     "leap",
+     "arm extended at 1.20 s"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_HB_Counter_RH4or6_TL_BootLT_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pistol_HB_Counter_RH4or6_TL_BootLT_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 2,
+   "auto_title": "Contested catch: the receiver secures the ball at 1.7 s, the defender ends crouched",
+   "auto_desc": "First contact at 1.53 s. P01 (receiver): moves 4.0 m forward, secures the ball at 1.67 s, ends standing. P02 (defender): moves 6.0 m back and left, turns 76 deg left, ends crouched.",
+   "review_reasons": [
+    "quality: P02 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": 1.53,
+   "key_moments": [
+    {
+     "t": 1.53,
+     "what": "first contact",
+     "men": [
+      "P01",
+      "P02"
+     ]
+    },
+    {
+     "t": 1.67,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.8,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_HB_Counter_RH4or6_TL_BootLT_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.02,
+     "travel_dir_deg": -14.0,
+     "turn_deg": -15.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.67,
+       "hands_together_t": 1.67,
+       "hands_gap": 0.22
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.95,
+      "spin": {
+       "hips_turn": -40.0,
+       "shoulders_turn": -31.0,
+       "over_s": 1.13,
+       "path_turn": 97.0,
+       "low_pelvis": 0.77
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 0.6,
+       "net_m": -0.95
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "defender",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_HB_Counter_RH4or6_TL_BootLT_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 5.98,
+     "travel_dir_deg": 142.0,
+     "turn_deg": 76.0,
+     "peak_speed": 4.6,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "backpedal": {
+       "dist": 5.98
+      }
+     },
+     "measures": {
+      "net_lateral_m": 3.65,
+      "spin": {
+       "hips_turn": 207.0,
+       "shoulders_turn": 202.0,
+       "over_s": 1.47,
+       "path_turn": 0.0,
+       "low_pelvis": 0.85
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 2.0,
+       "net_m": 3.65
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.971,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pistol counter handoff, QB carries out a bootleg fake",
+    "desc": "P02 (QB) takes the snap at about 0.6 s, turns and hands the ball to P01 (the back) at about 1.5-1.7 s; P01 runs off to the right with it while P02 boots away the other way empty-handed.",
+    "verdict": "usable",
+    "use": "Pistol counter run with QB bootleg carry-out.",
+    "notes": "Named roles are right (P02 QB, P01 back); auto roles receiver/defender and 'contested catch' are wrong. P01's track ends about 2.4 s.",
+    "detector_wrong": [
+     "contested catch",
+     "P02 defender role",
+     "first contact (it is the mesh)"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_Outside_Zone_RH9_TL_BootRt_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pistol_Outside_Zone_RH9_TL_BootRt_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.63,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (0.8 m)",
+   "auto_desc": "P01 (receiver): moves 7.0 m forward and left, secures the ball at 1.37 s, gets past P02 on his left at 1.30 s, ends standing. P02 (player): moves 6.1 m backward, turns 213 deg left, misses P01 at 1.30 s, ends standing.",
+   "review_reasons": [
+    "role swap: P02 is named QB but never holds the ball; P01 does",
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.27,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_Outside_Zone_RH9_TL_BootRt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.96,
+     "travel_dir_deg": 36.0,
+     "turn_deg": 15.0,
+     "peak_speed": 5.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.33,
+       "hands_gap": 0.29
+      },
+      "beats_man": {
+       "t": 1.3,
+       "man": "P02",
+       "side": "left",
+       "lateral": 0.83,
+       "past": 4.86
+      }
+     },
+     "measures": {
+      "net_lateral_m": 4.1,
+      "spin": {
+       "hips_turn": 54.0,
+       "shoulders_turn": 29.0,
+       "over_s": 0.63,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.7,
+       "peak_right_ms": 0.9,
+       "net_m": 4.1
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.922,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_Outside_Zone_RH9_TL_BootRt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "handoffs",
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.12,
+     "travel_dir_deg": 159.0,
+     "turn_deg": 213.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.3,
+       "on": "P01",
+       "closest": 0.83,
+       "closest_reach": 0.36,
+       "closing_speed": 4.7
+      },
+      "backpedal": {
+       "dist": 6.12
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.21,
+      "spin": {
+       "hips_turn": 209.0,
+       "shoulders_turn": 163.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.74
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 1.5,
+       "net_m": 2.21
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "Pistol outside-zone handoff, QB boots away",
+    "desc": "P02 (QB) catches the snap at about 0.6 s, turns and hands to P01 (the back) at about 1.3 s; P01 runs off to the right with the ball and P02 curls away the other way on a bootleg fake.",
+    "verdict": "usable",
+    "use": "Pistol outside zone run with QB bootleg carry-out.",
+    "notes": "Role-swap flag is wrong: the sheet shows the ball at P02's chest at 0.57 s, before the handoff. P02 is the QB and P01 the back, as named. Not a missed tackle.",
+    "detector_wrong": [
+     "role swap: P02 named QB never holds the ball",
+     "whiff",
+     "missed tackle",
+     "beats man"
+    ]
+   }
+  },
+  {
+   "capture": "Pistol_PA_WR_ScreenRt_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\Pistol_PA_WR_ScreenRt_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.7,
+   "n_men": 2,
+   "auto_title": "Missed tackle: the player closes on the receiver and misses (1.0 m)",
+   "auto_desc": "P01 (receiver): moves 4.0 m forward and right, turns 55 deg right, juke at 1.20 s, secures the ball at 1.37 s, gets past P02 on his right at 1.37 s, ends crouched. P02 (player): moves 1.5 m backward, misses P01 at 1.20 s, ends standing.",
+   "review_reasons": [
+    "role swap: P02 is named QB but never holds the ball; P01 does",
+    "tag the name does not mention: whiff",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "whiff",
+     "men": [
+      "P02"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "beats man",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "receiver",
+     "named_role": "back",
+     "asset": "A_TAG_Pack_Pistol_PA_WR_ScreenRt_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "crouched",
+     "travel_m": 4.03,
+     "travel_dir_deg": -49.0,
+     "turn_deg": -55.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 1.3,
+       "hands_gap": 0.26
+      },
+      "juke": {
+       "t": 1.2,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 2.1,
+       "forward_speed": 2.9,
+       "speed": 3.6,
+       "net_lateral_m": -3.05
+      },
+      "beats_man": {
+       "t": 1.37,
+       "man": "P02",
+       "side": "right",
+       "lateral": -1.2,
+       "past": 1.66
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.05,
+      "spin": {
+       "hips_turn": -55.0,
+       "shoulders_turn": -53.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.8
+      },
+      "lateral": {
+       "peak_left_ms": 0.1,
+       "peak_right_ms": 2.1,
+       "net_m": -3.05
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.962,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    },
+    "P02": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_Pistol_PA_WR_ScreenRt_v1__P02",
+     "loaded": true,
+     "load_via": [
+      "pafakes"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.53,
+     "travel_dir_deg": -176.0,
+     "turn_deg": -18.0,
+     "peak_speed": 2.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "whiff": {
+       "t": 1.2,
+       "on": "P01",
+       "closest": 1.0,
+       "closest_reach": 0.45,
+       "closing_speed": 3.0
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.11,
+      "spin": {
+       "hips_turn": -103.0,
+       "shoulders_turn": -117.0,
+       "over_s": 0.7,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 1.9,
+       "net_m": -0.11
+      },
+      "air": {
+       "lower_foot_max": 0.06,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.968,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Pistol play-action fake, back carries out the fake, QB sets to throw",
+    "desc": "P02 (QB) turns and meets P01 (the back) at about 1.1-1.4 s; P01 runs off to his right clutching as if carrying, while P02 drifts back and squares up facing downfield as if to throw the screen. No throw happens before the end.",
+    "verdict": "usable",
+    "use": "Play-action fake before a screen pass; QB part ends set to throw.",
+    "notes": "The sheet can't settle who has the ball: it is drawn only at P01's chest after the mesh, and never at P02's, but the name says a PA fake (QB keeps). I'd trust the name: P02 is the QB. Not a missed tackle.",
+    "detector_wrong": [
+     "whiff",
+     "missed tackle",
+     "juke P01",
+     "beats man",
+     "role swap: P02 named QB never holds the ball (unsettled)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_CA_Avoid_Left_Karaoke_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_CA_Avoid_Left_Karaoke_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 3,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Cut to his right at 2.6 m/s (path turns 51 deg)",
+   "auto_desc": "P01 (player): moves 3.0 m forward, cut at 0.83 s, holds an arm out straight at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.83,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_CA_Avoid_Left_Karaoke_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 3,
+     "positions_seen": {
+      "QB": 3
+     },
+     "end_state": "standing",
+     "travel_m": 3.01,
+     "travel_dir_deg": 29.0,
+     "turn_deg": 3.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.83,
+       "path_turn": -51.0,
+       "body_turn": -29.0,
+       "side": "right",
+       "speed": 2.6
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "L",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.47,
+      "spin": {
+       "hips_turn": 80.0,
+       "shoulders_turn": 24.0,
+       "over_s": 0.33,
+       "path_turn": 66.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 1.8,
+       "peak_right_ms": 0.9,
+       "net_m": 1.47
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.985,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB shuffles sideways to his left, then steps up",
+    "desc": "P01 (QB) rises from a crouch, shuffles about 1.5 m to his left with crossover steps while still facing upfield, then turns his path forward and steps up about 2 m.",
+    "verdict": "usable",
+    "use": "Pocket escape: slide/karaoke left away from pressure, then step up.",
+    "notes": "No ball drawn (hands not at the chest). Ends 1.5 m to his left, as named.",
+    "detector_wrong": [
+     "cut to his right (the path just turns from sideways to forward)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Contact_Avoid_Move_D6_v1",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Contact_Avoid_Move_D6_v1.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.9,
+   "n_men": 1,
+   "auto_title": "Spin: the QB turns 345 deg clockwise, ends 2.5 m to his right",
+   "auto_desc": "P01 (QB): moves 3.6 m back and right, turns 349 deg right, spin at 0.93 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.93,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Contact_Avoid_Move_D6_v1__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.57,
+     "travel_dir_deg": -136.0,
+     "turn_deg": -349.0,
+     "peak_speed": 3.8,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 0.93,
+       "turn": -345.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 2.0
+      },
+      "backpedal": {
+       "dist": 3.57
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.46,
+      "spin": {
+       "hips_turn": -345.0,
+       "shoulders_turn": -342.0,
+       "over_s": 1.87,
+       "path_turn": 0.0,
+       "low_pelvis": 0.75
+      },
+      "lateral": {
+       "peak_left_ms": 3.1,
+       "peak_right_ms": 1.1,
+       "net_m": -2.46
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.676,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB with the ball spins clockwise away from pressure and resets",
+    "desc": "P01 (QB) holds the ball, drifts backward and to his right while spinning a full turn clockwise at about 0.6-1.3 s, then settles facing upfield with the ball ready.",
+    "verdict": "usable",
+    "use": "Pocket spin-away from a rusher, then reset to throw or run.",
+    "notes": "The spin is real (about 345 deg) and is the point of the clip. Ball stays at the chest throughout; the index release at 0.23 s is meaningless (no throw).",
+    "detector_wrong": [
+     "index release 0.23 s (no throw)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Contact_Avoid_Move_D6_v2",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Contact_Avoid_Move_D6_v2.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.97,
+   "n_men": 1,
+   "auto_title": "Spin: the QB turns 351 deg clockwise, ends 3.8 m to his right",
+   "auto_desc": "P01 (QB): moves 4.4 m to his right, turns 352 deg right, spin at 1.37 s, ends standing.",
+   "review_reasons": [
+    "tag the name does not mention: spin",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.2,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "spin",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Contact_Avoid_Move_D6_v2__P01",
+     "loaded": true,
+     "load_via": [
+      "keyed:Render/AthleteQB.cpp"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.43,
+     "travel_dir_deg": -120.0,
+     "turn_deg": -352.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "spin": {
+       "t": 1.37,
+       "turn": -351.0,
+       "dir": "clockwise (turning right)",
+       "side": "right",
+       "speed": 2.4
+      }
+     },
+     "measures": {
+      "net_lateral_m": -3.82,
+      "spin": {
+       "hips_turn": -351.0,
+       "shoulders_turn": -347.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.79
+      },
+      "lateral": {
+       "peak_left_ms": 4.0,
+       "peak_right_ms": 1.3,
+       "net_m": -3.82
+      },
+      "air": {
+       "lower_foot_max": 0.11,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.817,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "QB with the ball spins clockwise away from pressure (take 2)",
+    "desc": "P01 (QB) holds the ball, slides to his right, spins a full turn clockwise at about 0.7-1.6 s and drifts back, then resets facing upfield with the ball ready.",
+    "verdict": "usable",
+    "use": "Pocket spin-away from a rusher; alternate take of v1.",
+    "notes": "Spin is real (about 351 deg). The index release at 1.20 s is meaningless (no throw).",
+    "detector_wrong": [
+     "index release 1.20 s (no throw)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 178 deg)",
+   "auto_desc": "P01 (QB): moves 1.9 m forward, cut at 0.33 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadFwd_V01', 'QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01']",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadFwd_V01",
+    "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01"
+   ],
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsRollL"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.92,
+     "travel_dir_deg": 1.0,
+     "turn_deg": -9.0,
+     "peak_speed": 10.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.33,
+       "path_turn": 178.0,
+       "body_turn": -22.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.04,
+      "spin": {
+       "hips_turn": -24.0,
+       "shoulders_turn": 38.0,
+       "over_s": 0.27,
+       "path_turn": 178.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.2,
+       "net_m": 0.04
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.678,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB runs straight ahead with the ball (short loop)",
+    "desc": "P01 (QB) runs straight forward about 1.9 m holding the ball in both hands at his chest; a 0.57 s run cycle.",
+    "verdict": "usable",
+    "use": "Rollout run loop with the ball (head looking left).",
+    "notes": "Body motion is identical to the HeadFwd and HeadRight versions; the difference is presumably the head look, which the sheet can't show. If the head doesn't turn either, it's a duplicate. Not a cut: the path is straight.",
+    "detector_wrong": [
+     "cut",
+     "path turns 178 deg",
+     "index release 0.53 s (no throw)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 0.57,
+   "n_men": 1,
+   "auto_title": "Cut to his left at 2.9 m/s (path turns 178 deg)",
+   "auto_desc": "P01 (QB): moves 1.9 m forward, cut at 0.33 s, ends standing.",
+   "review_reasons": [
+    "near-duplicate of ['QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadFwd_V01', 'QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01']",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.33,
+     "what": "cut",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": [
+    "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadFwd_V01",
+    "QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadLeft_V01"
+   ],
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Loco_1251_6_Rollout_Loco_Run_D1_HeadRight_V01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsRollR"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 1.92,
+     "travel_dir_deg": 1.0,
+     "turn_deg": -9.0,
+     "peak_speed": 10.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "cut": {
+       "t": 0.33,
+       "path_turn": 178.0,
+       "body_turn": -22.0,
+       "side": "left",
+       "speed": 2.9
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.04,
+      "spin": {
+       "hips_turn": -24.0,
+       "shoulders_turn": 37.0,
+       "over_s": 0.27,
+       "path_turn": 178.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 0.8,
+       "peak_right_ms": 1.2,
+       "net_m": 0.04
+      },
+      "air": {
+       "lower_foot_max": 0.18,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.705,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "end_snap"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB runs straight ahead with the ball (short loop, head right)",
+    "desc": "P01 (QB) runs straight forward about 1.9 m holding the ball at his chest; a 0.57 s run cycle.",
+    "verdict": "usable",
+    "use": "Rollout run loop with the ball (head looking right).",
+    "notes": "Body motion is identical to HeadFwd/HeadLeft; the head look can't be checked on the sheet. If the head doesn't turn, it's a duplicate. Not a cut.",
+    "detector_wrong": [
+     "cut",
+     "path turns 178 deg",
+     "index release 0.53 s (no throw)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1407_5_Rollout_HeadLeft_Throw_Long_D7_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1407_5_Rollout_HeadLeft_Throw_Long_D7_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.23,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 6.6 m forward, throw at 0.40 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1407_5_Rollout_HeadLeft_Throw_Long_D7_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.62,
+     "travel_dir_deg": -17.0,
+     "turn_deg": -12.0,
+     "peak_speed": 4.5,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.4,
+       "hand": "R",
+       "ball_speed": 9.5,
+       "over_shoulder": 0.52,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.96,
+      "spin": {
+       "hips_turn": -82.0,
+       "shoulders_turn": -90.0,
+       "over_s": 1.2,
+       "path_turn": 2.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.7,
+       "net_m": -1.96
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.911,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB rolling throws long across to his left, keeps running",
+    "desc": "P01 (QB) runs forward, turns his shoulders to his left, cocks at about 0.23 s and releases high at about 0.40 s, then follows through and keeps running forward.",
+    "verdict": "usable",
+    "use": "Long throw on the move to the QB's left.",
+    "notes": "Release: the sheet supports the measured 0.40 s (arm straight up at 0.40 s, follow-through by 0.73 s); pack index 2.13 s is wrong. The pack-index release sits near the clip end, after the follow-through, so it is wrong; use the measured time.",
+    "detector_wrong": [
+     "release at end (index 2.13 s)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1407_6_Rollout_HeadLeft_Throw_Short_D7_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1407_6_Rollout_HeadLeft_Throw_Short_D7_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.93,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 5.6 m forward, juke at 0.47 s, holds an arm out straight at 0.47 s, throw at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1407_6_Rollout_HeadLeft_Throw_Short_D7_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.56,
+     "travel_dir_deg": 15.0,
+     "turn_deg": 20.0,
+     "peak_speed": 4.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.47,
+       "hand": "R",
+       "ball_speed": 10.4,
+       "over_shoulder": 0.4,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 0.47,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 3.1,
+       "forward_speed": 1.5,
+       "speed": 3.5,
+       "net_lateral_m": 1.46
+      },
+      "arm_extended": {
+       "t": 0.47,
+       "arm": "R",
+       "hold_s": 0.1
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.46,
+      "spin": {
+       "hips_turn": 86.0,
+       "shoulders_turn": 117.0,
+       "over_s": 0.47,
+       "path_turn": 7.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 3.2,
+       "net_m": 1.46
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.957,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB rolling throws short to his left, keeps running",
+    "desc": "P01 (QB) runs forward drifting left, turns his shoulders to his left and releases high at about 0.47 s, then follows through and keeps jogging.",
+    "verdict": "usable",
+    "use": "Short throw on the move to the QB's left.",
+    "notes": "Release: the sheet supports the measured 0.47 s; pack index 1.87 s is wrong. 'Juke' at 0.47 s is just the throwing plant step.",
+    "detector_wrong": [
+     "release at end (index 1.87 s)",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1408_5_Rollout_HeadLeft_Throw_Long_D8_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1408_5_Rollout_HeadLeft_Throw_Long_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.17,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 4.3 m forward, juke at 0.40 s, throw at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.4,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1408_5_Rollout_HeadLeft_Throw_Long_D8_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.26,
+     "travel_dir_deg": 14.0,
+     "turn_deg": 23.0,
+     "peak_speed": 5.2,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.47,
+       "hand": "R",
+       "ball_speed": 10.7,
+       "over_shoulder": 0.21,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 0.4,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 2.2,
+       "forward_speed": 3.3,
+       "speed": 3.9,
+       "net_lateral_m": 1.05
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.05,
+      "spin": {
+       "hips_turn": 45.0,
+       "shoulders_turn": 72.0,
+       "over_s": 0.43,
+       "path_turn": 3.0,
+       "low_pelvis": 0.92
+      },
+      "lateral": {
+       "peak_left_ms": 1.6,
+       "peak_right_ms": 2.2,
+       "net_m": 1.05
+      },
+      "air": {
+       "lower_foot_max": 0.21,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run throws long slightly left",
+    "desc": "P01 (QB) runs forward, turns a little to his left, cocks at about 0.27 s and releases high at about 0.45-0.50 s, then follows through and runs on.",
+    "verdict": "usable",
+    "use": "Long throw on the run, slightly to the left.",
+    "notes": "Release: the sheet supports the measured 0.47 s; pack index 1.07 s is wrong (near the clip end). 'Juke' at 0.40 s is the plant step.",
+    "detector_wrong": [
+     "release at end (index 1.07 s)",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1408_5_Rollout_HeadLeft_Throw_Short_D8_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1408_5_Rollout_HeadLeft_Throw_Short_D8_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.27,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 5.0 m forward, juke at 0.43 s, throw at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.43,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.47,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1408_5_Rollout_HeadLeft_Throw_Short_D8_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.98,
+     "travel_dir_deg": 7.0,
+     "turn_deg": 14.0,
+     "peak_speed": 4.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.47,
+       "hand": "R",
+       "ball_speed": 10.1,
+       "over_shoulder": 0.44,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 0.43,
+       "side": "left",
+       "burst_side": "right",
+       "lateral_speed": 2.3,
+       "forward_speed": 3.3,
+       "speed": 4.0,
+       "net_lateral_m": 0.63
+      }
+     },
+     "measures": {
+      "net_lateral_m": 0.63,
+      "spin": {
+       "hips_turn": 40.0,
+       "shoulders_turn": 40.0,
+       "over_s": 0.47,
+       "path_turn": 3.0,
+       "low_pelvis": 0.93
+      },
+      "lateral": {
+       "peak_left_ms": 0.9,
+       "peak_right_ms": 2.3,
+       "net_m": 0.63
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.894,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run throws short slightly left",
+    "desc": "P01 (QB) runs forward, turns a little to his left and releases with the arm by his head at about 0.47-0.50 s, then follows through and runs on.",
+    "verdict": "usable",
+    "use": "Short throw on the run, slightly to the left.",
+    "notes": "Release: the sheet supports the measured 0.47 s; pack index 1.07 s is wrong. 'Juke' at 0.43 s is the plant step.",
+    "detector_wrong": [
+     "release at end (index 1.07 s)",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1409_5_Rollout_HeadLeft_Throw_Short_D1_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1409_5_Rollout_HeadLeft_Throw_Short_D1_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.1,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 3.5 m forward, throw at 0.47 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.47,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1409_5_Rollout_HeadLeft_Throw_Short_D1_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 3.52,
+     "travel_dir_deg": 18.0,
+     "turn_deg": 21.0,
+     "peak_speed": 6.4,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.47,
+       "hand": "R",
+       "ball_speed": 9.4,
+       "over_shoulder": 0.44,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.12,
+      "spin": {
+       "hips_turn": 27.0,
+       "shoulders_turn": 50.0,
+       "over_s": 0.33,
+       "path_turn": 3.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 0.5,
+       "net_m": 1.12
+      },
+      "air": {
+       "lower_foot_max": 0.2,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.88,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run throws short straight ahead",
+    "desc": "P01 (QB) runs forward, cocks at about 0.23 s and releases at about 0.47-0.55 s with the arm high, then follows through and runs on.",
+    "verdict": "usable",
+    "use": "Short throw on the run straight ahead.",
+    "notes": "Release: the sheet supports the measured 0.47 s (arm by the head at 0.47 s, forward at 0.60 s); pack index 1.07 s is wrong.",
+    "detector_wrong": [
+     "release at end (index 1.07 s)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1410_5_Rollout_HeadLeft_Throw_Short_D2_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1410_5_Rollout_HeadLeft_Throw_Short_D2_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.43,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 4.6 m forward, throw at 0.60 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1410_5_Rollout_HeadLeft_Throw_Short_D2_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.56,
+     "travel_dir_deg": 22.0,
+     "turn_deg": 13.0,
+     "peak_speed": 4.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.6,
+       "hand": "R",
+       "ball_speed": 8.8,
+       "over_shoulder": 0.45,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.67,
+      "spin": {
+       "hips_turn": 47.0,
+       "shoulders_turn": 54.0,
+       "over_s": 1.13,
+       "path_turn": 0.0,
+       "low_pelvis": 0.95
+      },
+      "lateral": {
+       "peak_left_ms": 3.4,
+       "peak_right_ms": 0.0,
+       "net_m": 1.67
+      },
+      "air": {
+       "lower_foot_max": 0.17,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.917,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns right and throws short",
+    "desc": "P01 (QB) runs forward, turns his shoulders to his right, winds up at about 0.3-0.47 s and releases at about 0.60 s, then runs on.",
+    "verdict": "usable",
+    "use": "Short throw on the run to the QB's right.",
+    "notes": "Release: the sheet supports the measured 0.60 s; pack index 1.33 s is wrong. A ball is drawn at his chest at 0.93 s after the throw: hands, not the ball.",
+    "detector_wrong": [
+     "release at end (index 1.33 s)",
+     "ball drawn after the throw"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1411_6_Rollout_HeadLeft_Throw_Long_D3_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1411_6_Rollout_HeadLeft_Throw_Long_D3_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.93,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 5.7 m forward, holds an arm out straight at 0.87 s, throw at 0.63 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.63,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1411_6_Rollout_HeadLeft_Throw_Long_D3_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.68,
+     "travel_dir_deg": 23.0,
+     "turn_deg": -2.0,
+     "peak_speed": 4.1,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.63,
+       "hand": "R",
+       "ball_speed": 9.4,
+       "over_shoulder": 0.48,
+       "had_ball": false
+      },
+      "arm_extended": {
+       "t": 0.87,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": 2.26,
+      "spin": {
+       "hips_turn": 86.0,
+       "shoulders_turn": 57.0,
+       "over_s": 1.0,
+       "path_turn": 0.0,
+       "low_pelvis": 0.94
+      },
+      "lateral": {
+       "peak_left_ms": 3.9,
+       "peak_right_ms": 0.0,
+       "net_m": 2.26
+      },
+      "air": {
+       "lower_foot_max": 0.14,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.966,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns right and throws long",
+    "desc": "P01 (QB) runs forward, turns to face his right, draws the arm well back at about 0.43 s and releases high at about 0.63-0.70 s, then follows through and runs on.",
+    "verdict": "usable",
+    "use": "Long throw on the move to the QB's right.",
+    "notes": "Release: the sheet supports the measured 0.63 s; pack index 1.87 s is wrong.",
+    "detector_wrong": [
+     "release at end (index 1.87 s)",
+     "arm extended at 0.87 s (follow-through)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1412_6_Rollout_HeadLeft_Throw_Long_D4_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1412_6_Rollout_HeadLeft_Throw_Long_D4_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.03,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 6.1 m forward, turns 170 deg right, throw at 0.70 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.7,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1412_6_Rollout_HeadLeft_Throw_Long_D4_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.13,
+     "travel_dir_deg": 17.0,
+     "turn_deg": -170.0,
+     "peak_speed": 3.9,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.7,
+       "hand": "R",
+       "ball_speed": 9.3,
+       "over_shoulder": 0.41,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.74,
+      "spin": {
+       "hips_turn": -171.0,
+       "shoulders_turn": -144.0,
+       "over_s": 1.9,
+       "path_turn": 7.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.0,
+       "net_m": 1.74
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.978,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run throws long to his right, then turns his back and drifts",
+    "desc": "P01 (QB) runs forward, turns to his right, releases high at about 0.70 s, then keeps turning until he faces back the way he came and drifts on backward.",
+    "verdict": "usable",
+    "use": "Long throw on the move to the QB's right; trim after about 1.0 s unless the backward drift is wanted.",
+    "notes": "Release: the sheet supports the measured 0.70 s; pack index 1.87 s is wrong. After the throw he faces backward while still moving in his original direction.",
+    "detector_wrong": [
+     "release off (index 1.87 s)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1413_6_Rollout_HeadLeft_Throw_Long_D5_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1413_6_Rollout_HeadLeft_Throw_Long_D5_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.0,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 5.8 m forward, turns 181 deg left, throw at 0.57 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1413_6_Rollout_HeadLeft_Throw_Long_D5_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.8,
+     "travel_dir_deg": -15.0,
+     "turn_deg": 181.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.57,
+       "hand": "R",
+       "ball_speed": 10.5,
+       "over_shoulder": 0.59,
+       "had_ball": false
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.5,
+      "spin": {
+       "hips_turn": 196.0,
+       "shoulders_turn": 200.0,
+       "over_s": 1.27,
+       "path_turn": 6.0,
+       "low_pelvis": 0.84
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.4,
+       "net_m": -1.5
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.929,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns left round to throw long behind him",
+    "desc": "P01 (QB) runs forward, turns left until he faces almost back the way he came, releases high at about 0.57 s, then backpedals on facing backward.",
+    "verdict": "usable",
+    "use": "Long throw back across the field while rolling (e.g. throwback).",
+    "notes": "Release: the sheet supports the measured 0.57 s; pack index 1.87 s is wrong.",
+    "detector_wrong": [
+     "release off (index 1.87 s)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1413_6_Rollout_HeadLeft_Throw_Short_D5_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1413_6_Rollout_HeadLeft_Throw_Short_D5_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 1.9,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 5.1 m forward, turns 191 deg left, juke at 1.87 s, throw at 0.60 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.87,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1413_6_Rollout_HeadLeft_Throw_Short_D5_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 5.13,
+     "travel_dir_deg": -7.0,
+     "turn_deg": 191.0,
+     "peak_speed": 5.0,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.6,
+       "hand": "R",
+       "ball_speed": 10.0,
+       "over_shoulder": 0.52,
+       "had_ball": false
+      },
+      "juke": {
+       "t": 1.87,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 1.7,
+       "forward_speed": 4.7,
+       "speed": 5.0,
+       "net_lateral_m": -0.58
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.58,
+      "spin": {
+       "hips_turn": 227.0,
+       "shoulders_turn": 236.0,
+       "over_s": 1.23,
+       "path_turn": 6.0,
+       "low_pelvis": 0.83
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 3.5,
+       "net_m": -0.58
+      },
+      "air": {
+       "lower_foot_max": 0.12,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.955,
+       "arm": "L"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns left round to throw short behind him",
+    "desc": "P01 (QB) runs forward, turns left until he faces almost backward, releases high at about 0.60 s, then backpedals facing backward.",
+    "verdict": "usable",
+    "use": "Short throwback while rolling.",
+    "notes": "Release: the sheet supports the measured 0.60 s; pack index 1.87 s is wrong. The 'juke' at 1.87 s is just drift.",
+    "detector_wrong": [
+     "release at end (index 1.87 s)",
+     "juke"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1414_6_Rollout_HeadLeft_Throw_Long_D6_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1414_6_Rollout_HeadLeft_Throw_Long_D6_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.17,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 4.9 m forward, turns 157 deg left, holds an arm out straight at 0.60 s, throw at 0.57 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "quality: P01 release at end",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.57,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.6,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.13,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1414_6_Rollout_HeadLeft_Throw_Long_D6_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollL",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 4.89,
+     "travel_dir_deg": -6.0,
+     "turn_deg": 157.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.57,
+       "hand": "R",
+       "ball_speed": 10.2,
+       "over_shoulder": 0.58,
+       "had_ball": false
+      },
+      "arm_extended": {
+       "t": 0.6,
+       "arm": "R",
+       "hold_s": 0.2
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.53,
+      "spin": {
+       "hips_turn": 194.0,
+       "shoulders_turn": 207.0,
+       "over_s": 1.3,
+       "path_turn": 28.0,
+       "low_pelvis": 0.87
+      },
+      "lateral": {
+       "peak_left_ms": 0.4,
+       "peak_right_ms": 3.4,
+       "net_m": -0.53
+      },
+      "air": {
+       "lower_foot_max": 0.15,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.989,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_at_end",
+      "release_off"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns left to throw long back over his shoulder",
+    "desc": "P01 (QB) runs forward, turns left until he faces back up the field, releases with the arm straight up at about 0.57-0.60 s, then keeps facing backward and drifts.",
+    "verdict": "usable",
+    "use": "Long throw back across the field while rolling.",
+    "notes": "Release: the sheet supports the measured 0.57 s; pack index 2.13 s is wrong.",
+    "detector_wrong": [
+     "release at end (index 2.13 s)",
+     "arm extended at 0.60 s (that is the release)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1425_6_Rollout_HeadRight_Throw_Short_D5_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1425_6_Rollout_HeadRight_Throw_Short_D5_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.57,
+   "n_men": 1,
+   "auto_title": "Throw on the move forward (right hand)",
+   "auto_desc": "P01 (QB): moves 7.3 m forward, turns 181 deg right, holds an arm out straight at 1.00 s, throw at 0.97 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 release off",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.97,
+     "what": "throw",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.4,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "QB",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1425_6_Rollout_HeadRight_Throw_Short_D5_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsQuick",
+      "timed:PackThrowsRollR",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.26,
+     "travel_dir_deg": -4.0,
+     "turn_deg": -181.0,
+     "peak_speed": 3.7,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "throw": {
+       "t": 0.97,
+       "hand": "R",
+       "ball_speed": 10.6,
+       "over_shoulder": 0.6,
+       "had_ball": false
+      },
+      "arm_extended": {
+       "t": 1.0,
+       "arm": "R",
+       "hold_s": 0.13
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.53,
+      "spin": {
+       "hips_turn": -248.0,
+       "shoulders_turn": -260.0,
+       "over_s": 0.7,
+       "path_turn": 9.0,
+       "low_pelvis": 0.86
+      },
+      "lateral": {
+       "peak_left_ms": 3.6,
+       "peak_right_ms": 0.2,
+       "net_m": -0.53
+      },
+      "air": {
+       "lower_foot_max": 0.16,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.98,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "release_off",
+      "toe_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns right round to throw short behind him",
+    "desc": "P01 (QB) runs forward, turns to his right and keeps turning until he faces almost backward, releases high at about 0.97-1.0 s, then drifts on facing backward.",
+    "verdict": "usable",
+    "use": "Short throwback while rolling (late release).",
+    "notes": "Release: the sheet supports the measured 0.97 s; pack index 2.40 s is wrong.",
+    "detector_wrong": [
+     "release off (index 2.40 s)"
+    ]
+   }
+  },
+  {
+   "capture": "QB_Pass_1427_6_Rollout_HeadRight_Throw_Long_D7_v01",
+   "category": "Quarterback",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Quarterback\\QB_Pass_1427_6_Rollout_HeadRight_Throw_Long_D7_v01.png",
+   "sheet_exists": true,
+   "priority": "high",
+   "loaded": true,
+   "played": 0,
+   "len_s": 2.07,
+   "n_men": 1,
+   "auto_title": "Run forward 6.4 m, turns 176 deg left",
+   "auto_desc": "P01 (player): moves 6.4 m forward, turns 176 deg left, holds an arm out straight at 0.90 s, ends standing.",
+   "review_reasons": [
+    "quality: P01 bone pop",
+    "loaded, never played in the 14 CPU games"
+   ],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.6,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.9,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": "QB",
+     "asset": "A_TAG_Pack_QB_Pass_1427_6_Rollout_HeadRight_Throw_Long_D7_v01__P01",
+     "loaded": true,
+     "load_via": [
+      "timed:PackThrowsDeep",
+      "timed:PackThrowsRollR",
+      "timed:PackThrowsSet"
+     ],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 6.38,
+     "travel_dir_deg": 12.0,
+     "turn_deg": 176.0,
+     "peak_speed": 4.3,
+     "falls_s": [],
+     "getups_s": [],
+     "tags": {
+      "arm_extended": {
+       "t": 0.9,
+       "arm": "R",
+       "hold_s": 0.33
+      }
+     },
+     "measures": {
+      "net_lateral_m": 1.35,
+      "spin": {
+       "hips_turn": 179.0,
+       "shoulders_turn": 179.0,
+       "over_s": 1.3,
+       "path_turn": 17.0,
+       "low_pelvis": 0.89
+      },
+      "lateral": {
+       "peak_left_ms": 1.2,
+       "peak_right_ms": 3.4,
+       "net_m": 1.35
+      },
+      "air": {
+       "lower_foot_max": 0.13,
+       "frames_both_up": 0
+      },
+      "arm_straightest": {
+       "ratio": 0.963,
+       "arm": "R"
+      }
+     },
+     "flags": [
+      "bone_pop"
+     ]
+    }
+   },
+   "result": {
+    "title": "QB on the run turns left to throw long, then faces back",
+    "desc": "P01 (QB) runs forward, turns to his left, gets the arm straight up at about 0.47 s and releases at about 0.5-0.6 s, follows through by 0.9 s, then keeps facing back and drifts.",
+    "verdict": "usable",
+    "use": "Long throw on the run to the QB's left/back.",
+    "notes": "The detector found no throw here; the sheet shows one at about 0.5-0.6 s, so the pack index (0.60 s) is plausible for this one.",
+    "detector_wrong": [
+     "no throw detected",
+     "arm extended at 0.90 s (follow-through)",
+     "P01 'player' role (he is the QB)"
+    ]
+   }
+  }
+ ]
+}
