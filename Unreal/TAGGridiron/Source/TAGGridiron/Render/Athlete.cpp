@@ -4667,9 +4667,7 @@ static const FAthleteAssets::FPackClip* BestCatchFit(const FVector& LastVelW, co
 			if (bStayUp && PackGoesDown(C.Name, TEXT("pzmin"))) continue; // (a catch he runs on from: none that lays him out)
 			const FString& N = C.Class.Len() ? C.Class : C.Name; // (its class: the review's name for it where it re-classed one)
 			const int32 G = N.Contains(TEXT("Catch_Run_")) ? 0 : N.Contains(TEXT("Catch_Strafe_")) ? 1 : N.Contains(TEXT("Catch_Stand_")) ? 2 : (N.Contains(TEXT("Catch_Backpedal_")) || N.Contains(TEXT("Bkpd"))) ? 3 : -1;
-			int32 CA = -1;
-			for (const int32 Deg : {180, 135, 90, 45, 0})
-				if (N.Contains(FString::Printf(TEXT("_%d_"), Deg))) { CA = Deg; break; }
+			const int32 CA = FAthleteAssets::NamedBallFrom(N);
 			const float H = N.Contains(TEXT("Ankles")) ? 0.f : N.Contains(TEXT("Knees")) ? 1.f : N.Contains(TEXT("Waist")) ? 2.f : N.Contains(TEXT("Chest")) ? 3.f
 				: N.Contains(TEXT("Helmet")) ? 4.f : (N.Contains(TEXT("AboveHead")) || N.Contains(TEXT("Jump"))) ? 5.f : -1.f;
 			// (and one with run-in enough before its hands meet the ball to start now: short of it, it starts at its first

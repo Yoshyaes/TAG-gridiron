@@ -6025,7 +6025,20 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				// capture from its contact: the "divecatch" event)
 				return false;
 			}
-			if (Fate == 2 || ((Fate == 3 || Fate == 4) && bSecondMan)) return Aw->PlayDrop(In, ZCm, BallVelW);
+			if (Fate == 2) return Aw->PlayDrop(In, ZCm, BallVelW);
+			if ((Fate == 3 || Fate == 4) && bSecondMan)
+			{
+				// the receiver of a pass broken up or picked: the ball off his hands only where it is played within his reach - a
+				// pass batted at the line or picked yards in front of him had him in a drop on his route, his hands on nothing
+				// (28 games: 26 bats and 44 picks, 2 and 5 of them within his reach). Near it he reaches and misses; far from it he runs on.
+				const tag::V2 At = tag::add(Who->pos, tag::scale(Who->vel, TIn));
+				const double Off = tag::dist(At, B.fcAt);
+				const TCHAR* What = Off <= 1.3 ? TEXT("drop") : Off <= 3.5 ? TEXT("miss") : TEXT("runs on");
+				const bool bOk = Off <= 1.3 ? Aw->PlayDrop(In, ZCm, BallVelW) : Off <= 3.5 ? Aw->PlayMiss(ZCm, BallVelW, In) : false;
+				UE_LOG(LogTemp, Display, TEXT("TAG forecast second #%d: fate %d%s, %.1f yd off the ball's play point -> %s%s"), Who->p ? Who->p->number : -1, Fate,
+					B.fcBatted ? TEXT(" (batted)") : TEXT(""), Off, What, bOk || Off > 3.5 ? TEXT("") : TEXT(" (no capture)"));
+				return bOk;
+			}
 			// (arm sweep 5: a lineman's bat at the line; arm sweep 6: only a free man's swipe that pops it up leaves the ground -
 			// a hand on it in his play, or a man still engaged on his block, gets his hands up out of it, feet down)
 			if (Fate == 3 && B.fcBatted && !bSecondMan && !AAthlete::ArmSweepOff() && !bFc5Off)

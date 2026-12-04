@@ -108980,7 +108980,15 @@
   "auto_title": "Catch running, ball secured at 1.33 s",
   "auto_desc": "P01 (receiver): moves 7.1 m forward, holds an arm out straight at 0.60 s, leap at 0.80 s, secures the ball at 1.33 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "One-hand leaping grab, gathered after landing",
+   "desc": "P01 runs, leaps and stretches one hand up high for the ball at about 0.75 s, lands about 1.1 s, reaches down low at about 1.6 s and runs on with both hands held together in front of him.",
+   "verdict": "mislabelled",
+   "use": "one-handed leaping try at a high ball; as a drop only if the game shows the ball tipped away at the top of the leap",
+   "notes": "ball off his hands at 0.75 s (the one-hand touch at the top of the leap). The measure (1.63 s, 104 cm) is the low reach after landing, about 0.9 s late; timed there his leap would happen with no ball near him. After that low reach his hands stay together at the waist/chest as he runs on, which reads as a juggle he gathers in, not a clean drop. usable window: 0.00-1.40 s",
+   "batch": "catchset_002"
+  }
  },
  "CatchDrop_Run_135_Jump_SlowJump_Exit45": {
   "category": "Catching",
@@ -109609,7 +109617,15 @@
   "auto_title": "Run forward 6.7 m",
   "auto_desc": "P01 (player): moves 6.7 m forward, leap at 1.00 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Leaping over-the-shoulder try running away",
+   "desc": "P01 runs away from the QB, leaps about 0.8 s with both hands up over his shoulder above his head for the ball, lands about 1.2 s and runs on with his arms swinging free.",
+   "verdict": "usable",
+   "use": "high ball over the shoulder on a go route that the receiver can't hold (drop / tipped ball)",
+   "notes": "ball off his hands at 0.92 s (measure right). Arms swing free after landing - consistent with no ball; the ball dot at 1.83 s is wrong.",
+   "batch": "catchset_002"
+  }
  },
  "CatchDrop_Run_45_Jump_StopTurn_Exit90": {
   "category": "Catching",
@@ -114787,7 +114803,15 @@
   "auto_title": "Run backward 3.8 m, turns 173 deg right",
   "auto_desc": "P01 (player): moves 3.8 m backward, turns 173 deg right, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal low catch, turn and run",
+   "desc": "P01 backpedals crouched, catches a low ball in front at about knee/low-thigh height around 0.3 s, then turns round to his right and runs off with it.",
+   "verdict": "usable",
+   "use": "low ball to a receiver backing toward the QB (ball in front), then turning to run",
+   "notes": "catch at 0.3 s (measure right). Hands at about 70 cm, just above the knees. Ball tucked by 1.07 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Backpedal_0_Knees_Exit_180": {
   "category": "Catching",
@@ -114918,7 +114942,15 @@
   "auto_title": "Catch running, ball secured at 0.73 s",
   "auto_desc": "P01 (carrier): moves 0.7 m back and left, holds an arm out straight at 1.03 s, secures the ball at 0.73 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal low catch at the knees, run forward",
+   "desc": "P01 backpedals a step or two, bends forward to catch a knee-high ball in front around 0.5 s, then runs forward back the way he came with it.",
+   "verdict": "usable",
+   "use": "low ball at the knees to a receiver settling/backing toward the QB, then running forward",
+   "notes": "catch at 0.5 s (measure right). Strong forward lean with the pelvis down to about 0.75 m; hands at about 0.6 m. Ball tucked by 0.73 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Backpedal_0_Knees_ReachSide_Exit_0": {
   "category": "Catching",
@@ -115028,7 +115060,15 @@
   "auto_title": "Run back and right 4.1 m, turns 131 deg right",
   "auto_desc": "P01 (player): moves 4.1 m back and right, turns 131 deg right, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal low catch, turn and run",
+   "desc": "P01 backpedals, reaches down low in front with both hands around 0.3 s to take a ball at knee/low-thigh height, then turns right round and runs off with it.",
+   "verdict": "usable",
+   "use": "low ball at the knees to a receiver drifting back toward the QB (comeback/screen), then turning to run",
+   "notes": "catch at 0.3 s (measure right). Hands at about 70 cm, low thigh/knees. He turns round to his right at 0.4-0.8 s and runs away from where he faced at the start.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Backpedal_0_Knees_ReachSide_Exit_180": {
   "category": "Catching",
@@ -115296,7 +115336,18 @@
   "auto_title": "Catch running, ball secured at 0.60 s",
   "auto_desc": "P01 (carrier): moves 5.9 m backward, turns 186 deg right, juke at 1.53 s, secures the ball at 0.60 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal waist catch, turn and run downfield",
+   "desc": "P01 backpedals, catches a waist-high ball in front around 0.45 s, then spins round to his right and runs off the way he was backing.",
+   "verdict": "usable",
+   "use": "waist-high ball to a receiver backing away from the QB (ball in front), then turning to run downfield",
+   "notes": "catch at 0.45 s (measure right). After the turn at 0.8-1.2 s he just runs straight; no juke is visible at 1.53 s.",
+   "detector_wrong": [
+    "juke"
+   ],
+   "batch": "catchset_001"
+  }
  },
  "Catch_Backpedal_0_Waist_Exit_180": {
   "category": "Catching",
@@ -116334,7 +116385,15 @@
   "auto_title": "Run back and right 4.2 m, turns 125 deg right",
   "auto_desc": "P01 (player): moves 4.2 m back and right, turns 125 deg right, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal chest catch, turn and run",
+   "desc": "P01 backpedals back and to his right, catches a chest-high ball in front around 0.3 s, then turns right round and runs off with it.",
+   "verdict": "usable",
+   "use": "chest catch while drifting back (screen/settling route), ball from in front, then turning to run",
+   "notes": "catch at 0.3 s (measure right). Ball tucked by 0.93 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Backpedal_45_Chest_Exit_180": {
   "category": "Catching",
@@ -116939,7 +116998,15 @@
   "auto_title": "Run back and right 4.3 m",
   "auto_desc": "P01 (player): moves 4.3 m back and right, holds an arm out straight at 0.57 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal chest catch reaching to the side, turn back",
+   "desc": "P01 backpedals, turns and reaches up to his side for the ball and catches it at the chest/face at about 1.25 s, then squats, turns round and runs back the other way.",
+   "verdict": "usable",
+   "use": "ball to a backpedalling defender or receiver, chest high off to his side, then turning to run upfield",
+   "notes": "catch at 1.25 s (measure right). Long lead-in (backpedal) and a 2 s run-out.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Backpedal_45_Helmet_Exit_0": {
   "category": "Catching",
@@ -130167,7 +130234,15 @@
   "auto_title": "Catch running, ball secured at 1.53 s",
   "auto_desc": "P01 (receiver): moves 2.3 m forward and left, turns 185 deg left, holds an arm out straight at 0.43 s, secures the ball at 1.53 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch coming back, sink and turn round",
+   "desc": "P01 runs toward the ball, reaches out in front at the chest and catches it at about 0.5 s, then sinks low and turns round to his left to run back the way he came.",
+   "verdict": "usable",
+   "use": "chest-high ball to a receiver coming back to the QB (comeback / curl), turning upfield after the catch",
+   "notes": "catch at 0.52 s (measure right). Deep crouch (pelvis ~0.6 m) through the turn about 0.9-1.3 s.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_0_Helmet_FBOCT08_0237": {
   "category": "Catching",
@@ -134327,7 +134402,15 @@
   "auto_title": "Sprint forward 8.1 m, turns 70 deg left",
   "auto_desc": "P01 (player): moves 8.1 m forward, turns 70 deg left, holds an arm out straight at 1.33 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Running chest catch, ball from behind-side, curl left after",
+   "desc": "P01 sprints forward, brings both hands up in front of his chest around 0.4-0.6 s to take a ball over his shoulder, tucks it and keeps running, curving to his left near the end.",
+   "verdict": "usable",
+   "use": "chest catch in stride on a go/post/corner route with the ball thrown from behind and to the side, then running on upfield",
+   "notes": "catch at 0.5 s (measure right). Two-handed catch at chest height in full stride; the path only bends left after 1.1 s, well after the catch. Ends a little crouched.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_135_Chest_InFront_Exit45_v1": {
   "category": "Catching",
@@ -134875,7 +134958,19 @@
   "auto_title": "Cut to his right at 2.7 m/s (path turns 179 deg)",
   "auto_desc": "P01 (player): moves 5.2 m forward, cut at 1.13 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch in stride, keep running",
+   "desc": "P01 runs forward, raises both hands in front of his chest around 0.4-0.6 s to catch a ball coming from behind-side, tucks it and keeps running straight.",
+   "verdict": "usable",
+   "use": "chest catch in stride with the ball from behind and to the side, continuing straight upfield",
+   "notes": "catch at 0.5 s (measure right). Ball tucked by 1.13 s. The path is a gentle, nearly straight run; there is no cut at 1.13 s and no 179 deg path turn.",
+   "detector_wrong": [
+    "cut",
+    "auto title: Cut to his right at 2.7 m/s (path turns 179 deg)"
+   ],
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_135_Chest_InStride_Exit45_v1": {
   "category": "Catching",
@@ -138566,7 +138661,19 @@
   "auto_title": "Juke to his left at 4.7 m/s (2.1 m/s sideways)",
   "auto_desc": "P01 (carrier): moves 6.2 m forward, juke at 0.37 s, cut at 1.40 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Above-head catch in stride running away",
+   "desc": "P01 runs straight away from the QB, reaches both hands up above his head and catches the ball at about 0.55 s, pulls it down and tucks it and runs on.",
+   "verdict": "usable",
+   "use": "ball over the head from behind to a receiver running a go route, running straight on",
+   "notes": "catch at 0.55 s (measure right). No juke or cut: the sway is just the reach and the tuck.",
+   "detector_wrong": [
+    "juke",
+    "cut"
+   ],
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_180_AboveHead_InStride_Exit0_v2": {
   "category": "Catching",
@@ -139041,7 +139148,15 @@
   "auto_title": "Catch running, ball secured at 0.33 s",
   "auto_desc": "P01 (carrier): moves 4.9 m forward, secures the ball at 0.33 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high back-shoulder catch running away",
+   "desc": "P01 runs straight away from the QB, turns his head and hands back and catches the ball at helmet height at about 0.35 s, then runs on with it at the chest.",
+   "verdict": "usable",
+   "use": "helmet-high ball dropped in from behind to a receiver running a vertical route (back-shoulder / over-the-shoulder)",
+   "notes": "catch at 0.35 s (measure right).",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_180_Helmet_FingerTip": {
   "category": "Catching",
@@ -139605,7 +139720,15 @@
   "auto_title": "Run forward 5.1 m",
   "auto_desc": "P01 (player): moves 5.1 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-the-shoulder high catch running away",
+   "desc": "P01 runs straight away from the QB, raises both hands to head height around 0.3-0.5 s to take a ball from straight behind, then tucks it and keeps running.",
+   "verdict": "usable",
+   "use": "high ball over the shoulder to a receiver running straight downfield (go/fade), continuing straight",
+   "notes": "catch at 0.35 s (measure right). Hands at head height (about 1.5 m); ball tucked by 0.77 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_180_Helmet_TurnCatch_Exit180": {
   "category": "Catching",
@@ -139742,7 +139865,15 @@
   "auto_title": "Catch running, ball secured at 1.37 s",
   "auto_desc": "P01 (receiver): moves 5.6 m forward, turns 149 deg right, holds an arm out straight at 1.13 s, secures the ball at 1.37 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch running away, turn back",
+   "desc": "P01 runs away from the QB, gets his hands up at helmet height and catches the ball at about 0.6 s, runs on with it, then plants about 1.3 s and turns back the way he came.",
+   "verdict": "usable",
+   "use": "helmet-high ball from behind on a vertical route where the receiver comes back after the catch",
+   "notes": "catch at 0.58 s (measure right). The arm reaching forward at 1.13 s is a carry, not a second catch.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_180_InChest_FBOCT08_0252": {
   "category": "Catching",
@@ -139880,7 +140011,15 @@
   "auto_title": "Catch running, ball secured at 0.67 s",
   "auto_desc": "P01 (carrier): moves 7.4 m forward and right, holds an arm out straight at 0.37 s, secures the ball at 0.67 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-the-shoulder chest catch running away",
+   "desc": "P01 runs away from the QB with his hands up at his chest, takes the ball from straight behind around 0.3 s, tucks it and keeps running, drifting to his right.",
+   "verdict": "usable",
+   "use": "chest catch running straight away from the QB with the ball from behind (go/fade/wheel), then running on",
+   "notes": "catch at 0.3 s (measure right). Hands already up near the chest at the start, so the lead-in is short. Ball tucked by 0.67 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_180_InStride_FBOCT08_0253": {
   "category": "Catching",
@@ -141530,7 +141669,15 @@
   "auto_title": "Run forward 3.5 m",
   "auto_desc": "P01 (player): moves 3.5 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Ankle-high scoop catch on the run, turn left",
+   "desc": "P01 runs forward bent low and scoops a ball at ankle height with both hands around 0.2-0.3 s, then straightens up and runs off curving to his left with the ball.",
+   "verdict": "usable",
+   "use": "low ball at the ankles in front of a receiver on a slant/drag route, then turning upfield to his left",
+   "notes": "catch at 0.25 s (measure right). Hands reach down near the ground (about 40 cm) while he is bent over; clip starts already crouched so there is little lead-in. Ball tucked by 0.8 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_45_Chest_Behind180Turn_Exit90": {
   "category": "Catching",
@@ -141876,7 +142023,15 @@
   "auto_title": "Run to his left 4.8 m, turns 111 deg left",
   "auto_desc": "P01 (player): moves 4.8 m to his left, turns 111 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch in stride, cut left",
+   "desc": "P01 runs forward-left, catches the ball at the chest in stride at about 0.3 s and curls left upfield.",
+   "verdict": "usable",
+   "use": "chest-high ball to a receiver in stride on a slant, turning upfield",
+   "notes": "catch at 0.30 s (measure right). Short clip (1.07 s).",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_45_Helmet_Behind_Exit90_v1": {
   "category": "Catching",
@@ -142466,7 +142621,15 @@
   "auto_title": "Run to his left 3.9 m, turns 130 deg left",
   "auto_desc": "P01 (player): moves 3.9 m to his left, turns 130 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch in stride, cut left",
+   "desc": "P01 runs forward-left, catches the ball with his hands up at helmet height at about 0.33 s and cuts left upfield.",
+   "verdict": "usable",
+   "use": "helmet-high ball to a receiver in stride on a slant/out, cutting upfield after",
+   "notes": "catch at 0.33 s (measure right). Short clip.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_45_Helmet_WayBehind_Fall": {
   "category": "Catching",
@@ -145062,7 +145225,15 @@
   "auto_title": "Run forward 6.5 m",
   "auto_desc": "P01 (player): moves 6.5 m forward, holds an arm out straight at 0.10 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "High catch at the helmet on the run",
+   "desc": "P01 runs forward, rises up and reaches both hands above his head to catch a high ball around 0.3-0.4 s, then brings it down and runs on.",
+   "verdict": "usable",
+   "use": "high ball at or above the helmet thrown across a receiver on a crossing/dig route, running straight on",
+   "notes": "catch at 0.35 s (measure right). Pelvis rises to about 1 m while reaching up (up on his toes). Ball tucked by 0.87 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_90_Helmet_InStride_Exit90": {
   "category": "Catching",
@@ -147190,7 +147361,15 @@
   "auto_title": "Cut to his left at 3.8 m/s (path turns 36 deg)",
   "auto_desc": "P01 (player): moves 3.9 m to his left, turns 124 deg left, cut at 0.57 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Low catch at the knees on the run, turn left",
+   "desc": "P01 runs forward, sinks low and catches a ball at knee height around 0.35-0.4 s, then turns to his left and runs off with it tucked.",
+   "verdict": "usable",
+   "use": "knee-high ball thrown across a crossing receiver, then turning upfield to his left",
+   "notes": "catch at 0.37 s (measure right). Pelvis dips to about 0.6 m at the catch; ball tucked by 0.77 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_90_Knees_FBOCT08_0244": {
   "category": "Catching",
@@ -147296,7 +147475,15 @@
   "auto_title": "Run forward 5.1 m",
   "auto_desc": "P01 (player): moves 5.1 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Waist-high catch on the run",
+   "desc": "P01 runs forward with both hands held out low in front at about waist height, takes the ball right at the start of the clip and pulls it into his chest by 0.6 s, running on.",
+   "verdict": "mislabelled",
+   "use": "waist-high ball thrown across a receiver running a crossing route (ball from the side), running straight on",
+   "notes": "catch at 0.1 s (measure right). Hands never get near the knees: they are at the hips/waist (about 0.9 m) the whole time and he runs nearly upright, so a knee-high ball would pass under his hands. Catch sits right at the start of the clip, so almost no lead-in.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_90_Waist_FBOCT08_0243": {
   "category": "Catching",
@@ -148188,7 +148375,15 @@
   "auto_title": "Run forward 5.6 m",
   "auto_desc": "P01 (player): moves 5.6 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Above-head catch in stride, ball from behind",
+   "desc": "P01 runs forward, throws his hands up above his head and catches the ball at about 0.38 s, pulls it down and runs on.",
+   "verdict": "usable",
+   "use": "high ball from behind-side to a receiver in stride, running straight on",
+   "notes": "catch at 0.38 s (measure right). Short clip (1.0 s).",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_AboveHead_135_FadeOut": {
   "category": "Catching",
@@ -149020,7 +149215,15 @@
   "auto_title": "Sprint forward and right 6.3 m",
   "auto_desc": "P01 (player): moves 6.3 m forward and right, holds an arm out straight at 0.00 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Above-head catch in stride, ball from the side",
+   "desc": "P01 runs forward-right, throws both hands up above his helmet and catches the ball at about 0.4 s, pulls it down to the chest and keeps running.",
+   "verdict": "usable",
+   "use": "high ball over the head to a receiver running across, ball from his side, keeps running straight",
+   "notes": "catch at 0.40 s (measure right). Short clip (1.0 s) with only 0.4 s of lead-in.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Run_AboveHead_90_SecureBall_InFront_GoToGround": {
   "category": "Catching",
@@ -149848,7 +150051,15 @@
   "auto_title": "Catch running, ball secured at 0.77 s",
   "auto_desc": "P01 (carrier): moves 3.0 m to his right, turns 191 deg right, cut at 0.90 s, secures the ball at 0.77 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch facing the ball, U-turn upfield",
+   "desc": "P01 runs toward the ball, catches it at chest height in front of him around 0.4 s, then curls round to his right and runs back the other way with it.",
+   "verdict": "usable",
+   "use": "comeback/curl route: chest catch with the ball from in front, then turning upfield",
+   "notes": "catch at 0.4 s (measure right). The 'cut' at 0.9 s is just the turn of the U-curl; he stays on his feet.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_Chest_0_TurnUpField_v2": {
   "category": "Catching",
@@ -159114,7 +159325,15 @@
   "auto_title": "Sprint forward and left 8.2 m, turns 91 deg left",
   "auto_desc": "P01 (player): moves 8.2 m forward and left, turns 91 deg left, holds an arm out straight at 0.03 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Head-high catch in stride, turn upfield left",
+   "desc": "P01 sprints forward, raises both hands to head height around 0.4-0.5 s to take a high ball from behind-side, then curves left and runs upfield.",
+   "verdict": "usable",
+   "use": "high ball at the helmet to a receiver in stride (post/corner/seam), then turning upfield to his left",
+   "notes": "catch at 0.47 s (measure right). Hands at face/helmet level in front. The 'arm extended' at 0.03 s is a running arm swing.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Run_Helmet_135_TurnUp_FaceUp_v4": {
   "category": "Catching",
@@ -170270,7 +170489,15 @@
   "auto_title": "Sprint to his right 2.4 m, turns 154 deg right",
   "auto_desc": "P01 (player): moves 2.4 m to his right, turns 154 deg right, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing chest catch reaching right, turn and run",
+   "desc": "P01 stands, steps to his right reaching out at chest height to catch around 0.35-0.4 s, then turns right and runs off with the ball.",
+   "verdict": "usable",
+   "use": "stationary chest catch of a ball thrown a little to his right, then turning to run",
+   "notes": "catch at 0.37 s (measure right). Ball held at the chest from 0.73 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Stand_0_Chest_Reach_Turn180_v1": {
   "category": "Catching",
@@ -173394,7 +173621,15 @@
   "auto_title": "Catch running, ball secured at 0.63 s",
   "auto_desc": "P01 (carrier): moves 1.9 m backward, turns 201 deg left, secures the ball at 0.63 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing waist catch, turn and run back",
+   "desc": "P01 stands facing the ball with his hands low in front, catches it at the waist right at the start (about 0.1 s), tucks it and turns round to his left to run the other way.",
+   "verdict": "usable",
+   "use": "short waist-high ball to a stationary receiver (hitch / screen) who turns and runs back upfield",
+   "notes": "catch at 0.10 s (measure right). Almost no lead-in: the hands are already in place at the start, so the game must blend into the clip right at the catch.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Stand_0_Waist_FBOCT08_0233": {
   "category": "Catching",
@@ -173517,7 +173752,18 @@
   "auto_title": "Catch running, ball secured at 0.70 s",
   "auto_desc": "P01 (carrier): moves 2.2 m backward, turns 176 deg left, secures the ball at 0.70 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing waist catch, turn left and run",
+   "desc": "P01 stands with his hands low in front, catches a waist-high ball at about 0.13 s, then turns round to his left and runs off with it.",
+   "verdict": "usable",
+   "use": "quick waist-high ball to a stationary receiver who turns and runs back the other way",
+   "notes": "catch at 0.13 s (measure right). Very short lead-in. He turns and runs, not a backpedal.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "catchset_002"
+  }
  },
  "Catch_Stand_0_Waist_RunFwd_16f_V1": {
   "category": "Catching",
@@ -175989,7 +176235,15 @@
   "auto_title": "Catch running, ball secured at 0.53 s",
   "auto_desc": "P01 (carrier): moves 4.0 m backward, turns 157 deg right, secures the ball at 0.53 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Backpedal chest catch, turn and run",
+   "desc": "P01 drifts back with his hands out at the chest, catches the ball at about 0.5 s, then turns round to his right and runs the other way.",
+   "verdict": "usable",
+   "use": "chest-high ball to a receiver settling back toward the QB, turning to run upfield",
+   "notes": "catch at 0.48 s (measure right).",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Stand_Chest_ReachRT_TurnUp_v1": {
   "category": "Catching",
@@ -176122,7 +176376,15 @@
   "auto_title": "Catch running, ball secured at 0.63 s",
   "auto_desc": "P01 (carrier): moves 1.2 m back and left, turns 256 deg right, holds an arm out straight at 0.00 s, secures the ball at 0.63 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing chest catch, plant and turn upfield",
+   "desc": "P01 stands, takes a chest-high ball in both hands around 0.3 s, bends over to protect it and spins round to his right to run off upfield.",
+   "verdict": "usable",
+   "use": "stationary chest catch (hitch/curl/stop route) then turning to run upfield",
+   "notes": "catch at 0.3 s (measure right). Deep forward bend while turning at 0.5-0.7 s (pelvis down to about 0.7 m) but he stays on his feet. Ball held at the chest from 0.63 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Stand_Jump_Reach_INT_v1": {
   "category": "Catching",
@@ -177853,7 +178115,15 @@
   "auto_title": "Jog back and left 1.9 m, turns 139 deg left",
   "auto_desc": "P01 (player): moves 1.9 m back and left, turns 139 deg left, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing ankle-high scoop, turn and run",
+   "desc": "P01 starts bent over, reaches down to scoop a ball at ankle height around 0.4 s, straightens up and turns left to run back the other way with it.",
+   "verdict": "usable",
+   "use": "low ball at the ankles to a stationary receiver (hitch/stop), then turning to run upfield",
+   "notes": "catch at 0.4 s (measure right). Hands near the ground (about 35 cm), bent at the waist rather than squatting. Clip starts already bent over. Ball tucked by 0.8 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Stand_Reach_L_Waist_0_Run_Forward_v1": {
   "category": "Catching",
@@ -178258,7 +178528,18 @@
   "auto_title": "Catch running, ball secured at 0.90 s",
   "auto_desc": "P01 (carrier): moves 4.0 m back and right, turns 180 deg right, secures the ball at 0.90 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Standing low reach-right catch, turn and run",
+   "desc": "P01 stands crouched, turns to his right and reaches down at knee height for the ball, catches it at about 0.55 s, then turns round and runs off.",
+   "verdict": "usable",
+   "use": "low ball at the knees off to the side of a stationary receiver, then running back upfield",
+   "notes": "catch at 0.55 s (measure right). Hands at about 0.65 m - knee/thigh height, matches the name. He turns and runs, not a backpedal.",
+   "detector_wrong": [
+    "backpedal"
+   ],
+   "batch": "catchset_002"
+  }
  },
  "Catch_Stand_Reach_R_Knees_0_Stand": {
   "category": "Catching",
@@ -182046,7 +182327,15 @@
   "auto_title": "Sprint forward 4.4 m, turns 315 deg right",
   "auto_desc": "P01 (player): moves 4.4 m forward, turns 315 deg right, holds an arm out straight at 0.43 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Spin-round chest catch from behind",
+   "desc": "P01 runs forward, turns right round to face the ball behind him and catches it at the chest at about 0.6 s, keeps turning and runs on upfield.",
+   "verdict": "usable",
+   "use": "chest-high ball from behind to a receiver who turns back to it and carries on upfield",
+   "notes": "catch at 0.60 s (measure right). He turns about 315 deg in all (round to face the ball and on round), not just 180.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Strafe_135_Chest_InFront_Exit135_v2": {
   "category": "Catching",
@@ -182294,7 +182583,15 @@
   "auto_title": "Sprint forward and left 4.9 m, turns 102 deg left",
   "auto_desc": "P01 (player): moves 4.9 m forward and left, turns 102 deg left, holds an arm out straight at 0.00 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch in stride, ball from behind, turn left",
+   "desc": "P01 runs forward-left, reaches back with both hands at chest/shoulder height around 0.45-0.5 s to take a ball from behind-side, then turns left and runs upfield.",
+   "verdict": "usable",
+   "use": "chest catch with the ball from behind-side on a wheel/corner, then turning upfield to his left",
+   "notes": "catch at 0.5 s (measure right). Near arm goes up to head height reaching back, far hand at the chest.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Strafe_135_Chest_ReachFar_Exit135": {
   "category": "Catching",
@@ -186924,7 +187221,15 @@
   "auto_title": "Run forward and left 4.1 m, turns 261 deg right",
   "auto_desc": "P01 (player): moves 4.1 m forward and left, turns 261 deg right, holds an arm out straight at 0.33 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch drifting, spin round and run",
+   "desc": "P01 drifts forward-left, reaches out at chest height to catch around 0.45 s, then spins round to his right and runs off with the ball.",
+   "verdict": "usable",
+   "use": "chest catch on a drift/out route, then spinning round to run back the other way",
+   "notes": "catch at 0.45 s (measure right). Turn of about 260 deg right after the catch, done on his feet.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Strafe_45_Chest_InStride_Exit135_v1": {
   "category": "Catching",
@@ -189477,7 +189782,15 @@
   "auto_title": "Run to his left 3.5 m",
   "auto_desc": "P01 (player): moves 3.5 m to his left, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Sideways chest catch, ball behind, stop",
+   "desc": "P01 shuffles to his left, reaches back for the ball and catches it at chest height at about 0.35 s, then slows and stops in a crouch holding it.",
+   "verdict": "usable",
+   "use": "chest-high ball slightly behind a receiver moving across, who stops after the catch",
+   "notes": "catch at 0.35 s (measure right). Ends crouched and stopped.",
+   "batch": "catchset_002"
+  }
  },
  "Catch_Strafe_90_Chest_InFront_Exit45_v1": {
   "category": "Catching",
@@ -189833,7 +190146,15 @@
   "auto_title": "Jog to his left 2.6 m, turns 135 deg left",
   "auto_desc": "P01 (player): moves 2.6 m to his left, turns 135 deg left, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Sideways shuffle chest catch, turn left",
+   "desc": "P01 shuffles to his left facing the QB, catches a chest-high ball in front around 0.45 s, then turns left and runs off.",
+   "verdict": "usable",
+   "use": "chest catch while sliding sideways along the line (out/flat route), ball from the side, then turning upfield",
+   "notes": "catch at 0.47 s (measure right). Ball held at the chest from 0.63 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Strafe_90_Chest_OutFront_Exit135": {
   "category": "Catching",
@@ -192255,7 +192576,15 @@
   "auto_title": "Jog to his left 2.6 m, turns 140 deg left",
   "auto_desc": "P01 (player): moves 2.6 m to his left, turns 140 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Sideways shuffle low scoop, turn back",
+   "desc": "P01 shuffles to his left, bends right down to scoop a low ball in front around 0.6 s, then turns left and runs back the other way with it.",
+   "verdict": "usable",
+   "use": "low ball at the knees/shins to a receiver sliding sideways (flat/out), then turning upfield",
+   "notes": "catch at 0.63 s (measure right). Hands low at about 40 cm (shins/knees) with a deep bend; stays on his feet. Ball tucked by 1.17 s.",
+   "batch": "catchset_001"
+  }
  },
  "Catch_Strafe_90_Waist_BehindInPlace": {
   "category": "Catching",
@@ -196467,7 +196796,15 @@
   "auto_title": "Run forward 9.0 m",
   "auto_desc": "P01 (player): moves 9.0 m forward, holds an arm out straight at 0.90 s, leap at 0.60 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest drop in stride, lunges after it",
+   "desc": "P01 runs forward with his hands out at the chest, the ball hits them at about 0.55 s and comes loose; he reaches down after it and runs on bent over.",
+   "verdict": "usable",
+   "use": "chest-high pass dropped by a receiver in stride, chasing the loose ball",
+   "notes": "ball off his hands at 0.62 s (measure right, contact 0.55 s). Runs bent forward with arms low to the end (ends crouched).",
+   "batch": "catchset_002"
+  }
  },
  "Drop_Run_Chest_v9": {
   "category": "Catching",

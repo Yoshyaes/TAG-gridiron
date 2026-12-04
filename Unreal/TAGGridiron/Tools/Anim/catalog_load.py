@@ -224,14 +224,18 @@ def timed_members(index, fix=None):
                 continue
             S[a] = start
     lead_of = {t[0]: t[6] for t in TIMED}
+    after_of = {t[0]: t[7] for t in TIMED}
     for a, fams in fix.get("in", {}).items():
         e = index.get(a)
         if not e:
             continue
         for sink, frame in fams.items():
-            # (an added man goes through the same upright test as the name filter's: PackTimed applies it to every clip)
-            if sink in out and not fixed_out(fix, a, sink) and not (sink in UPRIGHT_SINKS and e.get("pzmin", 1.0) < 0.45):
-                out[sink][a] = max(0.0, (frame - lead_of[sink]) / 30.0)
+            # (an added man goes through the same upright test and time after his start as the name filter's: PackTimed
+            # applies them to every clip)
+            start = max(0.0, (frame - lead_of.get(sink, 0)) / 30.0)
+            if sink in out and not fixed_out(fix, a, sink) and not (sink in UPRIGHT_SINKS and e.get("pzmin", 1.0) < 0.45) and \
+                    (sink in THROW_SINKS or e["len"] - start >= after_of[sink]):
+                out[sink][a] = start
     return out
 
 

@@ -156,9 +156,7 @@ namespace
 	float NameCost(const FString& N, int32 Gait, float Ang, float WantH)
 	{
 		const int32 G = N.Contains(TEXT("Catch_Run_")) ? 0 : N.Contains(TEXT("Catch_Strafe_")) ? 1 : N.Contains(TEXT("Catch_Stand_")) ? 2 : (N.Contains(TEXT("Catch_Backpedal_")) || N.Contains(TEXT("Bkpd"))) ? 3 : -1;
-		int32 CA = -1;
-		for (const int32 Deg : {180, 135, 90, 45, 0})
-			if (N.Contains(FString::Printf(TEXT("_%d_"), Deg))) { CA = Deg; break; }
+		const int32 CA = FAthleteAssets::NamedBallFrom(N);
 		const float H = N.Contains(TEXT("Ankles")) ? 0.f : N.Contains(TEXT("Knees")) ? 1.f : N.Contains(TEXT("Waist")) ? 2.f : N.Contains(TEXT("Chest")) ? 3.f
 			: N.Contains(TEXT("Helmet")) ? 4.f : (N.Contains(TEXT("AboveHead")) || N.Contains(TEXT("Jump"))) ? 5.f : -1.f;
 		return (CA >= 0 ? FMath::Abs(CA - Ang) / 45.f : 1.f) + (H >= 0.f ? FMath::Abs(H - WantH) * 0.8f : 1.f) +
@@ -469,6 +467,14 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 		const float Span0 = 0.4f;
 		const FVector BodyAt0 = TIn <= Span0 + 1e-3 ? Body : W.ManW - W.ManVelW * Span0 + VisOff;
 		const FVector Am = Rot(-W.FaceW, Flat(W.HandW - BodyAt0));
+		{
+			// (the measure, pass_plan.py's bins and Tools/Anim/catch_gap.py: what this play asks of a capture - the ball's height,
+			// the way the body comes to the hand point over the last 0.4 s in his facing, his speed and gait, where the ball
+			// comes from)
+			const FVector Reach = Rot(-W.FaceW, Flat(W.HandW - W.ManW));
+			UE_LOG(LogTemp, Display, TEXT("TAG plan want #%d: kind %d %s, %.2f s out, speed %.0f cm/s gait %d, ball from %.0f deg at %.0f cm, way in %.0f fwd %.0f left over 0.4 s, sim reach %.0f fwd %.0f left, side %d, %d captures"),
+				Num, W.Kind, ClassName, TIn, Sp, Gait, Ang, BallZ, Am.X, -Am.Y, Reach.X, -Reach.Y, W.Side, Cands.Num());
+		}
 		for (FC& Cd : Cands)
 		{
 			const FContactGeo& Cg = ContactGeoOf(Cd.Seq, Cd.K, Crel, CrelFull);

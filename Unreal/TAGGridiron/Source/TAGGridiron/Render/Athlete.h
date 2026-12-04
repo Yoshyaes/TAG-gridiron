@@ -1150,6 +1150,17 @@ struct FAthleteAssets
 	void PackTimed(const TCHAR* Category, std::initializer_list<const TCHAR*> Any, std::initializer_list<const TCHAR*> Any2,
 		std::initializer_list<const TCHAR*> None, int32 Max, int32 Seed, const TCHAR* Field, int32 LeadFrames, float MinAfter, float MinEventSpeed, TArray<FPackClip>& Sink);
 	static const FPackClip* Pick(const TArray<FPackClip>& L, int32 Seq) { return L.Num() ? &L[FMath::Abs(Seq) % L.Num()] : nullptr; }
+	/** Where a catch capture's name has the ball come from (0 in front .. 180 behind, -1 not named): the pack's
+	 *  Catch_<gait>_<from>_<height>..., read before any "Exit_<deg>" (the way he leaves: Catch_Backpedal_0_Chest_Exit_180
+	 *  was read as a ball from behind and cost 4 against every ball from in front). */
+	static int32 NamedBallFrom(const FString& N)
+	{
+		const int32 Ex = N.Find(TEXT("Exit_"));
+		const FString A = Ex == INDEX_NONE ? N : N.Left(Ex);
+		for (const int32 Deg : {180, 135, 90, 45, 0})
+			if (A.Contains(FString::Printf(TEXT("_%d_"), Deg))) return Deg;
+		return -1;
+	}
 	/** The library by default: the placed clip is one entry among the library's N (null = the placed one). */
 	static const FPackClip* PickOr(const TArray<FPackClip>& L, int32 Seq) { const int32 i = L.Num() ? FMath::Abs(Seq) % (L.Num() + 1) : 0; return i ? &L[i - 1] : nullptr; }
 	static bool NameHas(const FString& N, std::initializer_list<const TCHAR*> L) { for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; }

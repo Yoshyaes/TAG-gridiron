@@ -25,6 +25,8 @@ the catalog and are made again by re-running this:
       blocks_add capture -> {A, B}      block_table.py: a block capture filed under another category (batch 3: the reach
                                         "tackles" with no ball, a lineman putting a lineman down)
   "in" / "out" also name "PackDives" (dive_table.py: the loose-ball dives, Sim/DiveCaps.h).
+  Batch 4 (CURATED4) puts catches and drops whose index mark missed their catch into their name's families at the catch
+  (the plays' gaps, Tools/Anim/catch_gap.py).
   Batch 3 (CURATED3) re-measures pack_gangs / pack_pairs rows round the review's ball man and pack_turnovers strips with
   the review's carrier (the catalog's joint cache), and adds the dive tackles no table held as pairs.
   Batch 2 (CURATED2) also re-measures pack_handoffs / pack_pafakes rows whose quarterback is the other man and pack_pairs
@@ -268,6 +270,39 @@ CURATED3 = {
     # standing lunges - the table's shortest reach was Catch_Run_0_Ankles_Fall_v1 (1.5 m 0.3 s out), picked for nearly
     # every near ball, whose slide and crawl after the touch carry him 2.8 m on the turf
     "dives_add": ["BC_Dive_QBsneak", "NonBC_DiveLunge_Stand_D3_V1", "NonBC_DiveLunge_Stand_D4_V1", "Catch_Dive_90_Helmet_v4"],
+}
+# ---- batch 4 (2026-12-03): catch and drop captures for the plays the loaded set had no capture with its hands at the
+# ball's height for (Tools/Anim/catch_gap.py over a 14-game batch: the plays' "TAG plan want" lines against every
+# capture's catch read off the catalog's joints, picked greedily by how much of the plan's cheap cost each takes off).
+# Their index mark is on the clip's last frame or the reach, so the name filter's time after it dropped them; here at
+# their catch (s, the measure's - CatchContactT finds the same frame from it - checked on the sheets: review/catchset_*).
+CURATED4 = {
+    "catch": {
+        "Catch_Run_135_Chest_InFront_Exit0_v2": 0.53, "Catch_Run_135_Chest_InStride_Exit0_v1": 0.50,
+        "Catch_Run_45_Ankles_Exit90": 0.23, "Catch_Stand_Chest_ReachRT_TurnUp_v1": 0.33,
+        "Catch_Run_180_InChest_FBOCT08_0252": 0.27, "Catch_Backpedal_0_Knees_ReachSide_Exit_0": 0.33,
+        "Catch_Run_Chest_0_TurnUpField_v1": 0.43, "Catch_Run_90_Knees_Exit90": 0.37,
+        "Catch_Run_Helmet_135_InStride_TurnUpField": 0.47, "Catch_Strafe_45_Chest_Behind180Turn_v1": 0.43,
+        "Catch_Stand_Reach_L_Ankle_0_Run_Turn180": 0.43, "Catch_Strafe_90_Chest_InStride_v1": 0.47,
+        "Catch_Strafe_135_Chest_InStride_Exit135_v1": 0.50, "Catch_Backpedal_0_Knees_Exit_180": 0.50,
+        "Catch_Run_90_Helmet_FBOCT08_0242": 0.33, "Catch_Backpedal_0_Waist_Exit_0": 0.43,
+        "Catch_Run_135_Waist_Reach_Exit45_v1": 0.40, "Catch_Backpedal_45_Chest_Exit_0": 0.33,
+        "Catch_Stand_0_Chest_ReachFar_R_Turn_v1": 0.37, "Catch_Strafe_90_Knees_InFront_Exit180": 0.63,
+        "Catch_Backpedal_0_Knees_Exit_0": 0.30, "Catch_Run_90_Knees_Behind_Exit90": 0.63,
+        "Catch_Run_180_Helmet_TurnCatch_Exit0": 0.30, "Catch_Run_AboveHead_90_InFront_Exit0": 0.43,
+        "Catch_Run_180_Helmet_BackShoulder_Exit0": 0.37, "Catch_Stand_0_Waist_180Turn_16f_V2": 0.10,
+        "Catch_Run_180_AboveHead_InStride_Exit0_v1": 0.57, "Catch_Stand_0_Waist_FBOCT08_0233": 0.13,
+        "Catch_Run_45_Waist_InStride_Exit45": 0.40, "Catch_Run_0_Chest_ReachLF_Turn180_v1": 0.57,
+        "Catch_Backpedal_45_Chest_ReachSide_Exit_180": 1.27, "Catch_Strafe_135_Chest_Behind_Turn180_v1": 0.60,
+        "Catch_Run_180_Helmet_TurnCatch_Exit180": 0.60, "Catch_Run_AboveHead_135_Exit0_v2": 0.37,
+        "Catch_Stand_Reach_R_Knees_0_Run_Turn180": 0.53, "Catch_Run_45_Helmet_InStride_Exit90_v1": 0.33,
+        "Catch_Run_45_Chest_InStride_Exit45_v2": 0.33, "Catch_Stand_Bkpd_Chest_Turn180_v1": 0.53,
+        "Catch_Strafe_90_Chest_BehindStop_Exit0": 0.37,
+    },
+    # drops (PackCatchDrops) the same way, at the ball off his hands (Drop_Run_Chest_v6: the review's, the measure took his
+    # hands at the chest walking off)
+    "drop": {"CatchDrop_Run_135_Jump_Turn360_Exit0": 0.87, "CatchDrop_Run_180_Jump_OverShoulder_Exit0": 0.90, "Drop_Run_AboveHead_v4": 2.17,
+             "Drop_Run_Chest_v6": 1.13, "Drop_Run_Chest_v8": 0.57, "Drop_Run_Chest_v9": 0.53},
 }
 # the gap-filler words in a review (use / notes / desc): "GAP: stiff arm", "Gap-filler: pitch", ...
 GAP_RX = re.compile(r"(?:GAP|[Gg]ap[- ]filler)s?[:\s]*([^.;]*)")
@@ -636,6 +671,7 @@ def main():
 
     batch2(fix, caps, reviewed, member, index, note, out, carrier_frame, counts)
     batch3(fix, caps, reviewed, member, index, note, out, counts)
+    batch4(fix, caps, index, note)
 
     # ---- write
     print("catalog_apply: %d reviewed captures" % len(reviewed))
@@ -1006,6 +1042,29 @@ def batch3(fix, caps, reviewed, member, index, note, out, counts):
                 continue
             fix["window"][a] = [round(t0, 2), round(min(t1, ln), 2)]
             note("window " + a, rr["notes"][:160], "b3: usable window (a scene's, every man)")
+
+
+def batch4(fix, caps, index, note):
+    """Corrections batch 4: the catches and drops the plays had no capture for (CURATED4), each into the families its name
+    puts it in, at its catch - the name filter's own families, had the index's mark been the catch."""
+    for kind, fams, tally in (("catch", CATCH_FAMS[:-1], "b4: catch in"), ("drop", ("PackCatchDrops",), "b4: drop in")):
+        for cap, s in CURATED4[kind].items():
+            r, rr = need2(caps, cap, lambda x: x.get("verdict") == "usable", "usable")
+            a = r["men"]["P01"]["asset"]
+            e = index[a]
+            put = []
+            for fam in fams:
+                sink, cat, any1, any2, none, field, lead, after, _ = TIMED[fam]
+                if not (cat == e["cat"] and L.match(a, any1, any2, none)) or L.fixed_out(fix, a, fam):
+                    continue
+                # (PackTimed's time after the start, which an "in" passes through as well)
+                if e["len"] - max(0.0, s - lead / HZ) < after:
+                    continue
+                fix["in"].setdefault(a, {})[fam] = int(round(s * HZ))
+                put.append(fam)
+            if not put:
+                sys.exit("catalog_apply: %s - no %s family takes it at %.2f s" % (cap, kind, s))
+            note(a + " +" + "/".join(put), "%s at %.2f s: %s" % (kind, s, rr["use"][:100]), tally)
 
 
 def write_tables3(fix, index):

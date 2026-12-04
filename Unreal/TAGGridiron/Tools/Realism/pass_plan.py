@@ -24,14 +24,17 @@ pat = {
     # capture's root over the run-in, the drawn body off the sim's man), the least any capture tried had and what kept
     # that one from being taken
     'why': re.compile(r'TAG plan why #(-?\d+): warp (\d+): reach (\d+), path (\d+), body (\d+); least (\d+) (\S+), kept off by ([\w\' ]+) \(\+([\d.]+)\)'),
+    # what the play asked of a capture (its kind and class, his speed and gait, where the ball comes from and its height, the
+    # way in over the last 0.4 s in his facing) - the bins below and Tools/Anim/catch_gap.py
+    'want': re.compile(r'TAG plan want #(-?\d+): kind (\d) (\w+), ([\-\d.]+) s out, speed (\d+) cm/s gait (\d), ball from (\d+) deg at (-?\d+) cm, way in (-?\d+) fwd (-?\d+) left over 0.4 s, sim reach (-?\d+) fwd (-?\d+) left, side (-?\d+)'),
 }
 rows = {k: [] for k in pat}
-started = []  # (start row, the 'why' of the plan that started)
+started = []  # (start row, the 'why' of the plan that started, its 'want')
 for r in runs:
     log = os.path.join(r, 'run.log') if os.path.isdir(r) else r
     if not os.path.exists(log):
         continue
-    why = {}
+    why, want = {}, {}
     with open(log, encoding='utf-8', errors='replace') as f:
         for line in f:
             if 'TAG plan' not in line:
@@ -42,8 +45,10 @@ for r in runs:
                     rows[k].append(m.groups())
                     if k == 'why':
                         why[m.group(1)] = m.groups()
+                    elif k == 'want':
+                        want[m.group(1)] = m.groups()
                     elif k == 'start':
-                        started.append((m.groups(), why.get(m.group(1))))
+                        started.append((m.groups(), why.get(m.group(1)), want.get(m.group(1))))
                     break
 
 
@@ -95,23 +100,51 @@ def start_cm(g):
 # why a catch started off its capture (over 20 cm): the plan's prediction (the body not where it read it); else a capture
 # tried would have started within 20 cm but its cost had more of something (the choice, and what); else none would have
 # (no capture in the loaded set fits from there: the largest part of the warp)
-cause = {}
-for g, w in started:
-    if g[1].strip() != 'catch' or w is None:
-        continue
+def cause_of(g, w):
     s = start_cm(g)
     if s <= 20:
-        k = 'within 20 cm'
-    elif abs(s - float(w[1])) > 15:
-        k = 'prediction'
-    elif float(w[5]) <= 20:
-        k = 'choice: ' + w[7].strip()
-    else:
-        parts = {'reach': float(w[2]), 'path': float(w[3]), 'body': float(w[4])}
-        k = 'none fits: ' + max(parts, key=parts.get)
-    cause[k] = cause.get(k, 0) + 1
-if cause:
-    print('  catch starts by cause:', ', '.join(f'{k} {v}' for k, v in sorted(cause.items(), key=lambda kv: -kv[1])))
+        return 'within 20 cm'
+    if abs(s - float(w[1])) > 15:
+        return 'prediction'
+    if float(w[5]) <= 20:
+        return 'choice: ' + w[7].strip()
+    parts = {'reach': float(w[2]), 'path': float(w[3]), 'body': float(w[4])}
+    return 'none fits: ' + max(parts, key=parts.get)
+
+
+for kind in ('catch', 'drop'):
+    cause = {}
+    for g, w, _ in started:
+        if g[1].strip() != kind or w is None:
+            continue
+        k = cause_of(g, w)
+        cause[k] = cause.get(k, 0) + 1
+    if cause:
+        print(f'  {kind} starts by cause:', ', '.join(f'{k} {v}' for k, v in sorted(cause.items(), key=lambda kv: -kv[1])))
+# the starts binned by what the play asked (the plan's want line): the ball's height at the hands, his gait, where the ball
+# comes from - how many, how far the body started off its capture, and how many a capture with its hands at another height
+# kept from starting on the body (the library's gap: Tools/Anim/catch_gap.py)
+HB = [(45, 'ankles'), (85, 'knees'), (115, 'waist'), (150, 'chest'), (195, 'helmet'), (1e9, 'above')]
+GAITS = ['run', 'strafe', 'stand', 'back']
+bins = {}
+for g, w, wa in started:
+    kind = g[1].strip()
+    if kind not in ('catch', 'drop') or wa is None:
+        continue
+    z, gait, ang = float(wa[7]), int(wa[5]), float(wa[6])
+    hb = next(n for b, n in HB if z < b)
+    ab = 'front' if ang < 60 else 'side' if ang < 120 else 'behind'
+    key = (kind, hb, GAITS[gait], ab)
+    s = start_cm(g)
+    c = cause_of(g, w) if w is not None else ''
+    bins.setdefault(key, []).append((s, c == "choice: hands' height", s > 20))
+if bins:
+    print('  starts by what the play asked (kind, ball height, gait, ball from): n, start offset p50 / p90 cm, over 20 cm, hands\' height cause')
+    for key in sorted(bins, key=lambda k: (k[0], [n for _, n in HB].index(k[1]), GAITS.index(k[2]), k[3])):
+        v = bins[key]
+        a = np.array([x[0] for x in v])
+        print(f'    {key[0]:5s} {key[1]:6s} {key[2]:6s} {key[3]:6s} n {len(v):4d}  p50 {np.median(a):3.0f}  p90 {np.percentile(a, 90):3.0f}  '
+              f'>20 {sum(x[2] for x in v):3d}  height {sum(x[1] for x in v):3d}')
 rt = [re.search(r'clip rate ([\d.]+) \(from ([\d.]+)\), turned (-?\d+) deg', g[-1]) for g in P]
 rt = [m for m in rt if m]
 if rt:
