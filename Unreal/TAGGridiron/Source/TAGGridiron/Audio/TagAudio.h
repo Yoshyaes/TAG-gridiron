@@ -86,8 +86,9 @@ public:
 	void PreloadMatchBanks();
 	/** Stop the music now, without a fade (the game thread is about to be busy loading). */
 	void Hush();
-	/** Things only the director knows: "hardcount", "audible", "flag", "replay", "banner". */
-	void Cue(FName What, const FVector& At = FVector::ZeroVector);
+	/** Things only the director knows: "hardcount", "audible", "flag", "replay", "banner". Speaker = the quarterback
+	 *  calling a hard count or an audible (his voice); the audio keeps no sim of its own between plays to read him from. */
+	void Cue(FName What, const FVector& At = FVector::ZeroVector, const tag::Player* Speaker = nullptr);
 	/** Two bodies meeting on screen that the sim's events do not sound - a block, a collision in traffic, a pile-up - from
 	 *  the director's contacts (Game/TagContact.h; it picks which, Game/MatchFeel.cpp): a quiet pad clack (HitLight) or a
 	 *  body thud (HitMed) by Strength 0..1, its gain 6 dB and more under a tackle's hit. Heard in the replay too. */

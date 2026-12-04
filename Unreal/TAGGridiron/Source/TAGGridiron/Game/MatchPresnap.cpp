@@ -225,7 +225,7 @@ void AMatchDirector::PlayAudibleCue(bool bOffense, bool bSignal)
 				const bool bGun = Sim->qb->pos.x < Sim->los - 2.5;
 				UAnimSequence* C = bSignal && AA.QBSignal.IsValid() && bGun ? AA.QBSignal.Get() : bGun ? AA.QBAudibleGun.Get() : AA.QBAudibleUnder.Get();
 				if (C) Q->PlayPreSnapShot(C);
-				if (Audio && !bSignal) Audio->Cue(TEXT("audible"), Q->GetActorLocation());
+				if (Audio && !bSignal) Audio->Cue(TEXT("audible"), Q->GetActorLocation(), Sim->qb->p);
 			}
 		if (bSignal) return; // (a hot route is between the quarterback and his receiver)
 		// the men who hear it look up and settle again: the back beside him, and across the line the linebackers
@@ -1571,7 +1571,7 @@ void AMatchDirector::PlayFakeSnap()
 	if (!Sim || !Sim->qb || !Game) return;
 	AAthlete* Q = AthleteFor(Sim->qb->p, Game->poss);
 	if (!Q) return;
-	if (Audio) Audio->Cue(TEXT("hardcount"), Q->GetActorLocation());
+	if (Audio) Audio->Cue(TEXT("hardcount"), Q->GetActorLocation(), Sim->qb->p);
 	const bool bGun = Sim->qb->pos.x < Sim->los - 2.5;
 	static int32 GSeq = 0;
 	const int32 N = bGun ? UE_ARRAY_COUNT(FakeSnapGun) : UE_ARRAY_COUNT(FakeSnapUc);

@@ -1159,12 +1159,12 @@ void ATagAudio::TickKick(const FTagAudioView& V)
 	}
 }
 
-void ATagAudio::Cue(FName What, const FVector& AtPos)
+void ATagAudio::Cue(FName What, const FVector& AtPos, const tag::Player* Speaker)
 {
 	static const FName NHard("hardcount"), NAud("audible"), NFlag("flag"), NReplay("replay"), NBanner("banner"), NDef("defcall");
-	// (the quarterback's voice is read only for his own calls: the last fed view's sim is gone by a dead-ball flag such
-	// as delay of game, and reading it there crashed)
-	const int32 Vc = (What == NHard || What == NAud) ? 1 + (P.Sim && P.Sim->qb && P.Sim->qb->p ? P.Sim->qb->p->id : 0) % 4 : 1;
+	// (the quarterback's voice comes from the caller: P.Sim is the last fed play's sim, freed once the director builds the
+	// next play's, so a hard count before the new sim was fed read freed memory and crashed)
+	const int32 Vc = 1 + (Speaker ? Speaker->id : 0) % 4;
 	if (What == NHard) { Field(FName(*FString::Printf(TEXT("Cad%d_Hut"), Vc)), AtPos, 1.f); Field(FName(*FString::Printf(TEXT("Cad%d_Hut"), Vc)), AtPos, 1.f, 1.03f, 0.42f); }
 	else if (What == NAud) Field(FName(*FString::Printf(TEXT("Cad%d_Audible"), Vc)), AtPos, 0.95f);
 	else if (What == NDef) Field(NDefCall, AtPos, 0.8f);
