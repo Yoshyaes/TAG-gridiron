@@ -42,6 +42,8 @@ public:
 	bool PairedInt() const;
 	/** Plans made this process for men a human was driving, or kept for a man a human took over (the pad tests read it). */
 	int32 UserPlans() const { return UserPlanCount; }
+	/** A new match: no capture shown in it yet (the choice's variety cost counts each capture's starts in the match). */
+	void NewMatch() { Shown.Reset(); }
 	/** The drawn ball over the release blend (the hand's offset off the sim's launch point eased out): false after it - the
 	 *  director draws the sim's ball as it is. */
 	bool DrawAir(AMatchDirector& D, FVector& OutLoc);
@@ -56,6 +58,7 @@ private:
 	TArray<const tag::Ent*> Pending; // the men whose plans wait for their run-in
 	int32 UserPlanCount = 0;
 	int32 TriedCommit = -1; // the commit (x4 + its play) a plan was last tried for: tried once
+	TMap<FString, int32> Shown; // the captures started on a man this match, how many times each (the choice's variety cost)
 	// the release blend
 	bool bRelease = false;
 	FVector RelOff = FVector::ZeroVector;

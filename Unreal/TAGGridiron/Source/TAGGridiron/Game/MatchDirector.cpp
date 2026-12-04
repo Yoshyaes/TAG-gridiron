@@ -2441,6 +2441,7 @@ void AMatchDirector::StartMatch(int HomeIdx, int AwayIdx, bool bUserPlays, bool 
 	if (bUserPlays) O.userTeam = bUserHome ? tag::TeamKey::Home : tag::TeamKey::Away;
 	O.abilities = !FParse::Param(FCommandLine::Get(), TEXT("TagNoAbilities"));  // (Superstar / X-Factor abilities: A/B)
 	Game = std::make_unique<tag::Game>(Home, Away, O);
+	FPassPlan::Of(this).NewMatch(); // (the catch captures shown in this match: none yet)
 	BroadcastSeed = O.seed.value_or(0u); // (the presentation's tie-breaks: the same game, the same shots for the same saved history)
 	UserTeam = O.userTeam;
 	// the broadcast booth for this match (not on the highlight reel, not with -TagNoBooth)

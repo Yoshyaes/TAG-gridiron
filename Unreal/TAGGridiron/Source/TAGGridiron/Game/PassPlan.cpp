@@ -36,6 +36,13 @@ namespace
 	// plan in 4, cs2; at 8 the start warp's median is 7 cm over 600 plans re-chosen from their logged costs, cs3 - lower,
 	// and picks with the ball near the torso before the hands go up)
 	constexpr float kWarpPer = 8.f;
+	// the choice's variety: each start of a capture on a man this match costs it kVarPer, among the captures within kVarBand of
+	// the best fit only (so it never takes a clearly worse fit). One catch capture was 18 % of 966 catches in 28 games, 14 in
+	// one game: a sprinting receiver's catch over the shoulder at the chest is the most common catch asked for, and its hands
+	// reach 68 cm out in front of its body (the sim's 35), which lets it start on a fast man's body where the others start
+	// 25-80 cm off - its runner-up was within 3 units in only 38 % of its picks. Re-chosen from 1202 logged plans: 1.5 / 3
+	// took it to 13 % (9 a game at most), the start warp's median 1 -> 3.5 cm, p90 37 -> 39 cm, hands' height unchanged, cv1
+	constexpr double kVarPer = 1.5, kVarBand = 3.0;
 	// the choice's cost, in parts (the plan's log names the part that kept a capture starting nearer the body from being taken)
 	constexpr int32 kTerms = 12;
 	const TCHAR* const kTermNames[kTerms] = {TEXT("name"), TEXT("speed"), TEXT("warp"), TEXT("start turn"), TEXT("hands' height"), TEXT("root off his spot"), TEXT("exit"), TEXT("hand side"), TEXT("ball through the body"), TEXT("late run-in"), TEXT("clip rate"), TEXT("turn")};
@@ -682,7 +689,20 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 		Cd = Best;
 	}
 	Cands.Sort([](const FC& X, const FC& Y) { return X.Cost < Y.Cost; });
-	const FC& Pick = Cands[0];
+	// variety: of the captures that fit about as well as the best (kVarBand), the one least shown this match - each time a
+	// capture has been started on a man this match costs it kVarPer (a capture that fits much better than any other is still
+	// taken however often it has been shown)
+	int32 PickI = 0;
+	{
+		double BestV = 1e18;
+		for (int32 Ci = 0; Ci < Cands.Num() && Cands[Ci].Cost <= Cands[0].Cost + kVarBand; ++Ci)
+		{
+			const double V = Cands[Ci].Cost + kVarPer * Shown.FindRef(Cands[Ci].Name);
+			if (V < BestV) { BestV = V; PickI = Ci; }
+		}
+	}
+	const FC& Pick = Cands[PickI];
+	const int32 PickShown = Shown.FindRef(Pick.Name);
 	FMan& M = Men.AddDefaulted_GetRef();
 	M.W = W;
 	M.A = A;
@@ -704,10 +724,12 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 	M.CrelFull = CrelFull;
 	M.bUser = bUser;
 	if (bUser) ++UserPlanCount;
-	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm, its reach %.0f fwd %.0f left (the sim's %.0f fwd %.0f left), clip rate %.2f (from %.2f), turned %.0f deg%s%s"),
+	UE_LOG(LogTemp, Display, TEXT("TAG plan pick %s #%d: %s, cost %.2f of %d, %s, run-in %.2f s (%.2f s out), warp pred %.0f cm %.0f deg, its hands %.0f cm off the sim's hand point (%.0f up, the ball %.0f; side %d for %d), its root at the contact %.0f cm off his sim spot, exit %.0f cm/s off, ball to torso %.0f cm, its reach %.0f fwd %.0f left (the sim's %.0f fwd %.0f left), clip rate %.2f (from %.2f), turned %.0f deg, shown %d times this match%s%s%s"),
 		W.Kind == 4 ? (Pick.Pair ? TEXT("int pair") : TEXT("int")) : W.Kind == 3 ? TEXT("breakup") : W.Kind == 2 ? TEXT("drop") : TEXT("catch"), Num, *Pick.Name, Pick.Cost, Cands.Num(), ClassName,
 		Pick.Trun, TIn, Pick.Warp, Pick.WarpDeg, FVector::Dist(M.HandW, W.HandW), M.HandW.Z, BallZ, Pick.Side, W.Side, Pick.Gap, Pick.Exit, FMath::Min(Pick.Thru, 999.f), Pick.ReachF, Pick.ReachL, SimReach.X, -SimReach.Y,
-		Pick.Rate, Pick.R0, Pick.Turn, bUser ? TEXT(", user") : TEXT(""),
+		Pick.Rate, Pick.R0, Pick.Turn, PickShown,
+		PickI ? *FString::Printf(TEXT(" (for variety: %.2f over the best fit, %s, shown %d)"), Pick.Cost - Cands[0].Cost, *Cands[0].Name, Shown.FindRef(Cands[0].Name)) : TEXT(""),
+		bUser ? TEXT(", user") : TEXT(""),
 		W.bTip ? TEXT(", tipped ball") : TEXT(""));
 	{
 		// (the measure, pass_plan.py: what the start warp is made of, and the capture tried that would have started nearest the
@@ -810,6 +832,7 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		const float WDeg = FMath::Abs(DYaw(AtYaw, static_cast<float>(A->GetActorRotation().Yaw)));
 		A->BeginPlanScene(Seq, At, AtYaw, static_cast<float>(C0), static_cast<float>(Mm.ClipK), static_cast<float>(FMath::Max(0.05, Mm.WallK - Now)), Mm.R0, Mm.Kind == 2 || Mm.Kind == 3);
 		Mm.bStarted = true;
+		++Shown.FindOrAdd(Mm.Name);
 		// (the sim's layout: the sim's man against the same start - the sim's own offset there, eased out over its lead - and
 		// the body against the sim's man: what the warp is made of)
 		const FString SimOff = Mm.W.SimDive() && Mm.W.E ? FString::Printf(TEXT(", sim dive: the sim's man %.0f cm off it, the body %.0f cm off him"),

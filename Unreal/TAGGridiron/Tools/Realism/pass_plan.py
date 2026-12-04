@@ -30,6 +30,7 @@ pat = {
 }
 rows = {k: [] for k in pat}
 started = []  # (start row, the 'why' of the plan that started, its 'want')
+start_run = []  # the run each of those is from
 for r in runs:
     log = os.path.join(r, 'run.log') if os.path.isdir(r) else r
     if not os.path.exists(log):
@@ -49,6 +50,7 @@ for r in runs:
                         want[m.group(1)] = m.groups()
                     elif k == 'start':
                         started.append((m.groups(), why.get(m.group(1)), want.get(m.group(1))))
+                        start_run.append(r)
                     break
 
 
@@ -84,6 +86,21 @@ w = np.array([float(g[6]) for g in starts]) if starts else np.array([])
 if len(w):
     print('  warp distribution (cm):', ', '.join(f'<= {b}: {np.mean(w <= b) * 100:.0f}%' for b in (10, 20, 30, 45)))
 print('  capped at the start:', sum(1 for g in starts if 'over the cap' in g[8]))
+# the captures shown, by kind: how many distinct, the most-shown ones' share of the kind's starts and the most of them in
+# one game (no one capture should be the catch the user sees again and again: the plan's variety cost, kVarPer)
+print('  captures shown by kind (distinct; top shares, most in one game):')
+for kind in sorted(set(g[1].strip() for g in starts)):
+    tot, per = {}, {}
+    for (g, _, _), run in zip(started, start_run):
+        if g[1].strip() != kind:
+            continue
+        n = g[2].replace('A_TAG_Pack_', '')
+        tot[n] = tot.get(n, 0) + 1
+        per[(run, n)] = per.get((run, n), 0) + 1
+    all_n = sum(tot.values())
+    top = sorted(tot.items(), key=lambda kv: -kv[1])[:3]
+    print(f'    {kind:12s} n {all_n:4d}  distinct {len(tot):3d}  ' + ';  '.join(
+        f'{v / all_n * 100:4.1f}% {n} (game max {max(c for (r, m), c in per.items() if m == n)})' for n, v in top))
 # the start offset: the body off where its capture expects it at the start of the run-in (the warp eased out over the
 # run-in, plus what went over the cap - the capture moved onto the body, its hands off the ball by as much)
 print('  start offset (body off the capture\'s start, before the cap), by kind:')
