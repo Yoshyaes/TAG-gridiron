@@ -644,8 +644,10 @@ static const FPackAssets& PackAssets(const TCHAR* Category)
 	}
 	else UE_LOG(LogTemp, Display, TEXT("TAG: pack assets %s: %d in the registry"), *Path, Out.Data.Num());
 	// The families draw by name tokens, and a mirrored copy (<asset>_MIR, Tools/Anim/build_pack_mirrors.py) keeps its
-	// original's name: its "Left" win is a right win. Mirrors are played only where a table names them (Sim/BlockCaps.h).
-	if (const int32 Mirrors = Out.Data.RemoveAll([](const FAssetData& D) { return D.AssetName.ToString().EndsWith(TEXT("_MIR")); }))
+	// original's name: its "Left" win is a right win. Mirrors are played only where a table names them (Sim/BlockCaps.h)
+	// or pack_fix.json adds them to a timed family ("in": the over-the-shoulder catches caught over the other shoulder) -
+	// those stay in the list, and the name filters pass over them (PackFamily, PackTimed).
+	if (const int32 Mirrors = Out.Data.RemoveAll([&AA](const FAssetData& D) { const FString N = D.AssetName.ToString(); return N.EndsWith(TEXT("_MIR")) && !AA.PackFixIn.Contains(N); }))
 		UE_LOG(LogTemp, Display, TEXT("TAG: pack assets %s: %d mirrored copies left out of the families, %d drawn from"), *Path, Mirrors, Out.Data.Num());
 	Out.Names.Reserve(Out.Data.Num());
 	for (const FAssetData& D : Out.Data) Out.Names.Add(D.AssetName.ToString());
@@ -662,7 +664,7 @@ void FAthleteAssets::PackFamily(const TCHAR* Category, std::initializer_list<con
 		const FAssetData& D = Assets.Data[Ai];
 		const FString& N = Assets.Names[Ai];
 		auto AnyOf = [&N](std::initializer_list<const TCHAR*> L) { if (L.size() == 0) return true; for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; };
-		bool bOk = AnyOf(Any) && AnyOf(Any2);
+		bool bOk = !N.EndsWith(TEXT("_MIR")) && AnyOf(Any) && AnyOf(Any2); // (a mirror: only where pack_fix.json adds it - PackAssets)
 		// (a leading '|': the word as a whole token - at the name's start or after a '_'. "BC_" (the ball carrier's) also
 		// matched every "NonBC_" capture and left the get-up families the keyed face-down clip and two face-up ones)
 		for (const TCHAR* T : None)
@@ -809,7 +811,7 @@ void FAthleteAssets::PackTimed(const TCHAR* Category, std::initializer_list<cons
 		const FAssetData& D = Assets.Data[Ai];
 		const FString& N = Assets.Names[Ai];
 		auto AnyOf = [&N](std::initializer_list<const TCHAR*> L) { if (L.size() == 0) return true; for (const TCHAR* T : L) if (N.Contains(T)) return true; return false; };
-		bool bOk = AnyOf(Any) && AnyOf(Any2);
+		bool bOk = !N.EndsWith(TEXT("_MIR")) && AnyOf(Any) && AnyOf(Any2); // (a mirror: only through "in")
 		for (const TCHAR* T : None) if (N.Contains(T)) { bOk = false; break; }
 		if (const TMap<FString, int32>* In = PackFixIn.Find(N))
 			if (const int32* F = In->Find(Fam)) { bOk = true; FixFrame.Add(D.AssetName, *F); }

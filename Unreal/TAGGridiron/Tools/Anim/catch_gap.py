@@ -6,6 +6,7 @@ lines) against what the loaded captures and the catalog's others offer at their 
   ... --pick 60 --out f.json  the captures not loaded that close the most of it (greedy), with their contact frame, the
                               family their name puts them in and the height class the pickers should read
 
+Mirrored copies a family loads (catch_mirror.txt) are measured on their original's joints reflected.
 A capture at its catch, as FPassPlan::Plan's first cut reads it (ContactGeoOf): its contact found as the game's
 CatchContactT finds it (both hands closest together and slowest off the pelvis, at the height its name gives, near the
 mark), its hand point there (the hands' middle, or the reaching hand), its way in from 0.4 s before in its hips' facing
@@ -52,11 +53,23 @@ def name_z(cls):
     return -1.0
 
 
+MIRROR_SWAP = [("LeftArm", "RightArm"), ("LeftForeArm", "RightForeArm"), ("LeftHand", "RightHand"), ("LeftUpLeg", "RightUpLeg"), ("LeftLeg", "RightLeg"),
+               ("LeftFoot", "RightFoot"), ("LeftToeBase", "RightToeBase"), ("LeftFootball", "RightFootball")]
+
+
 def load_P(asset):
-    p = os.path.join(CACHE, asset + ".npz")
+    """The catalog's joints of an asset; a mirrored copy (<asset>_MIR, build_pack_mirrors.py) is its original's reflected
+    across his sagittal plane (the cache's y, to his left, negated) with the Left / Right joints swapped."""
+    mir = asset.endswith("_MIR")
+    p = os.path.join(CACHE, (asset[:-4] if mir else asset) + ".npz")
     if not os.path.exists(p):
         return None
-    return np.load(p)["P"].astype(float)
+    P = np.load(p)["P"].astype(float)
+    if mir:
+        P[:, :, 1] *= -1.0
+        for a, b in MIRROR_SWAP:
+            P[:, [JI[a], JI[b]]] = P[:, [JI[b], JI[a]]]
+    return P
 
 
 def contact(P, mark, nz, free=False):
@@ -231,6 +244,10 @@ def capture_rows(index, fix):
             rows[a] = {"cap": cap, "man": m, "len": e["len"], "pzmin": e.get("pzmin", 1.0), "release": e.get("release"), "loaded": loaded.get(a, {}),
                        "verdict": (r.get("review_result") or {}).get("verdict", ""), "review": r.get("review_result") or {}, "priority": r.get("priority"),
                        "cls": fix.get("class", {}).get(a, a), "out": fix.get("out", {}).get(a, [])}
+    # (the mirrored copies a family loads: their original's record, as loaded)
+    for a, fams in loaded.items():
+        if a.endswith("_MIR") and a[:-4] in rows:
+            rows[a] = dict(rows[a[:-4]], loaded=fams, cls=fix.get("class", {}).get(a, a), out=fix.get("out", {}).get(a, []))
     return rows
 
 

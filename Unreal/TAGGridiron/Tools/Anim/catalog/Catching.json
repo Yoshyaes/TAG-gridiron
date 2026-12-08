@@ -91826,7 +91826,18 @@
   "auto_title": "Contested catch: the receiver secures the ball at 2.0 s, the defender stays up",
   "auto_desc": "First contact at 0.87 s. P01 (defender): moves 10.8 m forward, ends standing. P02 (receiver): moves 11.9 m forward and right, turns 48 deg right, juke at 0.73 s, secures the ball at 2.00 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Contested toe-drag catch, defender undercuts",
+   "desc": "P02 (receiver) runs a fade with P01 (defender) trailing underneath, opens left and gets his hands up to the ball at about 0.85 s as P01 reaches in, then sinks into a toe-drag crouch (1.1-1.5 s) and comes to a stop holding the ball by 2.0 s. P01 pulls up and stops.",
+   "verdict": "usable",
+   "use": "Sideline/back-of-end-zone toe-drag catches with a trailing defender; contested catch. Not a run-on catch.",
+   "notes": "catch at 0.85 s; hands helmet; over left shoulder; pace at catch sprint; after: stops. P02 is the receiver who catches; measured P02 t_s 0.83 s looks right (hands 148 cm, 5.7 m/s). First contact with P01 at 0.87 s is right at the catch, so played alone P02's hands/body reaction to the defender's arm would show; he then drags his toes and stops - no good for a lone receiver who keeps running. P01's own measured catch (1.0 s) is the defender reaching, not a catch. Neither man goes to the ground. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "juke (P02's 'juke' at 0.73 s is him opening to the ball, not a juke)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "2man_Secure_Catch_Def_Under_ToeSwipe_v1": {
   "category": "Catching",
@@ -92373,7 +92384,18 @@
   "auto_title": "Catch running, ball secured at 1.27 s",
   "auto_desc": "First contact at 1.00 s. P01 (player): moves 16.0 m forward, turns 200 deg right, down at 2.40 s, up at 5.27 s, ends standing. P02 (player): moves 18.1 m forward, turns 50 deg right, secures the ball at 1.27 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Contested catch, defender dives at his feet",
+   "desc": "P02 (receiver) runs with P01 (defender) trailing; P02 opens left and catches the ball chest-high at about 1.05 s as P01 reaches in, keeps running and leans forward as P01 dives at his feet and goes down at about 2.4 s. P01 lies there and gets up at 5.3 s; P02's data freezes in a crouch from about 2.4 s.",
+   "verdict": "usable",
+   "use": "Contested catch with a trailing defender diving at the receiver's feet (shoestring/toe-swipe tackle attempt that misses or trips). Only the first 2.4 s.",
+   "notes": "catch at 1.05 s; hands chest; over left shoulder; pace at catch run; after: slows. P02 is the receiver who catches; P01 is the defender (both tagged only 'player'). Measured P02 t_s 1.5 s is late (that is the tuck, 88 cm); hands meet at about 1.0-1.1 s, at first contact. P01's measured catch at 5.23 s is him getting up, not a catch. Played alone P02 would look wrong: P01's arm is on him at the catch and P02 stumbles/leans forward 1.5-2.4 s from the toe swipe. P02 stays on his feet; P01 dives and goes to the ground. P02 frozen from about 2.4 s to the end (pelvis line flat, same pose every frame). usable window: 0.0-2.4 s. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "P02 ends crouched (his data is frozen from about 2.4 s)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "2man_Secure_Drop_Def_Behind_ComebackChest_v1": {
   "category": "Catching",
@@ -112487,7 +112509,15 @@
   "auto_title": "Sprint forward 9.3 m",
   "auto_desc": "P01 (player): moves 9.3 m forward, holds an arm out straight at 0.20 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Streak catch, ball over the top, keeps sprinting",
+   "desc": "P01 sprints a streak, holds his right arm out from 0.2 to 0.6 s, brings both hands up near the helmet at about 0.8 s, secures the ball at chest height and keeps sprinting, drifting gently to his right.",
+   "verdict": "usable",
+   "use": "Go/streak and fade catches in stride against over-the-top coverage, receiver alone; deep balls caught at full speed.",
+   "notes": "catch at 0.80 s; hands helmet; over right shoulder; pace at catch sprint; after: runs on straight. Measured t_s 0.97 s is a little late (that is the tuck to the chest, hands 124 cm); the hands meet near the helmet at about 0.75-0.85 s. Only one man in the capture despite '2man' in the name, so no defender contact to worry about. The right arm held straight out 0.2-0.6 s (likely hand-fighting the missing defender) looks a little odd alone but is brief. Shoulder side is a low-confidence read: the hips open only about 20 deg right. Upright the whole time, no fall. Speed at catch 5.65 m/s (peak 6.7). Path drifts about 20 deg to his right over 9 m. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_2man_Streak_Jump_DefOverTheTop_DefKnocksBallOut": {
   "category": "Catching",
@@ -133808,7 +133838,15 @@
   "auto_title": "Run forward 7.7 m",
   "auto_desc": "P01 (player): moves 7.7 m forward, holds an arm out straight at 0.23 s, leap at 0.70 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Back-shoulder chest catch, keeps running straight",
+   "desc": "P01 runs straight, opens his hips to the right around 0.3-0.8 s to look back for the ball, takes it chest-high at about 0.75 s with a small hop, tucks it and keeps running straight.",
+   "verdict": "usable",
+   "use": "Best fit here for the target: lone receiver, ball from behind over the right shoulder at chest height, runs on straight. Go/seam/wheel routes.",
+   "notes": "catch at 0.75 s; hands chest; over right shoulder; pace at catch run; after: runs on straight. Measured t_s 0.73 s looks right (130 cm, 4.96 m/s; peak 6.1). The 'leap' at 0.70 s is a small gather hop (pelvis +0.2 m, 2 frames both feet up), fine in game. Upright, no fall. Facing turns about 40 deg right during the catch, so the upper body is visibly twisted. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_135_Chest_DivingFall": {
   "category": "Catching",
@@ -135091,7 +135129,15 @@
   "auto_title": "Catch running, ball secured at 0.73 s",
   "auto_desc": "P01 (carrier): moves 5.8 m forward and left, turns 103 deg left, secures the ball at 0.73 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-shoulder chest catch at speed, turn up field",
+   "desc": "P01 runs fast at an angle, opens to his right, catches a chest-high ball at about 0.45 s and curves about 90 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Over-the-shoulder catch in stride on crossing/corner-type routes, then turn up field.",
+   "notes": "catch at 0.45 s; hands chest; over right shoulder; pace at catch sprint; after: turns up field left. Measured t_s 0.43 s looks right (137 cm, 6.28 m/s - one of the fastest in this batch). Ball tucked by 0.73 s. Upright, no fall. Exit is closer to 90 deg than the named 45. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_135_Chest_ReachBehind_Exit0": {
   "category": "Catching",
@@ -135377,7 +135423,20 @@
   "auto_title": "Cut to his right at 2.5 m/s (path turns 164 deg)",
   "auto_desc": "P01 (player): moves 6.4 m forward and left, turns 121 deg left, cut at 1.40 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-shoulder chest catch, turn up field left",
+   "desc": "P01 runs at an angle, opens to his right, catches a chest-high ball at about 0.5 s and turns 120 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Crossing/corner-type routes: ball from behind over the right shoulder, catch in stride and turn up field.",
+   "notes": "catch at 0.50 s; hands chest; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.50 s looks right (144 cm, 5.45 m/s - just under sprint). Upright, no fall. The 'cut to his right at 1.40 s' is a wobble at the clip end, not a cut; peak 8.7 m/s is a glitch. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "cut (to his right at 1.40 s; end-of-clip wobble)",
+    "auto title 'Cut to his right'",
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_135_Chest_TurnUpField_InStride_v3": {
   "category": "Catching",
@@ -135625,7 +135684,18 @@
   "auto_title": "Run forward and left 5.4 m, turns 76 deg left",
   "auto_desc": "P01 (player): moves 5.4 m forward and left, turns 76 deg left, holds an arm out straight at 0.03 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Lunging reach for a ball far in front, turn up field",
+   "desc": "P01 runs, bends well forward and reaches both arms far out in front to catch a led ball low at about 0.45 s, pulls it in and curves about 75 deg left.",
+   "verdict": "usable",
+   "use": "Overthrown/led balls caught at full stretch in stride without leaving the feet.",
+   "notes": "catch at 0.45 s; hands waist; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.37 s is slightly early (97 cm, 5.07 m/s). Name says Chest but the hands are at waist height because he is bent far forward to reach; he stays on his feet (no dive). Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_135_Helmet_BehindInStride_TurnUpField": {
   "category": "Catching",
@@ -136339,7 +136409,15 @@
   "auto_title": "Run forward and left 4.5 m",
   "auto_desc": "P01 (player): moves 4.5 m forward and left, holds an arm out straight at 0.20 s, leap at 0.40 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high over-shoulder reach, keeps running",
+   "desc": "P01 runs at an angle, reaches up and back for a ball from behind-right at helmet height at about 0.35 s with a small hop, pulls it in and keeps running straight.",
+   "verdict": "usable",
+   "use": "Lone receiver over-the-shoulder catch in stride on go/wheel/seam routes; runs on. Helmet height, not chest.",
+   "notes": "catch at 0.35 s; hands helmet; over right shoulder; pace at catch run; after: runs on straight. Measured t_s 0.33 s looks right (165 cm, 4.69 m/s). 'leap' at 0.40 s is a small hop as he reaches, fine. Upright, no fall. Ball tucked by 0.87 s. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_135_Helmet_WayInFront_Exit90": {
   "category": "Catching",
@@ -139453,7 +139531,15 @@
   "auto_title": "Run forward 5.9 m",
   "auto_desc": "P01 (player): moves 5.9 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Ball from straight behind, helmet-high, keeps running",
+   "desc": "P01 runs straight, turns his head and shoulders slightly right, catches a ball from directly behind at helmet height at about 0.4 s, tucks it and keeps running straight.",
+   "verdict": "usable",
+   "use": "Go/seam/post catches in stride from straight behind; receiver alone and keeps running. Good for the sprinting over-shoulder need, though the hands are helmet-high, not chest.",
+   "notes": "catch at 0.40 s; hands helmet; over right shoulder; pace at catch sprint; after: runs on straight. Measured t_s 0.40 s looks right (154 cm, 5.73 m/s). Ball tucked by 0.77 s. Upright, no fall. Short clip (1.2 s) so little lead-in. Ball comes from 180 deg; the hips open only about 20 deg right, so the shoulder read is mild. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_180_Helmet_OneHand": {
   "category": "Catching",
@@ -141797,7 +141883,18 @@
   "auto_title": "Run forward and left 4.7 m, turns 260 deg right",
   "auto_desc": "P01 (player): moves 4.7 m forward and left, turns 260 deg right, holds an arm out straight at 0.33 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Ball thrown behind: spin right to catch, then up field",
+   "desc": "P01 runs, the ball is behind him so he spins about 260 deg to his right, catching it at chest height mid-spin at about 0.45 s, and comes out running up field (to the left of his start).",
+   "verdict": "usable",
+   "use": "Adjusting to a ball thrown behind the receiver on crossers/slants; spin-back catch.",
+   "notes": "catch at 0.45 s; hands chest; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.43 s looks right (128 cm, 4.49 m/s). The body spins right through 260 deg while the path ends going left of the start, so 'turns up field left' is the path; it slows through the spin. Not a keep-running-straight catch. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_45_Chest_InStride_Exit45": {
   "category": "Catching",
@@ -142273,7 +142370,15 @@
   "auto_title": "Sprint forward 9.5 m, turns 72 deg left",
   "auto_desc": "P01 (player): moves 9.5 m forward, turns 72 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch at full speed, then turn up field",
+   "desc": "P01 sprints straight, catches a ball from his front-right at helmet height at about 1.0 s, dips as he tucks it (1.3-1.45 s), then curves about 70 deg left in the last half second.",
+   "verdict": "usable",
+   "use": "Fast in-stride high catch on a go/post/slant with the ball from in front; straight exit only up to 1.6 s.",
+   "notes": "catch at 1.00 s; hands helmet; over neither shoulder; pace at catch sprint; after: runs on straight. Measured t_s 1.03 s looks right (156 cm, 6.51 m/s - fastest catch in this batch). Ball comes from in front (45 deg), not over a shoulder. The name says Exit0 but he turns about 70 deg left from about 1.6 s; usable window: 0.0-1.6 s for a straight exit. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_45_Helmet_InFront_Exit0_v1": {
   "category": "Catching",
@@ -143338,7 +143443,18 @@
   "auto_title": "Sprint forward 5.0 m, turns 68 deg left",
   "auto_desc": "P01 (player): moves 5.0 m forward, turns 68 deg left, holds an arm out straight at 0.07 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Waist-high catch in front, turn up field",
+   "desc": "P01 runs, angles slightly right toward the ball, catches it low in front at waist height at about 0.6 s, then turns about 70 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Low balls in front on slants/drags/flats caught in stride, then up field.",
+   "notes": "catch at 0.60 s; hands waist; over neither shoulder; pace at catch run; after: turns up field left. Measured t_s 0.63 s looks right (95 cm, 5.04 m/s). Ball comes from in front (45 deg), not over a shoulder. Upright, no fall. Peak 8.7 m/s is a glitch. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_45_Waist_InFront_Exit45_v2": {
   "category": "Catching",
@@ -144548,7 +144664,15 @@
   "auto_title": "Run forward 4.2 m",
   "auto_desc": "P01 (player): moves 4.2 m forward, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch with back to the ball, keeps running",
+   "desc": "P01 runs with his body turned a little right of his path, reaches up to catch a ball from his right side at helmet height at about 0.35 s and keeps running straight.",
+   "verdict": "usable",
+   "use": "Lone receiver catching high in stride from the side/behind and running on (seams, deep crossers). Short clip.",
+   "notes": "catch at 0.35 s; hands helmet; over right shoulder; pace at catch run; after: runs on straight. Measured t_s 0.33 s looks right (166 cm, 5.17 m/s). No ball drawn on the sheet (secure not detected) but the hands clearly come up and together at 0.3-0.4 s. Upright, no fall. Short clip (0.97 s). Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_90_Helmet_BehindOneHand_Exit0": {
   "category": "Catching",
@@ -145354,7 +145478,15 @@
   "auto_title": "Catch running, ball secured at 0.77 s",
   "auto_desc": "P01 (player): moves 7.2 m forward and left, turns 109 deg left, secures the ball at 0.77 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch from the side, turn up field left",
+   "desc": "P01 runs, opens to his right and reaches up to catch a ball from his right side at helmet height at about 0.45 s, then curves 90 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Slants/drags/outs: high ball from the side caught in stride, turn up field.",
+   "notes": "catch at 0.45 s; hands helmet; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.50 s is close (158 cm, 5.17 m/s). Ball from the side (90 deg) rather than from behind. Small rise of the pelvis at 0.25-0.45 s as he reaches. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_90_Helmet_InStride_Exit90_v2": {
   "category": "Catching",
@@ -145476,7 +145608,20 @@
   "auto_title": "Cut to his right at 2.6 m/s (path turns 161 deg)",
   "auto_desc": "P01 (player): moves 4.1 m forward and left, turns 78 deg left, cut at 0.87 s, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch from the side, curl up field left",
+   "desc": "P01 runs and catches a ball from his right side at helmet height at about 0.4 s, then curves 90 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Slants/drags/outs: ball from the side caught high in stride, turn up field.",
+   "notes": "catch at 0.40 s; hands helmet; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.40 s looks right (141 cm, 4.94 m/s). Ball arrives from the side (90 deg), not from behind. Upright, no fall. The 'cut to his right at 0.87 s' is wrong: the path curves smoothly left; peak speed 9.0 m/s is a glitch. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "cut (to his right at 0.87 s; the path curves left smoothly)",
+    "auto title 'Cut to his right'",
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_90_Helmet_InStride_v1": {
   "category": "Catching",
@@ -150186,7 +150331,15 @@
   "auto_title": "Catch running, ball secured at 0.60 s",
   "auto_desc": "P01 (carrier): moves 1.9 m forward and left, turns 172 deg left, secures the ball at 0.60 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Comeback catch, ball from in front, spin up field",
+   "desc": "P01 runs forward, takes a chest-high ball thrown from in front at about 0.4 s, then sinks and turns 180 deg to his left to run back the other way (up field).",
+   "verdict": "usable",
+   "use": "Comeback/curl routes: catch facing the QB then turn up field.",
+   "notes": "catch at 0.40 s; hands chest; over neither shoulder; pace at catch run; after: turns up field left. Measured t_s 0.37 s looks right (129 cm, 4.6 m/s). Ball comes from straight ahead (0 deg), not over a shoulder. Slows and crouches (pelvis 0.65 m) through the U-turn 0.6-1.2 s, then accelerates back. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Chest_135_BackShldr_Exit0_v1": {
   "category": "Catching",
@@ -150880,7 +151033,15 @@
   "auto_title": "Run to his left 5.9 m, turns 121 deg left",
   "auto_desc": "P01 (player): moves 5.9 m to his left, turns 121 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-shoulder chest catch, turn up field left",
+   "desc": "P01 runs at an angle, opens to his right, takes a chest-high ball at about 0.4 s and turns 120 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Crossing/out-and-up routes: ball from behind over the right shoulder, catch in stride and turn up field.",
+   "notes": "catch at 0.40 s; hands chest; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.33 s is a bit early (hands still rising, 148 cm); hands meet about 0.4 s at 5.35 m/s. Same family as _v2/_v3. Upright, no fall. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Chest_135_InStride_TurnUpField_v2": {
   "category": "Catching",
@@ -150994,7 +151155,15 @@
   "auto_title": "Run to his left 5.4 m, turns 111 deg left",
   "auto_desc": "P01 (player): moves 5.4 m to his left, turns 111 deg left, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-shoulder chest catch, turn up field left",
+   "desc": "P01 runs at an angle, opens to his right, takes a chest-high ball at about 0.4 s and turns 110 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Crossing/out-and-up routes: ball from behind over the right shoulder, catch in stride and turn up field.",
+   "notes": "catch at 0.40 s; hands chest; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.40 s looks right (143 cm, 5.25 m/s). Same capture family as _v1/_v3. Upright, no fall. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Chest_135_InStride_TurnUpField_v3": {
   "category": "Catching",
@@ -151107,7 +151276,18 @@
   "auto_title": "Run forward and left 6.1 m, turns 95 deg left",
   "auto_desc": "P01 (player): moves 6.1 m forward and left, turns 95 deg left, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Over-shoulder chest catch, turn up field left",
+   "desc": "P01 runs at an angle, opens his hips to the right to look back, catches a chest-high ball at about 0.5 s and turns 95 deg left to run up field.",
+   "verdict": "usable",
+   "use": "Crossing/out-and-up routes: ball from behind over the right shoulder, catch in stride and turn up field.",
+   "notes": "catch at 0.50 s; hands chest; over right shoulder; pace at catch sprint; after: turns up field left. Measured t_s 0.50 s looks right (137 cm, 5.77 m/s). Upright throughout, keeps running at the end (the 'crouched' end is just a running stride). Good fit for the over-shoulder chest catch but the exit is a 95 deg turn, not straight. Shoulder read from the facing arrows (up on the sheet = his left): the man opens his hips to the side the ball comes from; this pack's angle captures all take the ball on the right and turn up field to the left. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "ends crouched (still running at the clip end)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Chest_135_TurnUp_FaceUp_BehindOneHand": {
   "category": "Catching",
@@ -151714,7 +151894,15 @@
   "auto_title": "Run forward 6.2 m",
   "auto_desc": "P01 (player): moves 6.2 m forward, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Chest catch with big twist to the ball, then bend right",
+   "desc": "P01 runs, twists his hips about 60 deg right to face the ball coming from behind-right, takes it at chest height at about 0.5 s in an upright stride, then bends his path to the right.",
+   "verdict": "usable",
+   "use": "Back-shoulder/comeback-style catch where the receiver turns to face the ball, then runs on to his right.",
+   "notes": "catch at 0.50 s; hands chest; over right shoulder; pace at catch run; after: turns up field right. Measured t_s 0.50 s looks right (136 cm, 5.08 m/s). Very upright, high-pelvis gait around the catch with the torso turned well toward the ball, so it reads as a turned catch rather than a sprinting over-the-shoulder one. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Chest_135_TurnUp_FaceUp_v5": {
   "category": "Catching",
@@ -158735,7 +158923,15 @@
   "auto_title": "Catch running, ball secured at 1.07 s",
   "auto_desc": "P01 (carrier): moves 2.7 m forward and left, turns 196 deg left, secures the ball at 1.07 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Comeback helmet-high catch, spin up field",
+   "desc": "P01 runs at an angle, catches a ball from in front at helmet height at about 0.6 s, then sinks and turns about 190 deg left to run back up field.",
+   "verdict": "usable",
+   "use": "Comeback/curl/hitch routes: high catch facing the QB then turn up field.",
+   "notes": "catch at 0.60 s; hands helmet; over neither shoulder; pace at catch run; after: turns up field left. Measured t_s 0.63 s looks right (157 cm, 4.57 m/s). Ball from straight ahead. Slows and crouches (pelvis 0.65 m) through the turn. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Helmet_135_Behind_INT_v1": {
   "category": "Catching",
@@ -160562,7 +160758,15 @@
   "auto_title": "Run forward 5.1 m",
   "auto_desc": "P01 (player): moves 5.1 m forward, leap at 0.33 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Helmet-high catch from the side, keeps running",
+   "desc": "P01 runs straight, opens to his right, catches a ball from his right side at helmet height at about 0.4 s with a small hop, tucks it and keeps running straight.",
+   "verdict": "usable",
+   "use": "Lone receiver catching high in stride and running on: seams, posts, deep crossers. Short clip.",
+   "notes": "catch at 0.40 s; hands helmet; over right shoulder; pace at catch run; after: runs on straight. Measured t_s 0.33 s is a touch early (hands rising, 155 cm, 4.95 m/s). 'leap' at 0.33 s is a small hop (2 frames both feet up), fine. Upright, no fall. Short clip (1.03 s). Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Run_Helmet_90_InFront_INT_v1": {
   "category": "Catching",
@@ -184417,7 +184621,15 @@
   "auto_title": "Run forward and left 7.4 m, turns 69 deg left",
   "auto_desc": "P01 (player): moves 7.4 m forward and left, turns 69 deg left, holds an arm out straight at 0.40 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Strafing waist catch, ball from behind-right",
+   "desc": "P01 runs then turns his body to the right and drifts sideways to his left, catches a waist-high ball at about 0.75 s, then squares up and turns left to run up field.",
+   "verdict": "usable",
+   "use": "Receiver drifting/strafing to a low ball behind him (scramble drill, sit-down in zone), then up field.",
+   "notes": "catch at 0.75 s; hands waist; over right shoulder; pace at catch run; after: turns up field left. Measured t_s 0.80 s is close (104 cm, 5.17 m/s). His chest is turned about 75 deg off his path toward the ball at the catch, so it reads as a turned-around catch rather than a true over-shoulder one. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Strafe_135_Waist_OnHip_Exit180": {
   "category": "Catching",
@@ -187347,7 +187559,18 @@
   "auto_title": "Run forward and left 3.6 m, turns 97 deg left",
   "auto_desc": "P01 (player): moves 3.6 m forward and left, turns 97 deg left, ends crouched.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Short chest catch from in front, turn up field",
+   "desc": "P01 runs at an angle, catches a chest-high ball from in front at about 0.3 s and turns about 95 deg left to run up field. Very short clip.",
+   "verdict": "usable",
+   "use": "Quick in-stride chest catch on slants/drags then up field.",
+   "notes": "catch at 0.30 s; hands chest; over neither shoulder; pace at catch run; after: turns up field left. Measured t_s 0.30 s looks right (129 cm, 4.62 m/s). Ball from in front (45 deg). Only 0.93 s with almost no lead-in before the catch. Upright, no fall. Pace words: sprint >= 5.5 m/s root speed at the catch, run 4-5.5, jog 2-4, slow < 2.",
+   "detector_wrong": [
+    "ends crouched (still running)"
+   ],
+   "batch": "shouldercatch_001"
+  }
  },
  "Catch_Strafe_45_Helmet_InFront_Exit0_v1": {
   "category": "Catching",

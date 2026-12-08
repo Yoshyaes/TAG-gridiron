@@ -1,0 +1,45 @@
+# Catch captures (catalog names; the one man P01) whose mirrored copies are imported: /Game/TAG/AnimH/Pack/Catching/
+# A_TAG_Pack_<name>__P01_MIR, built by Tools/Anim/build_pack_mirrors.py (one-man groups) and put into their originals' catch
+# families by Tools/Anim/catalog_apply.py (batch 5). The most shown loaded catches (not the dives: the sim's own table; not
+# the toe-drags: a sideline catch mirrored drags his feet on the wrong side) and the new over-the-shoulder ones of batch 5.
+Catch_Run_135_Chest_InFront_Exit0_v2
+Catch_Backpedal_0_Chest_Exit_180
+Catch_Run_135_Chest_InStride_Exit0_v1
+Catch_Run_Chest_90_Behind_TurnUpField
+Catch_Run_Helmet_180_OutFront_OneHand
+Catch_Run_Helmet_135_InStride_TurnUpField
+Catch_Stand_0_Helmet_FBOCT08_0232
+Catch_Run_Waist_135_TurnUpField_v1
+Catch_Run_180_InChest_FBOCT08_0252
+Catch_Run_0_Chest_ReachLF_Turn180_v1
+Catch_Stand_0_Waist_FBOCT08_0233
+Catch_Backpedal_45_Chest_Exit_180
+Catch_Strafe_45_Chest_Behind180Turn_v1
+Catch_Stand_0_Helmet_v1
+Catch_Run_45_Chest_InStride_Exit45
+Catch_Backpedal_45_Helmet_Exit_180
+Catch_Backpedal_0_Waist_Exit_0
+Catch_Run_135_Chest_ReachBehind_Exit0
+Catch_Run_Chest_0_TurnUpField_v1
+Catch_Run_AboveHead_90_InFront_Exit0
+Catch_Run_180_Helmet_FingerTip
+Catch_Stand_Bkpd_Chest_Turn180_v1
+Catch_Run_90_Chest_BehindStop_v1
+Catch_Run_Waist_135_TurnUpField_v2
+Catch_Strafe_90_Chest_InStride_v1
+Catch_Run_135_Waist_Reach_Exit45_v1
+Catch_Run_45_Waist_InStride_Exit45
+Catch_Run_180_Jump_FBOCT08_0246
+Catch_Run_135_Chest_BackShldr_Exit0
+Catch_Run_180_Helmet_InStride_Exit0_v1
+Catch_Run_135_Helmet_ReachIn_Exit0
+Catch_Run_Helmet_90_Exit0_v1
+Catch_Run_90_Helmet_Back2Ball_Exit0_v2
+Catch_2man_Streak_Helmet_DefOverTheTop_Catch
+Catch_Run_135_Chest_InStride_Exit45_v1
+Catch_Run_Chest_135_InStride_TurnUpField_v3
+Catch_Run_Chest_135_InStride_TurnUpField_v2
+Catch_Run_Chest_135_InStride_TurnUpField_v1
+Catch_Run_135_Chest_TurnUpField_InStride_v2
+Catch_Run_90_Helmet_InStride_Exit90_v2
+Catch_Run_90_Helmet_InStride_Exit90

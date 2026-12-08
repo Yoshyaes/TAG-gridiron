@@ -27,6 +27,10 @@ the catalog and are made again by re-running this:
   "in" / "out" also name "PackDives" (dive_table.py: the loose-ball dives, Sim/DiveCaps.h).
   Batch 4 (CURATED4) puts catches and drops whose index mark missed their catch into their name's families at the catch
   (the plays' gaps, Tools/Anim/catch_gap.py).
+  Batch 5 (CURATED5, Tools/Anim/catch_mirror.txt) does the same for more running catches of a ball from behind or the
+  side, and adds the mirrored copies (<asset>_MIR, Tools/Anim/build_pack_mirrors.py) of the captures catch_mirror.txt
+  names to their originals' catch families at the originals' frames - a capture caught over one shoulder serves the
+  other - with their pack_index.json records (the original's, "mirror": 1, "mirror_of").
   Batch 3 (CURATED3) re-measures pack_gangs / pack_pairs rows round the review's ball man and pack_turnovers strips with
   the review's carrier (the catalog's joint cache), and adds the dive tackles no table held as pairs.
   Batch 2 (CURATED2) also re-measures pack_handoffs / pack_pafakes rows whose quarterback is the other man and pack_pairs
@@ -304,6 +308,26 @@ CURATED4 = {
     "drop": {"CatchDrop_Run_135_Jump_Turn360_Exit0": 0.87, "CatchDrop_Run_180_Jump_OverShoulder_Exit0": 0.90, "Drop_Run_AboveHead_v4": 2.17,
              "Drop_Run_Chest_v6": 1.13, "Drop_Run_Chest_v8": 0.57, "Drop_Run_Chest_v9": 0.53},
 }
+# ---- batch 5 (2026-12-08): the common catch - a receiver at full speed taking a ball from behind or the side at the
+# chest - had one capture that started on a sprinting body (Catch_Run_135_Chest_InFront_Exit0_v2, 13 % of all catches).
+# More of those from the catalog, reviewed from their sheets (review/shouldercatch_001), at their catch (s) as batch 4;
+# "fams": the families of one whose name the filters refuse ("2man" in a one-man capture's name), "class": the name its
+# gait / ball angle / height are read from.
+CURATED5 = {
+    "catch": {
+        "Catch_Run_135_Chest_BackShldr_Exit0": 0.75, "Catch_Run_180_Helmet_InStride_Exit0_v1": 0.40, "Catch_Run_135_Helmet_ReachIn_Exit0": 0.35,
+        "Catch_Run_Helmet_90_Exit0_v1": 0.40, "Catch_Run_90_Helmet_Back2Ball_Exit0_v2": 0.35, "Catch_2man_Streak_Helmet_DefOverTheTop_Catch": 0.80,
+        "Catch_Run_135_Chest_InStride_Exit45_v1": 0.45, "Catch_Run_Chest_135_InStride_TurnUpField_v3": 0.50,
+        "Catch_Run_Chest_135_InStride_TurnUpField_v2": 0.40, "Catch_Run_Chest_135_InStride_TurnUpField_v1": 0.40,
+        "Catch_Run_135_Chest_TurnUpField_InStride_v2": 0.50, "Catch_Run_90_Helmet_InStride_Exit90_v2": 0.40, "Catch_Run_90_Helmet_InStride_Exit90": 0.45,
+        "Catch_Run_45_Helmet_Exit0_v1": 1.00, "Catch_Run_Chest_0_TurnUpField_v2": 0.40, "Catch_Run_Helmet_0_TurnUpField_v2": 0.60,
+        "Catch_Run_45_Waist_InFront_Exit45_v1": 0.60, "Catch_Strafe_135_Waist_InStride_Exit135": 0.75, "Catch_Run_135_Chest_WayInFront_Exit45": 0.45,
+        "Catch_Run_Chest_135_TurnUp_FaceUp_v4": 0.50, "Catch_Run_45_Chest_Behind180Turn_Exit90": 0.45, "Catch_Strafe_45_Chest_InStride_Exit135_v1": 0.30,
+    },
+    "fams": {"Catch_2man_Streak_Helmet_DefOverTheTop_Catch": ("PackCatchOverShoulder", "PackCatchStride")},
+    "class": {"Catch_2man_Streak_Helmet_DefOverTheTop_Catch": "Catch_Run_135_Helmet_Streak_DefOverTheTop"},
+}
+CATCH_MIRROR = os.path.join(HERE, "catch_mirror.txt")
 # the gap-filler words in a review (use / notes / desc): "GAP: stiff arm", "Gap-filler: pitch", ...
 GAP_RX = re.compile(r"(?:GAP|[Gg]ap[- ]filler)s?[:\s]*([^.;]*)")
 # a review's usable window over a single man: "Usable window 0-1.4 s", "Use 0-1.0 s", "use only the first 1.3 s",
@@ -672,6 +696,7 @@ def main():
     batch2(fix, caps, reviewed, member, index, note, out, carrier_frame, counts)
     batch3(fix, caps, reviewed, member, index, note, out, counts)
     batch4(fix, caps, index, note)
+    mirrors_added = batch5(fix, caps, index, note)
 
     # ---- write
     print("catalog_apply: %d reviewed captures" % len(reviewed))
@@ -683,7 +708,7 @@ def main():
         print("    release %-62s %s %5.2f -> %.2f s" % (cap[:62], m, (old or -1) / HZ, new / HZ))
     if a.dry:
         return
-    write_tables(fix, index)
+    write_tables(fix, index, mirrors_added)
 
 
 def need2(caps, cap, test, what):
@@ -1067,6 +1092,60 @@ def batch4(fix, caps, index, note):
             note(a + " +" + "/".join(put), "%s at %.2f s: %s" % (kind, s, rr["use"][:100]), tally)
 
 
+def mirror_list():
+    """Tools/Anim/catch_mirror.txt: the catch captures (catalog names, the one man P01) whose mirrored copies are imported."""
+    return [x.strip() for x in open(CATCH_MIRROR, encoding="utf-8") if x.strip() and not x.startswith("#")]
+
+
+def batch5(fix, caps, index, note):
+    """Corrections batch 5: more catches of a ball over the shoulder (CURATED5) as batch 4, then the mirrored copies of the
+    captures catch_mirror.txt names, each into its original's catch families at its original's frame (the reflection keeps
+    the timing). Returns the pack_index.json records it added."""
+    for cap, s in CURATED5["catch"].items():
+        r, rr = need2(caps, cap, lambda x: x.get("verdict") == "usable", "usable")
+        a = r["men"]["P01"]["asset"]
+        e = index[a]
+        put = []
+        for fam in CURATED5["fams"].get(cap) or CATCH_FAMS[:-1]:
+            sink, cat, any1, any2, none, field, lead, after, _ = TIMED[fam]
+            if cap not in CURATED5["fams"] and not (cat == e["cat"] and L.match(a, any1, any2, none)) or L.fixed_out(fix, a, fam):
+                continue
+            if e["len"] - max(0.0, s - lead / HZ) < after:
+                continue
+            fix["in"].setdefault(a, {})[fam] = int(round(s * HZ))
+            put.append(fam)
+        if not put:
+            sys.exit("catalog_apply: %s - no catch family takes it at %.2f s" % (cap, s))
+        if cap in CURATED5["class"]:
+            fix["class"][a] = CURATED5["class"][cap]
+        note(a + " +" + "/".join(put), "catch at %.2f s: %s" % (s, rr["use"][:100]), "b5: catch in")
+    # the mirrors: the original's families as the loaders fill them now (its name, its "in"), at the same frame
+    members = L.timed_members(index, fix)
+    added = 0
+    for cap in mirror_list():
+        a = "A_TAG_Pack_" + cap + "__P01"
+        m = a + "_MIR"
+        if a not in index:
+            sys.exit("catalog_apply: catch_mirror.txt names %s - not in the pack index" % cap)
+        rec = dict(index[a], mirror=1, mirror_of=a)
+        rec.pop("release_rev", None)
+        if index.get(m) != rec:
+            index[m] = rec
+            added += 1
+        put = []
+        for fam in CATCH_FAMS:
+            if a in members.get(fam, {}):
+                fix["in"].setdefault(m, {})[fam] = int(round(members[fam][a] * HZ)) + TIMED[fam][6]
+                put.append(fam)
+        if not put:
+            sys.exit("catalog_apply: catch_mirror.txt names %s - its original is in no catch family" % cap)
+        for k in ("class", "window"):
+            if a in fix.get(k, {}):
+                fix[k][m] = fix[k][a]
+        note(m + " +" + "/".join(put), "mirror of %s (caught over the other shoulder)" % cap, "b5: catch mirror in")
+    return added
+
+
 def write_tables3(fix, index):
     """Batch 3's table rows: gangs and reach tackles re-measured round the review's ball man, the dive tackles added as
     pairs, strips re-measured with the review's carrier (the catalog's joint cache)."""
@@ -1181,7 +1260,7 @@ def write_tables3(fix, index):
     return changed
 
 
-def write_tables(fix, index):
+def write_tables(fix, index, mirrors_added=0):
     changed = []
     # pack_fix.json
     p = os.path.join(PACK, "pack_fix.json")
@@ -1206,9 +1285,9 @@ def write_tables(fix, index):
         if any(e.get(k) != v for k, v in want.items()):
             e.update(want)
             n += 1
-    if n:
+    if n or mirrors_added:
         json.dump(index, open(os.path.join(PACK, "pack_index.json"), "w"), separators=(",", ":"))
-        changed.append("pack_index.json (%d releases)" % n)
+        changed.append("pack_index.json (%d releases, %d mirror records)" % (n, mirrors_added))
     # pack_pairs.json: a pair the review found the other way round
     import pack_role_check as R
     pairs = json.load(open(os.path.join(PACK, "pack_pairs.json")))
