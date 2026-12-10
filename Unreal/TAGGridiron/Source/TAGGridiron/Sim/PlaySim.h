@@ -97,6 +97,14 @@ struct Tune {
   double routePass = 1;  // > 0: a receiver past a break point takes the next leg from where he is (0: he loops back to touch it)
   double zoneVert = 0;  // 1: a deep zone's cushion goes by the threat's speed upfield, 0: by his speed any way
   double zoneUnder = 1.2;  // how far under a receiver in his zone an underneath defender sits (yd toward the quarterback)
+  // zone defenders look for work (Research/EAGameplay/03 Adopt 5; CFB 27's "Look For Work"): an underneath defender with
+  // nobody in his area takes the nearest route within zoneWork yd past it - a route the quarterback is looking at by
+  // zoneEyes yd nearer, one behind him (deeper than he is) by zoneWorkSink yd nearer - and plays under it as he would a
+  // man in his zone, leaving his spot by no more than his area's 0.8 plus zoneWorkLeash x zoneWork yd. 0: he stands on
+  // his spot, as before
+  double zoneWork = 0;
+  double zoneWorkSink = 2;
+  double zoneWorkLeash = 0.5;
   double passProShed = 0.10;  // (0.08 before the block scenes of 2026-12-01: a win now takes effect its capture's 0.25-0.4 s after it is decided; 0.14 while every win went by the rusher's left, before the mirrored wins landed - with them, 0.10 / 0.12 -> 2.78 / 3.00 sacks a team game, pressured 30.4 / 32.7 %, 4 seeds x 200 games) (0.075 before the 2026-11-22 playbook expansion: its quick game, screens and RPOs cut sacks 2.08 -> 1.9) pass-pro shed hazard base (per s) (0.045 before help blocks, 0.065 before blockers passed rushers off and backs picked up the blitz: pressured ~33%, sacks 6.7%)
   // (refit 2026-11-29 for the quarterback's committed actions - the pack's drop timing and 0.33-0.47 s wind-ups; QbAct:
   // 200 games x seeds 11/29/41, held-out 53: qbThresh 3.06, qbDecay 0.25352, hotRate 0.5, quickMinT 0.7, passProHold 3.8,
@@ -262,6 +270,9 @@ struct Tune {
   double switchBy = 1.5;
   double helpPen = 5;        // a pass-pro double team: how much the second blocker takes off the rusher (skill points)
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
+  // a tired man in a block (Research/EAGameplay/04 A7): his block or rush skill in the rep is this share less at full
+  // fatigue (Player::fatigue, 0..1). 0: fatigue only slows him, as before
+  double blockFat = 0;
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
   // where the blocker has the angle. A defender already past the blocker's hip (more than levHip yd beyond his middle on
   // his line to the defender's goal - the quarterback, the ball) is not blocked: the blocker gets a hand on him at most (levGrabHold of
@@ -361,8 +372,13 @@ struct Tune {
   // > 0: gap runs block down on the play side and hinge on the back side (RunScheme::down) by shifting each lineman's pairing a gap
   // inside. Off: as a cost shift it left the man over a puller's vacated gap free - power 3.2 / counter 3.5 / buck 3.8 yd
   // against 3.8 / 4.6 / 5.1 with the pulls alone (probe, 600 snaps each, 2026-11-22); pullers' gaps want a real
-  // back-block / hinge rule before it goes back on
+  // back-block / hinge rule before it goes back on.
+  // (2026-12-10 probe: no man was left without a blocker at the snap; the back side's shift a gap play side handed the
+  // back-side end to the center, who chased him into the backfield - a third of the back side not on his man at 1 s, 22 %
+  // of the front never blocked against 9 %. 2: the play side blocks down, the center back half a gap, the back side keeps
+  // the man over and outside it - PlaySim::downShift, Sim/TrenchAndZone.cpp)
   double downBlock = 0;
+  double downEdge = 5;    // (2) skill points a play-side down block gets for its angle on the man inside (a kick-out's jobEdge is 10)
   // combo blocks (Research/NextLevel/01 #4, 02 1.3; the two-man run block): on a run, an uncovered lineman - one the
   // line's rules left with a linebacker and nobody on the line in front of him - works with the covered lineman beside
   // him (on a zone run the play-side one first) on that man's down lineman: the double drives him off the ball, both
@@ -457,6 +473,12 @@ struct Tune {
   double gapFit = 0;          // (1: gaps and the edge; 2: the edge only, the inside men pursue as before)
   double gapGive = 1.2;
   double gapCommit = 2.0;
+  // ... and the fits' release (Research/EAGameplay/04 A1): > 0, a fit lets go once the back has committed to a gap -
+  // running at the line (within 4 yd of it, 2.5 yd/s or more) no more than gapRelease degrees off straight up the field -
+  // and the edge man once he has turned it up inside him; then everyone runs to the ball. 0: only once the ball is past
+  // the line (or 1.6 s after the run was read), as before
+  double gapRelease = 0;
+  double gapFill = 0;     // > 0: a backer fitting his gap comes downhill to this many yd off the line (0: he holds his 1.2-3 yd)
   double gapFlow = 0.8;   // x the back's move across from the ball that the front's gaps slide with him (0: fixed gaps)
   double containW = 1.2;
   // match coverage (02 A11; Madden 26's Cover 3 Match / Quarters / Cover 2 rules), by the receivers' numbers from the
@@ -1992,6 +2014,19 @@ class PlaySim {
   void setupFits();
   /** A free defender's fit on a run before the ball crosses the line: true with e->want set, false to pursue as before. */
   bool fitRun(Ent* e, const Ent* c);
+  /** Sim/TrenchAndZone.cpp. Tune::gapRelease: the back c has picked his gap, and e's fit lets him go (false with it off). */
+  bool backCommitted(const Ent* e, const Ent* c) const;
+  /** Tune::downBlock: the shift (yd across, offense frame) of lineman b's pairing on a gap run blocked down; whether the
+   *  play has a man to kick out (or trap) the end man at the point of attack. */
+  bool downKick() const;
+  /** Tune::downEdge: the angle edge of lineman b's down block on d (0: not one). */
+  double downAngle(const Ent* b, const Ent* d) const;
+  double downShift(const Ent* b, double playDir) const;
+  /** Tune::zoneWork: an underneath zone man with nobody in his area (spot, radius) finds work - tgt set, true - or
+   *  leaves tgt as it is (false). */
+  bool lookForWork(const Ent* e, const V2& spot, double radius, V2& tgt) const;
+  /** Tune::blockFat: the skill points a rep's fatigue takes off the defender's side (+) or the blockers' (-); 0 off. */
+  double blockFatEdge(const Ent* d, const std::vector<Ent*>& blockers, double dSkill, double avgB) const;
   /** Match coverage (Tune::matchCov): the receivers' numbers at the snap; the receiver numbered n on side s still on his
    *  route (nullptr: none); a zone man's match rule this tick (true with e->want set, false to play the zone as before). */
   void numberReceivers();

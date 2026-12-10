@@ -258,6 +258,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "tackleBase") return t.tackleBase = v, true;
   if (name == "aiMoveK") return t.aiMoveK = v, true;
   if (name == "helpPen") return t.helpPen = v, true;
+  if (name == "blockFat") return t.blockFat = v, true;
   if (name == "edgeKeep") return t.edgeKeep = v, true;
   if (name == "pocketR") return t.pocketR = v, true;
   if (name == "pocketMin") return t.pocketMin = v, true;
@@ -296,6 +297,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "runJobs") return t.runJobs = v, true;
   if (name == "jobEdge") return t.jobEdge = v, true;
   if (name == "downBlock") return t.downBlock = v, true;
+  if (name == "downEdge") return t.downEdge = v, true;
   if (name == "comboBlock") return t.comboBlock = v, true;
   if (name == "comboT") return t.comboT = v, true;
   if (name == "comboHold") return t.comboHold = v, true;
@@ -318,6 +320,8 @@ bool setTune(const std::string& name, double v) {
   if (name == "gapFit") return t.gapFit = v, true;
   if (name == "gapGive") return t.gapGive = v, true;
   if (name == "gapCommit") return t.gapCommit = v, true;
+  if (name == "gapRelease") return t.gapRelease = v, true;
+  if (name == "gapFill") return t.gapFill = v, true;
   if (name == "containW") return t.containW = v, true;
   if (name == "gapFlow") return t.gapFlow = v, true;
   if (name == "stretchAim") return t.stretchAim = v, true;
@@ -353,6 +357,9 @@ bool setTune(const std::string& name, double v) {
   if (name == "manLagK") return t.manLagK = v, true;
   if (name == "zoneVert") return t.zoneVert = v, true;
   if (name == "zoneUnder") return t.zoneUnder = v, true;
+  if (name == "zoneWork") return t.zoneWork = v, true;
+  if (name == "zoneWorkSink") return t.zoneWorkSink = v, true;
+  if (name == "zoneWorkLeash") return t.zoneWorkLeash = v, true;
   if (name == "passProShed") return t.passProShed = v, true;
   if (name == "qbThresh") return t.qbThresh = v, true;
   if (name == "qbDecay") return t.qbDecay = v, true;
@@ -1656,7 +1663,7 @@ void PlaySim::assignBlocks() {
       // a protection slide: every lineman takes the man one gap over toward the slide
       const double sl = !isRun && b->isOL ? slide * 1.35 : 0;
       double shift = zone && !backfield ? playDir * 1.3 : 0;
-      if (downBlock && !backfield) shift = (b->pos.y - by) * playDir > -0.3 ? -playDir * 1.3 : playDir * 1.3;
+      if (downBlock && !backfield) shift = downShift(b, playDir);
       const V2 pt{b->pos.x, b->pos.y + shift + sl};
       double c = std::fabs(d->pos.y - pt.y) + std::fabs(d->pos.x - pt.x) * 0.5;
       if (isRun && d->pos.x > los + 3) c += 1.5;  // linebackers are second-level priority
@@ -2513,6 +2520,8 @@ bool PlaySim::fitRun(Ent* e, const Ent* c) {
   if (cfg.offPlay->type != PlayType::Run || passThrown || c->side != Side::Off || (c == qb && scramble)) return false;
   // past the line, or a back dancing behind it this long after the run was read: everyone to the ball
   if (c->pos.x > los + 0.5 || (runRead && t - runReadT > 1.6)) return false;
+  // (or once the back has picked his gap: Tune::gapRelease)
+  if (backCommitted(e, c)) return false;
   V2 tgt;
   if (e->contain) {
     const double s = e->contain;
@@ -2528,7 +2537,8 @@ bool PlaySim::fitRun(Ent* e, const Ent* c) {
     const double dyc = c->pos.y - gy;
     if (std::fabs(dyc) < tune().gapCommit) return false;
     const double y = gy + clamp(dyc, -tune().gapGive, tune().gapGive);
-    const double x = e->pos.x < los + 1.5 ? los + 0.6 : clamp(e->pos.x, los + 1.2, los + 3.0);
+    // (a backer fills it downhill to gapFill yd off the line: Tune::gapFill; 0, he holds his depth, 1.2-3 yd)
+    const double x = e->pos.x < los + 1.5 ? los + 0.6 : tune().gapFill > 0 ? los + tune().gapFill : clamp(e->pos.x, los + 1.2, los + 3.0);
     tgt = V2{x, y};
   }
   const double d = dist(tgt, e->pos);
@@ -5558,7 +5568,11 @@ void PlaySim::thinkRunBlock(Ent* e) {
     if (climbing && dist(best->pos, e->pos) > 1.5) dir = steerAround(e, dir, 2.5, best);
     e->want = scale(dir, sp);
     // (he comes off the combo with his hands up and the angle the double gave him: a fit from a step further out)
-    if (dist(best->pos, e->pos) < e->radius + best->radius + (climbing ? tune().comboReach : 0.3)) engage(e, best);
+    if (dist(best->pos, e->pos) < e->radius + best->radius + (climbing ? tune().comboReach : 0.3)) {
+      engage(e, best);
+      // (a down block is an angle block, as a kick-out is: Tune::downEdge)
+      if (e->engaged == best) e->engageEdge += downAngle(e, best);
+    }
   } else {
     // climb to second level along the play side
     e->want = scale(norm(V2{1, playDir * 0.35}), e->vmax * 0.7);
@@ -5913,6 +5927,8 @@ void PlaySim::thinkZone(Ent* e) {
   } else if (!deep) {
     // eyes on QB: drift toward where the QB is looking (crudely: current read)
     tgt = spot;
+    // (nobody in his area: he looks for work - Tune::zoneWork)
+    lookForWork(e, spot, radius, tgt);
   }
   // play action: the run fake read as a run. Underneath defenders fill downhill toward the back's gap, a safety takes his
   // false steps up; each comes back to his drop once his read catches up (fakeBite: his play recognition and reaction -
@@ -6759,7 +6775,8 @@ void PlaySim::updateEngagements(double dt) {
     double massSum = 0;
     for (Ent* b : blockers) massSum += b->mass;
     const double massAdv = (d->mass - massSum / nb) * 0.08;
-    const double diff = dSkill - avgB - edge + massAdv - (nb - 1) * (passPro ? tune().helpPen : 14.0);  // (a pass-pro help is a hand, not a second drive block)
+    const double diff = dSkill - avgB - edge + massAdv - (nb - 1) * (passPro ? tune().helpPen : 14.0)  // (a pass-pro help is a hand, not a second drive block)
+                        - blockFatEdge(d, blockers, dSkill, avgB);  // (the more tired side gives some of its skill: Tune::blockFat)
     // movement of the pile (a stoned move: the blocker has him for a beat)
     if (d->stallT > 0) d->stallT -= dt;
     const double push = clamp(diff / 25 - (d->stallT > 0 ? 0.6 : 0.0), -1, 1) * (passPro ? 1 - 0.6 * fakeBite(d) : 1.0);
@@ -6774,7 +6791,8 @@ void PlaySim::updateEngagements(double dt) {
     // defender also slides laterally toward the goal when not winning
     V2 lateral{0, toGoal.y * 0.6};
     // (the edge man on a run, blocked, works to stay outside the runner - he sets the edge with the man on him: gapFit)
-    if (!passPro && d->contain && tune().gapFit > 0 && holder && holder->side != d->side && holder->pos.x < los + 0.5 && !cfg.kick && !cfg.place) {
+    if (!passPro && d->contain && tune().gapFit > 0 && holder && holder->side != d->side && holder->pos.x < los + 0.5 && !cfg.kick && !cfg.place &&
+        !backCommitted(d, holder)) {
       const double wantY = holder->pos.y + d->contain * tune().containW;
       if ((wantY - d->pos.y) * d->contain > 0) lateral.y = clamp((wantY - d->pos.y) * 1.5, -1.2, 1.2) * (1 - 0.5 * (std::max)(0.0, -push));
     }
