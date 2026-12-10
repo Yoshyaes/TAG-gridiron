@@ -3778,6 +3778,97 @@ int main(int argc, char** argv) {
     check(oOn > oOff, "the protection passed off no more twists than with none: " + std::to_string(oOn) + " against " + std::to_string(oOff));
   });
 
+  t("zone defenders look for work: an underneath man with nobody in his area leaves his spot for the nearest route (EAGameplay/03 5)", [&] {
+    // four verticals against Cover 3: by 2 s every route is past the underneath zones. How far each underneath man is from
+    // his landmark and from the nearest receiver, with the rule and without (the ball not yet out)
+    auto run = [&](double work, double& offSpot, double& toRec, double& idle) {
+      const double keep = tune().zoneWork;
+      setTune("zoneWork", work);
+      Rng rng(959);
+      double so = 0, sr = 0, si = 0, n = 0;
+      for (int k = 0; k < 200; k++) {
+        PlaySim sim(scen(k, "trips_4verts", "base_c3", rng));
+        while (sim.isLive() && sim.t < 2.0 - 1e-9) sim.step();
+        if (!sim.isLive() || sim.passThrown) continue;
+        for (const Ent* d : sim.def) {
+          if (d->state != EntState::Zone || d->deepRole || !d->zoneSpot) continue;
+          bool threat = false;
+          double nr = 1e9;
+          for (const Ent* r : sim.off) {
+            if (r->state != EntState::Route) continue;
+            threat = threat || dist(r->pos, *d->zoneSpot) < 7;
+            nr = (std::min)(nr, dist(r->pos, d->pos));
+          }
+          if (threat || nr > 1e8) continue;
+          n++;
+          so += dist(d->pos, *d->zoneSpot);
+          sr += nr;
+          si += d->speed() < 1.0;
+        }
+      }
+      setTune("zoneWork", keep);
+      offSpot = so / (std::max)(1.0, n);
+      toRec = sr / (std::max)(1.0, n);
+      idle = si / (std::max)(1.0, n);
+    };
+    double oOn = 0, rOn = 0, iOn = 0, oOff = 0, rOff = 0, iOff = 0;
+    run(6, oOn, rOn, iOn);
+    run(0, oOff, rOff, iOff);
+    std::printf("       (four verticals v Cover 3 at 2 s, underneath men with nobody in their area: %.1f yd off the spot / %.1f yd from the nearest receiver / %.0f%% standing looking for work, %.1f / %.1f / %.0f%% without)\n",
+                oOn, rOn, 100 * iOn, oOff, rOff, 100 * iOff);
+    check(oOn > oOff + 1.5, "a zone man with nobody in his area did not move off his spot: " + fx(oOn, 1) + " yd against " + fx(oOff, 1));
+    check(rOn < rOff - 1.0, "he did not get nearer the routes: " + fx(rOn, 1) + " yd against " + fx(rOff, 1));
+  });
+
+  t("zone defenders break on a throw once they can see the ball: a man turned away from it turns his head first (Tune::zoneSight)", [&] {
+    // CPU throws against Cover 3 and Cover 2. A zone defender who was not going toward where the ball comes down at the
+    // release breaks when his run turns to it (within 30 deg); was he able to see the ball (canSeeBall) by then?
+    auto run = [&](double sight, int& breaks, int& blind) {
+      const double keep = tune().zoneSight;
+      setTune("zoneSight", sight);
+      Rng rng(4107);
+      breaks = blind = 0;
+      const char* plays[] = {"trips_4verts", "dbl_curls"};
+      const char* calls[] = {"base_c3", "base_c2"};
+      for (int k = 0; k < 240; k++) {
+        PlaySim sim(scen(k, plays[k % 2], calls[(k / 2) % 2], rng));
+        std::map<const Ent*, int> st;  // (0: going there at the release - not counted; 1: not yet broken; 2: broken)
+        std::map<const Ent*, bool> seen;
+        while (sim.isLive() && sim.ball.mode != BallMode::Air && sim.t < 6) sim.step();
+        if (!sim.isLive() || sim.ball.mode != BallMode::Air) continue;
+        auto toward = [&](const Ent* d) {
+          const V2 to = sub(sim.landingFor(d), d->pos);
+          return len(d->want) > 1.0 && len(to) > 1.0 && dot(norm(d->want), norm(to)) > std::cos(30 * kPi / 180);
+        };
+        for (const Ent* d : sim.def)
+          if (d->state == EntState::Zone) st[d] = toward(d) ? 0 : 1;
+        while (sim.isLive() && sim.ball.mode == BallMode::Air) {
+          sim.step();
+          for (const Ent* d : sim.def) {
+            if (!st.count(d) || st[d] != 1 || d->state != EntState::Zone) continue;
+            if (sim.canSeeBall(d)) seen[d] = true;
+            if (!toward(d)) continue;
+            st[d] = 2;
+            breaks++;
+            blind += !seen[d];
+          }
+        }
+      }
+      setTune("zoneSight", keep);
+    };
+    int bOn = 0, xOn = 0, bOff = 0, xOff = 0;
+    run(1, bOn, xOn);
+    run(0, bOff, xOff);
+    std::printf("       (zone defenders breaking on the throw: %d, %d of them before they could see the ball; %d / %d without the rule)\n", bOn, xOn, bOff, xOff);
+    check(bOn > 100, "too few breaks on the ball: " + std::to_string(bOn));
+    // (what is left is the zone itself: a man running with the receiver the ball goes to, or to the area it comes down in,
+    // turns to it inside 30 deg on his own - before his reaction to the throw, as often as not; 2026-12-10: 73 of 972,
+    // 552 of 1235 without)
+    check(xOff > 100, "the scenario had too few men turned away from the ball break on it: " + std::to_string(xOff));
+    check(xOn * 5 < xOff, "the rule did not stop the blind breaks: " + std::to_string(xOn) + " against " + std::to_string(xOff) + " without it");
+    check(xOn * 10 < bOn, std::to_string(xOn) + " of " + std::to_string(bOn) + " zone defenders broke on the ball before they could see it");
+  });
+
   // ---------------- the rules, every action of many games (Sim/GameInvariants.h)
   t("rules invariants: every action of 360 games keeps score, downs, clock, timeouts, possession, tries, OT legal", [&] {
     // A rule broken here is a sim bug, not noise: a known one stays listed below with its note (it is reported, and does
