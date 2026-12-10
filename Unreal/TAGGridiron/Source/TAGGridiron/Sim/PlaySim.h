@@ -346,6 +346,18 @@ struct Tune {
   double bkCatchBreak = 1;
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
+  // a broken tackle's (or a stumble's) carrier held on his capture's path: 0 a fixed 0.5 s (Tackle.cpp kCarHold, before
+  // 2026-12-10); 1 his capture's own recovery - back in his stride (Sim/TackleRecover.h, Tools/Anim/tackle_table.py) -
+  // held to carRecMin..carRecMax s (and never past the capture's path)
+  double carRecover = 0;
+  double carRecMin = 0.2;
+  double carRecMax = 1.2;
+  // balance as a committed fate (2026-12-10): of the meetings broken through contact by no move of his, this share are a
+  // stumble - the carrier staggers on a Stumble capture's path (one that keeps him up, filmed near his speed, on the
+  // tackler's side) for its recovery, the tackler on the broken tackle's part - and the next meeting on him inside the
+  // stagger gets stumbleTk on the tackle logit. 0: off (the draw is not read)
+  double stumbleP = 0;
+  double stumbleTk = 0.6;
   double freezeT = 0.35;
   double userPlayBall = 0.5;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
@@ -615,6 +627,7 @@ class Ent {
   int capIdx = -1, capRole = 0;
   double capT0 = 0, capH = 0, capHold = -1, downUntil = -1;
   double capStart = 0;  // when he went into it (an assist joins at the capture's aHit): capFix fades from here
+  double staggerT = -1;  // a stumble's carrier off balance until this sim s (Tune::stumbleTk on a meeting on him before it)
   V2 capO{0, 0}, capFix{0, 0};
   /** In a block scene (Sim/Block.cpp; PlaySim::bks): its index (-1 none) and his part in it (0 the blocker, 1 the
    *  defender). While the scene runs to its moment both men are on the capture's root paths; after it only a pancaked man
@@ -1621,6 +1634,7 @@ class PlaySim {
     double tkH = 0;           // the contact frame's heading (the carrier's facing at tkT)
     int tkClip = -1;          // tkcap::kCaps index; tkClipKey its key (the carrier's asset; a whiff's the tackler's)
     const char* tkClipKey = "";
+    int tkCarClip = -1;       // a stumble (Tune::stumbleP): the carrier's own capture (a tkcap::Stumble), tkClip the tackler's; else -1
     double tkClipStart = 0;   // asset s of the contact in the clips (each man's own start: kCaps[tkClip].c/t/a.start)
     V2 tkRest{0, 0};          // the carrier's rest point (his pelvis when he lies still)
     V2 tkSpot{0, 0};          // where the ball is spotted: the capture's first touchdown of ball / knee / elbow
