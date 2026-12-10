@@ -806,6 +806,7 @@ int main(int argc, char** argv) {
       g.ballOn = 30;
       auto sim = g.makePlay(*playById("dbl_curls"), *defById("nk_c3"), Side::Off);
       PlaySim& s = *sim;
+      s.qbEyes.userMode = 0;  // (the wind-up's own contract: no head turn from his eyes - that cost is tested with qb vision)
       // the stick in the pocket after the drop: a slide to his left, then up, then let go - each labelled, continuous
       int k = 0;
       while (s.isLive() && !s.dropDone && k++ < 300) s.step();
