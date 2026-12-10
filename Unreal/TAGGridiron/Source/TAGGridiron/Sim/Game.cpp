@@ -4,6 +4,7 @@
 #include "Game.h"
 #include "Roster.h"
 #include "Wear.h"
+#include "WeatherPlay.h"
 
 #include <cmath>
 #include <map>
@@ -429,7 +430,7 @@ FourthDownCall Game::fourthDownCall() {
   const Team& t = offense();
   const double fgDist = 100 - ballOn + 17;
   const Player* k = kicker(poss);
-  const double range = 55 + (kickR(*k, poss, false).kickPower - 80) * 0.3 + windHelp(poss) * 0.6;
+  const double range = 55 + (kickR(*k, poss, false).kickPower - 80) * 0.3 + windHelp(poss) * 0.6 + weatherCall(weather).fgRangeYd;
   const int m = margin();
   const double secs = q >= 4 ? clock : 9999;
   // desperation
@@ -496,6 +497,7 @@ double Game::cpuPassProb() const {
   if (ballOn >= 96) pPass -= 0.1;
   // the tendencies (CallAdapt.h): more of what works today and of what beats the looks this defense keeps showing
   if (callTune().adapt > 0) pPass += readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo)).passShift;
+  pPass += weatherCall(weather).passShift;  // (Sim/WeatherPlay.h: fewer passes in rain and snow; 0 dry)
   return clamp(pPass, 0.1, 0.95);
 }
 
@@ -534,6 +536,7 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
   // the tendencies (CallAdapt.h): this offense's day and the looks the defense keeps showing
   const bool adapt = callTune().adapt > 0;
   const OffRead adaptRead = adapt ? readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo)) : OffRead();
+  const double wxDeep = weatherCall(weather).deepMul;  // (Sim/WeatherPlay.h: the deep shot in rain and snow; 1 dry)
   w.reserve(pool.size());
   for (const OffPlay* pp : pool) {
     const OffPlay& p = *pp;
@@ -586,6 +589,7 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
       else if (every) x *= 0.35;
     }
     if (adapt) x *= offAdaptMul(adaptRead, tend[poss], p);
+    if (wxDeep != 1 && p.hasTag("deep")) x *= wxDeep;
     w.push_back(x);
   }
 }

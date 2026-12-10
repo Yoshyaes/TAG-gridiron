@@ -9,6 +9,7 @@
 #include "QBTraits.h"
 #include "Roster.h"
 #include "Wear.h"
+#include "WeatherPlay.h"
 
 #include <algorithm>
 #include <cmath>
@@ -471,6 +472,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "wearK") return t.wearK = v, true;
   if (name == "wearInjFloor") return t.wearInjFloor = v, true;
   if (name == "wearInjRef") return t.wearInjRef = v, true;
+  if (name == "wxPlay") return t.wxPlay = v, true;
   if (name == "forceInt") return t.forceInt = v, true;
   if (name == "planTol") return t.planTol = v, true;
   if (name == "fcKr") return t.fcKr = v, true;
@@ -519,6 +521,7 @@ PlaySim::PlaySim(const PlayConfig& c) : rng(c.rng), cfg(c), los(c.los), by(c.bal
   for (Ent* e : def) ents.push_back(e);
   applyAbilities();
   wearRatings(ents);  // (Sim/Wear.h: what his hits this game take off)
+  applyFooting();
   if (cfg.place) {
     placeUser();
     return;
@@ -6484,6 +6487,7 @@ void PlaySim::move(Ent* e, double dt) {
     if (len(dv) > kQbTrackMax) v = add(pv, scale(norm(dv), kQbTrackMax));  // (yd/s he may make up off its path in a step after a bump)
     e->vel = v;
   } else {
+    footing(e);  // (a hard cut on a wet field: Sim/WeatherPlay.cpp)
     e->vel = steerVel(e, e->vel, e->want, dt);
   }
   if (e->impulseT > 0) {
@@ -8164,7 +8168,7 @@ void PlaySim::forecastTip(int kind, const Ent* tipper, const V3& p0, const V3& v
         const double tough = tr.d / 1.2 * 1.2 + (jsHypot(bvel.x, bvel.y, bvel.z) > 24 ? 0.25 : 0) +
                              (contested ? tune().contested + tight * (deepBall ? tune().tightDeep : tune().tightShort + (tune().tightDeep - tune().tightShort) * midK) : 0) +
                              (bpos.z > 2.6 ? 0.5 : 0) + (bpos.z < 0.6 ? 0.4 : 0);
-        const double p = sigmoid(4.2 + (skill - 75) / 9 - tough * 1.5 - (wetBall ? 0.25 : 0));
+        const double p = sigmoid(4.2 + (skill - 75) / 9 - tough * 1.5 - (wetBall ? 0.25 : 0) - wxCatchGrip(cfg.weather));
         if (laneU(m, 7) < p) {
           out = 1;
           who = m;
@@ -8303,7 +8307,7 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, const Ent* skip) {
   const double tight = contested ? clamp(1 - nearOpp / cRad, 0, 1) : 0;
   const double tough = offT * 1.2 + (ballSpeed > 24 ? 0.25 : 0) +
                        (contested ? tune().contested + tight * (deepBall ? tune().tightDeep : tune().tightShort + (tune().tightDeep - tune().tightShort) * midK) : 0);
-  const double wet = cfg.weather.precip != Precip::None ? 0.25 : 0;
+  const double wet = cfg.weather.precip != Precip::None ? 0.25 + wxCatchGrip(cfg.weather) : 0;
   // (fateBias: the prediction reads the catch a shade harder than the arrival turns out - its spread of where the men
   // will be is wider than theirs - measured with TAG_FATE_STATS over 200 games and taken back out here)
   const double fateBias = tune().fateBias;

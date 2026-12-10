@@ -354,6 +354,7 @@ struct Tune {
   double wearK = 1;          // x the wear a hit does (ASSUMED scale)
   double wearInjFloor = 0.5;  // share of a man's injury chance that does not depend on his wear
   double wearInjRef = 16;     // the league's mean wear (summed regions) at the injury roll: the rest is his wear over this
+  double wxPlay = 1;         // > 0: rain and snow cost footing (softer cuts, slips) and grip, and the CPU calls for them (Sim/WeatherPlay.h); 0: weather as before
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
   // has it (the stars stand above it, the rest a shade below): a tackle logit and a throw placement factor for every man
@@ -605,6 +606,7 @@ class Ent {
   bool kickHoldup = false;  // a punt return's hold-up man: on the punt team's lineman across from him, then riding him
   Ent* kickMan = nullptr;    // ... the man he holds up (and stays on, down the field, after the kick)
   double slipT = 0;  // a beaten pass blocker: seconds his rusher still goes past him without bumping
+  double footT = -9;  // his last hard cut on a wet field that was rolled for a slip (Sim/WeatherPlay.cpp)
   /** Engaged block: who is winning the rep, from the defender's side (-1 blocker driving him, +1 defender driving
    *  the blocker). Same value on the defender and his blockers; 0 when not engaged. Presentation only. */
   double linePush = 0;
@@ -1865,6 +1867,10 @@ class PlaySim {
   /** Every man's abilities for this play (Ent::rr / fx), before anyone's assignment reads his ratings. */
   void applyAbilities();
   bool abilOn_ = false;  // abilities in play on this play (Tune::abilTackle / abilAcc apply)
+  /** Footing on a wet field (Sim/WeatherPlay.cpp): every man's grip for the play, and a hard cut's slip (from move()). */
+  void applyFooting();
+  void footing(Ent* e);
+  uint64_t footKey_ = 0;  // (the play's slip key: one draw from its stream on a wet field; 0 dry)
   std::vector<Ent*> eligibles() const;
   void alignDefense();
   void setupAssignments();

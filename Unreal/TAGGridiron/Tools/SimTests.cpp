@@ -21,6 +21,7 @@
 #include "QBTraits.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "WeatherPlay.h"
 #include "Wear.h"
 #include "BlockMirrorFixture.h"
 #include "TackleCaps.h"
@@ -1763,6 +1764,44 @@ int main(int argc, char** argv) {
     wearBreak(tm, true);
     check(tm.roster[0]->wear[0] < worn.wear[0], "halftime gave nothing back");
     tune().wear = keep;
+  });
+
+  t("weather: dry games play the same with wet-field play on or off; snow slips men, grips worse and calls fewer passes", [&] {
+    const double keep = tune().wxPlay;
+    auto run = [](double wx, Precip pr, double windX, int* slips) {
+      tune().wxPlay = wx;
+      League L = createLeague(2027);
+      GameOptions o;
+      o.seed = 515;
+      o.weather = Weather{windX, 2.0, pr, pr == Precip::Snow ? 24.0 : 60.0};
+      Game g(*L[2], *L[21], o);
+      if (slips)
+        g.onPlayResult = [slips](const PlaySim&, const PlayResult& r) {
+          for (const PlayEvent& e : r.events) *slips += e.type == "slip";
+        };
+      g.simToEnd();
+      std::string s;
+      for (const PlayLog& l : g.log) s += l.desc + "\n";
+      return s;
+    };
+    check(run(1, Precip::None, 8.0, nullptr) == run(0, Precip::None, 8.0, nullptr), "a dry (windy) game changed with wxPlay on");
+    int slips = 0;
+    check(run(1, Precip::Snow, 1.0, &slips) != run(0, Precip::Snow, 1.0, nullptr), "a snow game the same with wxPlay on and off");
+    check(slips > 0, "nobody slipped in a snow game");
+    tune().wxPlay = 1;
+    const Weather dry{0, 0, Precip::None, 60}, snow{0, 0, Precip::Snow, 20};
+    const WeatherCall c0 = weatherCall(dry), c1 = weatherCall(snow);
+    check(c0.passShift == 0 && c0.deepMul == 1 && c0.fgRangeYd == 0 && wxCatchGrip(dry) == 0 && wxFumbleGrip(dry) == 1, "dry weather asks for something");
+    check(c1.passShift < 0 && c1.deepMul < 1 && c1.fgRangeYd <= -5 && wxCatchGrip(snow) > 0 && wxFumbleGrip(snow) > 1, "snow asks for nothing");
+    League L = createLeague(2027);
+    GameOptions o;
+    o.seed = 1;
+    o.weather = dry;
+    Game gd(*L[0], *L[1], o);
+    o.weather = snow;
+    Game gs(*L[0], *L[1], o);
+    check(gs.cpuPassProb() < gd.cpuPassProb(), "snow did not lower the pass call");
+    tune().wxPlay = keep;
   });
 
   t("abilities: the zone (trigger, defeat, events) and what a live X-Factor does to a man", [&] {
