@@ -18,6 +18,7 @@
 #include "League.h"
 #include "PlaySim.h"
 #include "Playbook.h"
+#include "QBTraits.h"
 #include "Rng.h"
 #include "Roster.h"
 #include "BlockMirrorFixture.h"
@@ -1654,6 +1655,66 @@ int main(int argc, char** argv) {
       differ += one(true) != one(false);
     }
     check(differ >= 3, "abilities changed only " + std::to_string(differ) + " of 4 games");
+  });
+
+  t("qb traits: neutral when off, centred on the league's quarterback, and they change what each one does", [&] {
+    const double keep = tune().qbTraits;
+    League L = createLeague(2027);
+    tune().qbTraits = 0;
+    bool offNeutral = true;
+    for (auto& tm : L)
+      for (auto& p : tm->roster) offNeutral = offNeutral && qbTraitsOf(*p).neutral();
+    check(offNeutral, "a trait with qbTraits = 0");
+    tune().qbTraits = 1;
+    double n = 0, read = 0, hold = 0, scr = 0, away = 0, force = 0, aggr = 0, deep = 0, chk = 0;
+    bool others = true, same = true;
+    for (auto& tm : L)
+      for (auto& p : tm->roster) {
+        const QBTraits a = qbTraitsOf(*p);
+        if (p->pos != Pos::QB) {
+          others = others && a.neutral();
+          continue;
+        }
+        const QBTraits b = qbTraitsOf(*p);
+        same = same && a.hold == b.hold && a.force == b.force && a.deep == b.deep;
+        n++, read += a.read, hold += a.hold, scr += a.scramble, away += a.away, force += a.force, aggr += a.aggr, deep += a.deep, chk += a.check;
+      }
+    check(others, "a non-quarterback with traits");
+    check(same, "the same man drew two sets of traits");
+    check(n >= 64, "only " + std::to_string(n) + " quarterbacks");
+    for (double m : {read / n, hold / n, scr / n, away / n, force / n}) check(std::fabs(m - 1) < 0.15, "a trait multiplier's league mean " + std::to_string(m));
+    for (double m : {aggr / n, deep / n, chk / n}) check(std::fabs(m) < 0.1, "a trait offset's league mean " + std::to_string(m));
+    // they do something: the scramblers by trait scramble more, the throwaway men throw it away more (same games)
+    std::map<int, std::pair<double, double>> scrN, awayN;  // (per quarterback id: dropbacks, scrambles / throwaways)
+    for (uint32_t s = 0; s < 40; s++) {
+      GameOptions o;
+      o.seed = 3100 + s;
+      Game g(*L[(s * 7) % 32], *L[(s * 7 + 5) % 32], o);
+      g.onPlayResult = [&](const PlaySim& sim, const PlayResult& r) {
+        if (sim.isReturn() || !sim.qb || !sim.qb->p || sim.qb->p->pos != Pos::QB) return;
+        if (r.kind != PlayKind::Pass && r.kind != PlayKind::Sack && r.kind != PlayKind::Scramble) return;
+        const int id = sim.qb->p->id;
+        scrN[id].first++, awayN[id].first++;
+        scrN[id].second += r.kind == PlayKind::Scramble;
+        awayN[id].second += r.kind == PlayKind::Pass && r.thrownAway;
+      };
+      g.simToEnd();
+    }
+    auto split = [&](std::map<int, std::pair<double, double>>& m, double QBTraits::*f) {
+      std::vector<std::pair<double, std::pair<double, double>>> v;
+      for (auto& tm : L)
+        for (auto& p : tm->roster)
+          if (p->pos == Pos::QB && m.count(p->id) && m[p->id].first >= 30) v.push_back({qbTraitsOf(*p).*f, m[p->id]});
+      std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+      double lo[2] = {0, 0}, hi[2] = {0, 0};
+      for (size_t i = 0; i < v.size() / 2; i++) lo[0] += v[i].second.first, lo[1] += v[i].second.second;
+      for (size_t i = v.size() - v.size() / 2; i < v.size(); i++) hi[0] += v[i].second.first, hi[1] += v[i].second.second;
+      return std::make_pair(lo[1] / (std::max)(1.0, lo[0]), hi[1] / (std::max)(1.0, hi[0]));
+    };
+    const auto sc = split(scrN, &QBTraits::scramble), aw = split(awayN, &QBTraits::away);
+    check(sc.second > sc.first * 1.3, "scramble trait: low half " + std::to_string(sc.first) + " high half " + std::to_string(sc.second));
+    check(aw.second > aw.first * 1.3, "throwaway trait: low half " + std::to_string(aw.first) + " high half " + std::to_string(aw.second));
+    tune().qbTraits = keep;
   });
 
   t("abilities: the zone (trigger, defeat, events) and what a live X-Factor does to a man", [&] {

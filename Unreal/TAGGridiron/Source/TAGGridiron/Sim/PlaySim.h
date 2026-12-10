@@ -183,6 +183,7 @@ struct Tune {
   double secondLong = 0.6;    // QB read bonus for a throw short of the sticks on 2nd and 10+ (he takes the underneath throw)
   double wrapBreak = 0.05;    // a wrapped carrier's chance to tear free mid-drive (before ratings and the stick)
   double scrambleK = 1.0;     // how readily a quarterback with a lane runs (x; raised to film scrambles)
+  double qbTraits = 1.0;      // > 0: each CPU quarterback decides by his own traits (Sim/QBTraits.h); 0: every one as the league's centre
   double scrCov = 0.35;       // coverage scramble: per second, once nobody has come open and the rush has left a lane
                               // (nflverse 2023: 5.4 % of dropbacks are scrambles at 6.7 yd; with only the pressure
                               // scramble it was ~1 %, and the plays that were scrambles became throwaways and sacks)
