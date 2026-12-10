@@ -49,6 +49,7 @@ namespace
 		case tag::Move::Hurdle: return TEXT("HURDLE");
 		case tag::Move::Hit: return TEXT("HIT STICK");
 		case tag::Move::Cut: return TEXT("CUT");
+		case tag::Move::Stutter: return TEXT("STUTTER");
 		default: return TEXT("JUKE");
 		}
 	}

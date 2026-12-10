@@ -1407,6 +1407,7 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		PackTimed(TEXT(""), {TEXT("Hurdle")}, {}, {TEXT("2man"), TEXT("Strip")}, 8, Seed + 95, TEXT("onset"), 5, 0.6f, 0.f, PackHurdles);
 		PackTimed(TEXT(""), {TEXT("StiffArm"), TEXT("Stiff_Arm"), TEXT("Stiffarm")}, {}, {TEXT("2man"), TEXT("Strip")}, 8, Seed + 96, TEXT("release"), 6, 0.6f, 0.f, PackStiffArmsL);
 		PackTimed(TEXT(""), {TEXT("StiffArm"), TEXT("Stiff_Arm"), TEXT("Stiffarm")}, {}, {TEXT("2man"), TEXT("Strip")}, 8, Seed + 97, TEXT("release"), 6, 0.6f, 0.f, PackStiffArmsR);
+		PackTimed(TEXT("BallCarrier"), {TEXT("Hesi")}, {}, {TEXT("2man"), TEXT("Strip")}, 8, Seed + 98, TEXT("onset"), 5, 0.6f, 0.f, PackHesis);
 		// (the Dline "Stationary_to_<side>" captures spin the man through a turn the in-place import cannot follow: a
 		// one-frame jump of the body and a metre of foot slide a step in the full-game captures)
 		const std::initializer_list<const TCHAR*> BlockNone = {TEXT("2man"), TEXT("Celeb"), TEXT("Idle"), TEXT("Stance"), TEXT("Double"), TEXT("3Man"), TEXT("Jammed"), TEXT("FakeFG"), TEXT("Option"), TEXT("Stationary_to")};
@@ -6823,6 +6824,11 @@ void AAthlete::Drive(const FVector& Location, float Yaw, const FVector& VelWorld
 				else if (Anim.Contains(TEXT("_truck"))) Move = A.Side(A.Truck, Side > 0.f);
 				else if (Anim.Contains(TEXT("_stiffarm"))) Move = Side > 0.f ? A.StiffArmR.Get() : A.StiffArmL.Get();
 				else if (Anim.Contains(TEXT("_hurdle"))) Move = A.Side(A.Hurdle, Side > 0.f);
+				// (the stutter: a hesitation capture; none loaded, the juke)
+				else if (Anim.Contains(TEXT("_stutter")))
+				{
+					if (A.PackHesis.Num()) { const FAthleteAssets::FPackClip& P = A.PackHesis[FMath::Abs(Seq) % A.PackHesis.Num()]; PlayClip(P.Anim, false, 1.f, P.Start); return; }
+				}
 				if (!Move) Move = Side > 0.f ? A.JukeR.Get() : A.JukeL.Get();
 			}
 			if (Player)

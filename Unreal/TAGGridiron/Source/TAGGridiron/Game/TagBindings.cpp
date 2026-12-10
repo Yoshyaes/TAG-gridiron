@@ -97,6 +97,7 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Juke left"), KNone, K::Q, TEXT("")},
 			{TEXT("Juke right"), KNone, K::E, TEXT("")},
 			{TEXT("Juke"), KNone, K::SpaceBar, TEXT("")},
+			{TEXT("Stutter"), K::Gamepad_LeftTrigger, K::LeftShift, TEXT("Freezes the men in front; your next juke or spin is bigger")},
 			{TEXT("Cover up the ball (hold)"), K::Gamepad_RightShoulder, K::X, TEXT("Far harder to strip; no moves while it is covered")},
 			{TEXT("Switch player"), K::Gamepad_LeftShoulder, K::Tab, TEXT("")},
 		};
@@ -110,6 +111,7 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Low pass (hold)"), K::Gamepad_LeftTrigger, K::LeftAlt, TEXT("")},
 			{TEXT("Lob (hold)"), KNone, K::LeftShift, TEXT("")},
 			{TEXT("Throw it away"), K::Gamepad_RightThumbstick, K::T, TEXT("")},
+			{TEXT("Keep it (zone read)"), K::Gamepad_LeftThumbstick, K::K, TEXT("At the mesh; no press hands it off")},
 			{TEXT("Pump fake"), KNone, K::P, TEXT("")},
 			{TEXT("Sprint (hold)"), K::Gamepad_RightTrigger, KNone, TEXT("")},
 			{TEXT("Juke (scrambling)"), KNone, K::SpaceBar, TEXT("")},

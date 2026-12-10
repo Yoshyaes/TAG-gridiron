@@ -1122,6 +1122,8 @@ struct FAthleteAssets
 	 *  a stumble off a hit (NonBC_Stumble_Hit). The ball carrier's are PackStumbles, upright ones only. */
 	TArray<FPackClip> PackBumps;
 	TArray<FPackClip> PackJukesL, PackJukesR, PackSpinsL, PackSpinsR, PackTrucks, PackHurdles, PackStiffArmsL, PackStiffArmsR;
+	// the stutter's hesitation (Move::Stutter: the pack's BC_SkillMoves_Hesi_* captures)
+	TArray<FPackClip> PackHesis;
 	TArray<FPackClip> PackRushWinsL, PackRushWinsR, PackBeatenL, PackBeatenR, PackPancakes, PackGetOffs;
 	// get-offs by job (the shared PackGetOffs pool gave centers a DL get-off and DL a guard's pull)
 	TArray<FPackClip> PackGetOffsPass, PackGetOffsRun, PackGetOffsDL;
