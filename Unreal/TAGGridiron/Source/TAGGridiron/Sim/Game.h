@@ -70,6 +70,9 @@ struct PlayLog {
   std::string desc;
   PerTeam<int> score;
   LogTag big = LogTag::None;
+  // why a pass on this line fell incomplete, from the sim's stored odds (PlaySim::passWhyText; "" none) - kept out of desc,
+  // which the golden digest reads
+  std::string why;
 };
 
 /** Ball flight for the renderer, offense frame of the kicking team. */
@@ -240,6 +243,7 @@ class Game {
   bool pullDecided_ = false;  // garbage-time substitutions, decided per possession
   TeamKey pullPoss_ = TeamKey::Home;
   std::string describe(const PlayResult& res, const OffPlay& play, const PlaySim& sim) const;
+  mutable std::string whyNext_;  // (the pass's PlayLog::why describe() found, for the line addLog writes next)
 
   // ---- special teams
   Player* kicker(TeamKey k) const;

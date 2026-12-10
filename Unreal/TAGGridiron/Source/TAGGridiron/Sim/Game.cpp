@@ -207,6 +207,8 @@ void Game::addLog(const std::string& desc, LogTag big) {
   l.desc = desc;
   l.score = score;
   l.big = big;
+  l.why = std::move(whyNext_);
+  whyNext_.clear();
   log.push_back(std::move(l));
   // the two-minute mark passed during the play just logged: the warning comes now, after it, and the clock waits for
   // the snap (it was logged ahead of the play, and the clock then ran on between the plays)
@@ -216,6 +218,7 @@ void Game::addLog(const std::string& desc, LogTag big) {
     PlayLog w = log.back();
     w.desc = "Two-minute warning.";
     w.big = LogTag::Info;
+    w.why.clear();
     log.push_back(std::move(w));
   }
 }
@@ -1223,6 +1226,7 @@ std::string Game::describe(const PlayResult& res, const OffPlay& play, const Pla
         return qbN + " pass " + depth + " " + d + " INTERCEPTED by " + nm(res.intBy) +
                (res.td == Side::Def ? std::string(", returned for a TOUCHDOWN") : ", returned to the " + ydLine(100 - res.endX, other(poss))) + ".";
       if (res.incomplete) {
+        whyNext_ = sim.passWhyText();  // (the stored cause, on the line: PlayLog::why)
         std::string why;
         if (res.pbuBy) why = ", broken up by " + nm(res.pbuBy);
         else {
