@@ -109,6 +109,7 @@ struct FTagFeelCtl
 	double WindUpAt = -1.0;          // platform s the sim started the windup (-1: not yet)
 	int32 WindStep0 = 0, WindUpSteps = -1; // the director's sim steps at the press; press to windup in steps
 	int32 WindStyle = 0;             // the pass as it stands: 0 bullet, 1 lob / touch, 2 high, 3 low
+	tag::V2 WindStick{0, 0};         // the left stick at the press: pushed from there it leads the throw (Game/TagBallPlay.h)
 	unsigned long long WindSerial = 0;
 	double OldPressT = -1.0;         // -TagThrowOnRelease: the press, for the press-to-windup count
 	int32 OldStep0 = 0;

@@ -433,8 +433,8 @@ bool FPassPlan::Plan(AMatchDirector& D, const FWant& W, bool bNow)
 		AddList(AA.PackCatchStride, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
 		AddList(AA.PackCatchStand, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
 		AddList(AA.PackCatchComeback, C == tag::CatchClass::Chest ? 0.f : 0.3f, true, false);
-		// (one-handers and fingertips only when the man reaches with one hand, or the user pressed for it)
-		if (W.Side != 0 || (D.bAggroCatch && Who->side == tag::Side::Off)) AddList(AA.PackCatchSpectacular, 0.3f, true, false);
+		// (one-handers and fingertips only when the man reaches with one hand, or the sim committed the user's aggressive catch)
+		if (W.Side != 0 || (D.Sim && D.Sim->ball.fcPlay == tag::BallPlay::Aggressive && D.Sim->ball.fcPlayBy == Who)) AddList(AA.PackCatchSpectacular, 0.3f, true, false);
 	}
 	else if (W.Kind == 2) AddList(AA.PackCatchDrops, 0.f, true, false);
 	else if (W.Kind == 3)

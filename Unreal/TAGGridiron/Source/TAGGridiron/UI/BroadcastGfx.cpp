@@ -273,6 +273,16 @@ namespace TagGfx
 			const double P = Bl.fateP * (1.0 - FMath::Clamp(Bl.fatePbu, 0.0, 1.0));
 			if (P < 0.5) Add(1.f + static_cast<float>((0.5 - P) / 0.15), TEXT("CATCH PROBABILITY"), FString::Printf(TEXT("%d%%"), FMath::RoundToInt(P * 100.0)), TEXT("Ball::fateP*(1-fatePbu)"), P);
 		}
+		// an incomplete pass: why, the cause the sim stored with the odds it rolled it on (Ball::fcCause, Sim/PassInput.cpp)
+		if (bPass && !R.complete && !R.interception && !R.thrownAway && Bl.fcCause != tag::PassWhy::None)
+		{
+			const FString Why = FString(UTF8_TO_TCHAR(tag::passWhyName(Bl.fcCause))).ToUpper();
+			auto Pct = [](double X) { return FString::Printf(TEXT("%d%% CHANCE"), FMath::RoundToInt(X * 100.0)); };
+			if (Bl.fcKO && Bl.fcKoP >= 0.0) Add(3.f, TEXT("KNOCKED LOOSE"), Pct(Bl.fcKoP), TEXT("Ball::fcKoP"), Bl.fcKoP);
+			else if (Bl.fcFate == 2 && Bl.fateP >= 0.0) Add(3.f, *(TEXT("DROPPED: ") + Why + TEXT("  -  CATCH")), Pct(Bl.fateP), TEXT("Ball::fateP (a drop)"), Bl.fateP);
+			else if (Bl.fcFate == 3 && Bl.fatePbu >= 0.0) Add(3.f, TEXT("BROKEN UP  -  BREAKUP"),Pct(Bl.fatePbu), TEXT("Ball::fatePbu"), Bl.fatePbu);
+			else Add(3.f, TEXT("INCOMPLETE"), Why, TEXT("Ball::fcCause"), static_cast<double>(Bl.fcCause));
+		}
 		// separation at the catch (NFL tight window: under a yard; wide open: past five and a half)
 		if (bCaught && R.catchSep >= 0.0)
 		{
