@@ -8,6 +8,7 @@
 #include "Game/BlockPlan.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
+#include "Game/TagDifficulty.h"
 #include "Misc/ScopeExit.h"
 #include "HAL/FileManager.h"
 #include "Async/Async.h"
@@ -2440,6 +2441,7 @@ void AMatchDirector::StartMatch(int HomeIdx, int AwayIdx, bool bUserPlays, bool 
 	O.weather = W;
 	if (bUserPlays) O.userTeam = bUserHome ? tag::TeamKey::Home : tag::TeamKey::Away;
 	O.abilities = !FParse::Param(FCommandLine::Get(), TEXT("TagNoAbilities"));  // (Superstar / X-Factor abilities: A/B)
+	O.skill = TagDifficulty::Current(); // (Settings > Difficulty: the CPU's calls and reads, the player's tackle window; never a rating)
 	Game = std::make_unique<tag::Game>(Home, Away, O);
 	FPassPlan::Of(this).NewMatch(); // (the catch captures shown in this match: none yet)
 	BroadcastSeed = O.seed.value_or(0u); // (the presentation's tie-breaks: the same game, the same shots for the same saved history)
@@ -3142,7 +3144,7 @@ void AMatchDirector::Next()
 			if (C == tag::FourthDownCall::Punt) return DoPunt();
 			if (C == tag::FourthDownCall::Fg) return DoFG();
 		}
-		else if ((G.q == 2 || G.q >= 4) && G.clock <= 6 && 100 - G.ballOn + 17 <= 56 && G.margin() >= -3)
+		else if (G.cpuKickNow()) // (the end of a half: Sim/Situational.cpp)
 			return DoFG();
 	}
 	bTwoPoint = false;
