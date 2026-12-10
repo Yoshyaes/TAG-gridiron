@@ -1679,16 +1679,18 @@ int main(int argc, char** argv) {
         }
         const QBTraits b = qbTraitsOf(*p);
         same = same && a.hold == b.hold && a.force == b.force && a.deep == b.deep;
-        n++, read += a.read, hold += a.hold, scr += a.scramble, away += a.away, force += a.force, aggr += a.aggr, deep += a.deep, chk += a.check;
+        n++, read += a.read, hold += 1 / a.hold, scr += a.scramble, away += a.away, force += a.force, aggr += a.aggr, deep += a.deep, chk += a.check;
       }
     check(others, "a non-quarterback with traits");
     check(same, "the same man drew two sets of traits");
     check(n >= 64, "only " + std::to_string(n) + " quarterbacks");
-    for (double m : {read / n, hold / n, scr / n, away / n, force / n}) check(std::fabs(m - 1) < 0.15, "a trait multiplier's league mean " + std::to_string(m));
+    for (double m : {read / n, hold / n, away / n, force / n}) check(std::fabs(m - 1) < 0.15, "a trait multiplier's league mean " + std::to_string(m));
+    check(std::fabs(scr / n - 0.9) < 0.15, "the scramble trait's league mean " + std::to_string(scr / n));  // (centred at 0.9: QBTraits.cpp)
     for (double m : {aggr / n, deep / n, chk / n}) check(std::fabs(m) < 0.1, "a trait offset's league mean " + std::to_string(m));
-    // they do something: the scramblers by trait scramble more, the throwaway men throw it away more (same games)
+    // they do something: the scramblers by trait scramble more, the throwaway men throw it away more (top third of the
+    // trait against the bottom third, the same 96 games; a man's throwaways are few, so that bar is lower)
     std::map<int, std::pair<double, double>> scrN, awayN;  // (per quarterback id: dropbacks, scrambles / throwaways)
-    for (uint32_t s = 0; s < 40; s++) {
+    for (uint32_t s = 0; s < 96; s++) {
       GameOptions o;
       o.seed = 3100 + s;
       Game g(*L[(s * 7) % 32], *L[(s * 7 + 5) % 32], o);
@@ -1709,13 +1711,13 @@ int main(int argc, char** argv) {
           if (p->pos == Pos::QB && m.count(p->id) && m[p->id].first >= 30) v.push_back({qbTraitsOf(*p).*f, m[p->id]});
       std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
       double lo[2] = {0, 0}, hi[2] = {0, 0};
-      for (size_t i = 0; i < v.size() / 2; i++) lo[0] += v[i].second.first, lo[1] += v[i].second.second;
-      for (size_t i = v.size() - v.size() / 2; i < v.size(); i++) hi[0] += v[i].second.first, hi[1] += v[i].second.second;
+      for (size_t i = 0; i < v.size() / 3; i++) lo[0] += v[i].second.first, lo[1] += v[i].second.second;
+      for (size_t i = v.size() - v.size() / 3; i < v.size(); i++) hi[0] += v[i].second.first, hi[1] += v[i].second.second;
       return std::make_pair(lo[1] / (std::max)(1.0, lo[0]), hi[1] / (std::max)(1.0, hi[0]));
     };
     const auto sc = split(scrN, &QBTraits::scramble), aw = split(awayN, &QBTraits::away);
-    check(sc.second > sc.first * 1.3, "scramble trait: low half " + std::to_string(sc.first) + " high half " + std::to_string(sc.second));
-    check(aw.second > aw.first * 1.3, "throwaway trait: low half " + std::to_string(aw.first) + " high half " + std::to_string(aw.second));
+    check(sc.second > sc.first * 1.3, "scramble trait: low third " + std::to_string(sc.first) + " high third " + std::to_string(sc.second));
+    check(aw.second > aw.first * 1.2, "throwaway trait: low third " + std::to_string(aw.first) + " high third " + std::to_string(aw.second));
     tune().qbTraits = keep;
   });
 
@@ -1754,8 +1756,11 @@ int main(int argc, char** argv) {
     Player worn = fresh;
     worn.wear[static_cast<int>(BodyRegion::Legs)] = 60;
     worn.wear[static_cast<int>(BodyRegion::Core)] = 60;
+    const double keepFx = tune().wearFx;
+    tune().wearFx = 1;
     Ent a(&fresh, Side::Off, "RB", V2{30, 26}), a0(&fresh, Side::Off, "RB", V2{30, 26}), b(&worn, Side::Off, "RB", V2{30, 26});
     wearRatings({&a, &b});
+    tune().wearFx = keepFx;
     check(a.vmax == a0.vmax && a.latA == a0.latA && a.r().speed == a0.r().speed, "a fresh man's ratings moved");
     check(b.vmax < a.vmax && b.latA < a.latA && b.r().breakTackle < a.r().breakTackle && b.r().speed > a.r().speed - 4.01, "worn: not slower / not by a little");
     check(wearInjuryChance(worn) > wearInjuryChance(fresh), "a worn man's injury chance is not higher");

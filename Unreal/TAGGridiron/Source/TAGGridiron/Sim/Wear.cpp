@@ -33,7 +33,7 @@ double& wrReg(Player& p, BodyRegion r) { return p.wear[static_cast<int>(r)]; }
 /** His wrShare of the most a region's wear can take off (0..1, saturating). */
 double wrShare(const Player& p, BodyRegion r) {
   const double w = p.wear[static_cast<int>(r)];
-  return w <= 0 ? 0 : w / (w + kWrHalf);
+  return w <= 0 ? 0 : tune().wearFx * w / (w + kWrHalf);
 }
 /** A hit's wear onto a man: units x his build (the strong take less), split over regions. */
 void wrLand(Player& p, double units, std::initializer_list<std::pair<BodyRegion, double>> split) {
@@ -116,7 +116,7 @@ double wearInjuryChance(const Player& p) {
 }
 
 void wearRatings(const std::vector<Ent*>& ents) {
-  if (!wearOn()) return;
+  if (!wearOn() || tune().wearFx <= 0) return;
   for (Ent* e : ents) {
     if (!e->p) continue;
     const Player& p = *e->p;

@@ -15,7 +15,7 @@
 //   scrWait   + s before he looks to run when nobody comes open (below 0: bails early; above 0: stays in the pocket)
 //   away      x how readily he throws it away (the hot read with nobody, under pressure, late)
 //   force     x how readily he forces a ball under pressure (his best man covered or not), and the hot read's bar
-//             lowered with it (log(force) x 0.6): low force and low away = he takes the sack
+//             lowered with it (hotBar: 0.6 x log(force), centred): low force and low away = he takes the sack
 //
 // They are drawn for each quarterback from his name and build (no rng: the league and every game draw as they did) from
 // distributions centred on today's quarterback - multipliers lognormal with mean 1, offsets normal with mean 0 - so
@@ -33,9 +33,9 @@
 namespace tag {
 
 struct QBTraits {
-  double read = 1, hold = 1, aggr = 0, deep = 0, check = 0, scramble = 1, scrWait = 0, away = 1, force = 1;
+  double read = 1, hold = 1, aggr = 0, deep = 0, check = 0, scramble = 1, scrWait = 0, away = 1, force = 1, hotBar = 0;
   bool neutral() const {
-    return read == 1 && hold == 1 && aggr == 0 && deep == 0 && check == 0 && scramble == 1 && scrWait == 0 && away == 1 && force == 1;
+    return read == 1 && hold == 1 && aggr == 0 && deep == 0 && check == 0 && scramble == 1 && scrWait == 0 && away == 1 && force == 1 && hotBar == 0;
   }
 };
 

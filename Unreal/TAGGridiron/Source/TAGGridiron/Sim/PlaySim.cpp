@@ -470,6 +470,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "fumbleK") return t.fumbleK = v, true;
   if (name == "wear") return t.wear = v, true;
   if (name == "wearK") return t.wearK = v, true;
+  if (name == "wearFx") return t.wearFx = v, true;
   if (name == "wearInjFloor") return t.wearInjFloor = v, true;
   if (name == "wearInjRef") return t.wearInjRef = v, true;
   if (name == "wxPlay") return t.wxPlay = v, true;
@@ -4286,7 +4287,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
         hot = r;
       }
     }
-    if (hot && ho > (eta < wq + 0.11 ? -0.2 : 0.4) - 0.6 * std::log(qt.force)) {
+    if (hot && ho > (eta < wq + 0.11 ? -0.2 : 0.4) - qt.hotBar) {
       throwPath = 1;
       startThrow(e, hot, false);
       return;

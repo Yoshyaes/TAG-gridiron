@@ -89,10 +89,10 @@ int main(int argc, char** argv) {
   std::printf("injuries by position (per 1000 snaps):");
   for (const auto& kv : snapsPos) std::printf("  %s %.0f (%.2f)", kv.first.c_str(), byPos[kv.first], 1000 * byPos[kv.first] / kv.second);
   std::printf("\ninjured men's most worn region: legs %.0f arm %.0f hands %.0f core %.0f\n", region[0], region[1], region[2], region[3]);
-  std::printf("a 15+ carry back's leg wear by quarter (and the speed it takes off):");
+  std::printf("a 15+ carry back's leg wear by quarter (and the speed it takes off at Tune::wearFx):");
   for (int q = 1; q <= 4; q++) {
     const double w = rbQ[q] / (std::max)(1.0, rbQN[q]);
-    std::printf("  Q%d %.1f (-%.2f)", q, w, 4 * w / (w + 40));
+    std::printf("  Q%d %.1f (-%.2f)", q, w, tune().wearFx * 4 * w / (w + 40));
   }
   std::printf("\n");
   return 0;

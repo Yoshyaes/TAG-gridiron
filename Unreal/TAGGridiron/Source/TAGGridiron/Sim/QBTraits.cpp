@@ -49,10 +49,14 @@ QBTraits qbTraitsDrawn(const Player& pl) {
   t.aggr = kQtAggrSd * (0.7 * g + own(4, 0.7));
   t.deep = kQtDeepSd * (0.6 * g + own(5, 0.6));
   t.check = kQtCheckSd * (-0.6 * g + own(6, 0.6));
-  t.scramble = qtMul(kQtScrSd, 0.4 * p + own(7, 0.4));
+  // (x0.9: with the spread the league scrambled a tenth more - the coverage scramble's hazard rises faster than it
+  // falls either side of the centre; 3 seeds x 200 games, 5.48 -> 6.03 % of dropbacks)
+  t.scramble = 0.9 * qtMul(kQtScrSd, 0.4 * p + own(7, 0.4));
   t.scrWait = kQtWaitSd * own(8, 0);
   t.away = qtMul(kQtAwaySd, -0.5 * g + own(9, 0.5));
-  t.force = qtMul(kQtForceSd, 0.6 * g + own(10, 0.6));
+  const double zf = 0.6 * g + own(10, 0.6);
+  t.force = qtMul(kQtForceSd, zf);
+  t.hotBar = 0.6 * kQtForceSd * zf;  // (log(force) without its -s^2/2: the bar's mean shift is 0, sacks stay where they were)
   return t;
 }
 
