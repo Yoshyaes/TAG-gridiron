@@ -5,6 +5,7 @@
 #include "Audio/TagAudio.h"
 #include "Booth/TagBooth.h"
 #include "Game/TagRumble.h"
+#include "Game/MatchVision.h"
 #include "Game/PlayArtStrokes.h"
 #include "UI/PlayDiagram.h"
 #include "UI/RosterUI.h"
@@ -2224,6 +2225,9 @@ void SGridironOverlay::ShowSettings(std::function<void()> Back)
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Switch assist: %s"), TagFeel::SwitchAssist() ? TEXT("On") : TEXT("Off")),
 		TEXT("After you switch players, your stick does not steer the new man for a moment, so he does not take a step the wrong way."),
 		[this, Back] { TagFeel::ToggleSwitchAssist(); ShowSettings(Back); }) ];
+	// the quarterback's eyes (Game/MatchVision.h): Off, Assisted, Manual
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("QB vision: %s"), TagVision::Name(TagVision::Setting())), TagVision::Blurb(TagVision::Setting()),
+		[this, Back] { TagVision::Step(); ShowSettings(Back); }) ];
 	static const TCHAR* const VolName[3] = {TEXT("Volume"), TEXT("Music volume"), TEXT("Stadium volume")};
 	static const TCHAR* const VolSub[3] = {TEXT("Everything."), TEXT("The broadcast theme and the menu music."), TEXT("The crowd, the field, the stadium announcer.")};
 	for (int32 W = 0; W < 3; ++W)

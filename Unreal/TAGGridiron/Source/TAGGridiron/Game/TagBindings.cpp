@@ -111,6 +111,9 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Lob (hold)"), KNone, K::LeftShift, TEXT("")},
 			{TEXT("Throw it away"), K::Gamepad_RightThumbstick, K::T, TEXT("")},
 			{TEXT("Pump fake"), KNone, K::P, TEXT("")},
+			{TEXT("Look at a receiver (hold + his button)"), K::Gamepad_LeftThumbstick, K::Z, TEXT("QB vision: his eyes on that man, no throw")},
+			{TEXT("Look left"), KNone, K::Comma, TEXT("")},
+			{TEXT("Look right"), KNone, K::Period, TEXT("")},
 			{TEXT("Sprint (hold)"), K::Gamepad_RightTrigger, KNone, TEXT("")},
 			{TEXT("Juke (scrambling)"), KNone, K::SpaceBar, TEXT("")},
 			{TEXT("Truck (scrambling)"), KNone, K::F, TEXT("")},
@@ -194,7 +197,7 @@ const TArray<FFixed>& Fixed(ECtx C, bool bPad)
 			Kb[c].Add({TEXT("C"), TEXT("Camera")});
 		}
 		P[Ix(ECtx::Carrier)].Append({{TEXT("LS"), TEXT("Run")}, {TEXT("RS"), TEXT("Up: truck  -  side / back: juke")}});
-		P[Ix(ECtx::Passing)].Append({{TEXT("LS"), TEXT("Drop back  /  scramble")}, {TEXT("RS"), TEXT("Scrambling: truck / juke")}});
+		P[Ix(ECtx::Passing)].Append({{TEXT("LS"), TEXT("Drop back  /  scramble")}, {TEXT("RS"), TEXT("Pocket: his eyes  -  scrambling: truck / juke")}});
 		P[Ix(ECtx::Receiving)].Append({{TEXT("LS"), TEXT("Run")}});
 		P[Ix(ECtx::Defense)].Append({{TEXT("LS"), TEXT("Move  /  engaged: the rush move")}, {TEXT("RS"), TEXT("Up: hit stick  -  down: cut  -  rush moves")}});
 		P[Ix(ECtx::PreOff)].Append({{TEXT("LS"), TEXT("Motion left / right  -  look down the line")}, {TEXT("RS"), TEXT("Flip the run's direction")}});

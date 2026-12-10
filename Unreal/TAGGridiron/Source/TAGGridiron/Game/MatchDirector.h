@@ -1099,4 +1099,5 @@ private:
 	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
 	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
 	friend class FTacklePlan;      // (the tackles as the sim commits them: Game/TacklePlan.h)
+	friend class FMatchVision;     // (the quarterback's eyes: his look read in, the cone drawn - Game/MatchVision.h)
 };
