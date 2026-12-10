@@ -4,7 +4,8 @@
 // line: held to the line, a fitted front was a step late to every run that did not come at its own gap. A gap run's down
 // blocks have a back side that keeps its men (Tune::downBlock 2). An underneath zone defender with nobody in his area
 // finds work (Tune::zoneWork) instead of standing on his landmark. A tired man in a block gives some of his skill
-// (Tune::blockFat). Each is off at 0, and then nothing here is read: the sim is as it was.
+// (Tune::blockFat). A zone defender breaks on a throw once he can see the ball (Tune::zoneSight). Each is off at 0, and
+// then nothing here is read: the sim is as it was.
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -112,6 +113,15 @@ double PlaySim::blockFatEdge(const Ent* d, const std::vector<Ent*>& blockers, do
   bf /= static_cast<double>(blockers.size());
   const double df = d->p ? d->p->fatigue : 0.0;
   return k * (df * dSkill - bf * avgB);
+}
+
+double PlaySim::breakT(const Ent* e) const {
+  if (e->state == EntState::Man) return e->reactT + 0.12;
+  const double r = e->reactT * tune().zoneReactK;
+  // (his eyes are on the quarterback: the throw is his cue. Turned away from the ball - his body more than eyesDeg off where
+  // it comes from - he has to turn his head to it first, as canSeeBall has it)
+  if (tune().zoneSight <= 0 || tune().eyesOn <= 0 || ballFacingDeg(e) <= tune().eyesDeg) return r;
+  return r + tune().eyesTurnT * tune().zoneSight;
 }
 
 }  // namespace tag

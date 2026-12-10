@@ -415,6 +415,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "eyesDeg") return t.eyesDeg = v, true;
   if (name == "eyesHead") return t.eyesHead = v, true;
   if (name == "eyesTurnT") return t.eyesTurnT = v, true;
+  if (name == "zoneSight") return t.zoneSight = v, true;
   if (name == "handsT") return t.handsT = v, true;
   if (name == "swipeK") return t.swipeK = v, true;
   if (name == "dpiBlind") return t.dpiBlind = v, true;
@@ -5949,7 +5950,8 @@ void PlaySim::thinkZone(Ent* e) {
 bool PlaySim::reactToBall(Ent* e) {
   const Ball& b = ball;
   if (b.mode == BallMode::Air && b.target != nullptr) {
-    if (t - throwStart > (e->state == EntState::Man ? e->reactT + 0.12 : e->reactT * tune().zoneReactK)) {
+    // (a zone defender turned away from the ball has his head to turn first: Tune::zoneSight)
+    if (t - throwStart > breakT(e)) {
       V2 spot = landingFor(e);
       // the trail man, his back to the ball: he runs with his man (at his hip) and goes for the catch point only when the
       // receiver's hands come up, handsT before it gets there
@@ -8415,7 +8417,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
     route = e->state == EntState::Route;
   } else {
     // a defender reacts to the throw (reactToBall's time), on the run he was on until then
-    goT = throwStart + (e->state == EntState::Man ? e->reactT + 0.12 : e->reactT * tune().zoneReactK);
+    goT = throwStart + breakT(e);
   }
   // one contact tried: the ball at step j of the flight (P[j] at t0 + j steps), the class and his hand point from the
   // pass's placement there, his spot, and his plan run forward to it with the sim's own law (as move() will run it)

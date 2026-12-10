@@ -232,6 +232,12 @@ struct Tune {
   double eyesDeg = 90;
   double eyesHead = 90;    // (60 left the picks at 0.6 a team game even with every play on the ball a pick: too few men saw it)
   double eyesTurnT = 0.3;
+  // > 0: a zone defender breaks on the throw as a man defender plays the catch - once he can see the ball (Sim/TrenchAndZone.cpp,
+  // breakT). His eyes are on the quarterback, so his reactT x zoneReactK is enough with his body open to the ball; turned
+  // away from it (a deep man running with a vertical) he turns his head first, eyesTurnT more. 0: he breaks on it at
+  // reactT x zoneReactK whichever way he faces (2026-12-10, the proof package's legacy test: 122 of 410 zone defenders
+  // 8+ yd from the receivers broke before they could see the ball, their bodies p50 137 deg off its line)
+  double zoneSight = 0;
   double handsT = 0.4;
   double swipeK = 0.85;
   double dpiBlind = 3.0;   // (fit to hold accepted DPI at 0.35 a team game, as before; nflverse 2023: 0.50 flagged)
@@ -2027,6 +2033,9 @@ class PlaySim {
   bool lookForWork(const Ent* e, const V2& spot, double radius, V2& tgt) const;
   /** Tune::blockFat: the skill points a rep's fatigue takes off the defender's side (+) or the blockers' (-); 0 off. */
   double blockFatEdge(const Ent* d, const std::vector<Ent*>& blockers, double dSkill, double avgB) const;
+  /** s after the throw a defender breaks on the ball: a man defender's reactT + 0.12, a zone defender's reactT x zoneReactK -
+   *  and with Tune::zoneSight on, eyesTurnT more while his body is turned away from the ball (he cannot see it yet). */
+  double breakT(const Ent* e) const;
   /** Match coverage (Tune::matchCov): the receivers' numbers at the snap; the receiver numbered n on side s still on his
    *  route (nullptr: none); a zone man's match rule this tick (true with e->want set, false to play the zone as before). */
   void numberReceivers();
