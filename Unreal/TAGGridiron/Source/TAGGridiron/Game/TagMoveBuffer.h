@@ -34,12 +34,25 @@ struct FTagMoveBuf
 	int32 DiveLeft = 0;
 	// the man as he was before the step: a move the sim took restarts moveT, a rush move stamps lastMoveT
 	double PreMoveT = 0, PreLastMoveT = 0, PreTackleCd = 0;
-	// the last press that ran out unused (the marker's grey pill), platform seconds
+	// (and the last press the sim took inside a committed tackle's freeze: Ent::lateMoveT - shifted or refused, it is done)
+	double PreLateMoveT = -9;
+	// the last press that ran out unused (the marker's grey pill: "TRUCK  -  TOO EARLY"), or the sim refused inside a
+	// tackle's freeze ("TOO LATE"), platform seconds
 	FString Refused;
 	double RefusedAt = -10.0;
+	// the last press graded at its contact (Sim/ContactGrade.h; the marker's pill in the band's colour): its words, its band
+	FString Graded;
+	double GradedAt = -10.0;
+	int32 GradeBand = 0;
 	// this play's count (logged as the next play starts)
 	int32 Asked = 0, Taken = 0, Late = 0, Expired = 0;
 
 	bool Pending() const { return MoveLeft > 0 || JukeLeft > 0 || RushLeft > 0 || DiveLeft > 0; }
 	void Drop() { MoveLeft = JukeLeft = RushLeft = DiveLeft = 0; Move = tag::Move::None; Rush.clear(); }
 };
+
+/** The grade pill's look by band (1 early, 2 late, 3 good, 4 perfect): its fill. */
+inline FLinearColor TagGradeTint(int32 Band)
+{
+	return Band == 4 ? FLinearColor(1.f, 0.78f, 0.18f) : Band == 3 ? FLinearColor(0.35f, 0.86f, 0.45f) : FLinearColor(1.f, 0.52f, 0.2f);
+}

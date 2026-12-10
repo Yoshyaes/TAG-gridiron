@@ -49,12 +49,16 @@ namespace
 		case tag::Move::Hurdle: return TEXT("HURDLE");
 		case tag::Move::Hit: return TEXT("HIT STICK");
 		case tag::Move::Cut: return TEXT("CUT");
+		case tag::Move::Lunge: return TEXT("LUNGE");
+		case tag::Move::Wrap: return TEXT("WRAP");
 		default: return TEXT("JUKE");
 		}
 	}
 
 	/** How long the grey pill stays (it fades over this). */
 	constexpr double RefusedShow = 0.7;
+	/** ... and a press's grade at its contact (read while the bodies are still going down). */
+	constexpr double GradeShow = 1.6;
 
 	/** The sim's step (the director steps it at 60 Hz). */
 	constexpr double kFeelStep = 1.0 / 60.0;
@@ -186,6 +190,7 @@ void AMatchDirector::OfferBufferedMoves()
 		B.PreMoveT = B.Who->moveT;
 		B.PreLastMoveT = B.Who->lastMoveT;
 		B.PreTackleCd = B.Who->tackleCd;
+		B.PreLateMoveT = B.Who->lateMoveT;
 	}
 }
 
@@ -209,6 +214,8 @@ void AMatchDirector::SettleBufferedMoves()
 		const bool bHeld = P.ball.mode == tag::BallMode::Held;
 		const bool bCarrierOk = bLive && U->hasBall && bHeld && U->state != tag::EntState::Down;
 		const bool bTacklerOk = bLive && U->state != tag::EntState::Down && bHeld && P.ball.holder && P.ball.holder->side != U->side;
+		// a press the sim took inside a committed tackle's freeze on this step (PlaySim::tkLateInput: shifted or refused)
+		const bool bLateTaken = U->lateMoveT > B.PreLateMoveT + 1e-9;
 		// a press the sim took on this step: startMove restarts the man's moveT (0 after the step) with the move on him
 		auto Took = [&](const FString& What, int32 Age)
 		{
@@ -226,7 +233,7 @@ void AMatchDirector::SettleBufferedMoves()
 			UE_LOG(LogTemp, Display, TEXT("TAG move ran out: %s not taken by the sim in the %.0f ms after the press (slot %d, animT %.2f, moveT %.2f, %s)"), *What,
 				FTagMoveBuf::Steps * 1000.0 / 60.0, s, U->animT, U->moveT, bCould ? TEXT("shown") : TEXT("the moment is gone: not shown"));
 			if (!bCould) return;
-			B.Refused = What;
+			B.Refused = What + TEXT("  -  TOO EARLY");
 			B.RefusedAt = Now;
 		};
 		if (B.MoveLeft > 0)
@@ -237,15 +244,21 @@ void AMatchDirector::SettleBufferedMoves()
 				Took(What, B.MoveAge);
 				B.MoveLeft = 0;
 			}
+			else if (bLateTaken)
+			{
+				// (pressed inside a committed tackle's freeze: the sim shifted its odds or refused it - its own cue, an event)
+				Took(What, B.MoveAge);
+				B.MoveLeft = 0;
+			}
 			else
 			{
 				++B.MoveAge;
-				if (--B.MoveLeft <= 0) RanOut(What, B.Move == tag::Move::Hit || B.Move == tag::Move::Cut ? bTacklerOk : bCarrierOk && !U->protecting);
+				if (--B.MoveLeft <= 0) RanOut(What, B.Move == tag::Move::Hit || B.Move == tag::Move::Cut || B.Move == tag::Move::Lunge || B.Move == tag::Move::Wrap ? bTacklerOk : bCarrierOk && !U->protecting);
 			}
 		}
 		if (B.JukeLeft > 0)
 		{
-			if (U->move == tag::Move::Juke && U->moveT <= 1e-9)
+			if ((U->move == tag::Move::Juke && U->moveT <= 1e-9) || bLateTaken)
 			{
 				Took(TEXT("JUKE"), B.JukeAge);
 				B.JukeLeft = 0;
@@ -273,7 +286,7 @@ void AMatchDirector::SettleBufferedMoves()
 		if (B.DiveLeft > 0)
 		{
 			// the dive's reach was used (a tackle tried, a pile, a layout) or the man is down: it is over
-			const bool bUsed = U->state == tag::EntState::Down || P.inWrap(U) || U->tackleCd > B.PreTackleCd + 1e-9 || U->looseDiveT > 0.0;
+			const bool bUsed = bLateTaken || U->state == tag::EntState::Down || P.inWrap(U) || U->tackleCd > B.PreTackleCd + 1e-9 || U->looseDiveT > 0.0;
 			if (bUsed || --B.DiveLeft <= 0) B.DiveLeft = 0;
 		}
 	}
@@ -292,8 +305,19 @@ float AMatchDirector::MoveRefusedA(int32 Slot, FString* What) const
 void AMatchDirector::MoveRefusedCue(int32 Slot, FUserMarkerUI& M) const
 {
 	FString What;
+	M.PillTint = FUserMarkerUI().PillTint;
+	M.PillText = FUserMarkerUI().PillText;
 	M.RefusedA = MoveRefusedA(Slot, &What);
-	if (M.RefusedA > 0.f) M.Refused = What + TEXT("  -  TOO EARLY");
+	if (M.RefusedA > 0.f) M.Refused = What;
+	// a press graded at its contact (newer than a refusal): the pill in its band's colour
+	if (Slot < 0 || Slot >= static_cast<int32>(UE_ARRAY_COUNT(MoveBufs)) || !Sim || MoveBufs[Slot].Serial != Sim->serial) return;
+	const FTagMoveBuf& B = MoveBufs[Slot];
+	const double Age = TagClock::Now() - B.GradedAt;
+	if (Age < 0.0 || Age > GradeShow || B.Graded.IsEmpty() || (M.RefusedA > 0.f && B.RefusedAt > B.GradedAt)) return;
+	M.Refused = B.Graded;
+	M.RefusedA = static_cast<float>(1.0 - Age / GradeShow);
+	M.PillTint = TagGradeTint(B.GradeBand);
+	M.PillText = FLinearColor(0.03f, 0.04f, 0.06f);
 }
 
 // ------------------------------------------------------------------ the rumble
@@ -407,6 +431,36 @@ void AMatchDirector::TickRumble(float Dt)
 		{
 			Fire(Ha, ETagRumble::Contact, 0.8f, Ty == "wrap" ? TEXT("wrapped up") : TEXT("missed tackle"));
 			Fire(Hb, ETagRumble::Contact, 1.f, Ty == "wrap" ? TEXT("wrapped") : TEXT("broke the tackle"));
+		}
+		else if (Ty == "contactgrade" || Ty == "tkrefused")
+		{
+			// a player's press: graded at its contact (Sim/ContactGrade.h), or refused inside the tackle's freeze - his marker's
+			// pill says which and why, and his pad ticks (a perfect one harder)
+			TArray<FString> Parts;
+			FString(UTF8_TO_TCHAR(V.note.c_str())).ParseIntoArray(Parts, TEXT("|"), false);
+			const int32 Slot = !bMulti ? (Ha == 0 ? 0 : -1) : Humans.IsValidIndex(Ha) ? Humans[Ha].Slot : -1;
+			FTagMoveBuf* B = Slot >= 0 && Slot < static_cast<int32>(UE_ARRAY_COUNT(MoveBufs)) && MoveBufs[Slot].Serial == P.serial ? &MoveBufs[Slot] : nullptr;
+			if (Ty == "tkrefused")
+			{
+				const FString Mv = Parts.Num() > 0 ? Parts[0] : FString();
+				const FString What = Mv == TEXT("dive") ? FString(TEXT("DIVE")) : Mv == TEXT("hitstick") ? FString(TEXT("HIT STICK")) : Mv == TEXT("stiffarm") ? FString(TEXT("STIFF ARM")) : Mv.ToUpper();
+				if (B) { B->Refused = What + TEXT("  -  TOO LATE"); B->RefusedAt = TagClock::Now(); }
+				Fire(Ha, ETagRumble::PressTick, 0.5f, TEXT("press refused"));
+				UE_LOG(LogTemp, Display, TEXT("TAG contact: %s pressed inside the tackle's freeze - refused (the capture is committed)"), *What);
+			}
+			else if (Parts.Num() >= 5 && !Parts[0].IsEmpty())
+			{
+				// "PERFECT  -  GLANCING   72%": the band, why, and the odds as he sees them (his tackle's, or his chance to break it)
+				const int32 Band = Parts[0] == TEXT("PERFECT") ? 4 : Parts[0] == TEXT("GOOD") ? 3 : Parts[0] == TEXT("LATE") ? 2 : 1;
+				FString Txt = Parts[0];
+				if (!Parts[2].IsEmpty()) Txt += TEXT("  -  ") + Parts[2];
+				const int32 Pct = FCString::Atoi(*Parts[4]);
+				if (Pct >= 0) Txt += FString::Printf(TEXT("   %d%%"), Pct);
+				if (B) { B->Graded = Txt; B->GradedAt = TagClock::Now(); B->GradeBand = Band; }
+				Fire(Ha, ETagRumble::PressTick, Band == 4 ? 1.f : 0.6f, TEXT("contact grade"));
+				UE_LOG(LogTemp, Display, TEXT("TAG contact grade: %s %s - %s (%s), odds %s%%, quality %s, lead %s s%s"), *Parts[0], *Parts[1], Parts.Num() > 3 ? *Parts[3] : TEXT(""),
+					*Parts[2], *Parts[4], Parts.Num() > 5 ? *Parts[5] : TEXT(""), Parts.Num() > 6 ? *Parts[6] : TEXT(""), Parts.Num() > 7 && !Parts[7].IsEmpty() ? TEXT(", pressed inside the freeze") : TEXT(""));
+			}
 		}
 		else if (Ty == "pancake")
 		{
