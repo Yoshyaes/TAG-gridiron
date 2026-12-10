@@ -29,6 +29,9 @@ cl %FLAGS% SimTests.cpp %OBJS% /Fobuild\ /Febuild\SimTests.exe || exit /b 1
 echo [+] Building SimDigest.exe (golden sim digest: build\SimDigest.exe checks against QA\golden_sim.txt)...
 cl %FLAGS% SimDigest.cpp %OBJS% /Fobuild\ /Febuild\SimDigest.exe || exit /b 1
 
+echo [+] Building SimProof.exe (the legacy list, ratings tables, chase-down grid, determinism: gate rows legacy / determinism)...
+cl %FLAGS% SimProof.cpp %OBJS% /Fobuild\ /Febuild\SimProof.exe || exit /b 1
+
 echo [+] Building PlaybookDump.exe...
 cl %FLAGS% PlaybookDump.cpp %OBJS% /Fobuild\ /Febuild\PlaybookDump.exe || exit /b 1
 cl %FLAGS% ConceptCal.cpp %OBJS% /Fobuild\ /Febuild\ConceptCal.exe || exit /b 1

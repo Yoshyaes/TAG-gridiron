@@ -9,7 +9,7 @@
 #   ... -Jobs 2                             game modes at once (default: free memory / -GameFreeGB (12), at most 3: an
 #                                           editor game takes 12-13 GB, so 1 on a 32 GB PC with other programs open)
 #   ... -Full -Modes pause,input            only these game modes (names from $GameModes below)
-#   ... -Only simtests,crashes              only these stages (build-sim, simtests, digest, build-editor, game, crashes)
+#   ... -Only simtests,crashes              only these stages (build-sim, simtests, digest, legacy, determinism, build-editor, game, crashes)
 #   ... -Skip build-sim,build-editor        everything but these (e.g. binaries already built)
 #   ... -DryRun                             show what each stage would run (and which would be SKIPPED); runs nothing
 #   ... -Strict                             a SKIPPED stage fails the gate too
@@ -68,12 +68,18 @@ $DigestGolden = Join-Path $Tools "QA\golden_sim.txt"
 # chain is the floor; 4 workers reach it). (--fresh, every test on a new league, is ~225 s but is not the same suite: 2
 # tests fail and 27 print other numbers, the injuries of earlier tests gone - not used here.)
 $SimTestsFastArgs = "--jobs 4"
+# the legacy list (Research/EAGameplay/08 D3, Tools/SimTestsLegacy.h): one test or more per long-running complaint about the
+# big football games; a known finding is an expected fail (XFAIL) and does not fail the row, a new failure does. And the
+# sim-only determinism check: the same seeds in two single-process runs and split over three worker processes in another
+# order, every step of every play hashed, byte-identical. Both built by build_calibrate.bat (Tools/SimProof.cpp).
+$ProofExe = Join-Path $Tools "build\SimProof.exe"
+$DeterminismArgs = "--determinism --games 24"
 
 $BuildTarget  = "TAGGridironEditor Win64 Development"
 $BuildExtra   = "-WaitMutex -NoHotReloadFromIDE"
 
 # timeouts in seconds
-$TBuildSim = 900; $TSimTests = 1200; $TDigest = 900; $TBuildEditor = 2700; $TCrashes = 300
+$TBuildSim = 900; $TSimTests = 1200; $TDigest = 900; $TBuildEditor = 2700; $TCrashes = 300; $TLegacy = 1500; $TDeterminism = 900
 
 # flags every engine run gets (each mode adds its own; -abslog is added per mode)
 $GameCommon = "-game -RenderOffscreen -ForceRes -ResX=1280 -ResY=720 -LiveCoding=0 -unattended -nosplash -AsyncLoadingThread -TagNoBooth -TagAudioSilent"
@@ -226,8 +232,8 @@ function First-Lines([string]$Path, [string]$Pattern, [int]$N = 3) {
 }
 
 # ------------------------------------------------------------------------------------------------ which stages
-$AllStages = @("build-sim", "simtests", "digest", "build-editor", "game", "crashes")
-$SimTier   = @("build-sim", "simtests", "digest", "crashes")
+$AllStages = @("build-sim", "simtests", "digest", "legacy", "determinism", "build-editor", "game", "crashes")
+$SimTier   = @("build-sim", "simtests", "digest", "legacy", "determinism", "crashes")
 $Tier = if ($Full) { "full" } elseif ($Quick) { "quick" } elseif ($Only -or $Modes) { "custom" } else { "sim" }
 $Wanted = if ($Full -or $Quick) { $AllStages } else { $SimTier }
 $OnlyL = @(Split-List $Only); $SkipL = @(Split-List $Skip); $ModeL = @(Split-List $Modes)
@@ -291,6 +297,21 @@ $JudgeDigest = {
         Add-Row "digest" "FAIL" $r.Secs ("$what (exit $($r.Exit)): " + (First-Lines $log "FAIL|NON-DETERMINISTIC|game \d+|golden|now|first" 4)) $log; $Failed["digest"] = $true
     }
     else { Add-Row "digest" "PASS" $r.Secs (First-Lines $log "SimDigest: PASS|PASS" 1) $log }
+}
+
+$JudgeLegacy = {
+    param($r, $log)
+    $sum = First-Lines $log "^legacy: \d+ passed" 1
+    if ($r.TimedOut) { Add-Row "legacy" "TIMEOUT" $r.Secs "over $($r.Timeout) s" $log; $Failed["legacy"] = $true }
+    elseif ($r.Exit -ne 0) { Add-Row "legacy" "FAIL" $r.Secs ("exit $($r.Exit) $sum " + (First-Lines $log "^\s*FAIL" 3)) $log; $Failed["legacy"] = $true }
+    else { Add-Row "legacy" "PASS" $r.Secs $sum $log }
+}
+$JudgeDeterminism = {
+    param($r, $log)
+    $sum = First-Lines $log "^determinism:" 1
+    if ($r.TimedOut) { Add-Row "determinism" "TIMEOUT" $r.Secs "over $($r.Timeout) s" $log; $Failed["determinism"] = $true }
+    elseif ($r.Exit -ne 0) { Add-Row "determinism" "FAIL" $r.Secs ("exit $($r.Exit) $sum " + (First-Lines $log "first difference" 1)) $log; $Failed["determinism"] = $true }
+    else { Add-Row "determinism" "PASS" $r.Secs $sum $log }
 }
 
 # ---------------------------------------------------------------------------------------- game modes
@@ -486,6 +507,20 @@ try {
         }
     }
 
+    # ---------------------------------------------------------------------------------------- legacy, determinism
+    foreach ($st in @(@{ Name = "legacy"; Args = ""; T = $TLegacy; J = $JudgeLegacy }, @{ Name = "determinism"; Args = $DeterminismArgs; T = $TDeterminism; J = $JudgeDeterminism })) {
+        if ($Wanted -notcontains $st.Name) { continue }
+        if ($Failed.ContainsKey("build-sim")) { Add-Row $st.Name "SKIPPED" 0 "sim build did not pass (the exe would be stale)" }
+        elseif (-not (Test-Path $ProofExe)) { Add-Row $st.Name "SKIPPED" 0 "no $ProofExe (run build_calibrate.bat)" }
+        elseif ($DryRun) { Add-Row $st.Name "DRYRUN" 0 "`"$ProofExe`" $($st.Args) (timeout $($st.T) s)" }
+        elseif ($Fast) { Start-Bg $st.Name $ProofExe $st.Args $st.T (Join-Path $GateDir ($st.Name + ".log")) $Tools $st.J }
+        else {
+            $log = Join-Path $GateDir ($st.Name + ".log")
+            $r = Invoke-Own $ProofExe $st.Args $st.T $log $Tools
+            & $st.J $r $log
+        }
+    }
+
     # ---------------------------------------------------------------------------------------- build-editor
     if ($Wanted -contains "build-editor") {
         $others = @(Get-OtherEditors)
@@ -519,6 +554,8 @@ try {
     # ---------------------------------------------------------------------------------------- the background stages' verdicts
     Wait-Bg "simtests"
     Wait-Bg "digest"
+    Wait-Bg "legacy"
+    Wait-Bg "determinism"
 
     # ---------------------------------------------------------------------------------------- crashes
     if ($Wanted -contains "crashes") {
@@ -550,7 +587,7 @@ finally {
 }
 
 # ------------------------------------------------------------------------------------------------ verdict
-$StageOrder = @{ "build-sim" = 0; "simtests" = 1; "digest" = 2; "build-editor" = 3; "crashes" = 9999 }
+$StageOrder = @{ "build-sim" = 0; "simtests" = 1; "digest" = 2; "legacy" = 2.1; "determinism" = 2.2; "build-editor" = 3; "crashes" = 9999 }
 $i = 0; foreach ($m in $GameModes) { $i++; $StageOrder["game:" + $m.Name] = 100 + $i }
 $Sorted = @($Rows | Sort-Object -Property @{ Expression = { if ($StageOrder.ContainsKey($_.Stage)) { $StageOrder[$_.Stage] } else { 5000 } } })
 $bad = @($Rows | Where-Object { $_.Result -in @("FAIL", "TIMEOUT", "BLOCKED") -or ($Strict -and $_.Result -eq "SKIPPED") })
