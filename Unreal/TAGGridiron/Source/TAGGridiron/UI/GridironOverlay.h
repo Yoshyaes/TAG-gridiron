@@ -204,6 +204,8 @@ public:
 	/** Multiplayer: the player making this call ("P2 CALLING  -  PS5 CONTROLLER") and his colour; empty: none shown. */
 	void SetCallWho(const FString& S, const FLinearColor& C) { CallWho = S; CallWhoColor = C; }
 	void ShowPatChoice(std::function<void(bool)> Done);
+	/** The no-huddle's quick-call strip (UI/QuickCall.cpp): a short list over the field at the line, Done(index). */
+	void ShowQuickCall(const TArray<FString>& Labels, const TArray<FString>& Subs, std::function<void(int32)> Done);
 	void ShowPause(std::function<void()> Resume, std::function<void()> SimToEnd, std::function<void()> Quit);
 	/** The settings screen (commentary captions, ...); Back returns to whatever opened it. */
 	void ShowSettings(std::function<void()> Back);
