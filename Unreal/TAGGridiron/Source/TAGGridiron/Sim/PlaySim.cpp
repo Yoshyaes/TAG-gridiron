@@ -369,6 +369,13 @@ bool setTune(const std::string& name, double v) {
   if (name == "pursuitK") return t.pursuitK = v, true;
   if (name == "deepKeep") return t.deepKeep = v, true;
   if (name == "paCallW") return t.paCallW = v, true;
+  if (name == "clockSmart") return t.clockSmart = v, true;
+  if (name == "wpCall") return t.wpCall = v, true;
+  if (name == "wpGoMargin") return t.wpGoMargin = v, true;
+  if (name == "wpCoachK") return t.wpCoachK = v, true;
+  if (name == "wpTwo") return t.wpTwo = v, true;
+  if (name == "wpTwoMargin") return t.wpTwoMargin = v, true;
+  if (name == "teamProfile") return t.teamProfile = v, true;
   if (name == "routePace") return t.routePace = v, true;
   if (name == "releaseRate") return t.releaseRate = v, true;
   if (name == "intBias") return t.intBias = v, true;
@@ -4186,7 +4193,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   }
   const double dec = e->r().decision;
   // (play action is a defined high-low read off the fake: he comes off each man quicker than on a full progression)
-  const double readTime = (0.78 - (dec - 50) * 0.005) * (play.type == PlayType::PlayAction ? tune().paRead : 1.0);
+  const double readTime = (0.78 - (dec - 50) * 0.005) * (play.type == PlayType::PlayAction ? tune().paRead : 1.0) * cfg.cpuReadK;
   Ent* cur = reads.empty() ? nullptr : reads[(std::min)(readIdx, reads.size() - 1)];
   qbLook = cur;
   // a catch behind the line is only worth throwing if he can get back to it: the nearest defender has to be further

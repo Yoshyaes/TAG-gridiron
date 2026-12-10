@@ -7,6 +7,8 @@
 // Each group prints how many of its states passed and lists every one that did not, then fails if any did.
 #pragma once
 
+#include "TeamProfile.h"
+
 namespace endgame {
 
 struct State {
@@ -180,7 +182,7 @@ inline void endgameTests(TrackedLeague& league) {
         {"4th & goal at the 1, down 4, 0:20", st(4, 20, -4, 99, 4, 1, 1, 3), fourth({Go})},
         {"4th & 1 at their 30, down 3, 0:30", st(4, 30, -3, 70, 4, 1, 0, 3), fourth({Fg})},
         {"4th & 3 at their 20, down 2, 0:05", st(4, 5, -2, 80, 4, 3, 0, 3), fourth({Fg})},
-        {"4th & goal at the 2, down 3, 0:03", st(4, 3, -3, 98, 4, 2, 0, 3), fourth({Fg})},
+        {"4th & goal at the 2, down 3, 0:03 (the tie, or the win: the sim's own tries from the 2 make it 64 %)", st(4, 3, -3, 98, 4, 2, 0, 3), fourth({Fg, Go})},
         {"4th & 8 at own 20, up 10, 8:00", st(4, 480, 10, 20, 4, 8), fourth({Punt})},
         {"4th & 10 at own 30, up 3, 0:40", st(4, 40, 3, 30, 4, 10, 3, 0), fourth({Punt})},
         {"4th & 15 at own 10, 1st quarter", st(1, 600, 0, 10, 4, 15), fourth({Punt})},
@@ -209,7 +211,7 @@ inline void endgameTests(TrackedLeague& league) {
         {"overtime, up 6 after the first possession's touchdown", st(5, 400, 6, 85, 1, 10), two(false)},
     };
     runGroup(league, "two-point", c);
-    // early on it is the kick nearly always (the NFL went for two after ~10 % of touchdowns in the 2020s at most)
+    // early on it is the kick nearly always
     int go = 0;
     for (uint32_t s = 0; s < 200; s++) {
       auto g = make(league, 9300 + s, st(1, 600, 6, 85, 1, 10));
@@ -242,6 +244,7 @@ inline void endgameTests(TrackedLeague& league) {
         {"down 4, 1:10, no timeouts: the snap comes quickly", st(4, 70, -4, 30, 1, 10, 0, 3, true), runoff(0, 18)},
         {"down 4, 1:10, no timeouts: throws", st(4, 70, -4, 30, 1, 10, 0, 3, true), passProb(0.75, 1)},
         {"down 4, 0:25, no timeouts, 2nd down, clock running: spike", st(4, 25, -4, 60, 2, 10, 0, 3, true), calls("spike")},
+        {"down 4, 0:25, no timeouts, 2nd down, clock running: the spike comes quickly (added with the fix)", st(4, 25, -4, 60, 2, 10, 0, 3, true), runoff(5, 9)},
         {"down 4, 0:25, one timeout, clock running: timeout", st(4, 25, -4, 60, 2, 10, 1, 3, true), timeoutBy("off")},
         {"up 7, 5:00: runs the clock", st(4, 300, 7, 40, 1, 10, 3, 3, true), tempoIs(Tempo::Milk)},
         {"up 7, 5:00: uses the play clock", st(4, 300, 7, 40, 1, 10, 3, 3, true), runoff(35, 40)},
@@ -260,6 +263,7 @@ inline void endgameTests(TrackedLeague& league) {
         {"half, 0:15 at their 20, 2nd down, one timeout, clock running: timeout", st(2, 15, 0, 80, 2, 6, 1, 3, true), timeoutBy("off")},
         {"half, 0:15 at their 20, 2nd down, no timeouts, clock running: spike", st(2, 15, 0, 80, 2, 6, 0, 3, true), calls("spike")},
         {"half, 0:04 at their 25, 1st down: kicks now", st(2, 4, 0, 75, 1, 10, 0, 3), kicksNow(true)},
+        {"half, 0:04 at their 25, down 10: kicks now, any points count (added with the fix)", st(2, 4, -10, 75, 1, 10, 0, 3), kicksNow(true)},
         {"half, 0:12 at their 20, 3rd down, clock stopped, no timeouts: kicks now", st(2, 12, 0, 80, 3, 6, 0, 3), kicksNow(true)},
         {"4th qtr, tied, 0:14 at their 25, 3rd down, clock stopped, no timeouts: kicks now", st(4, 14, 0, 75, 3, 6, 0, 3), kicksNow(true)},
         {"4th qtr, down 2, 0:04 at their 25, 2nd down: kicks now", st(4, 4, -2, 75, 2, 6, 0, 3), kicksNow(true)},
@@ -267,5 +271,85 @@ inline void endgameTests(TrackedLeague& league) {
         {"4th qtr, tied, 0:40 at their 30, 1st down, timeouts left: plays on", st(4, 40, 0, 70, 1, 10, 2, 3), kicksNow(false)},
     };
     runGroup(league, "end of half", c);
+  });
+
+  // ---- team identity (Sim/TeamProfile.cpp): every team has its archetypes, they differ the way their names say, and
+  // over the league each offset is zero (a multiplier one by its log), so the league's mix stays calibrated
+  t("team profiles: archetypes per team, neutral over the league", [&] {
+    double pass[kSitN] = {}, pace = 0, p11 = 0, shot = 0, pa = 0, press[kSitN] = {}, fam[kFamN] = {};
+    int n = 0;
+    double airRaid = -9, powerRun = 9, pressure = 0, tampa = 9;
+    for (const auto& tm : league) {
+      const TeamProfile pr = teamProfile(*tm);
+      check(std::string(pr.offArch).size() > 0 && std::string(pr.defArch).size() > 0, "every team has an offensive and a defensive archetype");
+      n++;
+      pace += pr.pace, p11 += std::log(pr.pers11), shot += std::log(pr.shot), pa += std::log(pr.pa);
+      for (int s = 0; s < kSitN; s++) pass[s] += pr.passSit[s], press[s] += std::log(pr.pressSit[s]);
+      for (int f = 0; f < kFamN; f++) fam[f] += std::log(pr.fam[f]);
+      if (std::string(pr.offArch) == "Air Raid") airRaid = pr.passSit[0];
+      if (std::string(pr.offArch) == "Power Run") powerRun = pr.passSit[0];
+      if (std::string(pr.defArch) == "3-4 Pressure") pressure = pr.pressSit[kSitN - 1];
+      if (std::string(pr.defArch) == "Tampa 2") tampa = pr.pressSit[kSitN - 1];
+    }
+    double worst = std::fabs(pace / n) + std::fabs(p11 / n) + std::fabs(shot / n) + std::fabs(pa / n);
+    for (int s = 0; s < kSitN; s++) worst = (std::max)(worst, std::fabs(pass[s] / n) + std::fabs(press[s] / n));
+    for (int f = 0; f < kFamN; f++) worst = (std::max)(worst, std::fabs(fam[f] / n));
+    std::printf("  %d teams; largest league mean offset %.2e; 1st-down pass offset Air Raid %+.3f, Power Run %+.3f; 3rd & long pressure x 3-4 Pressure %.2f, Tampa 2 %.2f\n",
+                n, worst, airRaid, powerRun, pressure, tampa);
+    check(worst < 1e-9, "each profile offset averages to zero over the league");
+    check(airRaid > powerRun, "the Air Raid throws more on 1st down than Power Run");
+    check(pressure > tampa, "the 3-4 Pressure brings more on 3rd & long than Tampa 2");
+  });
+
+  // ---- difficulty (Sim/Difficulty.h): Pro is neutral, the level acts only on the CPU against a human, and only through
+  // the calls, the adaptation, the CPU quarterback's reads and the human's tackle window (no rating is read or written)
+  t("difficulty: Pro is the game as it was, levels act only on the CPU against a human", [&] {
+    check(skillFx(Skill::Pro).neutral(), "Pro: every factor 1");
+    check(!skillFx(Skill::Rookie).neutral() && !skillFx(Skill::Legend).neutral(), "Rookie and Legend change something");
+    check(skillFx(Skill::Rookie).cpuRead > 1 && skillFx(Skill::Legend).cpuRead < 1, "the CPU QB reads slower on Rookie, quicker on Legend");
+    check(skillFx(Skill::Rookie).humanFreeze < 1 && skillFx(Skill::Legend).humanFreeze > 1, "the player's tackle window: longer on Rookie, shorter on Legend");
+    for (int v = 0; v < kSkillN; v++) check(std::string(skillBlurb(skillFromInt(v))).find("Ratings never change") == 0, "each level's text says ratings never change");
+    auto mk = [&](std::optional<TeamKey> user, std::optional<Skill> sk) {
+      GameOptions o;
+      o.seed = 4242;
+      o.userTeam = user;
+      o.skill = sk;
+      auto g = std::make_unique<Game>(*league[0], *league[1], o);
+      g->phase = GamePhase::Scrimmage, g->poss = TeamKey::Home, g->ballOn = 40, g->down = 3, g->toGo = 6, g->q = 2, g->clock = 600;
+      return g;
+    };
+    check(mk(std::nullopt, Skill::Legend)->cpuFx(TeamKey::Home).neutral(), "no human in the game: no level");
+    check(mk(TeamKey::Away, Skill::Legend)->cpuFx(TeamKey::Away).neutral(), "the human's own team: no level");
+    check(!mk(TeamKey::Away, Skill::Legend)->cpuFx(TeamKey::Home).neutral(), "the CPU against a human: the level");
+    // the CPU's pool weights: Pro is bit for bit the game without a level; Rookie flattens them, Legend sharpens them
+    auto weights = [&](std::optional<Skill> sk) {
+      auto g = mk(TeamKey::Away, sk);
+      std::vector<const OffPlay*> pool;
+      std::vector<double> w;
+      g->cpuOffensePool(true, pool, w);
+      return w;
+    };
+    const std::vector<double> w0 = weights(std::nullopt), wp = weights(Skill::Pro), wr = weights(Skill::Rookie), wl = weights(Skill::Legend);
+    auto spread = [](const std::vector<double>& w) {
+      double lo = 1e18, hi = 0;
+      for (double x : w) if (x > 0) lo = (std::min)(lo, x), hi = (std::max)(hi, x);
+      return hi / lo;
+    };
+    std::printf("  CPU pass pool: %zu plays; best / worst weight Rookie %.1f, Pro %.1f, Legend %.1f\n", w0.size(), spread(wr), spread(wp), spread(wl));
+    check(w0 == wp, "Pro: the CPU's weights are the game's without a level, bit for bit");
+    check(spread(wr) < spread(wp) && spread(wl) > spread(wp), "Rookie flattens the CPU's calls, Legend sharpens them");
+    // the play: the CPU quarterback's reads only when the CPU has the ball against a human
+    PlayConfig cfg;
+    auto g = mk(TeamKey::Away, Skill::Rookie);
+    cfg.userSide = Side::Def;
+    g->skillPlay(cfg);
+    check(cfg.cpuReadK == skillFx(Skill::Rookie).cpuRead && cfg.humanFreezeK == skillFx(Skill::Rookie).humanFreeze, "a CPU offense on Rookie: slower reads, the longer window");
+    PlayConfig cfg2;
+    cfg2.userSide = Side::Off;
+    g->skillPlay(cfg2);
+    check(cfg2.cpuReadK == 1, "the human's own quarterback reads as always");
+    PlayConfig cfg3;
+    mk(std::nullopt, Skill::Legend)->skillPlay(cfg3);
+    check(cfg3.cpuReadK == 1 && cfg3.humanFreezeK == 1, "no human: the play as always");
   });
 }

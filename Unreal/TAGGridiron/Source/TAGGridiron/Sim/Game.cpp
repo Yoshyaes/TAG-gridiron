@@ -3,6 +3,8 @@
 // RNG call order and all decision thresholds follow the TS exactly.
 #include "Game.h"
 #include "Roster.h"
+#include "TeamProfile.h"
+#include "WinProb.h"
 
 #include <cmath>
 #include <map>
@@ -177,6 +179,7 @@ Game::Game(Team& homeTeam, Team& awayTeam, const GameOptions& opts) : home(&home
   clock = quarterLen;
   weather = opts.weather ? *opts.weather : randomWeather(rng);
   userTeam = opts.userTeam;
+  skill = opts.skill.value_or(Skill::Pro);
   abilitiesOn = opts.abilities.value_or(true);
   for (const auto& p : home->roster) p->fatigue = 0;
   for (const auto& p : away->roster) p->fatigue = 0;
@@ -276,7 +279,12 @@ bool Game::preSnap() {
   }
   if (clockRunning && !untimed) {
     const Tempo tp = tempo();
-    double run = tp == Tempo::Hurry ? rng.range(12, 18) : tp == Tempo::Milk ? rng.range(37, 40) : rng.range(29, 37);
+    // (a CPU offense about to spike it lines up and does in 5-9 s, not a hurry-up play's 12-18: 0:25 spiked at 0:09)
+    const bool spiking = tune().clockSmart > 0 && tp == Tempo::Hurry && !(userTeam && *userTeam == poss) && timeouts[poss] == 0 && down < 3 &&
+                         clock < 30 && clock > 13;
+    // (a team's pace at normal tempo, TeamProfile.cpp: zero over the league)
+    const double pace = tune().teamProfile > 0 ? teamProfile(offense()).pace : 0.0;
+    double run = tp == Tempo::Hurry ? (spiking ? rng.range(5, 9) : rng.range(12, 18)) : tp == Tempo::Milk ? rng.range(37, 40) : rng.range(29 + pace, 37 + pace);
     if (lastOOB) run = (std::max)(4.0, run - 8);
     // timeouts by trailing defense late
     const TeamKey dk = other(poss);
@@ -407,7 +415,9 @@ void Game::scoreTD(TeamKey k) {
 bool Game::shouldKneel() const {
   const int m = margin();
   if (m <= 0) return false;
-  const int oppTO = timeouts[other(poss)];
+  // (the two-minute warning still to come stops the clock on the kneels like a timeout: it knelt at 2:02 against no timeouts
+  // and punted it back with 0:38)
+  const int oppTO = timeouts[other(poss)] + (tune().clockSmart > 0 && warningAhead() ? 1 : 0);
   // (the kneels run the clock down to the 4th-down snap - that one is a punt or a kick, fourthDownCall: the downs left
   // before it each take a kneel and a runoff, and each of the other team's timeouts takes one runoff away. It counted a
   // runoff after the 4th down as well, and knelt with 0:40 left against three timeouts to punt it back with 0:30)
@@ -419,6 +429,8 @@ bool Game::shouldKneel() const {
 }
 
 FourthDownCall Game::fourthDownCall() {
+  // (by win probability in the sim's own games: WinProb.cpp; Tune::wpCall 0 is the chart below)
+  if (tune().wpCall > 0) return wpFourthDownCall(*this);
   const Team& t = offense();
   const double fgDist = 100 - ballOn + 17;
   const Player* k = kicker(poss);
@@ -434,6 +446,8 @@ FourthDownCall Game::fourthDownCall() {
     if (secs < 120 || (m <= -4 && secs < 240) || (m < -8 && secs < 360)) return FourthDownCall::Go;
   }
   if (q == 2 && clock < 20 && fgDist <= range) return FourthDownCall::Fg;
+  // overtime's second possession, behind: a punt ends the game, so the kick only if it ties (Tune::clockSmart: Situational.cpp)
+  if (tune().clockSmart > 0 && q >= 5 && otPossDone == 1 && m < 0) return m >= -3 && fgDist <= range ? FourthDownCall::Fg : FourthDownCall::Go;
   const double ag = t.aggression;
   const double tg = toGo;
   // analytics-flavored go chart
@@ -455,9 +469,8 @@ double Game::windHelp(TeamKey k) const {
 
 const OffPlay* Game::cpuOffense() {
   if (shouldKneel()) return playById("kneel");
-  const Tempo tp = tempo();
-  // spike to stop the clock
-  if (tp == Tempo::Hurry && clockRunning && timeouts[poss] == 0 && clock < 30 && clock > 4 && down < 3) return playById("spike");
+  // spike to stop the clock (Situational.cpp)
+  if (cpuSpikeNow()) return playById("spike");
   const bool pass = rng.chance(cpuPassProb());
   std::vector<const OffPlay*> pool;
   std::vector<double> w;
@@ -487,8 +500,13 @@ double Game::cpuPassProb() const {
   if (tp == Tempo::Hurry) pPass += 0.3;
   if (tp == Tempo::Milk) pPass -= 0.25;
   if (ballOn >= 96) pPass -= 0.1;
+  // the team's identity by situation (TeamProfile.cpp), and what it expects of this defense before it has seen it
+  const bool prof = tune().teamProfile > 0;
+  const int sit = sitBucket(down, toGo);
+  std::array<double, kFamN> dPrior{};
+  if (prof) pPass += teamProfile(t).passSit[sit], defPriorFor(defense(), sit, dPrior);
   // the tendencies (CallAdapt.h): more of what works today and of what beats the looks this defense keeps showing
-  if (callTune().adapt > 0) pPass += readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo)).passShift;
+  if (callTune().adapt > 0) pPass += readDefense(tend[poss], tend[other(poss)], sit, prof ? &dPrior : nullptr).passShift * cpuFx(poss).adapt;
   return clamp(pPass, 0.1, 0.95);
 }
 
@@ -526,7 +544,12 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
   const double qbLegs = qbs.empty() ? 0.5 : clamp((qbs[0]->r.speed - 62) / 18.0, 0.15, 1.3);
   // the tendencies (CallAdapt.h): this offense's day and the looks the defense keeps showing
   const bool adapt = callTune().adapt > 0;
-  const OffRead adaptRead = adapt ? readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo)) : OffRead();
+  const bool prof = tune().teamProfile > 0;
+  const TeamProfile tpf = prof ? teamProfile(t) : TeamProfile();
+  std::array<double, kFamN> dPrior{};
+  if (prof) defPriorFor(defense(), sitBucket(down, toGo), dPrior);
+  const OffRead adaptRead = adapt ? readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo), prof ? &dPrior : nullptr) : OffRead();
+  const SkillFx& fx = cpuFx(poss);  // (the skill level: Difficulty.h)
   w.reserve(pool.size());
   for (const OffPlay* pp : pool) {
     const OffPlay& p = *pp;
@@ -578,8 +601,9 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
       if (some) x *= 2.2;
       else if (every) x *= 0.35;
     }
-    if (adapt) x *= offAdaptMul(adaptRead, tend[poss], p);
-    w.push_back(x);
+    if (prof) x *= profileOffMul(tpf, p);
+    if (adapt) x *= skillPow(offAdaptMul(adaptRead, tend[poss], p), fx.adapt);
+    w.push_back(skillPow(x, fx.callSharp));
   }
 }
 
@@ -621,7 +645,13 @@ void Game::cpuDefensePool(const std::string& formation, Rng& r, std::vector<cons
       if (fam(d.front) == front && d.set.empty()) pool.push_back(&d);
   // the tendencies (CallAdapt.h): what this offense has shown in this situation and from this formation
   const bool adapt = callTune().adapt > 0;
-  const DefRead adaptRead = adapt ? readOffense(tend[poss], sitBucket(down, toGo), formation) : DefRead();
+  const int sit = sitBucket(down, toGo);
+  const bool prof = tune().teamProfile > 0;
+  const TeamProfile tpf = prof ? teamProfile(t) : TeamProfile();
+  std::array<double, kClsN> oPrior{};
+  if (prof) offPriorFor(offense(), sit, oPrior);
+  const DefRead adaptRead = adapt ? readOffense(tend[poss], sit, formation, prof ? &oPrior : nullptr) : DefRead();
+  const SkillFx& fx = cpuFx(other(poss));  // (the skill level: Difficulty.h)
   for (const DefCall* dp : pool) {
     const DefCall& d = *dp;
     double x = defSchemeLean(book.scheme, d);
@@ -632,8 +662,9 @@ void Game::cpuDefensePool(const std::string& formation, Rng& r, std::vector<cons
     // Cover 0 (no deep help) is a situational call: short yardage / goal line / desperation
     if (d.coverage == Coverage::C0 && !shortY && !goal) x *= 0.12;
     if (tempo() == Tempo::Hurry && margin(other(poss)) > 0 && d.hasTag("prevent")) x += 2;
-    if (adapt) x *= defAdaptMul(adaptRead, d);
-    w.push_back(x);
+    if (prof) x *= profileDefMul(tpf, d, sit);
+    if (adapt) x *= skillPow(defAdaptMul(adaptRead, d), fx.adapt);
+    w.push_back(skillPow(x, fx.callSharp));
   }
 }
 
@@ -838,6 +869,7 @@ std::unique_ptr<PlaySim> Game::makePlay(const OffPlay& offPlay, const DefCall& d
   cfg.down = static_cast<double>(down);
   cfg.toGo = toGo;
   cfg.abil = abilCtx();
+  skillPlay(cfg);
   auto sim = std::make_unique<PlaySim>(cfg);
   sim->onStep = onSimStep;
   return sim;
@@ -1646,6 +1678,7 @@ std::unique_ptr<PlaySim> Game::kickReturnSim(const std::vector<Player*>& recv, c
   cfg.offUnit = recv;
   cfg.defUnit = kick;
   cfg.abil = abilCtx();
+  skillPlay(cfg);
   return std::make_unique<PlaySim>(cfg);
 }
 
@@ -2025,6 +2058,7 @@ std::unique_ptr<PlaySim> Game::placeKickSim(bool pat, std::vector<Player*> kick,
   cfg.offUnit = ku;
   cfg.defUnit = bu;
   cfg.abil = abilCtx();
+  skillPlay(cfg);
   return std::make_unique<PlaySim>(cfg);
 }
 
@@ -2146,6 +2180,7 @@ SpecialResult Game::finishPlaceKick(PlaySim& sim) {
 }
 
 bool Game::goForTwo() {
+  if (tune().wpTwo > 0) return wpGoForTwo(*this);  // (WinProb.cpp: no coin, the better of the two)
   const int m = margin();  // after the 6
   const bool late = q >= 4 || (q == 3 && clock < 300);
   if (q == 5) return false;
@@ -2153,7 +2188,11 @@ bool Game::goForTwo() {
     for (int v : {-2, -5, -10, -13, -16, 1, 5, 12, -9})
       if (m == v) return true;
   }
-  return rng.chance(0.04 + offense().aggression * 0.04);
+  const bool coin = rng.chance(0.04 + offense().aggression * 0.04);
+  // (late, off the chart, it is the kick: the coin went for two down 1 with 5:00 left. Drawn all the same, so the game's
+  // other draws stay where they were)
+  if (late && tune().clockSmart > 0) return false;
+  return coin;
 }
 
 SpecialResult Game::extraPoint() {
@@ -2241,9 +2280,8 @@ std::optional<PlayLog> Game::simStep() {
       return log.back();
     }
   } else if (q == 2 || q >= 4) {
-    // end-of-half field goal on any down
-    const double fgDist = 100 - ballOn + 17;
-    if (clock <= 6 && fgDist <= 56 && margin() >= -3 && (q == 2 || margin() >= -3)) {
+    // end-of-half field goal on any down (Situational.cpp)
+    if (cpuKickNow()) {
       fieldGoal();
       return log.back();
     }

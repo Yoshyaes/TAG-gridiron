@@ -127,6 +127,7 @@ int main(int argc, char** argv) {
   double pathN[4] = {0, 0, 0, 0}, pathBehind[4] = {0, 0, 0, 0}, pathAir[4] = {0, 0, 0, 0};
   int lastQb = -1, lastQbPoss = -1;
   double kickoffs = 0, koReturned = 0, fourthGo = 0, fourthWhy[5] = {0, 0, 0, 0, 0};
+  double fourthAtt = 0, fourthConv = 0, twoPtTry = 0, tdsAll = 0;  // (the plays run on 4th down and the ones that made it; tries for two of touchdowns)
   double kickN[5] = {0, 0, 0, 0, 0}, kickBlk[5] = {0, 0, 0, 0, 0}, kickGood[5] = {0, 0, 0, 0, 0}, kickTip = 0, kickBlkTD = 0;  // [0] extra points, [1..4] field goals by length
   std::map<std::string, double> J;  // --json
   double qbSwaps = 0, qbSnaps = 0;
@@ -843,7 +844,9 @@ int main(int argc, char** argv) {
           if (s.find(k) != std::string::npos) return false;
         return true;
       };
-      if (li > 0 && game.log[li - 1].down == 4 && game.log[li - 1].poss == l.poss && scrimmage(d))
+      // (not the game's own lines - "End of 2nd quarter.", "Halftime.", "Two-minute warning.", "FINAL", an injury -: LogTag::Info,
+      // which no scrimmage play carries; until 2026-12-10 they were counted, ~0.6 a team-game of 1.9, because "END OF" missed "End of")
+      if (li > 0 && game.log[li - 1].down == 4 && game.log[li - 1].poss == l.poss && l.big != LogTag::Info && scrimmage(d))
       {
         fourthGo++;
         // why: trailing late, short yardage, or the chart's longer ones
@@ -852,6 +855,8 @@ int main(int argc, char** argv) {
         const int why = (b.q >= 4 && mg < 0) ? 0 : b.toGo <= 1 ? 1 : b.toGo <= 2 ? 2 : b.ballOn >= 95 ? 3 : 4;
         fourthWhy[why]++;
       }
+      if (d.rfind("Two-point attempt", 0) == 0) twoPtTry++;
+      if (l.big == LogTag::Td && d.rfind("Two-point attempt", 0) != 0) tdsAll++;
     }
     for (TeamKey k : {TeamKey::Home, TeamKey::Away}) {
       const TeamLine& T = game.team[k];
@@ -866,6 +871,8 @@ int main(int argc, char** argv) {
         fga += l->fga;
       }
       totalPlays += T.plays;
+      fourthAtt += T.fourthAtt;
+      fourthConv += T.fourthConv;
       push("points", game.score[k]);
       scores.push_back(game.score[k]);
       push("plays", T.plays);
@@ -930,6 +937,10 @@ int main(int argc, char** argv) {
               100 * J["ko_return_rate"], J["fourth_down_go_per_team_game"]);
   std::printf("4th-down attempts per team-game by reason: trailing in Q4 %.2f, 4th & 1 %.2f, 4th & 2 %.2f, goal line %.2f, other %.2f\n",
               fourthWhy[0] / (2.0 * N), fourthWhy[1] / (2.0 * N), fourthWhy[2] / (2.0 * N), fourthWhy[3] / (2.0 * N), fourthWhy[4] / (2.0 * N));
+  J["fourth_down_conv"] = fourthConv / (std::max)(1.0, fourthAtt);
+  J["two_point_share"] = twoPtTry / (std::max)(1.0, tdsAll);
+  std::printf("4th-down plays run %.0f, converted %.1f%%; two-point tries %.1f%% of %.0f touchdowns\n", fourthAtt, 100 * J["fourth_down_conv"],
+              100 * J["two_point_share"], tdsAll);
   {
     // place kicks, played (nflverse 2023: FG 85.8 % made, 1.72 % blocked - 0.4 / 1.3 / 2.4 / 2.9 % at 18-29 / 30-39 /
     // 40-49 / 50+; extra points 95.9 % good, 0.65 % blocked; 1 of the 27 blocked kicks run back for a score)

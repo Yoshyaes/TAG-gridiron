@@ -207,6 +207,16 @@ const char* offClassName(int c) {
 
 bool isPassClass(int c) { return c >= 3; }
 
+double leaguePrior(int sit, int cls) {
+  using namespace calladapt_detail;
+  return sit >= 0 && sit < kSitN && cls >= 0 && cls < kClsN ? kPrior[sit][cls] : 0.0;
+}
+
+double leagueDefPrior(int sit, int fam) {
+  using namespace calladapt_detail;
+  return sit >= 0 && sit < kSitN && fam >= 0 && fam < kFamN ? kDefPrior[sit][fam] : 0.0;
+}
+
 double matchupEpa(int cls, int fam) {
   using namespace calladapt_detail;
   return cls >= 0 && cls < kClsN && fam >= 0 && fam < kFamN ? kMatch[cls][fam] : 0.0; }
@@ -300,13 +310,14 @@ void noteCall(Tendency& off, Tendency& def, int down, double toGo, const OffPlay
 }
 
 // ------------------------------------------------------------------ the reads
-DefRead readOffense(const Tendency& off, int b, const std::string& formation) {
+DefRead readOffense(const Tendency& off, int b, const std::string& formation, const std::array<double, kClsN>* prior) {
   using namespace calladapt_detail;
   DefRead r;
   const double n0 = (std::max)(0.5, callTune().adaptPrior);
-  // the offense's mix here: its calls in this situation, then out of this formation (each shrunk to the one before)
+  // the offense's mix here: its calls in this situation, then out of this formation (each shrunk to the one before; the
+  // first to what this team is known for, or the league's)
   std::array<double, kClsN> pS{};
-  for (int c = 0; c < kClsN; c++) pS[c] = (off.offCls[b][c] + n0 * kPrior[b][c]) / (off.offN[b] + n0);
+  for (int c = 0; c < kClsN; c++) pS[c] = (off.offCls[b][c] + n0 * (prior ? (*prior)[c] : kPrior[b][c])) / (off.offN[b] + n0);
   const auto fc = off.formCls.find(formation);
   int nf = 0;
   if (fc != off.formCls.end())
@@ -372,13 +383,13 @@ double defAdaptMul(const DefRead& r, const DefCall& d) {
   return mulFor(r.score[defFamily(d)], kDefScale * ct.adaptDefK);
 }
 
-OffRead readDefense(const Tendency& self, const Tendency& oppDef, int b) {
+OffRead readDefense(const Tendency& self, const Tendency& oppDef, int b, const std::array<double, kFamN>* prior) {
   using namespace calladapt_detail;
   OffRead r;
   const double n0 = (std::max)(0.5, callTune().adaptPrior);
   std::array<double, kFamN> dq{};
   for (int f = 0; f < kFamN; f++) {
-    r.expect[f] = (oppDef.defFam[b][f] + n0 * kDefPrior[b][f]) / (oppDef.defN[b] + n0);
+    r.expect[f] = (oppDef.defFam[b][f] + n0 * (prior ? (*prior)[f] : kDefPrior[b][f])) / (oppDef.defN[b] + n0);
     dq[f] = r.expect[f] - kDefPrior[b][f];
   }
   // each kind of play: what it gains on the looks this defense shows more than the league does, and how it has gone
