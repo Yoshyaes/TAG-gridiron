@@ -498,6 +498,7 @@ PlaySim::PlaySim(const PlayConfig& c) : rng(c.rng), cfg(c), los(c.los), by(c.bal
   ball.vel = V3{0, 0, 0};
   form_ = formationById(cfg.offPlay->formation);
   readOrder = cfg.offPlay->reads;
+  slide = cfg.flip ? -cfg.offPlay->slide : cfg.offPlay->slide;  // (the play's own protection call: Sim/Trenches.h)
   storage.reserve(24);
   if (cfg.kick) {
     setupReturn();
@@ -1673,7 +1674,8 @@ void PlaySim::assignBlocks() {
   // linemen without crossing - the outside men to the tackles, the extra lineman whoever is left in the middle (the
   // nearest-first pairing gave the center an end five yards outside him: a third of all pressures were an end nobody
   // could reach, with the numbers to block him)
-  if (!isRun && tune().lineOrder > 0 && slide == 0) {  // (a slide the user called: the line slides, each man a gap over, as the nearest-first pairing below does it)
+  if (!isRun && protRules()) assignProtection(blockers, targets, usedB, usedD);  // (a slide or a Mike called: Sim/Trenches.cpp)
+  else if (!isRun && tune().lineOrder > 0 && slide == 0) {  // (a slide the user called: the line slides, each man a gap over, as the nearest-first pairing below does it)
     std::vector<Ent*> ol, rl;
     for (Ent* b : blockers) if (b->isOL) ol.push_back(b);
     for (Ent* d : targets) if (d->pos.x < los + 1.6) rl.push_back(d);
@@ -1749,6 +1751,7 @@ void PlaySim::assignBlocks() {
     }
   }
   setupCombos();
+  noteProtection();
   for (Ent* b : off) b->snapTarget = b->blockTarget;
 }
 

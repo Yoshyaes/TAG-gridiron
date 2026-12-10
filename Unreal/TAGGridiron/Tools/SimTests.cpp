@@ -1027,6 +1027,97 @@ int main(int argc, char** argv) {
     check(pick(1) != pick(-1), "a slide left and right block the same men: " + pick(1) + " / " + pick(-1));
   });
 
+  // the protection as called (Sim/Trenches.cpp): every rusher has one man or is listed as unblocked, under the play's own
+  // call and under every slide and Mike the user can call
+  t("protection: every rusher on a called protection has exactly one blocker or is reported unblocked", [&] {
+    auto g = scrimmage(63, 4, 5);
+    const char* plays[] = {"dbl_mesh", "trips_flood", "dbl_curls", "trips_dagger", "dbl_slants"};
+    const char* calls[] = {"nk_c0", "base_c3", "nk_c1", "nk_c3"};
+    int n = 0, unb = 0, rules = 0;
+    for (const char* pl : plays)
+      for (const char* dc : calls)
+        for (int v = 0; v < 6; ++v) {
+          if (!playById(pl) || !defById(dc)) continue;
+          auto s = g->makePlay(*playById(pl), *defById(dc), std::nullopt, (v & 1) != 0);
+          check(!s->protRules() && s->slide == 0, std::string(pl) + ": the play's own call is not the old rule");
+          if (v == 2) s->setSlide(1);
+          if (v == 3) s->setSlide(-1), s->setSlide(-1);  // (twice: the full slide)
+          if (v == 4) s->cycleMike();
+          if (v == 5) s->setSlide(1), s->cycleMike(), s->cycleMike();
+          if (v == 3) check(s->prot.full, "the same way twice is no full slide");
+          rules += s->protRules();
+          for (int when = 0; when < 2; ++when) {
+            if (when == 0) s->previewBlocks();
+            else s->step();  // (the snap: the line re-set)
+            int rushers = 0;
+            for (const Ent* d : s->def) {
+              if (d->state != EntState::Rush) continue;
+              rushers++;
+              int by = 0;
+              for (const Ent* b : s->off) by += (when == 0 ? b->blockTarget : b->snapTarget) == d;  // (in play blockers re-target: the snap's)
+              const bool listed = std::find(s->prot.unblocked.begin(), s->prot.unblocked.end(), d) != s->prot.unblocked.end();
+              check(by == 1 || (by == 0 && listed), std::string(pl) + " v. " + dc + " variant " + std::to_string(v) + ": " + d->role + " has " + std::to_string(by) +
+                                                       " blockers" + (listed ? " and is listed unblocked" : ""));
+              check(!(by == 1 && listed), d->role + " blocked and listed unblocked");
+              n++;
+              unb += by == 0;
+            }
+            check(static_cast<int>(s->prot.rows.size()) == rushers, "protection rows " + std::to_string(s->prot.rows.size()) + " for " + std::to_string(rushers) + " rushers");
+          }
+        }
+    check(n > 300 && rules > 0, "too few rushers looked at: " + std::to_string(n));
+    std::printf("    (%d rushers, %d unblocked by the call)\n", n, unb);
+  });
+
+  t("protection: a slide blocks gaps, the Mike called is the line's, reset is the old rule", [&] {
+    auto g = scrimmage(64, 6, 7);
+    auto names = [](const PlaySim& s) {
+      std::string o;
+      for (const Ent* e : s.off)
+        if (e->state == EntState::PassBlock) o += e->role + ">" + (e->blockTarget ? e->blockTarget->role : std::string("-")) + " ";
+      return o;
+    };
+    auto base = g->makePlay(*playById("dbl_mesh"), *defById("nk_c0"), std::nullopt, false);
+    base->previewBlocks();
+    const std::string b0 = names(*base);
+    for (int dir : {1, -1}) {
+      auto s = g->makePlay(*playById("dbl_mesh"), *defById("nk_c0"), std::nullopt, false);
+      s->setSlide(dir);
+      s->previewBlocks();
+      // every slide-side lineman's man is in his gap (his own spot to the next man's toward the slide)
+      std::vector<const Ent*> ol;
+      for (const Ent* e : s->off)
+        if (e->isOL) ol.push_back(e);
+      std::sort(ol.begin(), ol.end(), [dir](const Ent* a, const Ent* b) { return a->pos.y * dir < b->pos.y * dir; });
+      for (size_t i = 0; i < ol.size(); ++i) {
+        const Ent* e = ol[i];
+        if ((e->pos.y - s->by) * dir < -0.3) continue;
+        const double lo = e->pos.y * dir - 0.4;
+        const double hi = (i + 1 < ol.size() ? ol[i + 1]->pos.y * dir : e->pos.y * dir + 2.0) - 0.4;
+        auto inGap = [&](const Ent* d) { return d && d->pos.y * dir >= lo - 1e-9 && d->pos.y * dir < hi - 1e-9; };
+        bool someone = false;
+        for (const Ent* d : s->def) someone = someone || (d->state == EntState::Rush && inGap(d));
+        check(!someone || inGap(e->blockTarget), e->role + " did not take the man in his gap: " + names(*s));
+      }
+      s->setProtection(0, false);
+      s->idMike(nullptr);
+      check(!s->protRules(), "reset left the protection's rules on");
+      s->previewBlocks();
+      check(names(*s) == b0, "reset is not the old rule: " + names(*s) + " / " + b0);
+    }
+    // the Mike called, blitzing: somebody has him (the line when a lineman is free within reach, else a back)
+    auto m = g->makePlay(*playById("dbl_mesh"), *defById("base_c3"), std::nullopt, false);
+    Ent* mlb = m->defRole("MLB");
+    check(mlb && m->assignDefender(mlb, PlaySim::DefAssign::Blitz), "no Mike to blitz");
+    check(m->idMike(mlb) && m->prot.mike == mlb, "the Mike was not called");
+    m->previewBlocks();
+    const Ent* who = nullptr;
+    for (const Ent* e : m->off)
+      if (e->blockTarget == mlb) who = e;
+    check(who != nullptr, "the Mike called and blitzing has nobody: " + names(*m));
+    check(!m->idMike(m->defRole("LE")), "a down lineman called as the Mike");
+  });
+
   t("presnap: defensive assignments (blitz, spy, zones, man) play out", [&] {
     auto g = scrimmage(71, 6, 7);
     auto sim = g->makePlay(*playById("trips_flood"), *defById("base_c3"), Side::Def, false);

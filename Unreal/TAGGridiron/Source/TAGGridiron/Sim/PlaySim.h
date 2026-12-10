@@ -32,6 +32,7 @@
 #include "Playbook.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "Trenches.h"
 #include "Types.h"
 #include "Vec.h"
 
@@ -1277,6 +1278,15 @@ class PlaySim {
   std::vector<std::string> readOrder;
   int slide = 0;              // pass protection slide: +1 toward +y, -1 toward -y
   bool maxProtect = false;    // backs and tight ends stay in to block
+  /** The protection as called and its result (Sim/Trenches.h): the play's own (OffPlay::slide), a slide (full or half)
+   *  and a Mike the user calls. setSlide: the line's slide (the same way again: a full slide); idMike: the man the line
+   *  counts as the Mike (nullptr: none called); cycleMike: the next man in the box (after the last: none). */
+  Protection prot;
+  void setSlide(int dir);
+  bool idMike(Ent* d);
+  Ent* cycleMike();
+  /** The protection's own rules played (a slide or a Mike called); false: the line's old rule, to the man. */
+  bool protRules() const { return slide != 0 || prot.mike != nullptr; }
   /** The run sent the other way at the line (the quarterback's call): the formation stays as it is, the play's aiming
    *  point and its blocking mirror; an offset back beside the quarterback crosses to his other side. */
   bool runFlip = false;
@@ -1864,6 +1874,11 @@ class PlaySim {
   void alignDefense();
   void setupAssignments();
   void assignBlocks();
+  /** Pass protection by the call's rules (Sim/Trenches.cpp; protRules()): the slide side by gaps, the man side big on big,
+   *  the Mike counted by the line, the backs and tight ends on the rest inside out; a rusher left over is unblocked (in
+   *  usedD, given nobody). noteProtection: the result into prot (every assignment, either rule). */
+  void assignProtection(const std::vector<Ent*>& blockers, const std::vector<Ent*>& targets, std::vector<Ent*>& usedB, std::vector<Ent*>& usedD);
+  void noteProtection();
   void assignRoute(Ent* e, const std::string& rname);
   /** At the snap after any pre-snap change: everyone at his spot, blocking re-assigned against the new looks. */
   void finishPresnap();
