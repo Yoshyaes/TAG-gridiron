@@ -21,6 +21,7 @@
 #include "QBTraits.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "Wear.h"
 #include "BlockMirrorFixture.h"
 #include "TackleCaps.h"
 #include "DiveCaps.h"
@@ -1715,6 +1716,53 @@ int main(int argc, char** argv) {
     check(sc.second > sc.first * 1.3, "scramble trait: low half " + std::to_string(sc.first) + " high half " + std::to_string(sc.second));
     check(aw.second > aw.first * 1.3, "throwaway trait: low half " + std::to_string(aw.first) + " high half " + std::to_string(aw.second));
     tune().qbTraits = keep;
+  });
+
+  t("wear: hits wear the men who take them, rest gives it back, ratings follow, off is the flat roll", [&] {
+    const double keep = tune().wear;
+    auto play = [](double on, uint32_t seed) {
+      tune().wear = on;
+      auto L = std::make_shared<League>(createLeague(2027));
+      GameOptions o;
+      o.seed = seed;
+      Game g(*(*L)[3], *(*L)[17], o);
+      double rbHit = 0;  // (the starting backs' leg and core wear, taken play by play: the breaks take some back)
+      g.onPlayResult = [&](const PlaySim& sim, const PlayResult&) {
+        for (const Ent* e : sim.ents)
+          if (e->p->pos == Pos::RB) rbHit = (std::max)(rbHit, e->p->wear[0] + e->p->wear[3]);
+      };
+      g.simToEnd();
+      double all = 0, ol = 0;
+      for (Team* tm : {g.home, g.away})
+        for (auto& p : tm->roster) {
+          for (double x : p->wear) all += x;
+          if (p->pos == Pos::OT || p->pos == Pos::OG || p->pos == Pos::C) ol += p->wear[3];
+        }
+      return std::make_tuple(all, ol, rbHit, L);
+    };
+    const auto off = play(0, 4242);
+    check(std::get<0>(off) == 0, "wear off left wear on the men");
+    Player anyone;
+    check(wearInjuryChance(anyone) == 0.00028, "wear off: not the flat roll");
+    const auto on = play(1, 4242);
+    check(std::get<1>(on) > 0, "no lineman wore");
+    check(std::get<2>(on) > 10, "the backs' wear peaked at " + std::to_string(std::get<2>(on)));
+    // ratings follow: the same man worn is slower, cuts softer and breaks fewer tackles; fresh, as he was
+    Player fresh = *depth(*(*std::get<3>(on))[3], Pos::RB)[0];
+    for (double& w : fresh.wear) w = 0;
+    Player worn = fresh;
+    worn.wear[static_cast<int>(BodyRegion::Legs)] = 60;
+    worn.wear[static_cast<int>(BodyRegion::Core)] = 60;
+    Ent a(&fresh, Side::Off, "RB", V2{30, 26}), a0(&fresh, Side::Off, "RB", V2{30, 26}), b(&worn, Side::Off, "RB", V2{30, 26});
+    wearRatings({&a, &b});
+    check(a.vmax == a0.vmax && a.latA == a0.latA && a.r().speed == a0.r().speed, "a fresh man's ratings moved");
+    check(b.vmax < a.vmax && b.latA < a.latA && b.r().breakTackle < a.r().breakTackle && b.r().speed > a.r().speed - 4.01, "worn: not slower / not by a little");
+    check(wearInjuryChance(worn) > wearInjuryChance(fresh), "a worn man's injury chance is not higher");
+    Team tm;
+    tm.roster.push_back(std::make_unique<Player>(worn));
+    wearBreak(tm, true);
+    check(tm.roster[0]->wear[0] < worn.wear[0], "halftime gave nothing back");
+    tune().wear = keep;
   });
 
   t("abilities: the zone (trigger, defeat, events) and what a live X-Factor does to a man", [&] {

@@ -90,7 +90,7 @@ uint64_t teamHash(const Team& tm) {
   h = fnvv(h, tm.roster.size());
   for (const auto& p : tm.roster) {
     h = fnvv(h, p->id), h = fnvs(h, p->first), h = fnvs(h, p->last), h = fnvv(h, p->pos), h = fnvv(h, p->number), h = fnvv(h, p->age);
-    h = fnvv(h, p->heightIn), h = fnvv(h, p->weightLb), h = fnvv(h, p->r), h = fnvv(h, p->ovr), h = fnvv(h, p->fatigue);
+    h = fnvv(h, p->heightIn), h = fnvv(h, p->weightLb), h = fnvv(h, p->r), h = fnvv(h, p->ovr), h = fnvv(h, p->fatigue), h = fnvv(h, p->wear);
     h = fnvv(h, p->injuredWeeks), h = fnvv(h, p->onFieldLast), h = fnvv(h, p->grade), h = fnvv(h, p->xFactor), h = fnvv(h, p->created);
     h = fnvv(h, p->archetype), h = fnvv(h, p->face), h = fnvv(h, p->helmet);
     h = fnv(fnvv(h, p->abilities.size()), p->abilities.data(), p->abilities.size() * sizeof(AbilityId));
@@ -148,7 +148,7 @@ StateSum parseSum(const char* p) {
 // ------------------------------------------------------------------ snapshots
 // The whole of what the hashes cover, as bytes: a worker loads it to start a test where the suite's order had it.
 // (A field added to Player or Team must go into teamHash, saveState and loadState: the asserts are there to say so.)
-static_assert(sizeof(Player) == 448, "Player changed: add the new field to teamHash / saveState / loadState (SimTestsRun.h)");
+static_assert(sizeof(Player) == 480, "Player changed: add the new field to teamHash / saveState / loadState (SimTestsRun.h)");
 static_assert(sizeof(Team) == 408, "Team changed: add the new field to teamHash / saveState / loadState (SimTestsRun.h)");
 
 struct Out {
@@ -207,7 +207,7 @@ std::string saveState(const TrackedLeague& L) {
     o.v(tm->roster.size());
     for (const auto& p : tm->roster) {
       o.v(p->id), o.s(p->first), o.s(p->last), o.v(p->pos), o.v(p->number), o.v(p->age), o.v(p->heightIn), o.v(p->weightLb), o.v(p->r);
-      o.v(p->ovr), o.v(p->fatigue), o.v(p->injuredWeeks), o.v(p->onFieldLast), o.v(p->grade), o.vec(p->abilities), o.v(p->xFactor);
+      o.v(p->ovr), o.v(p->fatigue), o.v(p->wear), o.v(p->injuredWeeks), o.v(p->onFieldLast), o.v(p->grade), o.vec(p->abilities), o.v(p->xFactor);
       o.v(p->created), o.v(p->archetype), o.v(p->face), o.v(p->helmet);
     }
   }
@@ -236,7 +236,7 @@ void loadState(TrackedLeague& L, const std::string& bytes) {
     for (size_t k = 0; k < nP; ++k) {
       Player q;
       in.v(q.id), in.s(q.first), in.s(q.last), in.v(q.pos), in.v(q.number), in.v(q.age), in.v(q.heightIn), in.v(q.weightLb), in.v(q.r);
-      in.v(q.ovr), in.v(q.fatigue), in.v(q.injuredWeeks), in.v(q.onFieldLast), in.v(q.grade), in.vec(q.abilities), in.v(q.xFactor);
+      in.v(q.ovr), in.v(q.fatigue), in.v(q.wear), in.v(q.injuredWeeks), in.v(q.onFieldLast), in.v(q.grade), in.vec(q.abilities), in.v(q.xFactor);
       in.v(q.created), in.v(q.archetype), in.v(q.face), in.v(q.helmet);
       std::unique_ptr<Player> p;
       for (auto& old : tm->roster)

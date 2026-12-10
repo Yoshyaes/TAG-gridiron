@@ -102,6 +102,9 @@ struct Player {
   /** 0 = fresh, 1 = exhausted. Persisted across plays within a game. */
   double fatigue = 0;
   double injuredWeeks = 0;
+  /** Wear by body region this game (Sim/Wear.h BodyRegion: legs, arm, hands, core; 0 = fresh): the hits he has taken,
+   *  less the rest since. Persisted across plays within a game, like fatigue. */
+  double wear[4] = {0, 0, 0, 0};
   /** Was on the field for the last snap (substitution hysteresis: the man in the game stays in). */
   bool onFieldLast = false;
   /** His grade against the league at his position (Abilities.h: Star / Superstar / X-Factor), and his loadout: the

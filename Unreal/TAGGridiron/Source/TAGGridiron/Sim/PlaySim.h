@@ -350,6 +350,10 @@ struct Tune {
   double freezeT = 0.35;
   double userPlayBall = 0.5;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
+  double wear = 1;           // > 0: the hits a man takes wear his body regions (Sim/Wear.h): ratings a little lower, injuries follow the hits; 0: the flat injury roll
+  double wearK = 1;          // x the wear a hit does (ASSUMED scale)
+  double wearInjFloor = 0.5;  // share of a man's injury chance that does not depend on his wear
+  double wearInjRef = 16;     // the league's mean wear (summed regions) at the injury roll: the rest is his wear over this
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
   // has it (the stars stand above it, the rest a shade below): a tackle logit and a throw placement factor for every man

@@ -8,6 +8,7 @@
 #include "DiveCaps.h"
 #include "QBTraits.h"
 #include "Roster.h"
+#include "Wear.h"
 
 #include <algorithm>
 #include <cmath>
@@ -466,6 +467,10 @@ bool setTune(const std::string& name, double v) {
   if (name == "behindHotK") return t.behindHotK = v, true;
   if (name == "runNoise") return t.runNoise = v, true;
   if (name == "fumbleK") return t.fumbleK = v, true;
+  if (name == "wear") return t.wear = v, true;
+  if (name == "wearK") return t.wearK = v, true;
+  if (name == "wearInjFloor") return t.wearInjFloor = v, true;
+  if (name == "wearInjRef") return t.wearInjRef = v, true;
   if (name == "forceInt") return t.forceInt = v, true;
   if (name == "planTol") return t.planTol = v, true;
   if (name == "fcKr") return t.fcKr = v, true;
@@ -513,6 +518,7 @@ PlaySim::PlaySim(const PlayConfig& c) : rng(c.rng), cfg(c), los(c.los), by(c.bal
   for (Ent* e : off) ents.push_back(e);
   for (Ent* e : def) ents.push_back(e);
   applyAbilities();
+  wearRatings(ents);  // (Sim/Wear.h: what his hits this game take off)
   if (cfg.place) {
     placeUser();
     return;
