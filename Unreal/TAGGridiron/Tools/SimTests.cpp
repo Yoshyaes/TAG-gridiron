@@ -72,6 +72,7 @@ std::string fx(double v, int prec = 2) {
 }  // namespace
 
 #include "SimTestsRun.h"
+#include "SimTestsLegacy.h"  // (the legacy list: Research/EAGameplay/08 D3)
 
 int main(int argc, char** argv) {
   // TAG_SET=name=value,name=value: tune constants set before any test (an A/B of a default against the suite)
@@ -4484,5 +4485,6 @@ int main(int argc, char** argv) {
     check(offN >= states * 2 && defN >= states * 2, "fewer than two suggestions a call on average");
   });
 
+  registerLegacyTests();
   return runTests(argc, argv, league);
 }
