@@ -134,6 +134,8 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Strafe (hold)"), K::Gamepad_LeftTrigger, K::LeftShift, TEXT("Square to the play, eyes on the ball")},
 			{TEXT("Hit stick"), KNone, K::F, TEXT("")},
 			{TEXT("Cut tackle"), KNone, K::V, TEXT("")},
+			{TEXT("Lunge tackle"), KNone, K::Z, TEXT("A long reach: further, but more misses")},
+			{TEXT("Wrap tackle"), KNone, K::B, TEXT("A sure tackle: fewer broken, no big hit")},
 			{TEXT("Finesse rush move"), KNone, K::J, TEXT("A / D a side: swim; S back: spin; else rip")},
 			{TEXT("Power rush move"), KNone, K::K, TEXT("A / D a side: club; S back: long arm; else bull")},
 		};
@@ -196,7 +198,7 @@ const TArray<FFixed>& Fixed(ECtx C, bool bPad)
 		P[Ix(ECtx::Carrier)].Append({{TEXT("LS"), TEXT("Run")}, {TEXT("RS"), TEXT("Up: truck  -  side / back: juke")}});
 		P[Ix(ECtx::Passing)].Append({{TEXT("LS"), TEXT("Drop back  /  scramble")}, {TEXT("RS"), TEXT("Scrambling: truck / juke")}});
 		P[Ix(ECtx::Receiving)].Append({{TEXT("LS"), TEXT("Run")}});
-		P[Ix(ECtx::Defense)].Append({{TEXT("LS"), TEXT("Move  /  engaged: the rush move")}, {TEXT("RS"), TEXT("Up: hit stick  -  down: cut  -  rush moves")}});
+		P[Ix(ECtx::Defense)].Append({{TEXT("LS"), TEXT("Move  /  engaged: the rush move")}, {TEXT("RS"), TEXT("Up: hit stick  -  down: cut  -  left: lunge  -  right: wrap  -  rush moves")}});
 		P[Ix(ECtx::PreOff)].Append({{TEXT("LS"), TEXT("Motion left / right  -  look down the line")}, {TEXT("RS"), TEXT("Flip the run's direction")}});
 		P[Ix(ECtx::PreDef)].Append({{TEXT("LS"), TEXT("Move your player")}});
 		P[Ix(ECtx::Kicking)].Append({{TEXT("LS"), TEXT("Aim")}, {TEXT("RS"), TEXT("Pull back for power, push up to kick")}});
