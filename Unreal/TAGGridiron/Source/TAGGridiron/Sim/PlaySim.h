@@ -30,6 +30,7 @@
 #include "Abilities.h"
 #include "BallPhysics.h"
 #include "Playbook.h"
+#include "QBVision.h"
 #include "Rng.h"
 #include "Roster.h"
 #include "Types.h"
@@ -69,6 +70,40 @@ struct Tune {
   double zoneCushionV = 0.55;  // ... per yd/s of the receiver's speed
   double routeRead = 0.75;  // how far a good cover man plays the route ahead
   double zoneEyes = 4;  // yards of pull the quarterback's eyes have on an underneath zone defender (he leans to the receiver being read)
+  // the quarterback's eyes (Sim/QBVision.h): 0 off; 1 a human's quarterback (his setting not Off) and the defence's read of
+  // him; 2 every quarterback, the CPU's too. Cone: visHalf deg each side at a 70 reader, + visHalfK a point (awareness and
+  // decision), x (1 - visPress) at full pressure, x (1 - visMove) at full speed, x visHit hit, x (1 + visClean) after a
+  // second of a clean pocket. Soft edge: no cost inside visCore half-angles, the whole of it past visCore + visSoft. A throw
+  // at the whole of it: x (1 + visAcc) the placement error and the head's turn to him (visTurn deg/s at 70, + visTurnK a
+  // point; at most visTurnMax s) on the wind-up; a reader over visNoLookMin is spared up to visNoLook of both. The defence:
+  // a zone man facing him reads the eyes visLag s past his reaction time, an underneath man pulled to the receiver looked at
+  // (zoneEyes x visUnder), a deep man toward where the gaze crosses his depth (at most visDeepLean yd), each by his play
+  // recognition and as the stare has lasted (full at visDwell s). The CPU's: a read off his eyes looks visRead x the
+  // falloff less open; under visStare he stares down his first read from the snap, over 80 he looks the other way through
+  // the drop and up to visLookOff s past it. Assisted gives a human's look back to the reads visHold s after he moved it.
+  double qbVision = 1;
+  double visHalf = 22;
+  double visHalfK = 0.35;
+  double visPress = 0.35;
+  double visMove = 0.25;
+  double visHit = 0.5;
+  double visClean = 0.15;
+  double visCore = 0.7;
+  double visSoft = 1.6;
+  double visAcc = 0.8;
+  double visTurn = 300;
+  double visTurnK = 4;
+  double visTurnMax = 0.35;
+  double visNoLook = 0.5;
+  double visNoLookMin = 85;
+  double visLag = 0.15;
+  double visUnder = 1;
+  double visDeepLean = 4;
+  double visDwell = 0.6;
+  double visRead = 1.0;
+  double visStare = 65;
+  double visLookOff = 0.3;
+  double visHold = 1.2;
   double reachA = 14;  // yd/s2 a defender is taken to close on a throw with, in the quarterback's read (0: at once at top speed, the old read)
   double midContest = 0.85;  // (1 before 2026-11-29's committed pass plays) 0..1: how much of the deep ball's contest radius and tightness a 15 yd throw already has
   double shortPen = 0;  // how much less open a target under 6 yd looks to the quarterback until shortPenT (he reads downfield first)
@@ -1107,6 +1142,12 @@ struct UserInput {
   bool blockJump = false;
   /** A pump fake (the receiver's button tapped twice): consumed by the sim. */
   bool pumpFake = false;
+  /** The quarterback's eyes (Sim/QBVision.h): where the right stick points them (offense frame, length 0..1; under 0.4
+   *  nothing), the keyboard's turn (-1 to his right .. +1 to his left, held), and a receiver to snap them to (a role, the
+   *  look modifier with his button: consumed by the sim). */
+  V2 look{0, 0};
+  double lookTurn = 0;
+  std::string lookTo;
   /** Held (R1): the ball carrier covers the ball up with both arms - far harder to strip, but no moves and a step slower. */
   bool protectBall = false;
   /** Held (L2): the user's defender strafes - square to the line of scrimmage, shuffling and backpedalling with his eyes
@@ -1376,6 +1417,22 @@ class PlaySim {
   bool cycleEligible(int slot, int dir);
   size_t readIdx = 0;
   const Ent* qbLook = nullptr;  // the receiver the quarterback is reading now (zone defenders read his eyes)
+  /** The quarterback's eyes (Sim/QBVision.h, Tune::qbVision): the gaze and its cone, each step (qbEyes.on: in play now). The
+   *  hooks below hand back the play's old numbers whenever qbEyes.on is false. */
+  QbVision qbEyes;
+  /** Vision in play for this play's quarterback now (his knob and his human's setting; the ball his, on a pass, unthrown). */
+  bool visActive() const;
+  /** Where his gaze is (yd ahead of him along it, offense frame). */
+  V2 visPoint(double yd) const;
+  /** How far (deg) receiver r is off his gaze, and the soft edge's cost there (0..1). */
+  double visOffDeg(const Ent* r) const;
+  double visFall(const Ent* r) const;
+  /** The CPU's read: how much less open r looks off his eyes (0 off). */
+  double visReadPen(const Ent* r) const;
+  /** Defender d's read of the eyes: the pull on an underneath zone man toward receiver r (yd; off: zoneEyes for the
+   *  quarterback's read, as before), a deep man's lean across toward the gaze at his target spot (yd; 0 off). */
+  double visZoneEyes(const Ent* d, const Ent* r) const;
+  double visDeepShift(const Ent* d, const V2& tgt) const;
   double readT = 0;
   bool dropDone = false;
   double dropDoneT = 0;  // sim time the QB hit the top of his drop
@@ -1885,6 +1942,12 @@ class PlaySim {
   bool applyUser(Ent* e);
   void thinkIdle(Ent* e);
   void thinkQB(Ent* e, double dt);
+  // ---- the quarterback's eyes (Sim/QBVision.cpp): the step's gaze and cone; a throw's cost fixed at its commit (the turn
+  // added to the wind-up, s) and taken at the release (x the placement error); 0 / 1 when vision is not in play
+  void updateVision(double dt);
+  double visWant(const Ent* q);
+  double visThrowTurn(const Ent* q, const Ent* tgt);
+  double visThrowAcc();
   // ---- the quarterback's actions (QbAct, PlaySim::qbAct)
   /** A new action from where he is now: to `to` over dur s, arriving at speed v1 (yd/s), shoulders at face. */
   void startQbAct(Ent* q, QbAct k, const V2& to, double dur, const V2& v1 = V2{0, 0}, double face = 0, bool cont = false);

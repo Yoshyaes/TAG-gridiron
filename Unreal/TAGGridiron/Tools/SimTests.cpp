@@ -3778,6 +3778,161 @@ int main(int argc, char** argv) {
     check(oOn > oOff, "the protection passed off no more twists than with none: " + std::to_string(oOn) + " against " + std::to_string(oOff));
   });
 
+  // ---------------- the quarterback's eyes (Sim/QBVision.h, Tune::qbVision)
+  t("qb vision: a throw's cost rises smoothly with the angle off the gaze - placement, the head's turn - and the best readers are spared some", [&] {
+    // the shapes: non-decreasing, no cliff (no half degree moves the falloff more than a few hundredths), none at the
+    // centre, all of it far out
+    const Tune& tn = tune();
+    for (double h : {8.0, 18.0, 30.0}) {
+      double last = -1, worstStep = 0;
+      for (double a = 0; a <= 150; a += 0.5) {
+        const double f = vis::fall(a, h, tn.visCore, tn.visSoft);
+        check(f >= last - 1e-12, "the falloff went down at " + fx(a, 1) + " deg (half " + fx(h, 0) + ")");
+        if (last >= 0) worstStep = (std::max)(worstStep, f - last);
+        last = f;
+        check(vis::accMul(tn, f, 0) >= 1 && vis::turnTime(tn, a, f, vis::turnDeg(tn, 70), 0) >= 0, "a cost below none");
+      }
+      check(vis::fall(0, h, tn.visCore, tn.visSoft) == 0 && vis::fall(h * 5, h, tn.visCore, tn.visSoft) == 1, "the falloff's ends");
+      check(worstStep < 0.06, "a cliff in the falloff: " + fx(worstStep, 3) + " in half a degree (half " + fx(h, 0) + ")");
+    }
+    check(vis::noLook(tn, 97) > 0 && vis::noLook(tn, 75) == 0, "the no-look throw: an elite reader is spared some, an average one none");
+    check(vis::halfDeg(tn, 95, 0, 0, false, 1) > vis::halfDeg(tn, 60, 0, 0, false, 1) &&
+              vis::halfDeg(tn, 80, 1, 0, false, 0) < vis::halfDeg(tn, 80, 0, 0, false, 0) && vis::halfDeg(tn, 80, 0, 1, false, 0) < vis::halfDeg(tn, 80, 0, 0, false, 0) &&
+              vis::halfDeg(tn, 80, 0, 0, true, 0) < vis::halfDeg(tn, 80, 0, 0, false, 0) && vis::halfDeg(tn, 80, 0, 0, false, 1) > vis::halfDeg(tn, 80, 0, 0, false, 0),
+          "the cone: wider for a better reader and a clean pocket, narrower under pressure, on the move and hit");
+    // in play: a user's quarterback (Manual) throws to X with his eyes held 0, 1, 2 and 4 half-angles off him, the same
+    // plays each time (the same draws: the miss is the error's draw x its spread). Placement error and the wind-up's length
+    // the committed accuracy factor is the clean measure (after a longer wind-up the plays differ, so the miss is noisy)
+    auto arm = [&](double offHalf, double& err, double& wind, double& mul, int& n) {
+      Rng rng(5150);
+      err = wind = mul = 0;
+      n = 0;
+      for (int k = 0; k < 160; k++) {
+        PlaySim sim(scen(k, "dbl_curls", "nk_c3", rng));
+        sim.setProtection(0, true);
+        sim.pickUserEnt(Side::Off);
+        sim.qbEyes.userMode = 2;
+        Ent* x = sim.offRole("X");
+        if (!x || sim.user != sim.qb) continue;
+        double t0 = -1, at = -1, m = 1;
+        bool asked = false;
+        while (sim.isLive() && sim.t < 5 && !sim.passThrown) {
+          // (the eyes held off him toward the middle of the field)
+          const double ang = angleOf(sub(x->pos, sim.qb->pos));
+          const double side = ang >= 0 ? -1 : 1;
+          sim.input.look = fromAngle(ang + side * offHalf * (std::max)(5.0, sim.qbEyes.halfDeg) * kPi / 180);
+          if (!asked && sim.t > 1.8 && sim.ball.holder == sim.qb) sim.input.throwTo = "X", asked = true;
+          sim.step();
+          if (sim.pendingThrow && t0 < 0) t0 = sim.pendingThrow->t0, at = sim.pendingThrow->at, m = sim.qbEyes.throwAcc;
+        }
+        if (!sim.passThrown || sim.ball.target != x || !sim.ball.targetSpot || t0 < 0) continue;
+        err += dist(*sim.ball.targetSpot, sim.ball.aimNoErr);
+        wind += at - t0;
+        mul += m;
+        n++;
+      }
+      err /= (std::max)(1, n), wind /= (std::max)(1, n), mul /= (std::max)(1, n);
+    };
+    double e0, e1, e2, e4, w0, w1, w2, w4, m0, m1, m2, m4;
+    int n0, n1, n2, n4;
+    arm(0, e0, w0, m0, n0);
+    arm(1, e1, w1, m1, n1);
+    arm(1.5, e2, w2, m2, n2);
+    arm(4, e4, w4, m4, n4);
+    std::printf("       (X thrown to with the eyes 0 / 1 / 1.5 / 4 half-angles off him: spread x%.3f / %.3f / %.3f / %.3f, miss %.3f / %.3f / %.3f / %.3f yd, wind-up %.3f / %.3f / %.3f / %.3f s; %d / %d / %d / %d throws)\n",
+                m0, m1, m2, m4, e0, e1, e2, e4, w0, w1, w2, w4, n0, n1, n2, n4);
+    check(n0 > 80 && n1 > 80 && n2 > 80 && n4 > 80, "too few throws to X");
+    check(m0 < 1.0001 && m1 >= m0 && m2 > m1 && m4 > m2, "the throw's spread did not rise with the angle off the eyes");
+    check(e1 >= e0 * 0.97 && e2 > e1 && e4 > e1, "placement did not worsen with the angle off the eyes");
+    check(e4 > e0 * 1.3, "throwing well off the eyes cost no placement: " + fx(e0, 3) + " -> " + fx(e4, 3));
+    check(w1 >= w0 - 1e-9 && w2 >= w1 - 1e-9 && w4 >= w2 - 1e-9 && w4 > w0 + 0.05, "the head's turn did not lengthen the wind-up with the angle");
+  });
+
+  t("qb vision: a look-off moves a deep safety; off, the eyes move nobody", [&] {
+    // a user's quarterback behind max protection holds the ball 2.4 s, his eyes (Manual) held 40 deg to his left or to
+    // his right: where the deep-zone men stand then, left look against right, the same plays each way
+    auto deepY = [&](double vision, double lookSide, double& meanY, int& n) {
+      const double keep = tune().qbVision;
+      setTune("qbVision", vision);
+      Rng rng(6464);
+      meanY = 0;
+      n = 0;
+      for (int k = 0; k < 120; k++) {
+        PlaySim sim(scen(k, "dbl_curls", "base_c3", rng));
+        sim.setProtection(0, true);
+        sim.pickUserEnt(Side::Off);
+        sim.qbEyes.userMode = 2;
+        sim.input.look = fromAngle(lookSide * 40 * kPi / 180);
+        while (sim.isLive() && sim.t < 2.4) sim.step();
+        if (!sim.isLive() || sim.ball.holder != sim.qb) continue;
+        for (const Ent* d : sim.def)
+          if (d->state == EntState::Zone && PlaySim::deepZone(d->zone)) meanY += d->pos.y - sim.qb->pos.y, n++;
+      }
+      setTune("qbVision", keep);
+      meanY /= (std::max)(1, n);
+    };
+    double yL, yR, yL0, yR0;
+    int nL, nR, nL0, nR0;
+    deepY(1, 1, yL, nL);
+    deepY(1, -1, yR, nR);
+    deepY(0, 1, yL0, nL0);
+    deepY(0, -1, yR0, nR0);
+    std::printf("       (deep-zone men 2.4 s in, across from the quarterback: eyes left %.2f yd, right %.2f yd - a look-off worth %.2f yd; with vision off %.2f / %.2f)\n", yL, yR, yL - yR, yL0,
+                yR0);
+    check(nL > 100 && nR > 100, "too few deep men measured");
+    check(yL - yR > 1.0, "the deep men did not lean with the eyes: " + fx(yL - yR));
+    check(std::fabs(yL0 - yR0) < 1e-9, "the eyes moved the deep men with vision off");
+  });
+
+  t("qb vision: off is the game as before - CPU games at 0 and 1 identical, a user's quarterback set Off identical to no vision; on for the CPU it changes them", [&] {
+    auto gameText = [&](double vision, uint32_t seed) {
+      const double keep = tune().qbVision;
+      setTune("qbVision", vision);
+      League L = createLeague(2027);  // (its own league: the shared one's injuries would move the games)
+      GameOptions o;
+      o.seed = seed;
+      Game g(*L[seed % 32], *L[(seed * 5 + 11) % 32], o);
+      g.simToEnd();
+      setTune("qbVision", keep);
+      std::string s;
+      for (const PlayLog& l : g.log) s += l.desc + "\n";
+      return s;
+    };
+    int changed = 0;
+    for (uint32_t seed : {101u, 202u, 303u}) {
+      const std::string a = gameText(0, seed), b = gameText(1, seed), c = gameText(2, seed);
+      check(a == b, "a CPU game moved with qbVision 1 (seed " + std::to_string(seed) + ")");
+      changed += a != c;
+    }
+    check(changed >= 2, "every quarterback's eyes on (2) changed no CPU game");
+    // a user's quarterback set Off against no vision at all: every play the same, to the bit
+    auto userPlays = [&](double vision, int mode) {
+      const double keep = tune().qbVision;
+      setTune("qbVision", vision);
+      Rng rng(7272);
+      std::string s;
+      for (int k = 0; k < 60; k++) {
+        PlaySim sim(scen(k, k % 2 ? "trips_flood" : "dbl_curls", "nk_c3", rng));
+        sim.pickUserEnt(Side::Off);
+        sim.qbEyes.userMode = mode;
+        bool asked = false;
+        while (sim.isLive() && sim.t < 8) {
+          sim.input.look = V2{0.2, 0.9};
+          if (!asked && sim.t > 1.7 && sim.ball.holder == sim.qb) sim.input.throwTo = "X", asked = true;
+          sim.step();
+        }
+        if (sim.isLive()) sim.endPlay("tackle");
+        char buf[160];
+        std::snprintf(buf, sizeof buf, "%d %.17g %.17g %zu|", sim.result->yards, sim.ball.pos.x, sim.ball.pos.y, sim.events.size());
+        s += buf;
+      }
+      setTune("qbVision", keep);
+      return s;
+    };
+    check(userPlays(0, 1) == userPlays(1, 0), "a user's quarterback with vision set Off played differently from no vision");
+    check(userPlays(0, 1) != userPlays(1, 2), "a user's quarterback's eyes (Manual, held away) changed nothing");
+  });
+
   // ---------------- the rules, every action of many games (Sim/GameInvariants.h)
   t("rules invariants: every action of 360 games keeps score, downs, clock, timeouts, possession, tries, OT legal", [&] {
     // A rule broken here is a sim bug, not noise: a known one stays listed below with its note (it is reported, and does

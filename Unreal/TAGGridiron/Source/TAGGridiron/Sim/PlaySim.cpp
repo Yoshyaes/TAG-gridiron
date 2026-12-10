@@ -350,6 +350,29 @@ bool setTune(const std::string& name, double v) {
   if (name == "reachA") return t.reachA = v, true;
   if (name == "shortPenT") return t.shortPenT = v, true;
   if (name == "zoneEyes") return t.zoneEyes = v, true;
+  if (name == "qbVision") return t.qbVision = v, true;
+  if (name == "visHalf") return t.visHalf = v, true;
+  if (name == "visHalfK") return t.visHalfK = v, true;
+  if (name == "visPress") return t.visPress = v, true;
+  if (name == "visMove") return t.visMove = v, true;
+  if (name == "visHit") return t.visHit = v, true;
+  if (name == "visClean") return t.visClean = v, true;
+  if (name == "visCore") return t.visCore = v, true;
+  if (name == "visSoft") return t.visSoft = v, true;
+  if (name == "visAcc") return t.visAcc = v, true;
+  if (name == "visTurn") return t.visTurn = v, true;
+  if (name == "visTurnK") return t.visTurnK = v, true;
+  if (name == "visTurnMax") return t.visTurnMax = v, true;
+  if (name == "visNoLook") return t.visNoLook = v, true;
+  if (name == "visNoLookMin") return t.visNoLookMin = v, true;
+  if (name == "visLag") return t.visLag = v, true;
+  if (name == "visUnder") return t.visUnder = v, true;
+  if (name == "visDeepLean") return t.visDeepLean = v, true;
+  if (name == "visDwell") return t.visDwell = v, true;
+  if (name == "visRead") return t.visRead = v, true;
+  if (name == "visStare") return t.visStare = v, true;
+  if (name == "visLookOff") return t.visLookOff = v, true;
+  if (name == "visHold") return t.visHold = v, true;
   if (name == "manLagK") return t.manLagK = v, true;
   if (name == "zoneVert") return t.zoneVert = v, true;
   if (name == "zoneUnder") return t.zoneUnder = v, true;
@@ -3033,6 +3056,7 @@ void PlaySim::step(double dt) {
     endPlay("kneel");
     return;
   }
+  updateVision(dt);  // (the quarterback's eyes: Sim/QBVision.cpp)
   for (Ent* e : ents) think(e, dt);
   for (Ent* e : ents) move(e, dt);
   stepMoved_ = true;
@@ -4210,6 +4234,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     const double depthT = predictPos(cur, (std::max)(1.2, arriveT)).x - L;
     double open = openness(cur, e) - (depthT > 15 ? tune().deepReadK + (depthT - 15) * tune().deepReadSlope : 0);
     open -= behindPen(predictPos(cur, arriveT));
+    open -= visReadPen(cur);  // (his eyes not there yet: Sim/QBVision.h)
     // a dump-off five yards behind the line has to make all five back: the deeper behind it, the less it is worth
     // (quick-game throws to a back in the backfield lost yards four times in ten)
     const bool screen = play.type == PlayType::Screen;
@@ -4267,7 +4292,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
       const V2 at = predictPos(r, dist(e->pos, r->pos) / (throwSpeed(e) * 0.85) + 0.3 + windup(e, ThrowKind::Quick, false));
       const double rd = at.x - L;  // where he catches it
       const double o = openness(r, e) + (rd >= 1 && rd < 8 ? 0.4 : rd < 1 ? -tune().outletPen : 0) - (rd > 12 ? tune().hotDeepK + (rd - 12) * tune().hotDeepSlope : 0) - behindPen(at) -
-                       (rd < -1 ? tune().behindHotK * (-rd - 1) : 0);
+                       (rd < -1 ? tune().behindHotK * (-rd - 1) : 0) - visReadPen(r);
       if (o > ho) {
         ho = o;
         hot = r;
@@ -4292,7 +4317,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     Ent* best = nullptr;
     double bo = -99;
     for (Ent* r : reads) {
-      const double o = openness(r, e);
+      const double o = openness(r, e) - visReadPen(r);
       if (o > bo) {
         bo = o;
         best = r;
@@ -4810,7 +4835,8 @@ void PlaySim::commitThrow(Ent* q, Ent* tgt, bool lob, int style, bool shov, bool
   else if (q->speed() >= kMoveThrowV) k = ThrowKind::Move;
   else if (!human && (throwPath == 1 || throwPath == 3)) k = ThrowKind::Quick;
   else if (lob || (tgt && tgt->pos.x - los > 15)) k = ThrowKind::Deep;
-  PendingThrow p{tgt, lob, t + onSteps(windup(q, k, human)), away, style, shov};  // (released on a step of the sim's)
+  // (+ his head's turn to a man off his eyes: Sim/QBVision.cpp, 0 when vision is not in play)
+  PendingThrow p{tgt, lob, t + onSteps(windup(q, k, human) + visThrowTurn(q, tgt)), away, style, shov};  // (released on a step of the sim's)
   p.t0 = t;
   p.kind = k;
   p.tgt0 = tgt;
@@ -5050,7 +5076,7 @@ void PlaySim::throwBall(Ent* q, Ent* tgt, bool lob, int style, int shovelAt) {
   // placement error grows faster than linearly past 20 yards: deep balls are dropped in a bucket, not darted
   const double deepK = D > 20 ? 1 + (D - 20) * tune().deepErr : 1;
   const double abilAcc = (D >= 20 ? q->fx.deepAcc : q->fx.shortAcc) * (abilOn_ ? tune().abilAcc : 1.0);
-  const double sd = (tune().accBase + (std::max)(0.0, 99 - depthAcc) * tune().accSlope) * (0.5 + D / 19) * (1 + tune().accMidK * clamp((D - 12) / 10, 0.0, 1.0)) * deepK * onRun * poise * weather * (1 + q->p->fatigue * 0.2) * abilAcc * (hitThrow_ ? kHitThrowErr : 1.0);
+  const double sd = (tune().accBase + (std::max)(0.0, 99 - depthAcc) * tune().accSlope) * (0.5 + D / 19) * (1 + tune().accMidK * clamp((D - 12) / 10, 0.0, 1.0)) * deepK * onRun * poise * weather * (1 + q->p->fatigue * 0.2) * abilAcc * (hitThrow_ ? kHitThrowErr : 1.0) * visThrowAcc();
   {
     const double nx = rng.normal(0, sd * 0.9);
     const double ny = rng.normal(0, sd);
@@ -5881,7 +5907,8 @@ void PlaySim::thinkZone(Ent* e) {
     double dd = deep ? std::fabs(r->pos.y - spot.y) : dist(r->pos, spot);
     // eyes on the quarterback: the receiver he is looking at pulls an underneath defender his way (once the drop is
     // under way: a look at the snap is not yet a throw)
-    const double eyes = !deep && r == qbLook && t > 1.0 ? tune().zoneEyes : 0;
+    // (vision in play: the man the eyes were on his reaction ago, if he faces them - Sim/QBVision.cpp)
+    const double eyes = !deep && t > 1.0 ? visZoneEyes(e, r) : 0;
     if (dd > radius + eyes) continue;
     dd -= eyes;
     if (deep && r->pos.x < los + 5) continue;
@@ -5914,6 +5941,8 @@ void PlaySim::thinkZone(Ent* e) {
     // eyes on QB: drift toward where the QB is looking (crudely: current read)
     tgt = spot;
   }
+  // a deep man reads the quarterback's eyes: he leans toward where the gaze crosses his depth (0 when vision is not in play)
+  if (deep) tgt.y += visDeepShift(e, tgt);
   // play action: the run fake read as a run. Underneath defenders fill downhill toward the back's gap, a safety takes his
   // false steps up; each comes back to his drop once his read catches up (fakeBite: his play recognition and reaction -
   // a sharp linebacker for a beat past the pull, a poor one well after it). It was the underneath men only, a 2 yd
