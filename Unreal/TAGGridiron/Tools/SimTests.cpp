@@ -1569,6 +1569,16 @@ int main(int argc, char** argv) {
     const Pair pairs[] = {{Move::Juke, Move::Spin, -1}, {Move::Juke, Move::Juke, -1}, {Move::Juke, Move::Juke, 1}, {Move::Spin, Move::Spin, 1},
                           {Move::Truck, Move::StiffArm, 1}, {Move::Hurdle, Move::Juke, 1}};
     check(moveChainT(Move::Juke, Move::Spin, false) < 0.6 - 0.2 && moveChainT(Move::Spin, Move::Spin, true) > 0.6, "the table's flow and its repeat");
+    // (a league of its own: the shared one carries the injuries of the games before - see the block scenes test)
+    const League own = createLeague(2027);
+    auto scrimmage = [&own](uint32_t seed, int a, int b) {
+      GameOptions o;
+      o.seed = seed;
+      auto g = std::make_unique<Game>(*own[a], *own[b], o);
+      g->phase = GamePhase::Scrimmage;
+      g->ballOn = 35;
+      return g;
+    };
     auto firstStart = [&](int seed, Move a, Move b, double side, bool user, double& at) {
       auto g2 = scrimmage(seed, seed % 32, (seed + 9) % 32);
       auto s2 = user ? g2->makePlay(*playById("dbl_iz"), *defById("base_c3"), Side::Off) : g2->makePlay(*playById("dbl_iz"), *defById("base_c3"));
