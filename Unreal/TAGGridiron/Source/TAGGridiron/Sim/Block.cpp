@@ -436,6 +436,7 @@ void PlaySim::doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toG
 
 void PlaySim::doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw) {
   gBk.sheds[passPro ? 0 : 1]++;
+  shedNotes.push_back(ShedNote{d, m, passPro, t});
   (passPro ? gBk.passEngT : gBk.runEngT).push_back(blockers[0]->engT);
   if (passPro && cfg.offPlay && cfg.offPlay->type != PlayType::Run) gBk.passWinT.push_back(t);
   if (ball.mode != BallMode::Snap) {

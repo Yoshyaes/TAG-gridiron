@@ -263,6 +263,19 @@ struct Tune {
   double switchBy = 1.5;
   double helpPen = 5;        // a pass-pro double team: how much the second blocker takes off the rusher (skill points)
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
+  // the CPU's pass rush moves through the user's contest (Sim/Trenches.cpp; Research/EAGameplay/04 A4). > 0: a CPU rusher
+  // comes off his block only by a move he wins - the fitted shed hazard gathered since his last move is the base of its
+  // odds (1 - exp(-H x exp(cpuMoveW (x - cpuMoveX0))), x the move's matchup as PlaySim::moveOdds rates a user's press);
+  // he tries the first cpuMoveT0 s into the rep, the next cpuMoveGap s on (to a half more), while his energy lasts (the
+  // user's costs), at once with the quarterback in reach; a blocker reads a kind of move tried on him: moveAdapt logit a
+  // time (the user's presses too). 0: the hazard decides the win and the moves are shown, as before. (200 games x 4 seeds:
+  // fit loss 1.107 -> 0.771 on 11/29/41, held-out 53 1.024 -> 0.505; sacks a team game 2.95 -> 2.48, pressured 31.8 -> 29.4 %)
+  double cpuMoves = 1;
+  double cpuMoveW = 0.5;
+  double cpuMoveX0 = -0.6;
+  double cpuMoveT0 = 0.5;
+  double cpuMoveGap = 0.9;
+  double moveAdapt = 0.5;
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
   // where the blocker has the angle. A defender already past the blocker's hip (more than levHip yd beyond his middle on
   // his line to the defender's goal - the quarterback, the ball) is not blocked: the blocker gets a hand on him at most (levGrabHold of
@@ -708,6 +721,8 @@ class Ent {
   std::string lastMove;   // the last move tried, and when, and whether it won
   double lastMoveT = -9;
   bool lastMoveWon = false;
+  double rushHaz = 0;          // (Tune::cpuMoves) the shed hazard gathered since his last move
+  int seenPow = 0, seenFin = 0;  // (Tune::cpuMoves) power / finesse moves tried on this blocker this play
   /** Win rates (ESPN's PRWR / PBWR; telemetry only, PlaySim::noteWinReps): in the first 2.5 s of a dropback that is not a
    *  screen, a rusher rushed (wrIn), was blocked (wrEng), beat his block (wrBeat) or came free at the quarterback with
    *  nobody on him (wrFree); a pass blocker blocked (wrIn), had a man (wrEng), was beaten (wrBeat). wrCls: a rusher's 0
@@ -1347,6 +1362,26 @@ class PlaySim {
   /** The user's engaged rusher tries a move (see Ent::rushEnergy): won, he sheds the block; stoned, he stalls and loses
    *  more energy. False when he is not engaged or still recovering from the last one. */
   bool rushMove(Ent* d, const std::string& move);
+  /** One rush move's odds (logit) against the men on him - the contest a user's press and (Tune::cpuMoves) a CPU rusher's
+   *  moves both go through: the move's skill against the blocker's answer to it, his power worn, the rusher tired, the
+   *  same move again, a second blocker, the blocker's read of the kind of move (Sim/Trenches.cpp). */
+  double moveOdds(const Ent* d, const std::vector<Ent*>& blockers, const std::string& move, bool tired) const;
+  /** Every move tried this play, in order (a user's press and a CPU's): who, the move, won, when. */
+  struct RushTry {
+    const Ent* d = nullptr;
+    std::string move;
+    bool won = false, user = false;
+    double t = 0;
+  };
+  std::vector<RushTry> rushTries;
+  /** Every block shed this play (doShed): the defender, the move it was given, a pass rep or not, when. */
+  struct ShedNote {
+    const Ent* d = nullptr;
+    std::string move;
+    bool passPro = false;
+    double t = 0;
+  };
+  std::vector<ShedNote> shedNotes;
   /** After the whistle: a pass dead in the air (out of bounds, past the end line) flies on until it lands. */
   void coastBall(double dt);
   /** A punt's two units from the snap to the catch (see PlaySim.cpp). False: the man is left to the ordinary return code. */
@@ -2046,6 +2081,10 @@ class PlaySim {
   /** The pass rush / block shedding move that beat this blocker (presentation: "swim", "rip", "club", "spin",
    *  "bull", "longarm", "diprip"). Deterministic: does not draw from the rng. */
   const char* shedMove(const Ent* d, const Ent* b, bool passPro, double push) const;
+  /** (Tune::cpuMoves) a CPU pass rusher's rep this tick: the hazard gathered, a move tried when one is due and the
+   *  contest rolled - won, off his block (a scene, as ever); stoned, shown (Sim/Trenches.cpp). cpuMovePick: the move. */
+  void cpuRush(Ent* d, const std::vector<Ent*>& blockers, double lambda, const V2& toGoal, bool holderNear, bool scene, double push, double dt);
+  const char* cpuMovePick(const Ent* d, const std::vector<Ent*>& blockers, double push) const;
   double pancakeRoll(const Ent* d) const;
   /** Win rates (telemetry): the window they are counted in (the first 2.5 s of a dropback that is not a screen, the ball
    *  still in the quarterback's hands), each tick's note of who is rushing, blocking and free, and a pass rusher off his

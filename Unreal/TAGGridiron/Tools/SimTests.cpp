@@ -1069,6 +1069,42 @@ int main(int argc, char** argv) {
     std::printf("    (%d rushers, %d unblocked by the call)\n", n, unb);
   });
 
+  // the CPU's pass rush through the user's contest (Tune::cpuMoves, Sim/Trenches.cpp): every pass-rush shed is a move the
+  // rusher won, and it is the move the shed carries (before: the hazard's shed, its move a label picked after the fact)
+  t("rush contest: the move recorded on a shed is the move that won (Tune::cpuMoves)", [&] {
+    struct Keep {
+      double was = tune().cpuMoves;
+      ~Keep() { setTune("cpuMoves", was); }
+    } keep;
+    setTune("cpuMoves", 1);
+    auto g = scrimmage(65, 8, 9);
+    const char* plays[] = {"dbl_mesh", "trips_flood", "dbl_curls", "trips_dagger", "dbl_slants"};
+    const char* calls[] = {"nk_c0", "base_c3", "nk_c1", "nk_c3"};
+    int sheds = 0, tries = 0, wins = 0;
+    std::map<std::string, int> moves;
+    for (int i = 0; i < 160; ++i) {
+      const OffPlay* op = playById(plays[i % 5]);
+      const DefCall* dc = defById(calls[(i / 5) % 4]);
+      if (!op || !dc) continue;
+      auto s = g->makePlay(*op, *dc, std::nullopt, (i / 20) % 2 != 0);
+      s->runToEnd();
+      for (const PlaySim::RushTry& r : s->rushTries) tries++, wins += r.won, moves[r.move]++;
+      for (const PlaySim::ShedNote& sh : s->shedNotes) {
+        if (!sh.passPro || sh.move == "release") continue;  // (a rep let go at a catch away from the quarterback: no rush win)
+        const PlaySim::RushTry* last = nullptr;
+        for (const PlaySim::RushTry& r : s->rushTries)
+          if (r.d == sh.d && r.t <= sh.t + 1e-9) last = &r;
+        check(last != nullptr, "a pass rush shed (" + sh.move + " at " + fx(sh.t) + " s) with no move tried before it");
+        check(last->won && last->move == sh.move, "shed as " + sh.move + " at " + fx(sh.t) + " s, but his last move was " + last->move + (last->won ? " (won)" : " (stoned)"));
+        sheds++;
+      }
+    }
+    check(sheds > 30 && tries > sheds, "too few sheds / moves: " + std::to_string(sheds) + " / " + std::to_string(tries));
+    // (the moves vary: none of them is most of the CPU's)
+    for (auto& kv : moves) check(kv.second * 2 < tries, kv.first + " is " + std::to_string(kv.second) + " of " + std::to_string(tries) + " moves");
+    std::printf("    (%d sheds, %d moves, %d won)\n", sheds, tries, wins);
+  });
+
   t("protection: a slide blocks gaps, the Mike called is the line's, reset is the old rule", [&] {
     auto g = scrimmage(64, 6, 7);
     auto names = [](const PlaySim& s) {
