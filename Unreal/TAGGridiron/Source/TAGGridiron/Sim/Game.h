@@ -70,6 +70,9 @@ struct PlayLog {
   std::string desc;
   PerTeam<int> score;
   LogTag big = LogTag::None;
+  // what decided the play, from the sim's own numbers (PlayResult::contactWhy: the tackles' odds and a player's grades);
+  // beside the line, not in it (the line is the golden digest's)
+  std::string why;
 };
 
 /** Ball flight for the renderer, offense frame of the kicking team. */
@@ -145,6 +148,7 @@ class Game {
   StatBook stats;
   PerTeam<TeamLine> team;
   std::vector<PlayLog> log;
+  std::string playWhy_;  // (the play being logged: its PlayLog::why, given to its first line that is not Info)
   Weather weather;
   Rng rng;
   std::optional<TeamKey> userTeam;

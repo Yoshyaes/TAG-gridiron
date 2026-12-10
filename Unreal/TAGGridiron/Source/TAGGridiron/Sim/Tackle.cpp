@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 
+#include "ContactGrade.h"
 #include "PlaySim.h"
 #include "TackleCaps.h"
 
@@ -137,6 +138,7 @@ struct TkStats {
   long commits = 0, meetings = 0, recommits = 0, changed = 0, cancelled = 0, contacts = 0, noFit = 0, now = 0, gangs = 0, maskMiss = 0, faceHead = 0, faceHeadQb = 0;
   long secureHeld = 0, secureNotNow = 0;  // meetings on a man securing his catch (contact held to it); arms / dives not made on him then
   std::map<std::string, long> why, fate, kind;
+  std::map<std::string, long> grade, late;  // players' presses graded at their contacts ("<move> <band> <result>"); presses inside the freeze
   std::vector<double> resCar, resBy, resByNow, resArm, resDive, resReach, fitErr, lead, spotT, downBy;
   static double pct(std::vector<double> v, double q) {
     if (v.empty()) return 0;
@@ -154,6 +156,12 @@ struct TkStats {
     for (auto& kv : fate) std::printf(" %s %ld", kv.first.c_str(), kv.second);
     std::printf("\n  capture kinds:");
     for (auto& kv : kind) std::printf(" %s %ld", kv.first.c_str(), kv.second);
+    if (!grade.empty() || !late.empty()) {
+      std::printf("\n  players' presses graded:");
+      for (auto& kv : grade) std::printf(" [%s] %ld", kv.first.c_str(), kv.second);
+      std::printf("\n  pressed inside the freeze:");
+      for (auto& kv : late) std::printf(" [%s] %ld", kv.first.c_str(), kv.second);
+    }
     std::printf("\n  at the contact, off the committed place (yd): carrier p50 %.3f p90 %.3f p99 %.3f max %.3f; tackler off the capture's relation, run to it (%zu) p50 %.3f p90 %.3f p99 %.3f max %.3f, committed where he was (%zu) p50 %.3f p90 %.3f max %.3f\n",
                 pct(resCar, 0.5), pct(resCar, 0.9), pct(resCar, 0.99), pct(resCar, 1), resBy.size(), pct(resBy, 0.5), pct(resBy, 0.9), pct(resBy, 0.99), pct(resBy, 1),
                 resByNow.size(), pct(resByNow, 0.5), pct(resByNow, 0.9), pct(resByNow, 1));
@@ -401,6 +409,8 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   if (c->move != Move::None && c->moveOn(c->move)) x += c->fx.moveAdj;
   if (isSack) x += d->fx.sackFinish + c->fx.qbEscape;
   if (abilOn_) x += tune().abilTackle;
+  // a player's press graded (Sim/ContactInput.inl): its timing and angle scale what the move's window gave the roll
+  if (const double gs = tkGradeRoll(k, d, c, Pc, facing, bt + nr * dt, arm, dive, isSack); gs != 0) x += gs;
   const double p = sigmoid(x);
   if (first && tackleLog) tackleLog->push_back(TackleLogEntry{p, facing, dive, arm, gang, c->pos.x - los, vc, c->move != Move::None && c->moveOn(c->move)});
   Move won = Move::None;
@@ -438,7 +448,8 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
       if (o != d && o->free() && o->capIdx < 0 && dist(add(o->pos, scale(o->vel, nr * dt)), Pc) < 2.2) help++, helper = helper ? helper : o;
     if (!isSack && vComb.x * gd > -1) {
       const double mu = tune().driveBase + (c->r().breakTackle * 0.5 + c->r().strength * 0.5 - d->r().tackling) * 0.025 + (mc - md) * 0.012 + vc * 0.07 - help * 0.55 -
-                        (facing > 0.3 ? 0.25 : 0) - (d->moveOn(Move::Cut) ? 0.8 : 0) + (c->moveOn(Move::Truck) && facing > 0.2 ? 0.5 : 0) + c->fx.driveAdd - d->fx.stopDrive;
+                        (facing > 0.3 ? 0.25 : 0) - (d->moveOn(Move::Cut) ? 0.8 : 0) + (c->moveOn(Move::Truck) && facing > 0.2 ? 0.5 : 0) + c->fx.driveAdd - d->fx.stopDrive +
+                        grade::driveAdd(k.grBy);
       drive = clamp(nK(k.key, 3, mu, 0.75), 0, 4);
     }
     if (strip) drive = 0;
@@ -459,7 +470,8 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
       }
       drive = (std::min)(drive, tHelp * pileV);
     }
-    if (d->moveOn(Move::Hit) && facing > -0.3 && !isSack) {
+    // (a player's hit stick graded poor is no big hit: it lands, without the power)
+    if (d->moveOn(Move::Hit) && facing > -0.3 && !isSack && (k.grBy.band == grade::None || k.grBy.q >= grade::kBigQ)) {
       drive = 0;
       fall = (std::min)(fall, 0.2) - 0.4;
       bigHit = true;
@@ -469,6 +481,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     if (drive > 0.4 && !cfg.kick && !help && tune().wrapBreak > 0) {
       double pb = tune().wrapBreak + (c->r().breakTackle - 70) * 0.004 + (c->r().strength - d->r().tackling) * 0.002 + (arm ? 0.05 : 0) + c->fx.wrapBreak;
       if (c->userControlled) pb *= (inputOf(c).juke || inputOf(c).stickMove != Move::None || c->move != Move::None) ? 2.2 : 0.5;
+      if (k.grBy.move == static_cast<int>(Move::Wrap)) pb *= grade::kWrapBreakK;
       if (uK(k.key, 4) < clamp(pb, 0.005, 0.3)) fate = 3;
     }
     target = fall + drive;
@@ -476,16 +489,19 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     if (fate == 1) {
       // a fumble at the hit (finishTackle's odds), or the second man's punch at the ball while the first holds him up
       const double hit = (md * vd) / 900;
-      const double moveF = (d->moveOn(Move::Hit) ? 2.4 : 1) * (c->moveOn(Move::Spin) ? 1.5 : 1) * (c->moveOn(Move::Hurdle) && !dive ? 1.8 : 1) * (strip ? 4.5 : 1) *
+      // (a player's tackling press: its own share - the hit stick's by its grade, Sim/ContactGrade.h)
+      const double hitF = k.grBy.move != 0 ? grade::fumbleK(k.grBy) : d->moveOn(Move::Hit) ? 2.4 : 1;
+      const double moveF = hitF * (c->moveOn(Move::Spin) ? 1.5 : 1) * (c->moveOn(Move::Hurdle) && !dive ? 1.8 : 1) * (strip ? 4.5 : 1) *
                            (c->protecting ? 0.25 : 1);
       const double pf = 0.0118 * std::exp((70 - c->r().carrying) / 16) * (0.6 + hit) * (isSack ? 3.5 : 1) * (cfg.weather.precip != Precip::None ? 1.3 : 1) *
                         (cfg.kick ? 0.12 : 1) * moveF * c->fx.fumble * d->fx.hitFumble * tune().fumbleK;
+      k.tkPf = pf, k.tkPfHit = hitF;
       fumbleIt = uK(k.key, 6) < pf && !(isSack && uK(k.key, 7) < 0.3);
       if (!fumbleIt && helper && drive > 0.4 && uK(k.key, 5) < 0.03 + (helper->r().tackling - 70) * 0.0006) fumbleIt = true;
     }
   }
   // a miss: through contact (his move, his power) or never touched (a dive, a whiff)
-  if (fate == 3 && (dive || (won == Move::None && uK(k.key, 8) < 0.4))) fate = 2;
+  if (fate == 3 && (dive || (won == Move::None && uK(k.key, 8) < grade::whiffShare(k.grBy)))) fate = 2;
   // (a hit as he throws stays one while his throw is on - a bump re-basing his action re-picks the contact's step, and that
   // turned 4 back into a sack, 3f; tkContact makes it a sack at the hit if he held it)
   if (keep && !(k.keepFate == 4 && fate == 1 && !pendingThrow)) fate = k.keepFate;
@@ -603,6 +619,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   k.tkArm = arm, k.tkDive = dive, k.tkBig = bigHit, k.tkSack = isSack && (fate == 1 || fate == 4), k.tkFumble = fumbleIt, k.tkStrip = strip;
   k.tkT = bt + bestN * dt;
   k.tkCommitT = t;
+  if (!keep) k.tkP = p;  // (the odds its fate was rolled with: a kept fate keeps them)
   k.tkProtect = c->protecting;  // (the roll above read it: the tackle's odds +0.15, the fumble's x0.25)
   bool human = c->userControlled || d->userControlled || (assist && assist->userControlled);
   k.tkFreezeT = human ? (std::max)(bt, k.tkT - tune().tkFreezeHuman) : bt;
@@ -738,6 +755,7 @@ void PlaySim::tkContact(TackleCommit& k) {
     tkCancel(k, "ball gone");
     return;
   }
+  tkGradeEvents(k);  // (a player's press in it: its grade and the reason, for his marker - Sim/ContactInput.inl)
   // the quarterback's own decision inside the window: the throw started (now a hit as he throws), or held (a sack)
   if (k.tkFate == 1 && k.tkSack && pendingThrow && t >= pendingThrow->at - kArmFwdTk - 1e-9) {
     k.tkFate = 4, k.tkRev++, k.tkWhy = "qb threw";
@@ -921,6 +939,7 @@ void PlaySim::tackleStep() {
       nk.tkFate = k->tkFate, nk.tkBy = k->tkBy, nk.tkClip = k->tkClip, nk.tkAssist = k->tkAssist;
       nk.keepFate = std::string(why) == "user" ? 0 : k->tkFate;
       nk.prevClip = k->tkClip;
+      nk.tkP = k->tkP;
       gTk.recommits++;
       const bool canRun = d && !d->engaged && d->stun <= 0 && d->state != EntState::Down && d->capIdx < 0;
       if (canRun && tkMeet(nk, d, c, n0, k->tkArm, k->tkDive, n0 <= 1)) {
@@ -929,6 +948,7 @@ void PlaySim::tackleStep() {
           nk.tkWhy = why;
           gTk.why[why + std::string(nk.tkFate != k->tkFate || nk.tkAssist != k->tkAssist ? " (fate)" : " (capture)")]++;
         }
+        tkCarryLate(*k, nk);  // (a press inside the freeze stands through a bump's re-commit)
         *k = nk;
       } else if (k->tkT - t <= kLateBlock + 1e-9 && std::string(why) != "user") {
         // (inside the last kLateBlock s the meeting stands as it was: a bump that late is taken out over the capture's first
@@ -954,7 +974,7 @@ void PlaySim::tackleStep() {
     if (d->state == EntState::Down || d->capIdx >= 0 || d->stun > 0 || d->tackleCd > 0 || tkOpen(d)) continue;
     const double dd = dist(d->pos, c->pos);
     const double range = c->radius + d->radius + (d->userControlled && inputOf(d).dive ? 1.0 : qbPocket ? 0.3 : tune().tackleReach) +
-                         (d->moveOn(Move::Hit) ? 0.6 : d->moveOn(Move::Cut) ? 0.4 : 0);
+                         (d->moveOn(Move::Hit) ? 0.6 : d->moveOn(Move::Cut) ? 0.4 : d->moveOn(Move::Lunge) ? grade::kLungeReach : d->moveOn(Move::Wrap) ? grade::kWrapReach : 0);
     if (d->engaged) {
       // a blocked man gets an arm free now and then (a hazard per second, not a per-tick roll; against a runner the
       // shed-and-tackle stays per tick), on his free side only - then the arm tackle, at once
@@ -995,3 +1015,6 @@ void PlaySim::tackleStep() {
 }
 
 }  // namespace tag
+
+// a player's press in the hit, graded (the members above call it; it reads this file's draws)
+#include "ContactInput.inl"
