@@ -2779,12 +2779,16 @@ int main(int argc, char** argv) {
     std::unique_ptr<PlaySim> s;
     Ent* x = nullptr;  // (the user's man: the receiver thrown to, or the defender taken)
   };
+  // (each test on a league of its own, as created: the shared one carries the injuries of every game the tests before
+  // played, so these came out one way alone and another in the full run)
+  std::unique_ptr<League> upL;
+  auto upFresh = [&] { upL = std::make_unique<League>(createLeague(2027)); };
   // the user throws to X (with a lead on the stick) and takes X; no sim: no pass to him on this seed
   auto userPass = [&](uint32_t seed, const char* playId, const char* defId, const V2& lead) {
     UPass u;
     GameOptions o;
     o.seed = seed;
-    u.g = std::make_unique<Game>(*league[10], *league[11], o);
+    u.g = std::make_unique<Game>(*(*upL)[10], *(*upL)[11], o);
     u.g->phase = GamePhase::Scrimmage;
     u.g->ballOn = 30;
     u.s = u.g->makePlay(*playById(playId), *defById(defId), Side::Off);
@@ -2809,7 +2813,7 @@ int main(int argc, char** argv) {
     UPass u;
     GameOptions o;
     o.seed = seed;
-    u.g = std::make_unique<Game>(*league[12], *league[13], o);
+    u.g = std::make_unique<Game>(*(*upL)[12], *(*upL)[13], o);
     u.g->phase = GamePhase::Scrimmage;
     u.g->ballOn = 30;
     u.s = u.g->makePlay(*playById("dbl_curls"), *defById(defId), Side::Def);
@@ -2840,6 +2844,7 @@ int main(int argc, char** argv) {
   };
 
   t("user pass: the press is graded by its timing - full just before the freeze, less early, nothing after it", [&] {
+    upFresh();
     int n = 0, m = 0, perfOk = 0, earlyOk = 0, lateOk = 0, termOk = 0;
     double pNone = 0, pPerf = 0, pEarly = 0;
     for (uint32_t seed = 71; seed < 400 && n < 16; seed++) {
@@ -2868,6 +2873,7 @@ int main(int argc, char** argv) {
   });
 
   t("user pass: the catch type picks the catch - possession surer and slower, run after the catch the other way, no layout on either", [&] {
+    upFresh();
     int n = 0, m = 0, caught = 0, diveBad = 0;
     double p[4] = {0, 0, 0, 0}, k[4] = {0, 0, 0, 0}, sp[4] = {0, 0, 0, 0};
     int shoulder[4] = {0, 0, 0, 0};
@@ -2918,6 +2924,7 @@ int main(int argc, char** argv) {
   });
 
   t("user pass: the lead on the stick moves the aim before the quarterback's error; a CPU quarterback's is never led", [&] {
+    upFresh();
     int n = 0, exact = 0, errOn = 0, over = 0;
     const V2 dirs[3] = {V2{1, 0}, V2{-1, 0}, V2{0, 1}};
     for (uint32_t seed = 71; seed < 300 && n < 30; seed++) {
@@ -2958,6 +2965,7 @@ int main(int argc, char** argv) {
   });
 
   t("user pass: a defender's swat never picks it and breaks up the most, a pick picks it at more risk of the catch", [&] {
+    upFresh();
     int n = 0, swatInt = 0, pbu[3] = {0, 0, 0}, ints[3] = {0, 0, 0};
     const BallPlay kinds[3] = {BallPlay::Plain, BallPlay::Swat, BallPlay::Pick};
     for (uint32_t seed = 1; seed < 900 && n < 60; seed++) {
@@ -2986,6 +2994,7 @@ int main(int argc, char** argv) {
   });
 
   t("user pass: a knock-out at the catch is committed with its odds, drawn on the man at the catch, and never comes on a CPU play", [&] {
+    upFresh();
     // (knock-outs forced for the mechanics: every contested catch near enough is one)
     const double keepB = tune().koBase;
     setTune("koBase", 8);
