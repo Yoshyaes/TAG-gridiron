@@ -109,6 +109,10 @@ struct Tune {
   double contested = 0.51;  // (0.45 before 2026-11-29) catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
   double breakdownBase = 1.32;  // pursuit breakdown: speed over the carrier's
   double breakdownK = 1.98;  // ... per yard away
+  // fast and quick (Research/EAGameplay 05 Adopt 5; Sim/Carrier.cpp quickAtSpeed): at speed, braking, cornering and the
+  // grip ceiling take 0.05 yd/s2 an agility point over 50 for a back, receiver or defensive back (0.04 a linebacker, tight
+  // end or quarterback, 0.03 a lineman) and 0.01 a lb under 215 (over it, less); 0 - the old law, 0.03 a point for all
+  double quickLaw = 0;
   double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch;
                             // 0.33 until 2026-12-02: with no tackle's contact before the catch is secured (catchSecure) the man
                             // hit at the catch ran on 0.3 s - YAC 4.89 -> 5.15, YPA 7.09 -> 7.31 (the gain on catches at under
@@ -144,6 +148,11 @@ struct Tune {
                               // (the back runs at the quarterback and takes it at his hip, standing; A/B and Tools/HandoffCal)
   double meshTempo = 0.72;    // x top speed the back runs to the mesh at (he takes it at a run; 0.8 on a stretch)
   double meshArm = 0.9;       // yd from the quarterback to the back's path at the exchange (hip to hip 0.6-1.0 m in the pack's handoffs)
+  // the zone read's end (Sim/Carrier.cpp readEndSqueezes): 1 - he reads the play for his reaction time from the snap,
+  // then squeezes the back or stays for the quarterback by the call (a QB spy stays), the quarterback's legs, the back's
+  // path at his gap and his own play recognition (the snap's draw as before, now on his odds); 0 - the old coin flip at
+  // the snap
+  double readEnd = 0;
   double lbFill = 0.0;        // run keys: a linebacker fills downhill on run blocks before the handoff (x his top speed; 0: keyed on the handoff)
   double lbKeyT = 0.15;       // ... s after his reaction time
   double pursueAvoid = 1.0;   // pursuers steer around bodies in their path (look-ahead 1.5 + 2x this yd; 0: straight at the ball)
@@ -514,8 +523,10 @@ const char* animName(Anim a);
  *  arm (a hand to the chest of a man coming from the side), a hurdle (over a man going low). A defender's: the hit
  *  stick (a lunge into the carrier for a big hit: it stops him dead and jars the ball, a whiff leaves him on the turf)
  *  and the cut (a low tackle at the legs: it beats a truck, a hurdle beats it). Each is live for a fraction of a
- *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. */
-enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut };
+ *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. The stutter (a
+ *  user's carrier only, Sim/Carrier.cpp): a gather that breaks the men closing on him down and makes his next move,
+ *  inside half a second, a bigger one; it changes no tackle odds itself. */
+enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut, Stutter };
 const char* moveName(Move m);
 double moveWindow(Move m);
 
@@ -686,6 +697,10 @@ class Ent {
   double moveT = 9;
   double moveSide = 0;  // +1 = to his left (the offense frame's +y as he faces), -1 right
   bool moveOn(Move m) const { return move == m && moveT < moveWindow(m); }
+  /** The stutter (Sim/Carrier.cpp): a carrier's next move before setupUntil (sim s) is a bigger one; a pursuer he set up is
+   *  broken down, closing at the carrier's pace, until gatherUntil. -1: none (never set without a user's stutter). */
+  double setupUntil = -1;
+  double gatherUntil = -1;
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
   double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
   // the sim time his catch of a pass (or his pick) is secured - the ball in to his body, Tune::catchSecure s after the
@@ -1099,6 +1114,9 @@ struct UserInput {
   std::string rushMove;
   /** The quarterback throws it away (out of bounds, over everyone): consumed by the sim. */
   bool throwAway = false;
+  /** The zone read: the quarterback pulls it (keeps it) - pressed in the window before the read (PlaySim::optionWindow);
+   *  no press, he gives it to the back. Consumed by the sim. */
+  bool optionKeep = false;
   /** The pass the user throws (Madden's): 0 bullet (button held), 1 lob / touch (tapped), 2 high (L1), 3 low (L2). A
    *  throw to a man a few yards away is a shovel whatever was asked. */
   int passStyle = 0;
@@ -1547,6 +1565,11 @@ class PlaySim {
   /** Start a highlight-stick move (false if he can't now: no ball, a move still on, down, engaged). side 0 = the sim
    *  picks (a juke away from the tackler, a stiff arm toward him). */
   bool startMove(Ent* e, Move m, double side = 0);
+  /** The stutter's set-up (Sim/Carrier.cpp): the free men closing on the carrier c, near and facing him, break down for a
+   *  beat their play recognition sets, and his next move inside the window is a bigger one (Ent::setupUntil). */
+  void stutterSetUp(Ent* c);
+  /** A pursuer e that c's stutter broke down: the speed he closes at (sp: what he would have). */
+  double stutterGather(const Ent* e, const Ent* c, double sp) const;
   /** The highlight: the move that suits this carrier against the man about to tackle him (Move::None if nobody is
    *  close), and that man. A power back trucks a man in front, an elusive one spins him; a man coming from the side
    *  gets the stiff arm, a man going low gets hurdled. */
@@ -1562,6 +1585,12 @@ class PlaySim {
   /** Slot s's man steers by b on the steps his stick drives him (b.on false: the sim's law). Set before each step: a man
    *  switched to has none until it is set. False when the slot has no man. */
   bool setUserSteer(int slot, const SteerBoost& b);
+  /** The zone read with a human on the quarterback (Sim/Carrier.cpp): his keep press counts now (the window before the
+   *  read at the mesh; no press, he gives it), and whether he has pressed. */
+  bool optionWindow() const;
+  bool optionPulled() const { return userPull_; }
+  /** The zone read's end: squeezing the back now (false: staying for the quarterback, or still reading it). */
+  bool readEndSqueezing() const { return endSqueeze_; }
   /** The user quarterback's pass in its windup (the throw started on the press): its type (UserInput::passStyle's: 0
    *  bullet, 1 lob / touch, 2 high, 3 low), lobbed or not, and not to leave before sim time minAt (a press that may still
    *  turn out a tap; ignored for a shovel, and < 0 for none). False when there is no such pass to change. */
@@ -1716,6 +1745,9 @@ class PlaySim {
   /** The man the run's direction gives a relative label ("PG", "BT", ...) or the role itself. */
   Ent* jobMan(const std::string& who) const;
   bool endSqueeze_ = false;  // the zone read's end: squeezes the back (true) or plays the quarterback (false)
+  double endRoll_ = 0;       // ... the snap's draw for it, and when he decides (Tune::readEnd; -1 decided)
+  double endReadT_ = -1;
+  bool userPull_ = false;    // a human quarterback pressed to keep it in the read's window (UserInput::optionKeep)
   bool readDone_ = false;
   double keepAim_ = 0;       // the quarterback's aim when he keeps it (y)
   Ent* rpoRecv_ = nullptr;
@@ -1723,6 +1755,8 @@ class PlaySim {
   bool designedQbRun() const;
   bool isWildcatPlay() const;
   void optionRead();         // the read at the mesh (zone read / RPO)
+  bool readEndSqueezes() const;  // the read end's choice once he has read the play (Tune::readEnd; Sim/Carrier.cpp)
+  void optionPress(const Ent* e);  // a human's keep press at the mesh (Sim/Carrier.cpp)
   Ent* screenEnt_ = nullptr; // the man the screen is thrown to
   // play motion (OffPlay::motion)
   double motionWait_ = 0;

@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include "Carrier.h"
 #include "CatchDiveCaps.h"
 #include "DiveCaps.h"
 #include "Roster.h"
@@ -90,6 +91,7 @@ const char* moveName(Move m) {
     case Move::Hurdle: return "hurdle";
     case Move::Hit: return "hitstick";
     case Move::Cut: return "cut";
+    case Move::Stutter: return "stutter";
   }
   return "";
 }
@@ -104,6 +106,7 @@ double moveWindow(Move m) {
     case Move::Hurdle: return 0.55;
     case Move::Hit: return 0.45;
     case Move::Cut: return 0.45;
+    case Move::Stutter: return 0.25;
   }
   return 0;
 }
@@ -362,6 +365,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "contested") return t.contested = v, true;
   if (name == "breakdownBase") return t.breakdownBase = v, true;
   if (name == "breakdownK") return t.breakdownK = v, true;
+  if (name == "quickLaw") return t.quickLaw = v, true;
   if (name == "catchKeep") return t.catchKeep = v, true;
   if (name == "penScale") return t.penScale = v, true;
   if (name == "assistRange") return t.assistRange = v, true;
@@ -449,6 +453,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "mesh") return t.mesh = v, true;
   if (name == "meshTempo") return t.meshTempo = v, true;
   if (name == "meshArm") return t.meshArm = v, true;
+  if (name == "readEnd") return t.readEnd = v, true;
   if (name == "runPress") return t.runPress = v, true;
   if (name == "driveBase") return t.driveBase = v, true;
   if (name == "holdCall") return t.holdCall = v, true;
@@ -2996,6 +3001,11 @@ void PlaySim::step(double dt) {
       in.strip = false;
       if (Ent* u = slotEnt(s); u && u->side == Side::Def) u->stripT = 0.8;
     }
+    // the zone read's keep (the quarterback is the mesh's, not the stick's, so it is read here: Sim/Carrier.cpp)
+    if (in.optionKeep) {
+      in.optionKeep = false;
+      if (const Ent* u = slotEnt(s)) optionPress(u);
+    }
   }
   if (cfg.place) {
     updatePlace(dt);  // (the snap, the hold, the strike: Sim/PlaceKick.cpp)
@@ -3325,8 +3335,13 @@ void PlaySim::updateSnap() {
       // catch (on the draw, once he has shown his drop)
       // (and on power and counter once his pullers are on their way: a ride fake to the back first)
       if (designedQbRun()) qbRunT_ = t + (play.run->style == RunStyle::Draw ? 0.55 : play.run->style == RunStyle::Gap && !isWildcatPlay() ? 0.4 : 0.12);
-      // the zone read's end: he squeezes the back or stays home for the quarterback (decided once, at the snap)
-      if (play.run && play.run->read == "end") endSqueeze_ = rng.chance(0.5);
+      // the zone read's end: he squeezes the back or stays home for the quarterback (decided once: at the snap, or - by
+      // the rule, Tune::readEnd - once he has read the play, on the snap's draw; staying square until then)
+      if (play.run && play.run->read == "end") {
+        endRoll_ = rng.next();
+        endSqueeze_ = endRoll_ < 0.5;
+        if (tune().readEnd > 0 && readEnt) endSqueeze_ = false, endReadT_ = t + readEnt->reactT;
+      }
     }
     return;
   }
@@ -3353,6 +3368,10 @@ void PlaySim::updateSnap() {
   // late man (held up, knocked off his path) still gets it: within reach a third of a second on, within 2 yd after 0.6 s.
   // A toss leaves the quarterback's hands at its time and is in the air to the back ("toss" marks the release, the
   // defense reads run from it; "handoff" the catch).
+  if (endReadT_ >= 0 && t >= endReadT_ - 1e-9) {
+    endReadT_ = -1;
+    endSqueeze_ = readEndSqueezes();
+  }
   // the option read at the mesh (zone read / RPO): the quarterback keeps it, or pulls it and throws
   if (meshOn() && !handedOff && b.holder == qb && !readDone_ && !play.run->read.empty() && !mesh().toss && t >= mesh().T - 0.25) optionRead();
   if (meshOn() && !handedOff && b.holder == qb && !qbKept && !rpoThrow) {
@@ -3446,7 +3465,8 @@ void PlaySim::optionRead() {
     // the zone read: the end squeezing the back is a give to nobody - the quarterback pulls it and runs where the end
     // was; an end staying home for him is a handoff
     if (!readEnt) return;
-    const bool keep = endSqueeze_ ? correct : !correct;
+    // (a human on the quarterback reads it himself: his press in the window pulls it, none gives it - Sim/Carrier.cpp)
+    const bool keep = qb->userControlled ? userPull_ : endSqueeze_ ? correct : !correct;
     if (!keep) return;
     qbKept = true;
     const double outside = orIfZero(jsSign(readEnt->pos.y - by), -jsSign(orIfZero(runAimDy(), 1)));
@@ -3892,7 +3912,7 @@ bool PlaySim::applyUser(Ent* e) {
   const double sp = e->vmax * (i.sprint && !e->strafing ? 1 : 0.82) * (std::min)(1.0, ml) * cap;
   e->want = scale(norm(m), (std::min)(sp, e->vmax * cap));
   e->stickDrove = true;
-  if (i.juke && e->hasBall && e->animT > 0.6 && !e->protecting) {
+  if (i.juke && e->hasBall && moveChainOk(e, Move::Juke, 0) && !e->protecting) {
     i.juke = false;
     // juke: sharp lateral impulse with brief speed loss, to the side the stick leans
     const V2 lat{-e->vel.y, e->vel.x};
@@ -3908,7 +3928,8 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
   const bool carrierMove = m != Move::Hit && m != Move::Cut;
   Ent* c = ball.holder;
   if (carrierMove) {
-    if (!e->hasBall || ball.mode != BallMode::Held || e->animT <= 0.6 || e->anim == Anim::Throw) return false;
+    // (a user's carrier chains his moves by the pair, below - Sim/Carrier.cpp; the CPU's keep the one 0.6 s lockout)
+    if (!e->hasBall || ball.mode != BallMode::Held || (!e->userControlled && e->animT <= 0.6) || e->anim == Anim::Throw) return false;
   } else {
     // a tackling move: a free defender with a carrier to hit, not one already mid-move
     if (!c || ball.mode != BallMode::Held || c->side == e->side || e->moveT < 0.9 || e->tackleCd > 0) return false;
@@ -3924,13 +3945,21 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
       side = m == Move::StiffArm ? (ty >= 0 ? 1 : -1) : (ty >= 0 ? -1 : 1);  // the arm toward him, a cut away
     } else side = dot(lat, e->want) >= 0 ? 1 : -1;
   }
-  const double agi = 0.7 + e->r().agility / 330;
+  if (carrierMove && e->userControlled && !moveChainOk(e, m, side)) return false;
+  if (m == Move::Stutter && !e->userControlled) return false;
+  // (out of a stutter, inside its window, the juke and the spin are bigger: more of a cut, more of his speed kept)
+  const bool setUp = carrierMove && m != Move::Stutter && e->setupUntil > t;
+  const double agi = (0.7 + e->r().agility / 330) * (setUp ? kSetupCut : 1.0);
   switch (m) {
     case Move::Juke:  // a sharp cut: the hips stay, the feet go
-      impulse(e, sub(add(scale(e->vel, 0.55), scale(lat, side * 3.2 * agi)), e->vel), 0.4);
+      impulse(e, sub(add(scale(e->vel, setUp ? kSetupJukeKeep : 0.55), scale(lat, side * 3.2 * agi)), e->vel), 0.4);
       break;
     case Move::Spin:  // a full turn out of the arms: gives up speed, slides a step over
-      impulse(e, sub(add(scale(e->vel, 0.76), scale(lat, side * 1.2 * agi)), e->vel), 0.45);
+      impulse(e, sub(add(scale(e->vel, setUp ? kSetupSpinKeep : 0.76), scale(lat, side * 1.2 * agi)), e->vel), 0.45);
+      break;
+    case Move::Stutter:  // a gather: he keeps most of his speed, the men in front break down (Sim/Carrier.cpp)
+      impulse(e, scale(e->vel, -(1 - kStutterKeep)), moveWindow(Move::Stutter));
+      stutterSetUp(e);
       break;
     case Move::Truck:  // the shoulder down: a short gather, straight ahead
       impulse(e, scale(e->vel, -0.1), 0.3);
@@ -3952,6 +3981,7 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
     }
     case Move::None: break;
   }
+  if (setUp) e->setupUntil = -1;  // (the set-up is spent on one move)
   e->move = m;
   e->moveT = 0;
   e->moveSide = side;
@@ -6051,6 +6081,7 @@ void PlaySim::thinkPursue(Ent* e) {
   // break down: close under control in the last few yards (a pursuer at full tilt overruns a cut and misses)
   double sp = e->vmax;
   if (d < 3.5) sp = (std::min)(e->vmax, c->speed() + tune().breakdownBase + d * tune().breakdownK);
+  if (e->gatherUntil > t) sp = stutterGather(e, c, sp);  // (a user's stutter broke him down: Sim/Carrier.cpp)
   V2 dir = norm(sub(tgt, e->pos));
   // scrape: run around the bodies in the way, not into them. Aimed straight at the ball, a linebacker ran into the
   // blocks at the line and the bump took his speed every tick: free pursuers on runs went 3-4 yd/s at 1.5-2 s (top
@@ -6378,13 +6409,15 @@ V2 PlaySim::steerLaw(const Ent* e, const V2& vel, const V2& want, double dt, con
   // (boost: a player's Responsive numbers on each limit, never below the sim's own; speeding up is left alone)
   const double A = e->vmax / e->tau;
   const double aFwd = A * (std::max)(0.12, 1 - s / e->vmax);
-  double aBrake = (std::min)(A * 1.35, 9.6 + (e->r().agility - 50) * 0.03) * (e->strafing ? 1.15 : 1.0);
+  // (the agility and weight terms at speed: Sim/Carrier.cpp quickAtSpeed - Tune::quickLaw)
+  const double atSpeed = quickAtSpeed(e);
+  double aBrake = (std::min)(A * 1.35, 9.6 + atSpeed) * (e->strafing ? 1.15 : 1.0);
   if (boost) aBrake = (std::max)(aBrake, aBrake * boost->brakeMul);
   double parC = clamp(par, -aBrake * dt, aFwd * dt);
   const double pl = len(perp);
   double latLow = e->latA * 1.2;                                    // planting at a jog
   // at speed; a receiver adjusting to a ball in the air gathers (gives up speed) and gets his full cut back
-  double latHigh = e->catchAdjust ? e->latA : (std::min)(e->latA, 6.6 + (e->r().agility - 50) * 0.03);
+  double latHigh = e->catchAdjust ? e->latA : (std::min)(e->latA, 6.6 + atSpeed);
   if (boost) {
     latLow = (std::max)(latLow, latLow * boost->latMul);
     latHigh = (std::max)(latHigh, (e->catchAdjust ? e->latA : (std::min)(e->latA, 6.6 + (e->r().agility - 50) * boost->latAgiAtSpeed)) * boost->latMul);
@@ -6396,7 +6429,7 @@ V2 PlaySim::steerLaw(const Ent* e, const V2& vel, const V2& want, double dt, con
   const double lat = (latLow + (latHigh - latLow) * kSp) * dt * (e->strafing ? 1.3 : 1.0);
   V2 perpC = pl > lat ? scale(perp, lat / pl) : perp;
   {
-    double gripA = 9.9 + (e->r().agility - 50) * 0.03;  // ~0.92 g (at 1.05 g a sixth of all free-running 0.2 s windows read over 1 g, half of them cuts)
+    double gripA = 9.9 + atSpeed;  // ~0.92 g (at 1.05 g a sixth of all free-running 0.2 s windows read over 1 g, half of them cuts)
     if (boost) gripA = (std::max)(gripA, (9.9 + (e->r().agility - 50) * boost->gripAgi) * boost->gripMul);
     const double grip = (std::max)(gripA, aFwd) * dt;
     const double tot = std::sqrt(parC * parC + dot(perpC, perpC));
