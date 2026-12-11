@@ -19,6 +19,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <map>
 #include <string>
 #include <vector>
@@ -27,6 +28,7 @@
 #include "PlaySim.h"
 #include "TackleCaps.h"
 #include "WeatherPlay.h"
+#include "TackleRecover.h"
 
 namespace tag {
 
@@ -48,6 +50,7 @@ constexpr double kHeadAgree = 45 * kPi / 180;  // run and facing further apart t
 constexpr double kLateBlock = 0.15;  // s before the contact inside which no blocker picks up a committed tackler
 constexpr double kMaxSpotT = 2.0;    // s: a capture that holds the carrier up longer before his ball is down is not picked
 constexpr double kMinDownT = 0.1;    // s: a capture whose carrier is down sooner after its contact (down at it) is not picked
+constexpr double kStaggerAfter = 0.5;  // s past a stumble's hold its carrier is still off balance (Tune::stumbleTk)
 
 V2 rotv(const V2& v, double h) {
   const double c = std::cos(h), s = std::sin(h);
@@ -121,6 +124,26 @@ double downFor(const Man& m) {
   const double end = pathEnd(m);
   const bool downAtEnd = m.upT <= 0 || m.lieT >= end;
   return (std::max)((std::max)(0.0, static_cast<double>(m.lieT)) + up, end + (downAtEnd ? getUp : 0.0));
+}
+/** The carriers' recovery (TackleRecover.h) by kCaps index - empty unless the table is the one written with kCaps (the
+ *  same tool run): its rows the same captures, key by key. */
+const std::vector<float>& carRec() {
+  static const std::vector<float> r = [] {
+    std::vector<float> v;
+    for (int i = 0; i < kNumCaps && i < tkcap::kNumRec; i++) {
+      if (tkcap::kRec[i].kind != kCaps[i].kind || std::strcmp(tkcap::kRec[i].key, kCaps[i].key) != 0) return std::vector<float>();
+      v.push_back(tkcap::kRec[i].car);
+    }
+    return v.size() == static_cast<size_t>(kNumCaps) && v.size() == static_cast<size_t>(tkcap::kNumRec) ? v : std::vector<float>();
+  }();
+  return r;
+}
+/** s a carrier the capture keeps on his feet is held on its path: the capture's own recovery (Tune::carRecover; a
+ *  stumble's always), else kCarHold. */
+double carHoldFor(int ci) {
+  const std::vector<float>& r = carRec();
+  if (ci < 0 || ci >= kNumCaps || (tune().carRecover <= 0 && kCaps[ci].kind != tkcap::Stumble) || static_cast<size_t>(ci) >= r.size() || r[static_cast<size_t>(ci)] < 0) return kCarHold;
+  return clamp(static_cast<double>(r[static_cast<size_t>(ci)]), tune().carRecMin, tune().carRecMax);
 }
 int moveSub(Move m) {
   switch (m) {
@@ -222,6 +245,26 @@ std::vector<std::pair<int, int>> clipsFor(int kind, int sub, bool noDive, double
   });
   if (!out.empty() && !capLoaded(out[0].second)) gTk.maskMiss++;
   return out;
+}
+
+/** A stumble's capture for the carrier (Tune::stumbleP): a loaded Stumble that keeps him on his feet and has him back in
+ *  his stride inside it (TackleRecover.h), filmed within 3 m/s of his speed - on the tackler's side (its sub: front 0,
+ *  behind 2, his right 3, his left 4, tackle_table.py dcode_sub) where one is, the meeting's draw among those; -1 none. */
+int stumbleFor(double bearing, double carMs, uint64_t key) {
+  if (carRec().empty()) return -1;
+  const double a = std::fabs(bearing);
+  const int side = a <= 67.5 ? 0 : a >= 112.5 ? 2 : bearing > 0 ? 4 : 3;
+  int best = -1, bestTier = 9;
+  uint64_t bestH = 0;
+  for (int i = 0; i < kNumCaps; i++) {
+    const Cap& c = kCaps[i];
+    if (c.kind != tkcap::Stumble || !hasMan(c.c) || c.c.downT >= 0 || !tkcap::kRec[i].carOk || !capLoaded(i)) continue;
+    if (std::fabs(c.c.speed - carMs) > 3.0) continue;
+    const int tier = c.sub == side ? 0 : 1;
+    const uint64_t h = mixK(key ^ (static_cast<uint64_t>(i) * 0x9E3779B97F4A7C15ull));
+    if (tier < bestTier || (tier == bestTier && h < bestH)) best = i, bestTier = tier, bestH = h;
+  }
+  return best;
 }
 
 }  // namespace
@@ -412,6 +455,8 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   if (abilOn_) x += tune().abilTackle;
   // a player's press graded (Sim/ContactInput.inl): its timing and angle scale what the move's window gave the roll
   if (const double gs = tkGradeRoll(k, d, c, Pc, facing, bt + nr * dt, arm, dive, isSack); gs != 0) x += gs;
+  // (a carrier still off balance from a stumble: easier to bring down - Tune::stumbleTk, only with stumbles in play)
+  if (tune().stumbleP > 0 && c->staggerT > bt) x += tune().stumbleTk;
   const double p = sigmoid(x);
   if (first && tackleLog) tackleLog->push_back(TackleLogEntry{p, facing, dive, arm, gang, c->pos.x - los, vc, c->move != Move::None && c->moveOn(c->move)});
   Move won = Move::None;
@@ -506,6 +551,10 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   // (a hit as he throws stays one while his throw is on - a bump re-basing his action re-picks the contact's step, and that
   // turned 4 back into a sack, 3f; tkContact makes it a sack at the hit if he held it)
   if (keep && !(k.keepFate == 4 && fate == 1 && !pendingThrow)) fate = k.keepFate;
+  // balance as a committed fate (Tune::stumbleP): a glancing contact - from his side or behind - broken by no move of his
+  // staggers him: a Stumble capture's path for its recovery, picked below with the contact's step. Its own draw (the
+  // meeting's, so a re-commit reads the same one); not read with stumbles out of play
+  const bool stumble = fate == 3 && won == Move::None && !isSack && facing <= 0.3 && tune().stumbleP > 0 && uK(k.key, 12) < tune().stumbleP;
   // ---- the capture, and the contact's step: the first, about n0, his legs get him to its place for
   int kind = fate == 1 ? (isSack ? tkcap::Sack : tkcap::Tackle) : fate == 4 ? tkcap::Sack : fate == 3 ? tkcap::Broken : tkcap::Whiff;
   const int subW = fate == 1 && dive && kind == tkcap::Tackle ? 5 : fate == 3 ? moveSub(won) : -1;
@@ -629,6 +678,9 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   k.tkAsAt = assistSpot;
   k.tkH = H;
   k.tkClip = bestCi, k.tkClipKey = cp.key, k.tkClipStart = hasMan(cp.c) ? cp.c.start : cp.t.start;
+  // (a stumble: the carrier on a capture of his own for this step's approach, the tackler on the broken tackle's part -
+  // none that fits, a broken tackle as before)
+  k.tkCarClip = stumble && kind == tkcap::Broken ? stumbleFor(wrapPi(angleOf(sub(d->pos, Pn)) - H) * 180 / kPi, len(Vn) * 0.9144, k.key ^ 0x5157ull) : -1;
   k.tkRest = add(Pn, rotv(V2{cp.c.restX * kM2Yd, cp.c.restY * kM2Yd}, H));
   k.tkSpotT = -1;
   if (fate == 1 && !fumbleIt && cp.spotT >= 0) {
@@ -665,6 +717,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
     gTk.meetings++;
     gTk.fate[fateName(fate)]++;
     gTk.kind[kindName(kind)]++;
+    if (k.tkCarClip >= 0) gTk.kind["stumble (the carrier's)"]++;
     gTk.lead.push_back(k.tkT - t);
     if (!bestRun) gTk.now++;
     if (assist) gTk.gangs++;
@@ -703,7 +756,7 @@ void PlaySim::startCapture(Ent* e, int ci, int role, double T0, const V2& O, dou
     e->state = EntState::Down;
   } else {
     e->downUntil = -1;
-    e->capHold = (std::min)(pathEnd(m), role == 0 ? kCarHold : kByHold);
+    e->capHold = (std::min)(pathEnd(m), role == 0 ? carHoldFor(ci) : kByHold);
     if (role != 0) e->stun = (std::max)(e->stun, e->capHold - s);
   }
   e->anim = role == 0 ? Anim::Down : Anim::Tackle;
@@ -841,7 +894,13 @@ void PlaySim::tkContact(TackleCommit& k) {
     ev("broken", c, d, moveName(won));
     if (won == Move::Truck) ev("trucked", c, d);
     startCapture(d, k.tkClip, 1, t, O, H);
-    if (kCaps[k.tkClip].kind == tkcap::Broken) startCapture(c, k.tkClip, 0, t, O, H);
+    if (k.tkCarClip >= 0) {
+      // a stumble: he staggers on his own capture's path (its frame his own pelvis and run here) for its recovery, and is
+      // off balance a little past it
+      startCapture(c, k.tkCarClip, 0, t, O, H);
+      c->staggerT = t + (std::max)(0.0, c->capHold) + kStaggerAfter;
+      ev("stumble", c, d);
+    } else if (kCaps[k.tkClip].kind == tkcap::Broken) startCapture(c, k.tkClip, 0, t, O, H);
     d->tackleCd = 1.2;
   } else {
     ev(k.tkDive ? "divemiss" : "broken", c, d, "whiff");

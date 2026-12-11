@@ -30,6 +30,7 @@
 #include "DiveCaps.h"
 #include "CatchDiveCaps.h"
 #include "TackleSet.h"
+#include "TackleRecover.h"
 
 using namespace tag;
 
@@ -3751,10 +3752,13 @@ int main(int argc, char** argv) {
         if (std::fabs(s.t - k.tkT) < 1e-9) {
           const std::pair<const Ent*, int> roles[2] = {{k.tkCar, 0}, {k.tkBy, 1}};
           for (const auto& rm : roles) {
-            const tkcap::Man& m = rm.second == 0 ? cp.c : cp.t;
+            // (a stumble's carrier, Tune::stumbleP: on his own Stumble capture, tkCarClip)
+            const bool stumbler = rm.second == 0 && k.tkCarClip >= 0;
+            const int want = stumbler ? k.tkCarClip : k.tkClip;
+            const tkcap::Man& m = stumbler ? tkcap::kCaps[k.tkCarClip].c : rm.second == 0 ? cp.c : cp.t;
             if (!m.asset || !*m.asset || m.pathN <= 0) continue;
             men++;
-            if (rm.first->capIdx != k.tkClip || rm.first->capRole != rm.second) {
+            if (rm.first->capIdx != want || rm.first->capRole != rm.second) {
               off++;
               why[std::string(rm.second ? "tackler" : "carrier") + " fate " + std::to_string(k.tkFate) + " kind " + std::to_string(cp.kind) + (rm.first->capIdx >= 0 ? " in another capture" : rm.first->state == EntState::Down ? " down" : "")]++;
             }
@@ -3840,6 +3844,57 @@ int main(int argc, char** argv) {
     check(lyingSteps > 600, "too few lying steps to judge: " + std::to_string(lyingSteps));
     check(moved == 0, "men moved while down: " + std::to_string(moved));
     check(upLate == 0, "men still down past their capture's lie and get-up: " + std::to_string(upLate));
+  });
+
+  t("tackle recovery: a broken tackle's carrier is held for his capture's own recovery (Tune::carRecover), and a stumble "
+    "(Tune::stumbleP) puts him on a Stumble capture that keeps him up, off balance a little past it", [&] {
+    // the recovery table is written with kCaps by the same tool run: the same captures, key by key
+    bool inStep = tkcap::kNumRec == tkcap::kNumCaps;
+    for (int i = 0; inStep && i < tkcap::kNumCaps; i++) inStep = tkcap::kRec[i].kind == tkcap::kCaps[i].kind && std::strcmp(tkcap::kRec[i].key, tkcap::kCaps[i].key) == 0;
+    check(inStep, "TackleRecover.h is not in step with TackleCaps.h: re-run Tools/Anim/tackle_table.py");
+    const League own = createLeague(2027);  // (a league of its own: the injuries of the games before carry over)
+    auto pathEnd = [](const tkcap::Man& m) { return m.pathN > 0 ? static_cast<double>(tkcap::kPath[m.path0 + m.pathN - 1].t) : 0.0; };
+    auto recHold = [](int ci) { return (std::min)((std::max)(static_cast<double>(tkcap::kRec[ci].car), tune().carRecMin), tune().carRecMax); };
+    const double keepR = tune().carRecover, keepS = tune().stumbleP;
+    int held[2] = {0, 0}, heldOk[2] = {0, 0}, stumbles[2] = {0, 0}, stumbleOk = 0;
+    for (int mode = 0; mode < 2; mode++) {
+      tune().carRecover = mode;
+      tune().stumbleP = mode ? 0.5 : 0.0;
+      for (int g = 0; g < 10; g++) {
+        GameOptions o;
+        o.seed = static_cast<uint32_t>(4400 + g);
+        Game game(*own[(g * 5) % own.size()], *own[(g * 5 + 3) % own.size()], o);
+        game.onSimStep = [&](const PlaySim& s) {
+          for (const PlaySim::TackleCommit& k : s.tks) {
+            if (!k.tkDone || k.tkFate != 3 || std::fabs(s.t - k.tkT) > 1e-9) continue;
+            const Ent* c = k.tkCar;
+            if (k.tkCarClip >= 0) {
+              // a stumble: the carrier on his own Stumble capture (one that keeps him up) for its recovery, off balance past
+              // it; the tackler on the broken tackle's part; its event on the step
+              stumbles[mode]++;
+              const tkcap::Cap& sc = tkcap::kCaps[k.tkCarClip];
+              const double want = (std::min)(pathEnd(sc.c), recHold(k.tkCarClip));
+              stumbleOk += c->capIdx == k.tkCarClip && c->capRole == 0 && sc.kind == tkcap::Stumble && sc.c.downT < 0 && k.tkBy->capIdx == k.tkClip &&
+                           std::fabs(c->capHold - want) < 1e-6 && c->staggerT > s.t + c->capHold && countEv(s, "stumble", s.t) == 1;
+              continue;
+            }
+            if (tkcap::kCaps[k.tkClip].kind != tkcap::Broken || c->capIdx != k.tkClip) continue;
+            const double want = (std::min)(pathEnd(tkcap::kCaps[k.tkClip].c), mode ? recHold(k.tkClip) : 0.5);
+            held[mode]++;
+            heldOk[mode] += std::fabs(c->capHold - want) < 1e-6;
+          }
+        };
+        game.simToEnd();
+      }
+    }
+    tune().carRecover = keepR;
+    tune().stumbleP = keepS;
+    std::printf("       (10 games each: broken tackles' carriers held 0.5 s %d of %d, their capture's recovery %d of %d; stumbles with them off %d, on %d - on their capture as committed %d)\n",
+                heldOk[0], held[0], heldOk[1], held[1], stumbles[0], stumbles[1], stumbleOk);
+    check(held[0] > 20 && heldOk[0] == held[0], "broken tackles' carriers not held kCarHold with carRecover 0");
+    check(held[1] > 20 && heldOk[1] == held[1], "broken tackles' carriers not held their capture's recovery with carRecover 1");
+    check(stumbles[0] == 0, "stumbles committed with stumbleP 0");
+    check(stumbles[1] > 8 && stumbleOk == stumbles[1], "stumbles not as committed: " + std::to_string(stumbles[1] - stumbleOk) + " of " + std::to_string(stumbles[1]));
   });
 
   t("tackle sacks: a sacked quarterback's throw ends at the contact - nothing pending past it, nothing thrown after it, but a hit as he throws", [&] {

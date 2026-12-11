@@ -94,6 +94,7 @@ void FTagLocoSwitchNode::Update_AnyThread(const FAnimationUpdateContext& Context
 		Match.Initialize(Init);
 		FAnimationCacheBonesContext Bones(Context.AnimInstanceProxy);
 		Match.CacheBones(Bones);
+		if (SeedNode && SeedAsset) SeedNode->SeedFrom(Context, SeedAsset, SeedTime);
 	}
 	bWasMatch = bMatch;
 	(bMatch ? Match : Clip).Update(Context);
@@ -140,6 +141,21 @@ void FTagMotionMatchProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaS
 	I->RootMotionMode = I->bMatch ? ERootMotionMode::IgnoreRootMotion : ERootMotionMode::RootMotionFromMontagesOnly;
 	FAnimSingleNodeInstanceProxy::PreUpdate(InAnimInstance, DeltaSeconds);
 	Switch.bMatch = I->bMatch;
+	{
+		// (P5, -TagMMSeed: on the way from the clip into matching, the clip and its time handed to the matching node)
+		static const bool bSeed = FParse::Param(FCommandLine::Get(), TEXT("TagMMSeed")) || FParse::Param(FCommandLine::Get(), TEXT("TagSeams"));
+		const bool bIn = bSeed && TMatch && Switch.bMatch && !Switch.bWasMatch;
+		Switch.SeedNode = bIn ? TMatch : nullptr;
+		Switch.SeedAsset = bIn ? CurrentAsset : nullptr;
+		Switch.SeedTime = bIn ? GetCurrentTime() : 0.f;
+	}
+	if (TMatch)
+	{
+		// (P5, -TagRoleSets: his role's sets to the node, searched before his general set; none when off)
+		TMatch->PriorityMaxCost = I->PriorityMaxCost;
+		TMatch->PriorityDatabases.Reset();
+		for (UPoseSearchDatabase* Db : I->PriorityDatabases) TMatch->PriorityDatabases.Add(Db);
+	}
 	History->TransformTrajectory = I->Trajectory;
 	History->TrajectorySpeedMultiplier = I->TrajectorySpeedMultiplier;
 	// the node plays at PlayRate / TrajectorySpeedMultiplier. A range lets the search try each candidate at the

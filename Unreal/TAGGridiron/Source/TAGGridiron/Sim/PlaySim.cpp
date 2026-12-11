@@ -542,6 +542,11 @@ bool setTune(const std::string& name, double v) {
   if (name == "contactGrade") return t.contactGrade = v, true;
   if (name == "tkSpotTol") return t.tkSpotTol = v, true;
   if (name == "tkAngTol") return t.tkAngTol = v, true;
+  if (name == "carRecover") return t.carRecover = v, true;
+  if (name == "carRecMin") return t.carRecMin = v, true;
+  if (name == "carRecMax") return t.carRecMax = v, true;
+  if (name == "stumbleP") return t.stumbleP = v, true;
+  if (name == "stumbleTk") return t.stumbleTk = v, true;
   if (name == "freezeT") return t.freezeT = v, true;
   if (name == "pressWin") return t.pressWin = v, true;
   if (name == "pressFade") return t.pressFade = v, true;

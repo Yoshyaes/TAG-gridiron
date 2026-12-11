@@ -2,6 +2,7 @@
 #include "Game/PassPlan.h"
 
 #include "Game/MatchDirector.h"
+#include "Game/TagSeams.h"
 #include "Render/Athlete.h"
 #include "Render/Coords.h"
 #include "Sim/CatchDiveCaps.h"
@@ -264,6 +265,7 @@ struct FPassPlan::FMan
 	FTransform Crel = FTransform::Identity, CrelFull = FTransform::Identity;
 	bool bOwnsBall = true, bStarted = false, bHandedBack = false, bDone = false, bReleased = false, bRepicked = false, bUser = false;
 	float GapMin = 1e9f, GapMax = 0.f;
+	double HbAt = -1.0;         // (P5, -TagMatchedHandBack) the clip time his hand-back waits for
 };
 
 FPassPlan::FPassPlan() = default;
@@ -791,8 +793,24 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 		if (Now + 1e-6 < M.WallS) return;
 		if (A->IsDown()) { M.bDone = true; UE_LOG(LogTemp, Display, TEXT("TAG plan dropped #%d: down at his start"), M.Num); return; }
 		// started where the plan has the capture at this clip time, the body eased onto it from where it stands
-		const double C0 = FMath::Min(M.ClipS + (Now - M.WallS) * M.Rate, M.ClipK - 0.05);
+		double C0 = FMath::Min(M.ClipS + (Now - M.WallS) * M.Rate, M.ClipK - 0.05);
 		const FClipGeo G(Seq, M.Crel, M.CrelFull, M.ClipS);
+		// (P5, -TagEntryPose: entered at the frame nearest the stride his body is in - Game/TagSeams.h - within the run-in's
+		// rate 0.8-1.25 of the plan's, its contact still on the sim's moment, at a cost for that and for more warp)
+		if (TagSeams::EntryPose() && M.Kind != 6 && !M.W.SimDive() && M.WallK - Now > 0.2)
+		{
+			const double Nom = C0, Lead = M.ClipK - Nom;
+			auto WarpAt = [&](double C) { return FVector::Dist2D(A->GetActorLocation(), ((C > M.ClipS + 1e-4 ? G.Actor(C) : FTransform::Identity) * SceneXf(M.Anchor, M.Yaw)).GetLocation()); };
+			const double W0n = WarpAt(Nom);
+			auto Extra = [&](double C)
+			{
+				const double R = (M.ClipK - C) / FMath::Max(0.05, Lead);
+				return static_cast<float>(4.0 * (R - 1.0) * (R - 1.0) + (WarpAt(C) - W0n) / kWarpPer);
+			};
+			float Was = 0.f, Cost = 0.f;
+			C0 = TagSeams::PickEntry(A, Seq, Nom, FMath::Max(M.ClipS, M.ClipK - 1.25 * Lead), FMath::Min(M.ClipK - 0.05, M.ClipK - 0.8 * Lead), Extra, Was, Cost);
+			UE_LOG(LogTemp, Display, TEXT("TAG seam entry #%d plan: %s from %.2f (the clock's %.2f), feet cost %.2f (%.2f)"), M.Num, *M.Name, C0, Nom, Cost, Was);
+		}
 		const FTransform X0 = (C0 > M.ClipS + 1e-4 ? G.Actor(C0) : FTransform::Identity) * SceneXf(M.Anchor, M.Yaw);
 		FVector At(X0.GetLocation().X, X0.GetLocation().Y, 0.0);
 		const float AtYaw = static_cast<float>(X0.Rotator().Yaw);
@@ -873,6 +891,29 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 	if (M.W.SimDive() && D.Sim->isLive() && Past <= tag::cdcap::kCaps[M.W.DiveCap].rest + 1e-3) M.GapMax = FMath::Max(M.GapMax, Gap);
 	if (!Why && ClipNow >= (M.W.SimDive() ? static_cast<double>(Seq->GetPlayLength()) - 0.1 : FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1)))
 		Why = TEXT("capture's end");
+	// (P5, -TagMatchedHandBack: from the rule's moment, up to kHbLook s on at the frame of the capture most like a stride -
+	// Game/TagSeams.h - never past the capture's end rule)
+	if (TagSeams::MatchedHandBack() && !M.W.SimDive())
+	{
+		const bool bEnd = Why && FCString::Strcmp(Why, TEXT("capture's end")) == 0;
+		if (M.HbAt >= 0.0)
+		{
+			if (!bEnd && ClipNow + 1e-4 < M.HbAt) return;
+			if (!bEnd) Why = TEXT("stride frame");
+		}
+		else if (Why && !bEnd)
+		{
+			const double To = FMath::Min(ClipNow + TagSeams::kHbLook, FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1));
+			const float Sp = M.W.E ? static_cast<float>(WVel(D.Dir, M.W.E->vel.x, M.W.E->vel.y).Size2D()) : 0.f;
+			float CostNow = 0.f, Cost = 0.f;
+			M.HbAt = TagSeams::PickHandBack(Seq, ClipNow, To, Sp, CostNow, Cost);
+			if (M.HbAt > ClipNow + 1e-3)
+			{
+				UE_LOG(LogTemp, Display, TEXT("TAG seam handback #%d: %s at %.2f waits for %.2f (stride cost %.2f, now %.2f)"), M.Num, Why, ClipNow, M.HbAt, Cost, CostNow);
+				return;
+			}
+		}
+	}
 	if (Why)
 	{
 		A->HandBackPlanScene();

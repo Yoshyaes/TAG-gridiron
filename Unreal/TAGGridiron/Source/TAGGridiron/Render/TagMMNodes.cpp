@@ -35,6 +35,15 @@ void FTagMotionMatchNode::SetDatabasesToSearch(TConstArrayView<UPoseSearchDataba
 	NextUpdateInterruptMode = InterruptMode;
 }
 
+void FTagMotionMatchNode::SeedFrom(const FAnimationUpdateContext& Context, UAnimationAsset* Asset, float Time)
+{
+	if (!Asset) return;
+	MotionMatchingState.Reset();
+	FAnimNode_BlendStack_Standalone::Reset();
+	BlendTo(Context, Asset, Time, false, false, nullptr, 0.f);
+	bSeeded = true;
+}
+
 // (the engine node's calls: experimental / engine-internal PoseSearch API, used here exactly as the node uses it)
 PRAGMA_DISABLE_EXPERIMENTAL_WARNINGS
 PRAGMA_DISABLE_INTERNAL_WARNINGS
@@ -45,7 +54,10 @@ void FTagMotionMatchNode::UpdateAssetPlayer(const FAnimationUpdateContext& Conte
 	GetEvaluateGraphExposedInputs().Execute(Context);
 
 	// synchronizing with GetAccumulatedTime or resetting MotionMatchingState, and conditionally resetting the blend stack
-	if (bResetOnBecomingRelevant && UpdateCounter.HasEverBeenUpdated() && !UpdateCounter.WasSynchronizedCounter(Context.AnimInstanceProxy->GetUpdateCounter()))
+	// (P5: not over a seed - SeedFrom has reset the state, and its blend stack is the clip's pose to blend from)
+	const bool bSeedNow = bSeeded;
+	bSeeded = false;
+	if (bResetOnBecomingRelevant && !bSeedNow && UpdateCounter.HasEverBeenUpdated() && !UpdateCounter.WasSynchronizedCounter(Context.AnimInstanceProxy->GetUpdateCounter()))
 	{
 		MotionMatchingState.Reset();
 		FAnimNode_BlendStack_Standalone::Reset();
@@ -114,8 +126,23 @@ void FTagMotionMatchNode::UpdateAssetPlayer(const FAnimationUpdateContext& Conte
 				FSearchResults_Single SearchResults;
 				FPoseSearchContinuingProperties ContinuingProperties;
 				ContinuingProperties.InitFrom(MotionMatchingState.SearchResult, NextUpdateInterruptMode);
-				UPoseSearchLibrary::MotionMatch(SearchContext, AssetsToSearch, ContinuingProperties, SearchResults);
-				SearchResult = SearchResults.GetBestResult();
+				// (P5, -TagRoleSets: his role's sets first - Render/TagRoleSets.h)
+				FSearchResult Prio;
+				if (PriorityMaxCost > 0.f && PriorityDatabases.Num())
+				{
+					TArrayView<const UObject*> PrioAssets((const UObject**)FMemory_Alloca(PriorityDatabases.Num() * sizeof(UObject*)), (int32)PriorityDatabases.Num());
+					for (int32 i = 0; i < PriorityDatabases.Num(); ++i) PrioAssets[i] = PriorityDatabases[i].Get();
+					FSearchResults_Single PrioResults;
+					UPoseSearchLibrary::MotionMatch(SearchContext, PrioAssets, ContinuingProperties, PrioResults);
+					Prio = PrioResults.GetBestResult();
+				}
+				if (Prio.IsValid() && static_cast<float>(Prio.PoseCost) < PriorityMaxCost) SearchResult = Prio;
+				else
+				{
+					UPoseSearchLibrary::MotionMatch(SearchContext, AssetsToSearch, ContinuingProperties, SearchResults);
+					SearchResult = SearchResults.GetBestResult();
+					if (Prio.IsValid() && (!SearchResult.IsValid() || static_cast<float>(Prio.PoseCost) < static_cast<float>(SearchResult.PoseCost))) SearchResult = Prio;
+				}
 			}
 			else
 			{
