@@ -6186,7 +6186,16 @@ void PlaySim::thinkPursue(Ent* e) {
   }
   if (e->engaged) return;
   // gap integrity and the edge on a run, until the ball crosses the line (Tune::gapFit)
-  if (fitRun(e, c)) return;
+  if (fitRun(e, c)) {
+    // (a man fitting his gap is broken down by a user's stutter like any other: without this the edge, fitting since
+    // gapFit 2 became the default, closed on a stutter at full pace)
+    if (e->gatherUntil > t) {
+      const double sp = len(e->want);
+      const double g = stutterGather(e, c, sp);
+      if (sp > 1e-6 && g < sp) e->want = scale(e->want, g / sp);
+    }
+    return;
+  }
   // pursuit angle: aim where the carrier will be when we arrive (bounded lead)
   const double d = dist(e->pos, c->pos);
   const V2 ip = interceptPoint(e->pos, c->pos, c->vel, e->vmax, 3);
@@ -9600,7 +9609,7 @@ void PlaySim::endPlay(const std::string& reason) {
   r.endY = holder ? holder->pos.y : by;
   r.events = events;
   result = std::move(r);
-  if (kind == PlayKind::Run && carrier == qb && !(play.run && play.run->carrier == "QB")) {
+  if (qb && kind == PlayKind::Run && carrier == qb && !(play.run && play.run->carrier == "QB")) {
     // fumbled exchange handled as run by QB
     result->rusher = qb->p;
   }

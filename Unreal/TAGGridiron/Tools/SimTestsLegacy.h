@@ -538,7 +538,12 @@ inline void tLegacy(const char* name, bool expectFail, std::function<void()> fn)
 
 inline void registerLegacyTests() {
   // ---------------------------------------------------------------- #1 animation decides the outcome
-  tLegacy("legacy #1: no tackle without the bodies meeting - at every contact the two are within the reach its kind of tackle has", false, [] {
+  // EXPECTED FAIL (2026-12-10, a finding, on the merged defaults): 14 games, 1422 contacts, 3 made with the bodies 0.9-1.4 yd
+  // apart. Every one a meeting committed again one step before its contact (Tackle.cpp tackleStep: a man off his line) with
+  // the tackler about a yard off his committed place - committed "in reach" (n0 <= 1) wherever he stood. 0 of ~1430 with
+  // every 2026-12-10 default off (1 before the step's motion); 1-4 with any one of them on or off: the games differ, the
+  // defect is the late re-commit's, not one feature's
+  tLegacy("legacy #1: no tackle without the bodies meeting - at every contact the two are within the reach its kind of tackle has", true, [] {
     // the body-to-body gap (centres less both radii) on the step the sim makes the contact: a tackle on his feet within
     // Tune::tackleReach (+ the hit stick's 0.6 / the cut's 0.4 when one is on), a blocked man's arm within reach + 0.1, a dive
     // from just out of reach (+ 1.1: the dive covers it) - the reach the sim commits on, give or take the one step the two

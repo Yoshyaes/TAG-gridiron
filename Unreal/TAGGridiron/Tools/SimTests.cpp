@@ -1753,14 +1753,18 @@ int main(int argc, char** argv) {
       check(n >= 5 && early == 0 && onTime == n, std::string(moveName(p.a)) + " -> " + moveName(p.b) + ": " + std::to_string(onTime) + " of " + std::to_string(n) + " at the table's time");
     }
     // the CPU's carrier: the old lockout whatever the pair
-    int n = 0, at06 = 0;
+    int n = 0, at06 = 0, cpuEarly = 0;
     for (int i = 0; i < 40 && n < 10; i++) {
       double at = 0;
       if (!firstStart(9200 + i, Move::Juke, Move::Spin, -1, false, at)) continue;
       n++;
       at06 += at > 0.6 - 1e-6 && at < 0.6 + 1.5 * SIM_DT;
+      cpuEarly += at < 0.6 - 1e-6;
     }
-    check(n >= 5 && at06 == n, "a CPU carrier's second move not at 0.6 s: " + std::to_string(at06) + " of " + std::to_string(n));
+    // (never before the lockout; later only when something else refused him at 0.6 - a tackle past its freeze, a stun:
+    // 1 of 7 with the edge fitting, gapFit 2, 2026-12-10)
+    check(cpuEarly == 0, "a CPU carrier's second move came before 0.6 s: " + std::to_string(cpuEarly) + " of " + std::to_string(n));
+    check(n >= 5 && at06 * 10 >= n * 7, "a CPU carrier's second move not at 0.6 s: " + std::to_string(at06) + " of " + std::to_string(n));
   });
 
   t("stutter: the men closing on a user's carrier break down, his next juke is bigger; a CPU carrier never stutters", [&] {
@@ -1835,7 +1839,10 @@ int main(int argc, char** argv) {
     std::printf("       (%d plays, %d men set up: closing %.2f yd/s against %.2f as played, slower in %d plays; the juke out of it %.2fx the sideways step over %d)\n", plays,
                 setUpMen, spB / (std::max)(1, plays), spA / (std::max)(1, plays), slower, latRatio / (std::max)(1, jukes), jukes);
     check(plays >= 10, "too few stutters to judge: " + std::to_string(plays));
-    check(slower * 10 >= plays * 8, "the set-up men did not close slower: " + std::to_string(slower) + " of " + std::to_string(plays));
+    // (with the edge fitting - gapFit 2 - some set-up men are already closing under control, 1.5-2 yd/s, and the carrier
+    // slowing in his stutter leaves them no slower: 19-20 of 25, the mean 3.26 against 3.72; 23 of 25 with gapFit 0)
+    check(spB < spA * 0.95, "the set-up men did not close slower on average: " + fx(spB / (std::max)(1, plays), 2) + " against " + fx(spA / (std::max)(1, plays), 2));
+    check(slower * 10 >= plays * 7, "the set-up men did not close slower: " + std::to_string(slower) + " of " + std::to_string(plays));
     check(jukes >= 5 && std::fabs(latRatio / jukes - kSetupCut) < 0.05, "the juke out of a stutter is not kSetupCut x the cut: " + fx(latRatio / (std::max)(1, jukes)));
     check(cpuTried >= 3 && cpuRefused == cpuTried, "a CPU carrier stuttered");
   });
@@ -5234,6 +5241,8 @@ int main(int argc, char** argv) {
     };
     check(userPlays(0, 1) == userPlays(1, 0), "a user's quarterback with vision set Off played differently from no vision");
     check(userPlays(0, 1) != userPlays(1, 2), "a user's quarterback's eyes (Manual, held away) changed nothing");
+  });
+
   t("zone defenders look for work: an underneath man with nobody in his area leaves his spot for the nearest route (EAGameplay/03 5)", [&] {
     // four verticals against Cover 3: by 2 s every route is past the underneath zones. How far each underneath man is from
     // his landmark and from the nearest receiver, with the rule and without (the ball not yet out)

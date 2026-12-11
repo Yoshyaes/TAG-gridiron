@@ -1949,6 +1949,10 @@ std::vector<Player*> Game::fgUnit(TeamKey key, bool kickTeam) const {
     for (Player* p : by({Pos::LB, Pos::DE, Pos::S, Pos::CB, Pos::DT})) add1(p);
   }
   for (Player* p : healthy) add1(p);
+  // (fewer than eleven healthy men on the roster: the hurt play - a unit short of its kicker and holder has no play to
+  // run. Never in a season, where injuries heal; a league played for thousands of games without a week between did)
+  for (const auto& p : T.roster)
+    if (out.size() < 11 && std::find(out.begin(), out.end(), p.get()) == out.end()) out.push_back(p.get());
   return out;
 }
 
