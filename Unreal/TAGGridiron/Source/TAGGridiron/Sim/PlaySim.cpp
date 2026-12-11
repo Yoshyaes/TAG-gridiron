@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include "CatchDiveCaps.h"
+#include "ContactGrade.h"
 #include "DiveCaps.h"
 #include "Roster.h"
 
@@ -90,6 +91,8 @@ const char* moveName(Move m) {
     case Move::Hurdle: return "hurdle";
     case Move::Hit: return "hitstick";
     case Move::Cut: return "cut";
+    case Move::Lunge: return "lunge";
+    case Move::Wrap: return "wrap";
   }
   return "";
 }
@@ -104,6 +107,8 @@ double moveWindow(Move m) {
     case Move::Hurdle: return 0.55;
     case Move::Hit: return 0.45;
     case Move::Cut: return 0.45;
+    case Move::Lunge: return 0.45;
+    case Move::Wrap: return 0.5;
   }
   return 0;
 }
@@ -479,6 +484,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "catchSecure") return t.catchSecure = v, true;
   if (name == "hitchLen") return t.hitchLen = v, true;
   if (name == "tkFreezeHuman") return t.tkFreezeHuman = v, true;
+  if (name == "contactGrade") return t.contactGrade = v, true;
   if (name == "tkSpotTol") return t.tkSpotTol = v, true;
   if (name == "tkAngTol") return t.tkAngTol = v, true;
   if (name == "freezeT") return t.freezeT = v, true;
@@ -3730,6 +3736,7 @@ void PlaySim::think(Ent* e, double dt) {
     const UserInput& in = inputOf(e);
     return len(in.move) >= 0.05 || in.stickMove != Move::None || in.juke || in.dive || (e->hasBall && (in.protectBall || e->protecting));
   };
+  if (e->userControlled) tkLateInput(e);  // (a press inside the freeze: shifted or refused, never dropped - Sim/ContactInput.inl)
   if (const TackleCommit* k = tkOpen(e); k && !(e->userControlled && t < k->tkFreezeT - 1e-9 && humanInput())) {
     if (e == k->tkCar) {
       // (the quarterback in his pocket goes on with his own committed actions - a new one moves him off his line and the
@@ -3905,7 +3912,7 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
   if (!e || m == Move::None || e->state == EntState::Down || e->engaged || e->stun > 0 || e->capIdx >= 0) return false;
   // in a committed tackle past its freeze the move changes nothing (cosmetic: the renderer may show the press)
   if (const TackleCommit* k = tkOpen(e); k && t >= k->tkFreezeT - 1e-9) return false;
-  const bool carrierMove = m != Move::Hit && m != Move::Cut;
+  const bool carrierMove = !grade::tackleMove(m);
   Ent* c = ball.holder;
   if (carrierMove) {
     if (!e->hasBall || ball.mode != BallMode::Held || e->animT <= 0.6 || e->anim == Anim::Throw) return false;
@@ -3918,6 +3925,14 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
   const V2 lat{-fwd.y, fwd.x};  // his left
   const Ent* threat = nullptr;
   if (carrierMove) suggestMove(e, &threat);
+  // the press, for its grade at the contact (Sim/ContactGrade.h): when, its lead on the meeting open now, how square his
+  // run was at the man; a player's stiff arm to the side his stick picked - at the man a shove, away a throw-by
+  e->movePressT = t;
+  e->movePressLead = -1, e->movePressKey = 0;
+  if (const TackleCommit* k = tkOpen(e); k && k->tkFate != 0 && !k->tkDone) e->movePressLead = k->tkT - t, e->movePressKey = k->key;
+  e->movePressSq = !carrierMove && dist(c->pos, e->pos) > 1e-6 ? grade::squareOf(dot(s0 > 0.5 ? fwd : V2{std::cos(e->face), std::sin(e->face)}, norm(sub(c->pos, e->pos)))) : 1.0;
+  e->movePick = 0;
+  if (m == Move::StiffArm && e->userControlled && side != 0 && threat) e->movePick = (dot(sub(threat->pos, e->pos), lat) >= 0 ? 1 : -1) == (side > 0 ? 1 : -1) ? 1 : -1;
   if (side == 0) {
     if (threat) {
       const double ty = dot(sub(threat->pos, e->pos), lat);  // + = the tackler is to his left
@@ -3936,17 +3951,20 @@ bool PlaySim::startMove(Ent* e, Move m, double side) {
       impulse(e, scale(e->vel, -0.1), 0.3);
       break;
     case Move::StiffArm:  // the arm out: he keeps his line and leans away from the man
-      impulse(e, sub(add(scale(e->vel, 0.93), scale(lat, -side * 0.6)), e->vel), 0.3);
+      impulse(e, sub(add(scale(e->vel, grade::stiffKeep(e->movePick)), scale(lat, -side * 0.6)), e->vel), 0.3);
       break;
     case Move::Hurdle:  // a leap: no cutting in the air
       impulse(e, scale(e->vel, -0.15), 0.35);
       break;
     case Move::Hit:
-    case Move::Cut: {
+    case Move::Cut:
+    case Move::Lunge:
+    case Move::Wrap: {
       // the lunge: at where the carrier will be, a burst past running speed (a missed lunge is a long way down)
+      // (the tackle stick's lunge reaches further at a little less pace; the wrap is a short, square step into him)
       const V2 aim = add(c->pos, scale(c->vel, 0.25));
       const V2 dir = norm(sub(aim, e->pos));
-      const double burst = m == Move::Hit ? 2.6 : 1.6;
+      const double burst = m == Move::Hit ? 2.6 : m == Move::Lunge ? 2.2 : m == Move::Wrap ? 0.8 : 1.6;
       impulse(e, sub(scale(dir, (std::max)(s0, e->vmax * 0.8) + burst), e->vel), 0.25);
       break;
     }
@@ -9396,6 +9414,7 @@ void PlaySim::endPlay(const std::string& reason) {
   r.pressT = pressT;
   r.timeToThrow = throwStart > 0 ? throwStart : t;
   r.brokenTackles = brokenTackles;
+  contactResult(r);  // (the tackles' odds and grades, for the graphics and the play log: Sim/ContactInput.inl)
   r.foulHold = foulHold;
   r.foulDpi = foulDpi;
   r.foulDhold = foulDhold;

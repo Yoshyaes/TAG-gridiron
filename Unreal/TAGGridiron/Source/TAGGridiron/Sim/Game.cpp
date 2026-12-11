@@ -207,6 +207,7 @@ void Game::addLog(const std::string& desc, LogTag big) {
   l.desc = desc;
   l.score = score;
   l.big = big;
+  if (big != LogTag::Info && !playWhy_.empty()) l.why = std::move(playWhy_), playWhy_.clear();
   log.push_back(std::move(l));
   // the two-minute mark passed during the play just logged: the warning comes now, after it, and the clock waits for
   // the snap (it was logged ahead of the play, and the clock then ran on between the plays)
@@ -215,6 +216,7 @@ void Game::addLog(const std::string& desc, LogTag big) {
     twoMinStop = true;
     PlayLog w = log.back();
     w.desc = "Two-minute warning.";
+    w.why.clear();
     w.big = LogTag::Info;
     log.push_back(std::move(w));
   }
@@ -855,6 +857,7 @@ PlayLog Game::finishPlay(PlaySim& sim) {
   auto st = [this](const Player& p, const Team& tm) -> PlayerLine& { return stats.line(p, tm.abbr); };
   const int startDown = down;
   const double startToGo = toGo;
+  playWhy_ = res.contactWhy;
   if (onPlayResult) onPlayResult(sim, res);
   // the call into both teams' tendencies (CallAdapt.h): what was called here and what it got (whoever called it)
   if (play.type != PlayType::Kneel && play.type != PlayType::Spike && sim.cfg.defCall)
@@ -1651,6 +1654,7 @@ std::unique_ptr<PlaySim> Game::kickReturnSim(const std::vector<Player*>& recv, c
 
 PlayLog Game::finishKickReturn(PlaySim& sim) {
   const PlayResult& r = *sim.result;
+  playWhy_ = r.contactWhy;
   const PendingReturn pr = pendingReturn ? *pendingReturn : PendingReturn{};
   pendingReturn.reset();
   const TeamKey rt = poss, kt = other(rt);

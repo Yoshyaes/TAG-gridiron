@@ -2466,10 +2466,13 @@ int32 SGridironOverlay::PaintLineBars(FSlateWindowElementList& Out, int32 Layer,
 			const FVector2D M = Measure(UserMarker.Refused, F);
 			const float Above = Up + (UserMarker.Tag.IsEmpty() ? 4.f : 30.f);
 			const FVector2f TL = H + FVector2f(-M.X * 0.5f - 8.f, -Above - M.Y - 6.f);
+			// (or a press graded at its contact: the band's colour, Sim/ContactGrade.h)
+			const FLinearColor& Tn = UserMarker.PillTint;
+			const FLinearColor& Tx = UserMarker.PillText;
 			FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(M.X + 16.f, M.Y + 6.f), FSlateLayoutTransform(TL)), White(), ESlateDrawEffect::None,
-				FLinearColor(0.16f, 0.17f, 0.19f, 0.88f * Fade));
+				FLinearColor(Tn.R, Tn.G, Tn.B, 0.88f * Fade));
 			FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(TL + FVector2f(8.f, 3.f))), UserMarker.Refused, F, ESlateDrawEffect::None,
-				FLinearColor(0.72f, 0.74f, 0.78f, Fade));
+				FLinearColor(Tx.R, Tx.G, Tx.B, Fade));
 		}
 		if (UserMarker.StaminaV >= 0.f)
 		{

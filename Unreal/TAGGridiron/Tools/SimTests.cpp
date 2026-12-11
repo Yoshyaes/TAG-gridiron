@@ -13,6 +13,7 @@
 #include <string>
 #include <tuple>
 
+#include "ContactGrade.h"
 #include "Game.h"
 #include "GameInvariants.h"
 #include "League.h"
@@ -3265,6 +3266,155 @@ int main(int argc, char** argv) {
       check(q(acc[w].win, 0.5) >= 0.3, std::string("a human ") + (w ? "tackler" : "carrier") + "'s window is short: p50 " + fx(q(acc[w].win, 0.5), 2) + " s");
       check(acc[w].started >= 15 && acc[w].recommitted == acc[w].started, std::string("moves started in the window that did not commit it again: ") + std::to_string(acc[w].started - acc[w].recommitted));
     }
+  });
+
+  t("contact grade: every band from the press's lead and angle, ordered, the ratings widening the window, the effects bounded", [&] {
+    using namespace grade;
+    const Press perfect = grade::grade(Move::Hit, 0.30, 1.0, 70), good = grade::grade(Move::Hit, 0.40, 1.0, 70), goodLate = grade::grade(Move::Hit, 0.21, 1.0, 70);
+    const Press early = grade::grade(Move::Hit, 0.70, 1.0, 70), late = grade::grade(Move::Hit, 0.05, 1.0, 70), glancing = grade::grade(Move::Hit, 0.30, 0.4, 70);
+    std::printf("       (hit stick, rating 70: lead 0.30 %s q %.2f, 0.40 %s %.2f, 0.21 %s %.2f, 0.70 %s %.2f, 0.05 %s %.2f; square 0.4 at 0.30 %s %.2f)\n", bandName(perfect.band), perfect.q,
+                bandName(good.band), good.q, bandName(goodLate.band), goodLate.q, bandName(early.band), early.q, bandName(late.band), late.q, bandName(glancing.band), glancing.q);
+    check(perfect.band == Perfect && perfect.q == 1.0, "a square press at the ideal lead is not PERFECT");
+    check(good.band == Good && goodLate.band == Good, "a press 0.1 s off the ideal is not GOOD");
+    check(early.band == Early && late.band == Late, "a press far off the ideal is not EARLY / LATE by its side");
+    check(glancing.band == Good && glancing.q < kBigQ + 0.2 && glancing.q < good.q, "a glancing press at the ideal lead is not GOOD, or not worth less");
+    check(perfect.q > good.q && good.q > late.q && late.q > early.q && early.q < 0.15, "the quality is not ordered by the timing");
+    // (a big hitter's window is wider: 0.07 s off is perfect for him, good for a poor one)
+    check(grade::grade(Move::Hit, 0.37, 1.0, 95).band == Perfect && grade::grade(Move::Hit, 0.37, 1.0, 55).band == Good, "the ratings do not widen the perfect window");
+    // the effects stay inside their bounds, and a better press is worth more
+    check(hitK(0) == -0.3 && std::fabs(hitK(1) - 1.2) < 1e-12 && carrierK(0) == 0.25 && std::fabs(carrierK(1) - 1.2) < 1e-12, "the grade's effects are not bounded as designed");
+    check(fumbleK(perfect) > 2.4 && fumbleK(perfect) <= 3.0 + 1e-12 && fumbleK(early) < 1.2, "the hit stick's fumble share is not graded");
+    check(whiffShare(early) > whiffShare(perfect) && whiffShare(Press{}) == 0.4, "a poor hit stick does not whiff more (or a man with no press changed)");
+    // the carrier's: the truck and the stiff arm by the same rule
+    check(grade::grade(Move::Truck, 0.25, 1.0, 70).band == Perfect && grade::grade(Move::Truck, 0.6, 1.0, 70).band == Early && grade::grade(Move::StiffArm, 0.02, 1.0, 70).band == Late,
+          "the truck / stiff arm are not graded by their lead");
+  });
+
+  t("contact grade: a player's hit stick in a live meeting - graded by its lead on the contact; a perfect one rolls the tackle at better odds than an early one, and only a good one is a big hit", [&] {
+    // the human's middle or weak-side linebacker; the hit stick pressed when his committed contact is 0.30 s away (the
+    // ideal) or 0.65 s (early); graded at the first contact he makes after it (an early press's lunge can call the meeting
+    // off and meet him again sooner: graded then by the press to that contact)
+    struct Acc {
+      int n = 0, big = 0, made = 0;
+      double p = 0, shift = 0;
+    } band[5];
+    int tried[2] = {0, 0}, graded[2] = {0, 0}, bandOk0 = 0, leadOk0 = 0;
+    const double L[2] = {0.30, 0.65};
+    for (int cnd = 0; cnd < 2; cnd++)
+      for (int i = 0; i < 240; i++) {
+        auto g2 = scrimmage(7700 + i, i % 32, (i + 7) % 32);
+        auto s2 = g2->makePlay(*playById(i % 2 ? "i_power" : "dbl_iz"), *defById("base_c3"), Side::Def);
+        PlaySim& s = *s2;
+        Ent* human = s.defRole(i % 4 < 2 ? "MLB" : "WLB");
+        if (!human) continue;
+        s.setSlotEnt(0, human);
+        long pj = -1;
+        while (s.isLive() && s.t < 12) {
+          if (pj < 0)
+            for (size_t j = 0; j < s.tks.size(); j++) {
+              const PlaySim::TackleCommit& k = s.tks[j];
+              if (k.tkBy == human && !k.tkDone && k.tkFate != 0 && k.tkT - s.t <= L[cnd] + 1e-9 && k.tkT - s.t > L[cnd] - 0.05 && s.t < k.tkFreezeT - SIM_DT - 1e-9) {
+                pj = static_cast<long>(j);
+                s.input.stickMove = Move::Hit;
+                tried[cnd]++;
+                break;
+              }
+            }
+          s.step();
+          s.input.stickMove = Move::None;
+        }
+        if (pj < 0) continue;
+        const PlaySim::TackleCommit* kp = nullptr;
+        for (size_t j = static_cast<size_t>(pj); j < s.tks.size() && !kp; j++)
+          if (s.tks[j].tkBy == human && s.tks[j].tkDone && s.tks[j].tkFate != 0) kp = &s.tks[j];
+        if (!kp || kp->grBy.move != static_cast<int>(Move::Hit)) continue;
+        const PlaySim::TackleCommit& k = *kp;
+        graded[cnd]++;
+        if (cnd == 0) bandOk0 += k.grBy.band == grade::Perfect || k.grBy.band == grade::Good, leadOk0 += std::fabs(k.grBy.lead - L[0]) < 0.04;
+        Acc& a = band[k.grBy.band];
+        a.n++, a.big += k.tkBig, a.made += k.tkFate == 1, a.p += k.tkP, a.shift += k.grBy.shift;
+      }
+    std::printf("       (pressed 0.30 s out: %d, graded %d - perfect or good %d, lead within 0.04 s %d; pressed 0.65 s out: %d, graded %d)\n", tried[0], graded[0], bandOk0, leadOk0, tried[1], graded[1]);
+    for (int b2 = 1; b2 <= 4; b2++)
+      if (band[b2].n)
+        std::printf("       (%s: %d - the tackle's odds as rolled %.2f, logit shift %.2f, made %d, big hits %d)\n", grade::bandName(b2), band[b2].n, band[b2].p / band[b2].n, band[b2].shift / band[b2].n,
+                    band[b2].made, band[b2].big);
+    check(graded[0] >= 30 && graded[1] >= 30, "too few graded hit sticks: " + std::to_string(graded[0]) + " / " + std::to_string(graded[1]));
+    check(bandOk0 == graded[0] && leadOk0 * 10 >= graded[0] * 9, "a hit stick pressed at the ideal lead graded off it");
+    const Acc &pf = band[grade::Perfect], &gd = band[grade::Good], &ea = band[grade::Early];
+    check(pf.n >= 10 && ea.n >= 10, "too few perfect / early hit sticks to compare");
+    // most of these meetings are long odds made already (0.98 as rolled), so the press shows in the logit shift
+    check(pf.shift / (std::max)(1, pf.n) > ea.shift / (std::max)(1, ea.n) + 1.0, "a perfect hit stick does not roll the tackle at well better odds than an early one");
+    check(pf.shift / (std::max)(1, pf.n) > gd.shift / (std::max)(1, gd.n) && gd.shift / (std::max)(1, gd.n) > ea.shift / (std::max)(1, ea.n), "the logit shift is not ordered by the band");
+    check(ea.big == 0 && pf.big * 2 > pf.n, "big hits: " + std::to_string(pf.big) + " of " + std::to_string(pf.n) + " perfect, " + std::to_string(ea.big) + " early (want most, none)");
+  });
+
+  t("contact grade: a press inside the freeze is never swallowed - a carrier's move is refused with one event, a hit stick on a made tackle shifts only what the capture does not show", [&] {
+    // each play twice, the same seed: without the press and with it (three steps running, as the move buffer offers it) -
+    // the meeting's capture and fate must come out the same, the press answered (refused, or graded late)
+    struct Out {
+      long pj = -1;
+      int clip = -1, fate = -1, refused = 0;
+      double t0 = -1;
+      PlaySim::TackleCommit::PressGrade gr;
+    };
+    auto play = [&](int i, bool press) {
+      Out o;
+      const bool def = i % 2 == 1;
+      auto g2 = scrimmage(8100 + i, i % 32, (i + 3) % 32);
+      auto s2 = g2->makePlay(*playById(i % 4 < 2 ? "i_power" : "dbl_iz"), *defById("base_c3"), def ? Side::Def : Side::Off);
+      PlaySim& s = *s2;
+      Ent* human = def ? s.defRole("MLB") : nullptr;
+      if (def && human) s.setSlotEnt(0, human);
+      int presses = 0;
+      size_t ev0 = 0;
+      while (s.isLive() && s.t < 12) {
+        if (!def)
+          if (Ent* h = s.ball.holder; h && h != s.qb && h->side == Side::Off && h != human) human = h, s.setSlotEnt(0, h);
+        if (human && o.pj < 0)
+          for (size_t j = 0; j < s.tks.size(); j++) {
+            const PlaySim::TackleCommit& k = s.tks[j];
+            if ((def ? k.tkBy == human : k.tkCar == human) && !k.tkDone && k.tkFate != 0 && s.t >= k.tkFreezeT + 1e-9 && k.tkT - s.t > 4 * SIM_DT &&
+                (!def || (k.tkFate == 1 && !k.tkSack && k.grBy.move == 0))) {
+              o.pj = static_cast<long>(j), o.t0 = s.t, ev0 = s.events.size();
+              break;
+            }
+          }
+        if (press && o.pj >= 0 && presses < 3) s.input.stickMove = def ? Move::Hit : Move::Truck, presses++;
+        s.step();
+        s.input.stickMove = Move::None;
+      }
+      if (o.pj >= 0) {
+        const PlaySim::TackleCommit& k = s.tks[static_cast<size_t>(o.pj)];
+        o.clip = k.tkClip, o.fate = k.tkFate, o.gr = k.grBy;
+        for (size_t e = ev0; e < s.events.size(); e++) o.refused += s.events[e].type == "tkrefused" && s.events[e].a == human;
+      }
+      return o;
+    };
+    int carTried = 0, carRefused = 0, carSame = 0;
+    int hitTried = 0, hitLate = 0, hitSame = 0, hitNoRefuse = 0;
+    for (int i = 0; i < 600 && (carTried < 12 || hitTried < 12); i++) {
+      const Out a = play(i, false);
+      if (a.pj < 0) continue;
+      const Out b = play(i, true);
+      if (b.pj != a.pj || std::fabs(b.t0 - a.t0) > 1e-9) continue;  // (not the same meeting: cannot happen before the press)
+      if (i % 2 == 0) {
+        carTried++;
+        carRefused += b.refused == 1;
+        carSame += b.clip == a.clip && b.fate == a.fate;
+      } else {
+        hitTried++;
+        hitLate += b.gr.late && b.gr.move == static_cast<int>(Move::Hit) && (b.gr.band == grade::Late || b.gr.band == grade::Good);
+        hitNoRefuse += b.refused == 0;
+        hitSame += b.clip == a.clip && b.fate == a.fate;
+      }
+    }
+    std::printf("       (a carrier's truck inside the freeze: %d tried, refused once %d, the meeting as without it %d; a tackler's hit stick on a made tackle inside it: %d tried, graded late %d, not refused %d, the meeting as without it %d)\n",
+                carTried, carRefused, carSame, hitTried, hitLate, hitNoRefuse, hitSame);
+    check(carTried >= 8 && hitTried >= 8, "too few presses inside the freeze: " + std::to_string(carTried) + " / " + std::to_string(hitTried));
+    check(carRefused == carTried, "a carrier's press inside the freeze was swallowed (or refused more than once)");
+    check(carSame == carTried && hitSame == hitTried, "a press inside the freeze changed the committed capture or fate");
+    check(hitLate == hitTried && hitNoRefuse == hitTried, "a hit stick inside the freeze on a made tackle was not graded late");
   });
 
   t("tackle captures: only the loaded ones are picked - a sparse mask (every 4th capture and every whiff)", [&] {

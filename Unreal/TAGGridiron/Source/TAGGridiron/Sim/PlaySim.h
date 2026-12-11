@@ -332,6 +332,12 @@ struct Tune {
   // the quarterback's hitch up into the throw (m; the side-on step-up captures travel 1.3-1.6 m: 0.85 before 2026-11-30)
   double hitchLen = 1.4;
   double tkFreezeHuman = 0.2;
+  // a player's press in the hit graded (Sim/ContactGrade.h, 2026-12-10): his hit stick, lunge, wrap, truck or stiff arm
+  // judged by its time against the committed contact and by its angle, the grade scaling the move's effect on the roll
+  // (a poor hit stick whiffs more, a perfect one jars the ball more); a press inside the freeze shifts only what the
+  // capture does not show (the fumble, the big hit) or is refused with a cue. 0: the old yes / no windows. Players only:
+  // a CPU game is the same either way.
+  double contactGrade = 1;
   // block scenes committed ahead (Sim/Block.cpp, 2026-12-01): a rusher's win, a stoned move, a run block's pancake and a
   // defender off a run block are each committed to a block capture (BlockCaps.h) its own lead ahead of the moment (the
   // capture's contact-to-win time, 0.25-0.4 s) and both men moved on its root paths meanwhile; the engaged pile's velocity
@@ -514,8 +520,10 @@ const char* animName(Anim a);
  *  arm (a hand to the chest of a man coming from the side), a hurdle (over a man going low). A defender's: the hit
  *  stick (a lunge into the carrier for a big hit: it stops him dead and jars the ball, a whiff leaves him on the turf)
  *  and the cut (a low tackle at the legs: it beats a truck, a hurdle beats it). Each is live for a fraction of a
- *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. */
-enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut };
+ *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. The tackle stick's
+ *  other two (a player's only; Sim/ContactGrade.h): the lunge (a long reach at the man: further, more misses) and the
+ *  wrap (a short, sure form tackle: fewer broken, no big hit, no ball jarred loose). */
+enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut, Lunge, Wrap };
 const char* moveName(Move m);
 double moveWindow(Move m);
 
@@ -686,6 +694,13 @@ class Ent {
   double moveT = 9;
   double moveSide = 0;  // +1 = to his left (the offense frame's +y as he faces), -1 right
   bool moveOn(Move m) const { return move == m && moveT < moveWindow(m); }
+  // the press of that move (Sim/ContactGrade.h): when, its lead on the contact of the meeting open then (movePressKey's;
+  // -1 none open), how square his run was at the man; the step a press inside a committed tackle's freeze was taken
+  // (shifted or refused: the move buffer stops offering it)
+  double movePressT = -9, movePressLead = -1, movePressSq = 1;
+  uint64_t movePressKey = 0;
+  int movePick = 0;  // a player's stick picked a stiff arm's side: +1 at the man (a shove), -1 away (a throw-by); 0 the sim's
+  double lateMoveT = -9;
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
   double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
   // the sim time his catch of a pass (or his pick) is secured - the ball in to his body, Tune::catchSecure s after the
@@ -1072,6 +1087,11 @@ struct PlayResult {
   double pressT = 0;
   double timeToThrow = 0;
   int brokenTackles = 0;
+  // the reason for the tackles (Sim/ContactGrade.h): the odds of a tackle the most-against-the-odds broken or missed one
+  // had (-1 none), the odds the play's last tackle was made with (-1 none), a big hit in it, and a line for the play log
+  double tkBrokenP = -1, tkDownP = -1;
+  bool tkBigHit = false;
+  std::string contactWhy;
   // fouls from what happened on the field: a blocker beaten and hanging on (holding), a defender playing the man and not
   // the ball (pass interference), a cover man grabbing past 5 yd (defensive holding / illegal contact), a rusher landing
   // on the passer after the ball is gone (roughing), a tackle with a hand in the mask, a receiver pushing off
@@ -1639,6 +1659,20 @@ class PlaySim {
     bool tkProtect = false;   // the carrier covered up (R1, Ent::protecting) when it was committed: a press or a release
                               // of it before the freeze commits it again (a human's input, Tackle.cpp tackleStep)
     int keepFate = 0, prevClip = -1;  // (a re-commit: the fate it keeps - 0 a new roll, a human's - and the capture it had)
+    // a player's press in it, graded (Sim/ContactGrade.h): the carrier's (truck, stiff arm) and the tackler's (hit stick,
+    // lunge, wrap); band 0 none. tkP the tackle's odds as rolled; tkPf / tkPfHit the fumble's and the hit stick's share of
+    // it (a press inside the freeze re-reads the fumble with them); tkLate the moves pressed inside the freeze (bits)
+    struct PressGrade {
+      int move = 0;          // Move as int
+      int band = 0;          // ContactGrade.h: 0 none, 1 early, 2 late, 3 good, 4 perfect
+      double q = -1;         // 0..1 the press's quality: its timing x its squareness
+      double timing = 0, square = 1;
+      double lead = 0;       // s from the press to the contact
+      double shift = 0;      // the logit it moved the tackle's odds by (against the old window's)
+      bool late = false;     // pressed inside the freeze: only the fumble and the big hit could follow it
+    } grCar, grBy;
+    double tkP = -1, tkPf = 0, tkPfHit = 1;
+    int tkLate = 0;
   };
   std::vector<TackleCommit> tks;  // this play's meetings in order (an open one, not yet at its contact, last)
   /** The captures the presentation has loaded (one entry per tkcap::kCaps entry, non-zero: loaded); empty (the default):
@@ -2069,6 +2103,13 @@ class PlaySim {
   bool tkSpotSack_ = false, tkSpotOn_ = false;
   double tkLastUserT_ = -9;
   uint64_t tkPlayKey_ = 0;            // (the play's tackle key: one draw from its stream, at its first meeting)
+  // a player's press in the hit (Sim/ContactInput.inl): graded at the roll (the logit it shifts the odds by), a press
+  // inside a committed tackle's freeze (shifted or refused, think()), the play's reason for its tackles (the result)
+  double tkGradeRoll(TackleCommit& k, const Ent* d, const Ent* c, const V2& Pc, double facing, double T0, bool arm, bool dive, bool isSack);
+  void tkLateInput(Ent* e);
+  void tkCarryLate(const TackleCommit& was, TackleCommit& now) const;
+  void tkGradeEvents(const TackleCommit& k);
+  void contactResult(PlayResult& r) const;
   void fumble(Ent* c, Ent* by, const char* how = "hit");
   void checkBounds();
   // ---- block scenes (Sim/Block.cpp; PlaySim::bks)

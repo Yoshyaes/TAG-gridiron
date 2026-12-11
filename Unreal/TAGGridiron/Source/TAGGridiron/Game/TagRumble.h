@@ -27,6 +27,7 @@ enum class ETagRumble : uint8
 	TackleTaken,
 	BigHitGiven,   // the hit stick landed, a truck
 	BigHitTaken,
+	PressTick,     // a player's press graded at its contact (Sim/ContactGrade.h), or refused inside a tackle's freeze
 	SackGiven,
 	SackTaken,
 	Catch,

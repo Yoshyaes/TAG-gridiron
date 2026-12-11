@@ -104,6 +104,10 @@ struct FUserMarkerUI
 	 *  RefusedA 0..1 as it fades. */
 	FString Refused;
 	float RefusedA = 0.f;
+	/** The pill's fill and words: grey for a refused press, the band's colour for a press graded at its contact
+	 *  (Sim/ContactGrade.h: "PERFECT  -  GLANCING   72%"). */
+	FLinearColor PillTint = FLinearColor(0.16f, 0.17f, 0.19f);
+	FLinearColor PillText = FLinearColor(0.72f, 0.74f, 0.78f);
 };
 
 /** The local players' colours (P1 blue, P2 red, P3 green, P4 gold): their markers, their lobby cards. */

@@ -3467,11 +3467,11 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 	const TagBind::FScope HintScope(US && *US == tag::Side::Off ? TagBind::ECtx::Passing : US ? TagBind::ECtx::Defense : TagBind::ECtx::None);
 	if (PadUI())
 		Overlay->SetHint(PadHint(US && *US == tag::Side::Off ? TEXT("Throw: hold the receiver's button bullet, tap it lob, tap twice pump fake    L1 high   L2 low    R3 throw away    R2 sprint")
-			: US ? TEXT("Defending    CIRCLE switch    R2 sprint    SQUARE dive tackle    R-STICK up hit stick / down cut    TRIANGLE (ball in air) play the ball")
+			: US ? TEXT("Defending    CIRCLE switch    R2 sprint    SQUARE dive tackle    R-STICK up hit stick / down cut / left lunge / right wrap    TRIANGLE (ball in air) play the ball")
 			: TEXT("CREATE camera    OPTIONS pause")));
 	else
 		Overlay->SetHint(TagBind::TranslateHint(US && *US == tag::Side::Off ? TEXT("Throw: the receiver's key 1-5 bullet (SHIFT lob, CTRL high, ALT low)   P pump fake   T throw away   WASD move")
-			: US ? TEXT("Defending   TAB switch player   WASD move   SPACE dive tackle   F hit stick   V cut   (rushing: J finesse, K power)")
+			: US ? TEXT("Defending   TAB switch player   WASD move   SPACE dive tackle   F hit stick   V cut   Z lunge   B wrap   (rushing: J finesse, K power)")
 			: TEXT("1/2/4 game speed   C camera   ESC pause"), false));
 	BeginPresnapUI();
 	PlanWalkUp(Timer * Speed);
@@ -7881,7 +7881,8 @@ void AMatchDirector::ReadUserInputSlot()
 					WantSide = Lat >= 0 ? 1 : -1;
 				}
 			}
-			else if (bDefender && !bRushing) Want = RY > 0.f ? tag::Move::Hit : tag::Move::Cut;
+			// (the tackle stick, four ways: up the hit stick, down the cut, left the lunge, right the wrap)
+			else if (bDefender && !bRushing) Want = FMath::Abs(RX) > FMath::Abs(RY) ? (RX < 0.f ? tag::Move::Lunge : tag::Move::Wrap) : RY > 0.f ? tag::Move::Hit : tag::Move::Cut;
 		}
 		if (bCarrier && Labels.empty())
 		{
@@ -7901,6 +7902,16 @@ void AMatchDirector::ReadUserInputSlot()
 		{
 			if (PC->WasInputKeyJustPressed(EKeys::F)) Want = tag::Move::Hit;
 			if (PC->WasInputKeyJustPressed(EKeys::V)) Want = tag::Move::Cut;
+			if (PC->WasInputKeyJustPressed(EKeys::Z)) Want = tag::Move::Lunge;
+			if (PC->WasInputKeyJustPressed(EKeys::B)) Want = tag::Move::Wrap;
+		}
+		// a stiff arm takes the side the left stick leans to (his arm that way: at the tackler a shove, away a throw-by);
+		// the stick in the middle leaves it to the sim (toward the man)
+		if (bCarrier && Want == tag::Move::StiffArm && WantSide == 0 && tag::len(P.input.move) > 0.5)
+		{
+			const tag::V2 Fd = U->speed() > 0.5 ? tag::norm(U->vel) : tag::V2{U->side == tag::Side::Off ? 1.0 : -1.0, 0.0};
+			const double Lat = tag::dot(P.input.move, tag::V2{-Fd.y, Fd.x});
+			if (FMath::Abs(Lat) > 0.35) WantSide = Lat > 0 ? 1 : -1;
 		}
 		if (bMoveShot && bCarrier)
 		{
