@@ -26,6 +26,7 @@
 #include "ContactGrade.h"
 #include "PlaySim.h"
 #include "TackleCaps.h"
+#include "WeatherPlay.h"
 
 namespace tag {
 
@@ -493,7 +494,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
       const double hitF = k.grBy.move != 0 ? grade::fumbleK(k.grBy) : d->moveOn(Move::Hit) ? 2.4 : 1;
       const double moveF = hitF * (c->moveOn(Move::Spin) ? 1.5 : 1) * (c->moveOn(Move::Hurdle) && !dive ? 1.8 : 1) * (strip ? 4.5 : 1) *
                            (c->protecting ? 0.25 : 1);
-      const double pf = 0.0118 * std::exp((70 - c->r().carrying) / 16) * (0.6 + hit) * (isSack ? 3.5 : 1) * (cfg.weather.precip != Precip::None ? 1.3 : 1) *
+      const double pf = 0.0118 * std::exp((70 - c->r().carrying) / 16) * (0.6 + hit) * (isSack ? 3.5 : 1) * (cfg.weather.precip != Precip::None ? 1.3 * wxFumbleGrip(cfg.weather) : 1) *
                         (cfg.kick ? 0.12 : 1) * moveF * c->fx.fumble * d->fx.hitFumble * tune().fumbleK;
       k.tkPf = pf, k.tkPfHit = hitF;
       fumbleIt = uK(k.key, 6) < pf && !(isSack && uK(k.key, 7) < 0.3);

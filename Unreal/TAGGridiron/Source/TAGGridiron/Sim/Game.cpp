@@ -5,6 +5,8 @@
 #include "Roster.h"
 #include "TeamProfile.h"
 #include "WinProb.h"
+#include "Wear.h"
+#include "WeatherPlay.h"
 
 #include <cmath>
 #include <map>
@@ -183,6 +185,8 @@ Game::Game(Team& homeTeam, Team& awayTeam, const GameOptions& opts) : home(&home
   abilitiesOn = opts.abilities.value_or(true);
   for (const auto& p : home->roster) p->fatigue = 0;
   for (const auto& p : away->roster) p->fatigue = 0;
+  wearReset(*home);  // (Sim/Wear.h: a game's wear starts fresh)
+  wearReset(*away);
   // coin toss: winner defers (modern convention)
   const TeamKey winner = rng.chance(0.5) ? TeamKey::Home : TeamKey::Away;
   kicking = winner;
@@ -370,10 +374,14 @@ void Game::endQuarter() {
     phase = GamePhase::Kickoff;
     for (const auto& p : home->roster) p->fatigue = 0;
     for (const auto& p : away->roster) p->fatigue = 0;
+    wearBreak(*home, true);
+    wearBreak(*away, true);
     addLog("Halftime.", LogTag::Info);
   } else {
     for (const auto& p : home->roster) p->fatigue *= 0.6;
     for (const auto& p : away->roster) p->fatigue *= 0.6;
+    wearBreak(*home, false);
+    wearBreak(*away, false);
   }
 }
 
@@ -444,7 +452,7 @@ FourthDownCall Game::fourthDownCall() {
   const Team& t = offense();
   const double fgDist = 100 - ballOn + 17;
   const Player* k = kicker(poss);
-  const double range = 55 + (kickR(*k, poss, false).kickPower - 80) * 0.3 + windHelp(poss) * 0.6;
+  const double range = 55 + (kickR(*k, poss, false).kickPower - 80) * 0.3 + windHelp(poss) * 0.6 + weatherCall(weather).fgRangeYd;
   const int m = margin();
   const double secs = q >= 4 ? clock : 9999;
   // desperation
@@ -517,6 +525,7 @@ double Game::cpuPassProb() const {
   if (prof) pPass += teamProfile(t).passSit[sit], defPriorFor(defense(), sit, dPrior);
   // the tendencies (CallAdapt.h): more of what works today and of what beats the looks this defense keeps showing
   if (callTune().adapt > 0) pPass += readDefense(tend[poss], tend[other(poss)], sit, prof ? &dPrior : nullptr).passShift * cpuFx(poss).adapt;
+  pPass += weatherCall(weather).passShift;  // (Sim/WeatherPlay.h: fewer passes in rain and snow; 0 dry)
   return clamp(pPass, 0.1, 0.95);
 }
 
@@ -560,6 +569,7 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
   if (prof) defPriorFor(defense(), sitBucket(down, toGo), dPrior);
   const OffRead adaptRead = adapt ? readDefense(tend[poss], tend[other(poss)], sitBucket(down, toGo), prof ? &dPrior : nullptr) : OffRead();
   const SkillFx& fx = cpuFx(poss);  // (the skill level: Difficulty.h)
+  const double wxDeep = weatherCall(weather).deepMul;  // (Sim/WeatherPlay.h: the deep shot in rain and snow; 1 dry)
   w.reserve(pool.size());
   for (const OffPlay* pp : pool) {
     const OffPlay& p = *pp;
@@ -613,6 +623,7 @@ void Game::cpuOffensePool(bool pass, std::vector<const OffPlay*>& pool, std::vec
     }
     if (prof) x *= profileOffMul(tpf, p);
     if (adapt) x *= skillPow(offAdaptMul(adaptRead, tend[poss], p), fx.adapt);
+    if (wxDeep != 1 && p.hasTag("deep")) x *= wxDeep;
     w.push_back(skillPow(x, fx.callSharp));
   }
 }
@@ -917,8 +928,9 @@ PlayLog Game::finishPlay(PlaySim& sim) {
     p->onFieldLast = onField.count(p->id) > 0;
     if (!p->onFieldLast) p->fatigue = (std::max)(0.0, p->fatigue - 0.05);
   }
+  wearAfterPlay(sim, *home, *away);  // (Sim/Wear.h: the play's hits by body region; the injury roll reads them)
   for (Ent* e : sim.ents) {
-    if (rng.chance(0.00028)) {
+    if (rng.chance(wearInjuryChance(*e->p))) {
       static const std::vector<double> kWeeks = {0.5, 1, 2, 4, 8};
       static const std::vector<double> kW = {4, 3, 2, 1, 0.5};
       e->p->injuredWeeks = rng.weighted(kWeeks, kW);
@@ -1706,6 +1718,7 @@ PlayLog Game::finishKickReturn(PlaySim& sim) {
   if (!(r.endX <= 0 && !r.turnover && !r.td)) runClock((std::max)(0.0, r.duration - pr.preRun), true);
   for (Ent* e : sim.ents)
     e->p->fatigue = clamp(e->p->fatigue + (0.028 + r.duration * 0.0035) * (1.25 - e->p->r.stamina / 120), 0, 1);
+  wearAfterPlay(sim, *home, *away);
   const std::string who = kr ? nm(kr) : std::string("the returner");
   down = 1;
   toGo = 10;

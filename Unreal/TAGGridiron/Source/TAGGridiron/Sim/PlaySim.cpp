@@ -8,7 +8,10 @@
 #include "CatchDiveCaps.h"
 #include "ContactGrade.h"
 #include "DiveCaps.h"
+#include "QBTraits.h"
 #include "Roster.h"
+#include "Wear.h"
+#include "WeatherPlay.h"
 
 #include <algorithm>
 #include <cmath>
@@ -468,6 +471,7 @@ bool setTune(const std::string& name, double v) {
   if (name == "behindDepthK") return t.behindDepthK = v, true;
   if (name == "screenT") return t.screenT = v, true;
   if (name == "scrambleK") return t.scrambleK = v, true;
+  if (name == "qbTraits") return t.qbTraits = v, true;
   if (name == "scrCov") return t.scrCov = v, true;
   if (name == "scrT") return t.scrT = v, true;
   if (name == "scrGrass") return t.scrGrass = v, true;
@@ -504,6 +508,12 @@ bool setTune(const std::string& name, double v) {
   if (name == "behindHotK") return t.behindHotK = v, true;
   if (name == "runNoise") return t.runNoise = v, true;
   if (name == "fumbleK") return t.fumbleK = v, true;
+  if (name == "wear") return t.wear = v, true;
+  if (name == "wearK") return t.wearK = v, true;
+  if (name == "wearFx") return t.wearFx = v, true;
+  if (name == "wearInjFloor") return t.wearInjFloor = v, true;
+  if (name == "wearInjRef") return t.wearInjRef = v, true;
+  if (name == "wxPlay") return t.wxPlay = v, true;
   if (name == "forceInt") return t.forceInt = v, true;
   if (name == "planTol") return t.planTol = v, true;
   if (name == "fcKr") return t.fcKr = v, true;
@@ -577,6 +587,8 @@ PlaySim::PlaySim(const PlayConfig& c) : rng(c.rng), cfg(c), los(c.los), by(c.bal
   for (Ent* e : off) ents.push_back(e);
   for (Ent* e : def) ents.push_back(e);
   applyAbilities();
+  wearRatings(ents);  // (Sim/Wear.h: what his hits this game take off)
+  applyFooting();
   if (cfg.place) {
     placeUser();
     return;
@@ -4290,8 +4302,9 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     pressured = true;
   }
   const double dec = e->r().decision;
+  const QBTraits qt = qbTraitsOf(*e->p);  // (his decision traits, Sim/QBTraits.h: neutral leaves every line below as it was)
   // (play action is a defined high-low read off the fake: he comes off each man quicker than on a full progression)
-  const double readTime = (0.78 - (dec - 50) * 0.005) * (play.type == PlayType::PlayAction ? tune().paRead : 1.0) * cfg.cpuReadK;
+  const double readTime = (0.78 - (dec - 50) * 0.005) * (play.type == PlayType::PlayAction ? tune().paRead : 1.0) * cfg.cpuReadK * qt.read;
   Ent* cur = reads.empty() ? nullptr : reads[(std::min)(readIdx, reads.size() - 1)];
   qbLook = cur;
   // a catch behind the line is only worth throwing if he can get back to it: the nearest defender has to be further
@@ -4307,13 +4320,13 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   const bool quick = play.hasTag("quick") || play.type == PlayType::Screen;
   // openness threshold relaxes as time passes / pressure mounts
   // and drops faster once the play is late (past ~2.5 s the QB takes what is there)
-  const double thresh = (quick ? 0.8 : tune().qbThresh) - tPocket * tune().qbDecay - (std::max)(0.0, tPocket - 2.5) * tune().qbLate - pressure * 1.1;
+  const double thresh = (quick ? 0.8 : tune().qbThresh) - tPocket * (tune().qbDecay / qt.hold) - (std::max)(0.0, tPocket - 2.5) * (tune().qbLate / qt.hold) - pressure * 1.1 - qt.aggr;
   bool readNear = false;  // (the man he reads is coming open: the hitch into the throw)
   if (cur) {
     // how deep the catch would be: where he is when a throw now arrives (a go route at 12 yd is caught at 25), not in 1.2 s
     const double arriveT = dist(e->pos, cur->pos) / (throwSpeed(e) * 0.85) + 0.3 + windup(e, ThrowKind::Set, false);
     const double depthT = predictPos(cur, (std::max)(1.2, arriveT)).x - L;
-    double open = openness(cur, e) - (depthT > 15 ? tune().deepReadK + (depthT - 15) * tune().deepReadSlope : 0);
+    double open = openness(cur, e) - (depthT > 15 ? tune().deepReadK - qt.deep + (depthT - 15) * tune().deepReadSlope : 0);
     open -= behindPen(predictPos(cur, arriveT));
     open -= visReadPen(cur);  // (his eyes not there yet: Sim/QBVision.h)
     // a dump-off five yards behind the line has to make all five back: the deeper behind it, the less it is worth
@@ -4332,6 +4345,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     // and the short routes wait their turn while the deeper ones are still coming open (they were thrown the moment
     // they cleared the bar: a fifth of all passes went 10-19 yd against the NFL's quarter, at a 66 % completion rate)
     else if (!quick && depthT < 6 && tPocket < tune().shortPenT && down < 3) open -= tune().shortPen;
+    if (qt.check != 0 && !screen && depthT < 6) open += qt.check;  // (his checkdown lean)
     // a receiver is a target once his route has declared itself (past his release / first break), not before
     // (a sit-down route - checkdown, hitch, curl - counted as developed from the snap: a checkdown went to a back still
     // at his 5 yd alignment, and a quarter of all behind-the-line catches were 7 yd deep against the NFL's 4. It waits
@@ -4379,7 +4393,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
         hot = r;
       }
     }
-    if (hot && ho > (eta < wq + 0.11 ? -0.2 : 0.4)) {
+    if (hot && ho > (eta < wq + 0.11 ? -0.2 : 0.4) - qt.hotBar) {
       throwPath = 1;
       startThrow(e, hot, false);
       return;
@@ -4387,7 +4401,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     // nobody to hit and the rusher is on him: an aware QB throws it away rather than take the sack
     // (NFL quarterbacks throw it away about once a game, 3-4 % of dropbacks: at 0.7 here, with the pressure and late
     // throwaways, it was four a game - a quarter of the incompletions on early downs, and third and long with them)
-    if (eta < wq + 0.31 && tPocket > 1.0 && rng.chance((0.25 + e->r().awareness * 0.006) * tune().throwAwayK)) {
+    if (eta < wq + 0.31 && tPocket > 1.0 && rng.chance((0.25 + e->r().awareness * 0.006) * tune().throwAwayK * qt.away)) {
       taWhy_ = 2;
       commitThrow(e, nullptr, false, 0, false, true, false);
       return;
@@ -4406,15 +4420,15 @@ void PlaySim::thinkQB(Ent* e, double dt) {
     }
     V2 laneDir{1, 0};
     const bool lane = scrambleLane(e, &laneDir);
-    const bool throwAwayOk = tPocket > 1.3 && rng.chance((0.03 + e->r().awareness * 0.0006) * tune().throwAwayK);
-    if (best && bo > 0 && rng.chance(0.03 + e->r().awareness * 0.0007)) {
+    const bool throwAwayOk = tPocket > 1.3 && rng.chance((0.03 + e->r().awareness * 0.0006) * tune().throwAwayK * qt.away);
+    if (best && bo > 0 && rng.chance((0.03 + e->r().awareness * 0.0007) * qt.force)) {
       throwPath = 2;
       startThrow(e, best, false);
       return;
     }
     // (every quarterback escapes a rush through an open lane; the quick ones far more readily - it was a 65+ speed gate,
     // and a pocket passer stood in and took the sack or threw it away)
-    if (lane && rng.chance((0.004 + (std::max)(0.0, e->r().speed - 50) * 0.0008) * tune().scrambleK)) {
+    if (lane && rng.chance((0.004 + (std::max)(0.0, e->r().speed - 50) * 0.0008) * tune().scrambleK * qt.scramble)) {
       startScramble(e, QbAct::EscapeRun, laneDir);
       return;
     }
@@ -4427,11 +4441,11 @@ void PlaySim::thinkQB(Ent* e, double dt) {
   // the coverage scramble: the drop is done, he has been through his reads, nobody has come open and the rush has left
   // him a lane - he takes the yards in front of him (a hazard per second; the quick ones go far more readily)
   V2 covDir{1, 0};
-  if (!quick && play.type != PlayType::Screen && dropDone && tPocket > tune().scrT && tune().scrCov > 0 && scrambleLane(e, &covDir)) {
+  if (!quick && play.type != PlayType::Screen && dropDone && tPocket > tune().scrT + qt.scrWait && tune().scrCov > 0 && scrambleLane(e, &covDir)) {
     double bo = -99;
     for (Ent* r : reads) bo = (std::max)(bo, openness(r, e));
     const double mob = clamp((e->r().speed - 50) / 25.0, 0.2, 1.6);
-    if (bo < thresh && rng.chance(tune().scrCov * mob * dt)) {
+    if (bo < thresh && rng.chance(tune().scrCov * mob * dt * qt.scramble)) {
       startScramble(e, QbAct::Tuck, covDir);
       return;
     }
@@ -4447,7 +4461,7 @@ void PlaySim::thinkQB(Ent* e, double dt) {
         best = r;
       }
     }
-    if (best && bo > tune().lateOpen && !rng.chance(tune().throwAwayK * 0.5)) {
+    if (best && bo > tune().lateOpen && !rng.chance(tune().throwAwayK * qt.away * 0.5)) {
       throwPath = 2;
       startThrow(e, best, false);
       return;
@@ -6589,6 +6603,7 @@ void PlaySim::move(Ent* e, double dt) {
     if (len(dv) > kQbTrackMax) v = add(pv, scale(norm(dv), kQbTrackMax));  // (yd/s he may make up off its path in a step after a bump)
     e->vel = v;
   } else {
+    footing(e);  // (a hard cut on a wet field: Sim/WeatherPlay.cpp)
     e->vel = steerVel(e, e->vel, e->want, dt);
   }
   if (e->impulseT > 0) {
@@ -8283,7 +8298,7 @@ void PlaySim::forecastTip(int kind, const Ent* tipper, const V3& p0, const V3& v
         const double tough = tr.d / 1.2 * 1.2 + (jsHypot(bvel.x, bvel.y, bvel.z) > 24 ? 0.25 : 0) +
                              (contested ? tune().contested + tight * (deepBall ? tune().tightDeep : tune().tightShort + (tune().tightDeep - tune().tightShort) * midK) : 0) +
                              (bpos.z > 2.6 ? 0.5 : 0) + (bpos.z < 0.6 ? 0.4 : 0);
-        const double p = sigmoid(4.2 + (skill - 75) / 9 - tough * 1.5 - (wetBall ? 0.25 : 0));
+        const double p = sigmoid(4.2 + (skill - 75) / 9 - tough * 1.5 - (wetBall ? 0.25 : 0) - wxCatchGrip(cfg.weather));
         if (laneU(m, 7) < p) {
           out = 1;
           who = m;
@@ -8422,7 +8437,7 @@ PlaySim::FateRoll PlaySim::rollCatch(double Ta, const Ent* skip, const V2* at) {
   const double tight = contested ? clamp(1 - nearOpp / cRad, 0, 1) : 0;
   const double tough = offT * 1.2 + (ballSpeed > 24 ? 0.25 : 0) +
                        (contested ? tune().contested + tight * (deepBall ? tune().tightDeep : tune().tightShort + (tune().tightDeep - tune().tightShort) * midK) : 0);
-  const double wet = cfg.weather.precip != Precip::None ? 0.25 : 0;
+  const double wet = cfg.weather.precip != Precip::None ? 0.25 + wxCatchGrip(cfg.weather) : 0;
   // (fateBias: the prediction reads the catch a shade harder than the arrival turns out - its spread of where the men
   // will be is wider than theirs - measured with TAG_FATE_STATS over 200 games and taken back out here)
   const double fateBias = tune().fateBias;

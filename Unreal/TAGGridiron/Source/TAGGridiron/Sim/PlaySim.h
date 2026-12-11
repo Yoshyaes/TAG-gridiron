@@ -243,6 +243,9 @@ struct Tune {
   double secondLong = 0.6;    // QB read bonus for a throw short of the sticks on 2nd and 10+ (he takes the underneath throw)
   double wrapBreak = 0.05;    // a wrapped carrier's chance to tear free mid-drive (before ratings and the stick)
   double scrambleK = 1.0;     // how readily a quarterback with a lane runs (x; raised to film scrambles)
+  double qbTraits = 0;        // > 0: each CPU quarterback decides by his own traits (Sim/QBTraits.h); 0: every one as the league's centre
+                              // (off: SimCalibrate 200 games, fit seeds 11/29/41 loss 1.11 -> 1.28, held-out 53 1.02 -> 1.09 - no
+                              // better held out; sacks +0.08 a team game, ints -0.08, scrambles 5.48 -> 5.53 %; 2026-12-10)
   double scrCov = 0.35;       // coverage scramble: per second, once nobody has come open and the rush has left a lane
                               // (nflverse 2023: 5.4 % of dropbacks are scrambles at 6.7 yd; with only the pressure
                               // scramble it was ~1 %, and the plays that were scrambles became throwaways and sacks)
@@ -458,6 +461,16 @@ struct Tune {
   // quarterback's error is added (his ratings still place it)
   double leadMax = 2.0;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
+  double wear = 1;           // > 0: the hits a man takes wear his body regions (Sim/Wear.h): ratings a little lower, injuries follow the hits; 0: the flat injury roll
+  double wearK = 1;          // x the wear a hit does (ASSUMED scale)
+  double wearFx = 0;         // x the rating points wear takes off (0: wear drives only the injuries)
+                              // (0: with the points on, held-out 53 1.02 -> 2.54 at 0.5, 1.40 at 1 - yards a carry 4.18 -> 3.97; the
+                              // injuries alone: fit 1.11 -> 1.63, held-out 1.02 -> 0.70; 200 games x 11/29/41 + 53, 2026-12-10)
+  double wearInjFloor = 0.5;  // share of a man's injury chance that does not depend on his wear
+  double wearInjRef = 16;     // the league's mean wear (summed regions) at the injury roll: the rest is his wear over this
+  double wxPlay = 0;         // > 0: rain and snow cost footing (softer cuts, slips) and grip, and the CPU calls for them (Sim/WeatherPlay.h); 0: weather as before
+                              // (off: fit seeds 1.11 -> 1.22, held-out 53 1.02 -> 1.27 - only the 14 % wet games move, the rest is
+                              // injuries carried game to game reshuffling the league; 200 games x 11/29/41 + 53, 2026-12-10)
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
   // has it (the stars stand above it, the rest a shade below): a tackle logit and a throw placement factor for every man
@@ -713,6 +726,7 @@ class Ent {
   bool kickHoldup = false;  // a punt return's hold-up man: on the punt team's lineman across from him, then riding him
   Ent* kickMan = nullptr;    // ... the man he holds up (and stays on, down the field, after the kick)
   double slipT = 0;  // a beaten pass blocker: seconds his rusher still goes past him without bumping
+  double footT = -9;  // his last hard cut on a wet field that was rolled for a slip (Sim/WeatherPlay.cpp)
   /** Engaged block: who is winning the rep, from the defender's side (-1 blocker driving him, +1 defender driving
    *  the blocker). Same value on the defender and his blockers; 0 when not engaged. Presentation only. */
   double linePush = 0;
@@ -2109,6 +2123,10 @@ class PlaySim {
   /** Every man's abilities for this play (Ent::rr / fx), before anyone's assignment reads his ratings. */
   void applyAbilities();
   bool abilOn_ = false;  // abilities in play on this play (Tune::abilTackle / abilAcc apply)
+  /** Footing on a wet field (Sim/WeatherPlay.cpp): every man's grip for the play, and a hard cut's slip (from move()). */
+  void applyFooting();
+  void footing(Ent* e);
+  uint64_t footKey_ = 0;  // (the play's slip key: one draw from its stream on a wet field; 0 dry)
   std::vector<Ent*> eligibles() const;
   void alignDefense();
   void setupAssignments();

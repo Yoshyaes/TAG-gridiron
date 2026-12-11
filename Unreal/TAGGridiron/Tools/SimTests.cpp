@@ -19,8 +19,11 @@
 #include "League.h"
 #include "PlaySim.h"
 #include "Playbook.h"
+#include "QBTraits.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "WeatherPlay.h"
+#include "Wear.h"
 #include "BlockMirrorFixture.h"
 #include "Carrier.h"
 #include "TackleCaps.h"
@@ -2001,6 +2004,156 @@ int main(int argc, char** argv) {
       differ += one(true) != one(false);
     }
     check(differ >= 3, "abilities changed only " + std::to_string(differ) + " of 4 games");
+  });
+
+  t("qb traits: neutral when off, centred on the league's quarterback, and they change what each one does", [&] {
+    const double keep = tune().qbTraits;
+    League L = createLeague(2027);
+    tune().qbTraits = 0;
+    bool offNeutral = true;
+    for (auto& tm : L)
+      for (auto& p : tm->roster) offNeutral = offNeutral && qbTraitsOf(*p).neutral();
+    check(offNeutral, "a trait with qbTraits = 0");
+    tune().qbTraits = 1;
+    double n = 0, read = 0, hold = 0, scr = 0, away = 0, force = 0, aggr = 0, deep = 0, chk = 0;
+    bool others = true, same = true;
+    for (auto& tm : L)
+      for (auto& p : tm->roster) {
+        const QBTraits a = qbTraitsOf(*p);
+        if (p->pos != Pos::QB) {
+          others = others && a.neutral();
+          continue;
+        }
+        const QBTraits b = qbTraitsOf(*p);
+        same = same && a.hold == b.hold && a.force == b.force && a.deep == b.deep;
+        n++, read += a.read, hold += 1 / a.hold, scr += a.scramble, away += a.away, force += a.force, aggr += a.aggr, deep += a.deep, chk += a.check;
+      }
+    check(others, "a non-quarterback with traits");
+    check(same, "the same man drew two sets of traits");
+    check(n >= 64, "only " + std::to_string(n) + " quarterbacks");
+    for (double m : {read / n, hold / n, away / n, force / n}) check(std::fabs(m - 1) < 0.15, "a trait multiplier's league mean " + std::to_string(m));
+    check(std::fabs(scr / n - 0.9) < 0.15, "the scramble trait's league mean " + std::to_string(scr / n));  // (centred at 0.9: QBTraits.cpp)
+    for (double m : {aggr / n, deep / n, chk / n}) check(std::fabs(m) < 0.1, "a trait offset's league mean " + std::to_string(m));
+    // they do something: the scramblers by trait scramble more, the throwaway men throw it away more (top third of the
+    // trait against the bottom third, the same 96 games; a man's throwaways are few, so that bar is lower)
+    std::map<int, std::pair<double, double>> scrN, awayN;  // (per quarterback id: dropbacks, scrambles / throwaways)
+    for (uint32_t s = 0; s < 96; s++) {
+      GameOptions o;
+      o.seed = 3100 + s;
+      Game g(*L[(s * 7) % 32], *L[(s * 7 + 5) % 32], o);
+      g.onPlayResult = [&](const PlaySim& sim, const PlayResult& r) {
+        if (sim.isReturn() || !sim.qb || !sim.qb->p || sim.qb->p->pos != Pos::QB) return;
+        if (r.kind != PlayKind::Pass && r.kind != PlayKind::Sack && r.kind != PlayKind::Scramble) return;
+        const int id = sim.qb->p->id;
+        scrN[id].first++, awayN[id].first++;
+        scrN[id].second += r.kind == PlayKind::Scramble;
+        awayN[id].second += r.kind == PlayKind::Pass && r.thrownAway;
+      };
+      g.simToEnd();
+    }
+    auto split = [&](std::map<int, std::pair<double, double>>& m, double QBTraits::*f) {
+      std::vector<std::pair<double, std::pair<double, double>>> v;
+      for (auto& tm : L)
+        for (auto& p : tm->roster)
+          if (p->pos == Pos::QB && m.count(p->id) && m[p->id].first >= 30) v.push_back({qbTraitsOf(*p).*f, m[p->id]});
+      std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+      double lo[2] = {0, 0}, hi[2] = {0, 0};
+      for (size_t i = 0; i < v.size() / 3; i++) lo[0] += v[i].second.first, lo[1] += v[i].second.second;
+      for (size_t i = v.size() - v.size() / 3; i < v.size(); i++) hi[0] += v[i].second.first, hi[1] += v[i].second.second;
+      return std::make_pair(lo[1] / (std::max)(1.0, lo[0]), hi[1] / (std::max)(1.0, hi[0]));
+    };
+    const auto sc = split(scrN, &QBTraits::scramble), aw = split(awayN, &QBTraits::away);
+    check(sc.second > sc.first * 1.3, "scramble trait: low third " + std::to_string(sc.first) + " high third " + std::to_string(sc.second));
+    check(aw.second > aw.first * 1.2, "throwaway trait: low third " + std::to_string(aw.first) + " high third " + std::to_string(aw.second));
+    tune().qbTraits = keep;
+  });
+
+  t("wear: hits wear the men who take them, rest gives it back, ratings follow, off is the flat roll", [&] {
+    const double keep = tune().wear;
+    auto play = [](double on, uint32_t seed) {
+      tune().wear = on;
+      auto L = std::make_shared<League>(createLeague(2027));
+      GameOptions o;
+      o.seed = seed;
+      Game g(*(*L)[3], *(*L)[17], o);
+      double rbHit = 0;  // (the starting backs' leg and core wear, taken play by play: the breaks take some back)
+      g.onPlayResult = [&](const PlaySim& sim, const PlayResult&) {
+        for (const Ent* e : sim.ents)
+          if (e->p->pos == Pos::RB) rbHit = (std::max)(rbHit, e->p->wear[0] + e->p->wear[3]);
+      };
+      g.simToEnd();
+      double all = 0, ol = 0;
+      for (Team* tm : {g.home, g.away})
+        for (auto& p : tm->roster) {
+          for (double x : p->wear) all += x;
+          if (p->pos == Pos::OT || p->pos == Pos::OG || p->pos == Pos::C) ol += p->wear[3];
+        }
+      return std::make_tuple(all, ol, rbHit, L);
+    };
+    const auto off = play(0, 4242);
+    check(std::get<0>(off) == 0, "wear off left wear on the men");
+    Player anyone;
+    check(wearInjuryChance(anyone) == 0.00028, "wear off: not the flat roll");
+    const auto on = play(1, 4242);
+    check(std::get<1>(on) > 0, "no lineman wore");
+    check(std::get<2>(on) > 10, "the backs' wear peaked at " + std::to_string(std::get<2>(on)));
+    // ratings follow: the same man worn is slower, cuts softer and breaks fewer tackles; fresh, as he was
+    Player fresh = *depth(*(*std::get<3>(on))[3], Pos::RB)[0];
+    for (double& w : fresh.wear) w = 0;
+    Player worn = fresh;
+    worn.wear[static_cast<int>(BodyRegion::Legs)] = 60;
+    worn.wear[static_cast<int>(BodyRegion::Core)] = 60;
+    const double keepFx = tune().wearFx;
+    tune().wearFx = 1;
+    Ent a(&fresh, Side::Off, "RB", V2{30, 26}), a0(&fresh, Side::Off, "RB", V2{30, 26}), b(&worn, Side::Off, "RB", V2{30, 26});
+    wearRatings({&a, &b});
+    tune().wearFx = keepFx;
+    check(a.vmax == a0.vmax && a.latA == a0.latA && a.r().speed == a0.r().speed, "a fresh man's ratings moved");
+    check(b.vmax < a.vmax && b.latA < a.latA && b.r().breakTackle < a.r().breakTackle && b.r().speed > a.r().speed - 4.01, "worn: not slower / not by a little");
+    check(wearInjuryChance(worn) > wearInjuryChance(fresh), "a worn man's injury chance is not higher");
+    Team tm;
+    tm.roster.push_back(std::make_unique<Player>(worn));
+    wearBreak(tm, true);
+    check(tm.roster[0]->wear[0] < worn.wear[0], "halftime gave nothing back");
+    tune().wear = keep;
+  });
+
+  t("weather: dry games play the same with wet-field play on or off; snow slips men, grips worse and calls fewer passes", [&] {
+    const double keep = tune().wxPlay;
+    auto run = [](double wx, Precip pr, double windX, int* slips) {
+      tune().wxPlay = wx;
+      League L = createLeague(2027);
+      GameOptions o;
+      o.seed = 515;
+      o.weather = Weather{windX, 2.0, pr, pr == Precip::Snow ? 24.0 : 60.0};
+      Game g(*L[2], *L[21], o);
+      if (slips)
+        g.onPlayResult = [slips](const PlaySim&, const PlayResult& r) {
+          for (const PlayEvent& e : r.events) *slips += e.type == "slip";
+        };
+      g.simToEnd();
+      std::string s;
+      for (const PlayLog& l : g.log) s += l.desc + "\n";
+      return s;
+    };
+    check(run(1, Precip::None, 8.0, nullptr) == run(0, Precip::None, 8.0, nullptr), "a dry (windy) game changed with wxPlay on");
+    int slips = 0;
+    check(run(1, Precip::Snow, 1.0, &slips) != run(0, Precip::Snow, 1.0, nullptr), "a snow game the same with wxPlay on and off");
+    check(slips > 0, "nobody slipped in a snow game");
+    tune().wxPlay = 1;
+    const Weather dry{0, 0, Precip::None, 60}, snow{0, 0, Precip::Snow, 20};
+    const WeatherCall c0 = weatherCall(dry), c1 = weatherCall(snow);
+    check(c0.passShift == 0 && c0.deepMul == 1 && c0.fgRangeYd == 0 && wxCatchGrip(dry) == 0 && wxFumbleGrip(dry) == 1, "dry weather asks for something");
+    check(c1.passShift < 0 && c1.deepMul < 1 && c1.fgRangeYd <= -5 && wxCatchGrip(snow) > 0 && wxFumbleGrip(snow) > 1, "snow asks for nothing");
+    League L = createLeague(2027);
+    GameOptions o;
+    o.seed = 1;
+    o.weather = dry;
+    Game gd(*L[0], *L[1], o);
+    o.weather = snow;
+    Game gs(*L[0], *L[1], o);
+    check(gs.cpuPassProb() < gd.cpuPassProb(), "snow did not lower the pass call");
+    tune().wxPlay = keep;
   });
 
   t("abilities: the zone (trigger, defeat, events) and what a live X-Factor does to a man", [&] {
