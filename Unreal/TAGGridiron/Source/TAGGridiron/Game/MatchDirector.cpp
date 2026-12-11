@@ -7799,6 +7799,17 @@ void AMatchDirector::ReadUserInputSlot()
 	if (PC->WasInputKeyJustPressed(EKeys::P) && P.ball.holder == P.qb && !P.passThrown) P.input.pumpFake = true;
 	// throw it away (Madden: R3; keyboard T)
 	if (PC->WasInputKeyJustPressed(EKeys::Gamepad_RightThumbstick) || PC->WasInputKeyJustPressed(EKeys::T)) P.input.throwAway = true;
+	// the zone read: L3 (keyboard K) in the window before the read at the mesh keeps it; no press, the back has it
+	// (PlaySim::optionWindow, Sim/Carrier.h)
+	if (P.user && P.user == P.qb && (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftThumbstick) || PC->WasInputKeyJustPressed(EKeys::K))) P.input.optionKeep = true;
+	{
+		static unsigned long long OptionHintSerial = 0;
+		if (Overlay && P.optionWindow() && OptionHintSerial != P.serial)
+		{
+			OptionHintSerial = P.serial;
+			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("L3 keep it   (no press: hand off)")) : TagBind::TranslateHint(TEXT("K keep it   (no press: hand off)"), false));
+		}
+	}
 	// SPACE jukes (with the ball) and dives (on defense); on the pad SQUARE dives for the tackle (Madden)
 	const bool bDefUser = P.user && P.user->side == tag::Side::Def;
 	const bool bKeyAction = PC->WasInputKeyJustPressed(EKeys::SpaceBar);
@@ -7890,6 +7901,9 @@ void AMatchDirector::ReadUserInputSlot()
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right) || PC->WasInputKeyJustPressed(EKeys::R)) Want = tag::Move::Spin;
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top) || PC->WasInputKeyJustPressed(EKeys::V)) Want = tag::Move::Hurdle;
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) Want = tag::Move::StiffArm; // (Madden: CROSS)
+			// L2 / SHIFT: the stutter, the set-up for the next move (Sim/Carrier.h; while he can still throw they are the low
+			// pass and the lob)
+			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftTrigger) || PC->WasInputKeyJustPressed(EKeys::LeftShift)) Want = tag::Move::Stutter;
 		}
 		if (bCarrier)
 		{
@@ -7934,8 +7948,8 @@ void AMatchDirector::ReadUserInputSlot()
 		if (bCarrier && !bCarrierHint && Overlay)
 		{
 			bCarrierHint = true;
-			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("R2 sprint    R-STICK up truck   left / right / back juke    CROSS stiff arm    CIRCLE spin    TRIANGLE hurdle"))
-				: TagBind::TranslateHint(TEXT("F truck   G stiff arm   Q / E juke   R spin   V hurdle   SPACE juke"), false));
+			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("R2 sprint    R-STICK up truck   left / right / back juke    CROSS stiff arm    CIRCLE spin    TRIANGLE hurdle    L2 stutter"))
+				: TagBind::TranslateHint(TEXT("F truck   G stiff arm   Q / E juke   R spin   V hurdle   SPACE juke   SHIFT stutter"), false));
 		}
 	}
 	// the aggressive catch: TRIANGLE / Y held while our pass is in the air

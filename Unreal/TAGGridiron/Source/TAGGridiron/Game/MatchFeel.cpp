@@ -51,6 +51,7 @@ namespace
 		case tag::Move::Cut: return TEXT("CUT");
 		case tag::Move::Lunge: return TEXT("LUNGE");
 		case tag::Move::Wrap: return TEXT("WRAP");
+		case tag::Move::Stutter: return TEXT("STUTTER");
 		default: return TEXT("JUKE");
 		}
 	}

@@ -22,6 +22,7 @@
 #include "Rng.h"
 #include "Roster.h"
 #include "BlockMirrorFixture.h"
+#include "Carrier.h"
 #include "TackleCaps.h"
 #include "DiveCaps.h"
 #include "CatchDiveCaps.h"
@@ -411,6 +412,95 @@ int main(int argc, char** argv) {
     const double f55 = forty(55, 62);
     check(f99 > 4.1 && f99 < 4.5, "elite forty " + fx(f99));
     check(f55 > 4.9 && f55 < 5.6, "lineman forty " + fx(f55));
+  });
+
+  t("physics: the forty, the shuttle and the turn at speed by rating under the sim's own law; quick is not fast (Tune::quickLaw)", [&] {
+    // a man of given ratings alone on the field, moved by PlaySim::steerLaw at the sim's step: the forty from a standstill,
+    // the 5-10-5 shuttle (a touch is reaching the line), and the time to turn 45 deg off his line at full speed with the
+    // stick turned 90 deg. Targets: Types.h's speed rating (99 ~ 4.28 forty, 50 ~ 5.25)
+    struct Man {
+      const char* what;
+      Pos pos;
+      double speed, accel, agility, lb;
+    };
+    auto mk = [](const Man& m) {
+      auto p = std::make_unique<Player>();
+      p->pos = m.pos;
+      p->weightLb = m.lb;
+      p->r.speed = m.speed, p->r.accel = m.accel, p->r.agility = m.agility;
+      return p;
+    };
+    auto run = [&](const Man& m, int drill) {
+      auto pl = mk(m);
+      Ent e(pl.get(), Side::Off, "RB", V2{0, 0});
+      V2 pos{0, 0}, vel{0, 0};
+      double tt = 0;
+      if (drill == 0) {  // the forty
+        while (pos.x < 40 && tt < 10) {
+          vel = PlaySim::steerLaw(&e, vel, V2{e.vmax, 0}, SIM_DT, nullptr);
+          const V2 p0 = pos;
+          pos = add(pos, scale(vel, SIM_DT));
+          tt += SIM_DT;
+          if (pos.x >= 40) tt -= SIM_DT * (pos.x - 40) / (std::max)(1e-9, pos.x - p0.x);
+        }
+        return tt;
+      }
+      if (drill == 1) {  // the 5-10-5: out 5, back 10, through the start
+        const double lines[3] = {5, -5, 0};
+        int leg = 0;
+        while (leg < 3 && tt < 15) {
+          const double dirx = leg == 1 ? -1 : 1;
+          vel = PlaySim::steerLaw(&e, vel, V2{dirx * e.vmax, 0}, SIM_DT, nullptr);
+          pos = add(pos, scale(vel, SIM_DT));
+          tt += SIM_DT;
+          if ((dirx > 0 && pos.x >= lines[leg]) || (dirx < 0 && pos.x <= lines[leg])) leg++;
+        }
+        return tt;
+      }
+      // the turn: up to full speed on +x, then the stick 90 deg left; time until his heading is 45 deg off
+      vel = V2{e.vmax, 0};
+      while (tt < 5 && std::atan2(vel.y, vel.x) < kPi / 4) {
+        vel = PlaySim::steerLaw(&e, vel, V2{0, e.vmax}, SIM_DT, nullptr);
+        tt += SIM_DT;
+      }
+      return tt;
+    };
+    const double keep = tune().quickLaw;
+    const Man men[] = {{"99 speed / accel back", Pos::RB, 99, 99, 90, 205}, {"90 receiver", Pos::WR, 90, 90, 85, 195}, {"80 linebacker", Pos::LB, 80, 80, 75, 240},
+                       {"70 tight end", Pos::TE, 70, 70, 65, 250}, {"60 lineman", Pos::OG, 60, 60, 55, 315}, {"50 / 50 / 50", Pos::LB, 50, 50, 50, 215}};
+    const Man quick{"quick back (88 speed, 97 agility, 195 lb)", Pos::RB, 88, 92, 97, 195};
+    const Man fast{"fast receiver (97 speed, 75 agility, 215 lb)", Pos::WR, 97, 92, 75, 215};
+    double forty99 = 0, forty50 = 0;
+    for (int law = 0; law < 2; law++) {
+      setTune("quickLaw", law);
+      std::printf("       (quickLaw %d)\n", law);
+      for (const Man& m : men) {
+        const double f = run(m, 0), sh = run(m, 1), tu = run(m, 2);
+        std::printf("       %-46s forty %.2f s  shuttle %.2f s  turn 45 at speed %3.0f ms\n", m.what, f, sh, tu * 1000);
+        if (law == 0 && m.speed == 99) forty99 = f;
+        if (law == 0 && m.speed == 50) forty50 = f;
+      }
+      for (const Man* m : {&quick, &fast})
+        std::printf("       %-46s forty %.2f s  shuttle %.2f s  turn 45 at speed %3.0f ms\n", m->what, run(*m, 0), run(*m, 1), run(*m, 2) * 1000);
+    }
+    // the law: the forty (speeding up is not the knob's) by speed in order, the 99 at Types.h's 4.28
+    setTune("quickLaw", 0);
+    const double qs0 = run(quick, 1), fs0 = run(fast, 1), qt0 = run(quick, 2), ft0 = run(fast, 2);
+    setTune("quickLaw", 1);
+    const double qf = run(quick, 0), ff = run(fast, 0), qs1 = run(quick, 1), fs1 = run(fast, 1), qt1 = run(quick, 2), ft1 = run(fast, 2);
+    const double l0 = run(men[4], 2);
+    setTune("quickLaw", 0);
+    const double l1 = run(men[4], 2);
+    setTune("quickLaw", keep);
+    std::printf("       (Types.h: 99 speed ~ 4.28, 50 ~ 5.25: the law runs %.2f and %.2f)\n", forty99, forty50);
+    check(std::fabs(forty99 - 4.28) < 0.15, "the 99's forty " + fx(forty99) + " s is off Types.h's 4.28");
+    check(forty50 > forty99 + 0.5, "the forty does not go by speed");
+    // quick against fast: the fast man wins the forty either way; with the knob on the quick man wins the shuttle and the
+    // turn by more than the old law gave him, and the lineman turns no quicker than he did
+    check(ff < qf, "the fast receiver lost the forty");
+    check(qs1 < fs1 && (fs1 - qs1) > (fs0 - qs0) + 0.03, "quick against fast in the shuttle: " + fx(fs1 - qs1) + " s on, " + fx(fs0 - qs0) + " s off");
+    check(qt1 < ft1 && (ft1 - qt1) > (ft0 - qt0) + 0.01, "quick against fast in the turn: " + fx(ft1 - qt1) + " s on, " + fx(ft0 - qt0) + " s off");
+    check(l0 >= l1 - 1e-9, "the lineman turns quicker with the knob on");
   });
 
   t("field goal probability decreases with distance and weather", [&] {
@@ -1469,6 +1559,259 @@ int main(int argc, char** argv) {
       for (const Ent* e : s2->ents) check(std::isfinite(e->pos.x) && std::isfinite(e->pos.y), "NaN after a move");
     }
     check(started > 60, "only " + std::to_string(started) + " user moves started in 200 carries");
+  });
+
+  t("move chaining: a user's second move starts at the pair's time (a juke flows into a spin, a spin into a spin does not); the CPU's at 0.6 s", [&] {
+    // per pair: a carrier in the open, a first move started by hand, then the second asked for on every step - the step it
+    // starts on against the table (Sim/Carrier.cpp moveChainT); the same for a CPU carrier against the one lockout
+    struct Pair {
+      Move a, b;
+      double side;  // the second's side against the first's (+1 the same way)
+    };
+    const Pair pairs[] = {{Move::Juke, Move::Spin, -1}, {Move::Juke, Move::Juke, -1}, {Move::Juke, Move::Juke, 1}, {Move::Spin, Move::Spin, 1},
+                          {Move::Truck, Move::StiffArm, 1}, {Move::Hurdle, Move::Juke, 1}};
+    check(moveChainT(Move::Juke, Move::Spin, false) < 0.6 - 0.2 && moveChainT(Move::Spin, Move::Spin, true) > 0.6, "the table's flow and its repeat");
+    // (a league of its own: the shared one carries the injuries of the games before - see the block scenes test)
+    const League own = createLeague(2027);
+    auto scrimmage = [&own](uint32_t seed, int a, int b) {
+      GameOptions o;
+      o.seed = seed;
+      auto g = std::make_unique<Game>(*own[a], *own[b], o);
+      g->phase = GamePhase::Scrimmage;
+      g->ballOn = 35;
+      return g;
+    };
+    auto firstStart = [&](int seed, Move a, Move b, double side, bool user, double& at) {
+      auto g2 = scrimmage(seed, seed % 32, (seed + 9) % 32);
+      auto s2 = user ? g2->makePlay(*playById("dbl_iz"), *defById("base_c3"), Side::Off) : g2->makePlay(*playById("dbl_iz"), *defById("base_c3"));
+      PlaySim& s = *s2;
+      Ent* h = nullptr;
+      while (s.isLive() && s.t < 8) {
+        h = s.ball.holder;
+        if (h && h != s.qb && h->side == Side::Off && s.handedOff && s.t > s.meshDoneT + 0.8) break;
+        s.step();
+      }
+      if (!s.isLive() || !h || h == s.qb) return false;
+      if (user) s.setSlotEnt(0, h);
+      if (!s.startMove(h, a, 1)) return false;
+      const double t0 = s.t;
+      for (int i = 0; i < 90 && s.isLive(); i++) {
+        s.step();
+        if (!h->hasBall || h->state == EntState::Down || h->capIdx >= 0 || h->engaged) return false;
+        if (s.startMove(h, b, side * h->moveSide)) {
+          at = s.t - t0;
+          return true;
+        }
+      }
+      return false;
+    };
+    for (const Pair& p : pairs) {
+      const double want = moveChainT(p.a, p.b, p.side > 0);
+      int n = 0, early = 0, onTime = 0;
+      for (int i = 0; i < 40 && n < 12; i++) {
+        double at = 0;
+        if (!firstStart(9100 + i, p.a, p.b, p.side, true, at)) continue;
+        n++;
+        early += at < want - 1e-6;
+        onTime += at < want + 1.5 * SIM_DT;
+      }
+      std::printf("       (%s -> %s %s: table %.2f s, %d carriers, %d on time, %d early)\n", moveName(p.a), moveName(p.b), p.side > 0 ? "same way" : "other way", want, n, onTime, early);
+      check(n >= 5 && early == 0 && onTime == n, std::string(moveName(p.a)) + " -> " + moveName(p.b) + ": " + std::to_string(onTime) + " of " + std::to_string(n) + " at the table's time");
+    }
+    // the CPU's carrier: the old lockout whatever the pair
+    int n = 0, at06 = 0;
+    for (int i = 0; i < 40 && n < 10; i++) {
+      double at = 0;
+      if (!firstStart(9200 + i, Move::Juke, Move::Spin, -1, false, at)) continue;
+      n++;
+      at06 += at > 0.6 - 1e-6 && at < 0.6 + 1.5 * SIM_DT;
+    }
+    check(n >= 5 && at06 == n, "a CPU carrier's second move not at 0.6 s: " + std::to_string(at06) + " of " + std::to_string(n));
+  });
+
+  t("stutter: the men closing on a user's carrier break down, his next juke is bigger; a CPU carrier never stutters", [&] {
+    // each play three times from the same seed, identical up to the step a free man is closing within 4.5 yd: as played,
+    // with a stutter there (through the stick's input), and with a juke 0.18 s later with and without the stutter first
+    int plays = 0, setUpMen = 0, slower = 0, cpuRefused = 0, cpuTried = 0;
+    double spA = 0, spB = 0, latRatio = 0;
+    int jukes = 0;
+    auto open = [&](int seed, int mode, long& kAt, std::vector<size_t>* men, double* closing, double* lat) {
+      // mode 0 as played (finds kAt), 1 stutter at kAt (and the men it set up), 4 as played again (their closing), 2
+      // stutter then juke, 3 juke alone
+      auto g2 = scrimmage(seed, seed % 32, (seed + 13) % 32);
+      auto s2 = g2->makePlay(*playById("dbl_iz"), *defById("base_c3"), Side::Off);
+      PlaySim& s = *s2;
+      long k = 0;
+      Ent* h = nullptr;
+      for (; s.isLive() && s.t < 9; k++) {
+        h = s.ball.holder;
+        const bool ready = h && h != s.qb && h->side == Side::Off && s.handedOff && s.t > s.meshDoneT + 0.8 && h->capIdx < 0;
+        if (ready && s.user != h) s.setSlotEnt(0, h);
+        if (mode == 0 && ready) {
+          for (const Ent* d : s.def)
+            if (d->free() && dist(d->pos, h->pos) < 4.5 && dot(norm(d->vel), norm(sub(h->pos, d->pos))) > 0.7) kAt = k;
+          if (kAt >= 0) return true;
+        }
+        if (k == kAt && (mode == 1 || mode == 2)) s.input.stickMove = Move::Stutter;
+        if (mode >= 2 && mode <= 3 && k == kAt + 11) {
+          const V2 fwd = norm(h->vel);
+          if (!s.startMove(h, Move::Juke, 1)) return false;
+          *lat = dot(scale(h->impulseRate, h->impulseT), V2{-fwd.y, fwd.x});
+          return true;
+        }
+        s.step();
+        s.input.stickMove = Move::None;
+        if (mode == 1 && k == kAt) {
+          if (h->move != Move::Stutter) return false;
+          for (size_t j = 0; j < s.def.size(); j++)
+            if (s.def[j]->gatherUntil > s.t) men->push_back(j);
+        }
+        if ((mode == 1 || mode == 4) && k > kAt && k <= kAt + 18)
+          for (size_t j : *men) *closing += dot(s.def[j]->vel, norm(sub(h->pos, s.def[j]->pos)));  // (over the 0.3 s after it)
+        if ((mode == 1 || mode == 4) && k == kAt + 18) return true;
+      }
+      return false;
+    };
+    for (int i = 0; i < 120 && plays < 25; i++) {
+      long kAt = -1;
+      if (!open(9300 + i, 0, kAt, nullptr, nullptr, nullptr) || kAt < 0) continue;
+      std::vector<size_t> men;
+      double cB = 0, cA = 0, d0 = 0;
+      if (!open(9300 + i, 1, kAt, &men, &cB, nullptr) || men.empty()) continue;
+      if (!open(9300 + i, 4, kAt, &men, &cA, nullptr)) continue;
+      plays++;
+      setUpMen += static_cast<int>(men.size());
+      slower += cB < cA - 1e-9;
+      spA += cA / (18.0 * men.size());
+      spB += cB / (18.0 * men.size());
+      double lB = 0, lC = 0;
+      if (open(9300 + i, 2, kAt, nullptr, &d0, &lB) && open(9300 + i, 3, kAt, nullptr, &d0, &lC) && std::fabs(lC) > 1e-6) {
+        jukes++;
+        latRatio += lB / lC;
+      }
+    }
+    // a CPU carrier: refused
+    for (int i = 0; i < 6; i++) {
+      auto g2 = scrimmage(9400 + i, i % 32, (i + 3) % 32);
+      auto s2 = g2->makePlay(*playById("dbl_iz"), *defById("base_c3"));
+      PlaySim& s = *s2;
+      while (s.isLive() && s.t < 8 && !(s.handedOff && s.t > s.meshDoneT + 0.8)) s.step();
+      if (Ent* h = s.ball.holder; h && h != s.qb && s.isLive()) cpuTried++, cpuRefused += !s.startMove(h, Move::Stutter, 0);
+    }
+    std::printf("       (%d plays, %d men set up: closing %.2f yd/s against %.2f as played, slower in %d plays; the juke out of it %.2fx the sideways step over %d)\n", plays,
+                setUpMen, spB / (std::max)(1, plays), spA / (std::max)(1, plays), slower, latRatio / (std::max)(1, jukes), jukes);
+    check(plays >= 10, "too few stutters to judge: " + std::to_string(plays));
+    check(slower * 10 >= plays * 8, "the set-up men did not close slower: " + std::to_string(slower) + " of " + std::to_string(plays));
+    check(jukes >= 5 && std::fabs(latRatio / jukes - kSetupCut) < 0.05, "the juke out of a stutter is not kSetupCut x the cut: " + fx(latRatio / (std::max)(1, jukes)));
+    check(cpuTried >= 3 && cpuRefused == cpuTried, "a CPU carrier stuttered");
+  });
+
+  t("zone read: a human quarterback keeps it on a press in the window and gives it without one; the read end plays it by rule", [&] {
+    const OffPlay* zr = nullptr;
+    for (const OffPlay& p : OFF_PLAYS())
+      if (p.run && p.run->read == "end" && p.run->carrier != "QB") {
+        zr = &p;
+        break;
+      }
+    const DefCall* spyCall = nullptr;
+    for (const DefCall& d : DEF_PLAYS())
+      if (d.tech == CoverTech::Spy && !spyCall) spyCall = &d;
+    check(zr && spyCall, "no zone read play or spy call in the book");
+    if (!zr || !spyCall) return;
+    // the human: no press, a press in the window, a press before it - kept or not, over the same plays
+    int kept[3] = {0, 0, 0}, reads[3] = {0, 0, 0};
+    for (int mode = 0; mode < 3; mode++)
+      for (int i = 0; i < 40; i++) {
+        auto g2 = scrimmage(9500 + i, i % 32, (i + 11) % 32);
+        auto s2 = g2->makePlay(*zr, *defById("base_c3"), Side::Off);
+        PlaySim& s = *s2;
+        bool early = false, read = false;
+        while (s.isLive() && s.t < 4) {
+          if (mode == 1 && s.optionWindow()) s.input.optionKeep = true;
+          if (mode == 2 && !early && s.t > 0.3 && !s.optionWindow() && !s.handedOff) s.input.optionKeep = true, early = true;
+          s.step();
+          read = read || s.handedOff || s.qbKept;
+        }
+        bool k = false;
+        for (const PlayEvent& e : s.events) k = k || e.type == "keep";
+        reads[mode] += read;
+        kept[mode] += k;
+      }
+    std::printf("       (a human: no press kept %d of %d, a press in the window %d of %d, a press before it %d of %d)\n", kept[0], reads[0], kept[1], reads[1], kept[2], reads[2]);
+    check(reads[0] >= 30 && kept[0] == 0, "kept it without a press: " + std::to_string(kept[0]));
+    check(reads[1] >= 30 && kept[1] * 10 >= reads[1] * 9, "a press in the window did not keep it: " + std::to_string(kept[1]) + " of " + std::to_string(reads[1]));
+    check(kept[2] == 0, "a press before the window kept it: " + std::to_string(kept[2]));
+    // the read end, CPU on both sides: squeezing by the rule (Tune::readEnd 1), a fast quarterback and a spy call keep him
+    // home more; off, the coin flip's half. Each: did he squeeze before the ball was given or kept
+    const double keepRE = tune().readEnd;
+    auto squeeze = [&](double re, const DefCall& dc, double qbSpeed) {
+      setTune("readEnd", re);
+      int n = 0, sq = 0;
+      for (int i = 0; i < 200; i++) {
+        auto g2 = scrimmage(9600 + i, i % 32, (i + 17) % 32);
+        auto s2 = g2->makePlay(*zr, dc);
+        PlaySim& s = *s2;
+        if (!s.qb) continue;
+        Player* q = s.qb->p;
+        const double keepSp = q->r.speed;
+        q->r.speed = qbSpeed, s.qb->rr.speed = qbSpeed;
+        bool did = false;
+        while (s.isLive() && s.t < 2.5 && !s.handedOff && !s.qbKept) {
+          s.step();
+          did = did || s.readEndSqueezing();
+        }
+        q->r.speed = keepSp;
+        n++;
+        sq += did;
+      }
+      return n ? 100.0 * sq / n : 0.0;
+    };
+    const double off = squeeze(0, *defById("base_c3"), 70);
+    const double slow = squeeze(1, *defById("base_c3"), 55);
+    const double fast = squeeze(1, *defById("base_c3"), 95);
+    const double spySlow = squeeze(1, *spyCall, 55);
+    setTune("readEnd", keepRE);
+    std::printf("       (the end squeezed: coin flip %.0f%%; by rule against a slow quarterback %.0f%%, a fast one %.0f%%, a slow one with a spy called %.0f%%)\n", off, slow,
+                fast, spySlow);
+    check(off > 40 && off < 60, "the coin flip is not a half: " + fx(off));
+    check(fast < slow - 10, "a fast quarterback did not keep the end home more");
+    check(spySlow < slow - 10, "a spy call did not keep the end home more");
+  });
+
+  t("zone read: the read end stays square for his reaction time before he plays it (Tune::readEnd 1)", [&] {
+    const OffPlay* zr = nullptr;
+    for (const OffPlay& p : OFF_PLAYS())
+      if (p.run && p.run->read == "end" && p.run->carrier != "QB") {
+        zr = &p;
+        break;
+      }
+    check(zr != nullptr, "no zone read play");
+    if (!zr) return;
+    const double keepRE = tune().readEnd;
+    setTune("readEnd", 1);
+    int plays = 0, early = 0, squeezed = 0;
+    for (int i = 0; i < 200; i++) {
+      auto g2 = scrimmage(9700 + i, i % 32, (i + 5) % 32);
+      auto s2 = g2->makePlay(*zr, *defById("base_c3"));
+      PlaySim& s = *s2;
+      double snapT = -1;
+      bool sq = false;
+      // (the fastest any defender can have read it: the least reaction time on the field)
+      double minReact = 1e9;
+      for (const Ent* d : s.def) minReact = (std::min)(minReact, d->reactT);
+      while (s.isLive() && s.t < 2.5 && !s.handedOff && !s.qbKept) {
+        s.step();
+        if (snapT < 0 && s.ball.holder == s.qb && s.ball.mode == BallMode::Held) snapT = s.t;
+        if (!s.readEndSqueezing()) continue;
+        sq = true;
+        if (snapT < 0 || s.t < snapT + minReact - 1e-9) early++;
+      }
+      plays++;
+      squeezed += sq;
+    }
+    setTune("readEnd", keepRE);
+    std::printf("       (%d zone reads, the end squeezed on %d, before any defender's reaction time %d)\n", plays, squeezed, early);
+    check(squeezed >= 20 && early == 0, "the read end squeezed before he could have read it: " + std::to_string(early));
   });
 
   t("R1 / L2: covering up keeps the ball, the strip knocks it out, the strafe stays square", [&] {
