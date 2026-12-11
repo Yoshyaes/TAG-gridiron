@@ -3706,6 +3706,45 @@ int main(int argc, char** argv) {
     check(tOn - bOn > tOff - bOff + 0.03, "the edge did not keep more outside runs inside: turned in less bounced " + fx(100 * (tOn - bOn), 0) + "% against " + fx(100 * (tOff - bOff), 0) + "%");
   });
 
+  t("the edge with its release (the defaults since 2026-12-10) does not hand the stretch more yards or more bounces (04 A1)", [&] {
+    // gapFit 2 (the edge only) with gapRelease 45 against neither. (It does not cut the bounces either - 55 % against 54 %:
+    // gapFit 1's inside fits do that, at 6.5-7 yd a carry. What it changed in 2,400 games was elsewhere: play action's
+    // sacks 11.1 -> 10.3 % - the edge's slide outside the ball holder reads any block not in a pass set, so
+    // probably an edge man blocked on a fake or a boot keeping contain - and 4.20 -> 4.25 a carry)
+    auto run = [&](bool on, double& bounced, double& ypc) {
+      const double keepF = tune().gapFit, keepR = tune().gapRelease;
+      setTune("gapFit", on ? 2 : 0);
+      setTune("gapRelease", on ? 45 : 0);
+      Rng rng(931);
+      double bn = 0, n = 0, yd = 0, carries = 0;
+      for (int k = 0; k < 300; k++) {
+        PlaySim sim(scen(k, "ace_stretch", "base_c3", rng));
+        const double aim = sim.runAimDy();
+        while (sim.isLive() && sim.t < 12) sim.step();
+        if (sim.isLive()) sim.endPlay("tackle");
+        const PlayResult& r = *sim.result;
+        if (!r.runDesigned) continue;
+        carries++;
+        yd += r.yards;
+        if (r.runCrossed && std::fabs(aim) >= 3.5) {
+          n++;
+          bn += r.runCrossDy * (aim > 0 ? 1 : -1) > std::fabs(aim) + 2.5;
+        }
+      }
+      setTune("gapFit", keepF);
+      setTune("gapRelease", keepR);
+      bounced = bn / (std::max)(1.0, n);
+      ypc = yd / (std::max)(1.0, carries);
+    };
+    double bOn = 0, bOff = 0, yOn = 0, yOff = 0;
+    run(true, bOn, yOn);
+    run(false, bOff, yOff);
+    std::printf("       (stretch v Cover 3, 300 snaps: bounced outside the aiming point %.0f%%, %.2f yd a carry with the edge and its release; %.0f%%, %.2f without)\n",
+                100 * bOn, yOn, 100 * bOff, yOff);
+    check(bOn < bOff + 0.05, "the stretch bounced outside more with the edge set: " + fx(100 * bOn, 0) + "% against " + fx(100 * bOff, 0) + "%");
+    check(yOn < yOff + 0.5, "the stretch went for more with the edge set: " + fx(yOn, 2) + " yd a carry against " + fx(yOff, 2));
+  });
+
   t("match coverage: Cover 3 carries #2 up the seam, Quarters' safety takes a vertical #2 (02 A11)", [&] {
     // four verticals: at 1.8 s (the ball not out), how near the nearest underneath zone man (Cover 3) / the inside safety
     // (Quarters) is to each #2 running vertical, with the match rules and without

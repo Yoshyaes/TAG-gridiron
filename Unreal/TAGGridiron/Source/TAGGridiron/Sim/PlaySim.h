@@ -102,6 +102,9 @@ struct Tune {
   // zoneEyes yd nearer, one behind him (deeper than he is) by zoneWorkSink yd nearer - and plays under it as he would a
   // man in his zone, leaving his spot by no more than his area's 0.8 plus zoneWorkLeash x zoneWork yd. 0: he stands on
   // his spot, as before
+  // OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): zoneWork 6
+  // alone 1.02 (pooled 0.79) - zone men 8+ yd from every receiver at the throw 37 -> 31 % - but with the edge on (gapFit 2) and
+  // match coverage and stunts it gave the deep throw back (deep share 8.2 %, pooled 1.22). Turn on with a refit.
   double zoneWork = 0;
   double zoneWorkSink = 2;
   double zoneWorkLeash = 0.5;
@@ -173,6 +176,8 @@ struct Tune {
   // inside zone -> 0.3 under it - and 0.18 yd an attempt comes off every pass (the read step holds the underneath
   // droppers up on the quick game). A run read played downhill like play action's bite (keyZoneFill 1) gives the lift
   // back (1.44) but runs go for 4.7-5.0 a carry. Fit with readKeys 1 before turning it on.
+  // Still OFF (2026-12-10, 200 games, held-out 53/67/71: 1.64 against 0.82): the first-down run spread 6.4 -> 11.3 (too
+  // many 10-19 yd gains, too few 4-6), stretch 10+ yd runs 19 -> 24 % with a DB the first tackler 38 -> 48 %, and more stuffs.
   double readKeys = 0;
   double keyTau = 0.15;
   double keyTauK = 0.006;
@@ -237,6 +242,8 @@ struct Tune {
   // away from it (a deep man running with a vertical) he turns his head first, eyesTurnT more. 0: he breaks on it at
   // reactT x zoneReactK whichever way he faces (2026-12-10, the proof package's legacy test: 122 of 410 zone defenders
   // 8+ yd from the receivers broke before they could see the ball, their bodies p50 137 deg off its line)
+  // OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): zoneSight 1
+  // 1.89 (pooled 1.65) - 7.28 yd an attempt against 6.93; it wants zoneReactK refit with it
   double zoneSight = 0;
   double handsT = 0.4;
   double swipeK = 0.85;
@@ -278,6 +285,8 @@ struct Tune {
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
   // a tired man in a block (Research/EAGameplay/04 A7): his block or rush skill in the rep is this share less at full
   // fatigue (Player::fatigue, 0..1). 0: fatigue only slows him, as before
+  // OFF by default (2026-12-10): linemen are little tired at the snap (fatigue p10/50/90 OL 0 / 0.07 / 0.21, DL 0 / 0.05 /
+  // 0.15), so 0.08 is about a skill point - held-out moved 0.82 -> 1.12 at 200 games, which is the gate's own noise
   double blockFat = 0;
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
   // where the blocker has the angle. A defender already past the blocker's hip (more than levHip yd beyond his middle on
@@ -382,7 +391,10 @@ struct Tune {
   // (2026-12-10 probe: no man was left without a blocker at the snap; the back side's shift a gap play side handed the
   // back-side end to the center, who chased him into the backfield - a third of the back side not on his man at 1 s, 22 %
   // of the front never blocked against 9 %. 2: the play side blocks down, the center back half a gap, the back side keeps
-  // the man over and outside it - PlaySim::downShift, Sim/TrenchAndZone.cpp)
+  // the man over and outside it - PlaySim::downShift, Sim/TrenchAndZone.cpp). Its down blocks drew half the edge and push
+  // of a man-on block (0.9 against 2.4 points), so the play side's down block gets downEdge for its angle: block for block
+  // the same edge and push then, but power still 3.8 yd a carry against 4.0. OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13):
+  // downBlock 2 + downEdge 5 held-out 1.79 (pooled 1.04), a tie.
   double downBlock = 0;
   double downEdge = 5;    // (2) skill points a play-side down block gets for its angle on the man inside (a kick-out's jobEdge is 10)
   // combo blocks (Research/NextLevel/01 #4, 02 1.3; the two-man run block): on a run, an uncovered lineman - one the
@@ -476,14 +488,19 @@ struct Tune {
   // yards a carry 4.28 -> 4.82, held-out loss 1.33 -> 4.70 (gapFlow 1 / gapGive 2: 4.83, 6.97). Needs the tackle and shed
   // constants refit with it, or fits that release on the back's commitment rather than at the line. Re-tested on
   // readBlocks 1: gapFit 1 held-out 0.98 -> 9.86 (5.0 yd a carry), gapFit 2 (the edge only) 1.43.
-  double gapFit = 0;          // (1: gaps and the edge; 2: the edge only, the inside men pursue as before)
+  // ON, the edge only with its release (2026-12-10, Tools/Realism/refit_p6_trials.md: 400 games x six held-out seeds,
+  // 53/67/71/83/97/101): gapFit 2 + gapRelease 45 held-out loss 1.76 -> 0.75 (pooled 1.13 -> 0.51), better on all six
+  // seeds, 4.20 -> 4.25 yd a carry. gapFit 1 is still a step late everywhere: the inside fits hold gaps that flow with
+  // an outside zone back instead of scraping, stretch 6.5-7.0 yd a carry and 10+ yd runs 26-28 % (probe), with the
+  // release at 25-45 deg, gapFill 0.5 or gapFlow 1.2 / gapGive 2.5 alike.
+  double gapFit = 2;          // (1: gaps and the edge; 2: the edge only, the inside men pursue as before)
   double gapGive = 1.2;
   double gapCommit = 2.0;
   // ... and the fits' release (Research/EAGameplay/04 A1): > 0, a fit lets go once the back has committed to a gap -
   // running at the line (within 4 yd of it, 2.5 yd/s or more) no more than gapRelease degrees off straight up the field -
   // and the edge man once he has turned it up inside him; then everyone runs to the ball. 0: only once the ball is past
   // the line (or 1.6 s after the run was read), as before
-  double gapRelease = 0;
+  double gapRelease = 45;
   double gapFill = 0;     // > 0: a backer fitting his gap comes downhill to this many yd off the line (0: he holds his 1.2-3 yd)
   double gapFlow = 0.8;   // x the back's move across from the ball that the front's gaps slide with him (0: fixed gaps)
   double containW = 1.2;
@@ -498,6 +515,8 @@ struct Tune {
   // Cover 3 70.1 % (71.9). League breakups 5.45 -> 5.30 % (NFL 10.2): it does not close that gap by itself.
   // Re-tested on readBlocks 1 / pdCredit 1: fit seeds 1.89 -> 1.55, box stats out 2.0 -> 0.75, Quarters breakups 5.5 ->
   // 6.4 %, but held-out 0.98 -> 1.36: still off.
+  // 2026-12-10 (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): matchCov 1 alone 1.43
+  // (pooled 0.80), better; on top of the edge (gapFit 2, with stunts 0.15) 1.10 against the edge alone's 0.75: still off.
   double matchCov = 0;
   double matchCarry = 11;
   // defensive line stunts (02 A12): on a passing down (2nd & 8+, 3rd / 4th & 5+) the front runs a twist this share of the
@@ -509,6 +528,8 @@ struct Tune {
   // against 35.9 without, sacks 6.1 %, 1.7 pass-offs a twist (0.12 otherwise) - held-out loss 1.33 -> 1.40; 0.15 - 7.8 %
   // of dropbacks, fit seeds 1.65 -> 1.44, held-out 1.327 -> 1.332 (a tie, so off by the rule; the first one to try on).
   // Re-tested at 0.15 on readBlocks 1: fit seeds 1.89 -> 1.89, held-out 0.98 -> 2.06.
+  // 2026-12-10 (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): 0.15 alone 1.38 (pooled
+  // 0.88), 7.8 % of dropbacks, 1.7 pass-offs a twist; with the edge and matchCov 1.10 against the edge alone's 0.75: off.
   double stunts = 0;
   double stuntEarly = 0.3;
   double stuntJab = 0.4;

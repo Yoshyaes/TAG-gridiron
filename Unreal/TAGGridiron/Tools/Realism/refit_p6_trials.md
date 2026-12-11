@@ -26,3 +26,11 @@ Columns after the losses: mean fit / mean held-out of box.ypc, box.ypa, box.comp
 | mc1_400 | matchCov=1 | - (-) | 1.426 (0.796) | -/4.14 | -/6.97 | -/64.56 | -/7.88 | -/30.39 | -/1.54 | -/0.11 | -/16.24 | -/6.64 | -/21.84 | -/5.00 | -/9.01 |
 | st15_400 | stunts=0.15 | - (-) | 1.381 (0.883) | -/4.23 | -/7.03 | -/64.71 | -/7.85 | -/30.14 | -/1.54 | -/0.12 | -/15.87 | -/6.91 | -/22.22 | -/3.83 | -/9.03 |
 | zs1_400 | zoneSight=1 | - (-) | 1.887 (1.651) | -/4.16 | -/7.28 | -/64.30 | -/8.23 | -/30.96 | -/1.53 | -/0.12 | -/16.00 | -/7.01 | -/22.50 | -/4.83 | -/9.00 |
+| joint_400 | zoneWork=6 gapFit=2 gapRelease=45 matchCov=1 stunts=0.15 | - (-) | 1.449 (1.217) | -/4.17 | -/7.23 | -/64.86 | -/7.66 | -/29.85 | -/1.55 | -/0.12 | -/16.11 | -/6.75 | -/22.57 | -/1.67 | -/9.04 |
+| joint2_400 | gapFit=2 gapRelease=45 matchCov=1 stunts=0.15 | - (-) | 1.099 (0.738) | -/4.18 | -/6.95 | -/64.59 | -/7.82 | -/29.82 | -/1.54 | -/0.11 | -/15.96 | -/6.70 | -/21.86 | -/4.83 | -/8.99 |
+
+Verdict (the 6 x 400 gate, against base400): ON - gapFit 2 + gapRelease 45 (better on all six seeds). OFF - zoneWork,
+matchCov and stunts each beat today's defaults alone but add loss on top of the edge (joint2 0.738 pooled, joint 1.217,
+against the edge alone's 0.508); downBlock 2 + downEdge 5 a tie; zoneSight 1 worse (7.28 yd an attempt); readKeys and
+blockFat on the 200-game screens only (readKeys clearly worse, blockFat too small to see). No fit was run: the baseline
+predates P7a's fourth_go counter fix and its clockSmart default.
