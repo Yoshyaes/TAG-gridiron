@@ -105,7 +105,7 @@ namespace TagBlockPlan
 		}
 		return Most;
 	}
-	const TCHAR* BkSceneName(int32 S) { static const TCHAR* N[] = {TEXT("?"), TEXT("win"), TEXT("stoned"), TEXT("pancake"), TEXT("run shed"), TEXT("opening")}; return S >= 0 && S <= 5 ? N[S] : TEXT("?"); }
+	const TCHAR* BkSceneName(int32 S) { static const TCHAR* N[] = {TEXT("?"), TEXT("win"), TEXT("stoned"), TEXT("pancake"), TEXT("run shed"), TEXT("opening"), TEXT("drive")}; return S >= 0 && S <= 6 ? N[S] : TEXT("?"); }
 	const TCHAR* BkRoleName(int32 R) { return R == 0 ? TEXT("blocker") : TEXT("defender"); }
 	const TCHAR* BkShowName(uint8 S) { static const TCHAR* N[] = {TEXT("-"), TEXT("path"), TEXT("carry"), TEXT("one-shot")}; return S < 4 ? N[S] : TEXT("?"); }
 
@@ -727,8 +727,8 @@ void FBlockPlan::Reset()
 				if (AAthlete* A = M.A.Get(); A && A->IsPinned()) A->UnpinSim(false);
 		PlayGaps.Sort();
 		auto Pct = [this](double Q) { return PlayGaps.Num() ? PlayGaps[FMath::Min(PlayGaps.Num() - 1, FMath::RoundToInt32(Q * (PlayGaps.Num() - 1)))] : 0.f; };
-		UE_LOG(LogTemp, Display, TEXT("TAG bkplan play: %d scenes (win %d, stoned %d, pancake %d, run shed %d, opening %d); parts on the sim's path %d, carried %d, one-shots %d (stand-ins %d, none %d); pancake get-ups %d; shown pelvis off the sim's p50 %.1f p90 %.1f p99 %.1f max %.1f cm over %d man-frames"),
-			Scenes.Num(), PlayCommits[1], PlayCommits[2], PlayCommits[3], PlayCommits[4], PlayCommits[5], PlayPath, PlayCarry, PlayOneShot, PlayStandIn, PlayNone, PlayPancakeUps,
+		UE_LOG(LogTemp, Display, TEXT("TAG bkplan play: %d scenes (win %d, stoned %d, pancake %d, run shed %d, opening %d, drive %d); parts on the sim's path %d, carried %d, one-shots %d (stand-ins %d, none %d); pancake get-ups %d; shown pelvis off the sim's p50 %.1f p90 %.1f p99 %.1f max %.1f cm over %d man-frames"),
+			Scenes.Num(), PlayCommits[1], PlayCommits[2], PlayCommits[3], PlayCommits[4], PlayCommits[5], PlayCommits[6], PlayPath, PlayCarry, PlayOneShot, PlayStandIn, PlayNone, PlayPancakeUps,
 			Pct(0.5), Pct(0.9), Pct(0.99), Pct(1.0), PlayGaps.Num());
 	}
 	Men.Reset();
@@ -865,7 +865,7 @@ void FBlockPlan::ReadScene(AMatchDirector& D, int32 Si)
 	Sc.Clip = k.bkClip;
 	Sc.TRel = k.bkTRel;
 	Sc.Move = UTF8_TO_TCHAR(k.bkMove.c_str());
-	PlayCommits[FMath::Clamp(k.bkScene, 0, 5)]++;
+	PlayCommits[FMath::Clamp(k.bkScene, 0, 6)]++;
 	const bool bValid = k.bkClip >= 0 && k.bkClip < tag::bkcap::kNumCaps;
 	UE_LOG(LogTemp, Display, TEXT("TAG bkplan commit s%d: %s #%d on #%d, %s%s (%s%s%s), moment %.2f s out, capture from %.2f s%s"), Si, BkSceneName(k.bkScene),
 		k.bkD && k.bkD->p ? k.bkD->p->number : -1, k.bkB && k.bkB->p ? k.bkB->p->number : -1, UTF8_TO_TCHAR(k.bkClipKey ? k.bkClipKey : ""), k.bkMir ? TEXT(" (mirrored)") : TEXT(""),
@@ -1113,9 +1113,10 @@ void FBlockPlan::UpdateScene(AMatchDirector& D, int32 Si)
 			else Release(D, M, !bLeft, true, TEXT("the moment: his man down"));
 			break;
 		case 2:
+		case 6:
 		{
-			// a stoned move: back in the rep - its capture plays on pinned in the same frame (feet as captured) to a beat past
-			// its moment, while the sim's pile stays with it
+			// a stoned move (a run block's drive at its end, Tune::runDrive): back in the rep - its capture plays on pinned in the
+			// same frame (feet as captured) to a beat past its moment, while the sim's pile stays with it
 			const BkCap& C = tag::bkcap::kCaps[M.Cap];
 			M.Show = kShowCarry;
 			M.EndS = FMath::Max(BkSAt(M, Tr) + 0.05, FMath::Min(static_cast<double>(C.span), FMath::Min(static_cast<double>(C.evT) + kBkStonedTail, FMath::Max(BkPathEnd(C.b), BkPathEnd(C.d)))));

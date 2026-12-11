@@ -358,6 +358,17 @@ struct Tune {
   // as a scene the rushers turned to chase up to 0.4 s late - YAC 4.86 -> 5.16 a catch, YPA 7.14 -> 7.26, 1.53 -> 1.47
   // tacklers a tackle (12 seeds); at once, YAC 4.86 and YPA 7.18 again (4 seeds)
   double bkCatchBreak = 1;
+  // a run block held is a two-man scene too (Research/EAGameplay/04 A5): > 0, once a run rep has held bkDriveHold s with
+  // the blocker winning (the pile's push under -bkDrivePush) it is committed to a drive / reach capture (kRunOff, kRunReach),
+  // with 2 an even rep (|push| at most that) too, to a seal (kRunSeal); the one whose defender travels nearest the sim's pile
+  // over the scene, 0.6 s to bkDriveMax s of it, and both men ride its root paths; the rep's hazard runs on, and a shed or a
+  // pancake cuts it short. At its end the rep is the sim's pile again (and the next scene may come). 0: the sim's pile and
+  // the one-man loops. (Off: 2 held 38 % of run-block seconds on a capture, ypc and stuffed runs no different over 200 games
+  // x 4 seeds, but fit loss 0.771 -> 1.263 and held-out 0.505 -> 0.537; 1 gave 4.31 -> 4.10 ypc over 60 games.)
+  double runDrive = 0;
+  double bkDriveHold = 0.4;
+  double bkDrivePush = 0.2;
+  double bkDriveMax = 1.2;
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
   double freezeT = 0.35;
@@ -1709,7 +1720,7 @@ class PlaySim {
   struct BlockScene {
     Ent* bkD = nullptr;      // the defender (rusher)
     Ent* bkB = nullptr;      // the blocker (the scene's; a second blocker on him rides as before)
-    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven)
+    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven), 6 a run block held (Tune::runDrive: the rep goes on at its end)
     int bkClip = -1;         // bkcap::kCaps index; bkClipKey its key
     const char* bkClipKey = "";
     const char* bkAssetB = "";  // each man's asset, and its s at bkT0 (start + bkCs0: the renderer starts it there)
@@ -2142,6 +2153,14 @@ class PlaySim {
   /** The shed (the old code's, at its moment): the blockers off him, beaten and reeling; him off with the speed vOff. */
   void doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw);
   void doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toGoal);
+  /** (Tune::runDrive) a run rep this tick, before its outcome: a held one committed to a drive or a seal (scene 6). */
+  void bkRunRep(Ent* d, const std::vector<Ent*>& blockers, double push, const V2& toGoal, const BlockScene* sc, double dt);
+  /** A drive's pick (scene 6): among the table's run drives (blockerWins) or seals, laid on the pair as a scene is (the
+   *  capture's blocker where the sim's is from the defender: simRel), the one whose defender's travel over its window (cs0
+   *  to cs0 + its length; the window out) is nearest the sim's pile's (wantV yd/s), and near enough; by key among equals.
+   *  -1: none fits (the rep stays the sim's pile). */
+  static int bkDrivePick(const bkcap::Cap* caps, int n, bool blockerWins, const V2& simRel, const V2& wantV, uint64_t key, const std::vector<uint8_t>* mask,
+                         double& cs0, double& dur);
   uint64_t bkPlayKey_ = 0;
 };
 

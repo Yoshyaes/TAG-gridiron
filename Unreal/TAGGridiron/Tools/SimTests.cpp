@@ -3462,7 +3462,7 @@ int main(int argc, char** argv) {
       std::sort(v.begin(), v.end());
       return v[(std::min)(v.size() - 1, static_cast<size_t>(f * (v.size() - 1) + 0.5))];
     };
-    int n[6] = {0, 0, 0, 0, 0, 0}, atMoment = 0, eventOk = 0, cancelled = 0, badLead = 0, offPath = 0, pathSteps = 0, wantR = 0, sideOk = 0, stonedEarly = 0;
+    int n[7] = {0, 0, 0, 0, 0, 0, 0}, atMoment = 0, eventOk = 0, cancelled = 0, badLead = 0, offPath = 0, pathSteps = 0, wantR = 0, sideOk = 0, stonedEarly = 0;
     std::vector<double> offD, offB;
     std::set<std::pair<unsigned long long, size_t>> seen, done;
     cpuGames(16, 211, [&](const PlaySim& s, bool) {
@@ -3475,7 +3475,8 @@ int main(int argc, char** argv) {
           if (b.bkScene == 1) wantR += b.bkSideWant < 0, sideOk += b.bkSide == b.bkSideWant;
           if (b.bkScene == 2 && !b.bkUser) stonedEarly += b.bkT0 < 0.3 - 1e-9;
           // (a stoned move cut short by the rep's outcome has its moment then: its lead is not its capture's)
-          if (b.bkScene != 5 && !(b.bkReleased && b.bkScene == 2 && b.bkTRel < b.bkT0 + 0.25 - 1e-9)) {
+          // (a run block held, Tune::runDrive: its lead is its window, the rep goes on at its end)
+          if (b.bkScene != 5 && b.bkScene != 6 && !(b.bkReleased && b.bkScene == 2 && b.bkTRel < b.bkT0 + 0.25 - 1e-9)) {
             const double lead = b.bkTRel - b.bkT0;
             const double want = (std::min)(0.4, (std::max)(0.25, static_cast<double>(bkcap::kCaps[b.bkClip].evT)));
             badLead += std::fabs(lead - want) > SIM_DT / 2 + 1e-9;
@@ -3510,7 +3511,8 @@ int main(int argc, char** argv) {
           if (b.bkB->bkIdx == static_cast<int>(i) && s.t >= b.bkT0 + b.bkB->bkFixDur + 1e-9) offB.push_back(dist(b.bkB->pos, at(c.b, cs)));
           offPath += dd > 1e-6;
         }
-        if (b.bkReleased && std::fabs(s.t - b.bkTRel) < 1e-9) {
+        if (b.bkReleased && std::fabs(s.t - b.bkTRel) < 1e-9 && b.bkScene == 6) done.insert(key);
+        else if (b.bkReleased && std::fabs(s.t - b.bkTRel) < 1e-9) {
           done.insert(key);
           atMoment++;
           const char* want = b.bkScene == 1 || b.bkScene == 4 ? "shed" : b.bkScene == 2 ? "rushfail" : "pancake";
@@ -3521,9 +3523,9 @@ int main(int argc, char** argv) {
         }
       }
     });
-    std::printf("       (16 games: scenes win %d, stoned %d, pancake %d, run shed %d, opening %d; at their moment %d, the event there %d, called off %d, lead off its capture's %d; the defender off his path p50 %.4f max %.4f yd over %d steps, the blocker after 0.25 s p50 %.3f p90 %.3f yd)\n",
-                n[1], n[2], n[3], n[4], n[5], atMoment, eventOk, cancelled, badLead, q(offD, 0.5), q(offD, 1), pathSteps, q(offB, 0.5), q(offB, 0.9));
-    check(n[1] > 300 && n[2] > 300 && n[4] > 100 && n[5] > 3000, "too few scenes to judge");
+    std::printf("       (16 games: scenes win %d, stoned %d, pancake %d, run shed %d, opening %d, run block held %d; at their moment %d, the event there %d, called off %d, lead off its capture's %d; the defender off his path p50 %.4f max %.4f yd over %d steps, the blocker after 0.25 s p50 %.3f p90 %.3f yd)\n",
+                n[1], n[2], n[3], n[4], n[5], n[6], atMoment, eventOk, cancelled, badLead, q(offD, 0.5), q(offD, 1), pathSteps, q(offB, 0.5), q(offB, 0.9));
+    check(n[1] > 300 && n[2] > 300 && n[4] > 100 && n[5] > 3000 && (tune().runDrive <= 0 || n[6] > 300), "too few scenes to judge");
     std::printf("       (wins on the side the sim wanted: %d of %d, %d of them to his right)\n", sideOk, n[1], wantR);
     // (the table has every win mirrored: Tools/Anim/block_mirror.txt)
     check(sideOk == n[1] && wantR > n[1] / 5, "wins not on the side wanted: " + std::to_string(n[1] - sideOk) + " of " + std::to_string(n[1]));

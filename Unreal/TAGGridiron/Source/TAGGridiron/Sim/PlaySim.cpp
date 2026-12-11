@@ -479,6 +479,10 @@ bool setTune(const std::string& name, double v) {
   if (name == "blockScenes") return t.blockScenes = v, true;
   if (name == "bkPileTau") return t.bkPileTau = v, true;
   if (name == "bkStonedDrive") return t.bkStonedDrive = v, true;
+  if (name == "runDrive") return t.runDrive = v, true;
+  if (name == "bkDriveHold") return t.bkDriveHold = v, true;
+  if (name == "bkDrivePush") return t.bkDrivePush = v, true;
+  if (name == "bkDriveMax") return t.bkDriveMax = v, true;
   if (name == "bkCatchBreak") return t.bkCatchBreak = v, true;
   if (name == "tackleCommitT") return t.tackleCommitT = v, true;
   if (name == "tkCommitHuman") return t.tkCommitHuman = v, true;
@@ -6732,7 +6736,7 @@ void PlaySim::updateEngagements(double dt) {
     // (a scene running on him: its capture moves the pair, and one that ends the rep - a win, a pancake, a defender off a
     // run block - is the rep's outcome already: no hazard, no move, until its moment)
     BlockScene* const sc = scenes ? bkRunning(d) : nullptr;
-    const bool ending = sc && sc->bkScene != 2;
+    const bool ending = sc && sc->bkScene != 2 && sc->bkScene != 6;
     const bool drv = sc && sc->bkDrive;
     Ent* holder = ball.holder;
     const bool passPro = blockers[0]->state == EntState::PassBlock;
@@ -6864,6 +6868,8 @@ void PlaySim::updateEngagements(double dt) {
     // (the blockers turned convoy at the catch: a pass rep still running when the ball was caught)
     const bool caughtAway = passThrown && holder && holder != qb && holder->side != d->side && blockers[0]->engT > t - throwStart;
     if (caughtAway) lambda += tune().releaseRate;
+    // (Tune::runDrive: a run block held, played as a two-man scene from its capture - Sim/Block.cpp)
+    if (scenes && !passPro && tune().runDrive > 0) bkRunRep(d, blockers, push, toGoal, sc, dt);
     if (ending) continue;  // (the scene's moment is the rep's outcome)
     // (Tune::cpuMoves: a CPU pass rusher off his block only by a move he wins - Sim/Trenches.cpp; a rep broken up by a catch
     // away from the quarterback is let go as before)
