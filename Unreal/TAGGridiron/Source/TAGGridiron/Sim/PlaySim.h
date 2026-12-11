@@ -348,15 +348,17 @@ struct Tune {
   double tkAngTol = 35;
   // a broken tackle's (or a stumble's) carrier held on his capture's path: 0 a fixed 0.5 s (Tackle.cpp kCarHold, before
   // 2026-12-10); 1 his capture's own recovery - back in his stride (Sim/TackleRecover.h, Tools/Anim/tackle_table.py) -
-  // held to carRecMin..carRecMax s (and never past the capture's path)
-  double carRecover = 0;
+  // held to carRecMin..carRecMax s (and never past the capture's path). SimCalibrate 200 games, loss (fit 11/29/41,
+  // held-out 53): 0 1.107 / 1.024, 1 0.769 / 1.000 (ypc 4.22 -> 4.24), 1 with carRecMin 0.4 1.044 / 0.895
+  double carRecover = 1;
   double carRecMin = 0.2;
   double carRecMax = 1.2;
   // balance as a committed fate (2026-12-10): of the meetings broken through contact by no move of his, this share are a
   // stumble - the carrier staggers on a Stumble capture's path (one that keeps him up, filmed near his speed, on the
   // tackler's side) for its recovery, the tackler on the broken tackle's part - and the next meeting on him inside the
-  // stagger gets stumbleTk on the tackle logit. 0: off (the draw is not read)
-  double stumbleP = 0;
+  // stagger gets stumbleTk on the tackle logit. 0: off (the draw is not read). With carRecover 1, loss (fit / held-out):
+  // 0 0.769 / 1.000, 0.3 0.904 / 0.678, 0.6 1.074 / 0.576 (ypc 4.24, 4.24, 4.23)
+  double stumbleP = 0.3;
   double stumbleTk = 0.6;
   double freezeT = 0.35;
   double userPlayBall = 0.5;

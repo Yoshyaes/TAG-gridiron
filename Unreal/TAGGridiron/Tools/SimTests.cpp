@@ -2833,10 +2833,13 @@ int main(int argc, char** argv) {
         if (std::fabs(s.t - k.tkT) < 1e-9) {
           const std::pair<const Ent*, int> roles[2] = {{k.tkCar, 0}, {k.tkBy, 1}};
           for (const auto& rm : roles) {
-            const tkcap::Man& m = rm.second == 0 ? cp.c : cp.t;
+            // (a stumble's carrier, Tune::stumbleP: on his own Stumble capture, tkCarClip)
+            const bool stumbler = rm.second == 0 && k.tkCarClip >= 0;
+            const int want = stumbler ? k.tkCarClip : k.tkClip;
+            const tkcap::Man& m = stumbler ? tkcap::kCaps[k.tkCarClip].c : rm.second == 0 ? cp.c : cp.t;
             if (!m.asset || !*m.asset || m.pathN <= 0) continue;
             men++;
-            if (rm.first->capIdx != k.tkClip || rm.first->capRole != rm.second) {
+            if (rm.first->capIdx != want || rm.first->capRole != rm.second) {
               off++;
               why[std::string(rm.second ? "tackler" : "carrier") + " fate " + std::to_string(k.tkFate) + " kind " + std::to_string(cp.kind) + (rm.first->capIdx >= 0 ? " in another capture" : rm.first->state == EntState::Down ? " down" : "")]++;
             }
