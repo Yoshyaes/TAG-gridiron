@@ -25,6 +25,8 @@ set "OBJS=%OBJS% build\Carrier.obj"
 rem (the user's hand in a pass: Sim/PassInput.cpp)
 cl %FLAGS% /c "%SIM%\PassInput.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\PassInput.obj"
+cl %FLAGS% /c "%SIM%\QBVision.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\QBVision.obj"
 
 echo [2/3] Building SimCalibrate.exe...
 cl %FLAGS% SimCalibrate.cpp %OBJS% /Fobuild\ /Febuild\SimCalibrate.exe || exit /b 1

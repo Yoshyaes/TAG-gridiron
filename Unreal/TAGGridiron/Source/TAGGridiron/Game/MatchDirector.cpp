@@ -6,6 +6,7 @@
 #include "Game/PassPlan.h"
 #include "Game/TacklePlan.h"
 #include "Game/BlockPlan.h"
+#include "Game/MatchVision.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
 #include "Misc/ScopeExit.h"
@@ -5360,6 +5361,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	// ---- the blocks as the sim commits them (Game/BlockPlan.h): each scene's men pinned to their parts of its capture on the
 	// sim's clock and path, a still pass rep on the two-man stand-off loop - after the tackles (a tackle's capture has priority)
 	FBlockPlan::Of(this).Tick(*this, Dt, Alpha);
+	// ---- the user's quarterback's cone of vision on the turf (Game/MatchVision.h)
+	FMatchVision::Of(this).Tick(*this, Dt);
 	for (tag::Ent* E : Sim->ents)
 	{
 		const FVector2D* PV = nullptr;
@@ -6461,6 +6464,12 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// (the quarterback in the pocket: his eyes on the man he throws to in the wind-up, before it on the read he is on -
 			// PlaySim::qbLook, the man the zones read his eyes by)
 			else if (F.bHasBall && E == Sim->qb && Sim->pendingThrow && Sim->pendingThrow->tgt) F.LookWorld = AthOf(Sim->pendingThrow->tgt)->BoneWorld(TEXT("head"));
+			// (his eyes, where the sim has them on: Sim/QBVision.cpp - 15 yd out along his gaze, at a man's head height)
+			else if (F.bHasBall && E == Sim->qb && Sim->qbEyes.on && Sim->isLive())
+			{
+				const tag::V2 G = Sim->visPoint(15.0);
+				F.LookWorld = ToWorld(G.x, G.y, Dir) + FVector(0, 0, 170);
+			}
 			else if (F.bHasBall && E == Sim->qb && Sim->qbLook && Sim->isLive()) F.LookWorld = AthOf(Sim->qbLook)->BoneWorld(TEXT("head"));
 			else if (Holder && Holder != E) F.LookWorld = AthOf(Holder)->BoneWorld(TEXT("spine_04"));
 			else F.LookWorld = Me + A->GetActorForwardVector() * 1500.f + FVector(0, 0, 160);
@@ -7770,11 +7779,13 @@ void AMatchDirector::ReadUserInputSlot()
 	// the pad's pass starts on the press (Game/MatchFeel.cpp: the windup as the button goes down, the pass settled during
 	// it); -TagThrowOnRelease: the old timing below, the press only counted to the windup
 	const bool bOldThrow = TagFeel::ThrowOnRelease();
-	FeelThrow(PC, ModStyle, bOldThrow);
+	// the quarterback's eyes (Game/MatchVision.h): the right stick / , . move them; L3 / Z held, a receiver's button is a look
+	const bool bLookOnly = FMatchVision::Of(this).ReadInput(*this, PC);
+	if (!bLookOnly) FeelThrow(PC, ModStyle, bOldThrow);
 	for (int i = 0; i < 5; ++i)
 	{
 		// the keyboard throws at once: a bullet (SHIFT lob, CTRL high, ALT low)
-		if (P.user != P.qb) break; // (the receivers' buttons are the quarterback's: a player on a receiver has his own)
+		if (P.user != P.qb || bLookOnly) break; // (the receivers' buttons are the quarterback's: a player on a receiver has his own)
 		if (PC->WasInputKeyJustPressed(Nums[i]))
 			ThrowTo(i, PC->IsInputKeyDown(EKeys::LeftShift) ? 1 : PC->IsInputKeyDown(EKeys::LeftControl) ? 2 : PC->IsInputKeyDown(EKeys::LeftAlt) ? 3 : 0);
 		// the pad, Madden's way: the receiver's button held is a bullet, tapped a lob / touch, tapped twice a pump fake
