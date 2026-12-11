@@ -8578,6 +8578,12 @@ void AMatchDirector::Tick(float Dt)
 			State = EMatchState::Post;
 			Timer = bTackleCam ? 3.4f : bWatch ? 1.4f / Speed : 1.8f; // (the tackle cam films the whole fall)
 			OnPlayDead();
+			// (Quick goes straight back to the call: no help-up to wait on - it held routine plays 3.6-4.2 s, the pace's 2.5 gone)
+			if (HelpStage > 0 && PaceNow() == ETagPace::Quick)
+			{
+				HelpStage = 0;
+				UE_LOG(LogTemp, Display, TEXT("TAG help-up passed over: the pace is Quick"));
+			}
 			if (HelpStage > 0) Timer = FMath::Max(Timer, 8.8f); // (a help-up is on its way: the shot stays for it)
 		}
 		break;

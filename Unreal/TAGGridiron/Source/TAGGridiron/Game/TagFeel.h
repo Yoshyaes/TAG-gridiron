@@ -106,6 +106,7 @@ struct FTagFeelCtl
 	double WindT0 = 0.0;             // platform s of the press
 	bool bWindReleased = false;      // the button has come up (before 0.15 s: a tap, the lob / touch)
 	double WindReleaseT = 0.0;
+	double WindDownT = 0.0;     // the last frame the button was seen down (the release fell between it and the next)
 	double WindUpAt = -1.0;          // platform s the sim started the windup (-1: not yet)
 	int32 WindStep0 = 0, WindUpSteps = -1; // the director's sim steps at the press; press to windup in steps
 	int32 WindStyle = 0;             // the pass as it stands: 0 bullet, 1 lob / touch, 2 high, 3 low

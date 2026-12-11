@@ -546,10 +546,14 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 	if (F.WindIdx >= 0)
 	{
 		const FKey& K = FeelPad(F.WindIdx);
-		if (!F.bWindReleased && !PC->IsInputKeyDown(K))
+		// (the release is seen a frame late: it fell somewhere after the last frame the button was down. Counted from that
+		// frame, a tap stays a tap through a long frame - the throw capture set loading on the press cost one 115 ms and
+		// turned a 50 ms tap into a bullet)
+		if (!F.bWindReleased && PC->IsInputKeyDown(K)) F.WindDownT = Now;
+		else if (!F.bWindReleased)
 		{
 			F.bWindReleased = true;
-			F.WindReleaseT = Now;
+			F.WindReleaseT = F.WindDownT;
 		}
 		if (P.passThrown || P.ball.mode == tag::BallMode::Air)
 		{
@@ -649,6 +653,7 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 	F.WindT0 = Now;
 	F.bWindReleased = false;
 	F.WindReleaseT = 0.0;
+	F.WindDownT = Now;
 	F.WindUpAt = -1.0;
 	F.WindStep0 = FeelSteps;
 	F.WindUpSteps = -1;
