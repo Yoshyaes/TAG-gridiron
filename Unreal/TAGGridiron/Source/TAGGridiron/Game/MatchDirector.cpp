@@ -2965,7 +2965,7 @@ void AMatchDirector::Next()
 		return;
 	}
 	LastQ = G.q;
-	if (G.phase != tag::GamePhase::Scrimmage) bHurryNext = bSpikeNext = false; // (a kick or a try: the tempo was for a down)
+	if (G.phase != tag::GamePhase::Scrimmage) bHurryNext = bSpikeNext = bNoHuddleNext = false; // (a kick or a try: the tempo was for a down)
 	if (G.phase == tag::GamePhase::Kickoff)
 	{
 		if (G.clock <= 0)
@@ -3101,6 +3101,7 @@ void AMatchDirector::Next()
 		HudRunoff = HudRunoffLeft;
 		bPlayClockOn = true;
 	}
+	PaceNoteClock(ClockBefore, bPlayClockAdmin); // (the accelerated clock and the beats: Game/MatchPace.cpp)
 	// the two-minute warning: the clock stopped at 2:00 - the break, as at the end of a quarter, before the next call
 	if ((G.q == 2 || G.q == 4) && G.twoMin[G.q] && !bTwoMinShown[G.q] && G.phase == tag::GamePhase::Scrimmage)
 	{
@@ -3156,6 +3157,7 @@ void AMatchDirector::CallPlays(bool bTwo)
 {
 	tag::Game& G = *Game;
 	State = EMatchState::Call;
+	PaceCallUp(); // (the beats, the tempo: Game/MatchPace.cpp)
 	if (Overlay) Overlay->SetHint(TEXT("")); // (the post-play's hurry-up / spike line)
 	// the play's sim goes, the men stay where the whistle (and the jog since) left them, in the huddle or on the way
 	Between.clear();
@@ -3283,7 +3285,9 @@ void AMatchDirector::CallPlays(bool bTwo)
 	};
 	if ((UserOff() || TempoTest()) && !bTwo && G.phase == tag::GamePhase::Scrimmage && (bHurryNext || bSpikeNext) && !bMulti)
 	{
-		// hurry up: no huddle - the last play called again, at the line now; or the spike
+		// hurry up: no huddle - the last play called again, at the line now; or the spike (SQUARE held: the quick-call
+		// strip at the line instead, Game/MatchPace.cpp)
+		if (PaceQuickCall()) return;
 		const tag::OffPlay* Op = bSpikeNext ? tag::playById("spike") : LastUserPlay;
 		const bool bSpk = bSpikeNext;
 		bHurryNext = bSpikeNext = false;
@@ -3292,7 +3296,7 @@ void AMatchDirector::CallPlays(bool bTwo)
 		Overlay->Toast(bSpk ? TEXT("SPIKE") : FString::Printf(TEXT("HURRY UP  -  %s"), UTF8_TO_TCHAR(Op->name.c_str())).ToUpper());
 		return Finish(Op, G.cpuDefense(*Op));
 	}
-	bHurryNext = bSpikeNext = false;
+	bHurryNext = bSpikeNext = bNoHuddleNext = false;
 	if (bPadPlayTest && !bTwo)
 	{
 		// (the pad test's calls: a run for the user's offense, Cover 3 for his defense; a deep pass - Spread Verts, its flights
@@ -3415,7 +3419,7 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 	const double SubMax = bRealClock && bPlayClockOn ? FMath::Max(0.0, (PlayClockF - 4.0) * 4.2) : 32.0;
 	// (substitutions, a few men: a whole unit coming on - the offense after a kickoff - takes its spots as before; the
 	// quarterback walking 25 yd on from the sideline had no audible to play at the line)
-	int32 SubsComing = 0;
+	int32 SubsComing = 0, SubsJogged = 0;
 	for (const tag::Ent* E : Sim->ents) SubsComing += From.count(E->p) ? 0 : 1;
 	for (tag::Ent* E : Sim->ents)
 	{
@@ -3424,12 +3428,14 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 		{
 			// a substitute (not on the field for the last play): in from his sideline (MatchBroadcast.cpp; -TagNoSubJog)
 			tag::V2 SubFrom;
-			if (From.size() >= 11 && SubsComing <= 6 && !bSetAfterBreak && SubEntrySpot(E, SubMax, SubFrom))
+			// (a whole unit, after a punt, a turnover or a score, jogs on the same way: TagPaceClock::SubsJogLimit)
+			if (From.size() >= 11 && SubsComing <= TagPaceClock::SubsJogLimit() && !bSetAfterBreak && SubEntrySpot(E, SubMax, SubFrom))
 			{
 				const double Ds = tag::dist(SubFrom, E->pos);
 				Sim->walkFrom(E, SubFrom);
 				Far = FMath::Max(Far, Ds);
 				++Walkers;
+				++SubsJogged;
 			}
 			continue;
 		}
@@ -3478,6 +3484,8 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 			: TEXT("1/2/4 game speed   C camera   ESC pause"), false));
 	BeginPresnapUI();
 	PlanWalkUp(Timer * Speed);
+	if (SubsComing > 6 && From.size() >= 11) { ++PaceSt.UnitChanges; PaceSt.UnitJoggers += SubsJogged; PaceSt.UnitPlaced += SubsComing - SubsJogged; } // (counted for the pace summary)
+	PaceBeginAccel(static_cast<float>(FMath::Min(6.0, Far / 4.2 + 0.7))); // (the accelerated clock over the walk-up: Game/MatchPace.cpp)
 	SyncPlay(0.f, 1.f);
 }
 
@@ -3805,6 +3813,7 @@ void AMatchDirector::OnPlayDead()
 	HudPreRun = 0.0;
 	// (from the result: the game's own clock flag is set when the play is applied, later)
 	bPreRun = Game && !R.incomplete && !R.outOfBounds && !R.td && !R.turnover && !R.safety && Game->tempo() != tag::Tempo::Hurry;
+	PaceAtWhistle(R); // (the beats from here to the snap, a CPU offense's tempo: Game/MatchPace.cpp)
 	// the broadcast at the whistle: who made the play (the ball carrier on a score, takeaway or big gain; the sacker),
 	// whether it earns a replay, the lead shot (Game/MatchBroadcast.cpp; -TagShotsOld: the one cut-in as before)
 	{
@@ -5137,6 +5146,7 @@ void AMatchDirector::WarmMatchAssets()
 {
 	for (const TCHAR* N : PreFlagClips) WarmClip(FString::Printf(TEXT("/Game/TAG/AnimH/Pack/PrePlay/%s.%s"), N, N));
 	WarmPresnapAssets(); // (the hard counts, the play art: Game/MatchPresnap.cpp)
+	PaceWarmAssets(); // (pre-snap life and the cadences: Game/MatchPace.cpp)
 }
 
 void AMatchDirector::CapturePrev()
@@ -5206,9 +5216,10 @@ void AMatchDirector::ReadTempoInput(float Dt)
 		if (Overlay) Overlay->Toast(TEXT("SPIKE THE BALL"));
 		UE_LOG(LogTemp, Display, TEXT("TAG user asks for the spike"));
 	}
+	PaceReadNoHuddle(Dt, PC); // (SQUARE held: no huddle, the quick call at the line - Game/MatchPace.cpp)
 	// the choices, said while they can be made (the clock running, or always once the half is in its last two minutes)
 	if (Overlay && State == EMatchState::Post && !bHurryNext && !bSpikeNext)
-		Overlay->SetHint(bPadActive ? PadHint(TEXT("Hold CROSS: hurry up     Hold TRIANGLE: spike")) : FString(TEXT("Hold N: hurry up     Hold B: spike")));
+		Overlay->SetHint(bPadActive ? PadHint(TEXT("Hold CROSS: hurry up     Hold SQUARE: no huddle     Hold TRIANGLE: spike")) : FString(TEXT("Hold N: hurry up     Hold H: no huddle     Hold B: spike")));
 }
 
 void AMatchDirector::BeginBreak(const FString& Title, const FString& Sub, float Secs)
@@ -8218,6 +8229,7 @@ void AMatchDirector::Tick(float Dt)
 				PlayClockF = FMath::Max(PlayClockF, FMath::Min(10.f, PlayClockF + Dt));
 			if (State == EMatchState::Post || State == EMatchState::Wait) { if (bPreRun && Game) HudPreRun = FMath::Min(HudPreRun + Dt, FMath::Max(0.0, Game->clock)); } // (never past 0:00)
 			else if (bClockLive && Game) HudRunoffLeft = FMath::Max(HudRunoffLeft - Dt, -FMath::Max(0.0, Game->clock - 1.0));
+			PaceTickAccel(Dt); // (the accelerated clock over the walk-up: Game/MatchPace.cpp)
 			// the user's offense let it run out: delay of game (not on a try)
 			if (PlayClockF <= 0.f && UserOff() && !bTwoPoint && (State == EMatchState::Call || State == EMatchState::Presnap)
 				&& Game && Game->phase == tag::GamePhase::Scrimmage)
@@ -8455,6 +8467,7 @@ void AMatchDirector::Tick(float Dt)
 		PresnapClock += SDt;
 		// (the play's jet motion runs through the set: the clock counts on while he is on his way)
 		SetClock = Sim->walking() && !Sim->setButMotion() ? 0.f : SetClock + SDt;
+		PaceTickPresnap(SDt); // (pre-snap life, the CPU cadence: Game/MatchPace.cpp)
 		// the rolled pre-snap foul: once the men are set at the line (and before anyone can snap it - the user's snap
 		// press draws it too, as a jump on the cadence does)
 		if (PendingPreFlag && !Sim->walking() && (SetClock >= PreFlagAt || (UserOff() && bSnapKey && PreMode == EPre::Base && !bPreConsumed)))
@@ -8470,11 +8483,13 @@ void AMatchDirector::Tick(float Dt)
 		if ((Timer <= 0 && (bCpuSet || bStuck) && !(BoothHold() && !UserOff())) || (UserDef() && !UserOff() && PresnapClock > 25.f && (bCpuSet || bStuck)) ||
 			(bRealClock && !UserOff() && PlayClockF <= 1.5f && (bCpuSet || bStuck)) || // a CPU offense beats the play clock
 			((bCallShot || bMoveShot) && PresnapClock > 4.f && bCpuSet) ||
+			PaceChewSnap() || // (chew clock: the last safe second)
 			(UserOff() && bSnapKey && !bMenu && !bPreConsumed && !Sim->walking()))
 		{
 			EndPresnapUI();
 			BroadcastAtSnap(); // (a man going off still on the field is put away; 11 a side checked: MatchBroadcast.cpp)
 			State = EMatchState::Live;
+			PaceAtSnap(); // (the rest of the accelerated clock, the beats logged: Game/MatchPace.cpp)
 			SyncRealClock();
 			HudRunoffLeft = 0.0; // the snap: the scorebug clock is the game's again
 			bPlayClockOn = false;

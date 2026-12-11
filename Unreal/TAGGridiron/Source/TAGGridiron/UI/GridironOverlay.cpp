@@ -2211,6 +2211,9 @@ void SGridironOverlay::ShowSettings(std::function<void()> Back)
 	// the broadcast's pace between the plays (Game/TagBroadcast.h): Auto, Full, Standard, Quick
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Presentation: %s"), TagPace::Name(TagPace::Setting())), TagPace::Blurb(TagPace::Setting()),
 		[this, Back] { TagPace::Step(); ShowSettings(Back); }) ];
+	// the accelerated clock (Game/MatchPace.h): Off, :25, :20, :15, :10
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Accelerated clock: %s"), *TagPaceClock::Name(TagPaceClock::Setting())), TagPaceClock::Blurb(TagPaceClock::Setting()),
+		[this, Back] { TagPaceClock::Step(); ShowSettings(Back); }) ];
 	const bool bInv = Director && Director->InvertRightY();
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Right stick up / down: %s"), bInv ? TEXT("Inverted") : TEXT("Standard")),
 		TEXT("If the hit stick, truck and kick swing go the wrong way on your controller, flip this."), [this, Back, bInv] { if (Director) Director->SetInvertRightY(!bInv); ShowSettings(Back); }) ];

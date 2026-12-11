@@ -3489,7 +3489,7 @@ float AMatchDirector::BeginSubsOff(const std::map<tag::Player*, FVector>& From)
 		for (const tag::Ent* E : Sim->ents) bStays = bStays || E->p == KV.first;
 		Going += bStays ? 0 : 1;
 	}
-	if (Going > 6) return 0.f;
+	if (Going > TagPaceClock::SubsJogLimit()) return 0.f; // (a whole unit jogs off too unless -TagNoUnitJog: Game/MatchPace.cpp)
 	const double Y = YD;
 	float Most = 0.f;
 	for (const auto& KV : From)
@@ -3974,6 +3974,7 @@ void AMatchDirector::LogBroadcastSummary()
 			UE_LOG(LogTemp, Display, TEXT("TAG pace %s: whistle to the call, routine plays median %.2f s p90 %.2f s (%d), the rest median %.2f s p90 %.2f s (%d)"), TagPace::Name(P),
 				Med, P90, St.ToCall[BcPaceIdx(P)].Num(), BMed, BP90, St.ToCallBig[BcPaceIdx(P)].Num());
 	}
+	PaceLogSummary(); // (whistle to snap, the call, the walk-up, the clock between plays: Game/MatchPace.cpp)
 	tag::Recent::get().flush(); // (the store's picks kept for the next game)
 }
 

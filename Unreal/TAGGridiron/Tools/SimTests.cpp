@@ -31,6 +31,7 @@
 #include "CatchDiveCaps.h"
 #include "TackleSet.h"
 #include "TackleRecover.h"
+#include "PaceClock.h"
 
 using namespace tag;
 
@@ -3061,6 +3062,144 @@ int main(int argc, char** argv) {
     check(ranOn == 0, std::to_string(ranOn) + " warnings with the clock running on to the next snap");
     check(beforePlay == 0, std::to_string(beforePlay) + " warnings logged ahead of the play that reached 2:00");
     check(notAt2 == 0, std::to_string(notAt2) + " warnings logged far from 2:00");
+  });
+
+  t("pace: accelerated clock arithmetic - floor, stopped clock, tempo, out of bounds, 2:00, 0:01, overtime", [&] {
+    auto near = [](double a, double b) { return std::fabs(a - b) < 1e-9; };
+    AccelClockIn in;
+    in.floor = 15;
+    in.playClock = 31;  // 9 real seconds since the whistle
+    in.gameRunSince = 9;
+    in.clockLive = true;
+    in.shownClock = 600;
+    AccelClockOut o = accelClock(in);
+    check(near(o.playOff, 16) && near(o.gameOff, 16), "a quick call: down to 15 (" + fx(o.playOff) + ", " + fx(o.gameOff) + ")");
+    AccelClockIn x = in;
+    x.floor = 0;
+    check(accelClock(x).playOff == 0 && accelClock(x).gameOff == 0, "off");
+    x = in, x.clockLive = false;
+    check(accelClock(x).playOff == 0 && accelClock(x).gameOff == 0, "a stopped clock (incompletion, timeout, change of possession)");
+    x = in, x.tempo = true;
+    check(accelClock(x).playOff == 0, "hurry-up / no-huddle / spike / chew clock");
+    x = in, x.scrimmage = false;
+    check(accelClock(x).playOff == 0, "a try or a kick");
+    x = in, x.playClock = 12;
+    check(accelClock(x).playOff == 0, "already under the floor");
+    x = in, x.oobRestart = true;  // the clock waited 8 s for the spot: 40 - 15 - 8 = 17 game seconds from the whistle
+    o = accelClock(x);
+    check(near(o.playOff, 16) && near(o.gameOff, 8), "out of bounds: " + fx(o.gameOff));
+    x = in, x.q = 2, x.shownClock = 130;
+    o = accelClock(x);
+    check(near(o.playOff, 16) && near(o.gameOff, 9), "stops short of 2:00 before the warning: " + fx(o.gameOff));
+    x = in, x.q = 4, x.shownClock = 119;
+    check(accelClock(x).playOff == 0, "inside 2:00 of the 4th");
+    x = in, x.q = 2, x.shownClock = 300, x.twoMinGiven = true;
+    check(accelClock(x).playOff == 0, "the warning given (clock put back over 2:00 by a penalty)");
+    x = in, x.q = 5, x.shownClock = 100;
+    check(accelClock(x).playOff == 0, "overtime's last two minutes");
+    x = in, x.q = 1, x.shownClock = 6;
+    o = accelClock(x);
+    check(near(o.gameOff, 5), "never under 0:01: " + fx(o.gameOff));
+    x = in, x.q = 3, x.playClockStart = 25, x.playClock = 22, x.gameRunSince = 3;  // (a 25 s clock: 25 - 15 = 10 from it)
+    o = accelClock(x);
+    check(near(o.playOff, 7) && near(o.gameOff, 7), "a 25 s clock");
+    check(chewClockSnap(1.5) && !chewClockSnap(2.0), "chew clock snaps at the last safe second");
+  });
+
+  t("pace: accelerated clock - a human game's plays per game near the NFL's at the default, far over it when off", [&] {
+    // A human game as the director plays it (bRealClock): between the plays the game clock runs the real seconds from the
+    // whistle to the snap (gap), then the accelerated clock's share; the sim's own drawn runoff is replaced
+    // (adjustBetweenPlays, as SyncRealClock does at the snap). Hurry and milk situations: the human's own tempo.
+    auto humanGame = [&](uint32_t seed, int h, int a, int floor, double gap) {
+      GameOptions o;
+      o.seed = seed;
+      Game g(*league[h], *league[a], o);
+      for (int n = 0; n < 3000 && !g.isFinal(); n++) {
+        if (g.phase != GamePhase::Scrimmage) {
+          g.simStep();
+          continue;
+        }
+        const double c0 = g.clock;
+        const int q0 = g.q;
+        const bool live = g.clockRunning, oob = g.lastOOB;
+        const bool warned = (q0 == 2 || q0 == 4) && g.twoMin[q0];
+        const Tempo tp = g.tempo();
+        const size_t logN = g.log.size();
+        if (!g.preSnap()) continue;
+        if (live && g.q == q0 && g.log.size() == logN && c0 - g.clock > 0) {
+          // (a timeout or the warning in preSnap: kept as the sim had it)
+          const bool tempo = tp != Tempo::Normal;
+          const double human = tp == Tempo::Hurry ? 7.0 : tp == Tempo::Milk ? 40.0 - kChewSnapAt : gap;
+          const double realRun = oob ? (std::max)(0.0, human - 2.0) : human;  // (after a ball out of bounds the post-play's seconds are not run)
+          AccelClockIn in;
+          in.floor = floor;
+          in.playClock = 40.0 - human;
+          in.shownClock = c0 - realRun;
+          in.gameRunSince = realRun;
+          in.q = q0;
+          in.twoMinGiven = warned;
+          in.clockLive = true;
+          in.oobRestart = oob;
+          in.tempo = tempo;
+          const double run = (std::min)(realRun + accelClock(in).gameOff, (std::max)(0.0, c0 - 1.0));
+          g.adjustBetweenPlays(run - (c0 - g.clock));
+        }
+        // (the rest of Game::simStep's down)
+        if (g.down == 4) {
+          const FourthDownCall call = g.fourthDownCall();
+          if (call == FourthDownCall::Punt) { g.punt(); continue; }
+          if (call == FourthDownCall::Fg) { g.fieldGoal(); continue; }
+        } else if ((g.q == 2 || g.q >= 4) && g.clock <= 6 && 100 - g.ballOn + 17 <= 56 && g.margin() >= -3) {
+          g.fieldGoal();
+          continue;
+        }
+        if (const std::optional<Penalty> pre = g.rollPresnap()) {
+          g.applyPresnap(*pre);
+          continue;
+        }
+        const OffPlay* op = g.cpuOffense();
+        auto sim = g.makePlay(*op, *g.cpuDefense(*op));
+        sim->runToEnd();
+        g.finishPlay(*sim);
+      }
+      check(g.isFinal(), "a human-clock game did not finish");
+      return (g.team.home.plays + g.team.away.plays) / 2.0;
+    };
+    const int games = 6;
+    auto playsAt = [&](int floor, double gap) {
+      double sum = 0;
+      for (int i = 0; i < games; i++) sum += humanGame(7100 + i, (i * 5) % 32, (i * 11 + 3) % 32, floor, gap);
+      return sum / games;
+    };
+    double cpu = 0;
+    for (int i = 0; i < games; i++) {
+      GameOptions o;
+      o.seed = 7100 + i;
+      Game g(*league[(i * 5) % 32], *league[(i * 11 + 3) % 32], o);
+      g.simToEnd();
+      cpu += (g.team.home.plays + g.team.away.plays) / 2.0 / games;
+    }
+    // NFL 2023-2025: 62.5 plays a team a game (SimCalibrate's NFL table); a quick caller snaps 10 s after the whistle
+    const double nfl = 62.5;
+    std::printf("       (plays a team a game, 15:00 quarters, %d games each: CPU sim %.1f, NFL %.1f)\n", games, cpu, nfl);
+    double atDefault = 0, off = 0, bestErr = 1e9;
+    int best = -1;
+    for (double gap : {10.0, 18.0}) {
+      std::printf("       (human snapping %.0f s after the whistle:", gap);
+      for (int f : kAccelFloors) {
+        const double p = playsAt(f, gap);
+        std::printf(" %s %.1f", f ? ("floor " + std::to_string(f)).c_str() : "off", p);
+        if (gap == 10.0) {
+          if (f == kAccelDefault) atDefault = p;
+          if (f == 0) off = p;
+          if (f && std::fabs(p - nfl) < bestErr) bestErr = std::fabs(p - nfl), best = f;
+        }
+      }
+      std::printf(")\n");
+    }
+    check(off > nfl + 15, "off: a quick caller has far more plays than the NFL (" + fx(off, 1) + ")");
+    check(best == kAccelDefault, "the default floor is the one nearest the NFL for a quick caller (best " + std::to_string(best) + ")");
+    check(std::fabs(atDefault - nfl) < 6, "the default floor's plays per game near the NFL's (" + fx(atDefault, 1) + ")");
   });
 
   t("clock: a live punt return takes its own seconds off once (the kick's are in it), not the drawn punt time as well", [&] {
