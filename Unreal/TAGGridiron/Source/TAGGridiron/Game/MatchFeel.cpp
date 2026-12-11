@@ -592,6 +592,7 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 			{
 				P.cancelUserThrow();
 				P.input.pumpFake = true;
+				P.input.lead = tag::V2{0, 0};
 				LastThrow.Serial = P.serial;
 				LastThrow.bPump = true;
 				++LastThrow.Pumps;
@@ -618,6 +619,8 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 			if (ModStyle >= 0) Style = ModStyle;
 			else if (F.bWindReleased && HeldFor < kFeelTapSecs) Style = 1;
 			F.WindStyle = Style;
+			// the left stick pushed since the press leads the throw that way (the sim moves the aim before the quarterback's error)
+			P.input.lead = TagBallPlay::Lead(P.input.move, F.WindStick);
 			// (the ball does not leave while the press can still turn out a tap: a quick release, 0.13 s, waits out the 0.15;
 			// the sim leaves a shovel's timing alone)
 			P.setUserThrow(Style, Style == 1, !F.bWindReleased && HeldFor < kFeelTapSecs ? P.t + (kFeelTapSecs - HeldFor) : -1.0);
@@ -640,6 +643,8 @@ void AMatchDirector::FeelThrow(const FTagReader& PC, int32 ModStyle, bool bOldTi
 	P.input.throwTo = ToRole;
 	P.input.passStyle = ModStyle >= 0 ? ModStyle : 0;
 	P.input.lob = false;
+	P.input.lead = tag::V2{0, 0};
+	F.WindStick = P.input.move;
 	F.WindIdx = Idx;
 	F.WindT0 = Now;
 	F.bWindReleased = false;

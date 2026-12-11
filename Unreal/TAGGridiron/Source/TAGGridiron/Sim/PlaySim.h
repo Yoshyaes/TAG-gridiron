@@ -29,6 +29,7 @@
 
 #include "Abilities.h"
 #include "BallPhysics.h"
+#include "PassInput.h"
 #include "Playbook.h"
 #include "Rng.h"
 #include "Roster.h"
@@ -362,7 +363,50 @@ struct Tune {
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
   double freezeT = 0.35;
-  double userPlayBall = 0.5;
+  // (0.5 flat for any press inside 0.6 s until 2026-12-10: now the most a press is worth, graded below - Sim/PassInput.cpp)
+  double userPlayBall = 0.8;
+  // the user's press for the ball graded (Sim/PassInput.cpp; feel numbers, not fitted - no NFL figure exists for a button):
+  // full in the pressWin s before the freeze, less the earlier it comes (to pressFloor of it over pressFade s more), nothing
+  // after the freeze; a receiver's x (1 - pressTight x the coverage's tightness at the catch)
+  double pressWin = 0.25;
+  double pressFade = 1.0;
+  double pressFloor = 0.25;
+  double pressTight = 0.6;
+  // the user receiver's catch type (Madden's, picked while the ball is in the air): logit on his catch odds - possession
+  // catchPoss; run after the catch catchRac (x 0.3 uncontested); aggressive catchAggro contested (and catchAggroPbu off the
+  // defender's breakup: he high-points it), catchAggroOpen uncontested - the speed he keeps through the catch (possession
+  // keepPoss in all; run after the catch keepRac more), x the knock-out risk (koPoss / koRac / koAggro), and the layout
+  // an aggressive catch lays out for past aggroDiveD yd (possession and run after the catch never do); a catch in stride
+  // over the shoulder from racShoulder yd past the line on a run-after-catch catch (12 otherwise)
+  double catchPoss = 0.45;
+  double catchRac = -0.5;
+  double catchAggro = 0.5;
+  double catchAggroPbu = 0.4;
+  double catchAggroOpen = -0.25;
+  double keepPoss = 0.08;
+  double keepRac = 0.22;
+  double koPoss = 0.5;
+  double koRac = 1.6;
+  double koAggro = 1.3;
+  double aggroDiveD = 0.8;
+  double racShoulder = 4.0;
+  // the user defender's play on the ball: a swat - swatK on his breakup odds, never a pick; a pick - pickRisk off the
+  // breakup odds (he plays the catch, not the hands) and pickInt on his interception odds
+  double swatK = 0.6;
+  double pickRisk = 0.3;
+  double pickInt = 1.2;
+  // a knock-out at the catch (Research/EAGameplay/03 Adopt 9): the defender the commit has at the catch point with him
+  // (within koReach yd) jars a caught ball loose - a drop, committed with its odds (Ball::fcKoP): logit koBase + his tackling
+  // and strength over 70 / 10 - the receiver's catch in traffic over 70 / 20 + koTight x the tightness, + koSwat for a user defender's swat, x the receiver's catch type.
+  // Rolled when a human's man is in it with a press; koCpu > 0 rolls it on CPU-only plays too (off: the fit has none)
+  double koBase = -3.0;
+  double koTight = 2.0;
+  double koSwat = 1.2;
+  double koReach = 1.0;
+  double koCpu = 0;
+  // the user's lead on the throw (the left stick in the windup): the aim moves up to leadMax yd that way before the
+  // quarterback's error is added (his ratings still place it)
+  double leadMax = 2.0;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
@@ -718,6 +762,11 @@ class Ent {
   double gatherUntil = -1;
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
   double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
+  // ... how (UserInput::ballPlay), the s before the committed play it came (Ball::fcT less it; -9 none) and its timing
+  // grade (Sim/PassInput.cpp pressGrade)
+  BallPlay ballPressKind = BallPlay::Plain;
+  double ballPressO = -9;
+  double ballPressGrade = 0;
   // the sim time his catch of a pass (or his pick) is secured - the ball in to his body, Tune::catchSecure s after the
   // catch: no tackle committed on him makes its contact before it (Sim/Tackle.cpp); -1 none
   double secureT = -1;
@@ -834,6 +883,22 @@ struct Ball {
   Ent* fateBy = nullptr;
   bool fateDive = false;
   double fateP = -1, fatePbu = -1;
+  // the user's hand in it and why it fell (Sim/PassInput.cpp), as the commit had them:
+  //   fcPlay   the press the commit counted (a receiver's catch type, a defender's swat / pick; Plain: none or the plain
+  //            button), fcPlayBy whose, fcPressK the logit it was worth, fcPressGrade its timing grade (0..1)
+  //   fcKO     a caught ball knocked loose at the catch (fcFate 2) by fcKoBy (also fcContBy); fcKoP the knock-out's odds
+  //            (-1 not rolled)
+  //   fcCause  why a pass that fell incomplete fell (PassWhy), and the logit off the catch's odds its cause cost (fcCauseK)
+  //   lead     the user's lead on the throw (yd, offense frame) added to the aim before the error
+  BallPlay fcPlay = BallPlay::Plain;
+  Ent* fcPlayBy = nullptr;
+  double fcPressK = 0, fcPressGrade = 0;
+  bool fcKO = false;
+  Ent* fcKoBy = nullptr;
+  double fcKoP = -1;
+  PassWhy fcCause = PassWhy::None;
+  double fcCauseK = 0;
+  V2 lead{0, 0};
   // (unused since 2026-11-29: the flight is never bent onto a man any more - ghost stays false and ghostPos / ghostVel
   // are not written. Kept only while the renderer still reads them; the flight is ball.pos / vel.)
   bool ghost = false;
@@ -1140,6 +1205,9 @@ struct UserInput {
   /** The pass the user throws (Madden's): 0 bullet (button held), 1 lob / touch (tapped), 2 high (L1), 3 low (L2). A
    *  throw to a man a few yards away is a shovel whatever was asked. */
   int passStyle = 0;
+  /** The lead on the throw (the left stick moved in the windup; offense frame, length 0..1: +x up the field, -x back to
+   *  the line - the back shoulder -, y across): the aim moves Tune::leadMax yd x it before his error. Read at the release. */
+  V2 lead{0, 0};
   /** A field goal block: the user's rusher leaps at the line, hands up (consumed by the sim; `dive` lays him out
    *  across the kick). */
   bool blockJump = false;
@@ -1156,6 +1224,9 @@ struct UserInput {
   /** Pressed with a pass in the air: the user's man plays the ball (a receiver's catch, a defender's swat / pick) -
    *  Tune::userPlayBall on his odds, and the pass re-committed if it is before Ball::fcFreezeT. Consumed by the sim. */
   bool playBall = false;
+  /** ... how he plays it (Sim/PassInput.h): a receiver's catch type (possession, run after the catch, aggressive), a
+   *  defender's swat or pick; Plain the one button. Read with playBall. */
+  BallPlay ballPlay = BallPlay::Plain;
 };
 
 /** A live kick return (kickoff or punt), in the RECEIVING team's frame: they are the offense and attack +x. */
@@ -1460,6 +1531,10 @@ class PlaySim {
    *  becomes the target if it is not past Tune::switchLast s before the release and he is within Tune::switchDeg of the
    *  line the throw started on. False otherwise (nothing changes). */
   bool switchUserThrow(const std::string& role);
+  /** Why the last pass fell incomplete, in a few plain words with its catch chance ("dropped: hit at the catch, catch
+   *  chance 64%"), from what the commit stored (Ball::fcCause ..; Sim/PassInput.cpp); "" when it was caught or there was
+   *  no pass. */
+  std::string passWhyText() const;
   /** The wind-up (s, the commit to the release) of a throw of kind k by q: the captures' hands-part wind-up for his
    *  release (throw power + awareness); a human's is Tune::userWind of it, never under the captures' quickest. */
   double windup(const Ent* q, ThrowKind k, bool human) const;
@@ -1881,7 +1956,24 @@ class PlaySim {
   /** The catch itself (the first play's or a tipped ball's): in bounds, the carrier, a layout on its capture's path
    *  (diveCap / diveH: the play's Ball::fcDiveCap / fcDiveH) to the turf, down where it brings him to rest. */
   void catchBy(Ent* e, bool dive, bool contested, int diveCap = -1, double diveH = 0);
-  double pressK(const Ent* e) const;  // (Tune::userPlayBall while his human has pressed for the ball)
+  // the user's hand in a pass (Sim/PassInput.cpp): his press for this pass (ballPressKind, kept from the release to the
+  // play; Plain also when there is none - pressedBall says which), what it adds to his odds - a receiver's at the catch's
+  // tightness, a defender's to his breakup's - and the rest of what his catch type or his swat / pick does
+  bool pressedBall(const Ent* e) const;
+  BallPlay pressKind(const Ent* e) const;
+  double pressK(const Ent* e, bool contested = false, double tight = 0) const;
+  double pickK(const Ent* e) const;       // (on his interception odds: a pick's)
+  bool swats(const Ent* e) const;          // (a swat: never a pick)
+  double fightK(const Ent* e) const;       // (off a defender's breakup odds: an aggressive catch high-points it)
+  double catchKeepFor(const Ent* e, bool contested) const;  // (the speed he keeps through the catch: catchBy)
+  double shoulderFrom(const Ent* e) const;  // (yd past the line from which a ball in stride is over the shoulder: commitMan)
+  /** The press at step(): kept on the man with its kind and its timing grade against the committed play. */
+  void notePress(Ent* u, BallPlay k);
+  /** The aim moved by the user's lead (throwBall, before the error); a CPU thrower's comes back as it went. */
+  V2 leadAim(const Ent* q, const V2& aim);
+  /** Why the pass committed falls incomplete (Ball::fcCause / fcCauseK), and the press it counted (fcPlay ..): at the
+   *  end of every commit. */
+  void notePassWhy();
   double lastReplanT_ = -9;
   bool userDrove_ = false;  // (a human's man in the play driven since the last commit)
   /** The receiver's arrival rolled, Ta s ahead (the commit's odds). Draws Ball::fateU, not the play's rng (forceInt's film
@@ -1894,7 +1986,18 @@ class PlaySim {
     double p = -1, d = -1, pbu = 0;
     Ent* passed = nullptr;
     Ent* contBy = nullptr;  // (the defender a contested catch's breakup was rolled for)
+    // (Sim/PassInput.cpp: the logit the catch's odds lost to the throw - placement, height, heat -, the coverage, the weather,
+    // and the user's press (+ helps); a knock-out rolled - its odds, whether it came off, by whom)
+    double kBad = 0, kCov = 0, kWet = 0, kPress = 0;
+    double koP = -1;
+    bool ko = false;
+    Ent* koBy = nullptr;
   };
+  FateRoll lastRoll_;  // (the receiver's roll the last commit made: notePassWhy)
+  /** The knock-out roll on a catch rolled made (rollCatch, Sim/PassInput.cpp): the defender at the catch point with him
+   *  (dbest, forecast dd yd from the catch) jars it loose? Writes the roll's odds into r. Draws laneU(dbest, 13), never
+   *  the play's rng. */
+  bool rollKnockOut(FateRoll& r, const Ent* e, Ent* dbest, double dd, double tight) const;
   /** The tipped ball forecast (Ball::fc2Fate ..): after the first play (kind 2 a drop off the receiver's hands, 3 a
    *  breakup in the defender's play, 30 a breakup off the receiver's catch, 31 a bat at the line) by tipper at the
    *  flight's state (p, v) s seconds after the release. */
@@ -1909,7 +2012,9 @@ class PlaySim {
     std::string type;
   };
   std::vector<FcEvent> fcPend_;
-  FateRoll rollCatch(double Ta, const Ent* skip = nullptr);  // (skip: a defender who cannot get there - out of it)
+  // (skip: a defender who cannot get there - out of it; at: the arrival read at this place Ta s on, not where the ball comes
+  // down - a human's re-commit, Sim/PassInput.cpp)
+  FateRoll rollCatch(double Ta, const Ent* skip = nullptr, const V2* at = nullptr);
   double laneU(const Ent* o, int k) const;
   /** Where and when (from baseT, s) the ball in the air passes nearest man x running at it (the commit's model of the
    *  arrival, on the ball's own flight while it is over the field); with no man, where it comes down. */

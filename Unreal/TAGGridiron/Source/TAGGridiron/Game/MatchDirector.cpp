@@ -5819,7 +5819,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				const bool bPrimedPlaying = (PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && (!bSweep || R->OneShotClipT() >= 0.f)) || FPassPlan::Of(this).Owns(Ev.a);
 				if (!bPrimedPlaying && !(KickCatchSerial == Sim->serial && Sim->cfg.kick))
 					R->PlayCatch(static_cast<float>(Bc.pos.z * YD), static_cast<float>(SpeedIn * YD), BallVelC, Side,
-						ToWorld(Bc.pos.x, Bc.pos.y, Dir, Bc.pos.z), bContested, bAggroCatch && Ev.a->side == tag::Side::Off, bSweep ? 0.f : -1.f);
+						ToWorld(Bc.pos.x, Bc.pos.y, Dir, Bc.pos.z), bContested, Sim->ball.fcPlay == tag::BallPlay::Aggressive && Sim->ball.fcPlayBy == Ev.a, bSweep ? 0.f : -1.f);
 			}
 		}
 	}
@@ -7952,17 +7952,10 @@ void AMatchDirector::ReadUserInputSlot()
 				: TagBind::TranslateHint(TEXT("F truck   G stiff arm   Q / E juke   R spin   V hurdle   SPACE juke   SHIFT stutter"), false));
 		}
 	}
-	// the aggressive catch: TRIANGLE / Y held while our pass is in the air
-	if (P.ball.mode == tag::BallMode::Air && P.user && P.user->side == tag::Side::Off)
-	{
-		if (PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Top) || PC->IsInputKeyDown(EKeys::Y)) bAggroCatch = true;
-	}
-	else if (P.ball.mode == tag::BallMode::Held && P.ball.holder == P.qb) bAggroCatch = false;
-	// and the press is the man's play on the ball, either side (UserInput::playBall: the sim re-commits the pass's play to
-	// him if he can get his hands to it - the pass plan re-reads it, Game/PassPlan.h)
-	if (P.ball.mode == tag::BallMode::Air && P.user && P.user != P.ball.thrower &&
-		(PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top) || PC->WasInputKeyJustPressed(EKeys::Y)))
-		P.input.playBall = true;
+	// the press for the ball in the air is the man's play on it, either side: a catch type, a swat or a pick
+	// (UserInput::playBall / ballPlay: the sim re-commits the pass's play to him if he can get his hands to it - the pass
+	// plan re-reads it, Game/PassPlan.h; the buttons in Game/TagBallPlay.cpp)
+	ReadBallPlay(PC);
 	// (the quarterback's L1 is the high pass, not a switch: it took him off the quarterback with the ball in his hands)
 	// the switch follows the ball, the button held with the stick picks the man that way, and the stick does not steer
 	// the new man for a beat (Game/MatchFeel.cpp; -TagSwitchOld: the sim's nearest-the-ball switch, as it was)

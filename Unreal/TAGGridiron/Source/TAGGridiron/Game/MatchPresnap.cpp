@@ -1002,6 +1002,8 @@ void AMatchDirector::UpdateHighlight()
 			}
 		}
 	}
+	// a pass in the air: the user's press graded over his man (Game/TagBallPlay.cpp)
+	else if (!bNoHighlight && PC && UserTeam && State == EMatchState::Live) BallPlayCue(Cue, PC);
 	Cue.RefusedA = MoveRefusedA(0); // (a move pressed too early just ran out: the pill greys, Game/MatchFeel.cpp)
 	Overlay->SetHighlight(Cue);
 }

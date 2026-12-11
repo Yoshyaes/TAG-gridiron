@@ -3118,6 +3118,298 @@ int main(int argc, char** argv) {
     check(freezeOk == tried, "the freeze not freezeT s before the play");
   });
 
+  // ---------------- the user's hand in a pass (Sim/PassInput.cpp; 2026-12-10, Research/EAGameplay/03 Adopt 1-4, 9)
+  struct UPass {
+    std::unique_ptr<Game> g;
+    std::unique_ptr<PlaySim> s;
+    Ent* x = nullptr;  // (the user's man: the receiver thrown to, or the defender taken)
+  };
+  // (each test on a league of its own, as created: the shared one carries the injuries of every game the tests before
+  // played, so these came out one way alone and another in the full run)
+  std::unique_ptr<League> upL;
+  auto upFresh = [&] { upL = std::make_unique<League>(createLeague(2027)); };
+  // the user throws to X (with a lead on the stick) and takes X; no sim: no pass to him on this seed
+  auto userPass = [&](uint32_t seed, const char* playId, const char* defId, const V2& lead) {
+    UPass u;
+    GameOptions o;
+    o.seed = seed;
+    u.g = std::make_unique<Game>(*(*upL)[10], *(*upL)[11], o);
+    u.g->phase = GamePhase::Scrimmage;
+    u.g->ballOn = 30;
+    u.s = u.g->makePlay(*playById(playId), *defById(defId), Side::Off);
+    PlaySim& s = *u.s;
+    int k = 0;
+    while (s.isLive() && !s.dropDone && k++ < 300) s.step();
+    for (int j = 0; j < 20 && s.isLive(); j++) s.step();
+    s.input.throwTo = "X";
+    s.input.lead = lead;
+    k = 0;
+    while (s.isLive() && !s.passThrown && k++ < 60) s.step();
+    if (!s.isLive() || !s.passThrown || s.ball.fcFate < 1 || s.ball.fcFate > 2 || s.ball.fcBy != s.ball.target) {
+      u.s.reset();
+      return u;
+    }
+    u.x = s.ball.target;
+    s.setSlotEnt(0, u.x);
+    return u;
+  };
+  // the CPU throws, the user takes the defender the commit names at the ball
+  auto userDefPass = [&](uint32_t seed, const char* defId) {
+    UPass u;
+    GameOptions o;
+    o.seed = seed;
+    u.g = std::make_unique<Game>(*(*upL)[12], *(*upL)[13], o);
+    u.g->phase = GamePhase::Scrimmage;
+    u.g->ballOn = 30;
+    u.s = u.g->makePlay(*playById("dbl_curls"), *defById(defId), Side::Def);
+    PlaySim& s = *u.s;
+    int k = 0;
+    while (s.isLive() && !s.passThrown && k++ < 600) s.step();
+    if (!s.isLive() || !s.passThrown || !s.ball.target || s.ball.fcFate < 1 || !s.ball.fcDefBy || s.ball.fcBatted) {
+      u.s.reset();
+      return u;
+    }
+    u.x = s.ball.fcDefBy;
+    s.setSlotEnt(0, u.x);
+    return u;
+  };
+  // the press (how: k) o s before the committed play; false: too late for it already
+  auto pressAt = [&](UPass& u, BallPlay k, double o) {
+    PlaySim& s = *u.s;
+    if (s.ball.fcT - s.t < o + SIM_DT) return false;
+    while (s.isLive() && !s.ball.fcDone && s.ball.fcT - (s.t + SIM_DT) > o + 1e-9) s.step();
+    if (!s.isLive() || s.ball.fcDone) return false;
+    s.input.playBall = true;
+    s.input.ballPlay = k;
+    s.step();
+    return true;
+  };
+  auto runOut = [](PlaySim& s) {
+    for (int k = 0; k < 2400 && s.isLive(); k++) s.step();
+  };
+
+  t("user pass: the press is graded by its timing - full just before the freeze, less early, nothing after it", [&] {
+    upFresh();
+    int n = 0, m = 0, perfOk = 0, earlyOk = 0, lateOk = 0, termOk = 0;
+    double pNone = 0, pPerf = 0, pEarly = 0;
+    for (uint32_t seed = 71; seed < 400 && n < 16; seed++) {
+      // (four verticals: the ball long enough in the air for an early press)
+      UPass base = userPass(seed, "trips_4verts", "nk_c3", V2{0, 0});
+      if (!base.s || base.s->ball.fcT - base.s->t < 1.35) continue;
+      const double p0 = base.s->ball.fateP;
+      UPass a = userPass(seed, "trips_4verts", "nk_c3", V2{0, 0}), b = userPass(seed, "trips_4verts", "nk_c3", V2{0, 0}), c = userPass(seed, "trips_4verts", "nk_c3", V2{0, 0});
+      if (!pressAt(a, BallPlay::Plain, 0.5) || !pressAt(b, BallPlay::Plain, 1.3) || !pressAt(c, BallPlay::Plain, 0.2)) continue;
+      if (a.s->ball.fcPlayBy != a.x || b.s->ball.fcPlayBy != b.x) continue;  // (a commit the press did not reach: the man off the play)
+      n++;
+      perfOk += a.s->ball.fcPressGrade == 1.0;
+      earlyOk += b.s->ball.fcPressGrade > 0.2 && b.s->ball.fcPressGrade < 0.5;
+      lateOk += c.s->ball.fcPlayBy == nullptr && c.s->ball.fateP == p0 && c.x->ballPressT < 0;
+      // (the odds where all three were rolled at the hands: a breakup or a ball nobody reaches has none)
+      if (p0 >= 0 && a.s->ball.fateP >= 0 && b.s->ball.fateP >= 0) {
+        m++, pNone += p0, pPerf += a.s->ball.fateP, pEarly += b.s->ball.fateP;
+        termOk += a.s->ball.fcPressK > b.s->ball.fcPressK && b.s->ball.fcPressK > 0;
+      }
+    }
+    std::printf("       (%d plays: perfect graded 1 %d, early 0.2-0.5 %d, late not counted %d, press term perfect > early > 0 %d; mean catch odds on %d none %.3f, early %.3f, perfect %.3f)\n", n,
+                perfOk, earlyOk, lateOk, termOk, m, pNone / (std::max)(1, m), pEarly / (std::max)(1, m), pPerf / (std::max)(1, m));
+    check(n >= 8, "too few user passes: " + std::to_string(n));
+    check(perfOk == n && earlyOk == n && lateOk == n && termOk == m, "presses graded wrong");
+    check(m >= 6 && pPerf > pNone && pEarly > pNone, "a press did not lift the catch odds");
+  });
+
+  t("user pass: the catch type picks the catch - possession surer and slower, run after the catch the other way, no layout on either", [&] {
+    upFresh();
+    int n = 0, m = 0, caught = 0, diveBad = 0;
+    double p[4] = {0, 0, 0, 0}, k[4] = {0, 0, 0, 0}, sp[4] = {0, 0, 0, 0};
+    int shoulder[4] = {0, 0, 0, 0};
+    const BallPlay kinds[4] = {BallPlay::Plain, BallPlay::Possession, BallPlay::Rac, BallPlay::Aggressive};
+    for (uint32_t seed = 71; seed < 500 && n < 24; seed++) {
+      UPass u[4];
+      bool ok = true;
+      for (int i = 0; i < 4 && ok; i++) {
+        u[i] = userPass(seed, "dbl_curls", "nk_c3", V2{0, 0});
+        ok = u[i].s && pressAt(u[i], kinds[i], 0.5) && u[i].s->ball.fcPlayBy == u[i].x && u[i].s->ball.fcPlay == kinds[i];
+      }
+      if (!ok) continue;
+      n++;
+      // (the odds where all four were rolled at the hands)
+      if (u[0].s->ball.fateP >= 0 && u[1].s->ball.fateP >= 0 && u[2].s->ball.fateP >= 0 && u[3].s->ball.fateP >= 0) {
+        m++;
+        for (int i = 0; i < 4; i++) p[i] += u[i].s->ball.fateP;
+      }
+      bool all = true;
+      double s4[4];
+      for (int i = 0; i < 4; i++) {
+        PlaySim& s = *u[i].s;
+        k[i] += s.ball.fcPressK;
+        shoulder[i] += s.ball.fcClass == CatchClass::Shoulder;
+        // (laid out for where the plain press was not: a ball he only reaches laid out is still laid out for)
+        if ((i == 1 || i == 2) && s.ball.fcClass == CatchClass::Dive && u[0].s->ball.fcClass != CatchClass::Dive) diveBad++;
+        // his speed 0.4 s after a catch
+        const double catchT = s.ball.fcT;
+        while (s.isLive() && s.t < catchT + 0.4 - 1e-9) s.step();
+        all = all && s.isLive() && s.ball.holder == u[i].x && s.ball.fcOut == 1;
+        s4[i] = u[i].x->speed();
+      }
+      if (all) {
+        caught++;
+        for (int i = 0; i < 4; i++) sp[i] += s4[i];
+      }
+    }
+    const int mm = (std::max)(1, m);
+    std::printf("       (%d plays: press term plain %.2f, possession %.2f, run after catch %.2f, aggressive %.2f; mean catch odds on %d %.3f / %.3f / %.3f / %.3f; caught in all four %d, speed 0.4 s on %.2f / %.2f / %.2f / %.2f yd/s; over the shoulder %d / %d / %d / %d; laid out for %d)\n",
+                n, k[0] / n, k[1] / n, k[2] / n, k[3] / n, m, p[0] / mm, p[1] / mm, p[2] / mm, p[3] / mm, caught, sp[0] / (std::max)(1, caught), sp[1] / (std::max)(1, caught),
+                sp[2] / (std::max)(1, caught), sp[3] / (std::max)(1, caught), shoulder[0], shoulder[1], shoulder[2], shoulder[3], diveBad);
+    check(n >= 10, "too few user passes: " + std::to_string(n));
+    check(k[1] > k[0] && k[0] > k[2], "the press term not possession > plain > run after the catch");
+    check(m >= 6 && p[1] >= p[0] && p[0] >= p[2], "catch odds not possession >= plain >= run after the catch");
+    check(caught >= 5 && sp[2] > sp[0] && sp[0] > sp[1], "speed through the catch not run after the catch > plain > possession");
+    check(shoulder[2] >= shoulder[0], "a run-after-catch catch is over the shoulder less often than a plain one");
+    check(diveBad == 0, std::to_string(diveBad) + " possession / run-after-catch catches laid out for");
+  });
+
+  t("user pass: the lead on the stick moves the aim before the quarterback's error; a CPU quarterback's is never led", [&] {
+    upFresh();
+    int n = 0, exact = 0, errOn = 0, over = 0;
+    const V2 dirs[3] = {V2{1, 0}, V2{-1, 0}, V2{0, 1}};
+    for (uint32_t seed = 71; seed < 300 && n < 30; seed++) {
+      UPass base = userPass(seed, "dbl_curls", "nk_c3", V2{0, 0});
+      if (!base.s) continue;
+      for (const V2& d : dirs) {
+        UPass l = userPass(seed, "dbl_curls", "nk_c3", d);
+        if (!l.s) continue;
+        n++;
+        const Ball& b = l.s->ball;
+        const V2 want = scale(d, tune().leadMax);
+        check(dist(b.lead, want) < 1e-12, "the lead not as asked");
+        const double moved = dist(sub(b.aimNoErr, base.s->ball.aimNoErr), want);
+        exact += moved < 1e-6;
+        over += dist(b.aimNoErr, base.s->ball.aimNoErr) > tune().leadMax + 1e-6;
+        errOn += dist(b.targetSpot.value_or(b.aimNoErr), b.aimNoErr) > 1e-9;
+      }
+    }
+    // a CPU quarterback with a lead left on the input: not led
+    int cpu = 0, cpuLed = 0;
+    for (uint32_t seed = 71; seed < 120; seed++) {
+      GameOptions o;
+      o.seed = seed;
+      Game g(*league[12], *league[13], o);
+      g.phase = GamePhase::Scrimmage;
+      g.ballOn = 30;
+      auto sim = g.makePlay(*playById("dbl_curls"), *defById("nk_c3"), Side::Def);
+      sim->input.lead = V2{1, 0};
+      for (int k = 0; k < 600 && sim->isLive() && !sim->passThrown; k++) sim->step();
+      if (!sim->passThrown || sim->ball.away) continue;
+      cpu++;
+      cpuLed += len(sim->ball.lead) > 0;
+    }
+    std::printf("       (%d led throws: aim moved by the lead exactly %d, more than leadMax %d, the error still added %d; CPU throws %d, led %d)\n", n, exact, over, errOn, cpu, cpuLed);
+    check(n >= 20 && exact * 10 >= n * 8, "the aim not moved by the lead: " + std::to_string(exact) + " of " + std::to_string(n));
+    check(over == 0 && errOn == n, "a lead past leadMax, or the error left off");
+    check(cpu >= 10 && cpuLed == 0, "a CPU quarterback's throw was led");
+  });
+
+  t("user pass: a defender's swat never picks it and breaks up the most, a pick picks it at more risk of the catch", [&] {
+    upFresh();
+    int n = 0, swatInt = 0, pbu[3] = {0, 0, 0}, ints[3] = {0, 0, 0};
+    const BallPlay kinds[3] = {BallPlay::Plain, BallPlay::Swat, BallPlay::Pick};
+    for (uint32_t seed = 1; seed < 900 && n < 60; seed++) {
+      UPass u[3];
+      bool ok = true;
+      for (int i = 0; i < 3 && ok; i++) {
+        u[i] = userDefPass(seed, "nk_c1");
+        ok = u[i].s && pressAt(u[i], kinds[i], 0.5);
+      }
+      if (!ok) continue;
+      n++;
+      for (int i = 0; i < 3; i++) {
+        const Ball& b = u[i].s->ball;
+        if (b.fcBy == u[i].x) {
+          pbu[i] += b.fcFate == 3;
+          ints[i] += b.fcFate == 4;
+          if (i == 1) swatInt += b.fcFate == 4;
+        }
+      }
+    }
+    std::printf("       (%d plays, the user's defender: breakups plain %d / swat %d / pick %d, interceptions %d / %d / %d)\n", n, pbu[0], pbu[1], pbu[2], ints[0], ints[1], ints[2]);
+    check(n >= 30, "too few plays: " + std::to_string(n));
+    check(swatInt == 0, "a swat came down with it");
+    check(pbu[1] > pbu[0] && pbu[1] > pbu[2], "a swat does not break up more than a plain press or a pick");
+    check(ints[2] > ints[1] && ints[2] + pbu[2] < pbu[1] + ints[1], "a pick does not pick, or gets to the ball as often as a swat (no risk)");
+  });
+
+  t("user pass: a knock-out at the catch is committed with its odds, drawn on the man at the catch, and never comes on a CPU play", [&] {
+    upFresh();
+    // (knock-outs forced for the mechanics: every contested catch near enough is one)
+    const double keepB = tune().koBase;
+    setTune("koBase", 8);
+    int n = 0, ko = 0, koOk = 0;
+    for (uint32_t seed = 71; seed < 700 && ko < 6; seed++) {
+      UPass u = userPass(seed, "dbl_curls", "nk_c1", V2{0, 0});
+      if (!u.s || !pressAt(u, BallPlay::Rac, 0.5)) continue;
+      n++;
+      PlaySim& s = *u.s;
+      if (!s.ball.fcKO) continue;
+      ko++;
+      Ent* by = s.ball.fcKoBy;
+      bool ok = s.ball.fcFate == 2 && by && by == s.ball.fcContBy && s.ball.fcKoP > 0.5 && s.ball.fcCause == PassWhy::Hit;
+      runOut(s);
+      bool ev = false;
+      for (const PlayEvent& e : s.events) ev = ev || ((e.type == "drop" || e.type == "contested_inc") && e.a == u.x && e.b == by && e.note == "hit at the catch");
+      ok = ok && ev && s.passWhyText().rfind("dropped: hit at the catch", 0) == 0;
+      koOk += ok;
+    }
+    setTune("koBase", keepB);
+    int cpuPasses = 0, cpuKo = 0;
+    unsigned long long done = ~0ull;
+    cpuGames(3, 917, [&](const PlaySim& s, bool) {
+      if (s.isLive() || s.serial == done || !s.passThrown) return;
+      done = s.serial;
+      cpuPasses++;
+      cpuKo += s.ball.fcKO || s.ball.fcKoP >= 0;
+    });
+    std::printf("       (%d user receivers pressing run after the catch, man coverage: %d knocked loose, %d as committed - the drop on its step, its man the contested one, its odds, its cause; CPU passes %d, knock-outs rolled %d)\n",
+                n, ko, koOk, cpuPasses, cpuKo);
+    check(ko >= 3 && koOk == ko, "knock-outs not committed as stated: " + std::to_string(koOk) + " of " + std::to_string(ko));
+    check(cpuPasses > 50 && cpuKo == 0, "a knock-out rolled on a CPU play");
+  });
+
+  t("pass why: every incomplete pass states its stored cause, in the play log and the sim", [&] {
+    int inc = 0, stated = 0, drops = 0, dropOk = 0, logInc = 0, logWhy = 0;
+    unsigned long long done = ~0ull;
+    std::map<std::string, int> causes;
+    Rng rng(4711);
+    for (int gi = 0; gi < 4; gi++) {
+      const int h = rng.intRange(0, 31);
+      const int a = (h + 1 + rng.intRange(0, 30)) % 32;
+      GameOptions o;
+      o.seed = static_cast<uint32_t>(rng.intRange(1, 1000000000));
+      Game game(*league[h], *league[a], o);
+      game.onSimStep = [&](const PlaySim& s) {
+        if (s.isLive() || s.serial == done || !s.passThrown || s.ball.away || !s.result || !s.result->incomplete) return;
+        done = s.serial;
+        inc++;
+        const std::string w = s.passWhyText();
+        stated += !w.empty();
+        causes[passWhyName(s.ball.fcCause)]++;
+        if (s.ball.fcOut == 2) {
+          drops++;
+          const PassWhy c = s.ball.fcCause;
+          dropOk += c != PassWhy::Hit && c != PassWhy::Timing && w.rfind("dropped: ", 0) == 0;  // (no user: never a knock-out or a press's timing)
+        }
+      };
+      game.simToEnd();
+      for (const PlayLog& l : game.log)
+        if (l.desc.find(" incomplete") != std::string::npos) logInc++, logWhy += !l.why.empty();
+    }
+    std::printf("       (4 games: %d incomplete passes, stated %d; drops %d, a CPU drop's cause %d; log lines incomplete %d, with why %d; causes:", inc, stated, drops, dropOk, logInc, logWhy);
+    for (const auto& kv : causes) std::printf(" %s %d", kv.first.c_str(), kv.second);
+    std::printf(")\n");
+    check(inc > 40 && stated == inc, "incomplete passes without a stated cause: " + std::to_string(inc - stated) + " of " + std::to_string(inc));
+    check(dropOk == drops, "drops without a CPU cause");
+    check(logInc > 40 && logWhy == logInc, "play log lines without the cause: " + std::to_string(logInc - logWhy) + " of " + std::to_string(logInc));
+  });
+
   // ---------------- tackles committed at reach time (Sim/Tackle.cpp; PlaySim::tks; 2026-11-29)
   t("tackle commit: every meeting is met as committed - the contact on its step, the carrier on his line, the tackler at the capture's place, the ball where the capture puts it down", [&] {
     int contacts = 0, evOk = 0, carOk = 0, runN = 0, byOk = 0, downN = 0, fitOk = 0, spotN = 0, spotOk = 0;

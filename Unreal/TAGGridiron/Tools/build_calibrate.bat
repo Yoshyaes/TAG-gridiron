@@ -22,6 +22,9 @@ set "OBJS=build\League.obj build\Playbook.obj build\PlaySim.obj build\Game.obj b
 rem (the ball carrier's moves and the option read)
 cl %FLAGS% /c "%SIM%\Carrier.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\Carrier.obj"
+rem (the user's hand in a pass: Sim/PassInput.cpp)
+cl %FLAGS% /c "%SIM%\PassInput.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\PassInput.obj"
 
 echo [2/3] Building SimCalibrate.exe...
 cl %FLAGS% SimCalibrate.cpp %OBJS% /Fobuild\ /Febuild\SimCalibrate.exe || exit /b 1

@@ -468,7 +468,7 @@ int32 SGridironOverlay::PaintPresnap(FSlateWindowElementList& Out, int32 Layer, 
 		TArray<FVector2f> P;
 		for (int32 k = 0; k <= 40; ++k)
 			P.Add(FVector2f(T.X + FMath::Cos(2.f * PI * k / 40) * Rr, T.Y + FMath::Sin(2.f * PI * k / 40) * Rr * 0.38f));
-		FSlateDrawElement::MakeLines(Out, Layer, G.ToPaintGeometry(), P, ESlateDrawEffect::None, Accent * FLinearColor(1, 1, 1, Pulse), true, 3.f);
+		if (Rr > 1.f) FSlateDrawElement::MakeLines(Out, Layer, G.ToPaintGeometry(), P, ESlateDrawEffect::None, Accent * FLinearColor(1, 1, 1, Pulse), true, 3.f); // (none: a catch press's grade)
 		const FVector2D C = Highlight.Carrier * Scale;
 		const FSlateFontInfo F = Font(13, "Bold");
 		const FVector2D M = Measure(Highlight.Move, F);
@@ -695,6 +695,7 @@ FText SGridironOverlay::TickerText() const
 	{
 		if (n) Out += TEXT("\n");
 		Out += S(Log[i].desc);
+		if (!Log[i].why.empty()) Out += TEXT(" (") + S(Log[i].why) + TEXT(")"); // (an incomplete pass: why, Sim/PassInput.cpp)
 	}
 	return T(Out);
 }
