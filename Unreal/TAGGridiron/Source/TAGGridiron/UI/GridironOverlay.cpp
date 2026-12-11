@@ -2198,56 +2198,63 @@ void SGridironOverlay::ShowPause(std::function<void()> Resume, std::function<voi
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom)[ Footer ]);
 }
 
-void SGridironOverlay::ShowSettings(std::function<void()> Back)
+void SGridironOverlay::ShowSettings(std::function<void()> Back, bool bKeepFocus)
 {
 	ATagAudio::Screen(TEXT("Settings"));
-	TSharedRef<SVerticalBox> V = SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 18)[ TagTheme::Title(TEXT("Options"), TEXT("Settings"), 34) ];
+	// (the rows scroll under the title: sixteen of them are taller than a 1080 screen, and the last - QB vision, the
+	// volumes, Back - were off its bottom; the row with the focus is brought into view)
+	TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
 	V->AddSlot().AutoHeight()[ MakeButton(TEXT("Controls"), TEXT("Every button in the game on your controller; move any action to any button."),
 		[this, Back] { ShowControls([this, Back] { ShowSettings(Back); }); }) ];
 	const bool bCc = Director && Director->CaptionsOn();
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Commentary captions: %s"), bCc ? TEXT("On") : TEXT("Off")),
-		TEXT("The booth's words as text at the bottom of the screen."), [this, Back, bCc] { if (Director) Director->SetCaptionsOn(!bCc); ShowSettings(Back); }) ];
+		TEXT("The booth's words as text at the bottom of the screen."), [this, Back, bCc] { if (Director) Director->SetCaptionsOn(!bCc); ShowSettings(Back, true); }) ];
 	// the broadcast's pace between the plays (Game/TagBroadcast.h): Auto, Full, Standard, Quick
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Presentation: %s"), TagPace::Name(TagPace::Setting())), TagPace::Blurb(TagPace::Setting()),
-		[this, Back] { TagPace::Step(); ShowSettings(Back); }) ];
+		[this, Back] { TagPace::Step(); ShowSettings(Back, true); }) ];
 	// the accelerated clock (Game/MatchPace.h): Off, :25, :20, :15, :10
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Accelerated clock: %s"), *TagPaceClock::Name(TagPaceClock::Setting())), TagPaceClock::Blurb(TagPaceClock::Setting()),
-		[this, Back] { TagPaceClock::Step(); ShowSettings(Back); }) ];
+		[this, Back] { TagPaceClock::Step(); ShowSettings(Back, true); }) ];
 	const bool bInv = Director && Director->InvertRightY();
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Right stick up / down: %s"), bInv ? TEXT("Inverted") : TEXT("Standard")),
-		TEXT("If the hit stick, truck and kick swing go the wrong way on your controller, flip this."), [this, Back, bInv] { if (Director) Director->SetInvertRightY(!bInv); ShowSettings(Back); }) ];
+		TEXT("If the hit stick, truck and kick swing go the wrong way on your controller, flip this."), [this, Back, bInv] { if (Director) Director->SetInvertRightY(!bInv); ShowSettings(Back, true); }) ];
 	// the pad's rumble (Game/TagRumble.h): Normal, Low, Off
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Vibration: %s"), FTagRumble::LevelName(FTagRumble::Level())),
-		TEXT("The controller's rumble on hits, catches, kicks and scores."), [this, Back] { FTagRumble::StepLevel(); ShowSettings(Back); }) ];
+		TEXT("The controller's rumble on hits, catches, kicks and scores."), [this, Back] { FTagRumble::StepLevel(); ShowSettings(Back, true); }) ];
 	// the skill level (Game/TagDifficulty.h): never a rating - the CPU's calls and reads, the player's tackle window
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Difficulty: %s"), TagDifficulty::Name(TagDifficulty::Current())), TagDifficulty::Blurb(TagDifficulty::Current()),
-		[this, Back] { TagDifficulty::Step(); ShowSettings(Back); }) ];
+		[this, Back] { TagDifficulty::Step(); ShowSettings(Back, true); }) ];
 	// the feel options (Game/TagFeel.h): your own man's movement, the big hit's hold and shake, the switch's assist
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Movement: %s"), TagFeel::MovementName()),
 		TagFeel::Responsive() ? TEXT("Responsive: your man cuts and stops sooner than a real player could. The CPU's players move as always.")
 			: TEXT("Authentic: your man moves as real players do (true speed, true cuts). Responsive gives you sharper cuts."),
-		[this, Back] { TagFeel::ToggleMovement(); ShowSettings(Back); }) ];
+		[this, Back] { TagFeel::ToggleMovement(); ShowSettings(Back, true); }) ];
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Hit effects: %s"), TagFeel::HitFx() ? TEXT("On") : TEXT("Off")),
-		TEXT("A big hit holds the picture for a split second and shakes the camera; sacks and scores shake it too."), [this, Back] { TagFeel::ToggleHitFx(); ShowSettings(Back); }) ];
+		TEXT("A big hit holds the picture for a split second and shakes the camera; sacks and scores shake it too."), [this, Back] { TagFeel::ToggleHitFx(); ShowSettings(Back, true); }) ];
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Switch assist: %s"), TagFeel::SwitchAssist() ? TEXT("On") : TEXT("Off")),
 		TEXT("After you switch players, your stick does not steer the new man for a moment, so he does not take a step the wrong way."),
-		[this, Back] { TagFeel::ToggleSwitchAssist(); ShowSettings(Back); }) ];
+		[this, Back] { TagFeel::ToggleSwitchAssist(); ShowSettings(Back, true); }) ];
 	// the quarterback's eyes (Game/MatchVision.h): Off, Assisted, Manual
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("QB vision: %s"), TagVision::Name(TagVision::Setting())), TagVision::Blurb(TagVision::Setting()),
-		[this, Back] { TagVision::Step(); ShowSettings(Back); }) ];
+		[this, Back] { TagVision::Step(); ShowSettings(Back, true); }) ];
 	static const TCHAR* const VolName[3] = {TEXT("Volume"), TEXT("Music volume"), TEXT("Stadium volume")};
 	static const TCHAR* const VolSub[3] = {TEXT("Everything."), TEXT("The broadcast theme and the menu music."), TEXT("The crowd, the field, the stadium announcer.")};
 	for (int32 W = 0; W < 3; ++W)
 		V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("%s: %d%%"), VolName[W], ATagAudio::Level(W) * 25), VolSub[W],
-			[this, Back, W] { ATagAudio::StepLevel(W); ShowSettings(Back); }) ];
+			[this, Back, W] { ATagAudio::StepLevel(W); ShowSettings(Back, true); }) ];
 	// the booth's two voices (Booth/TagBooth.h), under Volume as the others are
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Commentary volume: %d%%"), ATagBooth::CommentaryLevel() * 25), TEXT("The two voices in the booth."),
-		[this, Back] { ATagBooth::StepCommentaryLevel(); ShowSettings(Back); }) ];
+		[this, Back] { ATagBooth::StepCommentaryLevel(); ShowSettings(Back, true); }) ];
 	V->AddSlot().AutoHeight().Padding(0, 10, 0, 0)[ MakeButton(TEXT("Back"), TEXT(""), [Back] { Back(); }) ];
+	TSharedRef<SScrollBox> Rows = SNew(SScrollBox).ScrollWhenFocusChanges(EScrollWhenFocusChanges::InstantScroll).NavigationScrollPadding(48.f)
+		+ SScrollBox::Slot()[V];
+	Rows->SetIsFocusable(false);
 	ShowModal(SNew(SOverlay)
 		+ SOverlay::Slot()[ SNew(TagTheme::SBackdrop).Strength(0.9f) ]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ SNew(TagTheme::SPanel).AccentTop(TagTheme::Gold).Padding(FMargin(32, 28))[V] ]);
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Fill).Padding(0, 24)[ SNew(TagTheme::SPanel).AccentTop(TagTheme::Gold).Padding(FMargin(32, 28))[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 18)[ TagTheme::Title(TEXT("Options"), TEXT("Settings"), 34) ]
+			+ SVerticalBox::Slot().FillHeight(1.f)[Rows] ] ], bKeepFocus); // (a row changed: the focus stays on it)
 }
 
 void SGridironOverlay::ShowBoxScore(const FString& Title, const FString& Button, std::function<void()> Done)

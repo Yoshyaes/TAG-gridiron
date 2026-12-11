@@ -8157,6 +8157,18 @@ void AMatchDirector::Tick(float Dt)
 	// every device's "just pressed" lasts this one tick, whichever way it returns
 	ON_SCOPE_EXIT { FTagInputHub::Get().EndFrame(); };
 	TickHitStop(); // (a hit-stop lets go on real time, and at once for a pause or the end of the play: Game/MatchFeel.cpp)
+	{
+		// -TagShotEvery=<s>: a screenshot with the HUD every <s> seconds of any run (tag_every_NNN.png, 150 at most) - what
+		// a mode with no pictures of its own showed on screen
+		static const float ShotEvery = [] { float V = 0; FParse::Value(FCommandLine::Get(), TEXT("TagShotEvery="), V); return V; }();
+		static float ShotAcc = 0;
+		static int32 ShotNum = 0;
+		if (ShotEvery > 0 && ShotNum < 150 && (ShotAcc += Dt) >= ShotEvery && !FScreenshotRequest::IsScreenshotRequested())
+		{
+			ShotAcc = 0;
+			FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("tag_every_%03d.png"), ShotNum++), true, false);
+		}
+	}
 	if (bFeelTest) TickFeelTest(Dt);
 	if (bHitStopTest) TickHitStopTest();
 	{

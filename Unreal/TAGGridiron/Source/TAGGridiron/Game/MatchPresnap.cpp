@@ -1287,7 +1287,14 @@ void AMatchDirector::TickPadTest(float Dt)
 			}
 			break;
 		case 1:
-			if (At(1.3f))
+			// (once the quarterback is at his spot in the run it was rebuilt to: on his way there he does not act the audible out -
+			// PlayAudibleCue - and the check below found no capture, 2026-12-11)
+			if (At(1.3f) && Sim->qb && Sim->qb->shiftTo && tag::dist(*Sim->qb->shiftTo, Sim->qb->pos) > 0.6)
+			{
+				UE_LOG(LogTemp, Display, TEXT("TAG pad test: waiting for the quarterback to reach his spot (%.1f yd off)"), tag::dist(*Sim->qb->shiftTo, Sim->qb->pos));
+				ArtT = 1.3f;
+			}
+			else if (At(1.3f))
 			{
 				FlipAt.clear();
 				for (const tag::Ent* E : Sim->off) FlipAt[E->p] = SpotOf(E);

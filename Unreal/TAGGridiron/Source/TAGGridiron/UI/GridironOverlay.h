@@ -212,7 +212,7 @@ public:
 	void ShowQuickCall(const TArray<FString>& Labels, const TArray<FString>& Subs, std::function<void(int32)> Done);
 	void ShowPause(std::function<void()> Resume, std::function<void()> SimToEnd, std::function<void()> Quit);
 	/** The settings screen (commentary captions, ...); Back returns to whatever opened it. */
-	void ShowSettings(std::function<void()> Back);
+	void ShowSettings(std::function<void()> Back, bool bKeepFocus = false);
 	/** Settings > Controls (UI/ControlsScreen.cpp): every button in every part of the game on the pad plugged in (a
 	 *  DualSense or an Xbox pad, drawn) or the keyboard, each action movable to any button (Game/TagBindings.h). */
 	void ShowControls(std::function<void()> Back);
