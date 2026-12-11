@@ -292,6 +292,12 @@ bool setTune(const std::string& name, double v) {
   if (name == "passProShed") return t.passProShed = v, true;
   if (name == "runShed") return t.runShed = v, true;
   if (name == "helpBlock") return t.helpBlock = v, true;
+  if (name == "cpuMoves") return t.cpuMoves = v, true;
+  if (name == "cpuMoveW") return t.cpuMoveW = v, true;
+  if (name == "cpuMoveX0") return t.cpuMoveX0 = v, true;
+  if (name == "cpuMoveT0") return t.cpuMoveT0 = v, true;
+  if (name == "cpuMoveGap") return t.cpuMoveGap = v, true;
+  if (name == "moveAdapt") return t.moveAdapt = v, true;
   if (name == "kickBlock") return t.kickBlock = v, true;
   if (name == "fgShed") return t.fgShed = v, true;
   if (name == "fgEdgeK") return t.fgEdgeK = v, true;
@@ -523,6 +529,10 @@ bool setTune(const std::string& name, double v) {
   if (name == "blockScenes") return t.blockScenes = v, true;
   if (name == "bkPileTau") return t.bkPileTau = v, true;
   if (name == "bkStonedDrive") return t.bkStonedDrive = v, true;
+  if (name == "runDrive") return t.runDrive = v, true;
+  if (name == "bkDriveHold") return t.bkDriveHold = v, true;
+  if (name == "bkDrivePush") return t.bkDrivePush = v, true;
+  if (name == "bkDriveMax") return t.bkDriveMax = v, true;
   if (name == "bkCatchBreak") return t.bkCatchBreak = v, true;
   if (name == "tackleCommitT") return t.tackleCommitT = v, true;
   if (name == "tkCommitHuman") return t.tkCommitHuman = v, true;
@@ -574,6 +584,7 @@ PlaySim::PlaySim(const PlayConfig& c) : rng(c.rng), cfg(c), los(c.los), by(c.bal
   ball.vel = V3{0, 0, 0};
   form_ = formationById(cfg.offPlay->formation);
   readOrder = cfg.offPlay->reads;
+  slide = cfg.flip ? -cfg.offPlay->slide : cfg.offPlay->slide;  // (the play's own protection call: Sim/Trenches.h)
   storage.reserve(24);
   if (cfg.kick) {
     setupReturn();
@@ -1751,7 +1762,8 @@ void PlaySim::assignBlocks() {
   // linemen without crossing - the outside men to the tackles, the extra lineman whoever is left in the middle (the
   // nearest-first pairing gave the center an end five yards outside him: a third of all pressures were an end nobody
   // could reach, with the numbers to block him)
-  if (!isRun && tune().lineOrder > 0 && slide == 0) {  // (a slide the user called: the line slides, each man a gap over, as the nearest-first pairing below does it)
+  if (!isRun && protRules()) assignProtection(blockers, targets, usedB, usedD);  // (a slide or a Mike called: Sim/Trenches.cpp)
+  else if (!isRun && tune().lineOrder > 0 && slide == 0) {  // (a slide the user called: the line slides, each man a gap over, as the nearest-first pairing below does it)
     std::vector<Ent*> ol, rl;
     for (Ent* b : blockers) if (b->isOL) ol.push_back(b);
     for (Ent* d : targets) if (d->pos.x < los + 1.6) rl.push_back(d);
@@ -1827,6 +1839,7 @@ void PlaySim::assignBlocks() {
     }
   }
   setupCombos();
+  noteProtection();
   for (Ent* b : off) b->snapTarget = b->blockTarget;
 }
 
@@ -2432,21 +2445,11 @@ bool PlaySim::rushMove(Ent* d, const std::string& m) {
   const double cost = power ? 0.3 : 0.25;
   const bool tired = d->rushEnergy < cost * 0.8;
   d->rushEnergy = (std::max)(0.0, d->rushEnergy - cost);
-  const Ratings& r = d->r();
-  const Ratings& br = b->r();
-  // the move's skill against the blocker's answer to it: power against his anchor, finesse against his feet
-  double ms = power ? r.passRush * 0.45 + r.strength * 0.55 : r.passRush * 0.45 + r.agility * 0.35 + r.accel * 0.2;
-  double bs = power ? br.passBlock * 0.5 + br.strength * 0.5 : br.passBlock * 0.6 + br.agility * 0.4;
-  if (!passPro) {
-    ms = r.blockShed * 0.6 + (power ? r.strength : r.agility) * 0.4;
-    bs = br.runBlock * 0.6 + br.strength * 0.4;
-  }
-  // the same move twice running is read; a second blocker on him is twice the hands to beat
-  const double repeat = m == d->lastMove && t - d->lastMoveT < 3.0 ? 0.35 : 0.0;
-  const double x = (ms - bs) / 9 + 1.6 * (1 - b->blockPower) - 0.55 - (tired ? 1.5 : 0.0) - repeat -
-                   (static_cast<double>(blockers.size()) - 1) * 1.0 + (power ? 0.6 * (std::max)(0.0, d->linePush) : 0.0) +
-                   d->fx.moveWin;  // (abilities: Bull Charge, Havoc)
+  // (the contest: Sim/Trenches.cpp, the CPU's moves too with Tune::cpuMoves)
+  const double x = moveOdds(d, blockers, m, tired);
   const bool won = rng.chance(sigmoid(x));
+  rushTries.push_back(RushTry{d, m, won, true, t});
+  if (tune().cpuMoves > 0) (power ? b->seenPow : b->seenFin)++;
   d->lastMove = m;
   d->lastMoveT = t;
   d->lastMoveWon = won;
@@ -6863,7 +6866,7 @@ void PlaySim::updateEngagements(double dt) {
     // (a scene running on him: its capture moves the pair, and one that ends the rep - a win, a pancake, a defender off a
     // run block - is the rep's outcome already: no hazard, no move, until its moment)
     BlockScene* const sc = scenes ? bkRunning(d) : nullptr;
-    const bool ending = sc && sc->bkScene != 2;
+    const bool ending = sc && sc->bkScene != 2 && sc->bkScene != 6;
     const bool drv = sc && sc->bkDrive;
     Ent* holder = ball.holder;
     const bool passPro = blockers[0]->state == EntState::PassBlock;
@@ -6952,7 +6955,7 @@ void PlaySim::updateEngagements(double dt) {
     // the CPU's rusher works his moves through the rep: most are stoned (the hazard below decides the one that wins).
     // Shown only: a stable hash, not the play's rng.
     // (a field goal rep lasts a second and a half: the move comes early in it)
-    if (!sc && !d->userControlled && passPro && ball.mode != BallMode::Snap && blockers[0]->engT > (fgRush ? 0.35 : 0.7) && d->moveCd <= 0 && d->rushEnergy > 0.3) {
+    if (!sc && !d->userControlled && passPro && !(tune().cpuMoves > 0 && !fgRush) && ball.mode != BallMode::Snap && blockers[0]->engT > (fgRush ? 0.35 : 0.7) && d->moveCd <= 0 && d->rushEnergy > 0.3) {
       const char* m = shedMove(d, blockers[0], passPro, push);
       const bool pw = !std::strcmp(m, "bull") || !std::strcmp(m, "club") || !std::strcmp(m, "longarm");
       // (scenes on: the stoned move is played - committed to a capture of it, its "rushfail" at the stoned frame)
@@ -6995,7 +6998,15 @@ void PlaySim::updateEngagements(double dt) {
     // (the blockers turned convoy at the catch: a pass rep still running when the ball was caught)
     const bool caughtAway = passThrown && holder && holder != qb && holder->side != d->side && blockers[0]->engT > t - throwStart;
     if (caughtAway) lambda += tune().releaseRate;
+    // (Tune::runDrive: a run block held, played as a two-man scene from its capture - Sim/Block.cpp)
+    if (scenes && !passPro && tune().runDrive > 0) bkRunRep(d, blockers, push, toGoal, sc, dt);
     if (ending) continue;  // (the scene's moment is the rep's outcome)
+    // (Tune::cpuMoves: a CPU pass rusher off his block only by a move he wins - Sim/Trenches.cpp; a rep broken up by a catch
+    // away from the quarterback is let go as before)
+    if (tune().cpuMoves > 0 && passPro && !fgRush && !d->userControlled && !caughtAway) {
+      cpuRush(d, blockers, lambda, toGoal, holderNear, sc != nullptr, push, dt);
+      continue;
+    }
     // pancake: a run block won decisively puts the defender on his back (rare; the drive has to be dominant)
     if (!passPro && push < -0.6 && blockers[0]->engT > 0.5 &&
         pancakeRoll(d) < 1 - std::exp(-0.35 * (-push - 0.6) / 0.4 * dt)) {
@@ -7006,7 +7017,7 @@ void PlaySim::updateEngagements(double dt) {
       // shed! the beaten blocker is left behind and can't re-engage this rusher. The move that won it (for the
       // presentation): picked from the rusher's build and leverage, not from the rng, so the sim is unchanged
       // (scenes on: committed to a capture of the win, the shed at its moment)
-      const char* m = shedMove(d, blockers[0], passPro, push);
+      const char* m = tune().cpuMoves > 0 && passPro && caughtAway && !fgRush ? "release" : shedMove(d, blockers[0], passPro, push);
       // (a rep breaking up because the ball was caught away from the quarterback is no rush win: he turns and chases at once,
       // as before - Tune::bkCatchBreak)
       if (!(scenes && !(caughtAway && tune().bkCatchBreak > 0) && bkCommit(d, blockers[0], passPro ? 1 : 4, m, false, toGoal, blockers)))

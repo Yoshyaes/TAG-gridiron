@@ -39,6 +39,8 @@ constexpr double kFixV = 1.5 / 0.9144;              // ... and at this speed at 
 constexpr double kStonedSnap = 0.3;                 // s after the snap before a CPU rusher's stoned move gets a scene
 constexpr double kStonedV = 0.45 / 0.9144;          // yd/s: ... and not on a pile moving faster than 0.45 m/s
 constexpr double kGapFit = 0.3;                     // m: a capture whose pelvises' gap at the commit is this near the pair's fits
+constexpr double kDriveCs0 = 0.3;                   // s after the capture's contact a drive scene starts from (the pair is engaged)
+constexpr double kDriveMin = 0.6;                   // s: a drive scene's length at least
 
 V2 rotv(const V2& v, double h) {
   const double c = std::cos(h), s = std::sin(h);
@@ -97,17 +99,18 @@ int moveClass(const std::string& m) {
   return 0;
 }
 const char* sceneName(int s) {
-  static const char* n[] = {"?", "win", "stoned", "pancake", "run shed", "opening"};
-  return s >= 0 && s <= 5 ? n[s] : "?";
+  static const char* n[] = {"?", "win", "stoned", "pancake", "run shed", "opening", "drive"};
+  return s >= 0 && s <= 6 ? n[s] : "?";
 }
 
 // ---- telemetry (TAG_BLOCK_STATS=1): what the scenes did, and the sheds' timing in either mode, printed at exit
 struct BkStats {
   bool on = std::getenv("TAG_BLOCK_STATS") != nullptr;
-  long commits[6] = {0, 0, 0, 0, 0, 0}, released = 0, cancelled = 0, sideWant[2] = {0, 0}, sideGot[2] = {0, 0}, sideFell = 0, maskFell = 0;
+  long commits[7] = {0, 0, 0, 0, 0, 0, 0}, released = 0, cancelled = 0, sideWant[2] = {0, 0}, sideGot[2] = {0, 0}, sideFell = 0, maskFell = 0;
   long moveAsked[4] = {0, 0, 0, 0}, moveHit[4] = {0, 0, 0, 0}, pancakes = 0, sheds[2] = {0, 0}, gapFit = 0, stonedShown = 0, stonedSkipped = 0;
   std::map<std::string, long> why, clips;
-  std::vector<double> lead, fixB, passWinT, passEngT, runEngT, offSpd, slideV;
+  std::vector<double> lead, fixB, passWinT, passEngT, runEngT, offSpd, slideV, driveWant, driveGot, driveAlong;
+  long runTicks = 0, driveTicks = 0;
   static double pct(std::vector<double> v, double q) {
     if (v.empty()) return 0;
     std::sort(v.begin(), v.end());
@@ -129,6 +132,11 @@ struct BkStats {
                 sheds[0], sheds[1], pancakes, pct(passWinT, 0.1), pct(passWinT, 0.5), pct(passWinT, 0.9), pct(passEngT, 0.1), pct(passEngT, 0.5), pct(passEngT, 0.9),
                 pct(runEngT, 0.1), pct(runEngT, 0.5), pct(runEngT, 0.9));
     std::printf("  a scene's rusher off his block at (yd/s) p10 %.2f p50 %.2f p90 %.2f (the old burst 3.5 pass / 2.5 run)\n", pct(offSpd, 0.1), pct(offSpd, 0.5), pct(offSpd, 0.9));
+    if (runTicks) {
+      std::printf("  run blocks held on a capture (Tune::runDrive %g): %ld drive scenes, %.1f%% of run-block seconds; the defender's travel over a scene (yd) wanted p50 %.2f p90 %.2f, its capture's p50 %.2f p90 %.2f, toward his goal p10 %.2f p50 %.2f p90 %.2f\n",
+                  tune().runDrive, commits[6], 100.0 * driveTicks / runTicks, pct(driveWant, 0.5), pct(driveWant, 0.9), pct(driveGot, 0.5), pct(driveGot, 0.9),
+                  pct(driveAlong, 0.1), pct(driveAlong, 0.5), pct(driveAlong, 0.9));
+    }
     std::printf("  captures:");
     for (auto& kv : clips) std::printf(" %s %ld,", kv.first.c_str(), kv.second);
     std::printf("\n");
@@ -239,8 +247,9 @@ bool PlaySim::bkCommit(Ent* d, Ent* b, int scene, const std::string& move, bool 
     if (d->engaged && has(d->engaged->engagedBy, d)) return false;
     if (b->bkIdx >= 0 && b->bkIdx != d->bkIdx && bkDriven(b)) return false;  // (his blocker in another man's scene: a double's second man)
     // (a stoned move he is in the middle of gives way to the rep's outcome: its moment now, from where it has them)
+    // (and a drive, Tune::runDrive, to the rep's outcome: a shed or a pancake)
     if (BlockScene* r = bkRunning(d)) {
-      if (r->bkScene != 2 || scene == 2) return false;
+      if ((r->bkScene != 2 && r->bkScene != 6) || scene == 2 || scene == 6) return false;
       bkRelease(*r);
     }
   }
@@ -251,8 +260,16 @@ bool PlaySim::bkCommit(Ent* d, Ent* b, int scene, const std::string& move, bool 
   const uint64_t key = mixK((static_cast<uint64_t>(entKey(d)) << 40) ^ (static_cast<uint64_t>(entKey(b)) << 24) ^
                             static_cast<uint64_t>(std::llround(t / SIM_DT)) ^ (static_cast<uint64_t>(scene) << 56) ^
                             (static_cast<uint64_t>(std::llround(los * 8)) << 32) ^ static_cast<uint64_t>(bks.size()) * 0x2545F4914F6CDD1Dull);
-  const BkPick pk = bkPick(bkcap::kCaps, bkcap::kNumCaps, scene, sideWant, scene == 5 ? (passRep ? "pass" : "run") : move, b->engageEdge > 0, key, &blockMask,
-                           scene == 5 ? -1.0 : dist(b->pos, d->pos) * 0.9144);
+  BkPick pk;
+  double driveCs0 = 0, driveDur = 0, driveWant = 0;
+  if (scene == 6) {
+    // (a drive: the capture whose defender goes where the sim's pile is taking him, as far - its eased velocity)
+    driveWant = len(d->bkPileV);
+    pk.idx = bkDrivePick(bkcap::kCaps, bkcap::kNumCaps, move == "drive", sub(b->pos, d->pos), d->bkPileV, key, &blockMask, driveCs0, driveDur);
+  } else {
+    pk = bkPick(bkcap::kCaps, bkcap::kNumCaps, scene, sideWant, scene == 5 ? (passRep ? "pass" : "run") : move, b->engageEdge > 0, key, &blockMask,
+                scene == 5 ? -1.0 : dist(b->pos, d->pos) * 0.9144);
+  }
   if (pk.idx < 0) return false;
   const Cap& c = bkcap::kCaps[pk.idx];
   BlockScene s;
@@ -262,6 +279,12 @@ bool PlaySim::bkCommit(Ent* d, Ent* b, int scene, const std::string& move, bool 
   double lead = 0;
   if (scene == 5) {
     s.bkCs0 = 0;  // (the opening, from its contact: shown only)
+  } else if (scene == 6) {
+    // (a drive: from a beat after its contact for its window; its end is no outcome - the rep goes on)
+    lead = (std::max)(1L, std::lround(driveDur / SIM_DT)) * SIM_DT;
+    s.bkCs0 = driveCs0;
+    gBk.driveWant.push_back(driveWant * driveDur);
+    gBk.driveGot.push_back(len(sub(pathYd(c.d, driveCs0 + driveDur), pathYd(c.d, driveCs0))));
   } else {
     lead = (std::max)(1L, std::lround((std::min)(kLeadMax, (std::max)(kLeadMin, static_cast<double>(c.evT))) / SIM_DT)) * SIM_DT;
     s.bkCs0 = c.evT - lead;
@@ -276,6 +299,7 @@ bool PlaySim::bkCommit(Ent* d, Ent* b, int scene, const std::string& move, bool 
   s.bkH = len(rel) > 0.05 && len(simRel) > 0.05 ? angleOf(simRel) - angleOf(rel) : angleOf(toGoal) - dFace;
   s.bkO = sub(d->pos, rotv(dP, s.bkH));
   s.bkToGoal = toGoal;
+  if (scene == 6) gBk.driveAlong.push_back(dot(rotv(sub(pathYd(c.d, driveCs0 + driveDur), pathYd(c.d, driveCs0)), s.bkH), toGoal));
   const int idx = static_cast<int>(bks.size());
   gBk.commits[scene]++;
   gBk.clips[std::string(sceneName(scene)) + ":" + c.key]++;
@@ -398,9 +422,9 @@ void PlaySim::bkRelease(BlockScene& s) {
   }
   if (d->bkIdx == idx) d->bkIdx = -1;
   if (blockers.empty()) return;
-  if (s.bkScene == 2) {
-    // a stoned move: back in the rep, the pile from his capture's speed
-    if (ball.mode != BallMode::Snap) ev("rushfail", d, b, s.bkMove);
+  if (s.bkScene == 2 || s.bkScene == 6) {
+    // a stoned move (a drive's end): back in the rep, the pile from his capture's speed
+    if (s.bkScene == 2 && ball.mode != BallMode::Snap) ev("rushfail", d, b, s.bkMove);
     if (s.bkDrive) d->bkPileV = vCap;
     return;
   }
@@ -415,6 +439,56 @@ void PlaySim::bkRelease(BlockScene& s) {
                           : (ball.holder && ball.holder->side != d->side ? ball.holder->pos : add(d->pos, s.bkToGoal));
   const V2 vOff = scale(norm(sub(goal, d->pos)), (std::max)(len(vCap), passPro ? 3.5 : 2.5));
   doShed(d, blockers, passPro, s.bkMove.c_str(), vOff, &s.bkStunDraw);
+}
+
+int PlaySim::bkDrivePick(const bkcap::Cap* caps, int n, bool blockerWins, const V2& simRel, const V2& wantV, uint64_t key, const std::vector<uint8_t>* mask,
+                         double& cs0, double& dur) {
+  const bool masked = mask && !mask->empty();
+  int best = -1;
+  double bestC = 0;
+  uint64_t bestH = 0;
+  for (int pass = masked ? 1 : 0; pass >= 0 && best < 0; pass--)
+    for (int i = 0; i < n; i++) {
+      const Cap& c = caps[i];
+      if (!c.pick) continue;
+      const int tier = blockerWins ? (c.kind == bkcap::kRunOff || c.kind == bkcap::kRunReach ? 0 : c.kind == bkcap::kRunSeal ? 1 : -1)
+                                   : (c.kind == bkcap::kRunSeal ? 0 : c.kind == bkcap::kRunOff ? 1 : -1);
+      if (tier < 0) continue;
+      if (pass == 1 && (static_cast<size_t>(i) >= mask->size() || !(*mask)[static_cast<size_t>(i)])) continue;
+      const double end = (std::min)(pathEnd(c.b), pathEnd(c.d));
+      // (on both men's recorded paths: not before either's first sample)
+      const double first = (std::max)(c.b.pathN > 0 ? static_cast<double>(bkcap::kPath[c.b.path0].t) : 0.0, c.d.pathN > 0 ? static_cast<double>(bkcap::kPath[c.d.path0].t) : 0.0);
+      const double s0 = (std::max)(first, (std::min)(kDriveCs0, (std::max)(0.0, end - kDriveMin)));
+      const double win = (std::min)(tune().bkDriveMax, end - s0);
+      if (win < kDriveMin - 1e-9) continue;
+      // (laid on the pair as bkCommit lays it: the defender's travel turned into the sim's frame, against the pile's)
+      const V2 rel = sub(pathYd(c.b, s0), pathYd(c.d, s0));
+      if (len(rel) < 0.05 || len(simRel) < 0.05) continue;
+      const double h = angleOf(simRel) - angleOf(rel);
+      const V2 want = scale(wantV, win);
+      const double miss = len(sub(rotv(sub(pathYd(c.d, s0 + win), pathYd(c.d, s0)), h), want));
+      if (miss > 0.35 + 0.35 * len(want)) continue;  // (nothing near what the sim's pile does: no scene)
+      const double cost = tier * 10 + miss;
+      const uint64_t hk = mixK(key ^ (static_cast<uint64_t>(i + 1) * 0x9E3779B97F4A7C15ull));
+      if (best < 0 || cost < bestC - 1e-9 || (std::fabs(cost - bestC) <= 1e-9 && hk < bestH)) best = i, bestC = cost, bestH = hk, cs0 = s0, dur = win;
+    }
+  return best;
+}
+
+void PlaySim::bkRunRep(Ent* d, const std::vector<Ent*>& blockers, double push, const V2& toGoal, const BlockScene* sc, double dt) {
+  (void)dt;
+  gBk.runTicks++;
+  if (sc && sc->bkScene == 6) gBk.driveTicks++;
+  // (not straight after a scene: the pile's own velocity first, a third of a second, not the last capture's carried on)
+  // (one man on him only, and not a combo's man before its climb: the double is the sim's - its drive and its climb)
+  if (sc || ball.mode == BallMode::Snap || blockers.size() != 1 || t - d->bkHoldT < 0.3) return;
+  for (const Combo& k : combos_)
+    if (k.dl == d && !k.done) return;
+  Ent* b = blockers[0];
+  // (a drive with the blocker winning; Tune::runDrive 2: an even rep too, on a seal)
+  const bool drive = push < -tune().bkDrivePush;
+  if (b->engT < tune().bkDriveHold || b->state != EntState::RunBlock || (!drive && (tune().runDrive < 2 || push > tune().bkDrivePush))) return;
+  bkCommit(d, b, 6, drive ? "drive" : "hold", false, toGoal, blockers);
 }
 
 void PlaySim::doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toGoal) {
@@ -436,6 +510,7 @@ void PlaySim::doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toG
 
 void PlaySim::doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw) {
   gBk.sheds[passPro ? 0 : 1]++;
+  shedNotes.push_back(ShedNote{d, m, passPro, t});
   (passPro ? gBk.passEngT : gBk.runEngT).push_back(blockers[0]->engT);
   if (passPro && cfg.offPlay && cfg.offPlay->type != PlayType::Run) gBk.passWinT.push_back(t);
   if (ball.mode != BallMode::Snap) {

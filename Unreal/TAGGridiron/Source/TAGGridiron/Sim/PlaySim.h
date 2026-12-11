@@ -34,6 +34,7 @@
 #include "QBVision.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "Trenches.h"
 #include "Types.h"
 #include "Vec.h"
 
@@ -325,6 +326,19 @@ struct Tune {
   double switchBy = 1.5;
   double helpPen = 5;        // a pass-pro double team: how much the second blocker takes off the rusher (skill points)
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
+  // the CPU's pass rush moves through the user's contest (Sim/Trenches.cpp; Research/EAGameplay/04 A4). > 0: a CPU rusher
+  // comes off his block only by a move he wins - the fitted shed hazard gathered since his last move is the base of its
+  // odds (1 - exp(-H x exp(cpuMoveW (x - cpuMoveX0))), x the move's matchup as PlaySim::moveOdds rates a user's press);
+  // he tries the first cpuMoveT0 s into the rep, the next cpuMoveGap s on (to a half more), while his energy lasts (the
+  // user's costs), at once with the quarterback in reach; a blocker reads a kind of move tried on him: moveAdapt logit a
+  // time (the user's presses too). 0: the hazard decides the win and the moves are shown, as before. (200 games x 4 seeds:
+  // fit loss 1.107 -> 0.771 on 11/29/41, held-out 53 1.024 -> 0.505; sacks a team game 2.95 -> 2.48, pressured 31.8 -> 29.4 %)
+  double cpuMoves = 1;
+  double cpuMoveW = 0.5;
+  double cpuMoveX0 = -0.6;
+  double cpuMoveT0 = 0.5;
+  double cpuMoveGap = 0.9;
+  double moveAdapt = 0.5;
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
   // where the blocker has the angle. A defender already past the blocker's hip (more than levHip yd beyond his middle on
   // his line to the defender's goal - the quarterback, the ball) is not blocked: the blocker gets a hand on him at most (levGrabHold of
@@ -413,6 +427,17 @@ struct Tune {
   // as a scene the rushers turned to chase up to 0.4 s late - YAC 4.86 -> 5.16 a catch, YPA 7.14 -> 7.26, 1.53 -> 1.47
   // tacklers a tackle (12 seeds); at once, YAC 4.86 and YPA 7.18 again (4 seeds)
   double bkCatchBreak = 1;
+  // a run block held is a two-man scene too (Research/EAGameplay/04 A5): > 0, once a run rep has held bkDriveHold s with
+  // the blocker winning (the pile's push under -bkDrivePush) it is committed to a drive / reach capture (kRunOff, kRunReach),
+  // with 2 an even rep (|push| at most that) too, to a seal (kRunSeal); the one whose defender travels nearest the sim's pile
+  // over the scene, 0.6 s to bkDriveMax s of it, and both men ride its root paths; the rep's hazard runs on, and a shed or a
+  // pancake cuts it short. At its end the rep is the sim's pile again (and the next scene may come). 0: the sim's pile and
+  // the one-man loops. (Off: 2 held 38 % of run-block seconds on a capture, ypc and stuffed runs no different over 200 games
+  // x 4 seeds, but fit loss 0.771 -> 1.263 and held-out 0.505 -> 0.537; 1 gave 4.31 -> 4.10 ypc over 60 games.)
+  double runDrive = 0;
+  double bkDriveHold = 0.4;
+  double bkDrivePush = 0.2;
+  double bkDriveMax = 1.2;
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
   double freezeT = 0.35;
@@ -850,6 +875,8 @@ class Ent {
   std::string lastMove;   // the last move tried, and when, and whether it won
   double lastMoveT = -9;
   bool lastMoveWon = false;
+  double rushHaz = 0;          // (Tune::cpuMoves) the shed hazard gathered since his last move
+  int seenPow = 0, seenFin = 0;  // (Tune::cpuMoves) power / finesse moves tried on this blocker this play
   /** Win rates (ESPN's PRWR / PBWR; telemetry only, PlaySim::noteWinReps): in the first 2.5 s of a dropback that is not a
    *  screen, a rusher rushed (wrIn), was blocked (wrEng), beat his block (wrBeat) or came free at the quarterback with
    *  nobody on him (wrFree); a pass blocker blocked (wrIn), had a man (wrEng), was beaten (wrBeat). wrCls: a rusher's 0
@@ -1460,6 +1487,15 @@ class PlaySim {
   std::vector<std::string> readOrder;
   int slide = 0;              // pass protection slide: +1 toward +y, -1 toward -y
   bool maxProtect = false;    // backs and tight ends stay in to block
+  /** The protection as called and its result (Sim/Trenches.h): the play's own (OffPlay::slide), a slide (full or half)
+   *  and a Mike the user calls. setSlide: the line's slide (the same way again: a full slide); idMike: the man the line
+   *  counts as the Mike (nullptr: none called); cycleMike: the next man in the box (after the last: none). */
+  Protection prot;
+  void setSlide(int dir);
+  bool idMike(Ent* d);
+  Ent* cycleMike();
+  /** The protection's own rules played (a slide or a Mike called); false: the line's old rule, to the man. */
+  bool protRules() const { return slide != 0 || prot.mike != nullptr; }
   /** The run sent the other way at the line (the quarterback's call): the formation stays as it is, the play's aiming
    *  point and its blocking mirror; an offset back beside the quarterback crosses to his other side. */
   bool runFlip = false;
@@ -1520,6 +1556,26 @@ class PlaySim {
   /** The user's engaged rusher tries a move (see Ent::rushEnergy): won, he sheds the block; stoned, he stalls and loses
    *  more energy. False when he is not engaged or still recovering from the last one. */
   bool rushMove(Ent* d, const std::string& move);
+  /** One rush move's odds (logit) against the men on him - the contest a user's press and (Tune::cpuMoves) a CPU rusher's
+   *  moves both go through: the move's skill against the blocker's answer to it, his power worn, the rusher tired, the
+   *  same move again, a second blocker, the blocker's read of the kind of move (Sim/Trenches.cpp). */
+  double moveOdds(const Ent* d, const std::vector<Ent*>& blockers, const std::string& move, bool tired) const;
+  /** Every move tried this play, in order (a user's press and a CPU's): who, the move, won, when. */
+  struct RushTry {
+    const Ent* d = nullptr;
+    std::string move;
+    bool won = false, user = false;
+    double t = 0;
+  };
+  std::vector<RushTry> rushTries;
+  /** Every block shed this play (doShed): the defender, the move it was given, a pass rep or not, when. */
+  struct ShedNote {
+    const Ent* d = nullptr;
+    std::string move;
+    bool passPro = false;
+    double t = 0;
+  };
+  std::vector<ShedNote> shedNotes;
   /** After the whistle: a pass dead in the air (out of bounds, past the end line) flies on until it lands. */
   void coastBall(double dt);
   /** A punt's two units from the snap to the catch (see PlaySim.cpp). False: the man is left to the ordinary return code. */
@@ -1892,7 +1948,7 @@ class PlaySim {
   struct BlockScene {
     Ent* bkD = nullptr;      // the defender (rusher)
     Ent* bkB = nullptr;      // the blocker (the scene's; a second blocker on him rides as before)
-    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven)
+    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven), 6 a run block held (Tune::runDrive: the rep goes on at its end)
     int bkClip = -1;         // bkcap::kCaps index; bkClipKey its key
     const char* bkClipKey = "";
     const char* bkAssetB = "";  // each man's asset, and its s at bkT0 (start + bkCs0: the renderer starts it there)
@@ -2131,6 +2187,11 @@ class PlaySim {
   void alignDefense();
   void setupAssignments();
   void assignBlocks();
+  /** Pass protection by the call's rules (Sim/Trenches.cpp; protRules()): the slide side by gaps, the man side big on big,
+   *  the Mike counted by the line, the backs and tight ends on the rest inside out; a rusher left over is unblocked (in
+   *  usedD, given nobody). noteProtection: the result into prot (every assignment, either rule). */
+  void assignProtection(const std::vector<Ent*>& blockers, const std::vector<Ent*>& targets, std::vector<Ent*>& usedB, std::vector<Ent*>& usedD);
+  void noteProtection();
   void assignRoute(Ent* e, const std::string& rname);
   /** At the snap after any pre-snap change: everyone at his spot, blocking re-assigned against the new looks. */
   void finishPresnap();
@@ -2304,6 +2365,10 @@ class PlaySim {
   /** The pass rush / block shedding move that beat this blocker (presentation: "swim", "rip", "club", "spin",
    *  "bull", "longarm", "diprip"). Deterministic: does not draw from the rng. */
   const char* shedMove(const Ent* d, const Ent* b, bool passPro, double push) const;
+  /** (Tune::cpuMoves) a CPU pass rusher's rep this tick: the hazard gathered, a move tried when one is due and the
+   *  contest rolled - won, off his block (a scene, as ever); stoned, shown (Sim/Trenches.cpp). cpuMovePick: the move. */
+  void cpuRush(Ent* d, const std::vector<Ent*>& blockers, double lambda, const V2& toGoal, bool holderNear, bool scene, double push, double dt);
+  const char* cpuMovePick(const Ent* d, const std::vector<Ent*>& blockers, double push) const;
   double pancakeRoll(const Ent* d) const;
   /** Win rates (telemetry): the window they are counted in (the first 2.5 s of a dropback that is not a screen, the ball
    *  still in the quarterback's hands), each tick's note of who is rushing, blocking and free, and a pass rusher off his
@@ -2368,6 +2433,14 @@ class PlaySim {
   /** The shed (the old code's, at its moment): the blockers off him, beaten and reeling; him off with the speed vOff. */
   void doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw);
   void doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toGoal);
+  /** (Tune::runDrive) a run rep this tick, before its outcome: a held one committed to a drive or a seal (scene 6). */
+  void bkRunRep(Ent* d, const std::vector<Ent*>& blockers, double push, const V2& toGoal, const BlockScene* sc, double dt);
+  /** A drive's pick (scene 6): among the table's run drives (blockerWins) or seals, laid on the pair as a scene is (the
+   *  capture's blocker where the sim's is from the defender: simRel), the one whose defender's travel over its window (cs0
+   *  to cs0 + its length; the window out) is nearest the sim's pile's (wantV yd/s), and near enough; by key among equals.
+   *  -1: none fits (the rep stays the sim's pile). */
+  static int bkDrivePick(const bkcap::Cap* caps, int n, bool blockerWins, const V2& simRel, const V2& wantV, uint64_t key, const std::vector<uint8_t>* mask,
+                         double& cs0, double& dur);
   uint64_t bkPlayKey_ = 0;
 };
 

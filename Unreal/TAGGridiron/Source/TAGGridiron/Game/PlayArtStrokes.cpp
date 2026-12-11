@@ -29,6 +29,8 @@ namespace
 	const FLinearColor SpyC(1.f, 0.56f, 0.10f);
 	const FLinearColor OffMark(0.92f, 0.94f, 0.97f);
 	const FLinearColor DefMark(0.95f, 0.45f, 0.40f);
+	const FLinearColor FreeC(1.f, 0.20f, 0.16f);   // a rusher the protection leaves unblocked
+	const FLinearColor MikeC(1.f, 1.f, 1.f, 0.85f); // the Mike the user called
 
 	FArtStroke& AddLine(FArtPicture& Out, TArray<tag::V2> Pts, const FLinearColor& C, float Width, EArtEnd End, bool bGlow = false,
 		FArtStroke::ERole Role = FArtStroke::Other)
@@ -313,6 +315,19 @@ void BuildArtPicture(const tag::PlaySim& P, bool bOffense, const tag::Ent* PreEn
 				Pts.Add(tag::V2{P.los + 6.5, AimY + (bWide ? Side * 1.0 : 0)});
 				AddLine(Out, MoveTemp(Pts), RunPath, 18.f, EArtEnd::Arrow, false, FArtStroke::RunPath);
 			}
+		}
+		// the protection's leftovers (the field's art, a pass): a man nobody has is ringed with his lane to the quarterback,
+		// and the Mike the user called is ringed (Sim/Trenches.h: PlaySim::prot)
+		if (CardDepthCap <= 0.0 && P.passPlay())
+		{
+			const tag::V2 Qp = Q ? Q->pos : tag::V2{P.los - 5, P.by};
+			for (const tag::Ent* D : P.prot.unblocked)
+			{
+				const tag::V2 From = D->shiftTo ? *D->shiftTo : D->pos;
+				AddZone(Out, From, 0.9, 0.9, FreeC);
+				AddLine(Out, {From, tag::add(Qp, tag::scale(tag::norm(tag::sub(From, Qp)), 1.8))}, FreeC, 14.f, EArtEnd::Arrow, true, FArtStroke::Rush);
+			}
+			if (const tag::Ent* M = P.prot.mike) AddZone(Out, M->shiftTo ? *M->shiftTo : M->pos, 1.1, 1.1, MikeC);
 		}
 	}
 	else

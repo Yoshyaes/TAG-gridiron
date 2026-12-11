@@ -95,7 +95,7 @@ private:
 	TMap<TWeakObjectPtr<AAthlete>, bool> PendingUnpin; // let go this tick (play on?): unpinned at its end unless re-pinned
 	int32 StandInCount = 0, MissCount = 0;
 	// this play's numbers (the summary)
-	int32 PlayCommits[6] = {0, 0, 0, 0, 0, 0};
+	int32 PlayCommits[7] = {0, 0, 0, 0, 0, 0, 0};
 	int32 PlayPath = 0, PlayCarry = 0, PlayOneShot = 0, PlayStandIn = 0, PlayNone = 0, PlayPancakeUps = 0;
 	TArray<float> PlayGaps;              // shown pelvis against the sim's on a driven path (cm, a sample per man-frame)
 

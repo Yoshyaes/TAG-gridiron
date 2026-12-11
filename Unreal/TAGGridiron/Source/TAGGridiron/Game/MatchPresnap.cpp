@@ -619,9 +619,16 @@ void AMatchDirector::TickPresnap(float Dt)
 				break;
 			}
 			case EPre::Protect:
-				if (kLeft || kRight) { Use(); Sim->setProtection(kRight ? RS : -RS, Sim->maxProtect); }
+				// (the same way twice: the whole line slides; DOWN names the man the line counts as the Mike, the next one each press)
+				if (kLeft || kRight) { Use(); Sim->setSlide(kRight ? RS : -RS); }
 				else if (kUp) { Use(); Sim->setProtection(Sim->slide, !Sim->maxProtect); }
-				else if (kSquare) { Use(); Sim->setProtection(0, false); }
+				else if (kDown)
+				{
+					Use();
+					const tag::Ent* M = Sim->cycleMike();
+					Overlay->Toast(M ? FString::Printf(TEXT("Mike: %s"), *PlayerTag(M)) : FString(TEXT("Mike: the line's own count")));
+				}
+				else if (kSquare) { Use(); Sim->setProtection(0, false); Sim->setSlide(0); Sim->idMike(nullptr); }
 				else if (kCross || kCircle) { Use(); PreMode = EPre::Base; }
 				if (bPreConsumed && PreMode == EPre::Protect) Sim->previewBlocks();
 				break;
@@ -788,7 +795,7 @@ bool AMatchDirector::PresnapPanelRows(bool bOffense, bool bPad, const FTagReader
 			Row(G::Square, TEXT("Audible / flip play"));
 			if (!Sim->passPlay()) Row(G::None, TEXT("Flip the run's direction"), Sim->runFlip, bPad ? TEXT("R-STICK") : TEXT("[ ]"));
 			Row(G::None, TEXT("Look left / right (hold R2)"), false, bPad ? TEXT("L-STICK") : TEXT("A D"));
-			if (Sim->passPlay()) Row(G::L1, Sim->slide || Sim->maxProtect ? TEXT("Pass protection (adjusted)") : TEXT("Pass protection"), Sim->slide || Sim->maxProtect);
+			if (Sim->passPlay()) Row(G::L1, Sim->slide || Sim->maxProtect || Sim->prot.mike ? TEXT("Pass protection (adjusted)") : TEXT("Pass protection"), Sim->slide || Sim->maxProtect || Sim->prot.mike);
 			Row(G::Circle, TEXT("Motion"));
 			Row(G::R1, TEXT("Fake snap"));
 			Row(G::Cross, TEXT("Snap"));
@@ -849,14 +856,21 @@ bool AMatchDirector::PresnapPanelRows(bool bOffense, bool bPad, const FTagReader
 		}
 		break;
 	case EPre::Protect:
+	{
 		Title = TEXT("PROTECTION");
-		Sub = TEXT("The line slides one gap; max protect keeps the backs and tight ends in");
-		Row(G::DLeft, TEXT("Slide left"), Sim->slide == -RS);
-		Row(G::DRight, TEXT("Slide right"), Sim->slide == RS);
+		// (what is called and what it leaves: the art shows who has whom and rings the men nobody has)
+		const int32 ProtFree = static_cast<int32>(Sim->prot.unblocked.size());
+		const FString ProtCall = Sim->slide ? FString::Printf(TEXT("%s %s"), Sim->prot.full ? TEXT("Full slide") : TEXT("Slide"), Sim->slide == RS ? TEXT("right") : TEXT("left"))
+			: FString(Sim->prot.kind);
+		Sub = ProtFree ? FString::Printf(TEXT("%s  -  %d unblocked"), *ProtCall, ProtFree) : FString::Printf(TEXT("%s  -  everyone blocked"), *ProtCall);
+		Row(G::DLeft, Sim->slide == -RS ? TEXT("Slide left (again: full)") : TEXT("Slide left"), Sim->slide == -RS);
+		Row(G::DRight, Sim->slide == RS ? TEXT("Slide right (again: full)") : TEXT("Slide right"), Sim->slide == RS);
+		Row(G::DDown, Sim->prot.mike ? FString::Printf(TEXT("Mike: %s"), *PlayerTag(Sim->prot.mike)) : FString(TEXT("Set the Mike")), Sim->prot.mike != nullptr);
 		Row(G::DUp, TEXT("Max protect"), Sim->maxProtect);
-		Row(G::Square, TEXT("Reset"), !Sim->slide && !Sim->maxProtect);
+		Row(G::Square, TEXT("Reset"), !Sim->slide && !Sim->maxProtect && !Sim->prot.mike);
 		Row(G::Cross, TEXT("Done"));
 		break;
+	}
 	case EPre::Audible:
 		if (bOffense)
 		{
@@ -1094,12 +1108,13 @@ void AMatchDirector::TickArtTest(float Dt)
 			}
 			break;
 		case 4: if (At(3.8f)) { Shot(TEXT("o3_hot")); ++ArtStep; } break;
-		case 5: if (At(3.9f)) { PreMode = EPre::Protect; Sim->setProtection(RS, true); Sim->previewBlocks(); ++ArtStep; } break;
+		case 5: if (At(3.9f)) { PreMode = EPre::Protect; Sim->setProtection(RS, true); Sim->cycleMike(); Sim->previewBlocks(); ++ArtStep; } break;
 		case 6: if (At(4.8f)) { Shot(TEXT("o4_protect")); ++ArtStep; } break;
 		case 7:
 			if (At(4.9f))
 			{
 				Sim->setProtection(0, false);
+				Sim->idMike(nullptr);
 				PreEnt = ByLabel(4);
 				PreMode = EPre::Motion;
 				if (PreEnt) Sim->motion(PreEnt, RS * 4.0);
