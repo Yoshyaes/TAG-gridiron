@@ -622,7 +622,7 @@ bool PlaySim::tkMeet(TackleCommit& k, Ent* d, Ent* c, int n0, bool arm, bool div
   if (!keep) k.tkP = p;  // (the odds its fate was rolled with: a kept fate keeps them)
   k.tkProtect = c->protecting;  // (the roll above read it: the tackle's odds +0.15, the fumble's x0.25)
   bool human = c->userControlled || d->userControlled || (assist && assist->userControlled);
-  k.tkFreezeT = human ? (std::max)(bt, k.tkT - tune().tkFreezeHuman) : bt;
+  k.tkFreezeT = human ? (std::max)(bt, k.tkT - tune().tkFreezeHuman * cfg.humanFreezeK) : bt;
   k.tkAt = Pn, k.tkCarAt = Pn, k.tkCarVel = Vn, k.tkCarFace = H;
   k.tkByAt = bestRun ? bestSpotD : d->pos, k.tkByVel = bestVd, k.tkByFace = len(bestVd) > 0.4 ? angleOf(bestVd) : d->face;
   k.tkAsAt = assistSpot;

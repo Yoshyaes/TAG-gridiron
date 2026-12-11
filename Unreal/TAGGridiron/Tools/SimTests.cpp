@@ -75,6 +75,7 @@ std::string fx(double v, int prec = 2) {
 
 #include "SimTestsRun.h"
 #include "SimTestsLegacy.h"  // (the legacy list: Research/EAGameplay/08 D3)
+#include "SimTestsEndgame.h"
 
 int main(int argc, char** argv) {
   // TAG_SET=name=value,name=value: tune constants set before any test (an A/B of a default against the suite)
@@ -5427,5 +5428,7 @@ int main(int argc, char** argv) {
   });
 
   registerLegacyTests();
+  endgameTests(league);
+
   return runTests(argc, argv, league);
 }

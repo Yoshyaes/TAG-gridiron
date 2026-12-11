@@ -172,6 +172,21 @@ struct Tune {
                               // 0: only the linebackers bit, and play action was sacked 12 % against ~8 % on Sundays)
   double paRead = 1.0;        // x the time a play-action quarterback spends on each read
   double paCallW = 1.0;       // x how often a CPU offense calls play action (Game::cpuOffense)
+  double clockSmart = 1;      // > 0: the CPU's clock fixes (Sim/Situational.cpp: the two-minute warning in the kneel count, the kick
+                              // on an earlier down with no timeouts, a quick spike, overtime's second possession going for it behind);
+                              // 0: as before (A/B). SimCalibrate 2026-12-10, 200 games: fit seeds 11/29/41 loss 2.13 -> 1.71, held-out 53
+                              // 3.57 -> 1.46
+  double wpCall = 0;          // > 0: fourth downs by win probability in TAG's own sim (Sim/WinProb.cpp); 0: the old chart. OFF: on
+                              // 2026-12-10 (clockSmart on, 200 games) it took the fit loss 1.71 -> 4.68 and the held-out 1.46 -> 4.08
+                              // (attempts 1.27 -> 1.44 a team-game, converted 55 -> 48 %)
+  double wpGoMargin = 0.22;   // the league's caution: the chance of making it must clear its break-even against the best kick by
+                              // this much (fitted on seed 11 to rubric.json fourth_2024, 1.4 attempts a team-game)
+  double wpCoachK = 0;        // x a coach's fourth-down attitude: 0 = every coach the league's (no per-coach go rates on disk to fit)
+  double wpTwo = 0;            // > 0: the try after a touchdown by win probability too (0: the chart; off because the sim's own try
+                              // for two converts 64 % against its extra point's 89.5 % - WinProbGen - and the model then goes for two
+                              // after most touchdowns)
+  double wpTwoMargin = 0.005; // a try for two must beat the kick by this much win probability
+  double teamProfile = 0;     // > 0: each team calls from its identity profile (Sim/TeamProfile.cpp); 0: the old three scalars only
   double routePace = 1.0;     // x top speed a receiver runs his route at until the ball is in the air to him
   double paBack = 1.0;        // > 0: the back carries out the play-action fake before his job (0: he blocks / runs his route from the snap)
   double throwAwayK = 0.1848;    // (0.4568 before 2026-11-29) x how readily a quarterback throws it away (hot read with nobody, under pressure, late)
@@ -1344,6 +1359,10 @@ struct PlayConfig {
   std::vector<Player*> offUnit, defUnit;
   /** Superstar / X-Factor abilities: on, the game situation they read, who is in the zone (Game::makePlay fills it). */
   AbilityCtx abil;
+  /** The skill level (Difficulty.h; Game::makePlay sets them, 1 = Pro): the CPU quarterback's time to each read x cpuReadK
+   *  (a CPU offense against a human), the human's tackle window's end (Tune::tkFreezeHuman) x humanFreezeK. */
+  double cpuReadK = 1;
+  double humanFreezeK = 1;
 };
 
 struct TackleLogEntry {

@@ -27,6 +27,14 @@ cl %FLAGS% /c "%SIM%\PassInput.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\PassInput.obj"
 cl %FLAGS% /c "%SIM%\QBVision.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\QBVision.obj"
+cl %FLAGS% /c "%SIM%\Situational.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\Situational.obj"
+cl %FLAGS% /c "%SIM%\WinProb.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\WinProb.obj"
+cl %FLAGS% /c "%SIM%\TeamProfile.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\TeamProfile.obj"
+cl %FLAGS% /c "%SIM%\Difficulty.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\Difficulty.obj"
 
 echo [2/3] Building SimCalibrate.exe...
 cl %FLAGS% SimCalibrate.cpp %OBJS% /Fobuild\ /Febuild\SimCalibrate.exe || exit /b 1
@@ -47,6 +55,7 @@ cl %FLAGS% MoveCal.cpp %OBJS% /Fobuild\ /Febuild\MoveCal.exe || exit /b 1
 cl %FLAGS% ReturnCal.cpp %OBJS% /Fobuild\ /Febuild\ReturnCal.exe || exit /b 1
 cl %FLAGS% AbilityCal.cpp %OBJS% /Fobuild\ /Febuild\AbilityCal.exe || exit /b 1
 cl %FLAGS% CallAdaptCal.cpp %OBJS% /Fobuild\ /Febuild\CallAdaptCal.exe || exit /b 1
+cl %FLAGS% WinProbGen.cpp %OBJS% /Fobuild\ /Febuild\WinProbGen.exe || exit /b 1
 
 echo Build OK: %~dp0build\SimCalibrate.exe, %~dp0build\SimTests.exe
 endlocal

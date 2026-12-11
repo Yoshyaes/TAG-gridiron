@@ -34,6 +34,7 @@
 #include <vector>
 
 #include "CallAdapt.h"
+#include "Difficulty.h"
 #include "Playbook.h"
 #include "PlaySim.h"
 #include "Rng.h"
@@ -101,6 +102,8 @@ struct GameOptions {
   std::optional<TeamKey> userTeam;
   /** Superstar / X-Factor abilities in this game (unset: on; Tune::abilities = 0 turns them off everywhere). */
   std::optional<bool> abilities;
+  /** The skill level (Difficulty.h; unset: Pro, the game as it was). It acts only on the CPU against a human. */
+  std::optional<Skill> skill;
 };
 
 enum class PenaltySpot { Los, End, Spot };
@@ -153,6 +156,10 @@ class Game {
   Weather weather;
   Rng rng;
   std::optional<TeamKey> userTeam;
+  /** The skill level (Difficulty.h): its factors on the CPU's calls (cpuFx) and on each play (PlayConfig). */
+  Skill skill = Skill::Pro;
+  /** The level's factors for team k's calls: neutral unless there is a human and k is the CPU. */
+  const SkillFx& cpuFx(TeamKey k) const;
   bool twoMin[8] = {false, false, false, false, false, false, false, false};
   /** The two-minute mark passed during a play: the warning is logged after that play's own line (twoMinPending), and
    *  the clock stays stopped until the next snap (twoMinStop: preSnap runs nothing off). */
@@ -183,6 +190,8 @@ class Game {
   bool abilOn() const;
   /** What the play's sim needs to know about abilities (PlayConfig::abil). */
   AbilityCtx abilCtx() const;
+  /** The skill level's factors on a play (Difficulty.cpp): the CPU quarterback's reads, the human's tackle window. */
+  void skillPlay(PlayConfig& cfg) const;
   /** A kicker / punter's ratings for this kick, his abilities in (kickRatings). */
   Ratings kickR(const Player& k, TeamKey kt, bool punt) const;
 
@@ -212,6 +221,11 @@ class Game {
 
   // ---- CPU coordinators
   bool shouldKneel() const;
+  /** The clock decisions of Sim/Situational.cpp: the two-minute warning is still to come this half (a stop the kneels
+   *  cannot run through); the CPU offense spikes on this snap; it kicks the field goal now, on an earlier down. */
+  bool warningAhead() const;
+  bool cpuSpikeNow() const;
+  bool cpuKickNow() const;
   FourthDownCall fourthDownCall();
   const OffPlay* cpuOffense();
   /** offPlay: only its formation is read (what a defense sees before it calls). */

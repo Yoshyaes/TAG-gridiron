@@ -12,6 +12,7 @@
 #include "UI/TagTheme.h"
 #include "UI/BroadcastGfx.h"
 #include "Game/TagBindings.h"
+#include "Game/TagDifficulty.h"
 #include "Render/Coords.h"
 #include "Sim/Playbook.h"
 #include "Sim/Stats.h"
@@ -2216,6 +2217,9 @@ void SGridironOverlay::ShowSettings(std::function<void()> Back)
 	// the pad's rumble (Game/TagRumble.h): Normal, Low, Off
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Vibration: %s"), FTagRumble::LevelName(FTagRumble::Level())),
 		TEXT("The controller's rumble on hits, catches, kicks and scores."), [this, Back] { FTagRumble::StepLevel(); ShowSettings(Back); }) ];
+	// the skill level (Game/TagDifficulty.h): never a rating - the CPU's calls and reads, the player's tackle window
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Difficulty: %s"), TagDifficulty::Name(TagDifficulty::Current())), TagDifficulty::Blurb(TagDifficulty::Current()),
+		[this, Back] { TagDifficulty::Step(); ShowSettings(Back); }) ];
 	// the feel options (Game/TagFeel.h): your own man's movement, the big hit's hold and shake, the switch's assist
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Movement: %s"), TagFeel::MovementName()),
 		TagFeel::Responsive() ? TEXT("Responsive: your man cuts and stops sooner than a real player could. The CPU's players move as always.")
