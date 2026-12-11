@@ -43,6 +43,8 @@ cl %FLAGS% /c "%SIM%\QBTraits.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\QBTraits.obj"
 cl %FLAGS% /c "%SIM%\Trenches.cpp" /Fobuild\ || exit /b 1
 set "OBJS=%OBJS% build\Trenches.obj"
+cl %FLAGS% /c "%SIM%\TrenchAndZone.cpp" /Fobuild\ || exit /b 1
+set "OBJS=%OBJS% build\TrenchAndZone.obj"
 
 echo [2/3] Building SimCalibrate.exe...
 cl %FLAGS% SimCalibrate.cpp %OBJS% /Fobuild\ /Febuild\SimCalibrate.exe || exit /b 1

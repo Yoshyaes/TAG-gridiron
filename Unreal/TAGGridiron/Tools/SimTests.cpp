@@ -4970,6 +4970,45 @@ int main(int argc, char** argv) {
     check(tOn - bOn > tOff - bOff + 0.03, "the edge did not keep more outside runs inside: turned in less bounced " + fx(100 * (tOn - bOn), 0) + "% against " + fx(100 * (tOff - bOff), 0) + "%");
   });
 
+  t("the edge with its release (the defaults since 2026-12-10) does not hand the stretch more yards or more bounces (04 A1)", [&] {
+    // gapFit 2 (the edge only) with gapRelease 45 against neither. (It does not cut the bounces either - 55 % against 54 %:
+    // gapFit 1's inside fits do that, at 6.5-7 yd a carry. What it changed in 2,400 games was elsewhere: play action's
+    // sacks 11.1 -> 10.3 % - the edge's slide outside the ball holder reads any block not in a pass set, so
+    // probably an edge man blocked on a fake or a boot keeping contain - and 4.20 -> 4.25 a carry)
+    auto run = [&](bool on, double& bounced, double& ypc) {
+      const double keepF = tune().gapFit, keepR = tune().gapRelease;
+      setTune("gapFit", on ? 2 : 0);
+      setTune("gapRelease", on ? 45 : 0);
+      Rng rng(931);
+      double bn = 0, n = 0, yd = 0, carries = 0;
+      for (int k = 0; k < 300; k++) {
+        PlaySim sim(scen(k, "ace_stretch", "base_c3", rng));
+        const double aim = sim.runAimDy();
+        while (sim.isLive() && sim.t < 12) sim.step();
+        if (sim.isLive()) sim.endPlay("tackle");
+        const PlayResult& r = *sim.result;
+        if (!r.runDesigned) continue;
+        carries++;
+        yd += r.yards;
+        if (r.runCrossed && std::fabs(aim) >= 3.5) {
+          n++;
+          bn += r.runCrossDy * (aim > 0 ? 1 : -1) > std::fabs(aim) + 2.5;
+        }
+      }
+      setTune("gapFit", keepF);
+      setTune("gapRelease", keepR);
+      bounced = bn / (std::max)(1.0, n);
+      ypc = yd / (std::max)(1.0, carries);
+    };
+    double bOn = 0, bOff = 0, yOn = 0, yOff = 0;
+    run(true, bOn, yOn);
+    run(false, bOff, yOff);
+    std::printf("       (stretch v Cover 3, 300 snaps: bounced outside the aiming point %.0f%%, %.2f yd a carry with the edge and its release; %.0f%%, %.2f without)\n",
+                100 * bOn, yOn, 100 * bOff, yOff);
+    check(bOn < bOff + 0.05, "the stretch bounced outside more with the edge set: " + fx(100 * bOn, 0) + "% against " + fx(100 * bOff, 0) + "%");
+    check(yOn < yOff + 0.5, "the stretch went for more with the edge set: " + fx(yOn, 2) + " yd a carry against " + fx(yOff, 2));
+  });
+
   t("match coverage: Cover 3 carries #2 up the seam, Quarters' safety takes a vertical #2 (02 A11)", [&] {
     // four verticals: at 1.8 s (the ball not out), how near the nearest underneath zone man (Cover 3) / the inside safety
     // (Quarters) is to each #2 running vertical, with the match rules and without
@@ -5195,6 +5234,95 @@ int main(int argc, char** argv) {
     };
     check(userPlays(0, 1) == userPlays(1, 0), "a user's quarterback with vision set Off played differently from no vision");
     check(userPlays(0, 1) != userPlays(1, 2), "a user's quarterback's eyes (Manual, held away) changed nothing");
+  t("zone defenders look for work: an underneath man with nobody in his area leaves his spot for the nearest route (EAGameplay/03 5)", [&] {
+    // four verticals against Cover 3: by 2 s every route is past the underneath zones. How far each underneath man is from
+    // his landmark and from the nearest receiver, with the rule and without (the ball not yet out)
+    auto run = [&](double work, double& offSpot, double& toRec, double& idle) {
+      const double keep = tune().zoneWork;
+      setTune("zoneWork", work);
+      Rng rng(959);
+      double so = 0, sr = 0, si = 0, n = 0;
+      for (int k = 0; k < 200; k++) {
+        PlaySim sim(scen(k, "trips_4verts", "base_c3", rng));
+        while (sim.isLive() && sim.t < 2.0 - 1e-9) sim.step();
+        if (!sim.isLive() || sim.passThrown) continue;
+        for (const Ent* d : sim.def) {
+          if (d->state != EntState::Zone || d->deepRole || !d->zoneSpot) continue;
+          bool threat = false;
+          double nr = 1e9;
+          for (const Ent* r : sim.off) {
+            if (r->state != EntState::Route) continue;
+            threat = threat || dist(r->pos, *d->zoneSpot) < 7;
+            nr = (std::min)(nr, dist(r->pos, d->pos));
+          }
+          if (threat || nr > 1e8) continue;
+          n++;
+          so += dist(d->pos, *d->zoneSpot);
+          sr += nr;
+          si += d->speed() < 1.0;
+        }
+      }
+      setTune("zoneWork", keep);
+      offSpot = so / (std::max)(1.0, n);
+      toRec = sr / (std::max)(1.0, n);
+      idle = si / (std::max)(1.0, n);
+    };
+    double oOn = 0, rOn = 0, iOn = 0, oOff = 0, rOff = 0, iOff = 0;
+    run(6, oOn, rOn, iOn);
+    run(0, oOff, rOff, iOff);
+    std::printf("       (four verticals v Cover 3 at 2 s, underneath men with nobody in their area: %.1f yd off the spot / %.1f yd from the nearest receiver / %.0f%% standing looking for work, %.1f / %.1f / %.0f%% without)\n",
+                oOn, rOn, 100 * iOn, oOff, rOff, 100 * iOff);
+    check(oOn > oOff + 1.5, "a zone man with nobody in his area did not move off his spot: " + fx(oOn, 1) + " yd against " + fx(oOff, 1));
+    check(rOn < rOff - 1.0, "he did not get nearer the routes: " + fx(rOn, 1) + " yd against " + fx(rOff, 1));
+  });
+
+  t("zone defenders break on a throw once they can see the ball: a man turned away from it turns his head first (Tune::zoneSight)", [&] {
+    // CPU throws against Cover 3 and Cover 2. A zone defender who was not going toward where the ball comes down at the
+    // release breaks when his run turns to it (within 30 deg); was he able to see the ball (canSeeBall) by then?
+    auto run = [&](double sight, int& breaks, int& blind) {
+      const double keep = tune().zoneSight;
+      setTune("zoneSight", sight);
+      Rng rng(4107);
+      breaks = blind = 0;
+      const char* plays[] = {"trips_4verts", "dbl_curls"};
+      const char* calls[] = {"base_c3", "base_c2"};
+      for (int k = 0; k < 240; k++) {
+        PlaySim sim(scen(k, plays[k % 2], calls[(k / 2) % 2], rng));
+        std::map<const Ent*, int> st;  // (0: going there at the release - not counted; 1: not yet broken; 2: broken)
+        std::map<const Ent*, bool> seen;
+        while (sim.isLive() && sim.ball.mode != BallMode::Air && sim.t < 6) sim.step();
+        if (!sim.isLive() || sim.ball.mode != BallMode::Air) continue;
+        auto toward = [&](const Ent* d) {
+          const V2 to = sub(sim.landingFor(d), d->pos);
+          return len(d->want) > 1.0 && len(to) > 1.0 && dot(norm(d->want), norm(to)) > std::cos(30 * kPi / 180);
+        };
+        for (const Ent* d : sim.def)
+          if (d->state == EntState::Zone) st[d] = toward(d) ? 0 : 1;
+        while (sim.isLive() && sim.ball.mode == BallMode::Air) {
+          sim.step();
+          for (const Ent* d : sim.def) {
+            if (!st.count(d) || st[d] != 1 || d->state != EntState::Zone) continue;
+            if (sim.canSeeBall(d)) seen[d] = true;
+            if (!toward(d)) continue;
+            st[d] = 2;
+            breaks++;
+            blind += !seen[d];
+          }
+        }
+      }
+      setTune("zoneSight", keep);
+    };
+    int bOn = 0, xOn = 0, bOff = 0, xOff = 0;
+    run(1, bOn, xOn);
+    run(0, bOff, xOff);
+    std::printf("       (zone defenders breaking on the throw: %d, %d of them before they could see the ball; %d / %d without the rule)\n", bOn, xOn, bOff, xOff);
+    check(bOn > 100, "too few breaks on the ball: " + std::to_string(bOn));
+    // (what is left is the zone itself: a man running with the receiver the ball goes to, or to the area it comes down in,
+    // turns to it inside 30 deg on his own - before his reaction to the throw, as often as not; 2026-12-10: 73 of 972,
+    // 552 of 1235 without)
+    check(xOff > 100, "the scenario had too few men turned away from the ball break on it: " + std::to_string(xOff));
+    check(xOn * 5 < xOff, "the rule did not stop the blind breaks: " + std::to_string(xOn) + " against " + std::to_string(xOff) + " without it");
+    check(xOn * 10 < bOn, std::to_string(xOn) + " of " + std::to_string(bOn) + " zone defenders broke on the ball before they could see it");
   });
 
   // ---------------- the rules, every action of many games (Sim/GameInvariants.h)

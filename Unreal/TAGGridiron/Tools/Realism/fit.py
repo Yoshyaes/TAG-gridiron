@@ -70,7 +70,7 @@ P = {
     "zoneCushion": (3.0, 1.5, 5.0, 0.4),
     "zoneCushionV": (0.55, 0.2, 0.9, 0.08),
     "routeRead": (0.75, 0.0, 1.0, 0.15),
-    "passProShed": (0.08, 0.02, 0.12, 0.012),
+    "passProShed": (0.10, 0.02, 0.16, 0.012),
     "qbThresh": (2.81, 1.6, 3.6, 0.25),
     "qbDecay": (0.30352, 0.1, 0.45, 0.05),
     "qbLate": (0.7, 0.2, 1.4, 0.15),
@@ -95,7 +95,7 @@ P = {
     "fcKd": (0.85, 0.3, 1.0, 0.1),
     "fateBias": (0.8, -0.5, 1.5, 0.2),
     "defPlay": (0.9, 0.0, 2.0, 0.3),
-    "runShed": (0.048, 0.03, 0.2, 0.02),
+    "runShed": (0.06, 0.03, 0.2, 0.02),
     "hotRate": (1.0, 0.3, 2.0, 0.25),
     "outletPen": (0.4303, 0.0, 1.5, 0.25),
     # (abilities on: the league-wide tackle logit and throw placement factor that hold the average where the NFL has it)
@@ -165,7 +165,9 @@ def run1(params, seed, games):
 def run(params, seed, games):
     """One seed's result, or (fitting over several seeds) the list of every seed's."""
     if SEEDS and seed == a.seed:
-        return [run1(params, s, games) for s in SEEDS]
+        # (the seeds side by side: one candidate's seeds are independent runs)
+        with ThreadPoolExecutor(len(SEEDS)) as sp:
+            return list(sp.map(lambda s: run1(params, s, games), SEEDS))
     return run1(params, seed, games)
 
 
