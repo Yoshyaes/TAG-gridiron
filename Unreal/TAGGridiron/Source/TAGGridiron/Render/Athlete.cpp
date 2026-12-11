@@ -32,6 +32,7 @@
 #include "Retargeter/IKRetargeter.h"
 #include "Render/TagRetargetAnimInstance.h"
 #include "Render/TagMotionMatchInstance.h"
+#include "Render/TagRoleSets.h"
 #include "Render/TagFaceAnimInstance.h"
 #include "PoseSearch/PoseSearchDatabase.h"
 #if WITH_EDITOR
@@ -2283,6 +2284,7 @@ void FAthleteAssets::LoadMotionMatching()
 				Names.Add(FString::Printf(TEXT("Stand_%s_%s_%s_Off"), GaitName, Part, Cls));
 			}
 	}
+	if (TagRoleSets::On()) TagRoleSets::AddNames(Names); // (P5: the role sets, where built - Render/TagRoleSets.h)
 	TArray<FSoftObjectPath> Wanted;
 	for (const FString& N : Names)
 		if (FPackageName::DoesPackageExist(MMDir + TEXT("PSD_TAG_") + N))
@@ -4005,7 +4007,10 @@ bool AAthlete::DriveMotionMatching(const FVector& VelWorld, float SimYaw, float 
 		M->bUserMan = IsUserMan();
 	}
 	if (bCrouch)
+	{
 		M->SetDatabases(!bMoving ? A.MMCrouch[3] : MovingTime < 0.6f ? A.MMCrouch[1] : bPivot ? A.MMCrouch[2] : A.MMCrouch[0]);
+		if (TagRoleSets::On()) TagRoleSets::Apply(*M, Player, bMoving, A.AnimRoot + TEXT("/MM/")); // (P5: as below)
+	}
 	else
 	{
 		// his style's sets (a third of the men on each: the same gait does not mean the same capture)
@@ -4053,6 +4058,8 @@ bool AAthlete::DriveMotionMatching(const FVector& VelWorld, float SimYaw, float 
 			M->SetDatabases(WithTired);
 		}
 		else M->SetDatabases(Set);
+		// (P5, -TagRoleSets: his role's own sets searched first, on the move without the ball - Render/TagRoleSets.h)
+		if (TagRoleSets::On()) TagRoleSets::Apply(*M, Player, bMoving && !bBall, A.AnimRoot + TEXT("/MM/"));
 		// -TagHlFull / the stats runs: what his matched moving frames are filmed on, by his class (and the tired gait by
 		// whether he is tired) - "TAG style share" in the log
 		static const bool bStyleStats = TagAnimStats() || FParse::Param(FCommandLine::Get(), TEXT("TagHlFull"));

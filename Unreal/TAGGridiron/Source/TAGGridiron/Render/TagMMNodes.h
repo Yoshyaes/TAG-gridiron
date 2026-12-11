@@ -45,8 +45,16 @@ struct FTagMotionMatchNode : public FAnimNode_BlendStack_Standalone
 	bool bUseInertialBlend = false;
 	bool bResetOnBecomingRelevant = true;
 	bool bShouldSearch = true;
+	// (P5, -TagRoleSets: searched first - a pick from them under PriorityMaxCost is taken, else the lower of theirs and the
+	// general search's; none, or PriorityMaxCost 0, searches as before)
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<const UPoseSearchDatabase>> PriorityDatabases;
+	float PriorityMaxCost = 0.f;
 
 	void SetDatabasesToSearch(TConstArrayView<UPoseSearchDatabase*> InDatabases, EPoseSearchInterruptMode InterruptMode);
+	/** (P5, -TagMMSeed) Just initialized: the blend stack holds Asset at Time, the search state empty - its first pick
+	 *  blends from that pose (BlendTime) rather than popping in, and the becoming-relevant reset leaves it be. */
+	void SeedFrom(const FAnimationUpdateContext& Context, UAnimationAsset* Asset, float Time);
 	const FMotionMatchingState& GetMotionMatchingState() const { return MotionMatchingState; }
 
 	// FAnimNode_Base / asset player interface (the folded ones answer the engine node's defaults)
@@ -70,6 +78,7 @@ private:
 	EPoseSearchInterruptMode NextUpdateInterruptMode = EPoseSearchInterruptMode::DoNotInterrupt;
 	FPoseSearchEvent EventToSearch;
 	TArray<FPoseSearchInteractionAvailability> Availabilities;
+	bool bSeeded = false;
 };
 
 USTRUCT()
