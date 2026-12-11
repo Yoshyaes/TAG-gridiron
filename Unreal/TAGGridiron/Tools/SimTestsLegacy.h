@@ -636,9 +636,10 @@ inline void registerLegacyTests() {
     check(outWrong == 0, std::to_string(outWrong) + " CPU passes whose first play was not the commitment standing at the ball");
   });
 
-  // EXPECTED FAIL (2026-12-10, a finding): 10 games, 212307 carrier steps on his feet; 1 pulled - the RB carrier 0.61 yd in
+  // (passes since the merged defaults of 2026-12-11, the mark lifted; the finding it was marked for, cause never traced:)
+  // 2026-12-10: 10 games, 212307 carrier steps on his feet; 1 pulled - the RB carrier 0.61 yd in
   // one step (36.4 yd/s, top 10.4) toward the RE in a block scene at 1.63 s of gun_trey__trap (seed 4103). Cause not traced
-  tLegacy("legacy #1: the carrier is never pulled into a tackle or a block - on his feet he moves no faster than his legs toward anyone", true, [] {
+  tLegacy("legacy #1: the carrier is never pulled into a tackle or a block - on his feet he moves no faster than his legs toward anyone", false, [] {
     // every step of a ball carrier on his feet and his own (not in a tackle's capture, not laid out, not engaged): his
     // displacement toward each defender within 3 yd is no more than his top speed allows; a body can push him away, never
     // pull him in. And his whole step: no faster than his top speed + a collision's give (1.5 x).

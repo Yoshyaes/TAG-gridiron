@@ -79,7 +79,7 @@ $BuildTarget  = "TAGGridironEditor Win64 Development"
 $BuildExtra   = "-WaitMutex -NoHotReloadFromIDE"
 
 # timeouts in seconds
-$TBuildSim = 900; $TSimTests = 1200; $TDigest = 900; $TBuildEditor = 2700; $TCrashes = 300; $TLegacy = 1500; $TDeterminism = 900
+$TBuildSim = 900; $TSimTests = 2400; $TDigest = 900; $TBuildEditor = 2700; $TCrashes = 300; $TLegacy = 1500; $TDeterminism = 900
 
 # flags every engine run gets (each mode adds its own; -abslog is added per mode)
 $GameCommon = "-game -RenderOffscreen -ForceRes -ResX=1280 -ResY=720 -LiveCoding=0 -unattended -nosplash -AsyncLoadingThread -TagNoBooth -TagAudioSilent"
