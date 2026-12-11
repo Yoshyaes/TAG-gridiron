@@ -6,8 +6,10 @@
 #include "Game/PassPlan.h"
 #include "Game/TacklePlan.h"
 #include "Game/BlockPlan.h"
+#include "Game/MatchVision.h"
 #include "Game/TagResult.h"
 #include "Game/TagLatency.h"
+#include "Game/TagDifficulty.h"
 #include "Misc/ScopeExit.h"
 #include "HAL/FileManager.h"
 #include "Async/Async.h"
@@ -2440,6 +2442,7 @@ void AMatchDirector::StartMatch(int HomeIdx, int AwayIdx, bool bUserPlays, bool 
 	O.weather = W;
 	if (bUserPlays) O.userTeam = bUserHome ? tag::TeamKey::Home : tag::TeamKey::Away;
 	O.abilities = !FParse::Param(FCommandLine::Get(), TEXT("TagNoAbilities"));  // (Superstar / X-Factor abilities: A/B)
+	O.skill = TagDifficulty::Current(); // (Settings > Difficulty: the CPU's calls and reads, the player's tackle window; never a rating)
 	Game = std::make_unique<tag::Game>(Home, Away, O);
 	FPassPlan::Of(this).NewMatch(); // (the catch captures shown in this match: none yet)
 	BroadcastSeed = O.seed.value_or(0u); // (the presentation's tie-breaks: the same game, the same shots for the same saved history)
@@ -2962,7 +2965,7 @@ void AMatchDirector::Next()
 		return;
 	}
 	LastQ = G.q;
-	if (G.phase != tag::GamePhase::Scrimmage) bHurryNext = bSpikeNext = false; // (a kick or a try: the tempo was for a down)
+	if (G.phase != tag::GamePhase::Scrimmage) bHurryNext = bSpikeNext = bNoHuddleNext = false; // (a kick or a try: the tempo was for a down)
 	if (G.phase == tag::GamePhase::Kickoff)
 	{
 		if (G.clock <= 0)
@@ -3098,6 +3101,7 @@ void AMatchDirector::Next()
 		HudRunoff = HudRunoffLeft;
 		bPlayClockOn = true;
 	}
+	PaceNoteClock(ClockBefore, bPlayClockAdmin); // (the accelerated clock and the beats: Game/MatchPace.cpp)
 	// the two-minute warning: the clock stopped at 2:00 - the break, as at the end of a quarter, before the next call
 	if ((G.q == 2 || G.q == 4) && G.twoMin[G.q] && !bTwoMinShown[G.q] && G.phase == tag::GamePhase::Scrimmage)
 	{
@@ -3142,7 +3146,7 @@ void AMatchDirector::Next()
 			if (C == tag::FourthDownCall::Punt) return DoPunt();
 			if (C == tag::FourthDownCall::Fg) return DoFG();
 		}
-		else if ((G.q == 2 || G.q >= 4) && G.clock <= 6 && 100 - G.ballOn + 17 <= 56 && G.margin() >= -3)
+		else if (G.cpuKickNow()) // (the end of a half: Sim/Situational.cpp)
 			return DoFG();
 	}
 	bTwoPoint = false;
@@ -3153,6 +3157,7 @@ void AMatchDirector::CallPlays(bool bTwo)
 {
 	tag::Game& G = *Game;
 	State = EMatchState::Call;
+	PaceCallUp(); // (the beats, the tempo: Game/MatchPace.cpp)
 	if (Overlay) Overlay->SetHint(TEXT("")); // (the post-play's hurry-up / spike line)
 	// the play's sim goes, the men stay where the whistle (and the jog since) left them, in the huddle or on the way
 	Between.clear();
@@ -3280,7 +3285,9 @@ void AMatchDirector::CallPlays(bool bTwo)
 	};
 	if ((UserOff() || TempoTest()) && !bTwo && G.phase == tag::GamePhase::Scrimmage && (bHurryNext || bSpikeNext) && !bMulti)
 	{
-		// hurry up: no huddle - the last play called again, at the line now; or the spike
+		// hurry up: no huddle - the last play called again, at the line now; or the spike (SQUARE held: the quick-call
+		// strip at the line instead, Game/MatchPace.cpp)
+		if (PaceQuickCall()) return;
 		const tag::OffPlay* Op = bSpikeNext ? tag::playById("spike") : LastUserPlay;
 		const bool bSpk = bSpikeNext;
 		bHurryNext = bSpikeNext = false;
@@ -3289,7 +3296,7 @@ void AMatchDirector::CallPlays(bool bTwo)
 		Overlay->Toast(bSpk ? TEXT("SPIKE") : FString::Printf(TEXT("HURRY UP  -  %s"), UTF8_TO_TCHAR(Op->name.c_str())).ToUpper());
 		return Finish(Op, G.cpuDefense(*Op));
 	}
-	bHurryNext = bSpikeNext = false;
+	bHurryNext = bSpikeNext = bNoHuddleNext = false;
 	if (bPadPlayTest && !bTwo)
 	{
 		// (the pad test's calls: a run for the user's offense, Cover 3 for his defense; a deep pass - Spread Verts, its flights
@@ -3412,7 +3419,7 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 	const double SubMax = bRealClock && bPlayClockOn ? FMath::Max(0.0, (PlayClockF - 4.0) * 4.2) : 32.0;
 	// (substitutions, a few men: a whole unit coming on - the offense after a kickoff - takes its spots as before; the
 	// quarterback walking 25 yd on from the sideline had no audible to play at the line)
-	int32 SubsComing = 0;
+	int32 SubsComing = 0, SubsJogged = 0;
 	for (const tag::Ent* E : Sim->ents) SubsComing += From.count(E->p) ? 0 : 1;
 	for (tag::Ent* E : Sim->ents)
 	{
@@ -3421,12 +3428,14 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 		{
 			// a substitute (not on the field for the last play): in from his sideline (MatchBroadcast.cpp; -TagNoSubJog)
 			tag::V2 SubFrom;
-			if (From.size() >= 11 && SubsComing <= 6 && !bSetAfterBreak && SubEntrySpot(E, SubMax, SubFrom))
+			// (a whole unit, after a punt, a turnover or a score, jogs on the same way: TagPaceClock::SubsJogLimit)
+			if (From.size() >= 11 && SubsComing <= TagPaceClock::SubsJogLimit() && !bSetAfterBreak && SubEntrySpot(E, SubMax, SubFrom))
 			{
 				const double Ds = tag::dist(SubFrom, E->pos);
 				Sim->walkFrom(E, SubFrom);
 				Far = FMath::Max(Far, Ds);
 				++Walkers;
+				++SubsJogged;
 			}
 			continue;
 		}
@@ -3467,14 +3476,16 @@ void AMatchDirector::StartPresnap(const tag::OffPlay* Op, const tag::DefCall* Dc
 	const TagBind::FScope HintScope(US && *US == tag::Side::Off ? TagBind::ECtx::Passing : US ? TagBind::ECtx::Defense : TagBind::ECtx::None);
 	if (PadUI())
 		Overlay->SetHint(PadHint(US && *US == tag::Side::Off ? TEXT("Throw: hold the receiver's button bullet, tap it lob, tap twice pump fake    L1 high   L2 low    R3 throw away    R2 sprint")
-			: US ? TEXT("Defending    CIRCLE switch    R2 sprint    SQUARE dive tackle    R-STICK up hit stick / down cut    TRIANGLE (ball in air) play the ball")
+			: US ? TEXT("Defending    CIRCLE switch    R2 sprint    SQUARE dive tackle    R-STICK up hit stick / down cut / left lunge / right wrap    TRIANGLE (ball in air) play the ball")
 			: TEXT("CREATE camera    OPTIONS pause")));
 	else
 		Overlay->SetHint(TagBind::TranslateHint(US && *US == tag::Side::Off ? TEXT("Throw: the receiver's key 1-5 bullet (SHIFT lob, CTRL high, ALT low)   P pump fake   T throw away   WASD move")
-			: US ? TEXT("Defending   TAB switch player   WASD move   SPACE dive tackle   F hit stick   V cut   (rushing: J finesse, K power)")
+			: US ? TEXT("Defending   TAB switch player   WASD move   SPACE dive tackle   F hit stick   V cut   Z lunge   B wrap   (rushing: J finesse, K power)")
 			: TEXT("1/2/4 game speed   C camera   ESC pause"), false));
 	BeginPresnapUI();
 	PlanWalkUp(Timer * Speed);
+	if (SubsComing > 6 && From.size() >= 11) { ++PaceSt.UnitChanges; PaceSt.UnitJoggers += SubsJogged; PaceSt.UnitPlaced += SubsComing - SubsJogged; } // (counted for the pace summary)
+	PaceBeginAccel(static_cast<float>(FMath::Min(6.0, Far / 4.2 + 0.7))); // (the accelerated clock over the walk-up: Game/MatchPace.cpp)
 	SyncPlay(0.f, 1.f);
 }
 
@@ -3802,6 +3813,7 @@ void AMatchDirector::OnPlayDead()
 	HudPreRun = 0.0;
 	// (from the result: the game's own clock flag is set when the play is applied, later)
 	bPreRun = Game && !R.incomplete && !R.outOfBounds && !R.td && !R.turnover && !R.safety && Game->tempo() != tag::Tempo::Hurry;
+	PaceAtWhistle(R); // (the beats from here to the snap, a CPU offense's tempo: Game/MatchPace.cpp)
 	// the broadcast at the whistle: who made the play (the ball carrier on a score, takeaway or big gain; the sacker),
 	// whether it earns a replay, the lead shot (Game/MatchBroadcast.cpp; -TagShotsOld: the one cut-in as before)
 	{
@@ -5134,6 +5146,7 @@ void AMatchDirector::WarmMatchAssets()
 {
 	for (const TCHAR* N : PreFlagClips) WarmClip(FString::Printf(TEXT("/Game/TAG/AnimH/Pack/PrePlay/%s.%s"), N, N));
 	WarmPresnapAssets(); // (the hard counts, the play art: Game/MatchPresnap.cpp)
+	PaceWarmAssets(); // (pre-snap life and the cadences: Game/MatchPace.cpp)
 }
 
 void AMatchDirector::CapturePrev()
@@ -5203,9 +5216,10 @@ void AMatchDirector::ReadTempoInput(float Dt)
 		if (Overlay) Overlay->Toast(TEXT("SPIKE THE BALL"));
 		UE_LOG(LogTemp, Display, TEXT("TAG user asks for the spike"));
 	}
+	PaceReadNoHuddle(Dt, PC); // (SQUARE held: no huddle, the quick call at the line - Game/MatchPace.cpp)
 	// the choices, said while they can be made (the clock running, or always once the half is in its last two minutes)
 	if (Overlay && State == EMatchState::Post && !bHurryNext && !bSpikeNext)
-		Overlay->SetHint(bPadActive ? PadHint(TEXT("Hold CROSS: hurry up     Hold TRIANGLE: spike")) : FString(TEXT("Hold N: hurry up     Hold B: spike")));
+		Overlay->SetHint(bPadActive ? PadHint(TEXT("Hold CROSS: hurry up     Hold SQUARE: no huddle     Hold TRIANGLE: spike")) : FString(TEXT("Hold N: hurry up     Hold H: no huddle     Hold B: spike")));
 }
 
 void AMatchDirector::BeginBreak(const FString& Title, const FString& Sub, float Secs)
@@ -5360,6 +5374,8 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 	// ---- the blocks as the sim commits them (Game/BlockPlan.h): each scene's men pinned to their parts of its capture on the
 	// sim's clock and path, a still pass rep on the two-man stand-off loop - after the tackles (a tackle's capture has priority)
 	FBlockPlan::Of(this).Tick(*this, Dt, Alpha);
+	// ---- the user's quarterback's cone of vision on the turf (Game/MatchVision.h)
+	FMatchVision::Of(this).Tick(*this, Dt);
 	for (tag::Ent* E : Sim->ents)
 	{
 		const FVector2D* PV = nullptr;
@@ -5819,7 +5835,7 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 				const bool bPrimedPlaying = (PrimedSerial == Sim->serial && PrimedCatcher == Ev.a && (!bSweep || R->OneShotClipT() >= 0.f)) || FPassPlan::Of(this).Owns(Ev.a);
 				if (!bPrimedPlaying && !(KickCatchSerial == Sim->serial && Sim->cfg.kick))
 					R->PlayCatch(static_cast<float>(Bc.pos.z * YD), static_cast<float>(SpeedIn * YD), BallVelC, Side,
-						ToWorld(Bc.pos.x, Bc.pos.y, Dir, Bc.pos.z), bContested, bAggroCatch && Ev.a->side == tag::Side::Off, bSweep ? 0.f : -1.f);
+						ToWorld(Bc.pos.x, Bc.pos.y, Dir, Bc.pos.z), bContested, Sim->ball.fcPlay == tag::BallPlay::Aggressive && Sim->ball.fcPlayBy == Ev.a, bSweep ? 0.f : -1.f);
 			}
 		}
 	}
@@ -6461,6 +6477,12 @@ void AMatchDirector::SyncPlay(float Dt, float Alpha)
 			// (the quarterback in the pocket: his eyes on the man he throws to in the wind-up, before it on the read he is on -
 			// PlaySim::qbLook, the man the zones read his eyes by)
 			else if (F.bHasBall && E == Sim->qb && Sim->pendingThrow && Sim->pendingThrow->tgt) F.LookWorld = AthOf(Sim->pendingThrow->tgt)->BoneWorld(TEXT("head"));
+			// (his eyes, where the sim has them on: Sim/QBVision.cpp - 15 yd out along his gaze, at a man's head height)
+			else if (F.bHasBall && E == Sim->qb && Sim->qbEyes.on && Sim->isLive())
+			{
+				const tag::V2 G = Sim->visPoint(15.0);
+				F.LookWorld = ToWorld(G.x, G.y, Dir) + FVector(0, 0, 170);
+			}
 			else if (F.bHasBall && E == Sim->qb && Sim->qbLook && Sim->isLive()) F.LookWorld = AthOf(Sim->qbLook)->BoneWorld(TEXT("head"));
 			else if (Holder && Holder != E) F.LookWorld = AthOf(Holder)->BoneWorld(TEXT("spine_04"));
 			else F.LookWorld = Me + A->GetActorForwardVector() * 1500.f + FVector(0, 0, 160);
@@ -7770,11 +7792,13 @@ void AMatchDirector::ReadUserInputSlot()
 	// the pad's pass starts on the press (Game/MatchFeel.cpp: the windup as the button goes down, the pass settled during
 	// it); -TagThrowOnRelease: the old timing below, the press only counted to the windup
 	const bool bOldThrow = TagFeel::ThrowOnRelease();
-	FeelThrow(PC, ModStyle, bOldThrow);
+	// the quarterback's eyes (Game/MatchVision.h): the right stick / , . move them; L3 / Z held, a receiver's button is a look
+	const bool bLookOnly = FMatchVision::Of(this).ReadInput(*this, PC);
+	if (!bLookOnly) FeelThrow(PC, ModStyle, bOldThrow);
 	for (int i = 0; i < 5; ++i)
 	{
 		// the keyboard throws at once: a bullet (SHIFT lob, CTRL high, ALT low)
-		if (P.user != P.qb) break; // (the receivers' buttons are the quarterback's: a player on a receiver has his own)
+		if (P.user != P.qb || bLookOnly) break; // (the receivers' buttons are the quarterback's: a player on a receiver has his own)
 		if (PC->WasInputKeyJustPressed(Nums[i]))
 			ThrowTo(i, PC->IsInputKeyDown(EKeys::LeftShift) ? 1 : PC->IsInputKeyDown(EKeys::LeftControl) ? 2 : PC->IsInputKeyDown(EKeys::LeftAlt) ? 3 : 0);
 		// the pad, Madden's way: the receiver's button held is a bullet, tapped a lob / touch, tapped twice a pump fake
@@ -7799,6 +7823,17 @@ void AMatchDirector::ReadUserInputSlot()
 	if (PC->WasInputKeyJustPressed(EKeys::P) && P.ball.holder == P.qb && !P.passThrown) P.input.pumpFake = true;
 	// throw it away (Madden: R3; keyboard T)
 	if (PC->WasInputKeyJustPressed(EKeys::Gamepad_RightThumbstick) || PC->WasInputKeyJustPressed(EKeys::T)) P.input.throwAway = true;
+	// the zone read: L3 (keyboard K) in the window before the read at the mesh keeps it; no press, the back has it
+	// (PlaySim::optionWindow, Sim/Carrier.h)
+	if (P.user && P.user == P.qb && (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftThumbstick) || PC->WasInputKeyJustPressed(EKeys::K))) P.input.optionKeep = true;
+	{
+		static unsigned long long OptionHintSerial = 0;
+		if (Overlay && P.optionWindow() && OptionHintSerial != P.serial)
+		{
+			OptionHintSerial = P.serial;
+			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("L3 keep it   (no press: hand off)")) : TagBind::TranslateHint(TEXT("K keep it   (no press: hand off)"), false));
+		}
+	}
 	// SPACE jukes (with the ball) and dives (on defense); on the pad SQUARE dives for the tackle (Madden)
 	const bool bDefUser = P.user && P.user->side == tag::Side::Def;
 	const bool bKeyAction = PC->WasInputKeyJustPressed(EKeys::SpaceBar);
@@ -7881,7 +7916,8 @@ void AMatchDirector::ReadUserInputSlot()
 					WantSide = Lat >= 0 ? 1 : -1;
 				}
 			}
-			else if (bDefender && !bRushing) Want = RY > 0.f ? tag::Move::Hit : tag::Move::Cut;
+			// (the tackle stick, four ways: up the hit stick, down the cut, left the lunge, right the wrap)
+			else if (bDefender && !bRushing) Want = FMath::Abs(RX) > FMath::Abs(RY) ? (RX < 0.f ? tag::Move::Lunge : tag::Move::Wrap) : RY > 0.f ? tag::Move::Hit : tag::Move::Cut;
 		}
 		if (bCarrier && Labels.empty())
 		{
@@ -7889,6 +7925,9 @@ void AMatchDirector::ReadUserInputSlot()
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right) || PC->WasInputKeyJustPressed(EKeys::R)) Want = tag::Move::Spin;
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top) || PC->WasInputKeyJustPressed(EKeys::V)) Want = tag::Move::Hurdle;
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) Want = tag::Move::StiffArm; // (Madden: CROSS)
+			// L2 / SHIFT: the stutter, the set-up for the next move (Sim/Carrier.h; while he can still throw they are the low
+			// pass and the lob)
+			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftTrigger) || PC->WasInputKeyJustPressed(EKeys::LeftShift)) Want = tag::Move::Stutter;
 		}
 		if (bCarrier)
 		{
@@ -7901,6 +7940,16 @@ void AMatchDirector::ReadUserInputSlot()
 		{
 			if (PC->WasInputKeyJustPressed(EKeys::F)) Want = tag::Move::Hit;
 			if (PC->WasInputKeyJustPressed(EKeys::V)) Want = tag::Move::Cut;
+			if (PC->WasInputKeyJustPressed(EKeys::Z)) Want = tag::Move::Lunge;
+			if (PC->WasInputKeyJustPressed(EKeys::B)) Want = tag::Move::Wrap;
+		}
+		// a stiff arm takes the side the left stick leans to (his arm that way: at the tackler a shove, away a throw-by);
+		// the stick in the middle leaves it to the sim (toward the man)
+		if (bCarrier && Want == tag::Move::StiffArm && WantSide == 0 && tag::len(P.input.move) > 0.5)
+		{
+			const tag::V2 Fd = U->speed() > 0.5 ? tag::norm(U->vel) : tag::V2{U->side == tag::Side::Off ? 1.0 : -1.0, 0.0};
+			const double Lat = tag::dot(P.input.move, tag::V2{-Fd.y, Fd.x});
+			if (FMath::Abs(Lat) > 0.35) WantSide = Lat > 0 ? 1 : -1;
 		}
 		if (bMoveShot && bCarrier)
 		{
@@ -7923,21 +7972,14 @@ void AMatchDirector::ReadUserInputSlot()
 		if (bCarrier && !bCarrierHint && Overlay)
 		{
 			bCarrierHint = true;
-			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("R2 sprint    R-STICK up truck   left / right / back juke    CROSS stiff arm    CIRCLE spin    TRIANGLE hurdle"))
-				: TagBind::TranslateHint(TEXT("F truck   G stiff arm   Q / E juke   R spin   V hurdle   SPACE juke"), false));
+			Overlay->SetHint(PC.IsPad() ? PadHint(TEXT("R2 sprint    R-STICK up truck   left / right / back juke    CROSS stiff arm    CIRCLE spin    TRIANGLE hurdle    L2 stutter"))
+				: TagBind::TranslateHint(TEXT("F truck   G stiff arm   Q / E juke   R spin   V hurdle   SPACE juke   SHIFT stutter"), false));
 		}
 	}
-	// the aggressive catch: TRIANGLE / Y held while our pass is in the air
-	if (P.ball.mode == tag::BallMode::Air && P.user && P.user->side == tag::Side::Off)
-	{
-		if (PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Top) || PC->IsInputKeyDown(EKeys::Y)) bAggroCatch = true;
-	}
-	else if (P.ball.mode == tag::BallMode::Held && P.ball.holder == P.qb) bAggroCatch = false;
-	// and the press is the man's play on the ball, either side (UserInput::playBall: the sim re-commits the pass's play to
-	// him if he can get his hands to it - the pass plan re-reads it, Game/PassPlan.h)
-	if (P.ball.mode == tag::BallMode::Air && P.user && P.user != P.ball.thrower &&
-		(PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top) || PC->WasInputKeyJustPressed(EKeys::Y)))
-		P.input.playBall = true;
+	// the press for the ball in the air is the man's play on it, either side: a catch type, a swat or a pick
+	// (UserInput::playBall / ballPlay: the sim re-commits the pass's play to him if he can get his hands to it - the pass
+	// plan re-reads it, Game/PassPlan.h; the buttons in Game/TagBallPlay.cpp)
+	ReadBallPlay(PC);
 	// (the quarterback's L1 is the high pass, not a switch: it took him off the quarterback with the ball in his hands)
 	// the switch follows the ball, the button held with the stick picks the man that way, and the stick does not steer
 	// the new man for a beat (Game/MatchFeel.cpp; -TagSwitchOld: the sim's nearest-the-ball switch, as it was)
@@ -8187,6 +8229,7 @@ void AMatchDirector::Tick(float Dt)
 				PlayClockF = FMath::Max(PlayClockF, FMath::Min(10.f, PlayClockF + Dt));
 			if (State == EMatchState::Post || State == EMatchState::Wait) { if (bPreRun && Game) HudPreRun = FMath::Min(HudPreRun + Dt, FMath::Max(0.0, Game->clock)); } // (never past 0:00)
 			else if (bClockLive && Game) HudRunoffLeft = FMath::Max(HudRunoffLeft - Dt, -FMath::Max(0.0, Game->clock - 1.0));
+			PaceTickAccel(Dt); // (the accelerated clock over the walk-up: Game/MatchPace.cpp)
 			// the user's offense let it run out: delay of game (not on a try)
 			if (PlayClockF <= 0.f && UserOff() && !bTwoPoint && (State == EMatchState::Call || State == EMatchState::Presnap)
 				&& Game && Game->phase == tag::GamePhase::Scrimmage)
@@ -8424,6 +8467,7 @@ void AMatchDirector::Tick(float Dt)
 		PresnapClock += SDt;
 		// (the play's jet motion runs through the set: the clock counts on while he is on his way)
 		SetClock = Sim->walking() && !Sim->setButMotion() ? 0.f : SetClock + SDt;
+		PaceTickPresnap(SDt); // (pre-snap life, the CPU cadence: Game/MatchPace.cpp)
 		// the rolled pre-snap foul: once the men are set at the line (and before anyone can snap it - the user's snap
 		// press draws it too, as a jump on the cadence does)
 		if (PendingPreFlag && !Sim->walking() && (SetClock >= PreFlagAt || (UserOff() && bSnapKey && PreMode == EPre::Base && !bPreConsumed)))
@@ -8439,11 +8483,13 @@ void AMatchDirector::Tick(float Dt)
 		if ((Timer <= 0 && (bCpuSet || bStuck) && !(BoothHold() && !UserOff())) || (UserDef() && !UserOff() && PresnapClock > 25.f && (bCpuSet || bStuck)) ||
 			(bRealClock && !UserOff() && PlayClockF <= 1.5f && (bCpuSet || bStuck)) || // a CPU offense beats the play clock
 			((bCallShot || bMoveShot) && PresnapClock > 4.f && bCpuSet) ||
+			PaceChewSnap() || // (chew clock: the last safe second)
 			(UserOff() && bSnapKey && !bMenu && !bPreConsumed && !Sim->walking()))
 		{
 			EndPresnapUI();
 			BroadcastAtSnap(); // (a man going off still on the field is put away; 11 a side checked: MatchBroadcast.cpp)
 			State = EMatchState::Live;
+			PaceAtSnap(); // (the rest of the accelerated clock, the beats logged: Game/MatchPace.cpp)
 			SyncRealClock();
 			HudRunoffLeft = 0.0; // the snap: the scorebug clock is the game's again
 			bPlayClockOn = false;

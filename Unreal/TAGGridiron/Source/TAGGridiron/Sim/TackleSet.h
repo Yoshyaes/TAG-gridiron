@@ -8,7 +8,8 @@
 //      tackler's approach bearing (45 deg bins) and the carrier's speed (3 m/s bands): the first of every bucket, then
 //      each bucket's in proportion to its size; within a bucket farthest-first over the spot's forward distance, bearing
 //      and speed, from a seeded start (the draw rotates per quarter)
-//   left out: the stumbles (not the sim's commits), captures without a tackler, and any whose men's pelvis paths jump
+//   3. with stumbles in play (Tune::stumbleP), the ones that keep the carrier up, last
+//   left out: the stumbles otherwise (not the sim's commits), captures without a tackler, and any whose men's pelvis paths jump
 //   (a step over 15 m/s between the 10 Hz samples: a tracking glitch the pinned body would follow)
 #include <algorithm>
 #include <cmath>
@@ -51,8 +52,13 @@ inline bool capCommittable(const Cap& c) {
   return c.kind != Stumble && setHasMan(c.t) && !(tk && c.spotT > kSetMaxSpotT) && !(tk && setHasMan(c.c) && c.c.downT >= 0 && c.c.downT < kSetMinDownT);
 }
 
-/** Capture indices in load order for a draw (see the top of the file). */
-inline std::vector<int> loadOrder(int seed) {
+/** A stumble the sim can commit to a carrier (Tune::stumbleP, Tackle.cpp stumbleFor): his part there, and it keeps him on
+ *  his feet. */
+inline bool stumbleCommittable(const Cap& c) { return c.kind == Stumble && setHasMan(c.c) && c.c.downT < 0; }
+
+/** Capture indices in load order for a draw (see the top of the file). withStumbles: the stumbles the sim can commit after
+ *  all of it (with Tune::stumbleP in play: the last share, as memory allows). */
+inline std::vector<int> loadOrder(int seed, bool withStumbles = false) {
   std::vector<int> out;
   // the few: every sack, the whiffs, the clean gangs
   for (int k : {static_cast<int>(Sack), static_cast<int>(Whiff), static_cast<int>(Gang)})
@@ -114,6 +120,9 @@ inline std::vector<int> loadOrder(int seed) {
   }
   std::stable_sort(keyed.begin(), keyed.end());
   for (const auto& kv : keyed) out.push_back(kv.second);
+  if (withStumbles)
+    for (int i = 0; i < kNumCaps; i++)
+      if (stumbleCommittable(kCaps[i]) && capClean(kCaps[i])) out.push_back(i);
   return out;
 }
 

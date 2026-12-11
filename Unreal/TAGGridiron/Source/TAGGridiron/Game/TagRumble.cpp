@@ -28,6 +28,7 @@ namespace
 		case ETagRumble::TackleTaken: return {0.6f, 0.3f, 150.f, 1, 0.f, false};
 		case ETagRumble::BigHitGiven: return {1.f, 0.7f, 220.f, 1, 0.f, false};
 		case ETagRumble::BigHitTaken: return {0.9f, 0.8f, 250.f, 1, 0.f, false};
+		case ETagRumble::PressTick: return {0.f, 0.45f, 35.f, 1, 0.f, false};
 		case ETagRumble::SackGiven: return {0.85f, 0.55f, 200.f, 1, 0.f, false};
 		case ETagRumble::SackTaken: return {0.8f, 0.6f, 200.f, 1, 0.f, false};
 		case ETagRumble::Catch: return {0.f, 0.35f, 45.f, 1, 0.f, false};
@@ -89,6 +90,7 @@ const TCHAR* FTagRumble::Name(ETagRumble Fx)
 	case ETagRumble::TackleTaken: return TEXT("tackle_taken");
 	case ETagRumble::BigHitGiven: return TEXT("bighit_given");
 	case ETagRumble::BigHitTaken: return TEXT("bighit_taken");
+	case ETagRumble::PressTick: return TEXT("press_tick");
 	case ETagRumble::SackGiven: return TEXT("sack_given");
 	case ETagRumble::SackTaken: return TEXT("sack_taken");
 	case ETagRumble::Catch: return TEXT("catch");

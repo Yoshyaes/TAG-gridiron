@@ -17,6 +17,8 @@
 #include "Game/TagContact.h"
 #include "Game/TagFeel.h"
 #include "Game/TagBroadcast.h"
+#include "Game/TagBallPlay.h"
+#include "Game/MatchPace.h"
 #include "MatchDirector.generated.h"
 
 struct FTagBcState;
@@ -433,8 +435,11 @@ private:
 	FDelegateHandle PostTickHandle;
 	bool bOverlayDue = false;
 	bool bRushHint = false;
-	/** The aggressive catch: TRIANGLE (Y) held while the pass is in the air - the catch goes up for the spectacular one. */
-	bool bAggroCatch = false;
+	/** The user's press for a pass in the air (catch type, swat, pick) and the cue that grades it (Game/TagBallPlay.cpp;
+	 *  the aggressive catch's spectacular captures follow the sim's committed Ball::fcPlay). */
+	FTagBallPlayUI BallPlayUI;
+	void ReadBallPlay(const FTagReader& PC);
+	bool BallPlayCue(struct FHighlightCue& Cue, APlayerController* PC);
 	/** The catch started early (a beat before the ball arrives) this play, and by whom: the catch event does not restart it. */
 	unsigned long long PrimedSerial = 0;
 	unsigned long long HandoffSerial = 0; // (the two-man handoff started this play)
@@ -579,6 +584,23 @@ private:
 	bool bHurryNext = false, bSpikeNext = false;
 	float HurryHoldT = 0.f, SpikeHoldT = 0.f;
 	void ReadTempoInput(float Dt);
+	/** Pace and flow between the plays (Game/MatchPace.cpp): the accelerated clock, the beats logged, the no-huddle's
+	 *  quick call (SQUARE held after the whistle) and chew clock, pre-snap life and the CPU cadence. */
+	FTagPaceState PaceSt;
+	bool bNoHuddleNext = false;
+	float NoHuddleHoldT = 0.f;
+	void PaceAtWhistle(const tag::PlayResult& R);
+	void PaceNoteClock(double ClockAtWhistle, bool bAdmin);
+	void PaceCallUp();
+	void PaceBeginAccel(float WalkSecs);
+	void PaceTickAccel(float Dt);
+	void PaceTickPresnap(float Dt);
+	bool PaceChewSnap() const;
+	void PaceAtSnap();
+	void PaceLogSummary();
+	void PaceReadNoHuddle(float Dt, class APlayerController* PC);
+	bool PaceQuickCall();
+	void PaceWarmAssets();
 	FVector CamPos = FVector(4572, 6000, 2500);
 	FVector CamLook = FVector(4572, 0, 0);
 	FVector IdleFocus = FVector(4572, 0, 0);
@@ -1099,4 +1121,5 @@ private:
 	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
 	friend class FBlockPlan;       // (the blocks as the sim commits them: Game/BlockPlan.h)
 	friend class FTacklePlan;      // (the tackles as the sim commits them: Game/TacklePlan.h)
+	friend class FMatchVision;     // (the quarterback's eyes: his look read in, the cone drawn - Game/MatchVision.h)
 };

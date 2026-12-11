@@ -32,6 +32,11 @@ struct FTagLocoSwitchNode : public FAnimNode_Base
 	FPoseLink Match;
 	bool bMatch = false;
 	bool bWasMatch = false; // re-initialize the matching branch when it becomes active (no stale root offset)
+	// (P5, -TagMMSeed: the matching branch, re-initialized, starts from the clip's pose - its blend stack holding the clip
+	// at its time - so its first pick blends from it in the graph rather than popping in; set by the proxy each update)
+	FTagMotionMatchNode* SeedNode = nullptr;
+	UAnimationAsset* SeedAsset = nullptr;
+	float SeedTime = 0.f;
 
 	virtual void Initialize_AnyThread(const FAnimationInitializeContext& Context) override;
 	virtual void CacheBones_AnyThread(const FAnimationCacheBonesContext& Context) override;
@@ -196,6 +201,9 @@ public:
 
 	TArray<UPoseSearchDatabase*> Databases;
 	int32 DbSerial = 0;
+	// (P5, -TagRoleSets: his role's sets, searched first - a pick under PriorityMaxCost taken; Render/TagRoleSets.h)
+	TArray<UPoseSearchDatabase*> PriorityDatabases;
+	float PriorityMaxCost = 0.f;
 
 protected:
 	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;

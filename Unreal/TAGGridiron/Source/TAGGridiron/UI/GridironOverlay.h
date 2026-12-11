@@ -104,6 +104,10 @@ struct FUserMarkerUI
 	 *  RefusedA 0..1 as it fades. */
 	FString Refused;
 	float RefusedA = 0.f;
+	/** The pill's fill and words: grey for a refused press, the band's colour for a press graded at its contact
+	 *  (Sim/ContactGrade.h: "PERFECT  -  GLANCING   72%"). */
+	FLinearColor PillTint = FLinearColor(0.16f, 0.17f, 0.19f);
+	FLinearColor PillText = FLinearColor(0.72f, 0.74f, 0.78f);
 };
 
 /** The local players' colours (P1 blue, P2 red, P3 green, P4 gold): their markers, their lobby cards. */
@@ -204,6 +208,8 @@ public:
 	/** Multiplayer: the player making this call ("P2 CALLING  -  PS5 CONTROLLER") and his colour; empty: none shown. */
 	void SetCallWho(const FString& S, const FLinearColor& C) { CallWho = S; CallWhoColor = C; }
 	void ShowPatChoice(std::function<void(bool)> Done);
+	/** The no-huddle's quick-call strip (UI/QuickCall.cpp): a short list over the field at the line, Done(index). */
+	void ShowQuickCall(const TArray<FString>& Labels, const TArray<FString>& Subs, std::function<void(int32)> Done);
 	void ShowPause(std::function<void()> Resume, std::function<void()> SimToEnd, std::function<void()> Quit);
 	/** The settings screen (commentary captions, ...); Back returns to whatever opened it. */
 	void ShowSettings(std::function<void()> Back);

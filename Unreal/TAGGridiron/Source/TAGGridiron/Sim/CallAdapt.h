@@ -58,6 +58,9 @@ int runFamily(const OffPlay& p);
 const char* runFamilyName(int f);
 /** The CPU run call's factor for a family (1 with CallTune::runMix 0). */
 double runFamilyW(int f);
+/** The league's own mix (kPrior / kDefPrior): a kind of call's share in a situation, offense and defense. */
+double leaguePrior(int sit, int cls);
+double leagueDefPrior(int sit, int fam);
 /** kMatch: what a kind of offensive call gains against a kind of defensive call beyond its average (EPA a play). */
 double matchupEpa(int cls, int fam);
 /** The same for one concept (conceptKey), measured on its own plays: only the edges past two standard errors (the rest
@@ -114,7 +117,9 @@ struct DefRead {
   int spamN = 0, spamYds = 0;
   int formN = 0, formRun = 0;           // calls from this formation, of them runs
 };
-DefRead readOffense(const Tendency& off, int sit, const std::string& formation);
+/** prior: what this offense is expected to call before it has shown anything (TeamProfile.h offPriorFor; null: the
+ *  league's mix). The lean is still against the league's, so a team's known identity is answered from its first snap. */
+DefRead readOffense(const Tendency& off, int sit, const std::string& formation, const std::array<double, kClsN>* prior = nullptr);
 /** The CPU defense's weight factor for a call (1 with the lean off). */
 double defAdaptMul(const DefRead& r, const DefCall& d);
 
@@ -124,7 +129,8 @@ struct OffRead {
   std::array<double, kFamN> expect{};  // the defense's mix expected here
   double passShift = 0;
 };
-OffRead readDefense(const Tendency& self, const Tendency& oppDef, int sit);
+/** prior: the defense's expected mix (TeamProfile.h defPriorFor; null: the league's). */
+OffRead readDefense(const Tendency& self, const Tendency& oppDef, int sit, const std::array<double, kFamN>* prior = nullptr);
 /** The CPU offense's weight factor for a play (1 with the lean off). */
 double offAdaptMul(const OffRead& r, const Tendency& self, const OffPlay& p);
 

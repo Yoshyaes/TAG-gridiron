@@ -54,8 +54,11 @@ ball socket of the carrying hand under 0.15 m, a knee under 0.12 m or an elbow u
 point; -1 never), wrapT, aHit. kGetUpFaceUp / kGetUpFaceDown: the GetUps category's median get-up (single-man clips that
 start down: from the pelvis starting to rise off its lying height to over 0.85 m), for men whose capture ends down.
 
+Beside the header, Sim/TackleRecover.h (--rec-out): per capture in kCaps' order, when a broken tackle's or a stumble's
+carrier is back in his stride (REC_* below) - the sim holds him on his capture's path that long (Tune::carRecover).
+
   python -I tackle_table.py [--data <TAGGridiron project with RawArt/ and Content/>] [--bvh D:/MaddenRef/MocapPack/BVH]
-                            [--out <header>] [--jobs 6] [--cache <dir>]
+                            [--out <header>] [--rec-out <header>] [--jobs 6] [--cache <dir>]
 Checks printed: the relation against pack_pairs.json (Ox/Oy/Yaw at Start, EndX/EndY) and pack_gangs.json, coverage per
 kind / sub, sanity numbers. Read-only on every input; writes the header only.
 """
@@ -85,7 +88,13 @@ KNEEL_Z = 0.75    # m: a rise in the capture that never brings his pelvis this h
                   # the renderer's own test of a rise that has him up, TacklePlan.cpp, 2026-11-30 round 3e)
 BALL_Z, KNEE_Z, ELBOW_Z = 0.15, 0.12, 0.12
 JOINTS = ("AITrajectory", "Hips", "LeftUpLeg", "RightUpLeg", "Spine3", "LeftArm", "RightArm", "LeftFootball", "RightFootball",
-          "LeftLeg", "RightLeg", "LeftForeArm", "RightForeArm")
+          "LeftLeg", "RightLeg", "LeftForeArm", "RightForeArm", "LeftFoot", "RightFoot")
+# recovery (TackleRecover.h): the first frame from REC_MIN s after the contact that starts REC_HOLD s of a man back in his
+# stride - pelvis within REC_DROP m of his height before the contact, trunk within REC_TILT deg of upright, both feet
+# within REC_FEET m of the pelvis' ground point, pelvis ground speed at least REC_SPEED of his speed before the contact
+# (at least REC_VMIN, at most REC_VMAX m/s), after he was first out of it inside REC_HIT s of the contact
+REC_HIT = 0.6
+REC_MIN, REC_HOLD, REC_DROP, REC_TILT, REC_FEET, REC_SPEED, REC_VMIN, REC_VMAX = 0.1, 0.2, 0.12, 40.0, 0.65, 0.6, 1.5, 4.0
 KINDS = ("Tackle", "Sack", "Whiff", "Broken", "Stumble", "Gang")
 TACKLE_SUBS = ("Drive", "Over", "Behind", "Side", "SideL", "Dive")
 MOVES = ((1, ("truck",)), (2, ("stiffarm", "stiff_arm")), (3, ("spin",)), (4, ("hurdle",)), (5, ("juke",)))
@@ -296,6 +305,7 @@ def man_stats(M, k, F):
     minZ = float(after.min())
     dn = np.where(after < DOWN_Z)[0]
     rec = dict(asset=M.asset, start=k / HZ, len=M.len, speed=speed, minZ=minZ)
+    rec["recT"], rec["recOk"] = recover(M, k, speed)
     if not len(dn):
         rec.update(downT=-1.0, lieT=-1.0, upT=0.0, faceUp=-1)
         rx, ry = F.pt(M.p[-1])
@@ -380,6 +390,34 @@ def man_stats(M, k, F):
     else:
         rec["jumpAll"], rec["jumpAt"], rec["stepAll"] = 0.0, 0.0, 0.0
     return rec
+
+
+def recover(M, k, speed):
+    """s after contact frame k at which the man is back in his stride (see REC_*), and whether he ever is in the capture
+    (else its end, at most PATH_MAX)."""
+    n = M.n
+    ref = float(np.median(M.z[max(0, k - 9):k + 1]))
+    up = M.D["Spine3"] - M.D["Hips"]
+    tilt = np.degrees(np.arccos(np.clip(up[:, 2] / (np.linalg.norm(up, axis=1) + 1e-9), -1.0, 1.0)))
+    feet = np.maximum(np.linalg.norm(M.D["LeftFoot"][:, :2] - M.p, axis=1), np.linalg.norm(M.D["RightFoot"][:, :2] - M.p, axis=1))
+    sp = np.zeros(n)
+    w = 3
+    if n > w:
+        sp[w:] = np.linalg.norm(M.p[w:] - M.p[:-w], axis=1) / (w / HZ)
+        sp[:w] = sp[w]
+    vmin = min(REC_VMAX, max(REC_VMIN, REC_SPEED * speed))
+    ok = (M.z >= ref - REC_DROP) & (tilt <= REC_TILT) & (feet <= REC_FEET) & (sp >= vmin)
+    hold = int(round(REC_HOLD * HZ))
+    # (out of his stride first - the hit's stagger, inside REC_HIT s of the contact - then back in it; a man the contact
+    # never takes out of his stride is his own again at REC_MIN)
+    f0 = k + int(round(REC_MIN * HZ))
+    bad = np.where(~ok[k:min(n, k + int(round(REC_HIT * HZ)))])[0]
+    if not len(bad):
+        return REC_MIN, True
+    for f in range(max(f0, k + int(bad[0]) + 1), n):
+        if f + hold <= n and ok[f:f + hold].all():
+            return (f - k) / HZ, True
+    return min((n - 1 - k) / HZ, PATH_MAX), False
 
 
 def spot(C, k, F, hand):
@@ -551,6 +589,7 @@ def main():
     ap.add_argument("--data", default=PROJ, help="TAGGridiron project holding RawArt/Anim/PackHero and Content/TAG/AnimH/Pack")
     ap.add_argument("--bvh", default=os.environ.get("TAG_MOCAP_BVH", r"D:\MaddenRef\MocapPack\BVH"))
     ap.add_argument("--out", default=os.path.join(PROJ, "Source", "TAGGridiron", "Sim", "TackleCaps.h"))
+    ap.add_argument("--rec-out", default="", help="the carriers' recovery table (default: TackleRecover.h beside --out)")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--cache", default="")
     ap.add_argument("--verbose", action="store_true")
@@ -1091,6 +1130,37 @@ constexpr float kGetUpFaceUp = %s, kGetUpFaceDown = %s;
         "inline constexpr int kNumCaps = sizeof(kCaps) / sizeof(kCaps[0]);\n}  // namespace tkcap\n}  // namespace tag\n"
     with open(a.out, "w", newline="\n") as f:
         f.write(body)
+    # the carriers' recovery, a table of its own beside kCaps (Sim/Tackle.cpp checks it is in step, key by key)
+    print("\n== carrier recovery (s after the contact he is back in his stride; never: the capture's end) ==")
+    for kd in (3, 4):
+        L = [c["c"] for c in caps if c["kind"] == kd and c["c"] is not None]
+        r = np.array([m["recT"] for m in L if m["recOk"]])
+        print("  %-8s %3d: back in stride %d (p10 %.2f p50 %.2f p90 %.2f s; never out of it %d), never back %d" % (KINDS[kd], len(L), len(r),
+              *(np.percentile(r, [10, 50, 90]) if len(r) else (-1, -1, -1)), int((np.abs(r - REC_MIN) < 1e-6).sum()), len(L) - len(r)))
+    rec_lines = []
+    for c in caps:
+        m = c["c"] if c["kind"] in (3, 4) else None
+        rec_lines.append('  {"%s", %d, %s, %d},' % (c["key"], c["kind"], f3(m["recT"]) if m else "-1.f", 1 if m and m["recOk"] else 0))
+    rec_body = """#pragma once
+// GENERATED by Tools/Anim/tackle_table.py (%s) beside TackleCaps.h, in kCaps' order - do not edit; re-run the tool.
+// car: s after the contact a broken tackle's or a stumble's carrier is back in his stride (the first of %.1f s of frames
+// from %.1f s on with his pelvis within %.2f m of its height before the contact, his trunk within %.0f deg of upright,
+// both feet within %.2f m of the pelvis' ground point and the pelvis at %.0f %% of his speed before the contact, %.1f to
+// %.1f m/s); carOk 0: never in the capture (car = its end, at most %.0f s). -1 for the kinds that put him down.
+namespace tag {
+namespace tkcap {
+struct Rec { const char* key; int kind; float car; int carOk; };
+inline constexpr Rec kRec[] = {
+%s
+};
+inline constexpr int kNumRec = sizeof(kRec) / sizeof(kRec[0]);
+}  // namespace tkcap
+}  // namespace tag
+""" % (today, REC_HOLD, REC_MIN, REC_DROP, REC_TILT, REC_FEET, REC_SPEED * 100, REC_VMIN, REC_VMAX, PATH_MAX, "\n".join(rec_lines))
+    rec_out = a.rec_out or os.path.join(os.path.dirname(a.out), "TackleRecover.h")
+    with open(rec_out, "w", newline="\n") as f:
+        f.write(rec_body)
+    print("wrote %s: %d rows" % (rec_out, len(rec_lines)))
     if a.dump:
         with open(a.dump, "w") as f:
             json.dump(caps, f, indent=0)

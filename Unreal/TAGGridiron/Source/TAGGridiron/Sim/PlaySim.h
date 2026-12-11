@@ -29,9 +29,12 @@
 
 #include "Abilities.h"
 #include "BallPhysics.h"
+#include "PassInput.h"
 #include "Playbook.h"
+#include "QBVision.h"
 #include "Rng.h"
 #include "Roster.h"
+#include "Trenches.h"
 #include "Types.h"
 #include "Vec.h"
 
@@ -69,6 +72,40 @@ struct Tune {
   double zoneCushionV = 0.55;  // ... per yd/s of the receiver's speed
   double routeRead = 0.75;  // how far a good cover man plays the route ahead
   double zoneEyes = 4;  // yards of pull the quarterback's eyes have on an underneath zone defender (he leans to the receiver being read)
+  // the quarterback's eyes (Sim/QBVision.h): 0 off; 1 a human's quarterback (his setting not Off) and the defence's read of
+  // him; 2 every quarterback, the CPU's too. Cone: visHalf deg each side at a 70 reader, + visHalfK a point (awareness and
+  // decision), x (1 - visPress) at full pressure, x (1 - visMove) at full speed, x visHit hit, x (1 + visClean) after a
+  // second of a clean pocket. Soft edge: no cost inside visCore half-angles, the whole of it past visCore + visSoft. A throw
+  // at the whole of it: x (1 + visAcc) the placement error and the head's turn to him (visTurn deg/s at 70, + visTurnK a
+  // point; at most visTurnMax s) on the wind-up; a reader over visNoLookMin is spared up to visNoLook of both. The defence:
+  // a zone man facing him reads the eyes visLag s past his reaction time, an underneath man pulled to the receiver looked at
+  // (zoneEyes x visUnder), a deep man toward where the gaze crosses his depth (at most visDeepLean yd), each by his play
+  // recognition and as the stare has lasted (full at visDwell s). The CPU's: a read off his eyes looks visRead x the
+  // falloff less open; under visStare he stares down his first read from the snap, over 80 he looks the other way through
+  // the drop and up to visLookOff s past it. Assisted gives a human's look back to the reads visHold s after he moved it.
+  double qbVision = 1;
+  double visHalf = 22;
+  double visHalfK = 0.35;
+  double visPress = 0.35;
+  double visMove = 0.25;
+  double visHit = 0.5;
+  double visClean = 0.15;
+  double visCore = 0.7;
+  double visSoft = 1.6;
+  double visAcc = 0.8;
+  double visTurn = 300;
+  double visTurnK = 4;
+  double visTurnMax = 0.35;
+  double visNoLook = 0.5;
+  double visNoLookMin = 85;
+  double visLag = 0.15;
+  double visUnder = 1;
+  double visDeepLean = 4;
+  double visDwell = 0.6;
+  double visRead = 1.0;
+  double visStare = 65;
+  double visLookOff = 0.3;
+  double visHold = 1.2;
   double reachA = 14;  // yd/s2 a defender is taken to close on a throw with, in the quarterback's read (0: at once at top speed, the old read)
   double midContest = 0.85;  // (1 before 2026-11-29's committed pass plays) 0..1: how much of the deep ball's contest radius and tightness a 15 yd throw already has
   double shortPen = 0;  // how much less open a target under 6 yd looks to the quarterback until shortPenT (he reads downfield first)
@@ -97,6 +134,17 @@ struct Tune {
   double routePass = 1;  // > 0: a receiver past a break point takes the next leg from where he is (0: he loops back to touch it)
   double zoneVert = 0;  // 1: a deep zone's cushion goes by the threat's speed upfield, 0: by his speed any way
   double zoneUnder = 1.2;  // how far under a receiver in his zone an underneath defender sits (yd toward the quarterback)
+  // zone defenders look for work (Research/EAGameplay/03 Adopt 5; CFB 27's "Look For Work"): an underneath defender with
+  // nobody in his area takes the nearest route within zoneWork yd past it - a route the quarterback is looking at by
+  // zoneEyes yd nearer, one behind him (deeper than he is) by zoneWorkSink yd nearer - and plays under it as he would a
+  // man in his zone, leaving his spot by no more than his area's 0.8 plus zoneWorkLeash x zoneWork yd. 0: he stands on
+  // his spot, as before
+  // OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): zoneWork 6
+  // alone 1.02 (pooled 0.79) - zone men 8+ yd from every receiver at the throw 37 -> 31 % - but with the edge on (gapFit 2) and
+  // match coverage and stunts it gave the deep throw back (deep share 8.2 %, pooled 1.22). Turn on with a refit.
+  double zoneWork = 0;
+  double zoneWorkSink = 2;
+  double zoneWorkLeash = 0.5;
   double passProShed = 0.10;  // (0.08 before the block scenes of 2026-12-01: a win now takes effect its capture's 0.25-0.4 s after it is decided; 0.14 while every win went by the rusher's left, before the mirrored wins landed - with them, 0.10 / 0.12 -> 2.78 / 3.00 sacks a team game, pressured 30.4 / 32.7 %, 4 seeds x 200 games) (0.075 before the 2026-11-22 playbook expansion: its quick game, screens and RPOs cut sacks 2.08 -> 1.9) pass-pro shed hazard base (per s) (0.045 before help blocks, 0.065 before blockers passed rushers off and backs picked up the blitz: pressured ~33%, sacks 6.7%)
   // (refit 2026-11-29 for the quarterback's committed actions - the pack's drop timing and 0.33-0.47 s wind-ups; QbAct:
   // 200 games x seeds 11/29/41, held-out 53: qbThresh 3.06, qbDecay 0.25352, hotRate 0.5, quickMinT 0.7, passProHold 3.8,
@@ -109,6 +157,10 @@ struct Tune {
   double contested = 0.51;  // (0.45 before 2026-11-29) catch difficulty of any contested ball (0.6978 before non-target teammates stopped catching passes thrown past them)
   double breakdownBase = 1.32;  // pursuit breakdown: speed over the carrier's
   double breakdownK = 1.98;  // ... per yard away
+  // fast and quick (Research/EAGameplay 05 Adopt 5; Sim/Carrier.cpp quickAtSpeed): at speed, braking, cornering and the
+  // grip ceiling take 0.05 yd/s2 an agility point over 50 for a back, receiver or defensive back (0.04 a linebacker, tight
+  // end or quarterback, 0.03 a lineman) and 0.01 a lb under 215 (over it, less); 0 - the old law, 0.03 a point for all
+  double quickLaw = 0;
   double catchKeep = 0.22;  // speed kept through an uncontested catch (0.55: 7.3-7.5 yd an attempt, too much run after the catch;
                             // 0.33 until 2026-12-02: with no tackle's contact before the catch is secured (catchSecure) the man
                             // hit at the catch ran on 0.3 s - YAC 4.89 -> 5.15, YPA 7.09 -> 7.31 (the gain on catches at under
@@ -132,6 +184,21 @@ struct Tune {
                               // 0: only the linebackers bit, and play action was sacked 12 % against ~8 % on Sundays)
   double paRead = 1.0;        // x the time a play-action quarterback spends on each read
   double paCallW = 1.0;       // x how often a CPU offense calls play action (Game::cpuOffense)
+  double clockSmart = 1;      // > 0: the CPU's clock fixes (Sim/Situational.cpp: the two-minute warning in the kneel count, the kick
+                              // on an earlier down with no timeouts, a quick spike, overtime's second possession going for it behind);
+                              // 0: as before (A/B). SimCalibrate 2026-12-10, 200 games: fit seeds 11/29/41 loss 2.13 -> 1.71, held-out 53
+                              // 3.57 -> 1.46
+  double wpCall = 0;          // > 0: fourth downs by win probability in TAG's own sim (Sim/WinProb.cpp); 0: the old chart. OFF: on
+                              // 2026-12-10 (clockSmart on, 200 games) it took the fit loss 1.71 -> 4.68 and the held-out 1.46 -> 4.08
+                              // (attempts 1.27 -> 1.44 a team-game, converted 55 -> 48 %)
+  double wpGoMargin = 0.22;   // the league's caution: the chance of making it must clear its break-even against the best kick by
+                              // this much (fitted on seed 11 to rubric.json fourth_2024, 1.4 attempts a team-game)
+  double wpCoachK = 0;        // x a coach's fourth-down attitude: 0 = every coach the league's (no per-coach go rates on disk to fit)
+  double wpTwo = 0;            // > 0: the try after a touchdown by win probability too (0: the chart; off because the sim's own try
+                              // for two converts 64 % against its extra point's 89.5 % - WinProbGen - and the model then goes for two
+                              // after most touchdowns)
+  double wpTwoMargin = 0.005; // a try for two must beat the kick by this much win probability
+  double teamProfile = 0;     // > 0: each team calls from its identity profile (Sim/TeamProfile.cpp); 0: the old three scalars only
   double routePace = 1.0;     // x top speed a receiver runs his route at until the ball is in the air to him
   double paBack = 1.0;        // > 0: the back carries out the play-action fake before his job (0: he blocks / runs his route from the snap)
   double throwAwayK = 0.1848;    // (0.4568 before 2026-11-29) x how readily a quarterback throws it away (hot read with nobody, under pressure, late)
@@ -144,6 +211,11 @@ struct Tune {
                               // (the back runs at the quarterback and takes it at his hip, standing; A/B and Tools/HandoffCal)
   double meshTempo = 0.72;    // x top speed the back runs to the mesh at (he takes it at a run; 0.8 on a stretch)
   double meshArm = 0.9;       // yd from the quarterback to the back's path at the exchange (hip to hip 0.6-1.0 m in the pack's handoffs)
+  // the zone read's end (Sim/Carrier.cpp readEndSqueezes): 1 - he reads the play for his reaction time from the snap,
+  // then squeezes the back or stays for the quarterback by the call (a QB spy stays), the quarterback's legs, the back's
+  // path at his gap and his own play recognition (the snap's draw as before, now on his odds); 0 - the old coin flip at
+  // the snap
+  double readEnd = 0;
   double lbFill = 0.0;        // run keys: a linebacker fills downhill on run blocks before the handoff (x his top speed; 0: keyed on the handoff)
   double lbKeyT = 0.15;       // ... s after his reaction time
   double pursueAvoid = 1.0;   // pursuers steer around bodies in their path (look-ahead 1.5 + 2x this yd; 0: straight at the ball)
@@ -165,6 +237,8 @@ struct Tune {
   // inside zone -> 0.3 under it - and 0.18 yd an attempt comes off every pass (the read step holds the underneath
   // droppers up on the quick game). A run read played downhill like play action's bite (keyZoneFill 1) gives the lift
   // back (1.44) but runs go for 4.7-5.0 a carry. Fit with readKeys 1 before turning it on.
+  // Still OFF (2026-12-10, 200 games, held-out 53/67/71: 1.64 against 0.82): the first-down run spread 6.4 -> 11.3 (too
+  // many 10-19 yd gains, too few 4-6), stretch 10+ yd runs 19 -> 24 % with a DB the first tackler 38 -> 48 %, and more stuffs.
   double readKeys = 0;
   double keyTau = 0.15;
   double keyTauK = 0.006;
@@ -183,6 +257,9 @@ struct Tune {
   double secondLong = 0.6;    // QB read bonus for a throw short of the sticks on 2nd and 10+ (he takes the underneath throw)
   double wrapBreak = 0.05;    // a wrapped carrier's chance to tear free mid-drive (before ratings and the stick)
   double scrambleK = 1.0;     // how readily a quarterback with a lane runs (x; raised to film scrambles)
+  double qbTraits = 0;        // > 0: each CPU quarterback decides by his own traits (Sim/QBTraits.h); 0: every one as the league's centre
+                              // (off: SimCalibrate 200 games, fit seeds 11/29/41 loss 1.11 -> 1.28, held-out 53 1.02 -> 1.09 - no
+                              // better held out; sacks +0.08 a team game, ints -0.08, scrambles 5.48 -> 5.53 %; 2026-12-10)
   double scrCov = 0.35;       // coverage scramble: per second, once nobody has come open and the rush has left a lane
                               // (nflverse 2023: 5.4 % of dropbacks are scrambles at 6.7 yd; with only the pressure
                               // scramble it was ~1 %, and the plays that were scrambles became throwaways and sacks)
@@ -224,6 +301,14 @@ struct Tune {
   double eyesDeg = 90;
   double eyesHead = 90;    // (60 left the picks at 0.6 a team game even with every play on the ball a pick: too few men saw it)
   double eyesTurnT = 0.3;
+  // > 0: a zone defender breaks on the throw as a man defender plays the catch - once he can see the ball (Sim/TrenchAndZone.cpp,
+  // breakT). His eyes are on the quarterback, so his reactT x zoneReactK is enough with his body open to the ball; turned
+  // away from it (a deep man running with a vertical) he turns his head first, eyesTurnT more. 0: he breaks on it at
+  // reactT x zoneReactK whichever way he faces (2026-12-10, the proof package's legacy test: 122 of 410 zone defenders
+  // 8+ yd from the receivers broke before they could see the ball, their bodies p50 137 deg off its line)
+  // OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): zoneSight 1
+  // 1.89 (pooled 1.65) - 7.28 yd an attempt against 6.93; it wants zoneReactK refit with it
+  double zoneSight = 0;
   double handsT = 0.4;
   double swipeK = 0.85;
   double dpiBlind = 3.0;   // (fit to hold accepted DPI at 0.35 a team game, as before; nflverse 2023: 0.50 flagged)
@@ -262,6 +347,24 @@ struct Tune {
   double switchBy = 1.5;
   double helpPen = 5;        // a pass-pro double team: how much the second blocker takes off the rusher (skill points)
   double helpBlock = 1;      // a pass blocker with nobody to block helps on the rusher next to him (a double team); 0 off
+  // the CPU's pass rush moves through the user's contest (Sim/Trenches.cpp; Research/EAGameplay/04 A4). > 0: a CPU rusher
+  // comes off his block only by a move he wins - the fitted shed hazard gathered since his last move is the base of its
+  // odds (1 - exp(-H x exp(cpuMoveW (x - cpuMoveX0))), x the move's matchup as PlaySim::moveOdds rates a user's press);
+  // he tries the first cpuMoveT0 s into the rep, the next cpuMoveGap s on (to a half more), while his energy lasts (the
+  // user's costs), at once with the quarterback in reach; a blocker reads a kind of move tried on him: moveAdapt logit a
+  // time (the user's presses too). 0: the hazard decides the win and the moves are shown, as before. (200 games x 4 seeds:
+  // fit loss 1.107 -> 0.771 on 11/29/41, held-out 53 1.024 -> 0.505; sacks a team game 2.95 -> 2.48, pressured 31.8 -> 29.4 %)
+  double cpuMoves = 1;
+  double cpuMoveW = 0.5;
+  double cpuMoveX0 = -0.6;
+  double cpuMoveT0 = 0.5;
+  double cpuMoveGap = 0.9;
+  double moveAdapt = 0.5;
+  // a tired man in a block (Research/EAGameplay/04 A7): his block or rush skill in the rep is this share less at full
+  // fatigue (Player::fatigue, 0..1). 0: fatigue only slows him, as before
+  // OFF by default (2026-12-10): linemen are little tired at the snap (fatigue p10/50/90 OL 0 / 0.07 / 0.21, DL 0 / 0.05 /
+  // 0.15), so 0.08 is about a skill point - held-out moved 0.82 -> 1.12 at 200 games, which is the gate's own noise
+  double blockFat = 0;
   // leverage at engagement (Research/NextLevel/02 A5, the "suction" fix; Madden 26's head leverage): a block forms only
   // where the blocker has the angle. A defender already past the blocker's hip (more than levHip yd beyond his middle on
   // his line to the defender's goal - the quarterback, the ball) is not blocked: the blocker gets a hand on him at most (levGrabHold of
@@ -332,6 +435,12 @@ struct Tune {
   // the quarterback's hitch up into the throw (m; the side-on step-up captures travel 1.3-1.6 m: 0.85 before 2026-11-30)
   double hitchLen = 1.4;
   double tkFreezeHuman = 0.2;
+  // a player's press in the hit graded (Sim/ContactGrade.h, 2026-12-10): his hit stick, lunge, wrap, truck or stiff arm
+  // judged by its time against the committed contact and by its angle, the grade scaling the move's effect on the roll
+  // (a poor hit stick whiffs more, a perfect one jars the ball more); a press inside the freeze shifts only what the
+  // capture does not show (the fumble, the big hit) or is refused with a cue. 0: the old yes / no windows. Players only:
+  // a CPU game is the same either way.
+  double contactGrade = 1;
   // block scenes committed ahead (Sim/Block.cpp, 2026-12-01): a rusher's win, a stoned move, a run block's pancake and a
   // defender off a run block are each committed to a block capture (BlockCaps.h) its own lead ahead of the moment (the
   // capture's contact-to-win time, 0.25-0.4 s) and both men moved on its root paths meanwhile; the engaged pile's velocity
@@ -344,11 +453,92 @@ struct Tune {
   // as a scene the rushers turned to chase up to 0.4 s late - YAC 4.86 -> 5.16 a catch, YPA 7.14 -> 7.26, 1.53 -> 1.47
   // tacklers a tackle (12 seeds); at once, YAC 4.86 and YPA 7.18 again (4 seeds)
   double bkCatchBreak = 1;
+  // a run block held is a two-man scene too (Research/EAGameplay/04 A5): > 0, once a run rep has held bkDriveHold s with
+  // the blocker winning (the pile's push under -bkDrivePush) it is committed to a drive / reach capture (kRunOff, kRunReach),
+  // with 2 an even rep (|push| at most that) too, to a seal (kRunSeal); the one whose defender travels nearest the sim's pile
+  // over the scene, 0.6 s to bkDriveMax s of it, and both men ride its root paths; the rep's hazard runs on, and a shed or a
+  // pancake cuts it short. At its end the rep is the sim's pile again (and the next scene may come). 0: the sim's pile and
+  // the one-man loops. (Off: 2 held 38 % of run-block seconds on a capture, ypc and stuffed runs no different over 200 games
+  // x 4 seeds, but fit loss 0.771 -> 1.263 and held-out 0.505 -> 0.537; 1 gave 4.31 -> 4.10 ypc over 60 games.)
+  double runDrive = 0;
+  double bkDriveHold = 0.4;
+  double bkDrivePush = 0.2;
+  double bkDriveMax = 1.2;
   double tkSpotTol = 0.5;
   double tkAngTol = 35;
+  // a broken tackle's (or a stumble's) carrier held on his capture's path: 0 a fixed 0.5 s (Tackle.cpp kCarHold, before
+  // 2026-12-10); 1 his capture's own recovery - back in his stride (Sim/TackleRecover.h, Tools/Anim/tackle_table.py) -
+  // held to carRecMin..carRecMax s (and never past the capture's path). SimCalibrate 200 games, loss (fit 11/29/41,
+  // held-out 53): 0 1.107 / 1.024, 1 0.769 / 1.000 (ypc 4.22 -> 4.24), 1 with carRecMin 0.4 1.044 / 0.895
+  double carRecover = 1;
+  double carRecMin = 0.2;
+  double carRecMax = 1.2;
+  // balance as a committed fate (2026-12-10): of the meetings broken through contact by no move of his, this share are a
+  // stumble - the carrier staggers on a Stumble capture's path (one that keeps him up, filmed near his speed, on the
+  // tackler's side) for its recovery, the tackler on the broken tackle's part - and the next meeting on him inside the
+  // stagger gets stumbleTk on the tackle logit. 0: off (the draw is not read). With carRecover 1, loss (fit / held-out):
+  // 0 0.769 / 1.000, 0.3 0.904 / 0.678, 0.6 1.074 / 0.576 (ypc 4.24, 4.24, 4.23)
+  double stumbleP = 0.3;
+  double stumbleTk = 0.6;
   double freezeT = 0.35;
-  double userPlayBall = 0.5;
+  // (0.5 flat for any press inside 0.6 s until 2026-12-10: now the most a press is worth, graded below - Sim/PassInput.cpp)
+  double userPlayBall = 0.8;
+  // the user's press for the ball graded (Sim/PassInput.cpp; feel numbers, not fitted - no NFL figure exists for a button):
+  // full in the pressWin s before the freeze, less the earlier it comes (to pressFloor of it over pressFade s more), nothing
+  // after the freeze; a receiver's x (1 - pressTight x the coverage's tightness at the catch)
+  double pressWin = 0.25;
+  double pressFade = 1.0;
+  double pressFloor = 0.25;
+  double pressTight = 0.6;
+  // the user receiver's catch type (Madden's, picked while the ball is in the air): logit on his catch odds - possession
+  // catchPoss; run after the catch catchRac (x 0.3 uncontested); aggressive catchAggro contested (and catchAggroPbu off the
+  // defender's breakup: he high-points it), catchAggroOpen uncontested - the speed he keeps through the catch (possession
+  // keepPoss in all; run after the catch keepRac more), x the knock-out risk (koPoss / koRac / koAggro), and the layout
+  // an aggressive catch lays out for past aggroDiveD yd (possession and run after the catch never do); a catch in stride
+  // over the shoulder from racShoulder yd past the line on a run-after-catch catch (12 otherwise)
+  double catchPoss = 0.45;
+  double catchRac = -0.5;
+  double catchAggro = 0.5;
+  double catchAggroPbu = 0.4;
+  double catchAggroOpen = -0.25;
+  double keepPoss = 0.08;
+  double keepRac = 0.22;
+  double koPoss = 0.5;
+  double koRac = 1.6;
+  double koAggro = 1.3;
+  double aggroDiveD = 0.8;
+  double racShoulder = 4.0;
+  // the user defender's play on the ball: a swat - swatK on his breakup odds, never a pick; a pick - pickRisk off the
+  // breakup odds (he plays the catch, not the hands) and pickInt on his interception odds
+  double swatK = 0.6;
+  double pickRisk = 0.3;
+  double pickInt = 1.2;
+  // a knock-out at the catch (Research/EAGameplay/03 Adopt 9): the defender the commit has at the catch point with him
+  // (within koReach yd) jars a caught ball loose - a drop, committed with its odds (Ball::fcKoP): logit koBase + his tackling
+  // and strength over 70 / 10 - the receiver's catch in traffic over 70 / 20 + koTight x the tightness, + koSwat for a user defender's swat, x the receiver's catch type.
+  // Rolled when a human's man is in it with a press; koCpu > 0 rolls it on CPU-only plays too (off: the fit has none)
+  double koBase = -3.0;
+  double koTight = 2.0;
+  double koSwat = 1.2;
+  double koReach = 1.0;
+  double koCpu = 0;
+  // the user's lead on the throw (the left stick in the windup): the aim moves up to leadMax yd that way before the
+  // quarterback's error is added (his ratings still place it)
+  double leadMax = 2.0;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
+  // (0 since the merge, 2026-12-10: on the 6 x 400 held-out gate the merged defaults lost 2.14 (pooled 1.33) with it on,
+  // 1.26 (0.86) with it off - ypa 6.78 -> 6.88, comp 63.1 -> 63.7 %; and in a league played without a week to heal it put
+  // the injuries on the men still standing: a whole roster hurt, pass plays overturned 4.2 % against 3.2 %)
+  double wear = 0;           // > 0: the hits a man takes wear his body regions (Sim/Wear.h): ratings a little lower, injuries follow the hits; 0: the flat injury roll
+  double wearK = 1;          // x the wear a hit does (ASSUMED scale)
+  double wearFx = 0;         // x the rating points wear takes off (0: wear drives only the injuries)
+                              // (0: with the points on, held-out 53 1.02 -> 2.54 at 0.5, 1.40 at 1 - yards a carry 4.18 -> 3.97; the
+                              // injuries alone: fit 1.11 -> 1.63, held-out 1.02 -> 0.70; 200 games x 11/29/41 + 53, 2026-12-10)
+  double wearInjFloor = 0.5;  // share of a man's injury chance that does not depend on his wear
+  double wearInjRef = 16;     // the league's mean wear (summed regions) at the injury roll: the rest is his wear over this
+  double wxPlay = 0;         // > 0: rain and snow cost footing (softer cuts, slips) and grip, and the CPU calls for them (Sim/WeatherPlay.h); 0: weather as before
+                              // (off: fit seeds 1.11 -> 1.22, held-out 53 1.02 -> 1.27 - only the 14 % wet games move, the rest is
+                              // injuries carried game to game reshuffling the league; 200 games x 11/29/41 + 53, 2026-12-10)
   double abilities = 1;      // Superstar / X-Factor abilities in play (Abilities.h); 0: every man plays as his ratings
   // with abilities in play the league's stars are better than their ratings, so the league average is held where the NFL
   // has it (the stars stand above it, the rest a shade below): a tackle logit and a throw placement factor for every man
@@ -361,8 +551,16 @@ struct Tune {
   // > 0: gap runs block down on the play side and hinge on the back side (RunScheme::down) by shifting each lineman's pairing a gap
   // inside. Off: as a cost shift it left the man over a puller's vacated gap free - power 3.2 / counter 3.5 / buck 3.8 yd
   // against 3.8 / 4.6 / 5.1 with the pulls alone (probe, 600 snaps each, 2026-11-22); pullers' gaps want a real
-  // back-block / hinge rule before it goes back on
+  // back-block / hinge rule before it goes back on.
+  // (2026-12-10 probe: no man was left without a blocker at the snap; the back side's shift a gap play side handed the
+  // back-side end to the center, who chased him into the backfield - a third of the back side not on his man at 1 s, 22 %
+  // of the front never blocked against 9 %. 2: the play side blocks down, the center back half a gap, the back side keeps
+  // the man over and outside it - PlaySim::downShift, Sim/TrenchAndZone.cpp). Its down blocks drew half the edge and push
+  // of a man-on block (0.9 against 2.4 points), so the play side's down block gets downEdge for its angle: block for block
+  // the same edge and push then, but power still 3.8 yd a carry against 4.0. OFF by default (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13):
+  // downBlock 2 + downEdge 5 held-out 1.79 (pooled 1.04), a tie.
   double downBlock = 0;
+  double downEdge = 5;    // (2) skill points a play-side down block gets for its angle on the man inside (a kick-out's jobEdge is 10)
   // combo blocks (Research/NextLevel/01 #4, 02 1.3; the two-man run block): on a run, an uncovered lineman - one the
   // line's rules left with a linebacker and nobody on the line in front of him - works with the covered lineman beside
   // him (on a zone run the play-side one first) on that man's down lineman: the double drives him off the ball, both
@@ -454,9 +652,20 @@ struct Tune {
   // yards a carry 4.28 -> 4.82, held-out loss 1.33 -> 4.70 (gapFlow 1 / gapGive 2: 4.83, 6.97). Needs the tackle and shed
   // constants refit with it, or fits that release on the back's commitment rather than at the line. Re-tested on
   // readBlocks 1: gapFit 1 held-out 0.98 -> 9.86 (5.0 yd a carry), gapFit 2 (the edge only) 1.43.
-  double gapFit = 0;          // (1: gaps and the edge; 2: the edge only, the inside men pursue as before)
+  // ON, the edge only with its release (2026-12-10, Tools/Realism/refit_p6_trials.md: 400 games x six held-out seeds,
+  // 53/67/71/83/97/101): gapFit 2 + gapRelease 45 held-out loss 1.76 -> 0.75 (pooled 1.13 -> 0.51), better on all six
+  // seeds, 4.20 -> 4.25 yd a carry. gapFit 1 is still a step late everywhere: the inside fits hold gaps that flow with
+  // an outside zone back instead of scraping, stretch 6.5-7.0 yd a carry and 10+ yd runs 26-28 % (probe), with the
+  // release at 25-45 deg, gapFill 0.5 or gapFlow 1.2 / gapGive 2.5 alike.
+  double gapFit = 2;          // (1: gaps and the edge; 2: the edge only, the inside men pursue as before)
   double gapGive = 1.2;
   double gapCommit = 2.0;
+  // ... and the fits' release (Research/EAGameplay/04 A1): > 0, a fit lets go once the back has committed to a gap -
+  // running at the line (within 4 yd of it, 2.5 yd/s or more) no more than gapRelease degrees off straight up the field -
+  // and the edge man once he has turned it up inside him; then everyone runs to the ball. 0: only once the ball is past
+  // the line (or 1.6 s after the run was read), as before
+  double gapRelease = 45;
+  double gapFill = 0;     // > 0: a backer fitting his gap comes downhill to this many yd off the line (0: he holds his 1.2-3 yd)
   double gapFlow = 0.8;   // x the back's move across from the ball that the front's gaps slide with him (0: fixed gaps)
   double containW = 1.2;
   // match coverage (02 A11; Madden 26's Cover 3 Match / Quarters / Cover 2 rules), by the receivers' numbers from the
@@ -470,6 +679,8 @@ struct Tune {
   // Cover 3 70.1 % (71.9). League breakups 5.45 -> 5.30 % (NFL 10.2): it does not close that gap by itself.
   // Re-tested on readBlocks 1 / pdCredit 1: fit seeds 1.89 -> 1.55, box stats out 2.0 -> 0.75, Quarters breakups 5.5 ->
   // 6.4 %, but held-out 0.98 -> 1.36: still off.
+  // 2026-12-10 (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): matchCov 1 alone 1.43
+  // (pooled 0.80), better; on top of the edge (gapFit 2, with stunts 0.15) 1.10 against the edge alone's 0.75: still off.
   double matchCov = 0;
   double matchCarry = 11;
   // defensive line stunts (02 A12): on a passing down (2nd & 8+, 3rd / 4th & 5+) the front runs a twist this share of the
@@ -481,6 +692,8 @@ struct Tune {
   // against 35.9 without, sacks 6.1 %, 1.7 pass-offs a twist (0.12 otherwise) - held-out loss 1.33 -> 1.40; 0.15 - 7.8 %
   // of dropbacks, fit seeds 1.65 -> 1.44, held-out 1.327 -> 1.332 (a tie, so off by the rule; the first one to try on).
   // Re-tested at 0.15 on readBlocks 1: fit seeds 1.89 -> 1.89, held-out 0.98 -> 2.06.
+  // 2026-12-10 (2026-12-10, Tools/Realism/refit_p6_trials.md, 400 games x held-out seeds 53/67/71/83/97/101; today's defaults 1.76, pooled 1.13): 0.15 alone 1.38 (pooled
+  // 0.88), 7.8 % of dropbacks, 1.7 pass-offs a twist; with the edge and matchCov 1.10 against the edge alone's 0.75: off.
   double stunts = 0;
   double stuntEarly = 0.3;
   double stuntJab = 0.4;
@@ -514,8 +727,12 @@ const char* animName(Anim a);
  *  arm (a hand to the chest of a man coming from the side), a hurdle (over a man going low). A defender's: the hit
  *  stick (a lunge into the carrier for a big hit: it stops him dead and jars the ball, a whiff leaves him on the turf)
  *  and the cut (a low tackle at the legs: it beats a truck, a hurdle beats it). Each is live for a fraction of a
- *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. */
-enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut };
+ *  second (moveWindow) and changes the tackle odds of a contact in that time by who has the leverage. The tackle stick's
+ *  other two (a player's only; Sim/ContactGrade.h): the lunge (a long reach at the man: further, more misses) and the
+ *  wrap (a short, sure form tackle: fewer broken, no big hit, no ball jarred loose). The stutter (a
+ *  user's carrier only, Sim/Carrier.cpp): a gather that breaks the men closing on him down and makes his next move,
+ *  inside half a second, a bigger one; it changes no tackle odds itself. */
+enum class Move { None, Juke, Spin, Truck, StiffArm, Hurdle, Hit, Cut, Lunge, Wrap, Stutter };
 const char* moveName(Move m);
 double moveWindow(Move m);
 
@@ -600,6 +817,7 @@ class Ent {
   bool kickHoldup = false;  // a punt return's hold-up man: on the punt team's lineman across from him, then riding him
   Ent* kickMan = nullptr;    // ... the man he holds up (and stays on, down the field, after the kick)
   double slipT = 0;  // a beaten pass blocker: seconds his rusher still goes past him without bumping
+  double footT = -9;  // his last hard cut on a wet field that was rolled for a slip (Sim/WeatherPlay.cpp)
   /** Engaged block: who is winning the rep, from the defender's side (-1 blocker driving him, +1 defender driving
    *  the blocker). Same value on the defender and his blockers; 0 when not engaged. Presentation only. */
   double linePush = 0;
@@ -615,6 +833,7 @@ class Ent {
   int capIdx = -1, capRole = 0;
   double capT0 = 0, capH = 0, capHold = -1, downUntil = -1;
   double capStart = 0;  // when he went into it (an assist joins at the capture's aHit): capFix fades from here
+  double staggerT = -1;  // a stumble's carrier off balance until this sim s (Tune::stumbleTk on a meeting on him before it)
   V2 capO{0, 0}, capFix{0, 0};
   /** In a block scene (Sim/Block.cpp; PlaySim::bks): its index (-1 none) and his part in it (0 the blocker, 1 the
    *  defender). While the scene runs to its moment both men are on the capture's root paths; after it only a pancaked man
@@ -686,8 +905,24 @@ class Ent {
   double moveT = 9;
   double moveSide = 0;  // +1 = to his left (the offense frame's +y as he faces), -1 right
   bool moveOn(Move m) const { return move == m && moveT < moveWindow(m); }
+  // the press of that move (Sim/ContactGrade.h): when, its lead on the contact of the meeting open then (movePressKey's;
+  // -1 none open), how square his run was at the man; the step a press inside a committed tackle's freeze was taken
+  // (shifted or refused: the move buffer stops offering it)
+  double movePressT = -9, movePressLead = -1, movePressSq = 1;
+  uint64_t movePressKey = 0;
+  int movePick = 0;  // a player's stick picked a stiff arm's side: +1 at the man (a shove), -1 away (a throw-by); 0 the sim's
+  double lateMoveT = -9;
+  /** The stutter (Sim/Carrier.cpp): a carrier's next move before setupUntil (sim s) is a bigger one; a pursuer he set up is
+   *  broken down, closing at the carrier's pace, until gatherUntil. -1: none (never set without a user's stutter). */
+  double setupUntil = -1;
+  double gatherUntil = -1;
   bool catchAdjust = false;  // tracking a pass thrown to him (relaxed lateral limit)
   double ballPressT = -9;    // when his human last pressed to play the ball in the air (UserInput::playBall)
+  // ... how (UserInput::ballPlay), the s before the committed play it came (Ball::fcT less it; -9 none) and its timing
+  // grade (Sim/PassInput.cpp pressGrade)
+  BallPlay ballPressKind = BallPlay::Plain;
+  double ballPressO = -9;
+  double ballPressGrade = 0;
   // the sim time his catch of a pass (or his pick) is secured - the ball in to his body, Tune::catchSecure s after the
   // catch: no tackle committed on him makes its contact before it (Sim/Tackle.cpp); -1 none
   double secureT = -1;
@@ -707,6 +942,8 @@ class Ent {
   std::string lastMove;   // the last move tried, and when, and whether it won
   double lastMoveT = -9;
   bool lastMoveWon = false;
+  double rushHaz = 0;          // (Tune::cpuMoves) the shed hazard gathered since his last move
+  int seenPow = 0, seenFin = 0;  // (Tune::cpuMoves) power / finesse moves tried on this blocker this play
   /** Win rates (ESPN's PRWR / PBWR; telemetry only, PlaySim::noteWinReps): in the first 2.5 s of a dropback that is not a
    *  screen, a rusher rushed (wrIn), was blocked (wrEng), beat his block (wrBeat) or came free at the quarterback with
    *  nobody on him (wrFree); a pass blocker blocked (wrIn), had a man (wrEng), was beaten (wrBeat). wrCls: a rusher's 0
@@ -804,6 +1041,22 @@ struct Ball {
   Ent* fateBy = nullptr;
   bool fateDive = false;
   double fateP = -1, fatePbu = -1;
+  // the user's hand in it and why it fell (Sim/PassInput.cpp), as the commit had them:
+  //   fcPlay   the press the commit counted (a receiver's catch type, a defender's swat / pick; Plain: none or the plain
+  //            button), fcPlayBy whose, fcPressK the logit it was worth, fcPressGrade its timing grade (0..1)
+  //   fcKO     a caught ball knocked loose at the catch (fcFate 2) by fcKoBy (also fcContBy); fcKoP the knock-out's odds
+  //            (-1 not rolled)
+  //   fcCause  why a pass that fell incomplete fell (PassWhy), and the logit off the catch's odds its cause cost (fcCauseK)
+  //   lead     the user's lead on the throw (yd, offense frame) added to the aim before the error
+  BallPlay fcPlay = BallPlay::Plain;
+  Ent* fcPlayBy = nullptr;
+  double fcPressK = 0, fcPressGrade = 0;
+  bool fcKO = false;
+  Ent* fcKoBy = nullptr;
+  double fcKoP = -1;
+  PassWhy fcCause = PassWhy::None;
+  double fcCauseK = 0;
+  V2 lead{0, 0};
   // (unused since 2026-11-29: the flight is never bent onto a man any more - ghost stays false and ghostPos / ghostVel
   // are not written. Kept only while the renderer still reads them; the flight is ball.pos / vel.)
   bool ghost = false;
@@ -1072,6 +1325,11 @@ struct PlayResult {
   double pressT = 0;
   double timeToThrow = 0;
   int brokenTackles = 0;
+  // the reason for the tackles (Sim/ContactGrade.h): the odds of a tackle the most-against-the-odds broken or missed one
+  // had (-1 none), the odds the play's last tackle was made with (-1 none), a big hit in it, and a line for the play log
+  double tkBrokenP = -1, tkDownP = -1;
+  bool tkBigHit = false;
+  std::string contactWhy;
   // fouls from what happened on the field: a blocker beaten and hanging on (holding), a defender playing the man and not
   // the ball (pass interference), a cover man grabbing past 5 yd (defensive holding / illegal contact), a rusher landing
   // on the passer after the ball is gone (roughing), a tackle with a hand in the mask, a receiver pushing off
@@ -1099,14 +1357,26 @@ struct UserInput {
   std::string rushMove;
   /** The quarterback throws it away (out of bounds, over everyone): consumed by the sim. */
   bool throwAway = false;
+  /** The zone read: the quarterback pulls it (keeps it) - pressed in the window before the read (PlaySim::optionWindow);
+   *  no press, he gives it to the back. Consumed by the sim. */
+  bool optionKeep = false;
   /** The pass the user throws (Madden's): 0 bullet (button held), 1 lob / touch (tapped), 2 high (L1), 3 low (L2). A
    *  throw to a man a few yards away is a shovel whatever was asked. */
   int passStyle = 0;
+  /** The lead on the throw (the left stick moved in the windup; offense frame, length 0..1: +x up the field, -x back to
+   *  the line - the back shoulder -, y across): the aim moves Tune::leadMax yd x it before his error. Read at the release. */
+  V2 lead{0, 0};
   /** A field goal block: the user's rusher leaps at the line, hands up (consumed by the sim; `dive` lays him out
    *  across the kick). */
   bool blockJump = false;
   /** A pump fake (the receiver's button tapped twice): consumed by the sim. */
   bool pumpFake = false;
+  /** The quarterback's eyes (Sim/QBVision.h): where the right stick points them (offense frame, length 0..1; under 0.4
+   *  nothing), the keyboard's turn (-1 to his right .. +1 to his left, held), and a receiver to snap them to (a role, the
+   *  look modifier with his button: consumed by the sim). */
+  V2 look{0, 0};
+  double lookTurn = 0;
+  std::string lookTo;
   /** Held (R1): the ball carrier covers the ball up with both arms - far harder to strip, but no moves and a step slower. */
   bool protectBall = false;
   /** Held (L2): the user's defender strafes - square to the line of scrimmage, shuffling and backpedalling with his eyes
@@ -1118,6 +1388,9 @@ struct UserInput {
   /** Pressed with a pass in the air: the user's man plays the ball (a receiver's catch, a defender's swat / pick) -
    *  Tune::userPlayBall on his odds, and the pass re-committed if it is before Ball::fcFreezeT. Consumed by the sim. */
   bool playBall = false;
+  /** ... how he plays it (Sim/PassInput.h): a receiver's catch type (possession, run after the catch, aggressive), a
+   *  defender's swat or pick; Plain the one button. Read with playBall. */
+  BallPlay ballPlay = BallPlay::Plain;
 };
 
 /** A live kick return (kickoff or punt), in the RECEIVING team's frame: they are the offense and attack +x. */
@@ -1194,6 +1467,10 @@ struct PlayConfig {
   std::vector<Player*> offUnit, defUnit;
   /** Superstar / X-Factor abilities: on, the game situation they read, who is in the zone (Game::makePlay fills it). */
   AbilityCtx abil;
+  /** The skill level (Difficulty.h; Game::makePlay sets them, 1 = Pro): the CPU quarterback's time to each read x cpuReadK
+   *  (a CPU offense against a human), the human's tackle window's end (Tune::tkFreezeHuman) x humanFreezeK. */
+  double cpuReadK = 1;
+  double humanFreezeK = 1;
 };
 
 struct TackleLogEntry {
@@ -1277,6 +1554,15 @@ class PlaySim {
   std::vector<std::string> readOrder;
   int slide = 0;              // pass protection slide: +1 toward +y, -1 toward -y
   bool maxProtect = false;    // backs and tight ends stay in to block
+  /** The protection as called and its result (Sim/Trenches.h): the play's own (OffPlay::slide), a slide (full or half)
+   *  and a Mike the user calls. setSlide: the line's slide (the same way again: a full slide); idMike: the man the line
+   *  counts as the Mike (nullptr: none called); cycleMike: the next man in the box (after the last: none). */
+  Protection prot;
+  void setSlide(int dir);
+  bool idMike(Ent* d);
+  Ent* cycleMike();
+  /** The protection's own rules played (a slide or a Mike called); false: the line's old rule, to the man. */
+  bool protRules() const { return slide != 0 || prot.mike != nullptr; }
   /** The run sent the other way at the line (the quarterback's call): the formation stays as it is, the play's aiming
    *  point and its blocking mirror; an offset back beside the quarterback crosses to his other side. */
   bool runFlip = false;
@@ -1337,6 +1623,26 @@ class PlaySim {
   /** The user's engaged rusher tries a move (see Ent::rushEnergy): won, he sheds the block; stoned, he stalls and loses
    *  more energy. False when he is not engaged or still recovering from the last one. */
   bool rushMove(Ent* d, const std::string& move);
+  /** One rush move's odds (logit) against the men on him - the contest a user's press and (Tune::cpuMoves) a CPU rusher's
+   *  moves both go through: the move's skill against the blocker's answer to it, his power worn, the rusher tired, the
+   *  same move again, a second blocker, the blocker's read of the kind of move (Sim/Trenches.cpp). */
+  double moveOdds(const Ent* d, const std::vector<Ent*>& blockers, const std::string& move, bool tired) const;
+  /** Every move tried this play, in order (a user's press and a CPU's): who, the move, won, when. */
+  struct RushTry {
+    const Ent* d = nullptr;
+    std::string move;
+    bool won = false, user = false;
+    double t = 0;
+  };
+  std::vector<RushTry> rushTries;
+  /** Every block shed this play (doShed): the defender, the move it was given, a pass rep or not, when. */
+  struct ShedNote {
+    const Ent* d = nullptr;
+    std::string move;
+    bool passPro = false;
+    double t = 0;
+  };
+  std::vector<ShedNote> shedNotes;
   /** After the whistle: a pass dead in the air (out of bounds, past the end line) flies on until it lands. */
   void coastBall(double dt);
   /** A punt's two units from the snap to the catch (see PlaySim.cpp). False: the man is left to the ordinary return code. */
@@ -1376,6 +1682,22 @@ class PlaySim {
   bool cycleEligible(int slot, int dir);
   size_t readIdx = 0;
   const Ent* qbLook = nullptr;  // the receiver the quarterback is reading now (zone defenders read his eyes)
+  /** The quarterback's eyes (Sim/QBVision.h, Tune::qbVision): the gaze and its cone, each step (qbEyes.on: in play now). The
+   *  hooks below hand back the play's old numbers whenever qbEyes.on is false. */
+  QbVision qbEyes;
+  /** Vision in play for this play's quarterback now (his knob and his human's setting; the ball his, on a pass, unthrown). */
+  bool visActive() const;
+  /** Where his gaze is (yd ahead of him along it, offense frame). */
+  V2 visPoint(double yd) const;
+  /** How far (deg) receiver r is off his gaze, and the soft edge's cost there (0..1). */
+  double visOffDeg(const Ent* r) const;
+  double visFall(const Ent* r) const;
+  /** The CPU's read: how much less open r looks off his eyes (0 off). */
+  double visReadPen(const Ent* r) const;
+  /** Defender d's read of the eyes: the pull on an underneath zone man toward receiver r (yd; off: zoneEyes for the
+   *  quarterback's read, as before), a deep man's lean across toward the gaze at his target spot (yd; 0 off). */
+  double visZoneEyes(const Ent* d, const Ent* r) const;
+  double visDeepShift(const Ent* d, const V2& tgt) const;
   double readT = 0;
   bool dropDone = false;
   double dropDoneT = 0;  // sim time the QB hit the top of his drop
@@ -1422,6 +1744,10 @@ class PlaySim {
    *  becomes the target if it is not past Tune::switchLast s before the release and he is within Tune::switchDeg of the
    *  line the throw started on. False otherwise (nothing changes). */
   bool switchUserThrow(const std::string& role);
+  /** Why the last pass fell incomplete, in a few plain words with its catch chance ("dropped: hit at the catch, catch
+   *  chance 64%"), from what the commit stored (Ball::fcCause ..; Sim/PassInput.cpp); "" when it was caught or there was
+   *  no pass. */
+  std::string passWhyText() const;
   /** The wind-up (s, the commit to the release) of a throw of kind k by q: the captures' hands-part wind-up for his
    *  release (throw power + awareness); a human's is Tune::userWind of it, never under the captures' quickest. */
   double windup(const Ent* q, ThrowKind k, bool human) const;
@@ -1547,6 +1873,11 @@ class PlaySim {
   /** Start a highlight-stick move (false if he can't now: no ball, a move still on, down, engaged). side 0 = the sim
    *  picks (a juke away from the tackler, a stiff arm toward him). */
   bool startMove(Ent* e, Move m, double side = 0);
+  /** The stutter's set-up (Sim/Carrier.cpp): the free men closing on the carrier c, near and facing him, break down for a
+   *  beat their play recognition sets, and his next move inside the window is a bigger one (Ent::setupUntil). */
+  void stutterSetUp(Ent* c);
+  /** A pursuer e that c's stutter broke down: the speed he closes at (sp: what he would have). */
+  double stutterGather(const Ent* e, const Ent* c, double sp) const;
   /** The highlight: the move that suits this carrier against the man about to tackle him (Move::None if nobody is
    *  close), and that man. A power back trucks a man in front, an elusive one spins him; a man coming from the side
    *  gets the stiff arm, a man going low gets hurdled. */
@@ -1562,6 +1893,12 @@ class PlaySim {
   /** Slot s's man steers by b on the steps his stick drives him (b.on false: the sim's law). Set before each step: a man
    *  switched to has none until it is set. False when the slot has no man. */
   bool setUserSteer(int slot, const SteerBoost& b);
+  /** The zone read with a human on the quarterback (Sim/Carrier.cpp): his keep press counts now (the window before the
+   *  read at the mesh; no press, he gives it), and whether he has pressed. */
+  bool optionWindow() const;
+  bool optionPulled() const { return userPull_; }
+  /** The zone read's end: squeezing the back now (false: staying for the quarterback, or still reading it). */
+  bool readEndSqueezing() const { return endSqueeze_; }
   /** The user quarterback's pass in its windup (the throw started on the press): its type (UserInput::passStyle's: 0
    *  bullet, 1 lob / touch, 2 high, 3 low), lobbed or not, and not to leave before sim time minAt (a press that may still
    *  turn out a tap; ignored for a shovel, and < 0 for none). False when there is no such pass to change. */
@@ -1621,6 +1958,7 @@ class PlaySim {
     double tkH = 0;           // the contact frame's heading (the carrier's facing at tkT)
     int tkClip = -1;          // tkcap::kCaps index; tkClipKey its key (the carrier's asset; a whiff's the tackler's)
     const char* tkClipKey = "";
+    int tkCarClip = -1;       // a stumble (Tune::stumbleP): the carrier's own capture (a tkcap::Stumble), tkClip the tackler's; else -1
     double tkClipStart = 0;   // asset s of the contact in the clips (each man's own start: kCaps[tkClip].c/t/a.start)
     V2 tkRest{0, 0};          // the carrier's rest point (his pelvis when he lies still)
     V2 tkSpot{0, 0};          // where the ball is spotted: the capture's first touchdown of ball / knee / elbow
@@ -1639,6 +1977,20 @@ class PlaySim {
     bool tkProtect = false;   // the carrier covered up (R1, Ent::protecting) when it was committed: a press or a release
                               // of it before the freeze commits it again (a human's input, Tackle.cpp tackleStep)
     int keepFate = 0, prevClip = -1;  // (a re-commit: the fate it keeps - 0 a new roll, a human's - and the capture it had)
+    // a player's press in it, graded (Sim/ContactGrade.h): the carrier's (truck, stiff arm) and the tackler's (hit stick,
+    // lunge, wrap); band 0 none. tkP the tackle's odds as rolled; tkPf / tkPfHit the fumble's and the hit stick's share of
+    // it (a press inside the freeze re-reads the fumble with them); tkLate the moves pressed inside the freeze (bits)
+    struct PressGrade {
+      int move = 0;          // Move as int
+      int band = 0;          // ContactGrade.h: 0 none, 1 early, 2 late, 3 good, 4 perfect
+      double q = -1;         // 0..1 the press's quality: its timing x its squareness
+      double timing = 0, square = 1;
+      double lead = 0;       // s from the press to the contact
+      double shift = 0;      // the logit it moved the tackle's odds by (against the old window's)
+      bool late = false;     // pressed inside the freeze: only the fumble and the big hit could follow it
+    } grCar, grBy;
+    double tkP = -1, tkPf = 0, tkPfHit = 1;
+    int tkLate = 0;
   };
   std::vector<TackleCommit> tks;  // this play's meetings in order (an open one, not yet at its contact, last)
   /** The captures the presentation has loaded (one entry per tkcap::kCaps entry, non-zero: loaded); empty (the default):
@@ -1664,7 +2016,7 @@ class PlaySim {
   struct BlockScene {
     Ent* bkD = nullptr;      // the defender (rusher)
     Ent* bkB = nullptr;      // the blocker (the scene's; a second blocker on him rides as before)
-    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven)
+    int bkScene = 0;         // 1 a rusher's win, 2 a stoned move, 3 a run block's pancake, 4 a defender off a run block, 5 an engagement's opening (shown only: not driven), 6 a run block held (Tune::runDrive: the rep goes on at its end)
     int bkClip = -1;         // bkcap::kCaps index; bkClipKey its key
     const char* bkClipKey = "";
     const char* bkAssetB = "";  // each man's asset, and its s at bkT0 (start + bkCs0: the renderer starts it there)
@@ -1716,6 +2068,9 @@ class PlaySim {
   /** The man the run's direction gives a relative label ("PG", "BT", ...) or the role itself. */
   Ent* jobMan(const std::string& who) const;
   bool endSqueeze_ = false;  // the zone read's end: squeezes the back (true) or plays the quarterback (false)
+  double endRoll_ = 0;       // ... the snap's draw for it, and when he decides (Tune::readEnd; -1 decided)
+  double endReadT_ = -1;
+  bool userPull_ = false;    // a human quarterback pressed to keep it in the read's window (UserInput::optionKeep)
   bool readDone_ = false;
   double keepAim_ = 0;       // the quarterback's aim when he keeps it (y)
   Ent* rpoRecv_ = nullptr;
@@ -1723,6 +2078,8 @@ class PlaySim {
   bool designedQbRun() const;
   bool isWildcatPlay() const;
   void optionRead();         // the read at the mesh (zone read / RPO)
+  bool readEndSqueezes() const;  // the read end's choice once he has read the play (Tune::readEnd; Sim/Carrier.cpp)
+  void optionPress(const Ent* e);  // a human's keep press at the mesh (Sim/Carrier.cpp)
   Ent* screenEnt_ = nullptr; // the man the screen is thrown to
   // play motion (OffPlay::motion)
   double motionWait_ = 0;
@@ -1813,7 +2170,24 @@ class PlaySim {
   /** The catch itself (the first play's or a tipped ball's): in bounds, the carrier, a layout on its capture's path
    *  (diveCap / diveH: the play's Ball::fcDiveCap / fcDiveH) to the turf, down where it brings him to rest. */
   void catchBy(Ent* e, bool dive, bool contested, int diveCap = -1, double diveH = 0);
-  double pressK(const Ent* e) const;  // (Tune::userPlayBall while his human has pressed for the ball)
+  // the user's hand in a pass (Sim/PassInput.cpp): his press for this pass (ballPressKind, kept from the release to the
+  // play; Plain also when there is none - pressedBall says which), what it adds to his odds - a receiver's at the catch's
+  // tightness, a defender's to his breakup's - and the rest of what his catch type or his swat / pick does
+  bool pressedBall(const Ent* e) const;
+  BallPlay pressKind(const Ent* e) const;
+  double pressK(const Ent* e, bool contested = false, double tight = 0) const;
+  double pickK(const Ent* e) const;       // (on his interception odds: a pick's)
+  bool swats(const Ent* e) const;          // (a swat: never a pick)
+  double fightK(const Ent* e) const;       // (off a defender's breakup odds: an aggressive catch high-points it)
+  double catchKeepFor(const Ent* e, bool contested) const;  // (the speed he keeps through the catch: catchBy)
+  double shoulderFrom(const Ent* e) const;  // (yd past the line from which a ball in stride is over the shoulder: commitMan)
+  /** The press at step(): kept on the man with its kind and its timing grade against the committed play. */
+  void notePress(Ent* u, BallPlay k);
+  /** The aim moved by the user's lead (throwBall, before the error); a CPU thrower's comes back as it went. */
+  V2 leadAim(const Ent* q, const V2& aim);
+  /** Why the pass committed falls incomplete (Ball::fcCause / fcCauseK), and the press it counted (fcPlay ..): at the
+   *  end of every commit. */
+  void notePassWhy();
   double lastReplanT_ = -9;
   bool userDrove_ = false;  // (a human's man in the play driven since the last commit)
   /** The receiver's arrival rolled, Ta s ahead (the commit's odds). Draws Ball::fateU, not the play's rng (forceInt's film
@@ -1826,7 +2200,18 @@ class PlaySim {
     double p = -1, d = -1, pbu = 0;
     Ent* passed = nullptr;
     Ent* contBy = nullptr;  // (the defender a contested catch's breakup was rolled for)
+    // (Sim/PassInput.cpp: the logit the catch's odds lost to the throw - placement, height, heat -, the coverage, the weather,
+    // and the user's press (+ helps); a knock-out rolled - its odds, whether it came off, by whom)
+    double kBad = 0, kCov = 0, kWet = 0, kPress = 0;
+    double koP = -1;
+    bool ko = false;
+    Ent* koBy = nullptr;
   };
+  FateRoll lastRoll_;  // (the receiver's roll the last commit made: notePassWhy)
+  /** The knock-out roll on a catch rolled made (rollCatch, Sim/PassInput.cpp): the defender at the catch point with him
+   *  (dbest, forecast dd yd from the catch) jars it loose? Writes the roll's odds into r. Draws laneU(dbest, 13), never
+   *  the play's rng. */
+  bool rollKnockOut(FateRoll& r, const Ent* e, Ent* dbest, double dd, double tight) const;
   /** The tipped ball forecast (Ball::fc2Fate ..): after the first play (kind 2 a drop off the receiver's hands, 3 a
    *  breakup in the defender's play, 30 a breakup off the receiver's catch, 31 a bat at the line) by tipper at the
    *  flight's state (p, v) s seconds after the release. */
@@ -1841,7 +2226,9 @@ class PlaySim {
     std::string type;
   };
   std::vector<FcEvent> fcPend_;
-  FateRoll rollCatch(double Ta, const Ent* skip = nullptr);  // (skip: a defender who cannot get there - out of it)
+  // (skip: a defender who cannot get there - out of it; at: the arrival read at this place Ta s on, not where the ball comes
+  // down - a human's re-commit, Sim/PassInput.cpp)
+  FateRoll rollCatch(double Ta, const Ent* skip = nullptr, const V2* at = nullptr);
   double laneU(const Ent* o, int k) const;
   /** Where and when (from baseT, s) the ball in the air passes nearest man x running at it (the commit's model of the
    *  arrival, on the ball's own flight while it is over the field); with no man, where it comes down. */
@@ -1860,10 +2247,19 @@ class PlaySim {
   /** Every man's abilities for this play (Ent::rr / fx), before anyone's assignment reads his ratings. */
   void applyAbilities();
   bool abilOn_ = false;  // abilities in play on this play (Tune::abilTackle / abilAcc apply)
+  /** Footing on a wet field (Sim/WeatherPlay.cpp): every man's grip for the play, and a hard cut's slip (from move()). */
+  void applyFooting();
+  void footing(Ent* e);
+  uint64_t footKey_ = 0;  // (the play's slip key: one draw from its stream on a wet field; 0 dry)
   std::vector<Ent*> eligibles() const;
   void alignDefense();
   void setupAssignments();
   void assignBlocks();
+  /** Pass protection by the call's rules (Sim/Trenches.cpp; protRules()): the slide side by gaps, the man side big on big,
+   *  the Mike counted by the line, the backs and tight ends on the rest inside out; a rusher left over is unblocked (in
+   *  usedD, given nobody). noteProtection: the result into prot (every assignment, either rule). */
+  void assignProtection(const std::vector<Ent*>& blockers, const std::vector<Ent*>& targets, std::vector<Ent*>& usedB, std::vector<Ent*>& usedD);
+  void noteProtection();
   void assignRoute(Ent* e, const std::string& rname);
   /** At the snap after any pre-snap change: everyone at his spot, blocking re-assigned against the new looks. */
   void finishPresnap();
@@ -1885,6 +2281,12 @@ class PlaySim {
   bool applyUser(Ent* e);
   void thinkIdle(Ent* e);
   void thinkQB(Ent* e, double dt);
+  // ---- the quarterback's eyes (Sim/QBVision.cpp): the step's gaze and cone; a throw's cost fixed at its commit (the turn
+  // added to the wind-up, s) and taken at the release (x the placement error); 0 / 1 when vision is not in play
+  void updateVision(double dt);
+  double visWant(const Ent* q);
+  double visThrowTurn(const Ent* q, const Ent* tgt);
+  double visThrowAcc();
   // ---- the quarterback's actions (QbAct, PlaySim::qbAct)
   /** A new action from where he is now: to `to` over dur s, arriving at speed v1 (yd/s), shoulders at face. */
   void startQbAct(Ent* q, QbAct k, const V2& to, double dur, const V2& v1 = V2{0, 0}, double face = 0, bool cont = false);
@@ -1992,6 +2394,22 @@ class PlaySim {
   void setupFits();
   /** A free defender's fit on a run before the ball crosses the line: true with e->want set, false to pursue as before. */
   bool fitRun(Ent* e, const Ent* c);
+  /** Sim/TrenchAndZone.cpp. Tune::gapRelease: the back c has picked his gap, and e's fit lets him go (false with it off). */
+  bool backCommitted(const Ent* e, const Ent* c) const;
+  /** Tune::downBlock: the shift (yd across, offense frame) of lineman b's pairing on a gap run blocked down; whether the
+   *  play has a man to kick out (or trap) the end man at the point of attack. */
+  bool downKick() const;
+  /** Tune::downEdge: the angle edge of lineman b's down block on d (0: not one). */
+  double downAngle(const Ent* b, const Ent* d) const;
+  double downShift(const Ent* b, double playDir) const;
+  /** Tune::zoneWork: an underneath zone man with nobody in his area (spot, radius) finds work - tgt set, true - or
+   *  leaves tgt as it is (false). */
+  bool lookForWork(const Ent* e, const V2& spot, double radius, V2& tgt) const;
+  /** Tune::blockFat: the skill points a rep's fatigue takes off the defender's side (+) or the blockers' (-); 0 off. */
+  double blockFatEdge(const Ent* d, const std::vector<Ent*>& blockers, double dSkill, double avgB) const;
+  /** s after the throw a defender breaks on the ball: a man defender's reactT + 0.12, a zone defender's reactT x zoneReactK -
+   *  and with Tune::zoneSight on, eyesTurnT more while his body is turned away from the ball (he cannot see it yet). */
+  double breakT(const Ent* e) const;
   /** Match coverage (Tune::matchCov): the receivers' numbers at the snap; the receiver numbered n on side s still on his
    *  route (nullptr: none); a zone man's match rule this tick (true with e->want set, false to play the zone as before). */
   void numberReceivers();
@@ -2031,6 +2449,10 @@ class PlaySim {
   /** The pass rush / block shedding move that beat this blocker (presentation: "swim", "rip", "club", "spin",
    *  "bull", "longarm", "diprip"). Deterministic: does not draw from the rng. */
   const char* shedMove(const Ent* d, const Ent* b, bool passPro, double push) const;
+  /** (Tune::cpuMoves) a CPU pass rusher's rep this tick: the hazard gathered, a move tried when one is due and the
+   *  contest rolled - won, off his block (a scene, as ever); stoned, shown (Sim/Trenches.cpp). cpuMovePick: the move. */
+  void cpuRush(Ent* d, const std::vector<Ent*>& blockers, double lambda, const V2& toGoal, bool holderNear, bool scene, double push, double dt);
+  const char* cpuMovePick(const Ent* d, const std::vector<Ent*>& blockers, double push) const;
   double pancakeRoll(const Ent* d) const;
   /** Win rates (telemetry): the window they are counted in (the first 2.5 s of a dropback that is not a screen, the ball
    *  still in the quarterback's hands), each tick's note of who is rushing, blocking and free, and a pass rusher off his
@@ -2069,6 +2491,13 @@ class PlaySim {
   bool tkSpotSack_ = false, tkSpotOn_ = false;
   double tkLastUserT_ = -9;
   uint64_t tkPlayKey_ = 0;            // (the play's tackle key: one draw from its stream, at its first meeting)
+  // a player's press in the hit (Sim/ContactInput.inl): graded at the roll (the logit it shifts the odds by), a press
+  // inside a committed tackle's freeze (shifted or refused, think()), the play's reason for its tackles (the result)
+  double tkGradeRoll(TackleCommit& k, const Ent* d, const Ent* c, const V2& Pc, double facing, double T0, bool arm, bool dive, bool isSack);
+  void tkLateInput(Ent* e);
+  void tkCarryLate(const TackleCommit& was, TackleCommit& now) const;
+  void tkGradeEvents(const TackleCommit& k);
+  void contactResult(PlayResult& r) const;
   void fumble(Ent* c, Ent* by, const char* how = "hit");
   void checkBounds();
   // ---- block scenes (Sim/Block.cpp; PlaySim::bks)
@@ -2088,6 +2517,14 @@ class PlaySim {
   /** The shed (the old code's, at its moment): the blockers off him, beaten and reeling; him off with the speed vOff. */
   void doShed(Ent* d, const std::vector<Ent*>& blockers, bool passPro, const char* m, const V2& vOff, const std::vector<double>* stunDraw);
   void doPancake(Ent* d, const std::vector<Ent*>& blockers, const V2& toGoal);
+  /** (Tune::runDrive) a run rep this tick, before its outcome: a held one committed to a drive or a seal (scene 6). */
+  void bkRunRep(Ent* d, const std::vector<Ent*>& blockers, double push, const V2& toGoal, const BlockScene* sc, double dt);
+  /** A drive's pick (scene 6): among the table's run drives (blockerWins) or seals, laid on the pair as a scene is (the
+   *  capture's blocker where the sim's is from the defender: simRel), the one whose defender's travel over its window (cs0
+   *  to cs0 + its length; the window out) is nearest the sim's pile's (wantV yd/s), and near enough; by key among equals.
+   *  -1: none fits (the rep stays the sim's pile). */
+  static int bkDrivePick(const bkcap::Cap* caps, int n, bool blockerWins, const V2& simRel, const V2& wantV, uint64_t key, const std::vector<uint8_t>* mask,
+                         double& cs0, double& dur);
   uint64_t bkPlayKey_ = 0;
 };
 

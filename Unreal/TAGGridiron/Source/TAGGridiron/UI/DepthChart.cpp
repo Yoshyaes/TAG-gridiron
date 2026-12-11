@@ -16,6 +16,8 @@
 #include "Game/MatchDirector.h"
 #include "Sim/Abilities.h"
 #include "Sim/League.h"
+#include "Sim/QBTraits.h"
+#include "Sim/Wear.h"
 #include "Widgets/SCanvas.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Images/SImage.h"
@@ -310,6 +312,15 @@ void SGridironOverlay::ShowDepthChart(int32 InTeam, std::function<void()> InBack
 		if (P.grade != tag::StarGrade::None) Badges->AddSlot().AutoWidth().Padding(0, 0, 6, 0)[ Chip(FString(UTF8_TO_TCHAR(tag::starGradeName(P.grade))).ToUpper(), GradeColor(P.grade), Ink, 8) ];
 		if (P.created) Badges->AddSlot().AutoWidth().Padding(0, 0, 6, 0)[ Chip(TEXT("CREATED PLAYER"), Cap, Ink, 8) ];
 		if (P.injuredWeeks > 0) Badges->AddSlot().AutoWidth()[ Chip(TEXT("INJURED"), Warn, Ink, 8) ];
+		// (Sim/Wear.h: the region his hits have worn this game - from the pause menu mid-game; fresh men show nothing)
+		if (tag::wearOn() && tag::wearLevel(P) >= 0.15)
+			Badges->AddSlot().AutoWidth().Padding(6, 0, 0, 0)[ Chip(FString(TEXT("WORN ")) + FString(UTF8_TO_TCHAR(tag::bodyRegionName(tag::wearWorst(P)))).ToUpper(), Warn, Ink, 8) ];
+		// (Sim/QBTraits.h: how a quarterback decides, in a few words)
+		if (P.pos == tag::Pos::QB && tag::tune().qbTraits > 0)
+		{
+			const std::string Style = tag::qbTraitsText(tag::qbTraitsDrawn(P));
+			if (!Style.empty()) Badges->AddSlot().AutoWidth().Padding(6, 0, 0, 0)[ Chip(FString(UTF8_TO_TCHAR(Style.c_str())).ToUpper(), Gold, Ink, 8) ];
+		}
 		CardW = SNew(SBorder).BorderImage(WhiteBrush()).BorderBackgroundColor(CardHi).Padding(0)
 		[
 			SNew(SVerticalBox)

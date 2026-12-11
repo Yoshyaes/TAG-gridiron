@@ -97,6 +97,7 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Juke left"), KNone, K::Q, TEXT("")},
 			{TEXT("Juke right"), KNone, K::E, TEXT("")},
 			{TEXT("Juke"), KNone, K::SpaceBar, TEXT("")},
+			{TEXT("Stutter"), K::Gamepad_LeftTrigger, K::LeftShift, TEXT("Freezes the men in front; your next juke or spin is bigger")},
 			{TEXT("Cover up the ball (hold)"), K::Gamepad_RightShoulder, K::X, TEXT("Far harder to strip; no moves while it is covered")},
 			{TEXT("Switch player"), K::Gamepad_LeftShoulder, K::Tab, TEXT("")},
 		};
@@ -110,7 +111,11 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Low pass (hold)"), K::Gamepad_LeftTrigger, K::LeftAlt, TEXT("")},
 			{TEXT("Lob (hold)"), KNone, K::LeftShift, TEXT("")},
 			{TEXT("Throw it away"), K::Gamepad_RightThumbstick, K::T, TEXT("")},
+			{TEXT("Keep it (zone read)"), K::Gamepad_LeftThumbstick, K::K, TEXT("At the mesh; no press hands it off")},
 			{TEXT("Pump fake"), KNone, K::P, TEXT("")},
+			{TEXT("Look at a receiver (hold + his button)"), K::Gamepad_LeftThumbstick, K::Z, TEXT("QB vision: his eyes on that man, no throw")},
+			{TEXT("Look left"), KNone, K::Comma, TEXT("")},
+			{TEXT("Look right"), KNone, K::Period, TEXT("")},
 			{TEXT("Sprint (hold)"), K::Gamepad_RightTrigger, KNone, TEXT("")},
 			{TEXT("Juke (scrambling)"), KNone, K::SpaceBar, TEXT("")},
 			{TEXT("Truck (scrambling)"), KNone, K::F, TEXT("")},
@@ -120,20 +125,25 @@ const TArray<FAction>& Actions(ECtx C)
 			{TEXT("Switch player"), KNone, K::Tab, TEXT("")},
 		};
 		A[Ix(ECtx::Receiving)] = {
-			{TEXT("Aggressive catch (hold)"), K::Gamepad_FaceButton_Top, K::Y, TEXT("Held while the ball is in the air")},
+			{TEXT("Possession catch"), K::Gamepad_FaceButton_Bottom, K::H, TEXT("Ball in the air: surest hands, little run after it")},
+			{TEXT("Run after the catch"), K::Gamepad_FaceButton_Right, K::U, TEXT("Ball in the air: catch it in stride, easier to drop in a crowd")},
+			{TEXT("Aggressive catch"), K::Gamepad_FaceButton_Top, K::Y, TEXT("Ball in the air: goes up for it, wins it in a crowd, can lay out")},
 			{TEXT("Sprint (hold)"), K::Gamepad_RightTrigger, KNone, TEXT("")},
 			{TEXT("Juke"), KNone, K::SpaceBar, TEXT("")},
 			{TEXT("Switch player"), K::Gamepad_LeftShoulder, K::Tab, TEXT("")},
 		};
 		A[Ix(ECtx::Defense)] = {
 			{TEXT("Sprint  /  speed rush"), K::Gamepad_RightTrigger, KNone, TEXT("Engaged with a blocker it is the speed rush")},
-			{TEXT("Dive tackle"), K::Gamepad_FaceButton_Left, K::SpaceBar, TEXT("")},
+			{TEXT("Dive tackle  /  swat the pass"), K::Gamepad_FaceButton_Left, K::SpaceBar, TEXT("Ball in the air: knocks it down, never picks it")},
+			{TEXT("Go for the pick"), K::Gamepad_FaceButton_Top, K::Y, TEXT("Ball in the air: a chance at the pick, more risk of the catch")},
 			{TEXT("Switch player"), K::Gamepad_FaceButton_Right, K::Tab, TEXT("To the man nearest the ball")},
 			{TEXT("Switch player (2)"), K::Gamepad_LeftShoulder, KNone, TEXT("")},
 			{TEXT("Strip the ball"), K::Gamepad_RightShoulder, K::X, TEXT("Goes for the ball: fewer tackles, far more fumbles")},
 			{TEXT("Strafe (hold)"), K::Gamepad_LeftTrigger, K::LeftShift, TEXT("Square to the play, eyes on the ball")},
 			{TEXT("Hit stick"), KNone, K::F, TEXT("")},
 			{TEXT("Cut tackle"), KNone, K::V, TEXT("")},
+			{TEXT("Lunge tackle"), KNone, K::Z, TEXT("A long reach: further, but more misses")},
+			{TEXT("Wrap tackle"), KNone, K::B, TEXT("A sure tackle: fewer broken, no big hit")},
 			{TEXT("Finesse rush move"), KNone, K::J, TEXT("A / D a side: swim; S back: spin; else rip")},
 			{TEXT("Power rush move"), KNone, K::K, TEXT("A / D a side: club; S back: long arm; else bull")},
 		};
@@ -194,9 +204,9 @@ const TArray<FFixed>& Fixed(ECtx C, bool bPad)
 			Kb[c].Add({TEXT("C"), TEXT("Camera")});
 		}
 		P[Ix(ECtx::Carrier)].Append({{TEXT("LS"), TEXT("Run")}, {TEXT("RS"), TEXT("Up: truck  -  side / back: juke")}});
-		P[Ix(ECtx::Passing)].Append({{TEXT("LS"), TEXT("Drop back  /  scramble")}, {TEXT("RS"), TEXT("Scrambling: truck / juke")}});
+		P[Ix(ECtx::Passing)].Append({{TEXT("LS"), TEXT("Drop back  /  scramble  -  pushed as you throw: lead it")}, {TEXT("RS"), TEXT("Pocket: his eyes  -  scrambling: truck / juke")}});
 		P[Ix(ECtx::Receiving)].Append({{TEXT("LS"), TEXT("Run")}});
-		P[Ix(ECtx::Defense)].Append({{TEXT("LS"), TEXT("Move  /  engaged: the rush move")}, {TEXT("RS"), TEXT("Up: hit stick  -  down: cut  -  rush moves")}});
+		P[Ix(ECtx::Defense)].Append({{TEXT("LS"), TEXT("Move  /  engaged: the rush move")}, {TEXT("RS"), TEXT("Up: hit stick  -  down: cut  -  left: lunge  -  right: wrap  -  rush moves")}});
 		P[Ix(ECtx::PreOff)].Append({{TEXT("LS"), TEXT("Motion left / right  -  look down the line")}, {TEXT("RS"), TEXT("Flip the run's direction")}});
 		P[Ix(ECtx::PreDef)].Append({{TEXT("LS"), TEXT("Move your player")}});
 		P[Ix(ECtx::Kicking)].Append({{TEXT("LS"), TEXT("Aim")}, {TEXT("RS"), TEXT("Pull back for power, push up to kick")}});

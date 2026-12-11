@@ -2,6 +2,7 @@
 #include "Game/TacklePlan.h"
 
 #include "Game/MatchDirector.h"
+#include "Game/TagSeams.h"
 #include "Render/Athlete.h"
 #include "Render/Coords.h"
 #include "Sim/Game.h"
@@ -460,6 +461,23 @@ namespace
 		P.Loc = ActorFor(M.G, P.C, P.PelW, P.Yaw, M.Z);
 		P.bSimPel = false;
 	}
+	/** P5 entry by pose: MapC moved within the run-in (its rate 0.8-1.25 of the clock's, the key frame still on the sim's
+	 *  contact) to the frame whose feet are nearest the body's, at a cost for the rate and the start's turn. */
+	void EntryByPose(FTacklePlan::FMan& M, const AAthlete* A, float YawNom, double Lead)
+	{
+		const double Ck = ClipAt(M, M.HitS), Nom = M.MapC;
+		const float Body = static_cast<float>(A->GetActorRotation().Yaw), GNom = M.G.Yaw(Nom);
+		auto Extra = [&](double C)
+		{
+			const double R = (Ck - C) / Lead;
+			const float Turn = FMath::Abs(DYaw(Body, YawNom + DYaw(GNom, M.G.Yaw(C)))) - FMath::Abs(DYaw(Body, YawNom));
+			return static_cast<float>(4.0 * (R - 1.0) * (R - 1.0)) + Turn / 45.f;
+		};
+		float Was = 0.f, Now = 0.f;
+		M.MapC = TagSeams::PickEntry(A, M.Seq.Get(), Nom, Ck - 1.25 * Lead, Ck - 0.8 * Lead, Extra, Was, Now);
+		UE_LOG(LogTemp, Display, TEXT("TAG seam entry #%d %s k%d: %s from %.2f (the clock's %.2f), feet cost %.2f (%.2f)"), M.Num, RoleName(M.Role), M.Meet,
+			*GetNameSafe(M.Seq.Get()), M.MapC, Nom, Now, Was);
+	}
 	/** The get-up at T: its own root from where it was put on the lying body (GuX). */
 	void PlaceGetUp(const FTacklePlan::FMan& M, double T, FPlace& P)
 	{
@@ -577,7 +595,8 @@ void FTacklePlan::CaptureSetPaths(int32 Seed, TArray<FSoftObjectPath>& Out, int3
 {
 	// the captures in the order of Sim/TackleSet.h (every sack, whiff and clean gang; then the tackles and broken tackles dealt
 	// round by kind, sub, approach and speed, spread along the spot): each capture whole, every man of it
-	const std::vector<int> Order = tag::tkcap::loadOrder(Seed + 300);
+	// (and the stumbles the sim can commit, last, with them in play - Tune::stumbleP)
+	const std::vector<int> Order = tag::tkcap::loadOrder(Seed + 300, tag::tune().stumbleP > 0);
 	const int32 Floor = tag::tkcap::floorCount(Order);
 	GFloor.Reset();
 	for (int32 n = 0; n < Floor; ++n) ++GFloor.FindOrAdd(kCaps[Order[static_cast<size_t>(n)]].kind * 16 + kCaps[Order[static_cast<size_t>(n)]].sub);
@@ -622,12 +641,13 @@ void FTacklePlan::UpdateCaptureMask(bool bLog)
 	if (InOrder.IsEmpty())
 	{
 		InOrder.Init(false, kNumCaps);
-		for (const int I : tag::tkcap::loadOrder(0)) InOrder[I] = true;
+		for (const int I : tag::tkcap::loadOrder(0, tag::tune().stumbleP > 0)) InOrder[I] = true;
 	}
 	for (int32 i = 0; i < kNumCaps; ++i)
 	{
 		const Cap& C = kCaps[i];
-		const bool bIn = InOrder[i] && HasMan(C.t) && Has(C.c) && Has(C.t) && Has(C.a);
+		// (a stumble is the carrier's alone: no tackler in it)
+		const bool bIn = InOrder[i] && (HasMan(C.t) || C.kind == tag::tkcap::Stumble) && Has(C.c) && Has(C.t) && Has(C.a);
 		Mask[static_cast<size_t>(i)] = bIn ? 1 : 0;
 		if (C.kind >= 0 && C.kind < 6) { ++All[C.kind]; In[C.kind] += bIn ? 1 : 0; }
 	}
@@ -748,7 +768,9 @@ void FTacklePlan::ReadMeet(AMatchDirector& D, int32 Ki)
 	const Cap& C = kCaps[k.tkClip];
 	// who plays a part: the carrier on a tackle, a sack, a hit as he throws and a broken tackle's own capture (a whiff is
 	// the tackler's alone); the tackler always; the committed second man of a gang capture
-	const bool bCar = (k.tkFate == 1 || k.tkFate == 4 || (k.tkFate == 3 && C.kind == tag::tkcap::Broken)) && HasMan(C.c);
+	// (a stumble: the carrier on a capture of his own, PlaySim::TackleCommit::tkCarClip)
+	const bool bStumble = k.tkFate == 3 && k.tkCarClip >= 0 && k.tkCarClip < kNumCaps;
+	const bool bCar = bStumble ? HasMan(kCaps[k.tkCarClip].c) : (k.tkFate == 1 || k.tkFate == 4 || (k.tkFate == 3 && C.kind == tag::tkcap::Broken)) && HasMan(C.c);
 	Want(D, Ki, 0, bCar ? k.tkCar : nullptr);
 	Want(D, Ki, 1, HasMan(C.t) ? k.tkBy : nullptr);
 	Want(D, Ki, 2, k.tkFate == 1 && k.tkAssist && C.aHit >= 0.f && HasMan(C.a) ? k.tkAssist : nullptr);
@@ -757,12 +779,14 @@ void FTacklePlan::ReadMeet(AMatchDirector& D, int32 Ki)
 void FTacklePlan::Want(AMatchDirector& D, int32 Ki, int32 Role, const tag::Ent* E)
 {
 	const tag::PlaySim::TackleCommit& k = D.Sim->tks[Ki];
+	// (his capture: the meeting's, or a stumble's carrier's own)
+	const int32 Clip = Role == 0 && k.tkCarClip >= 0 && k.tkCarClip < kNumCaps ? k.tkCarClip : k.tkClip;
 	bool bNow = false; // (he is shown on this meeting's run-in already: the new part starts at once, its pin crossfading)
 	const int32 Mi = Men.FindLastByPredicate([Ki, Role](const FMan& M) { return M.Meet == Ki && M.Role == Role; });
 	if (Mi != INDEX_NONE)
 	{
 		FMan& M = Men[Mi];
-		if (M.E == E && M.Cap == k.tkClip)
+		if (M.E == E && M.Cap == Clip)
 		{
 			if (M.Phase >= 4) return; // (his part is over: let go, taken, or never shown)
 			// the same man on the same capture, its contact on another step (a re-commit): what is left of the run-in is
@@ -811,8 +835,8 @@ void FTacklePlan::Want(AMatchDirector& D, int32 Ki, int32 Role, const tag::Ent* 
 	M.A = AthOf(D, E);
 	M.Num = E->p ? E->p->number : -1;
 	M.Dir = D.Dir;
-	M.Cap = k.tkClip;
-	M.UseCap = k.tkClip;
+	M.Cap = Clip;
+	M.UseCap = Clip;
 	M.UseRole = Role;
 	M.T0 = k.tkT;
 	M.HitS = Role == 2 ? FMath::Max(0.0, static_cast<double>(kCaps[k.tkClip].aHit)) : 0.0;
@@ -1035,6 +1059,9 @@ void FTacklePlan::TickMan(AMatchDirector& D, FMan& M, float Alpha)
 		M.MapC = FMath::Max(0.0, ClipAt(M, M.HitS) - FMath::Max(0.0, Key - Tr));
 		M.Z = static_cast<float>(A->GetActorLocation().Z);
 		FPlace P;
+		PlaceRun(M, E, Dir, k.tkH, Back, Tr, P);
+		// (P5, -TagEntryPose: the run-in entered at the frame nearest the stride his body is in - Game/TagSeams.h)
+		if (TagSeams::EntryPose() && Key - Tr > 0.1) EntryByPose(M, A, P.Yaw, Key - Tr);
 		PlaceRun(M, E, Dir, k.tkH, Back, Tr, P);
 		// (his body off the plan - the follower's lag, his facing - eased out by his key frame, over a quarter second at least)
 		M.ResDur = 0.0;

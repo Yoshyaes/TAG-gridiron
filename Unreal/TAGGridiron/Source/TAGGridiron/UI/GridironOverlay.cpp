@@ -5,12 +5,14 @@
 #include "Audio/TagAudio.h"
 #include "Booth/TagBooth.h"
 #include "Game/TagRumble.h"
+#include "Game/MatchVision.h"
 #include "Game/PlayArtStrokes.h"
 #include "UI/PlayDiagram.h"
 #include "UI/RosterUI.h"
 #include "UI/TagTheme.h"
 #include "UI/BroadcastGfx.h"
 #include "Game/TagBindings.h"
+#include "Game/TagDifficulty.h"
 #include "Render/Coords.h"
 #include "Sim/Playbook.h"
 #include "Sim/Stats.h"
@@ -468,7 +470,7 @@ int32 SGridironOverlay::PaintPresnap(FSlateWindowElementList& Out, int32 Layer, 
 		TArray<FVector2f> P;
 		for (int32 k = 0; k <= 40; ++k)
 			P.Add(FVector2f(T.X + FMath::Cos(2.f * PI * k / 40) * Rr, T.Y + FMath::Sin(2.f * PI * k / 40) * Rr * 0.38f));
-		FSlateDrawElement::MakeLines(Out, Layer, G.ToPaintGeometry(), P, ESlateDrawEffect::None, Accent * FLinearColor(1, 1, 1, Pulse), true, 3.f);
+		if (Rr > 1.f) FSlateDrawElement::MakeLines(Out, Layer, G.ToPaintGeometry(), P, ESlateDrawEffect::None, Accent * FLinearColor(1, 1, 1, Pulse), true, 3.f); // (none: a catch press's grade)
 		const FVector2D C = Highlight.Carrier * Scale;
 		const FSlateFontInfo F = Font(13, "Bold");
 		const FVector2D M = Measure(Highlight.Move, F);
@@ -695,6 +697,7 @@ FText SGridironOverlay::TickerText() const
 	{
 		if (n) Out += TEXT("\n");
 		Out += S(Log[i].desc);
+		if (!Log[i].why.empty()) Out += TEXT(" (") + S(Log[i].why) + TEXT(")"); // (an incomplete pass: why, Sim/PassInput.cpp)
 	}
 	return T(Out);
 }
@@ -2208,12 +2211,18 @@ void SGridironOverlay::ShowSettings(std::function<void()> Back)
 	// the broadcast's pace between the plays (Game/TagBroadcast.h): Auto, Full, Standard, Quick
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Presentation: %s"), TagPace::Name(TagPace::Setting())), TagPace::Blurb(TagPace::Setting()),
 		[this, Back] { TagPace::Step(); ShowSettings(Back); }) ];
+	// the accelerated clock (Game/MatchPace.h): Off, :25, :20, :15, :10
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Accelerated clock: %s"), *TagPaceClock::Name(TagPaceClock::Setting())), TagPaceClock::Blurb(TagPaceClock::Setting()),
+		[this, Back] { TagPaceClock::Step(); ShowSettings(Back); }) ];
 	const bool bInv = Director && Director->InvertRightY();
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Right stick up / down: %s"), bInv ? TEXT("Inverted") : TEXT("Standard")),
 		TEXT("If the hit stick, truck and kick swing go the wrong way on your controller, flip this."), [this, Back, bInv] { if (Director) Director->SetInvertRightY(!bInv); ShowSettings(Back); }) ];
 	// the pad's rumble (Game/TagRumble.h): Normal, Low, Off
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Vibration: %s"), FTagRumble::LevelName(FTagRumble::Level())),
 		TEXT("The controller's rumble on hits, catches, kicks and scores."), [this, Back] { FTagRumble::StepLevel(); ShowSettings(Back); }) ];
+	// the skill level (Game/TagDifficulty.h): never a rating - the CPU's calls and reads, the player's tackle window
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Difficulty: %s"), TagDifficulty::Name(TagDifficulty::Current())), TagDifficulty::Blurb(TagDifficulty::Current()),
+		[this, Back] { TagDifficulty::Step(); ShowSettings(Back); }) ];
 	// the feel options (Game/TagFeel.h): your own man's movement, the big hit's hold and shake, the switch's assist
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Movement: %s"), TagFeel::MovementName()),
 		TagFeel::Responsive() ? TEXT("Responsive: your man cuts and stops sooner than a real player could. The CPU's players move as always.")
@@ -2224,6 +2233,9 @@ void SGridironOverlay::ShowSettings(std::function<void()> Back)
 	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("Switch assist: %s"), TagFeel::SwitchAssist() ? TEXT("On") : TEXT("Off")),
 		TEXT("After you switch players, your stick does not steer the new man for a moment, so he does not take a step the wrong way."),
 		[this, Back] { TagFeel::ToggleSwitchAssist(); ShowSettings(Back); }) ];
+	// the quarterback's eyes (Game/MatchVision.h): Off, Assisted, Manual
+	V->AddSlot().AutoHeight()[ MakeButton(FString::Printf(TEXT("QB vision: %s"), TagVision::Name(TagVision::Setting())), TagVision::Blurb(TagVision::Setting()),
+		[this, Back] { TagVision::Step(); ShowSettings(Back); }) ];
 	static const TCHAR* const VolName[3] = {TEXT("Volume"), TEXT("Music volume"), TEXT("Stadium volume")};
 	static const TCHAR* const VolSub[3] = {TEXT("Everything."), TEXT("The broadcast theme and the menu music."), TEXT("The crowd, the field, the stadium announcer.")};
 	for (int32 W = 0; W < 3; ++W)
@@ -2466,10 +2478,13 @@ int32 SGridironOverlay::PaintLineBars(FSlateWindowElementList& Out, int32 Layer,
 			const FVector2D M = Measure(UserMarker.Refused, F);
 			const float Above = Up + (UserMarker.Tag.IsEmpty() ? 4.f : 30.f);
 			const FVector2f TL = H + FVector2f(-M.X * 0.5f - 8.f, -Above - M.Y - 6.f);
+			// (or a press graded at its contact: the band's colour, Sim/ContactGrade.h)
+			const FLinearColor& Tn = UserMarker.PillTint;
+			const FLinearColor& Tx = UserMarker.PillText;
 			FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(M.X + 16.f, M.Y + 6.f), FSlateLayoutTransform(TL)), White(), ESlateDrawEffect::None,
-				FLinearColor(0.16f, 0.17f, 0.19f, 0.88f * Fade));
+				FLinearColor(Tn.R, Tn.G, Tn.B, 0.88f * Fade));
 			FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(TL + FVector2f(8.f, 3.f))), UserMarker.Refused, F, ESlateDrawEffect::None,
-				FLinearColor(0.72f, 0.74f, 0.78f, Fade));
+				FLinearColor(Tx.R, Tx.G, Tx.B, Fade));
 		}
 		if (UserMarker.StaminaV >= 0.f)
 		{

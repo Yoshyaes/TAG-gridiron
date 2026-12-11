@@ -273,6 +273,16 @@ namespace TagGfx
 			const double P = Bl.fateP * (1.0 - FMath::Clamp(Bl.fatePbu, 0.0, 1.0));
 			if (P < 0.5) Add(1.f + static_cast<float>((0.5 - P) / 0.15), TEXT("CATCH PROBABILITY"), FString::Printf(TEXT("%d%%"), FMath::RoundToInt(P * 100.0)), TEXT("Ball::fateP*(1-fatePbu)"), P);
 		}
+		// an incomplete pass: why, the cause the sim stored with the odds it rolled it on (Ball::fcCause, Sim/PassInput.cpp)
+		if (bPass && !R.complete && !R.interception && !R.thrownAway && Bl.fcCause != tag::PassWhy::None)
+		{
+			const FString Why = FString(UTF8_TO_TCHAR(tag::passWhyName(Bl.fcCause))).ToUpper();
+			auto Pct = [](double X) { return FString::Printf(TEXT("%d%% CHANCE"), FMath::RoundToInt(X * 100.0)); };
+			if (Bl.fcKO && Bl.fcKoP >= 0.0) Add(3.f, TEXT("KNOCKED LOOSE"), Pct(Bl.fcKoP), TEXT("Ball::fcKoP"), Bl.fcKoP);
+			else if (Bl.fcFate == 2 && Bl.fateP >= 0.0) Add(3.f, *(TEXT("DROPPED: ") + Why + TEXT("  -  CATCH")), Pct(Bl.fateP), TEXT("Ball::fateP (a drop)"), Bl.fateP);
+			else if (Bl.fcFate == 3 && Bl.fatePbu >= 0.0) Add(3.f, TEXT("BROKEN UP  -  BREAKUP"),Pct(Bl.fatePbu), TEXT("Ball::fatePbu"), Bl.fatePbu);
+			else Add(3.f, TEXT("INCOMPLETE"), Why, TEXT("Ball::fcCause"), static_cast<double>(Bl.fcCause));
+		}
 		// separation at the catch (NFL tight window: under a yard; wide open: past five and a half)
 		if (bCaught && R.catchSep >= 0.0)
 		{
@@ -298,6 +308,12 @@ namespace TagGfx
 			Add(1.f + static_cast<float>((3.0 - R.timeToThrow) / 0.4), TEXT("TIME TO SACK"), FString::Printf(TEXT("%.2f S"), R.timeToThrow), TEXT("PlayResult::timeToThrow"), R.timeToThrow);
 		if (R.brokenTackles >= 2)
 			Add(1.f + (R.brokenTackles - 2) * 0.8f, TEXT("BROKEN TACKLES"), FString::FromInt(R.brokenTackles), TEXT("PlayResult::brokenTackles"), R.brokenTackles);
+		// the odds the sim rolled the tackles with (Sim/ContactGrade.h, PlayResult::tkBrokenP / tkDownP): a tackle broken
+		// against them (the likelier it was, the bigger the story), a big hit and the odds it landed at
+		if (R.tkBrokenP >= 0.6)
+			Add(1.f + static_cast<float>((R.tkBrokenP - 0.6) / 0.1), TEXT("TACKLE ODDS (BROKEN)"), FString::Printf(TEXT("%d%%"), FMath::RoundToInt(R.tkBrokenP * 100.0)), TEXT("PlayResult::tkBrokenP"), R.tkBrokenP);
+		if (R.tkBigHit && R.tkDownP >= 0.0)
+			Add(1.3f + static_cast<float>(FMath::Max(0.0, 0.7 - R.tkDownP) / 0.2), TEXT("TACKLE ODDS (BIG HIT)"), FString::Printf(TEXT("%d%%"), FMath::RoundToInt(R.tkDownP * 100.0)), TEXT("PlayResult::tkDownP"), R.tkDownP);
 		if (TopMph >= 20.f && (bCaught || R.kind == tag::PlayKind::Run || R.kind == tag::PlayKind::Scramble))
 			Add(1.f + (TopMph - 20.f) / 1.2f, TEXT("BALL CARRIER TOP SPEED"), FString::Printf(TEXT("%.1f MPH"), TopMph), TEXT("Ent::vel (his most with the ball)"), TopMph);
 		Cands.Sort([](const FGfxStatTag& X, const FGfxStatTag& Y) { return X.Score > Y.Score; });
@@ -2767,6 +2783,18 @@ void SGridironOverlay::StartGfxShots()
 			const FGfxStatTags T = FBroadcastGfx::PickStatTags(R, B, 0.f);
 			Check(T.Num == 1 && T.Tag[0].Label == TEXT("TIME TO SACK") && T.Tag[0].Value == TEXT("2.10 S"),
 				FString::Printf(TEXT("a quick sack: time to sack 2.10 s (got %d: %s)"), T.Num, T.Num ? *T.Tag[0].Value : TEXT("-")));
+		}
+		{
+			// a run that broke an 85 % tackle (the odds the sim rolled it with: PlayResult::tkBrokenP)
+			tag::PlayResult R;
+			R.kind = tag::PlayKind::Run;
+			R.yards = 9;
+			R.brokenTackles = 1;
+			R.tkBrokenP = 0.85;
+			tag::Ball B;
+			const FGfxStatTags T = FBroadcastGfx::PickStatTags(R, B, 0.f);
+			Check(T.Num == 1 && T.Tag[0].Label == TEXT("TACKLE ODDS (BROKEN)") && T.Tag[0].Value == TEXT("85%"),
+				FString::Printf(TEXT("a tackle broken at 85%%: tackle odds 85%% (got %d: %s %s)"), T.Num, T.Num ? *T.Tag[0].Label : TEXT("-"), T.Num ? *T.Tag[0].Value : TEXT("-")));
 		}
 	});
 
