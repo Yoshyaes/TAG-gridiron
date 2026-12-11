@@ -526,7 +526,10 @@ struct Tune {
   // quarterback's error is added (his ratings still place it)
   double leadMax = 2.0;
   double fumbleK = 0.85;         // (0.704 before 2026-11-29: one roll a meeting) x the fumble chance at a tackle (> 1 to film fumbles; 0.65 holds fumbles lost near the NFL's 0.45 a team game)
-  double wear = 1;           // > 0: the hits a man takes wear his body regions (Sim/Wear.h): ratings a little lower, injuries follow the hits; 0: the flat injury roll
+  // (0 since the merge, 2026-12-10: on the 6 x 400 held-out gate the merged defaults lost 2.14 (pooled 1.33) with it on,
+  // 1.26 (0.86) with it off - ypa 6.78 -> 6.88, comp 63.1 -> 63.7 %; and in a league played without a week to heal it put
+  // the injuries on the men still standing: a whole roster hurt, pass plays overturned 4.2 % against 3.2 %)
+  double wear = 0;           // > 0: the hits a man takes wear his body regions (Sim/Wear.h): ratings a little lower, injuries follow the hits; 0: the flat injury roll
   double wearK = 1;          // x the wear a hit does (ASSUMED scale)
   double wearFx = 0;         // x the rating points wear takes off (0: wear drives only the injuries)
                               // (0: with the points on, held-out 53 1.02 -> 2.54 at 0.5, 1.40 at 1 - yards a carry 4.18 -> 3.97; the
