@@ -197529,7 +197529,15 @@
   "auto_title": "Dive by the player",
   "auto_desc": "P01 (player): moves 9.4 m forward, turns 57 deg right, holds an arm out straight at 3.20 s, dive at 1.07 s, secures the ball at 1.43 s, down at 1.20 s, up at 3.20 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Diving incompletion, quick get-up",
+   "desc": "P01 runs and dives at about 1.07 s, lands on his front at 1.2 s, slides, pushes up and is standing by 3.2 s.",
+   "verdict": "usable",
+   "use": "diving incompletion with a quick get-up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v11": {
   "category": "Catching",
@@ -197839,7 +197847,15 @@
   "auto_title": "Dive by the player",
   "auto_desc": "P01 (player): moves 7.8 m forward, turns 77 deg left, dive at 1.03 s, secures the ball at 1.37 s, down at 1.13 s, up at 4.97 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Full-layout diving incompletion, slow get-up",
+   "desc": "P01 runs and lays out flat at about 0.6 s, lands on his front at 1.13 s, lies there, pushes up to his knees and stands by 4.97 s.",
+   "verdict": "usable",
+   "use": "diving incompletion or diving breakup at full extension, then a slow get-up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v3": {
   "category": "Catching",
@@ -197989,7 +198005,15 @@
   "auto_title": "Dive by the carrier",
   "auto_desc": "P01 (carrier): moves 10.5 m forward, turns 606 deg left, dive at 1.00 s, down at 1.10 s, up at 2.87 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Diving incompletion, roll and get up",
+   "desc": "P01 runs and dives forward at about 0.6 s, lands on his front at 1.1 s, rolls onto his side and gets up by 2.87 s, then stands.",
+   "verdict": "usable",
+   "use": "diving incompletion with a roll and a quick get-up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v4": {
   "category": "Catching",
@@ -198139,7 +198163,15 @@
   "auto_title": "Dive by the player",
   "auto_desc": "P01 (player): moves 12.4 m forward, turns 505 deg right, dive at 1.17 s, down at 1.33 s, up at 3.50 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Diving incompletion, rolls onto his back",
+   "desc": "P01 lays out at about 0.8 s, lands on his front at 1.33 s, rolls onto his back and gets up by 3.5 s, then walks.",
+   "verdict": "usable",
+   "use": "diving incompletion, ball just out of reach, then get up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v5": {
   "category": "Catching",
@@ -198465,7 +198497,15 @@
   "auto_title": "Dive by the carrier",
   "auto_desc": "P01 (carrier): moves 10.8 m forward, turns 514 deg left, juke at 0.77 s, holds an arm out straight at 0.17 s, dive at 0.87 s, down at 1.00 s, up at 3.60 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Diving incompletion across his body",
+   "desc": "P01 cuts, dives forward and to his right at about 0.8 s, lands at 1.0 s, sits up and stands by 3.6 s.",
+   "verdict": "usable",
+   "use": "diving incompletion on a ball across him, quick get-up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v7": {
   "category": "Catching",
@@ -198631,7 +198671,15 @@
   "auto_title": "Dive by the carrier",
   "auto_desc": "P01 (carrier): moves 8.7 m forward, turns 634 deg left, juke at 1.00 s, dive at 1.07 s, down at 1.20 s, up at 4.23 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Diving incompletion after a cut",
+   "desc": "P01 cuts at 1.0 s and dives forward at about 1.07 s, lands on his front at 1.2 s, gets up to a knee and stands by 4.23 s.",
+   "verdict": "usable",
+   "use": "diving incompletion after a cut, slow get-up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Dive_v8": {
   "category": "Catching",
@@ -198996,7 +199044,15 @@
   "auto_title": "Dive by the carrier",
   "auto_desc": "P01 (carrier): moves 11.4 m forward, turns 173 deg left, juke at 0.50 s, holds an arm out straight at 3.90 s, dive at 1.30 s, down at 1.43 s, up at 3.30 s, ends standing.",
   "review": [],
-  "priority": null
+  "priority": null,
+  "review_result": {
+   "title": "Full-layout diving incompletion, flat",
+   "desc": "P01 runs, lays out flat at about 1.2 s, lands on his front at 1.43 s, rolls and gets up by 3.3 s, then walks off.",
+   "verdict": "usable",
+   "use": "diving incompletion at full extension, then get up",
+   "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+   "batch": "divedrop_001"
+  }
  },
  "Drop_Run_Helmet_v1": {
   "category": "Catching",

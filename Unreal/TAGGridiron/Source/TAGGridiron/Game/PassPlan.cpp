@@ -889,7 +889,10 @@ void FPassPlan::TickMan(AMatchDirector& D, int32 Mi)
 	// (the sim's layout: the measure while the play is live, up to where it brings him to rest - after the whistle, a catch's
 	// at the rest or an incompletion's when the ball is down, the sim's man stands where it ended)
 	if (M.W.SimDive() && D.Sim->isLive() && Past <= tag::cdcap::kCaps[M.W.DiveCap].rest + 1e-3) M.GapMax = FMath::Max(M.GapMax, Gap);
-	if (!Why && ClipNow >= (M.W.SimDive() ? static_cast<double>(Seq->GetPlayLength()) - 0.1 : FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1)))
+	// (a sim layout's end is its table's, where the sim lets go of him - Sim/CatchDiveCaps.h len: an incompletion's once he is
+	// up from the turf; played on to the asset's end, one walked about for five seconds more on the capture)
+	const double SimEnd = M.W.SimDive() ? FMath::Min(static_cast<double>(Seq->GetPlayLength()), static_cast<double>(tag::cdcap::kCaps[M.W.DiveCap].len)) - 0.1 : 0.0;
+	if (!Why && ClipNow >= (M.W.SimDive() ? SimEnd : FMath::Min(M.ClipK + 0.8, static_cast<double>(Seq->GetPlayLength()) - 0.1)))
 		Why = TEXT("capture's end");
 	// (P5, -TagMatchedHandBack: from the rule's moment, up to kHbLook s on at the frame of the capture most like a stride -
 	// Game/TagSeams.h - never past the capture's end rule)

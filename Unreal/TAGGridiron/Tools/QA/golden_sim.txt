@@ -1,6 +1,6 @@
 # TAG Gridiron golden sim digest (Tools/SimDigest.cpp): 64 headless games, every play-by-play line hashed.
 # Check: build\SimDigest.exe   Re-bless on purpose: build\SimDigest.exe --bless "<one-line reason>"
-# blessed: merged defaults 2026-12-10: edge fit with its release (gapFit 2, gapRelease 45), CPU rush moves, clock management, broken-tackle recovery and stumbles; wear off
+# blessed: diving incompletions: a laid-out drop or breakup is committed on a diving incompletion capture (Sim/CatchDiveCaps.h drop), a catch or pick on a diving catch
 # game seed home away quarter_s lines away-home fnv1a64
 0 104729 AUS OMA 900 166 30-10 a9911f8be5f942f3
 1 112648 POR BOI 900 183 20-37 c9e5b8d77f5300ba
@@ -17,12 +17,12 @@
 12 199757 HNL MEM 900 172 13-10 9dd40e4f24a6d160
 13 207676 HFD HNL 900 188 27-12 aef9d87cda710ad7
 14 215595 RAL ANC 900 169 13-30 3e9950fd8e90b5d2
-15 223514 RIC STL 900 171 20-13 a96c425b91526d92
+15 223514 RIC STL 900 171 20-13 82145bd21dd56eac
 16 231433 BOI MEX 900 157 6-25 27cc9eaa665e139b
 17 239352 ANC AUS 900 214 20-27 097d8ea984320dce
 18 247271 TUC CLB 900 161 10-17 45386bd48d47457e
 19 255190 ELP ABQ 900 183 9-27 af62471bfb3ab094
-20 263109 SPO RIC 900 174 17-15 6481c602bfe9e287
+20 263109 SPO RIC 900 174 17-15 3ce2deda4c38986d
 21 271028 MKE SPO 900 185 30-50 48bc0afee83ca8e9
 22 278947 STL BKN 900 155 16-21 7ae164ef44f71fc9
 23 286866 SDT CHS 900 185 17-14 a3dae7cfc12347d6
@@ -31,7 +31,7 @@
 26 310623 TOR HFD 900 193 20-17 d18800eeae492338
 27 318542 MEX TUC 900 173 50-28 7420e1cdb27e67ff
 28 326461 VAB SDT 900 173 36-14 eabf9c384b2fae96
-29 334380 DSM VAB 900 196 14-21 6a131a25fe718e1c
+29 334380 DSM VAB 900 185 10-23 a84db3472282d688
 30 342299 CHS POR 900 184 21-26 ac93b78fc8e46431
 31 350218 FRE SAC 900 185 24-49 bc7f7d4843cb0e06
 32 358137 AUS OMA 300 79 17-14 1fdb691c135dafef
@@ -55,7 +55,7 @@
 50 500679 TUC CLB 300 89 0-21 d9a27d542ad48fcd
 51 508598 ELP ABQ 300 79 15-0 c5f84bab6c19e8fc
 52 516517 SPO RIC 300 84 13-10 a360bff2fd2c56ff
-53 524436 MKE SPO 300 87 10-28 7240e803cb8f7a75
+53 524436 MKE SPO 300 91 14-7 0a5f227daf2a59f6
 54 532355 STL BKN 300 90 7-14 db2fd67397bf18cd
 55 540274 SDT CHS 300 87 6-10 15e8d4afdcaca33f
 56 548193 ORL OKC 300 83 10-0 4223f5782c0447a1

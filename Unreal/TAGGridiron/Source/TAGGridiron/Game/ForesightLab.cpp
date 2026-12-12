@@ -11,6 +11,7 @@
 #include "Render/Athlete.h"
 #include "Render/Coords.h"
 #include "UI/GridironOverlay.h"
+#include "Sim/CatchDiveCaps.h"
 #include "Sim/Game.h"
 #include "Sim/PlaySim.h"
 
@@ -1276,7 +1277,8 @@ bool FForesightLab::PlanCatch(AMatchDirector& D, int32 Cm, int32 Ev, bool bInt)
 		for (const TArray<FAthleteAssets::FPackClip>* L : Fams)
 			for (const FAthleteAssets::FPackClip& C : *L)
 			{
-				if (!C.Anim || C.Contact < 0.f || Seen.Contains(C.Anim.Get())) continue;
+				// (a catch: not the diving incompletions the dive family also holds, Sim/CatchDiveCaps.h Cap::drop)
+				if (!C.Anim || C.Contact < 0.f || Seen.Contains(C.Anim.Get()) || (C.DiveCap >= 0 && tag::cdcap::kCaps[C.DiveCap].drop)) continue;
 				Seen.Add(C.Anim.Get());
 				// (no one-handers: a catch made with two hands where they are, and nothing that lays him out on a catch he runs on from)
 				if (C.Name.Contains(TEXT("OneHand")) || C.Name.Contains(TEXT("One_Hand")) || C.Name.Contains(TEXT("one_hand")) || C.Name.Contains(TEXT("ingertip"))) continue;

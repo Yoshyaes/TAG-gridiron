@@ -7546,9 +7546,12 @@ double cdFitLead(const cdcap::Cap& c, const V2& O, double H, const std::vector<V
 }
 }  // namespace
 
-int PlaySim::pickCatchDive(const Ent* e, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H, const std::vector<V2>* traj,
-                           double Tc, double* lead) const {
+int PlaySim::pickCatchDive(const Ent* e, int kind, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H,
+                           const std::vector<V2>* traj, double Tc, double* lead) const {
   const double bz = B.z * 0.9144, sp = runSp * 0.9144;
+  // (a play that ends without the ball - a drop, a breakup - lays him out on a diving incompletion: drawn on a diving catch,
+  // he landed cradling a ball that had come off his hands at the contact, then lay there)
+  const int noBall = kind == 2 || kind == 3 ? 1 : 0;
   // the way the ball comes from off his run (the captures' names: 0 in front, 180 behind)
   const double fromDeg = std::acos(clamp(dot(in, runDir), -1, 1)) * 180 / kPi;
   const V2 to = sub(V2{B.x, B.y}, at);
@@ -7562,6 +7565,7 @@ int PlaySim::pickCatchDive(const Ent* e, const V3& B, const V2& runDir, double r
   double bestCost = 1e9;
   for (int k = 0; k < cdcap::kNumCaps; k++) {
     const cdcap::Cap& c = cdcap::kCaps[k];
+    if (c.drop != noBall) continue;
     // its hands at the ball's height, its run-in at his speed, and a shorter slide on the turf after the landing better (a
     // metre of it as much as 0.13 m of height: the 2.8-3.2 m belly slides of the fastest captures read as glides on film)
     double cost = std::fabs(c.handZ - bz) / 0.2 + 0.65 * c.slide + 0.35 * std::fabs(c.vin - sp);
@@ -8655,7 +8659,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
       hf = scale(r.in, 0.5);
     } else if (!defMan && kind <= 2 && dive && B.z <= 1.25 && B.x < 99.0) {
       r.cls = CatchClass::Dive;
-      r.dcap = pickCatchDive(e, B, runDir, runSp, r.in, true, e->pos, r.dH);
+      r.dcap = pickCatchDive(e, kind, B, runDir, runSp, r.in, true, e->pos, r.dH);
       layDive(runSp);
     } else if (B.z > sh + 0.45) {
       r.cls = CatchClass::High;
@@ -8775,7 +8779,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
         const cdcap::Cap& c = cdcap::kCaps[r.dcap];
         const double off = std::fabs(std::remainder(angleOf(r.vel) - (r.dH + c.ain * kPi / 180), 2 * kPi));
         if (off < 4 * kPi / 180 && std::fabs(len(r.vel) * 0.9144 - r.lR0 * c.vin) < 0.4) break;
-        r.dcap = pickCatchDive(e, B, norm(r.vel), len(r.vel), r.in, true, e->pos, r.dH);
+        r.dcap = pickCatchDive(e, kind, B, norm(r.vel), len(r.vel), r.in, true, e->pos, r.dH);
         if (r.dcap < 0) break;
         layDive(len(r.vel));
         runPlan();
@@ -8905,7 +8909,7 @@ bool PlaySim::commitMan(PlanMan& pm, Ent* e, int kind, const std::vector<V3>& P,
         if (cdFitLead(c, O, dH, traj, bt, Tc, fit[0], fit[1], fit[2]) > 1e8) fit[0] = 0;
       }
     } else {
-      dcap = pickCatchDive(e, B, len(best.vel) > 1.0 ? norm(best.vel) : best.runDir, len(best.vel), best.in, false, best.at, dH, soon ? nullptr : &traj, Tc, fit);
+      dcap = pickCatchDive(e, kind, B, len(best.vel) > 1.0 ? norm(best.vel) : best.runDir, len(best.vel), best.in, false, best.at, dH, soon ? nullptr : &traj, Tc, fit);
     }
   }
   pm.look = !defMan && kind <= 2 && best.cls == CatchClass::ToeTap && jsHypot(B.x - best.at.x, B.y - best.at.y) > 0.05 ? norm(V2{B.x - best.at.x, B.y - best.at.y}) : V2{0, 0};

@@ -305,10 +305,11 @@ int main(int argc, char** argv) {
   });
 
   t("diving catches: a man laid out for a pass goes where his committed capture's root goes from its contact on, and a "
-    "catcher on it is down where it brings him to rest; the layouts are not all one capture", [&] {
+    "catcher on it is down where it brings him to rest; the layouts are not all one capture; a drop or a breakup is laid out "
+    "on a diving incompletion, a catch or a pick on a diving catch", [&] {
     Rng rng(41);
     const League own = createLeague(2027);  // (a league of its own: the injuries of the games before carry over)
-    int laid = 0, caught = 0, restEnds = 0, kinds[5] = {0, 0, 0, 0, 0};
+    int laid = 0, caught = 0, restEnds = 0, kinds[5] = {0, 0, 0, 0, 0}, wrongKind = 0, noBallLaid = 0;
     double offPath = 0, offSpot = 0, restOff = 0;
     std::vector<double> handMiss, easeOff;
     std::map<int, int> capPicks;
@@ -338,6 +339,7 @@ int main(int argc, char** argv) {
       cfg.rng = rng.fork();
       PlaySim sim(cfg);
       std::set<const Ent*> seen, leads;
+      std::map<const Ent*, int> capOf;  // (the capture he was laid out on: cdCap is let go when it has played out)
       const Ent* carrier = nullptr;
       sim.onStep = [&](const PlaySim& s) {
         for (const Ent* e : s.ents) {
@@ -348,6 +350,7 @@ int main(int argc, char** argv) {
           if (seen.insert(e).second) {
             ++laid;
             capPicks[e->cdCap]++;
+            capOf[e] = e->cdCap;
             // (his committed spot: the capture's root at the contact, where the commit had him - and he is on it)
             const bool first = s.ball.fcBy == e && s.ball.fcDone;
             if (first) offSpot = (std::max)(offSpot, (std::max)(dist(e->cdO, s.ball.fcManAt), dist(e->pos, s.ball.fcManAt)));
@@ -368,6 +371,10 @@ int main(int argc, char** argv) {
       for (const Ent* e : seen) {
         const int f = sim.ball.fcBy == e ? sim.ball.fcFate : sim.ball.fc2By == e ? sim.ball.fc2Fate : 0;
         if (f >= 1 && f <= 4) kinds[f]++;
+        // (the capture for the play: on the turf without the ball for a drop or a breakup, with it for a catch or a pick)
+        const bool noBall = f == 2 || f == 3;
+        if (f >= 1 && f <= 4 && (cdcap::kCaps[capOf[e]].drop != 0) != noBall) ++wrongKind;
+        noBallLaid += f >= 1 && f <= 4 && noBall;
       }
       if (carrier && sim.result && sim.endReason == "tackle" && carrier->cdCap >= 0) {
         ++restEnds;
@@ -396,6 +403,9 @@ int main(int argc, char** argv) {
     check(offPath < 0.01, "a man laid out off his capture's path by " + fx(offPath) + " yd");
     check(offSpot <= tune().planTol + 1e-6, "a layout's contact " + fx(offSpot) + " yd off his committed spot");
     check(restEnds == 0 || restOff < 0.02, "a laid-out catcher down " + fx(restOff) + " s off his capture's rest");
+    check(wrongKind == 0, std::to_string(wrongKind) + " layouts on a capture for the other kind of play (a drop on a diving catch, a catch on an incompletion)");
+    // (a layout only a drop or a breakup reaches is rare - the plays this test samples have one)
+    check(noBallLaid >= 1, "no laid-out drop or breakup to judge");
     // (as the loose-ball dives: no capture half of them - chest-high balls to men at full speed take the one with the longest
     // run-in most)
     check(all < 10 || top * 2 <= all, "one diving catch capture taken " + std::to_string(top) + " times of " + std::to_string(all));

@@ -2653,38 +2653,38 @@ box A 44 193 156 37 32 23 10 10 10 3 8 77 2 2 6 0 0 2 0 3 995.08333333333326 H 7
 1 894.63307334925048 A 1 10 30.690995618109568 0-0 - | I.Zeller kicks 64 yards, returned by G.Thibodeaux to the STL 31.
 1 849.68454290822456 A 1 10 58.661517283997135 0-0 - | F.Rutledge pass short left to G.Thibodeaux for 28 yards (M.Carter). Defensive Holding (#39 Q.McBride) on RIC (declined).
 1 814.88036800928717 A 2 7.0011829195364115 61.660334364460724 0-0 - | K.Mabry outside zone for 3 yards (D.Jefferson).
-1 780.67768476625588 A 3 7.0011829195364115 61.660334364460724 0-0 - | F.Rutledge pass short middle to D.Valdez incomplete, broken up by T.Calloway.
-1 778.06101809958921 A 4 4.8747016653355999 63.786815618661535 0-0 - | K.Mabry power o for 2 yards (N.Okafor, R.Reyes).
-1 739.93651063325808 A 4 4.8747016653355999 63.786815618661535 3-0 fg | D.Ochoa 53-yard field goal is GOOD.
-1 733.24754399857477 H 1 10 13.357441449142543 3-0 - | D.Ochoa kicks 65 yards, returned by O.Vickers to the RIC 13.
-1 693.48220287277354 H 2 6.4289865853627202 16.928454863779823 3-0 - | O.Vickers trap for 4 yards (N.Winslow, T.Tolliver).
-1 658.11377683233775 H 3 4.5513056763285764 18.806135772813967 3-0 - | O.Vickers buck sweep for 2 yards (N.Winslow).
-1 624.34553953311399 H 1 10 26.806135772813967 3-0 penalty | K.Vickers pass short left to J.Mabry incomplete, broken up by V.Nakamura. PENALTY on STL: Defensive Pass Interference (#33 V.Nakamura), enforced. 1st & 10 at RIC 27.
-1 621.67887286644736 H 2 4.7412675450425681 32.064868227771399 3-0 - | O.Vickers inside zone for 5 yards (T.Tolliver).
-1 580.24894093611897 H 3 8.9365873668775855 27.869548405936381 3-0 - | K.Vickers scrambles for a loss of 4 (G.Marsh).
-1 541.67032477000419 H 4 5.4370003380201517 31.369135434793815 3-0 - | K.Vickers pass short left to O.Vickers for 3 yards (C.Bartholomew).
-1 504.5486421177319 H 4 5.4370003380201517 31.369135434793815 3-0 - | T.Rutledge punts 52 yards, fair catch at the STL 17.
-1 499.84864211773191 A 1 10 21.65967662605911 3-0 penalty | F.Rutledge SACKED by N.Okafor for a loss of 8. PENALTY on RIC: Defensive Holding (#39 Q.McBride), enforced. 1st & 10 at STL 22.
-1 495.93197545106523 A 2 3.6727286235616816 27.986948002497428 3-0 - | K.Mabry outside zone weak for 6 yards (D.Hightower, M.Carter).
-1 459.10562292370014 A 3 4.3727550177548054 27.286921608304304 3-0 - | K.Mabry zone bubble rpo for a loss of 1 (D.Jefferson).
-1 417.24017756340714 A 1 10 41.607124775159271 3-0 - | F.Rutledge pass short left to D.Valdez for 14 yards (N.Okafor).
-1 383.19346725911214 A 2 8.4900552986210869 43.117069476538184 3-0 - | K.Mabry inside zone for 2 yards (T.Calloway).
-1 341.8967250416211 A 1 10 63.420289590432198 3-0 - | F.Rutledge pass deep right to B.Hargrove for 20 yards, out of bounds.
-1 309.08096983564701 A 1 4.7426107939955955 95.257389206004405 3-0 penalty | F.Rutledge pass deep right to E.Northcutt for 27 yards (I.Valdez, K.Washington). PENALTY on RIC: Unnecessary Roughness (#20 I.Valdez), enforced. 1st & Goal at RIC 5.
-1 306.34763650231366 A 1 4.7426107939955955 95.257389206004405 3-0 td | K.Mabry outside zone for 5 yards. TOUCHDOWN STL!
-1 306.34763650231366 A 1 4.7426107939955955 85 10-0 - | D.Ochoa extra point is GOOD.
-1 306.34763650231366 H 1 10 35 10-0 - | D.Ochoa kicks 73 yards into the end zone. Touchback.
-1 302.48096983564699 H 2 16.732618119823965 28.267381880176035 10-0 - | K.Vickers scrambles for a loss of 7 (N.Gaines).
-1 261.92724385132698 H 1 10 82.227203272841052 10-0 - | K.Vickers pass deep middle to M.Kingsley for 54 yards (J.Gaines). Defensive Holding (#33 V.Nakamura) on STL (declined).
-1 222.12543481099416 H 2 14.718549036730963 77.50865423611009 10-0 - | K.Vickers pass short left to R.Reyes for a loss of 5 (V.Nakamura, C.Bartholomew).
-1 186.57859029877 H 3 5.319883853217803 86.907319419623249 10-0 - | K.Vickers scrambles for 9 yards (V.Nakamura, T.Tolliver).
-1 153.34008442071888 H 4 11.826248057547289 80.400955215293763 10-0 - | K.Vickers SACKED by N.Gaines for a loss of 7.
-1 112.04183509453821 H 4 11.826248057547289 80.400955215293763 10-3 fg | I.Zeller 37-yard field goal is GOOD.
-1 112.04183509453821 A 1 10 35 10-3 - | I.Zeller kicks 70 yards into the end zone. Touchback.
-1 108.80850176120489 A 1 10 45.736689655327268 10-3 - | K.Mabry inside zone weak for 11 yards (M.Carter).
-1 71.621995832320948 A 2 6.5811296064113378 49.15556004891593 10-3 - | K.Mabry split zone for 3 yards (T.Calloway).
-1 30.877252826762117 A 1 4.8444399510840697 95.15556004891593 10-3 penalty | F.Rutledge pass deep left to G.Thibodeaux incomplete, broken up by Q.McBride. PENALTY on RIC: Defensive Pass Interference (#39 Q.McBride), enforced. 1st & Goal at RIC 5.
-1 27.277252826762126 A 2 10.225056712734087 89.774943287265913 10-3 - | F.Rutledge SACKED by N.Okafor for a loss of 5.
+1 780.66101809958923 A 3 7.0011829195364115 61.660334364460724 0-0 - | F.Rutledge pass short middle to D.Valdez incomplete, broken up by T.Calloway.
+1 778.04435143292255 A 4 4.8747691506417539 63.786748133355381 0-0 - | K.Mabry power o for 2 yards (N.Okafor, R.Reyes).
+1 739.91984396659143 A 4 4.8747691506417539 63.786748133355381 3-0 fg | D.Ochoa 53-yard field goal is GOOD.
+1 733.23087733190812 H 1 10 13.357441449142543 3-0 - | D.Ochoa kicks 65 yards, returned by O.Vickers to the RIC 13.
+1 693.46553620610689 H 2 6.4289865853627202 16.928454863779823 3-0 - | O.Vickers trap for 4 yards (N.Winslow, T.Tolliver).
+1 658.0971101656711 H 3 4.5513056763285764 18.806135772813967 3-0 - | O.Vickers buck sweep for 2 yards (N.Winslow).
+1 624.32887286644734 H 1 10 26.806135772813967 3-0 penalty | K.Vickers pass short left to J.Mabry incomplete, broken up by V.Nakamura. PENALTY on STL: Defensive Pass Interference (#33 V.Nakamura), enforced. 1st & 10 at RIC 27.
+1 621.66220619978071 H 2 4.7412675450425681 32.064868227771399 3-0 - | O.Vickers inside zone for 5 yards (T.Tolliver).
+1 580.23227426945232 H 3 8.9365873668775855 27.869548405936381 3-0 - | K.Vickers scrambles for a loss of 4 (G.Marsh).
+1 541.65365810333753 H 4 5.4370003380201517 31.369135434793815 3-0 - | K.Vickers pass short left to O.Vickers for 3 yards (C.Bartholomew).
+1 504.53197545106525 H 4 5.4370003380201517 31.369135434793815 3-0 - | T.Rutledge punts 52 yards, fair catch at the STL 17.
+1 499.83197545106526 A 1 10 21.65967662605911 3-0 penalty | F.Rutledge SACKED by N.Okafor for a loss of 8. PENALTY on RIC: Defensive Holding (#39 Q.McBride), enforced. 1st & 10 at STL 22.
+1 495.91530878439858 A 2 3.6727286235616816 27.986948002497428 3-0 - | K.Mabry outside zone weak for 6 yards (D.Hightower, M.Carter).
+1 459.08895625703349 A 3 4.3727550177548054 27.286921608304304 3-0 - | K.Mabry zone bubble rpo for a loss of 1 (D.Jefferson).
+1 417.22351089674049 A 1 10 41.607124775159271 3-0 - | F.Rutledge pass short left to D.Valdez for 14 yards (N.Okafor).
+1 383.17680059244549 A 2 8.4900552986210869 43.117069476538184 3-0 - | K.Mabry inside zone for 2 yards (T.Calloway).
+1 341.88005837495444 A 1 10 63.420289590432198 3-0 - | F.Rutledge pass deep right to B.Hargrove for 20 yards, out of bounds.
+1 309.06430316898036 A 1 4.7426107939955955 95.257389206004405 3-0 penalty | F.Rutledge pass deep right to E.Northcutt for 27 yards (I.Valdez, K.Washington). PENALTY on RIC: Unnecessary Roughness (#20 I.Valdez), enforced. 1st & Goal at RIC 5.
+1 306.33096983564701 A 1 4.7426107939955955 95.257389206004405 3-0 td | K.Mabry outside zone for 5 yards. TOUCHDOWN STL!
+1 306.33096983564701 A 1 4.7426107939955955 85 10-0 - | D.Ochoa extra point is GOOD.
+1 306.33096983564701 H 1 10 35 10-0 - | D.Ochoa kicks 73 yards into the end zone. Touchback.
+1 302.46430316898034 H 2 16.732618119823965 28.267381880176035 10-0 - | K.Vickers scrambles for a loss of 7 (N.Gaines).
+1 261.91057718466033 H 1 10 82.227203272841052 10-0 - | K.Vickers pass deep middle to M.Kingsley for 54 yards (J.Gaines). Defensive Holding (#33 V.Nakamura) on STL (declined).
+1 222.10876814432751 H 2 14.718549036730963 77.50865423611009 10-0 - | K.Vickers pass short left to R.Reyes for a loss of 5 (V.Nakamura, C.Bartholomew).
+1 186.56192363210334 H 3 5.319883853217803 86.907319419623249 10-0 - | K.Vickers scrambles for 9 yards (V.Nakamura, T.Tolliver).
+1 153.32341775405223 H 4 11.826248057547289 80.400955215293763 10-0 - | K.Vickers SACKED by N.Gaines for a loss of 7.
+1 112.02516842787156 H 4 11.826248057547289 80.400955215293763 10-3 fg | I.Zeller 37-yard field goal is GOOD.
+1 112.02516842787156 A 1 10 35 10-3 - | I.Zeller kicks 70 yards into the end zone. Touchback.
+1 108.79183509453824 A 1 10 45.736689655327268 10-3 - | K.Mabry inside zone weak for 11 yards (M.Carter).
+1 71.605329165654297 A 2 6.5811296064113378 49.15556004891593 10-3 - | K.Mabry split zone for 3 yards (T.Calloway).
+1 30.860586160095465 A 1 4.8444399510840697 95.15556004891593 10-3 penalty | F.Rutledge pass deep left to G.Thibodeaux incomplete, broken up by Q.McBride. PENALTY on RIC: Defensive Pass Interference (#39 Q.McBride), enforced. 1st & Goal at RIC 5.
+1 27.260586160095475 A 2 10.225056712734087 89.774943287265913 10-3 - | F.Rutledge SACKED by N.Okafor for a loss of 5.
 1 0 A 2 10.225056712734087 89.774943287265913 10-3 info | End of 1st quarter.
 2 897.85000000000002 A 3 6.5961983043668795 93.403801695633121 10-3 - | K.Mabry inside zone weak for 4 yards (D.Jefferson, T.Calloway, R.Reyes).
 2 861.00091054563723 A 4 7.4526560751127136 92.547343924887286 10-3 - | F.Rutledge pass short middle to K.Mabry for a loss of 1 (M.Reyes, L.Zeller, W.Zeller).
@@ -2819,7 +2819,7 @@ box A 44 193 156 37 32 23 10 10 10 3 8 77 2 2 6 0 0 2 0 3 995.08333333333326 H 7
 4 14.032733164075902 H 4 12.176799628606695 44.526259686206799 20-13 - | K.Vickers SACKED by G.Marsh for a loss of 7.
 4 0 H 4 12.176799628606695 44.526259686206799 20-13 info | End of 4th quarter.
 4 0 H 4 12.176799628606695 44.526259686206799 20-13 info | FINAL: STL 20 - RIC 13
-box A 54 339 199 140 25 14 28 21 11 2 4 33 0 1 5 2 2 0 0 3 1105.1833333333329 H 66 370 262 108 33 20 30 24 13 4 5 66 1 3 6 2 2 1 0 0 1602.4166666666661
+box A 54 339 199 140 25 14 28 21 11 2 4 33 0 1 5 2 2 0 0 3 1105.1999999999996 H 66 370 262 108 33 20 30 24 13 4 5 66 1 3 6 2 2 1 0 0 1602.4166666666661
 = 16 MEX at BOI
 1 900 A 1 10 35 0-0 info | Coin toss: BOI wins and defers. Clear, 35F, wind 8 mph.
 1 894.45520026120357 A 1 10 30.835378875250999 0-0 - | K.Jessup kicks 60 yards, returned by O.Ashford to the MEX 31.
@@ -3662,7 +3662,7 @@ box A 60 349 256 93 43 28 17 20 12 4 5 25 3 0 5 1 0 3 0 0 1299.3333333333328 H 7
 3 260.60927483276475 H 3 0.65600564384148896 44.904069467366384 14-8 - | N.Merriweather iso for 1 yard (D.Jefferson).
 3 229.17657217369427 H 1 10 47.667528986188948 14-8 - | N.Merriweather pin pull sweep for 3 yards (D.Jefferson, R.Reyes).
 3 187.26915898917565 H 1 10 63.133615808407718 14-8 - | N.Jessup pass short right to N.Ashford for 15 yards (M.Carter, D.Jefferson).
-3 148.76822283440282 H 2 10 63.133615808407718 14-8 - | N.Jessup pass short right to J.Thibodeaux incomplete.
+3 148.76822283440282 H 2 10 63.133615808407718 14-8 - | N.Jessup pass short right to J.Thibodeaux incomplete, dropped.
 3 145.50155616773617 H 3 9.9509311500169488 63.18268465839077 14-8 - | N.Merriweather inside zone jet fake for no gain (N.Okafor, M.Reyes).
 3 108.14980881411287 H 3 19.950931150016949 53.18268465839077 14-8 penalty | N.Jessup pass short right to X.Winslow for 10 yards, out of bounds. PENALTY on SPO: Offensive Pass Interference (#41 X.Winslow), enforced. 3rd & 20 at RIC 47.
 3 104.98314214744622 H 4 28.762590268903587 44.371025539504132 14-8 - | N.Jessup SACKED by W.Zeller for a loss of 9.
@@ -5245,122 +5245,111 @@ box A 67 437 326 111 34 27 31 23 12 6 4 42 0 0 3 3 3 0 0 3 1575.5666666666662 H 
 2 85.63499399808552 H 2 20 12.068962385070293 3-7 penalty | E.Mabry throws it away under pressure. PENALTY on DSM: Intentional Grounding (#16 E.Mabry), enforced. 2nd & 20 at DSM 12.
 2 80.968327331418863 H 3 20 12.068962385070293 3-7 - | E.Mabry pass short left to S.Delgado incomplete.
 2 76.484993998085542 H 3 26.034481192535146 6.0344811925351465 3-7 penalty | E.Mabry pass short left to E.Sorensen for 8 yards (K.Reyes). PENALTY on DSM: Offensive Holding (#68 D.Whitaker), enforced. 3rd & 26 at DSM 6.
-2 72.901660664752214 H 1 10 25.034481192535146 3-7 penalty | E.Mabry pass deep left to M.Thibodeaux incomplete. PENALTY on VAB: Defensive Pass Interference (#30 M.Blackwell), enforced. 1st & 10 at DSM 25.
-2 67.918327331418894 H 1 10 41.093275435297343 3-7 - | E.Sorensen outside zone for 16 yards (R.Pemberton).
-2 50.563584591914079 H 2 0.66123212481799953 50.432043310479344 3-7 - | A.Iverson inside zone jet fake for 9 yards (S.Kowalski, M.Blackwell, M.Quarles).
-2 33.956510178403427 H 1 10 61.393118681368748 3-7 - | E.Mabry pass short middle to L.Delgado for 11 yards (S.Kowalski, M.Quarles).
-2 33.956510178403427 H 1 10 61.393118681368748 3-7 info | Timeout DSM (2 left).
-2 26.823176845070115 H 2 10 61.393118681368748 3-7 - | E.Mabry throws it away under pressure.
-2 21.606510178403461 H 1 10 84.949809756791851 3-7 - | E.Sorensen power for 24 yards (R.Pemberton).
-2 21.606510178403461 H 1 10 84.949809756791851 3-7 info | Timeout DSM (1 left).
-2 18.6898435117368 H 2 7.1223554032221159 87.827454353569735 3-7 - | E.Sorensen trap for 3 yards (G.Yancey, M.Quarles).
-2 18.6898435117368 H 2 7.1223554032221159 87.827454353569735 3-7 info | Timeout DSM (0 left).
-2 18.256510178403467 H 3 7.1223554032221159 87.827454353569735 3-7 - | E.Mabry spikes the ball to stop the clock.
-2 14.539843511736809 H 3 7.1223554032221159 87.827454353569735 3-7 td | E.Mabry pass short left to S.Delgado for 15 yards. TOUCHDOWN DSM!
-2 14.539843511736809 H 3 7.1223554032221159 85 3-14 - | J.Fitzgerald extra point is GOOD.
-2 7.4924282307893471 A 1 10 31.99591123557645 3-14 - | J.Fitzgerald kicks 61 yards, returned by G.Blackwell to the VAB 32.
-2 7.4924282307893471 A 1 10 31.99591123557645 3-14 info | Timeout VAB (2 left).
-2 2.5757615641226925 A 2 6.8186668451282344 35.177244390448216 3-14 - | J.Sutton pass short middle to R.Jefferson for 3 yards (K.Langford).
-2 0 A 2 6.8186668451282344 35.177244390448216 3-14 info | End of 2nd quarter.
-3 900 A 2 6.8186668451282344 35.177244390448216 3-14 info | Halftime.
-3 894.59970962861553 A 1 10 27.59080824419145 3-14 - | J.Fitzgerald kicks 62 yards, returned by G.Blackwell to the VAB 28.
-3 861.84163212263957 A 1 15 22.59080824419145 3-14 penalty | PENALTY on VAB: Delay of Game, 5 yards. 1st & 15 at VAB 23.
-3 856.19163212263959 A 2 15 22.59080824419145 3-14 - | J.Sutton pass short right to D.Delgado incomplete.
-3 853.02496545597296 A 3 15 22.59080824419145 3-14 - | J.Sutton pass short right to T.Jessup incomplete.
-3 846.34163212263968 A 1 10 37.938381619751098 3-14 - | J.Sutton scrambles for 15 yards (A.Washington, D.Delgado, E.Kincaid).
-3 808.99821457636244 A 2 8.5053050260793697 39.433076593671728 3-14 - | R.Jefferson hb stretch for 1 yard (G.Gaines).
-3 773.77242654819679 A 2 18.50530502607937 29.433076593671728 3-14 penalty | R.Jefferson inside zone weak for 1 yard (H.Treadwell, R.Sutton). PENALTY on VAB: Offensive Holding (#61 A.Ellison), enforced. 2nd & 19 at VAB 29.
-3 767.92242654819677 A 3 18.50530502607937 29.433076593671728 3-14 - | J.Sutton pass short left to D.Delgado incomplete.
-3 760.88909321486346 A 4 18.50530502607937 29.433076593671728 3-14 - | J.Sutton throws it away under pressure.
-3 755.3502531854748 A 4 18.50530502607937 29.433076593671728 3-14 - | C.Rutledge punts 52 yards, returned 11 yards.
-3 722.48370039348197 H 1 10 40.895268623302535 3-14 - | E.Sorensen hb dive for 11 yards (J.Iverson, S.Kowalski).
-3 689.54273362603681 H 2 8.2287328103182702 42.666535812984264 3-14 - | E.Sorensen outside zone for 2 yards (S.Kowalski).
-3 652.39824350969889 H 3 5.1792893524313186 45.715979270871216 3-14 - | E.Sorensen inside zone jet fake for 3 yards (S.Kowalski, D.Quarles, M.Quarles).
-3 616.95431862060627 H 4 5.1792893524313186 45.715979270871216 3-14 - | E.Mabry pass deep right to M.Estrada incomplete.
-3 609.13353086576512 H 4 5.1792893524313186 45.715979270871216 3-14 - | T.Sutton punts 54 yards into the end zone. Touchback.
-3 604.40019753243178 A 2 0.17077231643056834 29.829227683569432 3-14 - | D.Delgado jet sweep for 10 yards (R.Sutton, B.Thibodeaux, D.Delgado).
-3 568.88641955656954 A 1 10 30.256725086929855 3-14 - | R.Jefferson outside zone for no gain (K.Langford, M.Crenshaw).
-3 529.14938314100755 A 2 10 30.256725086929855 3-14 - | J.Sutton pass short middle to M.Marsh incomplete.
-3 522.03271647434087 A 3 10 30.256725086929855 3-14 - | J.Sutton pass deep left to G.Blackwell incomplete.
-3 514.59938314100759 A 1 10 35.256725086929855 3-14 penalty | J.Sutton pass deep left to G.Blackwell incomplete. PENALTY on DSM: Defensive Holding (#23 E.Carter), enforced. 1st & 10 at VAB 35.
-3 509.78271647434093 A 2 2.5530001643555806 42.703724922574274 3-14 - | R.Jefferson zone slant rpo for 7 yards (A.Washington, B.Thibodeaux).
-3 480.53205828073777 A 2 7.5530001643555806 37.703724922574274 3-14 penalty | PENALTY on VAB: False Start (#88 G.Blackwell), 5 yards. 2nd & 8 at VAB 38.
-3 474.29872494740448 A 3 3.921392947339335 41.33533213959052 3-14 - | J.Sutton pass short middle to E.Estrada for 4 yards (M.Crenshaw, G.Gaines, R.Kowalski).
-3 439.11951439234775 A 1 10 57.067641703979483 3-14 - | J.Sutton pass short right to T.Thibodeaux for 16 yards (A.Washington, G.Gaines).
-3 396.25225240231219 A 1 10 73.130940124955032 3-14 - | J.Sutton pass short left to M.Pippen for 16 yards (G.Gaines).
-3 359.26045424295631 A 1 10 84.79078686372489 3-14 - | J.Sutton scrambles for 12 yards (M.Crenshaw, G.Gaines).
-3 325.97740080210735 A 2 3.8128854166603219 90.977901447064568 3-14 - | R.Jefferson outside zone for 6 yards (D.Delgado, E.Kincaid).
-3 288.2738884348737 A 3 3.8128854166603219 90.977901447064568 3-14 - | J.Sutton pass short left to D.Delgado incomplete.
-3 283.80722176820706 A 4 3.8128854166603219 90.977901447064568 3-14 - | J.Sutton pass short left to T.Jessup incomplete.
-3 278.83216304869126 A 4 3.8128854166603219 90.977901447064568 6-14 fg | L.Nakamura 26-yard field goal is GOOD.
-3 272.733256497902 H 1 10 40.886076036268932 6-14 - | L.Nakamura kicks 61 yards, returned by A.Iverson to the DSM 41.
-3 237.28279001630577 H 2 4.6802788910283724 46.20579714524056 6-14 - | E.Mabry pass short middle to M.Estrada for 5 yards (M.Quarles).
-3 199.08699076478416 H 1 10 57.825564592664996 6-14 - | E.Sorensen inside zone weak for 12 yards (J.Iverson, R.Pemberton).
-3 164.13352219839629 H 1 10 62.825564592664996 6-14 penalty | E.Mabry throws it away under pressure. PENALTY on VAB: Defensive Holding (#30 M.Blackwell), enforced. 1st & 10 at VAB 37.
-3 156.58352219839631 H 2 10 62.825564592664996 6-14 - | E.Mabry pass short right to M.Thibodeaux incomplete.
-3 151.63352219839632 H 3 10 62.825564592664996 6-14 - | E.Mabry pass short left to M.Estrada incomplete.
-3 145.63352219839635 H 3 10 62.825564592664996 6-14 td | E.Mabry pass deep left to M.Thibodeaux for 41 yards. TOUCHDOWN DSM!
-3 145.63352219839635 H 3 10 85 6-21 - | J.Fitzgerald extra point is GOOD.
-3 140.60388325583244 A 1 10 38.877814950652557 6-21 - | J.Fitzgerald kicks 53 yards, returned by G.Blackwell to the VAB 39.
-3 106.92908417228664 A 2 11.039676352969572 37.838138597682985 6-21 - | R.Jefferson zone bubble rpo for a loss of 1 (R.Sutton).
-3 69.02067193395203 A 1 10 49.835946825514597 6-21 - | J.Sutton pass short right to T.Jessup for 12 yards.
-3 31.589858479487965 A 1 10 69.329624300516699 6-21 - | J.Sutton pass short left to G.Blackwell for 19 yards (B.Thibodeaux, E.Kincaid).
-3 0 A 1 10 69.329624300516699 6-21 info | End of 3rd quarter.
-4 893.5 A 1 10 82.569433170574385 6-21 - | J.Sutton pass short middle to T.Thibodeaux for 13 yards (R.Sutton).
-4 855.67869162658849 A 2 10 82.569433170574385 6-21 - | J.Sutton pass deep middle to D.Delgado incomplete, dropped.
-4 855.67869162658849 A 2 10 82.569433170574385 6-21 info | Injury: OG G.Tolliver (VAB) is down and will not return.
-4 850.84535829325512 A 1 0.5 99.5 6-21 - | J.Sutton pass short left to E.Estrada for 17 yards (R.Sutton).
-4 817.64184068987765 A 2 0.86876720927406836 99.131232790725932 6-21 - | R.Jefferson duo for no gain (D.Delgado).
-4 778.76894956330455 A 3 0.5 99.5 6-21 - | M.Pippen dart for no gain (R.Kowalski).
-4 742.41497068218882 A 4 0.5 99.5 6-21 - | J.Sutton pass short right to G.Blackwell incomplete.
-4 738.71497068218878 A 5 2.1250361329662724 97.874963867033728 6-21 turnover | J.Sutton pass short left to M.Pippen for a loss of 2 (M.Crenshaw). Turnover on downs.
-4 735.8149706821888 H 2 7.2474709196808913 4.8775652132853811 6-21 - | E.Sorensen hb dive for 3 yards (K.Reyes).
-4 699.19692653802531 H 1 10 20.962650576288929 6-21 - | E.Sorensen outside zone weak for 16 yards (M.Blackwell).
-4 660.93257971145215 H 2 10 20.962650576288929 6-21 - | E.Mabry pass short left to E.Sorensen incomplete.
-4 656.88257971145219 H 3 10 20.962650576288929 6-21 - | E.Mabry pass short left to K.Washington incomplete, broken up by M.Blackwell.
-4 648.93257971145226 H 1 10 32.008605036857929 6-21 - | E.Mabry pass short left to E.Sorensen for 11 yards (M.Blackwell).
-4 614.07381892750675 H 2 6.2934867875984892 35.71511824925944 6-21 - | E.Sorensen inside zone weak for 4 yards (C.Kincaid).
-4 577.21898467416577 H 3 7.5695096364758427 34.439095400382087 6-21 - | E.Sorensen power for a loss of 1 (M.Quarles).
-4 536.34237724379648 H 4 3.8593371938140493 38.14926784304388 6-21 - | A.Iverson hb dive for 4 yards (K.Reyes, M.Blackwell).
-4 491.12170183402498 H 4 3.8593371938140493 38.14926784304388 6-21 - | T.Sutton punts 49 yards, fair catch at the VAB 12.
-4 481.57170183402491 A 1 10 68.423904290515821 6-21 - | R.Jefferson outside zone weak for 56 yards (D.Delgado).
-4 448.49899249528539 A 2 10 68.423904290515821 6-21 - | J.Sutton pass short right to G.Blackwell incomplete.
-4 443.16565916195208 A 2 10 68.423904290515821 6-21 td | J.Sutton pass deep right to G.Blackwell for 38 yards. TOUCHDOWN VAB!
-4 443.16565916195208 A 1 2 98 14-21 td | Two-point attempt: R.Jefferson inside zone for 2 yards. GOOD!
-4 443.16565916195208 H 1 10 35 14-21 - | L.Nakamura kicks 67 yards into the end zone. Touchback.
-4 440.2989924952854 H 2 6.6606248896438061 38.339375110356194 14-21 - | E.Sorensen inside zone weak for 3 yards (D.Quarles, K.Reyes).
-4 400.17891663814282 H 3 5.7422580454395558 39.257741954560444 14-21 - | E.Sorensen split zone for 1 yard (M.Quarles).
-4 354.0147151596845 H 4 5.7422580454395558 39.257741954560444 14-21 - | E.Mabry pass deep left to M.Thibodeaux incomplete.
-4 345.31434762608268 H 4 5.7422580454395558 39.257741954560444 14-21 - | T.Sutton punts 59 yards, downed at the VAB 1.
-4 338.9143476260827 A 1 10 14.086996868352355 14-21 - | J.Sutton pass short right to G.Blackwell for 13 yards (D.Delgado, A.Washington).
-4 314.53238886573052 A 1 10 24.289726001056533 14-21 - | J.Sutton pass short right to E.Estrada for 10 yards (D.Delgado).
-4 298.28589689210071 A 2 8.4162293694779251 25.873496631578607 14-21 - | R.Jefferson outside zone for 2 yards (R.Sutton).
-4 271.06570161649347 A 3 8.4162293694779251 25.873496631578607 14-21 - | J.Sutton pass deep middle to G.Blackwell incomplete.
-4 268.03236828316017 A 4 8.4162293694779251 25.873496631578607 14-21 - | J.Sutton pass short left to D.Delgado incomplete.
-4 262.99995666779591 A 4 8.4162293694779251 25.873496631578607 14-21 - | C.Rutledge punts 49 yards, returned 18 yards.
-4 219.21007619816825 H 2 1.0140383753362627 51.344279885763889 14-21 - | E.Mabry pass short left to E.Sorensen for 9 yards (D.Quarles, S.Kowalski, J.Iverson).
-4 175.44133225067844 H 2 11.014038375336263 41.344279885763889 14-21 penalty | E.Sorensen hb dive for 9 yards (J.Iverson). PENALTY on DSM: Offensive Holding (#60 Z.Branson), enforced. 2nd & 11 at DSM 41.
-4 171.0746655840118 H 1 10 52.887796516815115 14-21 - | E.Mabry pass short left to L.Delgado for 12 yards (M.Quarles).
-4 128.74823656224973 H 2 7.2090310768159895 55.678765439999125 14-21 - | E.Sorensen outside zone weak for 3 yards (D.Quarles).
-4 120 H 2 7.2090310768159895 55.678765439999125 14-21 info | Two-minute warning.
-4 117.2 H 3 6.5835476126293884 56.304248904185727 14-21 - | E.Sorensen power o for 1 yard (T.Tolliver, K.Reyes).
-4 117.2 H 3 6.5835476126293884 56.304248904185727 14-21 info | Timeout VAB (2 left).
-4 115 H 4 6.3299172456457313 56.557879271169384 14-21 - | E.Sorensen hb draw for no gain (M.Quarles, D.Quarles).
-4 115 H 4 6.3299172456457313 56.557879271169384 14-21 info | Timeout VAB (1 left).
-4 106.61934346519411 H 4 6.3299172456457313 56.557879271169384 14-21 - | T.Sutton punts 43 yards, downed at the VAB 1.
-4 99.069343465194123 A 2 10 1 14-21 - | J.Sutton pass deep left to G.Blackwell incomplete.
-4 93.652676798527466 A 3 4.3763702312706849 6.6236297687293151 14-21 - | J.Sutton pass short middle to R.Jefferson for 6 yards (M.Kowalski).
-4 72.17752850775922 A 1 10 14.523597981935046 14-21 - | J.Sutton pass short right to E.Estrada for 8 yards (G.Gaines).
-4 54.375973561064704 A 2 7.192116677086835 17.331481304848211 14-21 - | R.Jefferson inside zone jet fake for 3 yards (M.Ramsey, M.Crenshaw).
-4 33.766888218745656 A 3 7.192116677086835 17.331481304848211 14-21 - | J.Sutton pass short left to T.Jessup incomplete.
-4 29.550221552078998 A 4 7.192116677086835 17.331481304848211 14-21 - | J.Sutton pass short left to B.Sorensen incomplete, dropped.
-4 27.116888218745668 A 5 8.973890309520927 15.549707672414119 14-21 turnover | M.Pippen outside zone weak for a loss of 2 (R.Sutton, M.Ramsey). Turnover on downs.
-4 26.933554885412335 H 2 11 83.450292327585885 14-21 - | E.Mabry kneels.
-4 26.933554885412335 H 2 11 83.450292327585885 14-21 info | Timeout VAB (0 left).
-4 26.750221552079001 H 3 12 82.450292327585885 14-21 - | E.Mabry kneels.
-4 0 H 3 12 82.450292327585885 14-21 info | End of 4th quarter.
-4 0 H 3 12 82.450292327585885 14-21 info | FINAL: VAB 14 - DSM 21
-box A 73 435 297 138 43 20 30 19 16 5 7 64 1 0 6 3 2 0 1 0 1459.1833333333327 H 62 300 166 134 30 15 26 18 13 3 6 46 0 3 9 0 0 0 0 3 1242.1166666666659
+2 72.901660664752214 H 1 10 21.034481192535146 3-7 penalty | E.Mabry pass deep left to M.Thibodeaux incomplete. PENALTY on VAB: Roughing the Passer (#71 E.Oduya), enforced. 1st & 10 at DSM 21.
+2 68.918327331418894 H 2 10.208682979310222 20.825798213224925 3-7 - | E.Sorensen outside zone for no gain (K.Reyes, D.Quarles, G.Yancey).
+2 51.813584591914079 H 3 10.208682979310222 20.825798213224925 3-7 - | E.Mabry pass short middle to M.Estrada incomplete, dropped.
+2 47.680251258580753 H 1 10 39.590732641632087 3-7 - | E.Mabry pass short right to M.Thibodeaux for 19 yards (K.Reyes, S.Kowalski).
+2 47.680251258580753 H 1 10 39.590732641632087 3-7 info | Timeout DSM (2 left).
+2 40.580251258580773 H 2 10 39.590732641632087 3-7 - | E.Mabry throws it away under pressure.
+2 37.630251258580778 H 3 5.1336330349795674 44.45709960665252 3-7 - | E.Sorensen trap for 5 yards (M.Quarles).
+2 37.630251258580778 H 3 5.1336330349795674 44.45709960665252 3-7 info | Timeout DSM (1 left).
+2 31.530251258580794 H 1 10 57.583846573598613 3-7 - | E.Mabry pass short middle to E.Sorensen for 13 yards (M.Blackwell, C.Kincaid).
+2 31.530251258580794 H 1 10 57.583846573598613 3-7 info | Timeout DSM (0 left).
+2 28.7302512585808 H 2 10.75756694719643 56.826279626402183 3-7 - | E.Sorensen counter gt for a loss of 1 (D.Quarles).
+2 22.904080128887212 H 3 10.75756694719643 56.826279626402183 3-7 - | E.Mabry spikes the ball to stop the clock.
+2 17.670746795553892 H 1 10 69.804155476435753 3-7 - | E.Mabry pass short middle to E.Sorensen for 13 yards (H.Treadwell, D.Quarles, R.Pemberton).
+2 11.969754590622017 H 2 10 69.804155476435753 3-7 - | E.Mabry spikes the ball to stop the clock.
+2 7.5530879239553643 H 2 10 69.804155476435753 3-10 fg | J.Fitzgerald 47-yard field goal is GOOD.
+2 1.0780020331034494 A 1 10 18.656148814679312 3-10 - | J.Fitzgerald kicks 64 yards, returned by G.Blackwell to the VAB 19.
+2 0 A 1 10 18.656148814679312 3-10 info | End of 2nd quarter.
+3 900 A 1 10 18.656148814679312 3-10 info | Halftime.
+3 893.94711235375144 A 1 10 43.221594195787134 3-10 - | J.Fitzgerald kicks 55 yards, returned by G.Blackwell to the VAB 43.
+3 858.50556047867678 A 2 5.1910171552129754 48.030577040574158 3-10 - | R.Jefferson inside zone jet fake for 5 yards (M.Crenshaw).
+3 818.37951672125303 A 1 10 58.119553799915039 3-10 - | R.Jefferson stretch for 10 yards (D.Delgado, B.Thibodeaux).
+3 778.42643329810051 A 2 3.204125011676723 64.915428788238316 3-10 - | G.Blackwell wr reverse for 7 yards (E.Kincaid, B.Thibodeaux).
+3 738.35042151149059 A 1 10 77.379393643646267 3-10 - | J.Sutton pass short middle to R.Jefferson for 12 yards (E.Carter).
+3 698.55862347382754 A 2 10 77.379393643646267 3-10 - | J.Sutton pass short right to T.Jessup incomplete.
+3 695.37529014049426 A 3 10 77.379393643646267 3-10 - | J.Sutton pass short right to T.Jessup incomplete, broken up by K.Langford.
+3 685.79195680716089 A 3 10 77.379393643646267 3-10 turnover | J.Sutton pass deep left INTERCEPTED by E.Kincaid, returned to the DSM -6. Touchback.
+3 676.75862347382747 H 2 10 20 3-10 - | E.Mabry pass deep right to S.Delgado incomplete.
+3 672.52529014049412 H 3 4.2071254181269389 25.792874581873061 3-10 - | E.Mabry pass short right to L.Delgado for 6 yards (M.Quarles).
+3 636.00232376131851 H 4 4.2071254181269389 25.792874581873061 3-10 - | E.Mabry pass short left to M.Thibodeaux incomplete, broken up by K.Reyes.
+3 627.81172502666402 H 4 4.2071254181269389 25.792874581873061 3-10 - | T.Sutton punts 46 yards, returned 0 yards.
+3 589.73765880333576 A 2 19.635077556793192 19.27692275119945 3-10 - | J.Sutton SACKED by M.Ramsey for a loss of 10.
+3 547.67952230987146 A 3 3.3451463500845264 35.566853957908116 3-10 - | J.Sutton pass short left to R.Jefferson for 16 yards (A.Washington, E.Kincaid, R.Sutton). Illegal Contact (#23 E.Carter) on DSM (declined).
+3 511.22458680351275 A 1 10 53.726449178068137 3-10 - | J.Sutton pass short right to E.Estrada for 18 yards (E.Carter).
+3 476.43043292008042 A 2 9.7970846613145994 53.929364516753537 3-10 - | R.Jefferson inside zone for no gain (M.Whitaker).
+3 443.64513008077643 A 3 7.2945944163827079 56.431854761685429 3-10 - | M.Pippen counter gt for 3 yards (D.Delgado).
+3 405.59221842008037 A 1 10 66.603753885341703 3-10 - | J.Sutton pass short left to T.Jessup for 10 yards.
+3 367.6806610576034 A 2 9.8484576300887738 66.755296255252929 3-10 - | M.Pippen zone bubble rpo for no gain (M.Crenshaw).
+3 327.60711115789616 A 2 9.8484576300887738 66.755296255252929 3-10 turnover | J.Sutton pass short left INTERCEPTED by A.Washington, returned to the DSM 24.
+3 324.74044449122948 H 2 5.9643186500622036 28.25357053750799 3-10 - | E.Sorensen hb dive for 4 yards (S.Kowalski).
+3 286.64360345979236 H 3 4.8484089964497379 29.369480191120456 3-10 - | E.Sorensen hb draw for 1 yard (G.Yancey).
+3 252.71808308442138 H 3 9.8484089964497379 24.369480191120456 3-10 penalty | PENALTY on DSM: False Start (#60 Z.Branson), 5 yards. 3rd & 10 at DSM 24.
+3 248.76808308442139 H 4 9.8484089964497379 24.369480191120456 3-10 - | E.Mabry pass short right to L.Delgado incomplete.
+3 240.73994424943828 H 4 9.8484089964497379 24.369480191120456 3-10 - | T.Sutton punts 49 yards, fair catch at the VAB 27.
+3 233.75661091610496 A 1 10 31.922193485225492 3-10 penalty | J.Sutton throws it away under pressure. PENALTY on DSM: Illegal Contact (#22 A.Washington), enforced. 1st & 10 at VAB 32.
+3 231.6899442494383 A 2 9.5702521620127428 32.351941323212749 3-10 - | G.Blackwell jet sweep for no gain (D.Delgado, M.Crenshaw).
+3 190.16778379211533 A 1 10 52.376156361146982 3-10 - | J.Sutton pass deep right to D.Delgado for 20 yards, out of bounds.
+3 160.57042113646577 A 1 25 37.376156361146982 3-10 penalty | R.Jefferson duo for 4 yards (M.Crenshaw, K.Langford). PENALTY on VAB: Unnecessary Roughness (#51 E.Vance), enforced. 1st & 25 at VAB 37.
+3 158.07042113646577 A 2 23.645441473074747 38.730714888072235 3-10 - | R.Jefferson toss crack for 1 yard (D.Delgado).
+3 123.87858167456797 A 3 23.645441473074747 38.730714888072235 3-10 - | J.Sutton pass deep left to G.Blackwell incomplete.
+3 120.22858167456798 A 3 23.645441473074747 38.730714888072235 3-10 turnover | J.Sutton pass deep left INTERCEPTED by B.Thibodeaux, returned to the DSM 46.
+3 117.06191500790132 H 2 9.407252883028427 46.572635386583244 3-10 - | E.Sorensen trap for 1 yard (K.Reyes).
+3 79.4003523897848 H 1 10 64.312050399198426 3-10 - | E.Mabry pass short middle to E.Sorensen for 18 yards (M.Blackwell, R.Pemberton).
+3 39.372252166690586 H 2 2.8749289841703529 71.437121415028074 3-10 - | E.Sorensen wham for 7 yards (D.Quarles, J.Iverson).
+3 3.4325224568915118 H 1 10 74.706866330786269 3-10 - | E.Mabry pass short right to L.Delgado for 3 yards (M.Quarles).
+3 0 H 1 10 74.706866330786269 3-10 info | End of 3rd quarter.
+4 897.51666666666665 H 2 10 74.706866330786269 3-10 - | E.Mabry pass short left to M.Thibodeaux incomplete.
+4 895.44999999999993 H 3 8.3462322487740437 76.360634082012226 3-10 - | E.Sorensen power for 2 yards (K.Reyes).
+4 854.24512415130926 H 4 3.2891686443921344 81.417697686394135 3-10 - | E.Mabry pass short middle to E.Sorensen for 5 yards (K.Reyes).
+4 816.5470967035119 H 4 3.2891686443921344 81.417697686394135 3-13 fg | J.Fitzgerald 36-yard field goal is GOOD.
+4 811.54695716228639 A 1 10 41.41908704120906 3-13 - | J.Fitzgerald kicks 59 yards, returned by G.Blackwell to the VAB 41.
+4 776.04941377554394 A 2 9.2787886313664529 42.140298409842607 3-13 - | R.Jefferson inside zone for 1 yard (M.Crenshaw, G.Gaines).
+4 741.25725584391807 A 3 6.8396633969701384 44.579423644238922 3-13 - | R.Jefferson dart for 2 yards (R.Sutton).
+4 706.85468217707228 A 4 6.8396633969701384 44.579423644238922 3-13 - | J.Sutton pass deep left to T.Thibodeaux incomplete.
+4 698.25411141174834 A 4 6.8396633969701384 44.579423644238922 3-13 - | C.Rutledge punts 51 yards, downed at the DSM 4.
+4 690.75411141174834 H 1 10 26.76082139448128 3-13 - | E.Mabry pass short left to L.Delgado for 23 yards (K.Reyes).
+4 651.56843046814504 H 2 10 26.76082139448128 3-13 - | E.Mabry pass short right to M.Thibodeaux incomplete, dropped.
+4 648.46843046814502 H 3 3.669501779331096 33.091319615150184 3-13 - | E.Sorensen pin pull sweep for 6 yards (M.Quarles, J.Iverson).
+4 612.15106854881151 H 1 10 43.537924431465761 3-13 - | E.Sorensen wham for 10 yards (J.Iverson).
+4 575.5910493529866 H 2 8.1873350303777741 45.350589401087987 3-13 - | E.Sorensen power for 2 yards (D.Quarles, M.Quarles).
+4 532.05326143736011 H 3 6.3741765211173558 47.163747910348405 3-13 - | E.Sorensen hb dive for 2 yards (K.Reyes).
+4 488.66704554123174 H 1 10 55.656033941779896 3-13 - | E.Sorensen hb dive for 8 yards (M.Quarles).
+4 446.18705278515495 H 2 8.6180316339004648 57.038002307879431 3-13 - | A.Iverson outside zone weak for 1 yard (M.Blackwell).
+4 403.52815165015238 H 3 3.8211214770172859 61.83491246476261 3-13 - | A.Iverson hb stretch for 5 yards (S.Kowalski).
+4 362.3498132318723 H 4 2.9138030215735 62.742230920206396 3-13 - | A.Iverson hb dive for 1 yard (K.Reyes).
+4 318.50830913279196 H 4 2.9138030215735 62.742230920206396 3-16 fg | J.Fitzgerald 54-yard field goal is GOOD.
+4 313.21166430846779 A 1 10 33.681942399367017 3-16 - | J.Fitzgerald kicks 64 yards, returned by G.Blackwell to the VAB 34.
+4 291.93660802414325 A 1 10 33.681942399367017 3-16 td | J.Sutton pass short left INTERCEPTED by R.Sutton, returned for a TOUCHDOWN. TOUCHDOWN DSM!
+4 291.93660802414325 H 1 10 85 3-23 - | J.Fitzgerald extra point is GOOD.
+4 286.8215524207024 A 1 10 34.67731718814057 3-23 - | J.Fitzgerald kicks 62 yards, returned by G.Blackwell to the VAB 35.
+4 264.33047336844413 A 2 10 34.67731718814057 3-23 - | J.Sutton throws it away under pressure.
+4 257.14714003511079 A 1 10 89.652312967684608 3-23 - | J.Sutton pass deep left to G.Blackwell for 55 yards, out of bounds. Defensive Holding (#22 A.Washington) on DSM (declined).
+4 257.14714003511079 A 1 15 84.652312967684608 3-23 penalty | PENALTY on VAB: Delay of Game, 5 yards. 1st & 15 at DSM 15.
+4 252.16380670177747 A 2 15.3624633373134 84.289849630371208 3-23 - | J.Sutton pass short right to R.Jefferson for no gain (M.Crenshaw).
+4 233.77461509678199 A 1 10 89.289849630371208 3-23 penalty | J.Sutton SACKED by G.Gaines for a loss of 7. PENALTY on DSM: Defensive Holding (#22 A.Washington), enforced. 1st & 10 at DSM 11.
+4 226.09128176344868 A 1 10 89.289849630371208 3-23 td | J.Sutton pass short left to T.Thibodeaux for 11 yards (A.Washington). TOUCHDOWN VAB!
+4 226.09128176344868 A 1 10 85 10-23 - | L.Nakamura extra point is GOOD.
+4 219.98508401232149 H 1 10 21.750152342413763 10-23 - | L.Nakamura kicks 59 yards, returned by A.Iverson to the DSM 22.
+4 178.88297912618145 H 2 6.8109657092500981 24.939186633163665 10-23 - | M.Thibodeaux jet sweep for 3 yards (R.Pemberton, M.Blackwell, K.Reyes).
+4 139.75132694471006 H 3 4.8276558281287905 26.922496514284973 10-23 - | E.Sorensen split zone for 2 yards (S.Kowalski, D.Quarles).
+4 120 H 3 4.8276558281287905 26.922496514284973 10-23 info | Two-minute warning.
+4 116.78333333333335 H 1 10 32.929977060519079 10-23 - | E.Sorensen outside zone for 6 yards (J.Iverson, R.Pemberton).
+4 116.78333333333335 H 1 10 32.929977060519079 10-23 info | Timeout VAB (2 left).
+4 112.35000000000002 H 2 6.4862059946540143 36.443771065865064 10-23 - | E.Mabry pass short middle to E.Sorensen for 4 yards (D.Quarles, E.Oduya).
+4 112.35000000000002 H 2 6.4862059946540143 36.443771065865064 10-23 info | Timeout VAB (1 left).
+4 108.53333333333336 H 3 3.0234450807634445 39.906531979755634 10-23 - | E.Mabry pass short right to L.Delgado for 3 yards (S.Kowalski, M.Quarles).
+4 108.53333333333336 H 3 3.0234450807634445 39.906531979755634 10-23 info | Timeout VAB (0 left).
+4 102.60000000000004 H 4 1.9581060644764108 40.971870996042668 10-23 - | E.Mabry pass short middle to E.Sorensen for 1 yard (D.Quarles, G.Yancey).
+4 57.334174797544293 H 4 1.9581060644764108 40.971870996042668 10-23 - | T.Sutton punts 47 yards, downed at the VAB 12.
+4 54.26750813087763 A 2 6.5115255583084242 15.477578199795428 10-23 - | R.Jefferson power for 3 yards (M.Crenshaw).
+4 37.455890226069258 A 2 11.511525558308424 10.477578199795428 10-23 penalty | PENALTY on VAB: False Start (#54 E.Yeager), 5 yards. 2nd & 12 at VAB 10.
+4 32.405890226069268 A 3 10.460725255972962 11.52837850213089 10-23 - | J.Sutton pass short middle to R.Jefferson for 1 yard (G.Gaines, M.Crenshaw, R.Sutton).
+4 6.3012413974696813 A 4 0.52648538698300484 21.462618371120847 10-23 - | J.Sutton scrambles for 10 yards (K.Langford, A.Washington, G.Gaines).
+4 0 A 4 0.52648538698300484 21.462618371120847 10-23 info | End of 4th quarter.
+4 0 A 4 0.52648538698300484 21.462618371120847 10-23 info | FINAL: VAB 10 - DSM 23
+box A 60 328 257 71 31 15 28 13 14 4 6 60 5 1 5 2 1 4 1 0 1371.5833333333333 H 66 255 170 85 34 19 27 16 17 6 7 46 0 3 8 3 3 0 0 3 1279.8333333333333
 = 30 POR at CHS
 1 900 H 1 10 35 0-0 info | Coin toss: POR wins and defers. Clear, 79F, wind 5 mph.
 1 894.74077018932439 H 1 10 19.379287444060534 0-0 - | D.Calloway kicks 64 yards, returned by N.Mabry to the CHS 19.
@@ -7600,70 +7589,74 @@ box A 23 177 103 74 10 7 12 13 3 1 3 54 0 1 1 2 2 0 0 3 472.93333333333305 H 24 
 2 142.75371443318832 H 2 5.6279664421457909 85.572379585178055 0-0 - | O.Ellison pass short middle to B.Kincaid for 9 yards (J.Kowalski, C.Reyes).
 2 120 H 2 5.6279664421457909 85.572379585178055 0-0 info | Two-minute warning.
 2 114.83333333333334 H 1 9.4276204148219449 90.572379585178055 0-0 penalty | O.Ellison pass short middle to B.Kincaid for 2 yards (J.Kowalski, A.Whitfield, M.Ingram). PENALTY on SPO: Defensive Holding (#27 J.Rutledge), enforced. 1st & Goal at SPO 9.
-2 111.73333333333335 H 1 4.7138102074109725 95.286189792589028 0-0 penalty | O.Ellison pass short left to B.Driscoll incomplete, broken up by O.Mabry. PENALTY on SPO: Illegal Use of Hands (#31 M.Abernathy), enforced. 1st & Goal at SPO 5.
-2 108.56666666666669 H 2 12.022351834456572 87.977648165543428 0-0 - | O.Ellison SACKED by M.Ingram for a loss of 7.
-2 93.142025513450335 H 3 7.8427126112031118 92.157287388796888 0-0 - | O.Ellison pass short right to J.Nwosu for 4 yards, out of bounds.
-2 89.625358846783669 H 3 7.8427126112031118 92.157287388796888 0-0 td | O.Ellison pass short left to B.Driscoll for 9 yards. TOUCHDOWN MKE!
-2 89.625358846783669 H 3 7.8427126112031118 85 0-7 - | E.Whitfield extra point is GOOD.
-2 84.245261332998084 A 1 10 8.5925742187976546 0-7 - | E.Whitfield kicks 63 yards, returned by N.Merriweather to the SPO 17. PENALTY on SPO: Illegal Block in the Back (#0 N.Kowalski), 9 yards from the end of the return.
-2 67.654207177227406 A 2 8.1769993823304397 10.415574836467215 0-7 - | N.Jessup pass short right to J.Thibodeaux for 2 yards.
-2 48.781217895494819 A 3 8.1769993823304397 10.415574836467215 0-7 - | N.Jessup pass short right to W.Upshaw incomplete.
-2 44.164551228828167 A 4 8.1769993823304397 10.415574836467215 0-7 - | N.Jessup pass short middle to D.Merriweather incomplete.
-2 36.958713941819404 A 4 8.1769993823304397 10.415574836467215 0-7 - | D.Ingram punts 55 yards, returned 20 yards.
-2 36.958713941819404 H 1 10 54.695969523362137 0-7 info | Timeout MKE (2 left).
-2 28.80871394181942 H 1 10 59.695969523362137 0-7 penalty | O.Ellison throws it away under pressure. PENALTY on SPO: Illegal Contact (#28 F.Okafor), enforced. 1st & 10 at SPO 40.
-2 28.80871394181942 H 1 5 64.695969523362137 0-7 penalty | PENALTY on SPO: Too Many Men on the Field, 5 yards. 1st & 5 at SPO 35.
-2 24.608713941819431 H 1 5 64.695969523362137 0-7 td | O.Ellison pass deep right to B.Driscoll for 35 yards. TOUCHDOWN MKE!
-2 24.608713941819431 H 1 5 85 0-14 - | E.Whitfield extra point is GOOD.
-2 17.048342004123541 A 1 10 38.682038694762035 0-14 - | E.Whitfield kicks 64 yards, returned by N.Merriweather to the SPO 39.
-2 17.048342004123541 A 1 10 38.682038694762035 0-14 info | Timeout SPO (2 left).
-2 14.198342004123546 A 2 7.0922800184662478 41.589758676295787 0-14 - | N.Merriweather pin pull sweep for 3 yards (N.Iverson).
-2 14.198342004123546 A 2 7.0922800184662478 41.589758676295787 0-14 info | Timeout SPO (1 left).
-2 7.4483420041235648 A 1 10 64.803732795042237 0-14 - | N.Jessup pass deep left to W.Upshaw for 23 yards (M.Sutton).
-2 7.4483420041235648 A 1 10 64.803732795042237 0-14 info | Timeout SPO (0 left).
-2 7.0150086707902313 A 2 10 64.803732795042237 0-14 - | N.Jessup spikes the ball to stop the clock.
-2 2.1417113226373852 A 2 10 64.803732795042237 3-14 fg | V.Ingram 52-yard field goal is GOOD.
-2 0 H 1 10 25.397986210381063 3-14 - | V.Ingram kicks 63 yards, returned by B.Driscoll to the MKE 25.
-2 0 H 1 10 25.397986210381063 3-14 info | End of 2nd quarter.
-3 300 H 1 10 25.397986210381063 3-14 info | Halftime.
-3 300 H 1 10 35 3-14 - | V.Ingram kicks 66 yards into the end zone. Touchback.
-3 295.83333333333337 H 2 1.7252901107444956 43.274709889255504 3-14 - | B.Kincaid hb draw for 8 yards (V.Ashford, D.Langford, C.Reyes).
-3 258.39019435904925 H 3 0.20188583539373184 44.798114164606268 3-14 - | O.Ellison pass short left to B.Driscoll for 2 yards (M.Abernathy).
-3 223.5259541119139 H 1 10 60.988379326049397 3-14 - | B.Kincaid dart for 16 yards (C.Reyes).
-3 191.55875831780341 H 2 9.2778166813088845 61.710562644740513 3-14 - | B.Kincaid hb draw for 1 yard (O.Mabry).
-3 156.34389876301097 H 3 1.9608692999681097 69.027510026081288 3-14 - | O.Ellison pass short right to D.Tolliver for 7 yards, out of bounds.
-3 126.81137900998203 H 1 10 75.300895130975334 3-14 - | O.Ellison pass short right to B.Kincaid for 6 yards, out of bounds.
-3 104.65025431302695 H 1 15 70.300895130975334 3-14 penalty | PENALTY on MKE: False Start (#45 I.Jessup), 5 yards. 1st & 15 at SPO 30.
-3 98.183587646360294 H 2 15 70.300895130975334 3-14 - | O.Ellison pass short middle to B.Kincaid incomplete, broken up by O.Mabry.
-3 94.96692097969364 H 3 11.875337044680549 73.425558086294785 3-14 - | B.Kincaid inside zone for 3 yards (B.Merriweather).
-3 60.343298430492595 H 1 10 87.095971540896969 3-14 - | O.Ellison pass short right to K.Hargrove for 14 yards, out of bounds.
-3 32.21368895756715 H 1 2.5486784576826551 97.451321542317345 3-14 - | O.Ellison pass short left to B.Kincaid for 10 yards (D.Langford, C.Reyes, M.Ingram).
-3 0 H 1 2.5486784576826551 97.451321542317345 3-14 info | End of 3rd quarter.
-4 297.85000000000002 H 1 2.5486784576826551 97.451321542317345 3-14 td | B.Kincaid hb draw for 3 yards. TOUCHDOWN MKE!
-4 297.85000000000002 H 1 2.5486784576826551 85 3-21 - | E.Whitfield extra point is GOOD.
-4 289.91424101535233 A 1 10 17.476925213363558 3-21 - | E.Whitfield kicks 61 yards, returned by N.Merriweather to the SPO 17.
-4 270.5077296013323 A 2 10 17.476925213363558 3-21 - | N.Jessup pass short right to W.Upshaw incomplete, broken up by K.Jessup.
-4 266.15772960133233 A 2 10 17.476925213363558 3-21 turnover | N.Jessup pass short left INTERCEPTED by T.Treadwell, returned to the SPO 17.
-4 263.65772960133233 H 2 8.7932552065784506 84.218639991099209 3-21 - | B.Kincaid hb draw for 1 yard (M.Ingram).
-4 220.59706005387324 H 3 8.7932552065784506 84.218639991099209 3-21 - | O.Ellison pass short middle to B.Kincaid incomplete, broken up by J.Kowalski.
-4 217.03039338720657 H 1 3.9738203787669448 96.026179621233055 3-21 - | O.Ellison pass short right to J.Thibodeaux for 12 yards (F.Okafor).
-4 177.08969670830609 H 1 3.9738203787669448 96.026179621233055 3-21 td | B.Kincaid inside zone for 4 yards. TOUCHDOWN MKE!
-4 177.08969670830609 H 1 3.9738203787669448 85 3-28 - | E.Whitfield extra point is GOOD.
-4 171.41815460839624 A 1 10 23.053217956744078 3-28 - | E.Whitfield kicks 60 yards, returned by N.Merriweather to the SPO 23.
-4 154.36631037124127 A 2 8.3213955170957199 24.731822439648358 3-28 - | N.Merriweather outside zone weak for 2 yards (R.Kingsley).
-4 127.64811189028744 A 1 10 57.247540423364946 3-28 - | N.Jessup pass deep right to X.Winslow for 33 yards (X.Iverson).
-4 120 A 1 10 57.247540423364946 3-28 info | Two-minute warning.
-4 112.80000000000003 A 2 10 57.247540423364946 3-28 - | N.Jessup throws it away under pressure.
-4 109.6666666666667 A 3 7.0582135104952854 60.18932691286966 3-28 - | N.Jessup pass short middle to X.Winslow for 3 yards (N.Iverson, R.Kingsley).
-4 90.443599525901234 A 1 10 80.620327098756576 3-28 - | N.Jessup pass short left to N.Ashford for 20 yards (X.Iverson).
-4 67.61066008505108 A 1 6.7278138914332146 93.272186108566785 3-28 - | N.Jessup pass short right to J.Thibodeaux for 13 yards (L.Sorensen, R.Reyes).
-4 47.141280097793867 A 1 6.7278138914332146 93.272186108566785 3-28 td | N.Jessup pass short left to R.Lockhart for 7 yards. TOUCHDOWN SPO!
-4 47.141280097793867 A 1 6.7278138914332146 85 10-28 - | V.Ingram extra point is GOOD.
-4 40.605569491768335 H 1 10 22.49691010855901 10-28 - | V.Ingram kicks 60 yards, returned by B.Driscoll to the MKE 22.
-4 2.9632176059919897 H 2 11 21.49691010855901 10-28 - | O.Ellison kneels.
-4 0 H 2 11 21.49691010855901 10-28 info | End of 4th quarter.
-4 0 H 2 11 21.49691010855901 10-28 info | FINAL: SPO 10 - MKE 28
-box A 27 190 171 19 18 11 8 9 4 2 6 34 2 0 1 1 1 2 0 3 616.66666666666652 H 24 198 156 42 14 11 8 13 6 6 2 10 0 1 0 0 0 0 0 3 432.26666666666637
+2 111.73333333333335 H 1 4.4276204148219449 95.572379585178055 0-0 penalty | O.Ellison pass short left to B.Driscoll incomplete, broken up by O.Mabry. PENALTY on SPO: Defensive Pass Interference (#45 O.Mabry), enforced. 1st & Goal at SPO 4.
+2 108.21666666666668 H 2 4.4276204148219449 95.572379585178055 0-0 - | O.Ellison pass short middle to B.Driscoll incomplete.
+2 105.33333333333336 H 2 4.4276204148219449 95.572379585178055 0-0 td | B.Kincaid inside zone for 4 yards (M.Ingram). TOUCHDOWN MKE!
+2 105.33333333333336 H 2 4.4276204148219449 85 0-7 - | E.Whitfield extra point is GOOD.
+2 98.115716318211852 A 1 10 43.383164120715946 0-7 - | E.Whitfield kicks 64 yards, returned by N.Merriweather to the SPO 43.
+2 78.126845101965642 A 2 0.87751090994424175 52.505653210771705 0-7 - | N.Jessup scrambles for 9 yards (R.Gentry, W.Carter).
+2 60.185790946194963 A 1 10 64.656587446293869 0-7 - | N.Jessup pass short middle to N.Merriweather for 12 yards (X.Iverson).
+2 40.64562945084964 A 2 17.516258669383689 57.140328776910181 0-7 - | N.Jessup pass short middle to N.Merriweather for a loss of 8 (K.Jessup).
+2 40.64562945084964 A 2 17.516258669383689 57.140328776910181 0-7 info | Timeout SPO (2 left).
+2 34.528962784182987 A 3 13.386100289936387 61.270487156357483 0-7 - | N.Jessup pass short middle to N.Merriweather for 4 yards (G.Whitaker).
+2 34.528962784182987 A 3 13.386100289936387 61.270487156357483 0-7 info | Timeout SPO (1 left).
+2 28.512296117516335 A 1 10 76.978812049620288 0-7 - | N.Jessup pass short right to W.Upshaw for 16 yards.
+2 28.512296117516335 A 1 10 76.978812049620288 0-7 info | Timeout SPO (0 left).
+2 28.078962784183002 A 2 10 76.978812049620288 0-7 - | N.Jessup spikes the ball to stop the clock.
+2 22.345629450849685 A 2 10 76.978812049620288 0-7 td | N.Jessup pass short left to D.Merriweather for 23 yards. TOUCHDOWN SPO!
+2 22.345629450849685 A 2 10 85 7-7 - | V.Ingram extra point is GOOD.
+2 15.516037378211934 H 1 10 24.148807417205301 7-7 - | V.Ingram kicks 63 yards, returned by B.Driscoll to the MKE 24.
+2 15.516037378211934 H 1 10 24.148807417205301 7-7 info | Timeout MKE (2 left).
+2 12.349370711545273 H 2 7.8724871261717126 26.276320291033588 7-7 - | B.Kincaid hb draw for 2 yards (J.Kowalski, V.Ashford).
+2 12.349370711545273 H 2 7.8724871261717126 26.276320291033588 7-7 info | Timeout MKE (1 left).
+2 6.5660373782119548 H 1 10 35.824411121874206 7-7 - | O.Ellison pass short left to B.Kincaid for 10 yards (C.Reyes, F.Okafor).
+2 6.5660373782119548 H 1 10 35.824411121874206 7-7 info | Timeout MKE (0 left).
+2 6.1327040448786212 H 2 10 35.824411121874206 7-7 - | O.Ellison spikes the ball to stop the clock.
+2 1.3493707115452995 H 1 10 72.164228589086122 7-7 - | O.Ellison pass deep left to J.Thibodeaux for 36 yards (C.Reyes).
+2 0 H 1 10 72.164228589086122 7-7 info | End of 2nd quarter.
+3 300 H 1 10 72.164228589086122 7-7 info | Halftime.
+3 300 H 1 10 35 7-7 - | V.Ingram kicks 70 yards into the end zone. Touchback.
+3 296.85000000000002 H 2 10 35 7-7 - | O.Ellison pass short right to B.Kincaid incomplete, dropped.
+3 291.51666666666671 H 3 6.4176789706013366 38.582321029398663 7-7 - | O.Ellison pass short middle to B.Kincaid for 4 yards (J.Kowalski).
+3 258.35938488853481 H 4 6.4176789706013366 38.582321029398663 7-7 - | O.Ellison pass short middle to K.Hargrove incomplete.
+3 249.46424336892869 H 4 6.4176789706013366 38.582321029398663 7-7 - | A.Vickers punts 53 yards, downed at the SPO 9.
+3 246.03091003559535 A 2 6.3405602808610784 12.549120558437613 7-7 - | N.Merriweather hb draw for 4 yards (R.Gentry, R.Kingsley, X.Iverson).
+3 205.70832173575965 A 1 10 41.252745181175825 7-7 - | N.Jessup pass deep right to W.Upshaw for 29 yards (R.Kingsley, M.Sutton).
+3 170.50309555642315 A 1 10 51.919981244312709 7-7 - | N.Merriweather hb stretch for 11 yards (M.Sutton, L.Sorensen).
+3 136.77313058463244 A 2 6.2809831193324897 55.638998124980219 7-7 - | N.Merriweather hb dive for 4 yards (R.Kingsley).
+3 94.901675484329559 A 2 16.28098311933249 45.638998124980219 7-7 penalty | N.Jessup pass deep right to W.Upshaw for 50 yards. PENALTY on SPO: Offensive Pass Interference (#84 W.Upshaw), enforced. 2nd & 16 at SPO 46.
+3 88.718342150996236 A 1 8.1871686696861872 91.812831330313813 7-7 - | N.Jessup pass deep right to W.Upshaw for 46 yards (T.Treadwell, W.Carter, M.Sutton).
+3 51.678745211288444 A 1 8.1871686696861872 91.812831330313813 7-7 td | N.Merriweather hb stretch for 8 yards. TOUCHDOWN SPO!
+3 51.678745211288444 A 1 8.1871686696861872 85 14-7 - | V.Ingram extra point is GOOD.
+3 51.678745211288444 H 1 10 35 14-7 - | V.Ingram kicks 66 yards into the end zone. Touchback.
+3 49.262078544621779 H 2 6.3867523478289456 38.613247652171054 14-7 - | B.Kincaid power for 4 yards (O.Mabry).
+3 13.271456030508013 H 1 10 47.421578290009464 14-7 - | O.Ellison pass short middle to B.Kincaid for 9 yards (F.Okafor, D.Langford).
+3 0 H 1 10 47.421578290009464 14-7 info | End of 3rd quarter.
+4 292.83333333333337 H 1 20 37.421578290009464 14-7 penalty | O.Ellison pass deep middle to B.Driscoll for 55 yards. PENALTY on MKE: Offensive Pass Interference (#0 B.Driscoll), enforced. 1st & 20 at MKE 37.
+4 289.83333333333337 H 2 18.265674587433061 39.155903702576403 14-7 - | O.Ellison pass short left to B.Driscoll for 2 yards, out of bounds.
+4 281.06666666666666 H 3 18.265674587433061 39.155903702576403 14-7 - | O.Ellison pass deep right to J.Thibodeaux incomplete.
+4 276.06666666666666 H 4 13.387251706468597 44.034326583540867 14-7 - | O.Ellison pass short middle to B.Kincaid for 5 yards (D.Langford).
+4 251.58427022981147 H 4 13.387251706468597 44.034326583540867 14-7 - | A.Vickers punts 49 yards, downed at the SPO 7.
+4 249.16760356314481 A 2 13.29083752188413 3.5028709169250463 14-7 - | N.Merriweather wham for a loss of 3 (L.Sorensen, R.Gentry).
+4 206.94225216001894 A 3 6.9767463554067497 9.8169620834024265 14-7 - | N.Merriweather outside zone for 6 yards (T.Treadwell).
+4 166.78868378220747 A 4 12.870490830956468 3.9232176078527079 14-7 - | N.Jessup SACKED by R.Gentry for a loss of 6.
+4 121.10804180136572 A 4 12.870490830956468 3.9232176078527079 14-7 - | D.Ingram punts 51 yards, returned 7 yards.
+4 120 H 1 10 52.558517172257922 14-7 info | Two-minute warning.
+4 115.55000000000001 H 1 10 63.447690111646509 14-7 - | O.Ellison pass short right to J.Thibodeaux for 11 yards (J.Kowalski, C.Reyes).
+4 99.132648884877582 H 2 8.1090852223858576 65.338604889260651 14-7 - | O.Ellison pass short left to B.Kincaid for 2 yards (O.Mabry).
+4 78.185208532307328 H 3 9.2561868051335665 64.191503306512942 14-7 - | O.Ellison pass short left to J.Thibodeaux for a loss of 1 (D.Langford, C.Reyes, O.Mabry).
+4 56.7556253398769 H 4 2.7166157352248916 70.731074376421617 14-7 - | O.Ellison pass short left to K.Hargrove for 7 yards (N.Kowalski).
+4 37.497486959397833 H 5 0.65696446112045237 72.790725650526056 14-7 turnover | B.Kincaid inside zone for 2 yards (J.Kowalski, O.Mabry, N.Kowalski). Turnover on downs.
+4 33.664153626064511 A 1 10 39.0351512681641 14-7 - | W.Upshaw jet sweep for 12 yards (M.Sutton).
+4 33.664153626064511 A 1 10 39.0351512681641 14-7 info | Timeout MKE (2 left).
+4 33.480820292731181 A 2 11 38.0351512681641 14-7 - | N.Jessup kneels.
+4 33.480820292731181 A 2 11 38.0351512681641 14-7 info | Timeout MKE (1 left).
+4 33.297486959397851 A 3 12 37.0351512681641 14-7 - | N.Jessup kneels.
+4 33.297486959397851 A 3 12 37.0351512681641 14-7 info | Timeout MKE (0 left).
+4 33.114153626064521 A 4 13 36.0351512681641 14-7 - | N.Jessup kneels.
+4 0 A 4 13 36.0351512681641 14-7 info | End of 4th quarter.
+4 0 A 4 13 36.0351512681641 14-7 info | FINAL: SPO 14 - MKE 7
+box A 32 251 186 65 13 11 14 12 5 2 4 25 1 1 1 0 0 1 0 3 753.56666666666626 H 23 167 149 18 17 12 5 8 4 1 2 15 0 0 2 0 0 0 0 0 361.19999999999976
 = 54 BKN at STL
 1 300 A 1 10 35 0-0 info | Coin toss: STL wins and defers. Clear, 58F, wind 9 mph.
 1 294.00763763301075 A 1 10 29.641894235508914 0-0 - | D.Ochoa kicks 60 yards, returned by K.Ellison to the BKN 30.

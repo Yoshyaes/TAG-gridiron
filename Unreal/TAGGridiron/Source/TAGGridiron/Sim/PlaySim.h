@@ -2146,8 +2146,10 @@ class PlaySim {
    *  run-in nearest his speed (runSp yd/s) and its ball from the ball's way (in: where it comes from), laid along his run
    *  (runDir) - his spot is then B less its hands; else (reach) the one whose hands reach B from `at`, where his legs get
    *  him. H: its root's facing at its contact (rad). -1: none. The reach's with his planned run (traj: his spot a step apart
-   *  from now, the contact at Tc) also fits the lead that picks him up off it: lead[0..2] = its D, L, R0 (cdLeadFor's). */
-  int pickCatchDive(const Ent* e, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H,
+   *  from now, the contact at Tc) also fits the lead that picks him up off it: lead[0..2] = its D, L, R0 (cdLeadFor's).
+   *  kind as Ball::fcFate: a drop or a breakup (2, 3) takes a diving incompletion (Cap::drop - on the turf without the
+   *  ball, up again by its end), a catch or a pick a diving catch. */
+  int pickCatchDive(const Ent* e, int kind, const V3& B, const V2& runDir, double runSp, const V2& in, bool spot, const V2& at, double& H,
                     const std::vector<V2>* traj = nullptr, double Tc = 0, double* lead = nullptr) const;
   /** A man laid out for a pass on his capture's path (Ent::cdCap): started at his play, moved on it each step. */
   void startCatchDive(Ent* e, int cap, double H);

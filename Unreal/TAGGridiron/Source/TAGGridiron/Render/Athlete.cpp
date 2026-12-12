@@ -1317,8 +1317,9 @@ void FAthleteAssets::SelectPack(int32 Seed)
 		PackTimed(TEXT("Catching"), {TEXT("Sideline"), TEXT("ToeDrag"), TEXT("Toe_Drag"), TEXT("TipToe")}, {TEXT("Catch")}, CatchNoDive, 8, Seed + 74, TEXT("release"), 4, 0.7f, 0.f, PackCatchSideline);
 		PackTimed(TEXT("Catching"), {TEXT("Catch_Stand"), TEXT("Stand_"), TEXT("Strafe"), TEXT("Chest")}, {TEXT("Catch")}, CatchNoDive, 12, Seed + 75, TEXT("release"), 4, 0.7f, 0.f, PackCatchStand);
 		PackTimed(TEXT("Catching"), {TEXT("Bkpd"), TEXT("Comeback"), TEXT("Curl"), TEXT("Catch_Backpedal"), TEXT("Catch_Run_0_"), TEXT("Catch_Run_45")}, {TEXT("Catch")}, CatchNoDive, 12, Seed + 76, TEXT("release"), 4, 0.7f, 0.f, PackCatchComeback);
-		// the diving catches: Sim/CatchDiveCaps.h's (Tools/Anim/catch_dive_table.py), the captures the sim commits a play laid
-		// out for with - every one, its contact the table's (pack_fix.json's "out" already applied there; checked again here)
+		// the diving catches and incompletions: Sim/CatchDiveCaps.h's (Tools/Anim/catch_dive_table.py), the captures the sim
+		// commits a play laid out for with - every one, its contact the table's (pack_fix.json's "out" already applied there;
+		// checked again here; an incompletion's capture is in it at several contact heights, one entry each)
 		{
 			FPendingTimed T;
 			T.Sink = &PackCatchDive;
@@ -5020,7 +5021,8 @@ bool AAthlete::PlaySimCatchDive(int32 Cap, float YawW)
 	SetActorRotation(FRotator(0, SmoothedYaw, 0));
 	PlayOneShotFrom(P->Anim, P->Contact);
 	OneShotRate = 1.f;
-	OneShotLeft = FMath::Max(0.05f, P->Anim->GetPlayLength() - P->Contact - 0.07f);
+	// (to its table's end, where the sim lets go of him: Sim/CatchDiveCaps.h len)
+	OneShotLeft = FMath::Max(0.05f, FMath::Min(P->Anim->GetPlayLength(), tag::cdcap::kCaps[Cap].len) - P->Contact - 0.07f);
 	UE_LOG(LogTemp, Display, TEXT("TAG sim dive #%d: %s from its contact %.2f s (no pass plan)"), Player ? Player->number : -1, *P->Name, P->Contact);
 	return true;
 }

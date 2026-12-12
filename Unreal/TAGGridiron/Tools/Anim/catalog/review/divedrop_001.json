@@ -1,0 +1,977 @@
+{
+ "batch": "divedrop_001",
+ "priority": "all",
+ "how": "each item's `result` and saves the file (or a copy) as Tools/Anim/catalog/review/<batch>.json:\n  title           a short name for what the capture is\n  desc            one or two plain sentences: what happens on screen\n  verdict         usable | mislabelled | roles-swapped | unusable | duplicate\n  use             the game situations it suits (free text)\n  notes           anything else\n  detector_wrong  the auto tags / review reasons the sheet contradicts (list of strings, e.g. \"spin\", \"name vs motion: ...\")",
+ "verdicts_allowed": [
+  "usable",
+  "mislabelled",
+  "roles-swapped",
+  "unusable",
+  "duplicate"
+ ],
+ "save_as": "catalog\\review\\divedrop_001.json",
+ "items": [
+  {
+   "capture": "Drop_Run_Dive_v10",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v10.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 4.33,
+   "n_men": 1,
+   "auto_title": "Dive by the player",
+   "auto_desc": "P01 (player): moves 9.4 m forward, turns 57 deg right, holds an arm out straight at 3.20 s, dive at 1.07 s, secures the ball at 1.43 s, down at 1.20 s, up at 3.20 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.07,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.17,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.2,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.2,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v10__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 9.4,
+     "travel_dir_deg": -6.0,
+     "turn_deg": -57.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      1.2
+     ],
+     "getups_s": [
+      3.2
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.43,
+       "hands_together_t": 0.93,
+       "hands_gap": 0.23
+      },
+      "dive": {
+       "t": 1.07,
+       "speed": 5.0,
+       "head_ahead": 0.59,
+       "fall_s": 0.13,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 3.2,
+       "arm": "L",
+       "hold_s": 0.27
+      },
+      "goes_down": {
+       "t": 1.2,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.98,
+      "spin": {
+       "hips_turn": -63.0,
+       "shoulders_turn": -51.0,
+       "over_s": 1.3,
+       "path_turn": 0.0,
+       "low_pelvis": 0.54
+      },
+      "lateral": {
+       "peak_left_ms": 1.9,
+       "peak_right_ms": 1.4,
+       "net_m": -0.98
+      },
+      "air": {
+       "lower_foot_max": 0.72,
+       "frames_both_up": 13
+      },
+      "dive": {
+       "speed": 5.0,
+       "head_ahead": 0.59,
+       "head_over_pelvis": 0.09,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": 0.21,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.973,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion, quick get-up",
+    "desc": "P01 runs and dives at about 1.07 s, lands on his front at 1.2 s, slides, pushes up and is standing by 3.2 s.",
+    "verdict": "usable",
+    "use": "diving incompletion with a quick get-up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v2",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v2.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.8,
+   "n_men": 1,
+   "auto_title": "Dive by the player",
+   "auto_desc": "P01 (player): moves 7.8 m forward, turns 77 deg left, dive at 1.03 s, secures the ball at 1.37 s, down at 1.13 s, up at 4.97 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.03,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.13,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.37,
+     "what": "ball secured",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.97,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v2__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 7.83,
+     "travel_dir_deg": -21.0,
+     "turn_deg": 77.0,
+     "peak_speed": 6.0,
+     "falls_s": [
+      1.13
+     ],
+     "getups_s": [
+      4.97
+     ],
+     "tags": {
+      "secures_ball": {
+       "t": 1.37,
+       "hands_together_t": 0.87,
+       "hands_gap": 0.21
+      },
+      "dive": {
+       "t": 1.03,
+       "speed": 5.1,
+       "head_ahead": 0.6,
+       "fall_s": 0.1,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 1.13,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.8,
+      "spin": {
+       "hips_turn": 49.0,
+       "shoulders_turn": 60.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.49
+      },
+      "lateral": {
+       "peak_left_ms": 0.0,
+       "peak_right_ms": 2.6,
+       "net_m": -2.8
+      },
+      "air": {
+       "lower_foot_max": 0.58,
+       "frames_both_up": 9
+      },
+      "dive": {
+       "speed": 5.1,
+       "head_ahead": 0.6,
+       "head_over_pelvis": 0.11,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": 0.07,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.935,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full-layout diving incompletion, slow get-up",
+    "desc": "P01 runs and lays out flat at about 0.6 s, lands on his front at 1.13 s, lies there, pushes up to his knees and stands by 4.97 s.",
+    "verdict": "usable",
+    "use": "diving incompletion or diving breakup at full extension, then a slow get-up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v3",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v3.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.33,
+   "n_men": 1,
+   "auto_title": "Dive by the carrier",
+   "auto_desc": "P01 (carrier): moves 10.5 m forward, turns 606 deg left, dive at 1.00 s, down at 1.10 s, up at 2.87 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.0,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.1,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.53,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.87,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v3__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.48,
+     "travel_dir_deg": -16.0,
+     "turn_deg": 606.0,
+     "peak_speed": 5.8,
+     "falls_s": [
+      1.1
+     ],
+     "getups_s": [
+      2.87
+     ],
+     "tags": {
+      "dive": {
+       "t": 1.0,
+       "speed": 5.4,
+       "head_ahead": 0.55,
+       "fall_s": 0.1,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 1.1,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.83,
+      "spin": {
+       "hips_turn": 463.0,
+       "shoulders_turn": 435.0,
+       "over_s": 1.97,
+       "path_turn": 3.0,
+       "low_pelvis": 0.19
+      },
+      "lateral": {
+       "peak_left_ms": 2.1,
+       "peak_right_ms": 4.6,
+       "net_m": -2.83
+      },
+      "air": {
+       "lower_foot_max": 0.79,
+       "frames_both_up": 13
+      },
+      "dive": {
+       "speed": 5.4,
+       "head_ahead": 0.55,
+       "head_over_pelvis": 0.18,
+       "fall_s": 0.1,
+       "contact_first": false,
+       "hands_past_head": 0.06,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.949,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion, roll and get up",
+    "desc": "P01 runs and dives forward at about 0.6 s, lands on his front at 1.1 s, rolls onto his side and gets up by 2.87 s, then stands.",
+    "verdict": "usable",
+    "use": "diving incompletion with a roll and a quick get-up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v4",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v4.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.03,
+   "n_men": 1,
+   "auto_title": "Dive by the player",
+   "auto_desc": "P01 (player): moves 12.4 m forward, turns 505 deg right, dive at 1.17 s, down at 1.33 s, up at 3.50 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.17,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.33,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.97,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.5,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "player",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v4__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 12.36,
+     "travel_dir_deg": -0.0,
+     "turn_deg": -505.0,
+     "peak_speed": 5.1,
+     "falls_s": [
+      1.33
+     ],
+     "getups_s": [
+      3.5
+     ],
+     "tags": {
+      "dive": {
+       "t": 1.17,
+       "speed": 4.8,
+       "head_ahead": 0.58,
+       "fall_s": 0.17,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 1.33,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -0.02,
+      "spin": {
+       "hips_turn": -486.0,
+       "shoulders_turn": -471.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 3.7,
+       "peak_right_ms": 1.8,
+       "net_m": -0.02
+      },
+      "air": {
+       "lower_foot_max": 0.54,
+       "frames_both_up": 7
+      },
+      "dive": {
+       "speed": 4.8,
+       "head_ahead": 0.58,
+       "head_over_pelvis": 0.06,
+       "fall_s": 0.17,
+       "contact_first": false,
+       "hands_past_head": 0.08,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.952,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion, rolls onto his back",
+    "desc": "P01 lays out at about 0.8 s, lands on his front at 1.33 s, rolls onto his back and gets up by 3.5 s, then walks.",
+    "verdict": "usable",
+    "use": "diving incompletion, ball just out of reach, then get up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v6",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v6.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 7.23,
+   "n_men": 1,
+   "auto_title": "Dive by the carrier",
+   "auto_desc": "P01 (carrier): moves 10.8 m forward, turns 514 deg left, juke at 0.77 s, holds an arm out straight at 0.17 s, dive at 0.87 s, down at 1.00 s, up at 3.60 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.17,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.77,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.87,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 0.97,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.0,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.6,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v6__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 10.77,
+     "travel_dir_deg": -14.0,
+     "turn_deg": 514.0,
+     "peak_speed": 6.4,
+     "falls_s": [
+      1.0
+     ],
+     "getups_s": [
+      3.6
+     ],
+     "tags": {
+      "juke": {
+       "t": 0.77,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.9,
+       "forward_speed": 2.9,
+       "speed": 4.9,
+       "net_lateral_m": -2.52
+      },
+      "dive": {
+       "t": 0.87,
+       "speed": 5.1,
+       "head_ahead": 0.56,
+       "fall_s": 0.13,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 0.17,
+       "arm": "R",
+       "hold_s": 0.23
+      },
+      "goes_down": {
+       "t": 1.0,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.52,
+      "spin": {
+       "hips_turn": 414.0,
+       "shoulders_turn": 21.0,
+       "over_s": 1.17,
+       "path_turn": 0.0,
+       "low_pelvis": 0.14
+      },
+      "lateral": {
+       "peak_left_ms": 4.2,
+       "peak_right_ms": 4.3,
+       "net_m": -2.52
+      },
+      "air": {
+       "lower_foot_max": 0.58,
+       "frames_both_up": 13
+      },
+      "dive": {
+       "speed": 5.1,
+       "head_ahead": 0.56,
+       "head_over_pelvis": 0.07,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": 0.01,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.964,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion across his body",
+    "desc": "P01 cuts, dives forward and to his right at about 0.8 s, lands at 1.0 s, sits up and stands by 3.6 s.",
+    "verdict": "usable",
+    "use": "diving incompletion on a ball across him, quick get-up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v7",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v7.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 5.7,
+   "n_men": 1,
+   "auto_title": "Dive by the carrier",
+   "auto_desc": "P01 (carrier): moves 8.7 m forward, turns 634 deg left, juke at 1.00 s, dive at 1.07 s, down at 1.20 s, up at 4.23 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 1.0,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.07,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.2,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 2.07,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 4.23,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v7__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 8.69,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 634.0,
+     "peak_speed": 4.8,
+     "falls_s": [
+      1.2
+     ],
+     "getups_s": [
+      4.23
+     ],
+     "tags": {
+      "juke": {
+       "t": 1.0,
+       "side": "right",
+       "burst_side": "right",
+       "lateral_speed": 3.5,
+       "forward_speed": 1.7,
+       "speed": 3.9,
+       "net_lateral_m": -1.69
+      },
+      "dive": {
+       "t": 1.07,
+       "speed": 4.2,
+       "head_ahead": 0.57,
+       "fall_s": 0.13,
+       "reaches_man": false
+      },
+      "goes_down": {
+       "t": 1.2,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -1.69,
+      "spin": {
+       "hips_turn": 404.0,
+       "shoulders_turn": 382.0,
+       "over_s": 1.97,
+       "path_turn": 32.0,
+       "low_pelvis": 0.23
+      },
+      "lateral": {
+       "peak_left_ms": 1.3,
+       "peak_right_ms": 3.8,
+       "net_m": -1.69
+      },
+      "air": {
+       "lower_foot_max": 0.62,
+       "frames_both_up": 9
+      },
+      "dive": {
+       "speed": 4.2,
+       "head_ahead": 0.57,
+       "head_over_pelvis": 0.06,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": 0.05,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.937,
+       "arm": "L"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Diving incompletion after a cut",
+    "desc": "P01 cuts at 1.0 s and dives forward at about 1.07 s, lands on his front at 1.2 s, gets up to a knee and stands by 4.23 s.",
+    "verdict": "usable",
+    "use": "diving incompletion after a cut, slow get-up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  },
+  {
+   "capture": "Drop_Run_Dive_v9",
+   "category": "Catching",
+   "sheet": "C:\\Users\\soon2\\AppData\\Local\\TAGCatalog\\sheets\\Catching\\Drop_Run_Dive_v9.png",
+   "sheet_exists": true,
+   "priority": null,
+   "loaded": false,
+   "played": 0,
+   "len_s": 6.0,
+   "n_men": 1,
+   "auto_title": "Dive by the carrier",
+   "auto_desc": "P01 (carrier): moves 11.4 m forward, turns 173 deg left, juke at 0.50 s, holds an arm out straight at 3.90 s, dive at 1.30 s, down at 1.43 s, up at 3.30 s, ends standing.",
+   "review_reasons": [],
+   "first_contact_s": null,
+   "key_moments": [
+    {
+     "t": 0.5,
+     "what": "juke",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.23,
+     "what": "index release",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.3,
+     "what": "dive",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 1.43,
+     "what": "down",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.3,
+     "what": "up",
+     "men": [
+      "P01"
+     ]
+    },
+    {
+     "t": 3.9,
+     "what": "arm extended",
+     "men": [
+      "P01"
+     ]
+    }
+   ],
+   "duplicate_of": null,
+   "men": {
+    "P01": {
+     "role": "carrier",
+     "named_role": null,
+     "asset": "A_TAG_Pack_Drop_Run_Dive_v9__P01",
+     "loaded": false,
+     "load_via": [],
+     "played": 0,
+     "positions_seen": {},
+     "end_state": "standing",
+     "travel_m": 11.37,
+     "travel_dir_deg": -11.0,
+     "turn_deg": 173.0,
+     "peak_speed": 5.7,
+     "falls_s": [
+      1.43
+     ],
+     "getups_s": [
+      3.3
+     ],
+     "tags": {
+      "juke": {
+       "t": 0.5,
+       "side": "right",
+       "burst_side": "left",
+       "lateral_speed": 2.6,
+       "forward_speed": 4.7,
+       "speed": 5.4,
+       "net_lateral_m": -2.18
+      },
+      "dive": {
+       "t": 1.3,
+       "speed": 4.5,
+       "head_ahead": 0.55,
+       "fall_s": 0.13,
+       "reaches_man": false
+      },
+      "arm_extended": {
+       "t": 3.9,
+       "arm": "R",
+       "hold_s": 0.17
+      },
+      "goes_down": {
+       "t": 1.43,
+       "ends": "standing"
+      }
+     },
+     "measures": {
+      "net_lateral_m": -2.18,
+      "spin": {
+       "hips_turn": 287.0,
+       "shoulders_turn": 301.0,
+       "over_s": 1.97,
+       "path_turn": 0.0,
+       "low_pelvis": 0.16
+      },
+      "lateral": {
+       "peak_left_ms": 2.7,
+       "peak_right_ms": 1.3,
+       "net_m": -2.18
+      },
+      "air": {
+       "lower_foot_max": 0.93,
+       "frames_both_up": 14
+      },
+      "dive": {
+       "speed": 4.5,
+       "head_ahead": 0.55,
+       "head_over_pelvis": -0.14,
+       "fall_s": 0.13,
+       "contact_first": false,
+       "hands_past_head": -0.14,
+       "feet_off": true
+      },
+      "arm_straightest": {
+       "ratio": 0.939,
+       "arm": "R"
+      }
+     },
+     "flags": []
+    }
+   },
+   "result": {
+    "title": "Full-layout diving incompletion, flat",
+    "desc": "P01 runs, lays out flat at about 1.2 s, lands on his front at 1.43 s, rolls and gets up by 3.3 s, then walks off.",
+    "verdict": "usable",
+    "use": "diving incompletion at full extension, then get up",
+    "notes": "A real dive: flat in the air, lands on his front, gets up by the capture's end. No ball in the capture: the game's ball comes off his hands at the contact.",
+    "detector_wrong": []
+   }
+  }
+ ]
+}

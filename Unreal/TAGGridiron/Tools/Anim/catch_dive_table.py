@@ -59,6 +59,15 @@ NAME_Z = (("Ankles", 0.30), ("Knees", 0.60), ("Waist", 1.00), ("Chest", 1.30), (
           ("DiveHigh", 1.90))
 FAMILY = ("PackCatchDive", "Catching", ["Dive", "Layout"], ["Catch"], L.CATCH_NONE, "release", 6, 0.9)
 BAD = ("unusable", "duplicate")
+# the layouts that end without the ball (drop 1: a receiver's diving drop, a defender's diving breakup - PlaySim::pickCatchDive
+# takes these for those fates and the catches for the rest): the pack's diving incompletions, all eleven reviewed usable
+# (2026-12-11, Tools/Anim/catalog/review/divedrop_001.json). Their hands are out in front through the whole fall, from over
+# his head to the turf, so the ball can meet them at any height on the way down: each goes in at these hands heights (m),
+# its contact the frame the hands come down through it
+DROP_NAMES = ["Drop_Run_Dive"]
+DROP_Z = (0.45, 0.75, 1.05)
+DROP_UP = 0.4    # s past the catalog's get-up its usable stretch runs on (he is on his feet: blended back into the play from there)
+DROP_RUN = 5.5   # s past the contact at most (the slow get-ups)
 
 
 def name_z(cls):
@@ -108,13 +117,41 @@ def contact(P, mark, nz):
     return f, h
 
 
-def measure(asset, rec, cls, win):
+def drop_contact(P, z):
+    """A diving incompletion's contact for a ball at z (m): in the fall from the hands' highest point after the take-off to
+    the pelvis on the turf, the frame the hands' middle comes down through z (out in front of the pelvis); (frame, hands
+    point) or (None, why)."""
+    n = len(P)
+    HP, LH, RH = A.CJ.index("Hips"), A.CJ.index("LeftHand"), A.CJ.index("RightHand")
+    pz = P[:, HP, 2]
+    down = next((i for i in range(9, n) if pz[i] < DOWN_Z), None)
+    if down is None:
+        return None, "never on the turf"
+    mid = (P[:, LH] + P[:, RH]) / 2
+    top = max(range(max(0, down - 30), down + 1), key=lambda i: mid[i, 2])
+    k = next((i for i in range(top, down + 1) if mid[i, 2] <= z), None)
+    if k is None or mid[top, 2] < z + 0.05:
+        return None, "hands never over %.2f m in the fall" % z
+    # (the frame nearer the height of the two either side of it)
+    if k > top and abs(mid[k - 1, 2] - z) < abs(mid[k, 2] - z):
+        k -= 1
+    return k, mid[k]
+
+
+def measure(asset, rec, cls, win, drop_z=None, end=None):
     P, H = A.cache_man(asset)
     n = len(P)
     f0 = int(round(win[0] * HZ)) if win else 0
     f1 = min(n - 1, int(round(win[1] * HZ))) if win else n - 1
-    mark = rec.get("release", 0) / HZ
-    k, hp = contact(P, mark, name_z(cls))
+    if end is not None:
+        f1 = min(f1, int(round(end * HZ)))
+    if drop_z is not None:
+        k, hp = drop_contact(P, drop_z)
+        if k is None:
+            return None, hp
+    else:
+        mark = rec.get("release", 0) / HZ
+        k, hp = contact(P, mark, name_z(cls))
     if k <= f0 or k >= f1 - 6:
         return None, "contact %.2f s outside the usable stretch" % (k / HZ)
     hw = np.unwrap(np.radians(H))
@@ -137,7 +174,8 @@ def measure(asset, rec, cls, win):
     slide = float(np.sum(np.linalg.norm(np.diff(P[down:rest + 1, 0, :2], axis=0), axis=1))) if rest > down else 0.0
     travel = float(np.linalg.norm(P[rest, 0, :2] - rk))
     return {"asset": asset, "contact": k / HZ, "len": f1 / HZ, "start": f0 / HZ, "hand": (hx, hy, hz), "vin": vin, "ain": ain,
-            "down": (down - k) / HZ, "rest": (rest - k) / HZ, "slide": slide, "travel": travel, "from": ball_from(cls), "path": path, "pre": k - f0, "cls": cls}, None
+            "down": (down - k) / HZ, "rest": (rest - k) / HZ, "slide": slide, "travel": travel, "from": ball_from(cls), "path": path, "pre": k - f0, "cls": cls,
+            "drop": 1 if drop_z is not None else 0}, None
 
 
 def members():
@@ -146,7 +184,8 @@ def members():
     sink, cat, any1, any2, none, field, lead, after = FAMILY
     names = [a for a, e in index.items() if not a.endswith("_MIR") and e["cat"] == cat and L.match(a, any1, any2, none)]
     names += [a for a, d in fix.get("in", {}).items() if sink in d and a not in names]
-    return index, fix, sorted(names)
+    drops = sorted(a for a, e in index.items() if not a.endswith("_MIR") and e["cat"] == cat and any(d in a for d in DROP_NAMES) and a not in names)
+    return index, fix, sorted(names), drops
 
 
 def main():
@@ -154,28 +193,38 @@ def main():
     ap.add_argument("--out", default=os.path.join(PROJ, "Source", "TAGGridiron", "Sim", "CatchDiveCaps.h"))
     ap.add_argument("--list", action="store_true", help="print the measures only")
     a = ap.parse_args()
-    index, fix, names = members()
+    index, fix, names, drops = members()
     cat = json.load(open(os.path.join(HERE, "catalog", "Catching.json"), encoding="utf-8"))
-    by_asset = {}
+    by_asset, man_of = {}, {}
     for rec in cat.values():
         for m in rec.get("men", {}).values():
             by_asset[m.get("asset")] = rec
+            man_of[m.get("asset")] = m
     caps, left = [], []
-    for x in names:
+    tries = [(x, None) for x in names] + [(x, z) for x in drops for z in DROP_Z]
+    for x, dz in tries:
+        tag = x if dz is None else "%s at %.2f m" % (x, dz)
         if L.fixed_out(fix, x, "PackCatchDive"):
-            left.append((x, "out (pack_fix.json)"))
+            left.append((tag, "out (pack_fix.json)"))
             continue
         rr = (by_asset.get(x) or {}).get("review_result") or {}
         cls = fix.get("class", {}).get(x, x)
         if rr.get("verdict") in BAD or (rr.get("verdict") == "mislabelled" and cls == x):
-            left.append((x, "review: %s" % rr.get("verdict")))
+            left.append((tag, "review: %s" % rr.get("verdict")))
             continue
         if not os.path.exists(os.path.join(A.CACHE, x + ".npz")):
-            left.append((x, "not in the catalog's joint cache"))
+            left.append((tag, "not in the catalog's joint cache"))
             continue
-        m, why = measure(x, index.get(x, {}), cls, fix.get("window", {}).get(x))
+        end = None
+        if dz is not None:
+            ups = (man_of.get(x) or {}).get("getups") or []
+            if not ups:
+                left.append((tag, "no get-up in the catalog"))
+                continue
+            end = ups[-1] + DROP_UP
+        m, why = measure(x, index.get(x, {}), cls, fix.get("window", {}).get(x), dz, end)
         if m is None:
-            left.append((x, why))
+            left.append((tag, why))
             continue
         # (a layout's hands reach out ahead of him at the ball, low; a capture whose hands at its contact are behind his root
         # or over his head is not a dive at the ball)
@@ -191,17 +240,19 @@ def main():
             left.append((x, "no slide to rest within 2.5 s after the contact"))
             continue
         # (a capture that runs on long past its landing - up and walking off - is more than the dive the sim holds him for)
-        if m["len"] - m["contact"] > 3.5:
-            left.append((x, "runs on %.1f s past the contact" % (m["len"] - m["contact"])))
+        if m["len"] - m["contact"] > (DROP_RUN if dz is not None else 3.5):
+            left.append((tag, "runs on %.1f s past the contact" % (m["len"] - m["contact"])))
             continue
         caps.append(m)
-    caps.sort(key=lambda c: c["asset"])
-    print("%d diving catches (%d left out)" % (len(caps), len(left)))
+    # (the catches first, as they were: their indices - the sim's committed captures - unchanged by the drops after them)
+    caps.sort(key=lambda c: (c["drop"], c["asset"], c["contact"]))
+    print("%d diving catches, %d diving incompletions (%d left out)" % (sum(1 for c in caps if not c["drop"]), sum(1 for c in caps if c["drop"]), len(left)))
     for x, why in left:
         print("   left out %s: %s" % (x, why))
     for c in caps:
-        print("   %-58s K %.2f len %.2f hand %+.2f %+.2f %.2f vin %.1f ain %+4.0f down %.2f rest %.2f slide %.2f travel %.2f from %d" % (
-            c["asset"][11:], c["contact"], c["len"], c["hand"][0], c["hand"][1], c["hand"][2], c["vin"], c["ain"], c["down"], c["rest"], c["slide"], c["travel"], c["from"]))
+        print("   %-58s %s K %.2f len %.2f hand %+.2f %+.2f %.2f vin %.1f ain %+4.0f down %.2f rest %.2f slide %.2f travel %.2f from %d" % (
+            c["asset"][11:], "drop" if c["drop"] else "    ", c["contact"], c["len"], c["hand"][0], c["hand"][1], c["hand"][2], c["vin"], c["ain"], c["down"], c["rest"], c["slide"],
+            c["travel"], c["from"]))
     if a.list:
         return
 
@@ -212,9 +263,9 @@ def main():
     for c in caps:
         p0 = len(pts)
         pts.extend(c["path"])
-        lines.append('  {"%s", %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %d, %d, %d, %d},' % (
+        lines.append('  {"%s", %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %d, %d, %d, %d, %d},' % (
             c["asset"], f3(c["contact"]), f3(c["len"]), f3(c["start"]), f3(c["hand"][0]), f3(c["hand"][1]), f3(c["hand"][2]), f3(c["vin"]), f3(c["ain"]),
-            f3(c["down"]), f3(c["rest"]), f3(c["slide"]), c["from"], p0, len(c["path"]), c["pre"]))
+            f3(c["down"]), f3(c["rest"]), f3(c["slide"]), c["from"], p0, len(c["path"]), c["pre"], c["drop"]))
     pl, line = [], "  "
     for (t, x, y, h) in pts:
         item = "{%s, %s, %s, %s}, " % (f3(t), f3(x), f3(y), f3(h))
@@ -233,7 +284,9 @@ def main():
 // the contact; down / rest s after the contact he is on the turf / his slide is over (a catcher is down there); slide the
 // root's travel between them (m); from the way the ball comes from (deg off his run, 0 none); the root's path over the
 // usable stretch at 30 Hz (t s from the contact, negative before it; x / y m and face deg + left, in the root's frame at the
-// contact), pre of its points before the contact.
+// contact), pre of its points before the contact; drop 1 a layout that ends without the ball (a diving incompletion: the
+// receiver's drop, the defender's breakup - the ball off his hands at the contact, on the turf empty-handed and up again
+// by its end; one capture at several contact heights), 0 a diving catch (the catch, the pick).
 namespace tag {
 namespace cdcap {
 struct PathPt { float t, x, y, face; };
@@ -245,13 +298,14 @@ struct Cap {
   float down, rest, slide;       // s, s, m
   int from;                      // deg
   int path0, pathN, pre;         // into kPath; points before the contact
+  int drop;                      // 1 a diving incompletion, 0 a diving catch
 };
 """ % datetime.date.today().isoformat()
     body = hdr + "inline constexpr PathPt kPath[] = {\n" + "\n".join(pl) + "\n};\n" + "inline constexpr Cap kCaps[] = {\n" + "\n".join(lines) + \
         "\n};\ninline constexpr int kNumCaps = sizeof(kCaps) / sizeof(kCaps[0]);\n}  // namespace cdcap\n}  // namespace tag\n"
     with open(a.out, "w", newline="\n") as f:
         f.write(body)
-    print("wrote %s: %d diving catches, %d path points, %.0f KB" % (a.out, len(caps), len(pts), len(body) / 1024))
+    print("wrote %s: %d layouts (%d incompletions), %d path points, %.0f KB" % (a.out, len(caps), sum(c["drop"] for c in caps), len(pts), len(body) / 1024))
 
 
 if __name__ == "__main__":
